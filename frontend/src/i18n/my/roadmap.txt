@@ -1,0 +1,949 @@
+// The roadmap tutorials: every topic page and practical lesson. Titles are in titles.txt.
+
+// == found
+Python for Everybody ⇒ Python for Everybody
+Free course for complete beginners ⇒ လုံးဝ အခြေခံမရှိသေးသူများအတွက် အခမဲ့သင်တန်း
+Automate the Boring Stuff ⇒ Automate the Boring Stuff
+Free book of practical scripts ⇒ လက်တွေ့သုံး script များပါ အခမဲ့စာအုပ်
+Kaggle Learn: Python & pandas ⇒ Kaggle Learn: Python & pandas
+Short hands-on micro-courses ⇒ တိုတောင်းသော လက်တွေ့သင်တန်းငယ်များ
+
+// == found/0
+Python is the language of AI. It reads almost like English, and you run it line by line, so you can try ideas fast. ⇒ Python သည် AI ၏ ဘာသာစကား ဖြစ်သည်။ အင်္ဂလိပ်စာကဲ့သို့ ဖတ်ရလွယ်ပြီး တစ်ကြောင်းချင်း run နိုင်သဖြင့် စိတ်ကူးများကို မြန်မြန် စမ်းကြည့်နိုင်သည်။
+Store values in variables, repeat work with `for` loops, make decisions with `if`, and package steps into functions with `def`. Indentation (4 spaces) marks which lines belong to a loop or function. ⇒ တန်ဖိုးများကို variable များတွင် သိမ်းပါ၊ အလုပ်များကို `for` loop ဖြင့် ထပ်ခါထပ်ခါ လုပ်ပါ၊ `if` ဖြင့် ဆုံးဖြတ်ပါ၊ အဆင့်များကို `def` ဖြင့် function အဖြစ် စုစည်းပါ။ Indentation (space 4 ခု) က ဘယ်စာကြောင်းများသည် loop သို့မဟုတ် function ထဲတွင် ပါသည်ကို ပြသည်။
+Lists hold ordered items, and dictionaries map keys to values. You will use both constantly to hold data. ⇒ List များက အစဉ်လိုက် item များကို သိမ်းပြီး dictionary များက key များကို တန်ဖိုးများနှင့် တွဲပေးသည်။ Data သိမ်းရန် နှစ်ခုလုံးကို အမြဲတမ်းလို သုံးရမည်။
+Python runs your file from top to bottom. A variable is a name pointing at a value, and the value has a type: `int`, `float`, `str`, `list`, `dict`, `bool` or `None`. You never declare types; Python works them out when the line runs. ⇒ Python က သင့် file ကို အပေါ်မှ အောက်သို့ run သည်။ Variable သည် တန်ဖိုးတစ်ခုကို ညွှန်သော အမည်ဖြစ်ပြီး တန်ဖိုးတွင် type ရှိသည်: `int`, `float`, `str`, `list`, `dict`, `bool` သို့မဟုတ် `None`။ Type များကို ကြေညာရန် ဘယ်တော့မှ မလိုပါ; စာကြောင်း run သည့်အခါ Python က ကိုယ်တိုင် သိသည်။
+Indentation is part of the language. The lines under an `if`, `for`, `def` or `class` must be indented by the same amount (four spaces is the convention), and that block ends where the indentation ends. ⇒ Indentation သည် ဘာသာစကား၏ အစိတ်အပိုင်း ဖြစ်သည်။ `if`, `for`, `def` သို့မဟုတ် `class` အောက်ရှိ စာကြောင်းများကို တူညီသော ပမာဏဖြင့် အတွင်းသို့ ရွှေ့ရသည် (space လေးခုသည် အသုံးများသော စံဖြစ်သည်)၊ indentation ဆုံးသည့်နေရာတွင် ထို block ဆုံးသည်။
+A function packages a few lines under a name so you can reuse them, and `return` hands back a result. A class groups data with the functions that work on it. A module is just a `.py` file you can `import`. ⇒ Function က စာကြောင်းအချို့ကို အမည်တစ်ခုအောက်တွင် စုစည်းပေးသဖြင့် ပြန်သုံးနိုင်ပြီး `return` က ရလဒ်ကို ပြန်ပေးသည်။ Class က data ကို ၎င်းအပေါ် အလုပ်လုပ်သော function များနှင့် စုစည်းပေးသည်။ Module သည် `import` လုပ်နိုင်သော `.py` file တစ်ခုသာ ဖြစ်သည်။
+In ML code you will mostly use lists and dictionaries to hold settings and results, `for` loops over files or epochs, and small functions for each step: load, clean, train, evaluate. ⇒ ML code တွင် setting များနှင့် ရလဒ်များကို သိမ်းရန် list နှင့် dictionary များ၊ file သို့မဟုတ် epoch များကို ဖြတ်ရန် `for` loop များနှင့် အဆင့်တစ်ခုစီအတွက် function ငယ်များကို အများဆုံး သုံးရမည်: ဖွင့်ခြင်း၊ သန့်စင်ခြင်း၊ train လုပ်ခြင်း၊ အကဲဖြတ်ခြင်း။
+List and dictionary comprehensions, such as `[x * 2 for x in nums if x > 0]`, replace many short loops. f-strings, such as `f"loss {loss:.3f}"`, are the easiest way to print results neatly. ⇒ `[x * 2 for x in nums if x > 0]` ကဲ့သို့ list နှင့် dictionary comprehension များက loop တို များစွာကို အစားထိုးနိုင်သည်။ `f"loss {loss:.3f}"` ကဲ့သို့ f-string များသည် ရလဒ်များကို သပ်သပ်ရပ်ရပ် print လုပ်ရန် အလွယ်ဆုံးနည်း ဖြစ်သည်။
+Indentation defines blocks, so keep it consistent. ⇒ Indentation က block များကို သတ်မှတ်သဖြင့် တစ်ပြေးညီ ထားပါ။
+Lists keep order and allow duplicates; dictionaries map keys to values. ⇒ List များက အစဉ်ကို ထားပြီး ထပ်နေသည်များကို ခွင့်ပြုသည်; dictionary များက key များကို တန်ဖိုးများနှင့် တွဲပေးသည်။
+Write small functions that do one job and return a value. ⇒ အလုပ်တစ်ခုတည်းလုပ်ပြီး တန်ဖိုးတစ်ခု return လုပ်သော function ငယ်များ ရေးပါ။
+`import` loads code from other files and installed packages. ⇒ `import` က အခြား file များနှင့် ထည့်သွင်းထားသော package များမှ code ကို ဖွင့်ပေးသည်။
+Using a mutable default argument, such as `def f(items=[])`: the same list is shared between calls. Use `None` and create the list inside. ⇒ `def f(items=[])` ကဲ့သို့ ပြောင်းလဲနိုင်သော default argument သုံးခြင်း: ခေါ်ဆိုမှုအားလုံးက list တစ်ခုတည်းကို မျှသုံးသည်။ `None` ကို သုံးပြီး list ကို function အတွင်းတွင် ဖန်တီးပါ။
+Mixing tabs and spaces, which causes `IndentationError`. ⇒ Tab နှင့် space ရောသုံးခြင်း၊ ၎င်းက `IndentationError` ဖြစ်စေသည်။
+Writing `if x = 3` instead of `if x == 3`: one `=` assigns, two compare. ⇒ `if x == 3` အစား `if x = 3` ဟု ရေးခြင်း: `=` တစ်ခုက တန်ဖိုးသတ်မှတ်ပြီး နှစ်ခုက နှိုင်းယှဉ်သည်။
+What does indentation do in Python? ⇒ Python တွင် indentation က ဘာလုပ်သလဲ။
+Makes code run faster ⇒ Code ကို ပိုမြန်စေသည်
+Marks which lines belong to a loop or function ⇒ ဘယ်စာကြောင်းများသည် loop သို့မဟုတ် function ထဲတွင် ပါသည်ကို ပြသည်
+Adds a comment ⇒ Comment ထည့်သည်
+Nothing, it is only for style ⇒ ဘာမှမလုပ်ပါ၊ ပုံစံလှရန်သာ
+Python uses indentation instead of braces to group lines into blocks. ⇒ Python က စာကြောင်းများကို block အဖြစ် စုစည်းရန် တွန့်ကွင်းများအစား indentation ကို သုံးသည်။
+
+// == found/1
+NumPy ⇒ NumPy
+NumPy gives Python fast arrays of numbers. Instead of looping over a list, you do maths on the whole array at once; this is called vectorisation. ⇒ NumPy က Python ကို မြန်ဆန်သော ဂဏန်း array များ ပေးသည်။ List ပေါ်တွင် loop ပတ်မည့်အစား array တစ်ခုလုံးကို တစ်ပြိုင်နက် တွက်ချက်သည်; ၎င်းကို vectorisation ဟု ခေါ်သည်။
+Every array has a `shape`. A list of 3 numbers has shape `(3,)`; a table of 2 rows and 3 columns has shape `(2, 3)`. Most bugs in AI code are shape mistakes, so print shapes often. ⇒ Array တိုင်းတွင် `shape` ရှိသည်။ ဂဏန်း 3 ခုပါ list ၏ shape သည် `(3,)` ဖြစ်ပြီး row 2 ခု၊ column 3 ခုပါ ဇယား၏ shape သည် `(2, 3)` ဖြစ်သည်။ AI code ရှိ bug အများစုသည် shape အမှားများဖြစ်သဖြင့် shape များကို မကြာခဏ print လုပ်ပါ။
+Broadcasting lets NumPy combine arrays of different shapes, such as adding one row to every row of a table. ⇒ Broadcasting ကြောင့် NumPy က shape မတူသော array များကို ပေါင်းစပ်နိုင်သည်၊ ဥပမာ row တစ်ခုကို ဇယား၏ row တိုင်းသို့ ပေါင်းခြင်း။
+A NumPy array holds many numbers of the same type in one block of memory. Operations like `a * 2` or `a + b` run in fast compiled code over every element at once, which is called vectorisation. It is often 10 to 100 times faster than a Python loop. ⇒ NumPy array သည် type တူ ဂဏန်းများစွာကို memory block တစ်ခုတည်းတွင် သိမ်းသည်။ `a * 2` သို့မဟုတ် `a + b` ကဲ့သို့ လုပ်ဆောင်ချက်များက မြန်ဆန်သော compiled code ဖြင့် element အားလုံးပေါ်တွင် တစ်ပြိုင်နက် run ပြီး ၎င်းကို vectorisation ဟု ခေါ်သည်။ Python loop ထက် 10 ဆမှ 100 ဆအထိ မကြာခဏ ပိုမြန်သည်။
+Every array has a `shape`, such as `(3, 4)` for 3 rows and 4 columns, and a `dtype`, such as `float64`. Broadcasting lets arrays of different shapes combine: adding a shape `(4,)` row to a `(3, 4)` table adds it to every row. ⇒ Array တိုင်းတွင် `shape` (ဥပမာ row 3 ခုနှင့် column 4 ခုအတွက် `(3, 4)`) နှင့် `dtype` (ဥပမာ `float64`) ရှိသည်။ Broadcasting ကြောင့် shape မတူသော array များကို ပေါင်းစပ်နိုင်သည်: shape `(4,)` ရှိသော row ကို `(3, 4)` ဇယားသို့ ပေါင်းလျှင် row တိုင်းသို့ ပေါင်းသည်။
+Datasets, images, model weights and embeddings are all arrays. Get used to checking `x.shape` whenever something breaks: most bugs in ML code are shape bugs. ⇒ Dataset၊ ပုံ၊ model weight နှင့် embedding များအားလုံးသည် array များ ဖြစ်သည်။ တစ်ခုခု ပျက်တိုင်း `x.shape` ကို စစ်သည့် အကျင့် လုပ်ပါ: ML code ရှိ bug အများစုသည် shape bug များ ဖြစ်သည်။
+Use `axis` to choose a direction: `X.mean(axis=0)` averages each column, and `X.mean(axis=1)` averages each row. Boolean masks, such as `X[X > 0]`, select values without a loop. ⇒ ဦးတည်ရာကို ရွေးရန် `axis` ကို သုံးပါ: `X.mean(axis=0)` က column တစ်ခုစီ၏ ပျမ်းမျှကို၊ `X.mean(axis=1)` က row တစ်ခုစီ၏ ပျမ်းမျှကို ယူသည်။ `X[X > 0]` ကဲ့သို့ boolean mask များက loop မလိုဘဲ တန်ဖိုးများကို ရွေးပေးသည်။
+Change `axis=0` to `axis=1` and run again: you get the mean of each row instead. ⇒ `axis=0` ကို `axis=1` ပြောင်းပြီး ထပ် run ပါ: row တစ်ခုစီ၏ ပျမ်းမျှကို ရမည်။
+Prefer whole-array operations to Python loops. ⇒ Python loop များထက် array တစ်ခုလုံးပေါ် လုပ်ဆောင်ချက်များကို ဦးစားပေးပါ။
+Check `.shape` and `.dtype` when results look wrong. ⇒ ရလဒ်များ မှားနေပုံရလျှင် `.shape` နှင့် `.dtype` ကို စစ်ပါ။
+Broadcasting stretches smaller arrays to match larger ones. ⇒ Broadcasting က ပိုသေးသော array များကို ပိုကြီးသည်များနှင့် ကိုက်ညီအောင် ဆန့်ပေးသည်။
+`axis=0` works down columns; `axis=1` works across rows. ⇒ `axis=0` က column များအတိုင်း အောက်သို့ အလုပ်လုပ်သည်; `axis=1` က row များအတိုင်း ဘေးသို့ အလုပ်လုပ်သည်။
+Confusing `*` (element by element) with `@` (matrix multiplication). ⇒ `*` (element တစ်ခုချင်း) နှင့် `@` (matrix မြှောက်ခြင်း) ကို ရောထွေးခြင်း။
+Changing a slice and not realising it is a view: `b = a[:2]; b[0] = 9` also changes `a`. Use `.copy()` when you need a separate array. ⇒ Slice သည် view ဖြစ်ကြောင်း မသိဘဲ ပြောင်းခြင်း: `b = a[:2]; b[0] = 9` က `a` ကိုပါ ပြောင်းသည်။ သီးခြား array လိုလျှင် `.copy()` ကို သုံးပါ။
+Integer arrays silently dropping decimals when you store floats in them. ⇒ ကိန်းပြည့် array များတွင် float များ သိမ်းသောအခါ ဒသမများ တိတ်တဆိတ် ပျောက်သွားခြင်း။
+What is the shape of `np.zeros((4, 2))`? ⇒ `np.zeros((4, 2))` ၏ shape က ဘာလဲ။
+The tuple you pass is the shape: 4 rows and 2 columns. ⇒ ပေးလိုက်သော tuple သည် shape ဖြစ်သည်: row 4 ခုနှင့် column 2 ခု။
+
+// == found/2
+pandas ⇒ pandas
+pandas loads tables (CSV files, spreadsheets, databases) into a DataFrame: rows of records and named columns, like a spreadsheet you control with code. ⇒ pandas က ဇယားများ (CSV file၊ spreadsheet၊ database) ကို DataFrame ထဲ ဖွင့်ပေးသည်: မှတ်တမ်း row များနှင့် အမည်ပါ column များရှိပြီး code ဖြင့် ထိန်းချုပ်သော spreadsheet နှင့် တူသည်။
+You select columns with `df["col"]`, filter rows with a condition, and summarise with `groupby`. Most real AI projects spend more time here, cleaning data, than training models. ⇒ Column များကို `df["col"]` ဖြင့် ရွေးသည်၊ row များကို အခြေအနေတစ်ခုဖြင့် စစ်ထုတ်သည်၊ `groupby` ဖြင့် အနှစ်ချုပ်သည်။ တကယ့် AI project အများစုသည် model train လုပ်ခြင်းထက် ဤနေရာတွင် data သန့်စင်ရန် အချိန်ပိုသုံးသည်။
+Missing values show up as `NaN`. Find them with `isna()` and decide whether to drop or fill them. ⇒ ပျောက်နေသော တန်ဖိုးများကို `NaN` အဖြစ် တွေ့ရသည်။ `isna()` ဖြင့် ရှာပြီး ဖယ်မည်လား ဖြည့်မည်လား ဆုံးဖြတ်ပါ။
+A DataFrame is a table: each column is a Series with one type and a name, and rows have an index. Select columns with `df["price"]`, rows by condition with `df[df.price > 100]`, and both by label with `df.loc[rows, cols]`. ⇒ DataFrame သည် ဇယားတစ်ခု ဖြစ်သည်: column တစ်ခုစီသည် type တစ်မျိုးနှင့် အမည်တစ်ခုရှိသော Series ဖြစ်ပြီး row များတွင် index ရှိသည်။ Column များကို `df["price"]` ဖြင့်၊ row များကို အခြေအနေအလိုက် `df[df.price > 100]` ဖြင့်၊ နှစ်ခုလုံးကို label အလိုက် `df.loc[rows, cols]` ဖြင့် ရွေးပါ။
+`groupby` splits rows into groups, applies a summary like `mean` or `count`, and combines the results. `merge` joins two tables on a shared key column, like a SQL join. ⇒ `groupby` က row များကို အုပ်စုခွဲသည်၊ `mean` သို့မဟုတ် `count` ကဲ့သို့ အနှစ်ချုပ်မှုကို သုံးပြီး ရလဒ်များကို ပေါင်းသည်။ `merge` က SQL join ကဲ့သို့ ဇယားနှစ်ခုကို တူညီသော key column ဖြင့် ဆက်ပေးသည်။
+Start every dataset with `df.head()`, `df.info()` and `df.describe()` to see the columns, types and missing values. Then clean: fix types with `astype` or `pd.to_datetime`, handle missing values with `fillna` or `dropna`, and remove duplicates. ⇒ Dataset တိုင်းကို `df.head()`, `df.info()` နှင့် `df.describe()` ဖြင့် စပြီး column၊ type နှင့် ပျောက်နေသော တန်ဖိုးများကို ကြည့်ပါ။ ထို့နောက် သန့်စင်ပါ: type များကို `astype` သို့မဟုတ် `pd.to_datetime` ဖြင့် ပြင်ပါ၊ ပျောက်နေသော တန်ဖိုးများကို `fillna` သို့မဟုတ် `dropna` ဖြင့် ကိုင်တွယ်ပါ၊ ထပ်နေသည်များကို ဖယ်ပါ။
+Real projects spend more time here than on models. A clean, well-understood table usually improves results more than a fancier algorithm. ⇒ တကယ့် project များသည် model များထက် ဤနေရာတွင် အချိန်ပိုသုံးသည်။ သန့်ရှင်းပြီး ကောင်းစွာ နားလည်ထားသော ဇယားသည် ပိုဆန်းသော algorithm ထက် ရလဒ်ကို ပိုကောင်းစေတတ်သည်။
+Look at the data first: `head`, `info`, `describe`. ⇒ Data ကို အရင်ကြည့်ပါ: `head`, `info`, `describe`။
+Filter rows with conditions inside `df[...]`. ⇒ `df[...]` အတွင်း အခြေအနေများဖြင့် row များကို စစ်ထုတ်ပါ။
+`groupby` + an aggregate summarises by category. ⇒ `groupby` နှင့် စုပေါင်းတွက်ချက်မှုက အမျိုးအစားအလိုက် အနှစ်ချုပ်ပေးသည်။
+`merge` combines tables on a key. ⇒ `merge` က ဇယားများကို key ဖြင့် ပေါင်းပေးသည်။
+Chained assignment like `df[df.x > 0]["y"] = 1`, which may not change `df`. Use `df.loc[df.x > 0, "y"] = 1`. ⇒ `df[df.x > 0]["y"] = 1` ကဲ့သို့ ဆင့်ကဲ တန်ဖိုးသတ်မှတ်ခြင်း၊ ၎င်းက `df` ကို မပြောင်းနိုင်ပါ။ `df.loc[df.x > 0, "y"] = 1` ကို သုံးပါ။
+Forgetting that most methods return a new DataFrame: `df.dropna()` alone does nothing to `df`. ⇒ Method အများစုက DataFrame အသစ်ကို return လုပ်သည်ကို မေ့ခြင်း: `df.dropna()` တစ်ခုတည်းက `df` ကို ဘာမှ မလုပ်ပါ။
+Looping over rows with `iterrows` when a column operation would be far faster. ⇒ Column လုပ်ဆောင်ချက်က အများကြီး ပိုမြန်မည့်နေရာတွင် `iterrows` ဖြင့် row များပေါ် loop ပတ်ခြင်း။
+Which pandas method summarises data per group? ⇒ ဘယ် pandas method က data ကို အုပ်စုအလိုက် အနှစ်ချုပ်ပေးသလဲ။
+filter() ⇒ filter()
+groupby() ⇒ groupby()
+merge() ⇒ merge()
+plot() ⇒ plot()
+`groupby` splits rows into groups so you can sum, count or average each one. ⇒ `groupby` က row များကို အုပ်စုခွဲပေးသဖြင့် အုပ်စုတစ်ခုစီကို ပေါင်းခြင်း၊ ရေတွက်ခြင်း သို့မဟုတ် ပျမ်းမျှယူခြင်း လုပ်နိုင်သည်။
+
+// == found/3
+A chart often shows a problem in data faster than any table: outliers, skew, or a trend you did not expect. ⇒ Chart က data ထဲက ပြဿနာကို ဇယားထက် ပိုမြန်မြန် ပြတတ်သည်: outlier များ၊ တစ်ဖက်စောင်းနေခြင်း သို့မဟုတ် မမျှော်လင့်ထားသော ဦးတည်ချက်။
+Matplotlib is the standard plotting library. Create a figure, draw on it with `plot`, `bar`, `scatter` or `hist`, and always label your axes. ⇒ Matplotlib သည် စံ plotting library ဖြစ်သည်။ Figure တစ်ခု ဖန်တီးပါ၊ `plot`, `bar`, `scatter` သို့မဟုတ် `hist` ဖြင့် ဆွဲပါ၊ axis များကို အမြဲ အမည်တပ်ပါ။
+Use a histogram to see how one value is spread out, and a scatter plot to see how two values relate. ⇒ တန်ဖိုးတစ်ခု ပြန့်ကျဲပုံကို ကြည့်ရန် histogram ကို၊ တန်ဖိုးနှစ်ခု ဆက်စပ်ပုံကို ကြည့်ရန် scatter plot ကို သုံးပါ။
+Matplotlib draws onto a figure that contains one or more axes (plots). The clearest style is to create them explicitly with `fig, ax = plt.subplots()` and then call methods like `ax.plot`, `ax.scatter`, `ax.hist` and `ax.set_title`. ⇒ Matplotlib က axes (plot) တစ်ခု သို့မဟုတ် ပိုများသည်ကို ပါဝင်သော figure ပေါ်တွင် ဆွဲသည်။ အရှင်းဆုံးပုံစံမှာ `fig, ax = plt.subplots()` ဖြင့် တိုက်ရိုက် ဖန်တီးပြီး `ax.plot`, `ax.scatter`, `ax.hist` နှင့် `ax.set_title` ကဲ့သို့ method များကို ခေါ်ခြင်း ဖြစ်သည်။
+seaborn is built on Matplotlib and takes DataFrames directly, so one line such as `sns.boxplot(data=df, x="group", y="score")` gives a good-looking chart. ⇒ seaborn ကို Matplotlib ပေါ်တွင် တည်ဆောက်ထားပြီး DataFrame များကို တိုက်ရိုက် လက်ခံသဖြင့် `sns.boxplot(data=df, x="group", y="score")` ကဲ့သို့ စာကြောင်းတစ်ကြောင်းက လှပသော chart ကို ပေးသည်။
+Pick the chart by question: a line for change over time, a histogram for the spread of one value, a scatter for the relation between two values, and a bar for comparing categories. ⇒ Chart ကို မေးခွန်းအလိုက် ရွေးပါ: အချိန်နှင့်အမျှ ပြောင်းလဲမှုအတွက် line၊ တန်ဖိုးတစ်ခု၏ ပြန့်ကျဲပုံအတွက် histogram၊ တန်ဖိုးနှစ်ခု၏ ဆက်စပ်မှုအတွက် scatter၊ အမျိုးအစားများ နှိုင်းယှဉ်ရန် bar။
+In ML you will plot training and validation loss per epoch to spot overfitting, and look at histograms of features before choosing how to scale them. ⇒ ML တွင် overfitting ကို သိရန် epoch တစ်ခုစီ၏ training နှင့် validation loss ကို plot ဆွဲရပြီး feature များကို ဘယ်လိုချိန်ညှိမည် မရွေးမီ ၎င်းတို့၏ histogram များကို ကြည့်ရသည်။
+Use `fig, ax = plt.subplots()` and draw on `ax`. ⇒ `fig, ax = plt.subplots()` ကို သုံးပြီး `ax` ပေါ်တွင် ဆွဲပါ။
+Always label axes and give units. ⇒ Axis များကို အမြဲ အမည်တပ်ပြီး ယူနစ်များ ထည့်ပါ။
+Choose the chart type by the question you are asking. ⇒ Chart အမျိုးအစားကို သင် မေးနေသော မေးခွန်းအလိုက် ရွေးပါ။
+Plot loss curves for every model you train. ⇒ Train လုပ်သော model တိုင်းအတွက် loss curve များကို ဆွဲပါ။
+Charts without axis labels, which nobody else can read. ⇒ Axis အမည်များ မပါသော chart များ၊ အခြားသူများ ဖတ်၍ မရပါ။
+Using pie charts or 3D charts where a simple bar chart is clearer. ⇒ ရိုးရှင်းသော bar chart က ပိုရှင်းသည့်နေရာတွင် pie chart သို့မဟုတ် 3D chart များ သုံးခြင်း။
+Plotting thousands of overlapping points without transparency (`alpha=0.3`), which hides where most data is. ⇒ ထပ်နေသော အမှတ်ထောင်ပေါင်းများစွာကို ဖောက်ထွင်းမြင်ရမှု (`alpha=0.3`) မပါဘဲ ဆွဲခြင်း၊ ၎င်းက data အများစု ရှိသည့်နေရာကို ဖုံးကွယ်စေသည်။
+Which chart shows how a single value is spread out? ⇒ ဘယ် chart က တန်ဖိုးတစ်ခုတည်း၏ ပြန့်ကျဲပုံကို ပြသလဲ။
+A histogram counts how many values fall into each range. ⇒ Histogram က အပိုင်းအခြားတစ်ခုစီတွင် တန်ဖိုး ဘယ်နှစ်ခု ကျသည်ကို ရေတွက်သည်။
+
+// == found/4
+Git records every version of your code, so you can experiment freely and go back when something breaks. GitHub hosts your repositories online and shows your work to others. ⇒ Git က သင့် code ၏ version တိုင်းကို မှတ်တမ်းတင်သဖြင့် လွတ်လပ်စွာ စမ်းသပ်နိုင်ပြီး တစ်ခုခု ပျက်လျှင် ပြန်သွားနိုင်သည်။ GitHub က သင့် repository များကို online တွင် ထားပေးပြီး သင့်လက်ရာကို အခြားသူများအား ပြသသည်။
+The daily loop is: change files, `git add` them, `git commit` with a message, and `git push` to GitHub. Make a branch for each experiment. ⇒ နေ့စဉ် လုပ်ငန်းစဉ်မှာ: file များ ပြောင်းပါ၊ ၎င်းတို့ကို `git add` လုပ်ပါ၊ message နှင့် `git commit` လုပ်ပါ၊ GitHub သို့ `git push` လုပ်ပါ။ စမ်းသပ်မှုတစ်ခုစီအတွက် branch တစ်ခု ဖန်တီးပါ။
+Use a virtual environment for each project so its packages do not clash with other projects. Run these commands in your terminal. ⇒ Project တစ်ခုစီအတွက် virtual environment တစ်ခု သုံးပါ၊ ထို့ကြောင့် ၎င်း၏ package များက အခြား project များနှင့် မတိုက်ပါ။ ဤ command များကို သင့် terminal တွင် run ပါ။
+Git records snapshots of a folder. `git add` chooses which changes go into the next snapshot, and `git commit -m "message"` saves it. A branch is a separate line of commits, so you can try an idea without touching working code, then merge it. ⇒ Git က folder ၏ snapshot များကို မှတ်တမ်းတင်သည်။ `git add` က နောက် snapshot ထဲ ဘယ်ပြောင်းလဲမှုများ ပါမည်ကို ရွေးပြီး `git commit -m "message"` က ၎င်းကို သိမ်းသည်။ Branch သည် commit များ၏ သီးခြားလမ်းကြောင်းဖြစ်သဖြင့် အလုပ်လုပ်နေသော code ကို မထိဘဲ စိတ်ကူးတစ်ခုကို စမ်းပြီးမှ merge လုပ်နိုင်သည်။
+A virtual environment is a private folder of Python packages for one project. Create one with `python -m venv .venv`, activate it, and `pip install` packages into it so projects do not break each other. ⇒ Virtual environment သည် project တစ်ခုအတွက် သီးသန့် Python package folder ဖြစ်သည်။ `python -m venv .venv` ဖြင့် ဖန်တီးပါ၊ activate လုပ်ပါ၊ package များကို ၎င်းထဲသို့ `pip install` လုပ်ပါ၊ ထို့ကြောင့် project များ အချင်းချင်း မပျက်စီးစေပါ။
+Commit small, working steps with clear messages. Push to GitHub to back up your work and show it to others; a portfolio of real projects matters when looking for ML jobs. ⇒ အလုပ်လုပ်သော အဆင့်ငယ်များကို ရှင်းလင်းသော message များဖြင့် commit လုပ်ပါ။ သင့်လက်ရာကို backup လုပ်ရန်နှင့် အခြားသူများအား ပြရန် GitHub သို့ push လုပ်ပါ; ML အလုပ်ရှာသောအခါ တကယ့် project များ၏ portfolio သည် အရေးကြီးသည်။
+Record packages with `pip freeze > requirements.txt` so anyone can recreate your environment. Keep data files and secrets out of Git with a `.gitignore` file. ⇒ မည်သူမဆို သင့် environment ကို ပြန်ဖန်တီးနိုင်ရန် `pip freeze > requirements.txt` ဖြင့် package များကို မှတ်တမ်းတင်ပါ။ Data file များနှင့် လျှို့ဝှက်ချက်များကို `.gitignore` file ဖြင့် Git ပြင်ပတွင် ထားပါ။
+Add `.venv/` to a `.gitignore` file so your environment is never committed. ⇒ သင့် environment ကို ဘယ်တော့မှ commit မလုပ်မိစေရန် `.venv/` ကို `.gitignore` file ထဲ ထည့်ပါ။
+add, commit, push: the everyday Git loop. ⇒ add၊ commit၊ push: နေ့စဉ် Git လုပ်ငန်းစဉ်။
+Use a branch for each experiment or feature. ⇒ စမ်းသပ်မှု သို့မဟုတ် feature တစ်ခုစီအတွက် branch တစ်ခု သုံးပါ။
+One virtual environment per project. ⇒ Project တစ်ခုလျှင် virtual environment တစ်ခု။
+Never commit API keys or passwords. ⇒ API key သို့မဟုတ် password များကို ဘယ်တော့မှ commit မလုပ်ပါနှင့်။
+Committing large datasets or model files, which makes the repository huge. ⇒ Dataset သို့မဟုတ် model file ကြီးများကို commit လုပ်ခြင်း၊ ၎င်းက repository ကို အလွန်ကြီးစေသည်။
+Installing packages globally, so one project's upgrade breaks another. ⇒ Package များကို global တွင် ထည့်သွင်းခြင်း၊ ထို့ကြောင့် project တစ်ခု၏ upgrade က အခြားတစ်ခုကို ပျက်စေသည်။
+Committing a key or password; once pushed, treat it as leaked and replace it. ⇒ Key သို့မဟုတ် password ကို commit လုပ်ခြင်း; push လုပ်ပြီးလျှင် ပေါက်ကြားပြီဟု ယူဆပြီး အသစ်လဲပါ။
+Which command saves a snapshot of your staged changes? ⇒ ဘယ် command က သင် stage လုပ်ထားသော ပြောင်းလဲမှုများ၏ snapshot ကို သိမ်းသလဲ။
+git add ⇒ git add
+git commit ⇒ git commit
+git push ⇒ git push
+git init ⇒ git init
+`git add` stages changes; `git commit` records them as a snapshot. ⇒ `git add` က ပြောင်းလဲမှုများကို stage လုပ်သည်; `git commit` က ၎င်းတို့ကို snapshot အဖြစ် မှတ်တမ်းတင်သည်။
+
+// == found/5
+Jupyter notebooks mix code, output, charts and notes in one document. They are the standard place to explore data and try models. ⇒ Jupyter notebook များက code၊ output၊ chart နှင့် မှတ်စုများကို document တစ်ခုထဲတွင် ရောစပ်ပေးသည်။ ၎င်းတို့သည် data ကို လေ့လာရန်နှင့် model များ စမ်းရန် စံနေရာ ဖြစ်သည်။
+Code lives in cells. Run a cell with Shift+Enter; variables stay in memory, so later cells can use them. Restart the kernel and run all cells before sharing, to be sure they work in order. ⇒ Code သည် cell များထဲတွင် ရှိသည်။ Cell ကို Shift+Enter ဖြင့် run ပါ; variable များသည် memory ထဲတွင် ကျန်သဖြင့် နောက် cell များက သုံးနိုင်သည်။ မမျှဝေမီ kernel ကို restart လုပ်ပြီး cell အားလုံးကို run ပါ၊ ၎င်းက အစဉ်အတိုင်း အလုပ်လုပ်ကြောင်း သေချာစေသည်။
+Google Colab is a free online notebook with GPUs, useful when your laptop is too slow. This example shows why notebooks and NumPy go together: try it and compare the times. ⇒ Google Colab သည် GPU ပါသော အခမဲ့ online notebook ဖြစ်ပြီး သင့် laptop နှေးလွန်းလျှင် အသုံးဝင်သည်။ ဤဥပမာက notebook နှင့် NumPy ဘာကြောင့် တွဲဖက်ကောင်းသည်ကို ပြသည်: စမ်းကြည့်ပြီး ကြာချိန်များကို နှိုင်းယှဉ်ပါ။
+A notebook is a list of cells. Code cells run one at a time in a kernel, which is a Python process that keeps every variable in memory between cells. Markdown cells hold notes, headings and formulas. ⇒ Notebook သည် cell များ၏ list ဖြစ်သည်။ Code cell များသည် kernel ထဲတွင် တစ်ခုချင်း run သည်၊ kernel သည် cell များအကြား variable အားလုံးကို memory ထဲတွင် ထားသော Python process ဖြစ်သည်။ Markdown cell များတွင် မှတ်စု၊ ခေါင်းစဉ်နှင့် ဖော်မြူလာများ ပါသည်။
+Because variables persist, the order you run cells matters, not the order they appear in. The number beside each cell shows when it ran. ⇒ Variable များ ဆက်ရှိနေသဖြင့် cell များ ပေါ်နေသည့် အစဉ်မဟုတ်ဘဲ သင် run သည့် အစဉ်က အရေးကြီးသည်။ Cell တစ်ခုစီ၏ ဘေးက ဂဏန်းက ၎င်း ဘယ်အချိန် run ခဲ့သည်ကို ပြသည်။
+Notebooks are great for exploring data and trying models, and for sharing results with charts and notes. Google Colab gives you a free notebook with a GPU in the browser. ⇒ Notebook များသည် data လေ့လာခြင်း၊ model များ စမ်းခြင်းနှင့် ရလဒ်များကို chart နှင့် မှတ်စုများဖြင့် မျှဝေခြင်းအတွက် အလွန်ကောင်းသည်။ Google Colab က browser ထဲတွင် GPU ပါ notebook ကို အခမဲ့ ပေးသည်။
+Before sharing, choose Restart and Run All to check the notebook works from top to bottom. When code becomes stable, move it into `.py` files and import it. ⇒ မမျှဝေမီ notebook သည် အပေါ်မှ အောက်အထိ အလုပ်လုပ်ကြောင်း စစ်ရန် Restart and Run All ကို ရွေးပါ။ Code တည်ငြိမ်လာလျှင် `.py` file များထဲ ရွှေ့ပြီး import လုပ်ပါ။
+The code boxes on these pages work like notebook cells, except that each run starts fresh. ⇒ ဤစာမျက်နှာများရှိ code box များသည် notebook cell များကဲ့သို့ အလုပ်လုပ်သည်၊ သို့သော် run တိုင်း အသစ်ပြန်စသည်။
+Variables live in the kernel until it restarts. ⇒ Variable များသည် kernel ကို restart လုပ်သည်အထိ ရှိနေသည်။
+Run order matters more than cell order. ⇒ Cell အစဉ်ထက် run သည့်အစဉ်က ပိုအရေးကြီးသည်။
+Restart and Run All before you share. ⇒ မမျှဝေမီ Restart and Run All လုပ်ပါ။
+Move finished code into `.py` modules. ⇒ ပြီးစီးသော code ကို `.py` module များထဲ ရွှေ့ပါ။
+Relying on a cell you have since deleted: the notebook works for you but fails for everyone else. ⇒ ဖျက်လိုက်ပြီးသော cell တစ်ခုကို မှီခိုခြင်း: notebook သည် သင့်အတွက် အလုပ်လုပ်သော်လည်း အခြားသူအားလုံးအတွက် မအောင်မြင်ပါ။
+Very long notebooks that do everything, which are hard to test or reuse. ⇒ အရာအားလုံးလုပ်သော အလွန်ရှည်သည့် notebook များ၊ ၎င်းတို့ကို စမ်းသပ်ရန် သို့မဟုတ် ပြန်သုံးရန် ခက်သည်။
+Committing notebooks with huge outputs or embedded data to Git. ⇒ Output အလွန်ကြီးသော သို့မဟုတ် data ထည့်ထားသော notebook များကို Git သို့ commit လုပ်ခြင်း။
+What should you do before sharing a notebook? ⇒ Notebook ကို မမျှဝေမီ ဘာလုပ်သင့်သလဲ။
+Delete all outputs ⇒ Output အားလုံးကို ဖျက်ပါ
+Restart the kernel and run all cells ⇒ Kernel ကို restart လုပ်ပြီး cell အားလုံးကို run ပါ
+Convert it to PDF ⇒ PDF သို့ ပြောင်းပါ
+Rename every variable ⇒ Variable အားလုံးကို အမည်ပြောင်းပါ
+Running everything from a fresh start proves the cells work in order. ⇒ အားလုံးကို အစမှ အသစ်ပြန် run ခြင်းက cell များ အစဉ်အတိုင်း အလုပ်လုပ်ကြောင်း သက်သေပြသည်။
+
+// == found/lesson
+Load a real public dataset, add a calculated column, summarise it by group and draw a chart: the everyday loop of data work, in about 15 lines. ⇒ တကယ့် အများသုံး dataset တစ်ခုကို ဖွင့်ပါ၊ တွက်ချက်ထားသော column တစ်ခု ထည့်ပါ၊ အုပ်စုအလိုက် အနှစ်ချုပ်ပြီး chart တစ်ခု ဆွဲပါ: data အလုပ်၏ နေ့စဉ်လုပ်ငန်းစဉ်ကို စာကြောင်း 15 ကြောင်းခန့်ဖြင့် လုပ်ခြင်း ဖြစ်သည်။
+pip install pandas matplotlib jupyter ⇒ pip install pandas matplotlib jupyter
+Two tables (the first rows and the summary statistics), the average tip percentage for Thur, Fri, Sat and Sun (around 15 to 17%), and a bar chart of those four numbers. ⇒ ဇယားနှစ်ခု (ပထမ row များနှင့် အနှစ်ချုပ်ကိန်းဂဏန်းများ)၊ Thur, Fri, Sat နှင့် Sun အတွက် ပျမ်းမျှ tip ရာခိုင်နှုန်း (15 မှ 17% ခန့်) နှင့် ထိုဂဏန်းလေးခု၏ bar chart။
+Run jupyter notebook and open a new notebook. ⇒ jupyter notebook ကို run ပြီး notebook အသစ်တစ်ခု ဖွင့်ပါ။
+Paste the code into one cell and run it. It downloads a small restaurant tips dataset. ⇒ Code ကို cell တစ်ခုထဲ ကူးထည့်ပြီး run ပါ။ ၎င်းက စားသောက်ဆိုင် tip dataset အသေးတစ်ခုကို download လုပ်သည်။
+Read the describe() table: what is the average bill, and the largest tip? ⇒ describe() ဇယားကို ဖတ်ပါ: ပျမ်းမျှ ကျသင့်ငွေနှင့် အများဆုံး tip က ဘယ်လောက်လဲ။
+Look at the bar chart and write one sentence about which day people tip best. ⇒ Bar chart ကို ကြည့်ပြီး လူများ ဘယ်နေ့တွင် tip အများဆုံးပေးသည်ကို စာကြောင်းတစ်ကြောင်း ရေးပါ။
+`pd.read_csv` downloads the restaurant tips table straight from a URL into a DataFrame. `head` shows the first five rows and `describe` gives the count, mean, spread and range of each number column. ⇒ `pd.read_csv` က စားသောက်ဆိုင် tip ဇယားကို URL မှ DataFrame ထဲ တိုက်ရိုက် download လုပ်သည်။ `head` က ပထမ row ငါးခုကို ပြပြီး `describe` က ဂဏန်း column တစ်ခုစီ၏ အရေအတွက်၊ ပျမ်းမျှ၊ ပြန့်ကျဲမှုနှင့် အပိုင်းအခြားကို ပေးသည်။
+`df["tip_pct"] = df["tip"] / df["total_bill"] * 100` creates a new column for every row at once, with no loop. ⇒ `df["tip_pct"] = df["tip"] / df["total_bill"] * 100` က loop မလိုဘဲ row အားလုံးအတွက် column အသစ်ကို တစ်ပြိုင်နက် ဖန်တီးသည်။
+`groupby("day")["tip_pct"].mean()` splits the rows by day, averages the tip percentage in each group and returns one number per day. ⇒ `groupby("day")["tip_pct"].mean()` က row များကို နေ့အလိုက် ခွဲသည်၊ အုပ်စုတစ်ခုစီ၏ tip ရာခိုင်နှုန်းကို ပျမ်းမျှယူပြီး တစ်နေ့လျှင် ဂဏန်းတစ်ခု return လုပ်သည်။
+`by_day.plot(kind="bar")` uses pandas' built-in Matplotlib support to turn that result into a bar chart. ⇒ `by_day.plot(kind="bar")` က pandas တွင် ပါပြီးသား Matplotlib ပံ့ပိုးမှုကို သုံးပြီး ထိုရလဒ်ကို bar chart အဖြစ် ပြောင်းသည်။
+`URLError` or a timeout: the dataset could not be downloaded. Check your internet connection and run again. ⇒ `URLError` သို့မဟုတ် timeout: dataset ကို download မလုပ်နိုင်ခဲ့ပါ။ သင့် internet ချိတ်ဆက်မှုကို စစ်ပြီး ထပ် run ပါ။
+`KeyError` for a column: names are case-sensitive, so check `df.columns`. ⇒ Column အတွက် `KeyError`: အမည်များတွင် စာလုံးကြီးသေး ကွာခြားသဖြင့် `df.columns` ကို စစ်ပါ။
+No chart appears when running a `.py` file on your own computer: add `import matplotlib.pyplot as plt` and `plt.show()` at the end. ⇒ သင့်ကွန်ပျူတာတွင် `.py` file ကို run သောအခါ chart မပေါ်ခြင်း: အဆုံးတွင် `import matplotlib.pyplot as plt` နှင့် `plt.show()` ကို ထည့်ပါ။
+Do smokers tip more than non-smokers? Group by the smoker column. ⇒ ဆေးလိပ်သောက်သူများက မသောက်သူများထက် tip ပိုပေးသလား။ smoker column အလိုက် အုပ်စုခွဲပါ။
+Compare lunch and dinner using the time column. ⇒ time column ကို သုံးပြီး နေ့လယ်စာနှင့် ညစာကို နှိုင်းယှဉ်ပါ။
+Find the three biggest tips with df.nlargest(3, "tip"). ⇒ df.nlargest(3, "tip") ဖြင့် အများဆုံး tip သုံးခုကို ရှာပါ။
+
+// == math
+3Blue1Brown: linear algebra & calculus ⇒ 3Blue1Brown: linear algebra & calculus
+Visual intuition videos ⇒ ပုံဖြင့် နားလည်စေသော ဗီဒီယိုများ
+Mathematics for Machine Learning ⇒ Mathematics for Machine Learning
+Free book, the standard reference ⇒ အခမဲ့စာအုပ်၊ စံကိုးကားစာအုပ်
+Khan Academy statistics ⇒ Khan Academy statistics
+Practice problems with hints ⇒ အရိပ်အမြွက်ပါ လေ့ကျင့်ရန် ပုစ္ဆာများ
+
+// == math/0
+A vector is a list of numbers, such as the features of one house: size, rooms, age. A matrix is a table of numbers, such as many houses, or the weights of a neural network layer. ⇒ Vector သည် ဂဏန်းများ၏ list ဖြစ်သည်၊ ဥပမာ အိမ်တစ်လုံး၏ feature များ: အရွယ်အစား၊ အခန်းအရေအတွက်၊ သက်တမ်း။ Matrix သည် ဂဏန်းများ၏ ဇယားဖြစ်သည်၊ ဥပမာ အိမ်များစွာ သို့မဟုတ် neural network အလွှာတစ်ခု၏ weight များ။
+The dot product multiplies two vectors element by element and adds the results. It measures how much two vectors point the same way, and it is the core operation of every model. ⇒ Dot product က vector နှစ်ခုကို element တစ်ခုချင်း မြှောက်ပြီး ရလဒ်များကို ပေါင်းသည်။ ၎င်းက vector နှစ်ခု ဦးတည်ရာ ဘယ်လောက်တူသည်ကို တိုင်းပြီး model တိုင်း၏ အဓိက လုပ်ဆောင်ချက် ဖြစ်သည်။
+Matrix multiplication `A @ B` takes the dot product of each row of A with each column of B. The inner sizes must match: (2, 3) @ (3, 4) gives (2, 4). ⇒ Matrix မြှောက်ခြင်း `A @ B` က A ၏ row တစ်ခုစီနှင့် B ၏ column တစ်ခုစီ၏ dot product ကို ယူသည်။ အတွင်းဘက် အရွယ်အစားများ ကိုက်ညီရမည်: (2, 3) @ (3, 4) က (2, 4) ကို ပေးသည်။
+A vector is a list of numbers, such as a data point's features or a word's embedding. The dot product multiplies matching elements and adds them up. It is large when two vectors point the same way, zero when they are at right angles, and negative when they point apart. ⇒ Vector သည် ဂဏန်းများ၏ list ဖြစ်သည်၊ ဥပမာ data အမှတ်တစ်ခု၏ feature များ သို့မဟုတ် စကားလုံးတစ်လုံး၏ embedding။ Dot product က နေရာတူ element များကို မြှောက်ပြီး ပေါင်းသည်။ Vector နှစ်ခု ဦးတည်ရာတူလျှင် ကြီးသည်၊ ထောင့်မှန်ကျလျှင် သုညဖြစ်သည်၊ ဆန့်ကျင်ဘက် ဦးတည်လျှင် အနုတ်ဖြစ်သည်။
+A matrix is a table of numbers that transforms vectors. To multiply A (m by n) by B (n by p), the inner sizes must match (n); the result is m by p, and each entry is the dot product of a row of A with a column of B. ⇒ Matrix သည် vector များကို ပြောင်းလဲပေးသော ဂဏန်းဇယား ဖြစ်သည်။ A (m x n) ကို B (n x p) ဖြင့် မြှောက်ရန် အတွင်းဘက် အရွယ်အစားများ (n) ကိုက်ညီရမည်; ရလဒ်သည် m x p ဖြစ်ပြီး နေရာတစ်ခုစီသည် A ၏ row တစ်ခုနှင့် B ၏ column တစ်ခု၏ dot product ဖြစ်သည်။
+A whole dataset is a matrix X with one row per example. A linear layer computes `X @ W + b`: every example is multiplied by the same weights in one operation, which is why GPUs, built for matrix maths, make deep learning fast. ⇒ Dataset တစ်ခုလုံးသည် ဥပမာတစ်ခုလျှင် row တစ်ခုပါသော matrix X ဖြစ်သည်။ Linear အလွှာက `X @ W + b` ကို တွက်သည်: ဥပမာအားလုံးကို တူညီသော weight များဖြင့် လုပ်ဆောင်ချက်တစ်ခုတည်းတွင် မြှောက်သည်၊ ထို့ကြောင့် matrix သင်္ချာအတွက် တည်ဆောက်ထားသော GPU များက deep learning ကို မြန်စေသည်။
+When code fails with a shape error, write down each shape and check that the inner sizes line up. ⇒ Code က shape error ဖြင့် မအောင်မြင်လျှင် shape တစ်ခုစီကို ချရေးပြီး အတွင်းဘက် အရွယ်အစားများ ကိုက်ညီမညီ စစ်ပါ။
+The dot product measures how aligned two vectors are. ⇒ Dot product က vector နှစ်ခု ဦးတည်ရာ ဘယ်လောက်တူသည်ကို တိုင်းသည်။
+(m×n) @ (n×p) gives (m×p): inner sizes must match. ⇒ (m×n) @ (n×p) က (m×p) ပေးသည်: အတွင်းဘက် အရွယ်အစားများ ကိုက်ညီရမည်။
+A dataset is a matrix with one row per example. ⇒ Dataset သည် ဥပမာတစ်ခုလျှင် row တစ်ခုပါသော matrix ဖြစ်သည်။
+Neural network layers are mostly matrix multiplications. ⇒ Neural network အလွှာများသည် အများအားဖြင့် matrix မြှောက်ခြင်းများ ဖြစ်သည်။
+Assuming `A @ B` equals `B @ A`: matrix multiplication is not commutative. ⇒ `A @ B` သည် `B @ A` နှင့် တူသည်ဟု ယူဆခြင်း: matrix မြှောက်ခြင်းတွင် အစဉ်ပြောင်းလျှင် ရလဒ်မတူပါ။
+Mixing up rows and columns; transpose with `.T` when needed. ⇒ Row နှင့် column များကို ရောထွေးခြင်း; လိုအပ်လျှင် `.T` ဖြင့် transpose လုပ်ပါ။
+Using `*` when you meant a matrix product. ⇒ Matrix မြှောက်လဒ်ကို ဆိုလိုသော်လည်း `*` ကို သုံးခြင်း။
+What shape does (5, 3) @ (3, 2) give? ⇒ (5, 3) @ (3, 2) က ဘယ် shape ကို ပေးသလဲ။
+The inner sizes (3 and 3) match and disappear; the outer sizes remain. ⇒ အတွင်းဘက် အရွယ်အစားများ (3 နှင့် 3) ကိုက်ညီပြီး ပျောက်သွားသည်; အပြင်ဘက် အရွယ်အစားများ ကျန်သည်။
+
+// == math/1
+Some directions are special for a matrix: multiplying by the matrix only stretches them, without turning them. These are eigenvectors, and the stretch factor is the eigenvalue. ⇒ Matrix တစ်ခုအတွက် ဦးတည်ရာအချို့သည် ထူးခြားသည်: matrix ဖြင့် မြှောက်လျှင် လှည့်မသွားဘဲ ဆန့်ရုံသာ ဆန့်သည်။ ၎င်းတို့သည် eigenvector များဖြစ်ပြီး ဆန့်သည့်အဆသည် eigenvalue ဖြစ်သည်။
+The singular value decomposition (SVD) splits any matrix into rotations and stretches. The biggest singular values carry most of the information, which is why you can compress data by keeping only them. ⇒ Singular value decomposition (SVD) က matrix တိုင်းကို လှည့်ခြင်းနှင့် ဆန့်ခြင်းများအဖြစ် ခွဲသည်။ အကြီးဆုံး singular value များက အချက်အလက် အများစုကို သယ်ဆောင်သဖြင့် ၎င်းတို့ကိုသာ ထားပြီး data ကို ချုံ့နိုင်သည်။
+PCA uses this idea to find the directions in which data varies most, so you can reduce many features to two or three for plotting. ⇒ PCA က ဤစိတ်ကူးကို သုံးပြီး data အများဆုံး ကွဲပြားသည့် ဦးတည်ရာများကို ရှာသဖြင့် plot ဆွဲရန် feature များစွာကို နှစ်ခု သို့မဟုတ် သုံးခုသို့ လျှော့နိုင်သည်။
+An eigenvector of a square matrix is a direction the matrix only stretches, never turns; its eigenvalue is the stretch factor. For a dataset's covariance matrix, the eigenvectors are the directions in which the data varies, and the eigenvalues say how much. ⇒ စတုရန်း matrix ၏ eigenvector သည် matrix က ဘယ်တော့မှ မလှည့်ဘဲ ဆန့်ရုံသာ ဆန့်သော ဦးတည်ရာ ဖြစ်သည်; ၎င်း၏ eigenvalue သည် ဆန့်သည့်အဆ ဖြစ်သည်။ Dataset ၏ covariance matrix အတွက် eigenvector များသည် data ကွဲပြားသည့် ဦးတည်ရာများဖြစ်ပြီး eigenvalue များက ဘယ်လောက် ကွဲပြားသည်ကို ပြောသည်။
+Singular value decomposition (SVD) splits any matrix into `U Σ Vᵀ`: rotations and a diagonal of singular values sorted from largest to smallest. Keeping only the largest few gives the best low-rank approximation of the matrix. ⇒ Singular value decomposition (SVD) က matrix တိုင်းကို `U Σ Vᵀ` အဖြစ် ခွဲသည်: လှည့်ခြင်းများနှင့် ကြီးစဉ်ငယ်လိုက် စီထားသော singular value များ၏ diagonal ဖြစ်သည်။ အကြီးဆုံး အနည်းငယ်ကိုသာ ထားလျှင် matrix ၏ အကောင်းဆုံး low-rank အနီးစပ်ဆုံးပုံစံကို ရသည်။
+PCA centres the data and uses SVD to find the directions of greatest variance. Projecting onto the top 2 directions lets you plot high-dimensional data; keeping enough directions to explain 95% of the variance compresses features. ⇒ PCA က data ကို ဗဟိုချိန်ပြီး variance အများဆုံး ဦးတည်ရာများကို SVD ဖြင့် ရှာသည်။ ထိပ်ဆုံး ဦးတည်ရာ 2 ခုပေါ်သို့ project လုပ်လျှင် dimension များသော data ကို plot ဆွဲနိုင်သည်; variance ၏ 95% ကို ရှင်းပြရန် လုံလောက်သော ဦးတည်ရာများကို ထားလျှင် feature များကို ချုံ့နိုင်သည်။
+The same idea powers recommendation systems and LoRA fine-tuning, which learns a low-rank update instead of a full weight matrix. ⇒ ဤစိတ်ကူးတစ်ခုတည်းက အကြံပြုစနစ်များနှင့် LoRA fine-tuning ကို မောင်းနှင်သည်၊ LoRA သည် weight matrix အပြည့်အစား low-rank ပြောင်းလဲမှုကို သင်ယူသည်။
+Eigenvectors are directions a matrix only stretches. ⇒ Eigenvector များသည် matrix က ဆန့်ရုံသာ ဆန့်သော ဦးတည်ရာများ ဖြစ်သည်။
+SVD works on any matrix and sorts its directions by importance. ⇒ SVD က matrix တိုင်းတွင် အလုပ်လုပ်ပြီး ၎င်း၏ ဦးတည်ရာများကို အရေးကြီးမှုအလိုက် စီသည်။
+PCA = centre the data, then SVD. ⇒ PCA = data ကို ဗဟိုချိန်၊ ပြီးလျှင် SVD။
+Low-rank approximations keep most of the information in far fewer numbers. ⇒ Low-rank အနီးစပ်ဆုံးပုံစံများက အချက်အလက်အများစုကို ဂဏန်း အများကြီးနည်းနည်းဖြင့် ထိန်းထားသည်။
+Running PCA without centring (and usually scaling) the features first. ⇒ Feature များကို အရင် ဗဟိုမချိန်ဘဲ (များသောအားဖြင့် scale လည်း မလုပ်ဘဲ) PCA run ခြင်း။
+Treating principal components as original features; they are mixtures of all features. ⇒ Principal component များကို မူရင်း feature များအဖြစ် ယူဆခြင်း; ၎င်းတို့သည် feature အားလုံး၏ အရောအနှောများ ဖြစ်သည်။
+Keeping too few components and throwing away useful signal. ⇒ Component အလွန်နည်းနည်းသာ ထားပြီး အသုံးဝင်သော အချက်အလက်ကို စွန့်ပစ်ခြင်း။
+In PCA, which direction comes first? ⇒ PCA တွင် ဘယ်ဦးတည်ရာက အရင်လာသလဲ။
+The one with the least variance ⇒ Variance အနည်းဆုံး ဦးတည်ရာ
+The one with the most variance ⇒ Variance အများဆုံး ဦးတည်ရာ
+The x axis ⇒ x axis
+A random one ⇒ ကျပန်း ဦးတည်ရာ
+PCA orders directions by how much of the data's variation they explain. ⇒ PCA က ဦးတည်ရာများကို data ၏ ကွဲပြားမှုကို ဘယ်လောက် ရှင်းပြနိုင်သည်အလိုက် စီသည်။
+
+// == math/2
+A derivative tells you how fast an output changes when you nudge an input. If the loss goes up when a weight goes up, you should push that weight down. ⇒ Derivative က input ကို အနည်းငယ် ရွှေ့လျှင် output ဘယ်လောက်မြန်မြန် ပြောင်းသည်ကို ပြောပြသည်။ Weight တက်လျှင် loss တက်ပါက ထို weight ကို အောက်သို့ တွန်းသင့်သည်။
+The chain rule handles functions inside functions: the derivative of f(g(x)) is f'(g(x)) times g'(x). A neural network is a long chain of functions, and backpropagation is the chain rule applied layer by layer. ⇒ Chain rule က function အတွင်းက function များကို ကိုင်တွယ်သည်: f(g(x)) ၏ derivative သည် f'(g(x)) အမြှောက် g'(x) ဖြစ်သည်။ Neural network သည် function များ၏ ရှည်လျားသော ကွင်းဆက်ဖြစ်ပြီး backpropagation သည် အလွှာတစ်ခုချင်း သုံးသော chain rule ဖြစ်သည်။
+You can always check a derivative numerically: nudge the input by a tiny amount and see how much the output moves. ⇒ Derivative ကို ဂဏန်းဖြင့် အမြဲ စစ်နိုင်သည်: input ကို အလွန်နည်းသော ပမာဏဖြင့် ရွှေ့ပြီး output ဘယ်လောက် ပြောင်းသည်ကို ကြည့်ပါ။
+A derivative is the slope of a function at a point: how much the output changes for a tiny change in the input. For `x²` the derivative is `2x`; at x = 3 the slope is 6. ⇒ Derivative သည် အမှတ်တစ်ခုတွင် function ၏ slope ဖြစ်သည်: input အလွန်နည်းနည်း ပြောင်းလျှင် output ဘယ်လောက် ပြောင်းသည်။ `x²` အတွက် derivative သည် `2x` ဖြစ်သည်; x = 3 တွင် slope သည် 6 ဖြစ်သည်။
+The chain rule handles functions inside functions: if y = f(g(x)), then dy/dx = f′(g(x)) · g′(x). You multiply the local slopes along the path from input to output. ⇒ Chain rule က function အတွင်းက function များကို ကိုင်တွယ်သည်: y = f(g(x)) ဖြစ်လျှင် dy/dx = f′(g(x)) · g′(x) ဖြစ်သည်။ Input မှ output အထိ လမ်းတစ်လျှောက် slope များကို မြှောက်သည်။
+A neural network is a long chain of simple functions, and the loss is at the end. Backpropagation applies the chain rule from the loss backwards, layer by layer, to get the slope of the loss with respect to every weight. ⇒ Neural network သည် ရိုးရှင်းသော function များ၏ ရှည်လျားသော ကွင်းဆက်ဖြစ်ပြီး loss သည် အဆုံးတွင် ရှိသည်။ Backpropagation က chain rule ကို loss မှ နောက်ပြန်၊ အလွှာတစ်ခုချင်း သုံးပြီး weight တိုင်းအတွက် loss ၏ slope ကို ရယူသည်။
+With many inputs, the slopes form a gradient vector, which points in the direction where the function rises fastest. You can check any derivative numerically with `(f(x + h) - f(x - h)) / (2h)`. ⇒ Input များစွာရှိလျှင် slope များက gradient vector တစ်ခု ဖြစ်လာပြီး ၎င်းသည် function အမြန်ဆုံး တက်သည့် ဦးတည်ရာကို ညွှန်သည်။ မည်သည့် derivative ကိုမဆို `(f(x + h) - f(x - h)) / (2h)` ဖြင့် ဂဏန်းအားဖြင့် စစ်နိုင်သည်။
+A derivative is a slope. ⇒ Derivative သည် slope ဖြစ်သည်။
+The chain rule multiplies slopes along a chain of functions. ⇒ Chain rule က function ကွင်းဆက်တစ်လျှောက် slope များကို မြှောက်သည်။
+Backpropagation is the chain rule applied backwards. ⇒ Backpropagation သည် နောက်ပြန်သုံးသော chain rule ဖြစ်သည်။
+The gradient points uphill; training goes the other way. ⇒ Gradient က အထက်သို့ ညွှန်သည်; training က ဆန့်ကျင်ဘက်သို့ သွားသည်။
+Forgetting the inner derivative: the slope of `(3x + 1)²` is `2(3x + 1) · 3`, not `2(3x + 1)`. ⇒ အတွင်း derivative ကို မေ့ခြင်း: `(3x + 1)²` ၏ slope သည် `2(3x + 1) · 3` ဖြစ်သည်၊ `2(3x + 1)` မဟုတ်ပါ။
+Using a tiny step like `h = 1e-15` for numeric checks, which gives rounding errors. ⇒ ဂဏန်းဖြင့် စစ်ရာတွင် `h = 1e-15` ကဲ့သို့ အလွန်သေးသော အဆင့်ကို သုံးခြင်း၊ ၎င်းက ဂဏန်းဖြတ်သည့် အမှားများ ဖြစ်စေသည်။
+Thinking you must derive gradients by hand; frameworks do it, but understanding helps you debug. ⇒ Gradient များကို လက်ဖြင့် တွက်ရမည်ဟု ထင်ခြင်း; framework များက လုပ်ပေးသည်၊ သို့သော် နားလည်ထားလျှင် debug လုပ်ရာတွင် အထောက်အကူဖြစ်သည်။
+Using the chain rule, what is the derivative of (2x)²? ⇒ Chain rule ကို သုံးလျှင် (2x)² ၏ derivative က ဘာလဲ။
+2x ⇒ 2x
+4x ⇒ 4x
+8x ⇒ 8x
+4x² ⇒ 4x²
+Outer derivative 2(2x) times inner derivative 2 gives 8x. ⇒ အပြင် derivative 2(2x) ကို အတွင်း derivative 2 ဖြင့် မြှောက်လျှင် 8x ရသည်။
+
+// == math/3
+Gradient descent ⇒ Gradient descent
+Training a model means finding weights that make the loss small. Gradient descent does this by taking small steps downhill: compute the gradient, then move the weights a little in the opposite direction. ⇒ Model တစ်ခုကို train လုပ်ခြင်းသည် loss ကို သေးစေသော weight များကို ရှာခြင်း ဖြစ်သည်။ Gradient descent က အောက်သို့ ခြေလှမ်းငယ်များ လှမ်းခြင်းဖြင့် လုပ်သည်: gradient ကို တွက်ပြီး weight များကို ဆန့်ကျင်ဘက်သို့ အနည်းငယ် ရွှေ့သည်။
+The learning rate sets the step size. Too small and training crawls; too large and the loss bounces around or explodes. ⇒ Learning rate က ခြေလှမ်းအရွယ်ကို သတ်မှတ်သည်။ သေးလွန်းလျှင် training အလွန်နှေးသည်; ကြီးလွန်းလျှင် loss က ခုန်နေသည် သို့မဟုတ် အဆမတန် ကြီးသွားသည်။
+Real training uses stochastic gradient descent: each step uses a small random batch of data instead of all of it, which is much faster. ⇒ တကယ့် training က stochastic gradient descent ကို သုံးသည်: အဆင့်တစ်ခုစီက data အားလုံးအစား ကျပန်း batch အသေးတစ်ခုကို သုံးသဖြင့် အများကြီး ပိုမြန်သည်။
+Gradient descent starts with some weights and repeats one step: compute the gradient of the loss, then move the weights a small amount in the opposite direction, `w = w - lr * grad`. The learning rate `lr` sets the step size. ⇒ Gradient descent က weight အချို့ဖြင့် စပြီး အဆင့်တစ်ခုကို ထပ်လုပ်သည်: loss ၏ gradient ကို တွက်ပြီး weight များကို ဆန့်ကျင်ဘက်သို့ အနည်းငယ် ရွှေ့သည်၊ `w = w - lr * grad`။ Learning rate `lr` က ခြေလှမ်းအရွယ်ကို သတ်မှတ်သည်။
+Stochastic gradient descent uses a small random batch of examples for each step instead of the whole dataset. Each step is noisier but far cheaper, and the noise can even help escape poor regions. ⇒ Stochastic gradient descent က အဆင့်တစ်ခုစီအတွက် dataset တစ်ခုလုံးအစား ဥပမာများ၏ ကျပန်း batch အသေးတစ်ခုကို သုံးသည်။ အဆင့်တစ်ခုစီသည် ပိုဖရိုဖရဲဖြစ်သော်လည်း တွက်ချက်ရ အများကြီး သက်သာပြီး ထိုဖရိုဖရဲမှုက မကောင်းသော နေရာများမှ လွတ်ရန်ပင် ကူညီနိုင်သည်။
+If the loss goes up or becomes `nan`, the learning rate is probably too large. If it falls very slowly, it may be too small. Plot the loss after every step or epoch. ⇒ Loss တက်လျှင် သို့မဟုတ် `nan` ဖြစ်လျှင် learning rate ကြီးလွန်းနေနိုင်သည်။ အလွန်နှေးစွာ ကျလျှင် သေးလွန်းနေနိုင်သည်။ အဆင့် သို့မဟုတ် epoch တိုင်းပြီးလျှင် loss ကို plot ဆွဲပါ။
+Modern optimisers such as Adam adjust the step for each weight automatically, but they are still gradient descent underneath. ⇒ Adam ကဲ့သို့ ခေတ်မီ optimiser များက weight တစ်ခုစီအတွက် ခြေလှမ်းကို အလိုအလျောက် ချိန်ညှိသည်၊ သို့သော် အောက်ခံတွင် gradient descent ပင် ဖြစ်သည်။
+With lr=1.1 each step overshoots further than the last, so the loss explodes. ⇒ lr=1.1 ဆိုလျှင် အဆင့်တိုင်းက ယခင်ထက် ပိုကျော်လွန်သွားသဖြင့် loss က အဆမတန် ကြီးသွားသည်။
+Step against the gradient: `w -= lr * grad`. ⇒ Gradient ၏ ဆန့်ကျင်ဘက်သို့ လှမ်းပါ: `w -= lr * grad`။
+The learning rate is the most important setting. ⇒ Learning rate သည် အရေးကြီးဆုံး setting ဖြစ်သည်။
+Mini-batches make each step cheap. ⇒ Mini-batch များက အဆင့်တစ်ခုစီကို သက်သာစေသည်။
+Watch the loss curve to tune training. ⇒ Training ကို ချိန်ညှိရန် loss curve ကို စောင့်ကြည့်ပါ။
+A learning rate so large that the loss explodes. ⇒ Loss အဆမတန် ကြီးသွားအောင် ကြီးလွန်းသော learning rate။
+Forgetting to scale features, which makes the loss surface stretched and slow to descend. ⇒ Feature များကို scale လုပ်ရန် မေ့ခြင်း၊ ၎င်းက loss မျက်နှာပြင်ကို ရှည်မျောစေပြီး ဆင်းရ နှေးစေသည်။
+Stopping after a fixed number of steps without checking the loss has settled. ⇒ Loss တည်ငြိမ်ပြီလား မစစ်ဘဲ သတ်မှတ်ထားသော အဆင့်အရေအတွက်ပြီးလျှင် ရပ်ခြင်း။
+What happens if the learning rate is far too large? ⇒ Learning rate အလွန်ကြီးလွန်းလျှင် ဘာဖြစ်သလဲ။
+Training is slow but safe ⇒ Training နှေးသော်လည်း လုံခြုံသည်
+The loss can bounce or explode ⇒ Loss ခုန်နေနိုင်သည် သို့မဟုတ် အဆမတန် ကြီးသွားနိုင်သည်
+The model gets more accurate ⇒ Model ပိုတိကျလာသည်
+Big steps jump over the minimum and can move further away each time. ⇒ ခြေလှမ်းကြီးများက အနိမ့်ဆုံးအမှတ်ကို ကျော်သွားပြီး အကြိမ်တိုင်း ပိုဝေးသွားနိုင်သည်။
+
+// == math/4
+Models rarely know for sure, so they output probabilities: 90% cat, 10% dog. Probability gives you the language to reason about that uncertainty. ⇒ Model များသည် သေချာပေါက် သိခဲသဖြင့် ဖြစ်နိုင်ခြေများကို ထုတ်ပေးသည်: ကြောင် 90%၊ ခွေး 10%။ Probability က ထိုမသေချာမှုကို စဉ်းစားရန် ဘာသာစကားကို ပေးသည်။
+A distribution describes how likely each outcome is. The normal (bell curve) distribution appears everywhere, from measurement noise to the starting weights of networks. ⇒ Distribution က ရလဒ်တစ်ခုစီ ဘယ်လောက် ဖြစ်နိုင်သည်ကို ဖော်ပြသည်။ Normal (ခေါင်းလောင်းပုံ) distribution သည် တိုင်းတာမှု noise မှ network များ၏ အစ weight များအထိ နေရာတိုင်းတွင် ပေါ်သည်။
+Bayes' rule updates a belief with new evidence. It explains why a very accurate test for a rare disease still gives many false alarms. ⇒ Bayes' rule က ယုံကြည်မှုတစ်ခုကို အထောက်အထားအသစ်ဖြင့် ပြင်ဆင်သည်။ ရှားပါးရောဂါအတွက် အလွန်တိကျသော စစ်ဆေးမှုက ဘာကြောင့် မှားယွင်းသော သတိပေးချက်များစွာ ပေးနေသေးသည်ကို ၎င်းက ရှင်းပြသည်။
+A probability distribution says how likely each outcome is. Discrete ones list probabilities that add up to 1, like a fair die; continuous ones, like the normal (bell) curve, describe densities. The expectation is the long-run average outcome. ⇒ Probability distribution က ရလဒ်တစ်ခုစီ ဘယ်လောက် ဖြစ်နိုင်သည်ကို ပြောသည်။ Discrete distribution များက မျှတသော အန်စာတုံးကဲ့သို့ ပေါင်းလဒ် 1 ရသော ဖြစ်နိုင်ခြေများကို ဖော်ပြသည်; normal (ခေါင်းလောင်းပုံ) မျဉ်းကွေးကဲ့သို့ continuous distribution များက density များကို ဖော်ပြသည်။ Expectation သည် ရေရှည် ပျမ်းမျှရလဒ် ဖြစ်သည်။
+Bayes' rule updates a belief with evidence: P(A | B) = P(B | A) · P(A) / P(B). It explains why a positive test for a rare disease often still means you are probably healthy: the prior P(A) is small. ⇒ Bayes' rule က ယုံကြည်မှုကို အထောက်အထားဖြင့် ပြင်ဆင်သည်: P(A | B) = P(B | A) · P(A) / P(B)။ ရှားပါးရောဂါအတွက် positive ထွက်သော်လည်း သင် ကျန်းမာနေနိုင်ခြေ များနေသေးသည့် အကြောင်းရင်းကို ၎င်းက ရှင်းပြသည်: prior P(A) သည် သေးသည်။
+Classifiers output probabilities, and their loss functions come from probability: cross-entropy is the negative log-probability of the right answer. Language models are probability distributions over the next token. ⇒ Classifier များက ဖြစ်နိုင်ခြေများကို ထုတ်ပေးပြီး ၎င်းတို့၏ loss function များသည် probability မှ လာသည်: cross-entropy သည် မှန်ကန်သော အဖြေ၏ အနုတ် log-probability ဖြစ်သည်။ Language model များသည် နောက် token အပေါ် probability distribution များ ဖြစ်သည်။
+Simulating with random numbers is a practical way to check your reasoning: generate many samples and count. ⇒ ကျပန်းဂဏန်းများဖြင့် simulation လုပ်ခြင်းသည် သင့်စဉ်းစားပုံကို စစ်ရန် လက်တွေ့ကျသောနည်း ဖြစ်သည်: နမူနာများစွာ ထုတ်ပြီး ရေတွက်ပါ။
+Probabilities of all outcomes add up to 1. ⇒ ရလဒ်အားလုံး၏ ဖြစ်နိုင်ခြေများကို ပေါင်းလျှင် 1 ရသည်။
+Expectation is the long-run average. ⇒ Expectation သည် ရေရှည် ပျမ်းမျှ ဖြစ်သည်။
+Bayes' rule combines a prior with evidence. ⇒ Bayes' rule က prior ကို အထောက်အထားနှင့် ပေါင်းစပ်သည်။
+Model outputs and losses are built on probability. ⇒ Model output နှင့် loss များကို probability ပေါ်တွင် တည်ဆောက်ထားသည်။
+Confusing P(A | B) with P(B | A). ⇒ P(A | B) ကို P(B | A) နှင့် ရောထွေးခြင်း။
+Ignoring base rates when something is rare. ⇒ တစ်ခုခု ရှားပါးသောအခါ အခြေခံနှုန်းကို လျစ်လျူရှုခြင်း။
+Treating a classifier's score as a calibrated probability without checking. ⇒ Classifier ၏ score ကို မစစ်ဘဲ ချိန်ညှိပြီးသား ဖြစ်နိုင်ခြေအဖြစ် ယူဆခြင်း။
+A model outputs probabilities for three classes. What must they add up to? ⇒ Model တစ်ခုက class သုံးခုအတွက် ဖြစ်နိုင်ခြေများကို ထုတ်ပေးသည်။ ၎င်းတို့ကို ပေါင်းလျှင် ဘယ်လောက် ရရမည်လဲ။
+It depends on the model ⇒ Model ပေါ် မူတည်သည်
+Probabilities over all possible outcomes always sum to 1. ⇒ ဖြစ်နိုင်သော ရလဒ်အားလုံး၏ ဖြစ်နိုင်ခြေများ ပေါင်းလဒ်သည် အမြဲ 1 ဖြစ်သည်။
+
+// == math/5
+Statistics turns a sample into conclusions about the wider world. The mean and median describe the centre; the standard deviation describes the spread. ⇒ Statistics က နမူနာတစ်ခုကို ပိုကျယ်သော ကမ္ဘာအကြောင်း ကောက်ချက်များအဖြစ် ပြောင်းသည်။ Mean နှင့် median က ဗဟိုကို ဖော်ပြသည်; standard deviation က ပြန့်ကျဲမှုကို ဖော်ပြသည်။
+Any score you measure on a test set is an estimate with noise. A confidence interval shows how much it could move with a different sample. ⇒ Test set ပေါ်တွင် တိုင်းသော ရမှတ်တိုင်းသည် noise ပါသော ခန့်မှန်းချက် ဖြစ်သည်။ Confidence interval က နမူနာ မတူလျှင် ၎င်း ဘယ်လောက် ပြောင်းနိုင်သည်ကို ပြသည်။
+Watch for bias: if your training data under-represents some people or situations, the model will be worse for them, however good its average score looks. ⇒ Bias ကို သတိထားပါ: သင့် training data တွင် လူအချို့ သို့မဟုတ် အခြေအနေအချို့ နည်းလွန်းလျှင် ပျမ်းမျှရမှတ် ဘယ်လောက်ကောင်းကောင်း ၎င်းတို့အတွက် model ပိုညံ့မည်။
+Statistics reasons from a sample to the wider population. The mean and standard deviation summarise a sample; the standard error, about `std / sqrt(n)`, says how much the sample mean would vary if you collected the data again. ⇒ Statistics က နမူနာမှ ပိုကျယ်သော လူဦးရေသို့ ကောက်ချက်ဆွဲသည်။ Mean နှင့် standard deviation က နမူနာကို အနှစ်ချုပ်ပေးသည်; `std / sqrt(n)` ခန့်ရှိသော standard error က data ကို ထပ်စုလျှင် နမူနာ mean ဘယ်လောက် ပြောင်းနိုင်သည်ကို ပြောသည်။
+A hypothesis test asks whether a difference could be chance. The p-value is the probability of a result at least this extreme if there were really no difference; a small one is evidence against 'no difference'. ⇒ Hypothesis test က ခြားနားချက်တစ်ခုသည် တိုက်ဆိုင်မှု ဖြစ်နိုင်သလားဟု မေးသည်။ p-value သည် တကယ်တွင် ခြားနားချက် မရှိလျှင် အနည်းဆုံး ဤမျှ ထူးကဲသော ရလဒ် ရနိုင်ခြေ ဖြစ်သည်; သေးသော p-value သည် 'ခြားနားချက် မရှိ' ကို ဆန့်ကျင်သော အထောက်အထား ဖြစ်သည်။
+When you compare two models, give a confidence interval or repeat with several random seeds or folds; a 0.5% gain on a small test set may be noise. ⇒ Model နှစ်ခုကို နှိုင်းယှဉ်သောအခါ confidence interval ကို ဖော်ပြပါ သို့မဟုတ် random seed သို့မဟုတ် fold များစွာဖြင့် ထပ်လုပ်ပါ; test set အသေးပေါ်တွင် 0.5% ပိုကောင်းခြင်းသည် noise ဖြစ်နိုင်သည်။
+Bias in how data was collected cannot be fixed by more data of the same kind: if a dataset under-represents a group, the model will usually be worse for that group. ⇒ Data စုဆောင်းပုံတွင် ပါသော bias ကို ထိုအမျိုးအစားတူ data ထပ်ထည့်ခြင်းဖြင့် မပြင်နိုင်ပါ: dataset တွင် အုပ်စုတစ်ခု နည်းလွန်းလျှင် ထိုအုပ်စုအတွက် model များသောအားဖြင့် ပိုညံ့မည်။
+Larger samples give more precise estimates. ⇒ နမူနာ ပိုကြီးလျှင် ခန့်မှန်းချက် ပိုတိကျသည်။
+A p-value is not the probability that your idea is true. ⇒ p-value သည် သင့်စိတ်ကူး မှန်နိုင်ခြေ မဟုတ်ပါ။
+Report uncertainty, not just one score. ⇒ ရမှတ်တစ်ခုတည်းမဟုတ်ဘဲ မသေချာမှုကိုပါ ဖော်ပြပါ။
+Sampling bias carries straight into models. ⇒ နမူနာယူမှု bias သည် model များထဲသို့ တိုက်ရိုက် ပါသွားသည်။
+Testing many ideas and reporting only the one with p < 0.05. ⇒ စိတ်ကူးများစွာကို စမ်းပြီး p < 0.05 ရသည်တစ်ခုကိုသာ ဖော်ပြခြင်း။
+Declaring a winner from a single run with one random seed. ⇒ Random seed တစ်ခုဖြင့် တစ်ကြိမ်တည်း run ပြီး အနိုင်ရသူကို ကြေညာခြင်း။
+Confusing statistical significance with practical importance. ⇒ စာရင်းအင်းအရ ထင်ရှားမှုကို လက်တွေ့ အရေးပါမှုနှင့် ရောထွေးခြင်း။
+Your model scores 85% on 200 test examples. What does a 95% confidence interval tell you? ⇒ သင့် model က test ဥပမာ 200 တွင် 85% ရသည်။ 95% confidence interval က ဘာကို ပြောပြသလဲ။
+The model is right 95% of the time ⇒ Model က အကြိမ် 95% မှန်သည်
+The range the true accuracy probably lies in ⇒ တကယ့် accuracy ရှိနိုင်သော အပိုင်းအခြား
+The accuracy on training data ⇒ Training data ပေါ်က accuracy
+That the test set is too small ⇒ Test set သေးလွန်းကြောင်း
+It shows how far the score could move if you tested on a different sample. ⇒ နမူနာ မတူသည်ဖြင့် စစ်လျှင် ရမှတ် ဘယ်လောက် ပြောင်းနိုင်သည်ကို ပြသည်။
+
+// == math/lesson
+Write gradient descent yourself with NumPy to fit a straight line, so the update rule behind every neural network stops being magic. ⇒ မျဉ်းဖြောင့်တစ်ကြောင်း ကိုက်ညီအောင် gradient descent ကို NumPy ဖြင့် ကိုယ်တိုင် ရေးပါ၊ ထို့ကြောင့် neural network တိုင်း၏ နောက်ကွယ်က ပြင်ဆင်မှုစည်းမျဉ်းသည် မှော်ဆန်သည်ဟု မထင်တော့ပါ။
+pip install numpy ⇒ pip install numpy
+The loss falls quickly and then levels off, and the learned values print close to 3 and 4 (not exactly, because of the noise). ⇒ Loss က မြန်မြန် ကျပြီး တည်ငြိမ်သွားသည်၊ သင်ယူထားသော တန်ဖိုးများသည် 3 နှင့် 4 အနီး print ထွက်သည် (noise ကြောင့် အတိအကျ မဟုတ်ပါ)။
+Read the code first: it makes noisy points around the line y = 3x + 4. ⇒ Code ကို အရင်ဖတ်ပါ: ၎င်းက y = 3x + 4 မျဉ်းပတ်လည်တွင် noise ပါသော အမှတ်များ ပြုလုပ်သည်။
+Run it and watch the loss shrink every 400 steps. ⇒ Run ပြီး အဆင့် 400 တိုင်း loss ကျသည်ကို ကြည့်ပါ။
+Check that the learned w and b end up close to 3 and 4. ⇒ သင်ယူထားသော w နှင့် b သည် 3 နှင့် 4 အနီး ရောက်ကြောင်း စစ်ပါ။
+Change lr to 0.05 and run again. What happens to the loss, and why? ⇒ lr ကို 0.05 ပြောင်းပြီး ထပ် run ပါ။ Loss ဘာဖြစ်သလဲ၊ ဘာကြောင့်လဲ။
+The data comes from y = 3x + 4 plus noise, so you know the right answer in advance and can check the result. ⇒ Data သည် y = 3x + 4 နှင့် noise မှ လာသဖြင့် အဖြေမှန်ကို ကြိုသိပြီး ရလဒ်ကို စစ်နိုင်သည်။
+Each step predicts with the current `w` and `b`, measures the mean squared error, and computes its gradient with the formulas from the derivatives topic. ⇒ အဆင့်တစ်ခုစီက လက်ရှိ `w` နှင့် `b` ဖြင့် ခန့်မှန်းသည်၊ mean squared error ကို တိုင်းသည်၊ derivative ခေါင်းစဉ်ထဲက ဖော်မြူလာများဖြင့် gradient ကို တွက်သည်။
+The update `w -= lr * dw` moves each parameter a small step downhill. After enough steps they settle near 3 and 4. ⇒ ပြင်ဆင်မှု `w -= lr * dw` က parameter တစ်ခုစီကို အောက်သို့ ခြေလှမ်းငယ်တစ်လှမ်း ရွှေ့သည်။ အဆင့် လုံလောက်လျှင် 3 နှင့် 4 အနီးတွင် တည်ငြိမ်သည်။
+The loss grows or prints `nan` after you edit the code: lower the learning rate back to 0.01. ⇒ Code ပြင်ပြီးနောက် loss ကြီးလာသည် သို့မဟုတ် `nan` print ထွက်သည်: learning rate ကို 0.01 သို့ ပြန်လျှော့ပါ။
+The values barely change: raise the number of steps or the learning rate. ⇒ တန်ဖိုးများ မပြောင်းသလောက် ဖြစ်သည်: အဆင့်အရေအတွက် သို့မဟုတ် learning rate ကို တိုးပါ။
+With `lr = 0.05` the loss grows to huge numbers: the steps overshoot the minimum and bounce further out each time. This is the point of the last step in the lesson. ⇒ `lr = 0.05` ဆိုလျှင် loss က အလွန်ကြီးသော ဂဏန်းများအထိ ကြီးသွားသည်: ခြေလှမ်းများက အနိမ့်ဆုံးအမှတ်ကို ကျော်ပြီး အကြိမ်တိုင်း ပိုဝေးဝေး ခုန်ထွက်သည်။ ၎င်းသည် သင်ခန်းစာ၏ နောက်ဆုံးအဆင့်က ပြလိုသည့်အချက် ဖြစ်သည်။
+Plot the loss for every step with matplotlib. ⇒ အဆင့်တိုင်း၏ loss ကို matplotlib ဖြင့် plot ဆွဲပါ။
+Compare your answer with np.polyfit(X, y, 1). ⇒ သင့်အဖြေကို np.polyfit(X, y, 1) နှင့် နှိုင်းယှဉ်ပါ။
+Add a second feature and write the update with matrix maths (X @ w). ⇒ ဒုတိယ feature တစ်ခု ထည့်ပြီး ပြင်ဆင်မှုကို matrix သင်္ချာ (X @ w) ဖြင့် ရေးပါ။
+
+// == ml
+Classical ML ⇒ Classical ML
+scikit-learn ⇒ scikit-learn
+Machine Learning Specialization ⇒ Machine Learning Specialization
+Andrew Ng, free to audit ⇒ Andrew Ng၊ အခမဲ့ လေ့လာနိုင်သည်
+scikit-learn user guide ⇒ scikit-learn user guide
+Clear docs with examples ⇒ ဥပမာများပါ ရှင်းလင်းသော လမ်းညွှန်စာများ
+Kaggle competitions ⇒ Kaggle competitions
+Practise on real data ⇒ တကယ့် data ဖြင့် လေ့ကျင့်ရန်
+
+// == ml/0
+In supervised learning you give the model examples with the right answer (labels), and it learns to predict the answer for new examples. ⇒ Supervised learning တွင် model ကို အဖြေမှန် (label) ပါသော ဥပမာများ ပေးပြီး ၎င်းက ဥပမာအသစ်များအတွက် အဖြေကို ခန့်မှန်းရန် သင်ယူသည်။
+Regression predicts a number, such as a price. Classification predicts a category, such as spam or not spam. Linear and logistic regression are the simplest models for each, and good baselines. ⇒ Regression က ဈေးနှုန်းကဲ့သို့ ဂဏန်းကို ခန့်မှန်းသည်။ Classification က spam ဟုတ်မဟုတ်ကဲ့သို့ အမျိုးအစားကို ခန့်မှန်းသည်။ Linear နှင့် logistic regression တို့သည် တစ်ခုစီအတွက် အရိုးရှင်းဆုံး model များဖြစ်ပြီး ကောင်းသော baseline များ ဖြစ်သည်။
+In scikit-learn every model works the same way: create it, call `fit(X, y)` on training data, then `predict(X)` on new data. ⇒ scikit-learn တွင် model တိုင်း တူညီစွာ အလုပ်လုပ်သည်: ဖန်တီးပါ၊ training data ပေါ်တွင် `fit(X, y)` ကို ခေါ်ပါ၊ ထို့နောက် data အသစ်ပေါ်တွင် `predict(X)` ကို ခေါ်ပါ။
+Supervised learning learns from examples that have the right answer attached. Regression predicts a number (a house price); classification predicts a category (spam or not spam). ⇒ Supervised learning က အဖြေမှန် တွဲပါသော ဥပမာများမှ သင်ယူသည်။ Regression က ဂဏန်း (အိမ်ဈေး) ကို ခန့်မှန်းသည်; classification က အမျိုးအစား (spam ဟုတ်မဟုတ်) ကို ခန့်မှန်းသည်။
+Linear regression fits a weighted sum of the features. Logistic regression passes that sum through a sigmoid to get a probability between 0 and 1. k-nearest neighbours stores the training set and predicts from the k most similar examples. ⇒ Linear regression က feature များ၏ weight ပါ ပေါင်းလဒ်ကို ကိုက်ညီအောင် လုပ်သည်။ Logistic regression က ထိုပေါင်းလဒ်ကို sigmoid ဖြတ်စေပြီး 0 နှင့် 1 ကြား ဖြစ်နိုင်ခြေကို ရယူသည်။ k-nearest neighbours က training set ကို သိမ်းထားပြီး အဆင်တူဆုံး ဥပမာ k ခုမှ ခန့်မှန်းသည်။
+Every scikit-learn model has the same two methods: `fit(X, y)` to learn and `predict(X)` to use it, so you can swap models with one line. ⇒ scikit-learn model တိုင်းတွင် တူညီသော method နှစ်ခု ရှိသည်: သင်ယူရန် `fit(X, y)` နှင့် သုံးရန် `predict(X)`၊ ထို့ကြောင့် model များကို စာကြောင်းတစ်ကြောင်းဖြင့် လဲနိုင်သည်။
+Always start with a simple baseline, such as logistic regression or even predicting the most common class. It tells you whether a complex model is actually helping. ⇒ Logistic regression သို့မဟုတ် အများဆုံးတွေ့ရသော class ကို ခန့်မှန်းခြင်းကဲ့သို့ ရိုးရှင်းသော baseline ဖြင့် အမြဲ စပါ။ ရှုပ်ထွေးသော model က တကယ် အထောက်အကူဖြစ်မဖြစ်ကို ၎င်းက ပြောပြသည်။
+Regression predicts numbers; classification predicts categories. ⇒ Regression က ဂဏန်းများကို ခန့်မှန်းသည်; classification က အမျိုးအစားများကို ခန့်မှန်းသည်။
+Logistic regression outputs a probability. ⇒ Logistic regression က ဖြစ်နိုင်ခြေကို ထုတ်ပေးသည်။
+k-NN needs scaled features because it measures distances. ⇒ k-NN က အကွာအဝေးများကို တိုင်းသဖြင့် scale လုပ်ထားသော feature များ လိုသည်။
+Start with a simple baseline. ⇒ ရိုးရှင်းသော baseline ဖြင့် စပါ။
+Using linear regression for a yes/no target. ⇒ ဟုတ်/မဟုတ် target အတွက် linear regression သုံးခြင်း။
+Running k-NN on unscaled features, so one large-valued feature dominates the distance. ⇒ Scale မလုပ်ထားသော feature များပေါ်တွင် k-NN run ခြင်း၊ ထို့ကြောင့် တန်ဖိုးကြီးသော feature တစ်ခုက အကွာအဝေးကို လွှမ်းမိုးသည်။
+Judging a model on the data it was trained on. ⇒ Model ကို ၎င်း train လုပ်ခဲ့သော data ပေါ်တွင် အကဲဖြတ်ခြင်း။
+Predicting tomorrow's temperature in degrees is… ⇒ မနက်ဖြန်၏ အပူချိန်ကို ဒီဂရီဖြင့် ခန့်မှန်းခြင်းသည်…
+Not machine learning ⇒ Machine learning မဟုတ်ပါ
+The answer is a number, so it is regression. ⇒ အဖြေသည် ဂဏန်းဖြစ်သဖြင့် regression ဖြစ်သည်။
+
+// == ml/1
+A decision tree asks a series of yes/no questions about the features, like a flowchart, and is easy to explain. ⇒ Decision tree က flowchart ကဲ့သို့ feature များအကြောင်း ဟုတ်/မဟုတ် မေးခွန်းများ ဆက်တိုက်မေးပြီး ရှင်းပြရ လွယ်သည်။
+One deep tree memorises its training data. Ensembles fix this: a random forest averages many trees trained on random samples, and gradient boosting adds trees one by one, each fixing the last one's mistakes. ⇒ နက်သော tree တစ်ခုတည်းက ၎င်း၏ training data ကို အလွတ်ကျက်သည်။ Ensemble များက ၎င်းကို ဖြေရှင်းသည်: random forest က ကျပန်းနမူနာများဖြင့် train လုပ်ထားသော tree များစွာကို ပျမ်းမျှယူပြီး gradient boosting က tree များကို တစ်ခုချင်း ထည့်ကာ တစ်ခုစီက ယခင်တစ်ခု၏ အမှားများကို ပြင်သည်။
+For tables of data, gradient-boosted trees (XGBoost, LightGBM) are often the strongest models, stronger than neural networks. ⇒ ဇယား data အတွက် gradient-boosted tree များ (XGBoost, LightGBM) သည် မကြာခဏ အားအကောင်းဆုံး model များဖြစ်ပြီး neural network များထက် ပိုကောင်းတတ်သည်။
+A tree splits the data on the feature and threshold that best separate the classes, for example `petal length < 2.5`, then repeats inside each branch. Each leaf predicts the most common class of its training examples. ⇒ Tree က class များကို အကောင်းဆုံး ခွဲသော feature နှင့် အကန့်အသတ်ဖြင့် data ကို ခွဲသည်၊ ဥပမာ `petal length < 2.5`၊ ထို့နောက် အကိုင်းတစ်ခုစီအတွင်း ထပ်လုပ်သည်။ Leaf တစ်ခုစီက ၎င်း၏ training ဥပမာများတွင် အများဆုံးတွေ့ရသော class ကို ခန့်မှန်းသည်။
+A random forest trains each tree on a random sample of rows and considers a random subset of features at each split, then averages the votes. Gradient boosting builds shallow trees in sequence, each one fitted to the errors of the trees before it. ⇒ Random forest က tree တစ်ခုစီကို row များ၏ ကျပန်းနမူနာဖြင့် train လုပ်ပြီး ခွဲတိုင်း feature များ၏ ကျပန်းအစုခွဲကို စဉ်းစားသည်၊ ထို့နောက် မဲများကို ပျမ်းမျှယူသည်။ Gradient boosting က တိမ်သော tree များကို အစဉ်လိုက် တည်ဆောက်ပြီး တစ်ခုစီကို ၎င်းရှေ့က tree များ၏ အမှားများနှင့် ကိုက်ညီအောင် လုပ်သည်။
+Trees need no feature scaling and handle mixed feature types well. Random forests work well with default settings; gradient boosting is often more accurate but needs tuning of the learning rate, number of trees and depth. ⇒ Tree များတွင် feature scaling မလိုဘဲ feature အမျိုးအစားအရောများကို ကောင်းစွာ ကိုင်တွယ်သည်။ Random forest များက default setting ဖြင့် ကောင်းစွာ အလုပ်လုပ်သည်; gradient boosting က မကြာခဏ ပိုတိကျသော်လည်း learning rate၊ tree အရေအတွက်နှင့် အနက်ကို ချိန်ညှိရန် လိုသည်။
+`feature_importances_` gives a rough ranking of which features the trees used most, a useful first look at what drives predictions. ⇒ `feature_importances_` က tree များ အများဆုံးသုံးသော feature များ၏ အကြမ်းဖျင်း အဆင့်ကို ပေးသည်၊ ခန့်မှန်းချက်များကို ဘာက မောင်းနှင်သည်ကို ပထမဆုံး ကြည့်ရန် အသုံးဝင်သည်။
+Trees split data with simple yes/no questions. ⇒ Tree များက data ကို ရိုးရှင်းသော ဟုတ်/မဟုတ် မေးခွန်းများဖြင့် ခွဲသည်။
+Forests average many varied trees to reduce overfitting. ⇒ Forest များက overfitting ကို လျှော့ရန် မတူညီသော tree များစွာကို ပျမ်းမျှယူသည်။
+Boosting adds trees that fix earlier mistakes. ⇒ Boosting က ယခင်အမှားများကို ပြင်သော tree များကို ထည့်သည်။
+Tree models need no feature scaling. ⇒ Tree model များတွင် feature scaling မလိုပါ။
+Letting a single tree grow without a depth limit, so it memorises the training data. ⇒ Tree တစ်ခုတည်းကို အနက်ကန့်သတ်ချက် မရှိဘဲ ကြီးထွားစေခြင်း၊ ထို့ကြောင့် training data ကို အလွတ်ကျက်သည်။
+Treating feature importance as proof of cause and effect. ⇒ Feature importance ကို အကြောင်းနှင့်အကျိုး၏ သက်သေအဖြစ် ယူဆခြင်း။
+Using too high a learning rate in gradient boosting. ⇒ Gradient boosting တွင် learning rate မြင့်လွန်းစွာ သုံးခြင်း။
+How does a random forest make its prediction? ⇒ Random forest က ၎င်း၏ ခန့်မှန်းချက်ကို ဘယ်လို လုပ်သလဲ။
+It uses the single best tree ⇒ အကောင်းဆုံး tree တစ်ခုတည်းကို သုံးသည်
+It combines the votes of many trees ⇒ Tree များစွာ၏ မဲများကို ပေါင်းစပ်သည်
+It draws a straight line ⇒ မျဉ်းဖြောင့်တစ်ကြောင်း ဆွဲသည်
+It asks the user ⇒ အသုံးပြုသူကို မေးသည်
+Averaging many different trees cancels out their individual mistakes. ⇒ မတူညီသော tree များစွာကို ပျမ်းမျှယူခြင်းက ၎င်းတို့၏ တစ်ခုချင်းအမှားများကို ချေဖျက်ပေးသည်။
+
+// == ml/2
+k-means, PCA, clustering ⇒ k-means, PCA, clustering
+Unsupervised learning finds structure in data without labels, such as groups of similar customers. ⇒ Unsupervised learning က label မပါသော data ထဲတွင် ဖွဲ့စည်းပုံကို ရှာသည်၊ ဥပမာ အလားတူ ဖောက်သည်အုပ်စုများ။
+k-means picks k centres and assigns each point to the nearest one, moving the centres until they settle. You choose k; try several and compare. ⇒ k-means က ဗဟို k ခု ရွေးပြီး အမှတ်တစ်ခုစီကို အနီးဆုံးဗဟိုသို့ သတ်မှတ်သည်၊ ဗဟိုများ တည်ငြိမ်သည်အထိ ရွှေ့သည်။ k ကို သင်ရွေးသည်; အများအပြား စမ်းပြီး နှိုင်းယှဉ်ပါ။
+PCA squeezes many features into a few while keeping as much variation as possible, which helps you plot and understand data. ⇒ PCA က ကွဲပြားမှုကို တတ်နိုင်သမျှ ထိန်းထားရင်း feature များစွာကို အနည်းငယ်သို့ ချုံ့သဖြင့် data ကို plot ဆွဲရန်နှင့် နားလည်ရန် ကူညီသည်။
+Unsupervised learning finds structure in data without labels. k-means places k centres, assigns each point to its nearest centre, moves each centre to the mean of its points, and repeats until nothing changes. ⇒ Unsupervised learning က label မပါသော data ထဲတွင် ဖွဲ့စည်းပုံကို ရှာသည်။ k-means က ဗဟို k ခု ချထားသည်၊ အမှတ်တစ်ခုစီကို ၎င်း၏ အနီးဆုံးဗဟိုသို့ သတ်မှတ်သည်၊ ဗဟိုတစ်ခုစီကို ၎င်း၏ အမှတ်များ၏ ပျမ်းမျှသို့ ရွှေ့သည်၊ ဘာမှ မပြောင်းတော့သည်အထိ ထပ်လုပ်သည်။
+PCA, from the math stage, reduces many features to a few directions that keep most of the variation, which helps with plotting and can speed up other models. ⇒ သင်္ချာအဆင့်မှ PCA က feature များစွာကို ကွဲပြားမှုအများစုကို ထိန်းထားသော ဦးတည်ရာ အနည်းငယ်သို့ လျှော့ပေးသဖြင့် plot ဆွဲရာတွင် ကူညီပြီး အခြား model များကိုလည်း မြန်စေနိုင်သည်။
+Clustering is used for customer segments, grouping documents and finding unusual points. You have to choose k: try several values and compare the inertia (the 'elbow') or the silhouette score. ⇒ Clustering ကို ဖောက်သည်အုပ်စုခွဲခြင်း၊ စာရွက်စာတမ်းများ စုစည်းခြင်းနှင့် ထူးခြားသောအမှတ်များ ရှာခြင်းတွင် သုံးသည်။ k ကို သင်ရွေးရမည်: တန်ဖိုးအများအပြား စမ်းပြီး inertia ('တံတောင်ဆစ်') သို့မဟုတ် silhouette score ကို နှိုင်းယှဉ်ပါ။
+Scale features first, and look at real examples from each cluster to decide whether the groups mean something. ⇒ Feature များကို အရင် scale လုပ်ပြီး အုပ်စုများ အဓိပ္ပာယ်ရှိမရှိ ဆုံးဖြတ်ရန် cluster တစ်ခုစီမှ တကယ့်ဥပမာများကို ကြည့်ပါ။
+No labels: the algorithm finds the groups. ⇒ Label မရှိပါ: algorithm က အုပ်စုများကို ရှာသည်။
+k-means alternates between assigning points and moving centres. ⇒ k-means က အမှတ်များ သတ်မှတ်ခြင်းနှင့် ဗဟိုများ ရွှေ့ခြင်းကို တစ်လှည့်စီ လုပ်သည်။
+You choose k; try several values. ⇒ k ကို သင်ရွေးသည်; တန်ဖိုးအများအပြား စမ်းပါ။
+Inspect clusters by eye before trusting them. ⇒ Cluster များကို မယုံကြည်မီ မျက်စိဖြင့် စစ်ဆေးပါ။
+Forgetting to scale features before k-means. ⇒ k-means မတိုင်မီ feature များကို scale လုပ်ရန် မေ့ခြင်း။
+Assuming clusters are real categories just because the algorithm found them. ⇒ Algorithm က ရှာတွေ့ရုံဖြင့် cluster များသည် တကယ့်အမျိုးအစားများဟု ယူဆခြင်း။
+Using k-means on long, curved or very uneven groups, which it handles poorly. ⇒ ရှည်သော၊ ကွေးသော သို့မဟုတ် အလွန်မညီသော အုပ်စုများပေါ်တွင် k-means သုံးခြင်း၊ ၎င်းက ဤအုပ်စုများကို ကောင်းစွာ မကိုင်တွယ်နိုင်ပါ။
+What does k-means need you to choose? ⇒ k-means အတွက် သင် ဘာကို ရွေးပေးရသလဲ။
+The labels ⇒ Label များ
+The number of clusters ⇒ Cluster အရေအတွက်
+The test set ⇒ Test set
+k is the number of clusters, and you set it. ⇒ k သည် cluster အရေအတွက်ဖြစ်ပြီး သင် သတ်မှတ်ရသည်။
+
+// == ml/3
+Never judge a model on the data it trained on. Hold back a test set, or use cross-validation, which trains and tests on several different splits and averages the scores. ⇒ Model ကို ၎င်း train လုပ်ခဲ့သော data ပေါ်တွင် ဘယ်တော့မှ အကဲမဖြတ်ပါနှင့်။ Test set တစ်ခု ဖယ်ထားပါ သို့မဟုတ် cross-validation သုံးပါ၊ ၎င်းက မတူညီသော ခွဲခြမ်းမှုများစွာပေါ်တွင် train နှင့် test လုပ်ပြီး ရမှတ်များကို ပျမ်းမျှယူသည်။
+Accuracy can mislead. If 99% of emails are not spam, a model that always says 'not spam' is 99% accurate and useless. ⇒ Accuracy က လွဲမှားစေနိုင်သည်။ Email ၏ 99% သည် spam မဟုတ်လျှင် အမြဲ 'spam မဟုတ်' ဟု ပြောသော model သည် 99% တိကျသော်လည်း အသုံးမဝင်ပါ။
+Precision asks: of the items flagged, how many were right? Recall asks: of the real cases, how many did we catch? A confusion matrix shows all four counts. ⇒ Precision က မေးသည်: သတ်မှတ်ထားသည်များထဲတွင် ဘယ်နှစ်ခု မှန်သလဲ။ Recall က မေးသည်: တကယ့်ဖြစ်ရပ်များထဲတွင် ဘယ်နှစ်ခု ဖမ်းမိသလဲ။ Confusion matrix က အရေအတွက်လေးခုလုံးကို ပြသည်။
+Hold back a test set that the model never sees while you build it, and use it once at the end. While choosing models and settings, use cross-validation: split the training data into k folds, train on k − 1 and score on the remaining fold, k times. ⇒ တည်ဆောက်နေစဉ် model ဘယ်တော့မှ မမြင်ရသော test set တစ်ခု ဖယ်ထားပြီး အဆုံးတွင် တစ်ကြိမ်သာ သုံးပါ။ Model နှင့် setting များ ရွေးနေစဉ် cross-validation သုံးပါ: training data ကို fold k ခု ခွဲပါ၊ k − 1 ခုပေါ်တွင် train လုပ်ပြီး ကျန် fold ပေါ်တွင် အမှတ်ပေးပါ၊ k ကြိမ် လုပ်ပါ။
+Accuracy can mislead when classes are unbalanced. Precision is the share of predicted positives that are correct; recall is the share of real positives that were found. F1 combines the two. ⇒ Class များ မမျှတသောအခါ accuracy က လွဲမှားစေနိုင်သည်။ Precision သည် positive ဟု ခန့်မှန်းသည်များထဲတွင် မှန်သည့်အချိုး ဖြစ်သည်; recall သည် တကယ့် positive များထဲတွင် တွေ့သည့်အချိုး ဖြစ်သည်။ F1 က နှစ်ခုကို ပေါင်းစပ်သည်။
+Choose the metric from the cost of mistakes. Missing a cancer case is worse than a false alarm, so recall matters more there; a spam filter that hides real email is worse than letting spam through, so precision matters more there. ⇒ Metric ကို အမှားများ၏ ဆုံးရှုံးမှုအလိုက် ရွေးပါ။ ကင်ဆာဖြစ်ရပ်တစ်ခု လွတ်သွားခြင်းသည် မှားယွင်းသော သတိပေးချက်ထက် ပိုဆိုးသဖြင့် ထိုနေရာတွင် recall ပိုအရေးကြီးသည်; တကယ့် email ကို ဖျောက်သော spam filter သည် spam ကို လွတ်ပေးခြင်းထက် ပိုဆိုးသဖြင့် ထိုနေရာတွင် precision ပိုအရေးကြီးသည်။
+A confusion matrix shows every kind of right and wrong prediction at once and is the best place to start. ⇒ Confusion matrix က မှန်သော၊ မှားသော ခန့်မှန်းချက်အမျိုးအစားအားလုံးကို တစ်ပြိုင်နက် ပြပြီး စရန် အကောင်းဆုံးနေရာ ဖြစ်သည်။
+Accuracy is 85%, yet the model caught only half of the real cases: recall is 0.5. ⇒ Accuracy သည် 85% ဖြစ်သော်လည်း model က တကယ့်ဖြစ်ရပ်များ၏ တစ်ဝက်ကိုသာ ဖမ်းမိသည်: recall သည် 0.5 ဖြစ်သည်။
+Keep a test set aside until the very end. ⇒ Test set တစ်ခုကို နောက်ဆုံးအထိ ဖယ်ထားပါ။
+Use cross-validation to compare models. ⇒ Model များကို နှိုင်းယှဉ်ရန် cross-validation သုံးပါ။
+Precision: how many alarms are real. Recall: how many real cases you caught. ⇒ Precision: သတိပေးချက် ဘယ်နှစ်ခု တကယ်မှန်သလဲ။ Recall: တကယ့်ဖြစ်ရပ် ဘယ်နှစ်ခု ဖမ်းမိသလဲ။
+Pick the metric from the cost of each mistake. ⇒ Metric ကို အမှားတစ်ခုစီ၏ ဆုံးရှုံးမှုအလိုက် ရွေးပါ။
+Tuning settings against the test set, which makes its score too optimistic. ⇒ Setting များကို test set ဖြင့် ချိန်ညှိခြင်း၊ ၎င်းက ရမှတ်ကို အကောင်းမြင်လွန်းစေသည်။
+Reporting 99% accuracy on data where 99% of examples are one class. ⇒ ဥပမာများ၏ 99% သည် class တစ်ခုတည်းဖြစ်သော data ပေါ်တွင် accuracy 99% ဟု ဖော်ပြခြင်း။
+Splitting time-series data randomly, so the model sees the future. ⇒ Time-series data ကို ကျပန်းခွဲခြင်း၊ ထို့ကြောင့် model က အနာဂတ်ကို မြင်ရသည်။
+A fraud model catches 30 of 100 real frauds. What is its recall? ⇒ လိမ်လည်မှု model တစ်ခုက တကယ့်လိမ်လည်မှု 100 ထဲမှ 30 ကို ဖမ်းမိသည်။ ၎င်း၏ recall က ဘယ်လောက်လဲ။
+Cannot tell ⇒ မပြောနိုင်ပါ
+Recall is the share of real cases found: 30 / 100. ⇒ Recall သည် တကယ့်ဖြစ်ရပ်များထဲတွင် တွေ့သည့်အချိုး ဖြစ်သည်: 30 / 100။
+
+// == ml/4
+A model overfits when it learns the noise in its training data instead of the real pattern. It scores brilliantly in training and poorly on new data. ⇒ Model က တကယ့်ပုံစံအစား training data ထဲက noise ကို သင်ယူလျှင် overfit ဖြစ်သည်။ Training တွင် အလွန်ကောင်းသော ရမှတ်ရပြီး data အသစ်တွင် ညံ့သည်။
+Simple models underfit (high bias); very flexible ones overfit (high variance). The goal is the sweet spot in between. ⇒ ရိုးရှင်းသော model များက underfit ဖြစ်သည် (bias မြင့်); အလွန်ပျော့ပြောင်းသော model များက overfit ဖြစ်သည် (variance မြင့်)။ ရည်ရွယ်ချက်မှာ ၎င်းတို့ကြားက အသင့်တော်ဆုံးနေရာ ဖြစ်သည်။
+Regularisation adds a penalty for complexity. More data, simpler models and early stopping also reduce overfitting. ⇒ Regularisation က ရှုပ်ထွေးမှုအတွက် ဒဏ်တစ်ခု ထည့်သည်။ Data ပိုများခြင်း၊ ပိုရိုးရှင်းသော model များနှင့် early stopping ကလည်း overfitting ကို လျှော့ပေးသည်။
+A model that is too simple underfits: it is wrong on training and test data alike (high bias). A model that is too flexible overfits: it is excellent on training data and worse on new data (high variance). ⇒ ရိုးရှင်းလွန်းသော model က underfit ဖြစ်သည်: training နှင့် test data နှစ်ခုလုံးတွင် မှားသည် (bias မြင့်)။ ပျော့ပြောင်းလွန်းသော model က overfit ဖြစ်သည်: training data တွင် အလွန်ကောင်းပြီး data အသစ်တွင် ပိုညံ့သည် (variance မြင့်)။
+Regularisation adds a penalty for complexity. L2 (ridge) shrinks all weights towards zero; L1 (lasso) can set some exactly to zero. For trees, limiting depth or leaf size does the same job, and in neural networks dropout and early stopping do. ⇒ Regularisation က ရှုပ်ထွေးမှုအတွက် ဒဏ်တစ်ခု ထည့်သည်။ L2 (ridge) က weight အားလုံးကို သုညဘက်သို့ ချုံ့သည်; L1 (lasso) က အချို့ကို သုညအတိအကျ ထားနိုင်သည်။ Tree များအတွက် အနက် သို့မဟုတ် leaf အရွယ်ကို ကန့်သတ်ခြင်းက ထိုအလုပ်ကိုပင် လုပ်ပြီး neural network များတွင် dropout နှင့် early stopping က လုပ်သည်။
+Compare training and validation scores. A big gap means overfitting: add data, regularise, or simplify. Both low means underfitting: add features or use a more flexible model. ⇒ Training နှင့် validation ရမှတ်များကို နှိုင်းယှဉ်ပါ။ ကွာဟချက် ကြီးလျှင် overfitting ဖြစ်သည်: data ထည့်ပါ၊ regularise လုပ်ပါ သို့မဟုတ် ရိုးရှင်းအောင် လုပ်ပါ။ နှစ်ခုလုံး နိမ့်လျှင် underfitting ဖြစ်သည်: feature များ ထည့်ပါ သို့မဟုတ် ပိုပျော့ပြောင်းသော model ကို သုံးပါ။
+Learning curves, which plot both scores as the training set grows, show which problem you have and whether more data would help. ⇒ Learning curve များက training set ကြီးလာသည်နှင့်အမျှ ရမှတ်နှစ်ခုလုံးကို plot ဆွဲပြီး သင့်တွင် ဘယ်ပြဿနာရှိသည်နှင့် data ပိုများလျှင် အထောက်အကူဖြစ်မဖြစ်ကို ပြသည်။
+Underfitting: bad everywhere. Overfitting: good on training data only. ⇒ Underfitting: နေရာတိုင်းတွင် ညံ့သည်။ Overfitting: training data တွင်သာ ကောင်းသည်။
+A big train/validation gap signals overfitting. ⇒ Train/validation ကွာဟချက်ကြီးလျှင် overfitting ၏ လက္ခဏာ ဖြစ်သည်။
+Regularisation trades a little training fit for better generalisation. ⇒ Regularisation က training ကိုက်ညီမှုအနည်းငယ်ကို စွန့်ပြီး data အသစ်တွင် ပိုကောင်းစေသည်။
+More data is often the best cure for overfitting. ⇒ Data ပိုများခြင်းသည် overfitting အတွက် မကြာခဏ အကောင်းဆုံးဖြေရှင်းနည်း ဖြစ်သည်။
+Celebrating a near-perfect training score. ⇒ ပြီးပြည့်စုံလုနီးပါး training ရမှတ်ကို ဝမ်းသာအားရ ဖြစ်ခြင်း။
+Adding complexity when the model is already overfitting. ⇒ Model overfit ဖြစ်နေပြီးသားတွင် ရှုပ်ထွေးမှု ထပ်ထည့်ခြင်း။
+Choosing the regularisation strength without cross-validation. ⇒ Cross-validation မသုံးဘဲ regularisation အားကို ရွေးခြင်း။
+Training error is very low but test error is high. This is… ⇒ Training error အလွန်နိမ့်သော်လည်း test error မြင့်သည်။ ၎င်းသည်…
+A good model ⇒ ကောင်းသော model
+Normal for every model ⇒ Model တိုင်းအတွက် ပုံမှန်
+The model memorised the training data instead of learning the pattern. ⇒ Model က ပုံစံကို သင်ယူမည့်အစား training data ကို အလွတ်ကျက်ခဲ့သည်။
+
+// == ml/5
+Feature engineering ⇒ Feature engineering
+Models only see numbers, so you turn raw data into useful features: encode categories, scale numbers, and create new columns such as price per square metre. ⇒ Model များက ဂဏန်းများကိုသာ မြင်သဖြင့် data ကြမ်းကို အသုံးဝင်သော feature များအဖြစ် ပြောင်းရသည်: အမျိုးအစားများကို encode လုပ်ပါ၊ ဂဏန်းများကို scale လုပ်ပါ၊ တစ်စတုရန်းမီတာလျှင် ဈေးနှုန်းကဲ့သို့ column အသစ်များ ဖန်တီးပါ။
+One-hot encoding turns a category like city into separate 0/1 columns. Scaling puts numbers on a similar range so no feature dominates just because of its units. ⇒ One-hot encoding က မြို့ကဲ့သို့ အမျိုးအစားကို သီးခြား 0/1 column များအဖြစ် ပြောင်းသည်။ Scaling က ဂဏန်းများကို အလားတူ အပိုင်းအခြားတွင် ထားသဖြင့် feature တစ်ခုက ၎င်း၏ ယူနစ်ကြောင့်သာ လွှမ်းမိုးမနေပါ။
+A scikit-learn Pipeline keeps these steps together with the model, so the same steps run in training and prediction, and test data never leaks into training. ⇒ scikit-learn Pipeline က ဤအဆင့်များကို model နှင့်အတူ ထားသဖြင့် training နှင့် ခန့်မှန်းရာတွင် တူညီသော အဆင့်များ run ပြီး test data က training ထဲ ဘယ်တော့မှ မယိုစိမ့်ပါ။
+Models need numbers. Categories become numbers with one-hot encoding (one 0/1 column per category). Numbers are put on similar scales with standardisation (subtract the mean, divide by the standard deviation) or min-max scaling. ⇒ Model များက ဂဏန်းများ လိုသည်။ အမျိုးအစားများသည် one-hot encoding (အမျိုးအစားတစ်ခုလျှင် 0/1 column တစ်ခု) ဖြင့် ဂဏန်းများ ဖြစ်လာသည်။ ဂဏန်းများကို standardisation (ပျမ်းမျှကို နုတ်ပြီး standard deviation ဖြင့် စား) သို့မဟုတ် min-max scaling ဖြင့် အလားတူ အတိုင်းအတာတွင် ထားသည်။
+New features often help more than a new model: ratios (price per square metre), dates split into day of week and month, or counts per customer. ⇒ Feature အသစ်များက model အသစ်ထက် မကြာခဏ ပိုအထောက်အကူဖြစ်သည်: အချိုးများ (တစ်စတုရန်းမီတာလျှင် ဈေးနှုန်း)၊ ရက်သတ္တပတ်၏ နေ့နှင့် လအဖြစ် ခွဲထားသော ရက်စွဲများ သို့မဟုတ် ဖောက်သည်တစ်ဦးလျှင် အရေအတွက်များ။
+Put every step in a scikit-learn `Pipeline` with a `ColumnTransformer`, so the exact same transformations happen in training, in cross-validation and in production. ⇒ အဆင့်တိုင်းကို `ColumnTransformer` ပါသော scikit-learn `Pipeline` ထဲ ထည့်ပါ၊ ထို့ကြောင့် training၊ cross-validation နှင့် production တွင် တစ်ထပ်တည်းတူသော ပြောင်းလဲမှုများ ဖြစ်မည်။
+Fit scalers and encoders on the training data only. Fitting them on all the data leaks information from the test set into training. ⇒ Scaler နှင့် encoder များကို training data ပေါ်တွင်သာ fit လုပ်ပါ။ Data အားလုံးပေါ်တွင် fit လုပ်လျှင် test set မှ အချက်အလက်များ training ထဲ ယိုစိမ့်သည်။
+One-hot encode categories; scale numbers for linear and distance models. ⇒ အမျိုးအစားများကို one-hot encode လုပ်ပါ; linear နှင့် အကွာအဝေးသုံး model များအတွက် ဂဏန်းများကို scale လုပ်ပါ။
+Good features often beat a fancier model. ⇒ ကောင်းသော feature များက ပိုဆန်းသော model ကို မကြာခဏ အနိုင်ရသည်။
+Pipelines keep preprocessing and model together. ⇒ Pipeline များက ကြိုတင်ပြင်ဆင်မှုနှင့် model ကို အတူတူ ထားသည်။
+Fit preprocessing on training data only. ⇒ ကြိုတင်ပြင်ဆင်မှုကို training data ပေါ်တွင်သာ fit လုပ်ပါ။
+Scaling the whole dataset before splitting, which leaks test information. ⇒ မခွဲမီ dataset တစ်ခုလုံးကို scale လုပ်ခြင်း၊ ၎င်းက test အချက်အလက်များကို ယိုစိမ့်စေသည်။
+Encoding categories as 1, 2, 3, which tells the model they have an order. ⇒ အမျိုးအစားများကို 1, 2, 3 ဟု encode လုပ်ခြင်း၊ ၎င်းက model ကို ၎င်းတို့တွင် အစဉ်ရှိသည်ဟု ပြောသည်။
+Including a feature that is only known after the thing you are predicting. ⇒ ခန့်မှန်းနေသည့်အရာ ဖြစ်ပြီးမှသာ သိရသော feature ကို ထည့်ခြင်း။
+Why put preprocessing inside a Pipeline? ⇒ ကြိုတင်ပြင်ဆင်မှုကို Pipeline အတွင်း ဘာကြောင့် ထည့်သလဲ။
+It makes the model bigger ⇒ Model ကို ပိုကြီးစေသည်
+The same steps run in training and prediction, without leaking test data ⇒ Test data မယိုစိမ့်ဘဲ training နှင့် ခန့်မှန်းရာတွင် တူညီသော အဆင့်များ run သည်
+It removes the need for test data ⇒ Test data မလိုအောင် လုပ်ပေးသည်
+Every model requires it ⇒ Model တိုင်းက လိုအပ်သည်
+A pipeline learns scaling and encoding from training data only, then reuses them. ⇒ Pipeline က scaling နှင့် encoding ကို training data မှသာ သင်ယူပြီး ၎င်းတို့ကို ပြန်သုံးသည်။
+
+// == ml/lesson
+Train two very different classifiers on a real medical dataset, compare them fairly with cross-validation, and read a full classification report. ⇒ အလွန်ကွဲပြားသော classifier နှစ်ခုကို တကယ့် ဆေးဘက်ဆိုင်ရာ dataset ပေါ်တွင် train လုပ်ပါ၊ cross-validation ဖြင့် မျှတစွာ နှိုင်းယှဉ်ပါ၊ classification report အပြည့်အစုံကို ဖတ်ပါ။
+pip install scikit-learn ⇒ pip install scikit-learn
+Both models score around 95% or higher in cross-validation, and the report shows precision, recall and F1 for class 0 (malignant) and class 1 (benign). ⇒ Model နှစ်ခုလုံးက cross-validation တွင် 95% ခန့် သို့မဟုတ် ပိုမြင့်သော ရမှတ်ရပြီး report က class 0 (ကင်ဆာ) နှင့် class 1 (ကင်ဆာမဟုတ်) အတွက် precision, recall နှင့် F1 ကို ပြသည်။
+Run the code. It uses a built-in medical dataset of 569 tumour measurements. ⇒ Code ကို run ပါ။ ၎င်းက အကျိတ်တိုင်းတာမှု 569 ခုပါသော အသင့်ပါ ဆေးဘက်ဆိုင်ရာ dataset ကို သုံးသည်။
+Compare the two cross-validation scores: which model wins? ⇒ Cross-validation ရမှတ်နှစ်ခုကို နှိုင်းယှဉ်ပါ: ဘယ် model အနိုင်ရသလဲ။
+Read the classification report. Recall for class 0 shows how many malignant cases were caught. ⇒ Classification report ကို ဖတ်ပါ။ Class 0 ၏ recall က ကင်ဆာဖြစ်ရပ် ဘယ်လောက် ဖမ်းမိသည်ကို ပြသည်။
+Explain in one sentence why we scale features for logistic regression but not for the forest. ⇒ Logistic regression အတွက် feature များကို scale လုပ်ပြီး forest အတွက် မလုပ်သည့် အကြောင်းရင်းကို စာကြောင်းတစ်ကြောင်းဖြင့် ရှင်းပြပါ။
+`train_test_split` holds back 20% of the data as a test set. `stratify=y` keeps the same share of each class in both parts. ⇒ `train_test_split` က data ၏ 20% ကို test set အဖြစ် ဖယ်ထားသည်။ `stratify=y` က အပိုင်းနှစ်ခုလုံးတွင် class တစ်ခုစီ၏ အချိုးကို တူအောင် ထားသည်။
+The logistic model is a pipeline: `StandardScaler` first, then the classifier, so scaling is learned inside each cross-validation fold. The random forest needs no scaling. ⇒ Logistic model သည် pipeline ဖြစ်သည်: `StandardScaler` အရင်၊ ပြီးလျှင် classifier၊ ထို့ကြောင့် scaling ကို cross-validation fold တစ်ခုစီအတွင်း သင်ယူသည်။ Random forest တွင် scaling မလိုပါ။
+`cross_val_score(..., cv=5)` trains each model five times on different folds of the training data and prints the average accuracy, a fairer comparison than a single split. ⇒ `cross_val_score(..., cv=5)` က model တစ်ခုစီကို training data ၏ မတူညီသော fold များပေါ်တွင် ငါးကြိမ် train လုပ်ပြီး ပျမ်းမျှ accuracy ကို print လုပ်သည်၊ တစ်ကြိမ်တည်း ခွဲခြင်းထက် ပိုမျှတသော နှိုင်းယှဉ်မှု ဖြစ်သည်။
+Finally the logistic model is trained on all the training data and scored once on the untouched test set with `classification_report`. ⇒ နောက်ဆုံးတွင် logistic model ကို training data အားလုံးပေါ်တွင် train လုပ်ပြီး မထိရသေးသော test set ပေါ်တွင် `classification_report` ဖြင့် တစ်ကြိမ် အမှတ်ပေးသည်။
+`ConvergenceWarning` from logistic regression: the features were not scaled, or `max_iter` is too low. Keep the scaler in the pipeline. ⇒ Logistic regression မှ `ConvergenceWarning`: feature များကို scale မလုပ်ထားပါ သို့မဟုတ် `max_iter` နိမ့်လွန်းသည်။ Scaler ကို pipeline ထဲတွင် ထားပါ။
+Slightly different scores on your computer: library versions differ. Small changes in the third decimal are normal. ⇒ သင့်ကွန်ပျူတာတွင် ရမှတ် အနည်းငယ် ကွာခြင်း: library version များ မတူပါ။ တတိယ ဒသမနေရာတွင် အနည်းငယ် ပြောင်းခြင်းသည် ပုံမှန် ဖြစ်သည်။
+To see which classes get confused, add `from sklearn.metrics import confusion_matrix`. ⇒ ဘယ် class များ ရောထွေးသည်ကို ကြည့်ရန် `from sklearn.metrics import confusion_matrix` ကို ထည့်ပါ။
+Add GradientBoostingClassifier and compare it too. ⇒ GradientBoostingClassifier ကို ထည့်ပြီး ၎င်းကိုပါ နှိုင်းယှဉ်ပါ။
+Print a confusion matrix with sklearn.metrics.confusion_matrix. ⇒ sklearn.metrics.confusion_matrix ဖြင့် confusion matrix ကို print လုပ်ပါ။
+Use the forest's feature_importances_ to find the five most useful features. ⇒ အသုံးအဝင်ဆုံး feature ငါးခုကို ရှာရန် forest ၏ feature_importances_ ကို သုံးပါ။
+
+// == dl
+Practical Deep Learning for Coders ⇒ Practical Deep Learning for Coders
+fast.ai, top-down and hands-on ⇒ fast.ai၊ အပေါ်မှအောက်သို့ လက်တွေ့ကျကျ
+Neural Networks: Zero to Hero ⇒ Neural Networks: Zero to Hero
+Andrej Karpathy, build from scratch ⇒ Andrej Karpathy၊ အစမှ ကိုယ်တိုင်တည်ဆောက်ခြင်း
+Dive into Deep Learning ⇒ Dive into Deep Learning
+Free interactive book ⇒ အပြန်အလှန်သုံးနိုင်သော အခမဲ့စာအုပ်
+PyTorch tutorials ⇒ PyTorch tutorials
+Official guides ⇒ တရားဝင် လမ်းညွှန်များ
+
+// == dl/0
+A neuron takes inputs, multiplies each by a weight, adds them up with a bias, and passes the total through an activation function such as ReLU, which keeps positives and turns negatives into zero. ⇒ Neuron က input များကို ယူပြီး တစ်ခုစီကို weight ဖြင့် မြှောက်သည်၊ bias နှင့်အတူ ပေါင်းသည်၊ စုစုပေါင်းကို ReLU ကဲ့သို့ activation function ဖြတ်စေသည်၊ ReLU က အပေါင်းများကို ထားပြီး အနုတ်များကို သုည ပြောင်းသည်။
+A layer is many neurons side by side, which is just a matrix multiplication. A network stacks layers, so each one builds on the patterns found by the last. ⇒ အလွှာတစ်ခုသည် ဘေးချင်းကပ် neuron များစွာဖြစ်ပြီး ၎င်းသည် matrix မြှောက်ခြင်းတစ်ခုသာ ဖြစ်သည်။ Network က အလွှာများကို ထပ်ထားသဖြင့် တစ်ခုစီက ယခင်အလွှာ တွေ့ထားသော ပုံစံများပေါ်တွင် ဆက်တည်ဆောက်သည်။
+The final layer gives raw scores (logits). Softmax turns them into probabilities that add up to 1, and the cross-entropy loss measures how wrong they are. ⇒ နောက်ဆုံးအလွှာက score ကြမ်းများ (logits) ပေးသည်။ Softmax က ၎င်းတို့ကို ပေါင်းလျှင် 1 ရသော ဖြစ်နိုင်ခြေများအဖြစ် ပြောင်းပြီး cross-entropy loss က ၎င်းတို့ ဘယ်လောက်မှားသည်ကို တိုင်းသည်။
+A neuron computes a weighted sum of its inputs plus a bias, then applies an activation function. A layer is many neurons side by side, which is one matrix multiplication: `x @ W + b`. ⇒ Neuron က ၎င်း၏ input များ၏ weight ပါ ပေါင်းလဒ်နှင့် bias ကို တွက်ပြီး activation function ကို သုံးသည်။ အလွှာသည် ဘေးချင်းကပ် neuron များစွာဖြစ်ပြီး matrix မြှောက်ခြင်းတစ်ခု ဖြစ်သည်: `x @ W + b`။
+Activations such as ReLU (`max(0, x)`) add the bends that let stacked layers learn curved patterns; without them, many layers collapse into one linear function. The forward pass runs the input through every layer to a prediction, and the loss function scores it. ⇒ ReLU (`max(0, x)`) ကဲ့သို့ activation များက ထပ်ထားသော အလွှာများ ကွေးသောပုံစံများကို သင်ယူနိုင်စေသည့် အကွေးများကို ထည့်ပေးသည်; ၎င်းတို့မပါလျှင် အလွှာများစွာသည် linear function တစ်ခုတည်း ဖြစ်သွားသည်။ Forward pass က input ကို အလွှာတိုင်း ဖြတ်စေပြီး ခန့်မှန်းချက် ရယူသည်၊ loss function က ၎င်းကို အမှတ်ပေးသည်။
+Match the last layer and loss to the task: one output and mean squared error for regression; one output per class with cross-entropy for classification. PyTorch's `CrossEntropyLoss` expects raw scores (logits) and applies softmax itself. ⇒ နောက်ဆုံးအလွှာနှင့် loss ကို အလုပ်နှင့် ကိုက်ညီစေပါ: regression အတွက် output တစ်ခုနှင့် mean squared error; classification အတွက် class တစ်ခုလျှင် output တစ်ခုနှင့် cross-entropy။ PyTorch ၏ `CrossEntropyLoss` က score ကြမ်းများ (logits) ကို မျှော်လင့်ပြီး softmax ကို ကိုယ်တိုင် သုံးသည်။
+Start small: a network with one or two hidden layers is enough for many table and small-image problems. ⇒ သေးသေးဖြင့် စပါ: hidden အလွှာ တစ်ခု သို့မဟုတ် နှစ်ခုပါ network သည် ဇယားနှင့် ပုံသေး ပြဿနာများစွာအတွက် လုံလောက်သည်။
+A layer is a matrix multiplication plus an activation. ⇒ အလွှာသည် matrix မြှောက်ခြင်းနှင့် activation ဖြစ်သည်။
+Activations let networks learn non-linear patterns. ⇒ Activation များက network များကို မျဉ်းဖြောင့်မဟုတ်သော ပုံစံများ သင်ယူနိုင်စေသည်။
+The forward pass produces predictions; the loss scores them. ⇒ Forward pass က ခန့်မှန်းချက်များကို ထုတ်ပေးသည်; loss က ၎င်းတို့ကို အမှတ်ပေးသည်။
+Choose the output layer and loss from the task. ⇒ Output အလွှာနှင့် loss ကို အလုပ်အလိုက် ရွေးပါ။
+Applying softmax before `CrossEntropyLoss`, which applies it again. ⇒ `CrossEntropyLoss` မတိုင်မီ softmax သုံးခြင်း၊ ၎င်းက softmax ကို ထပ်သုံးသည်။
+Leaving out activations between layers. ⇒ အလွှာများကြားတွင် activation များ ချန်ထားခြင်း။
+Building a huge network before a small one works. ⇒ Network အသေး အလုပ်မလုပ်မီ အလွန်ကြီးသော network ကို တည်ဆောက်ခြင်း။
+What does ReLU do to a negative input? ⇒ ReLU က အနုတ် input ကို ဘာလုပ်သလဲ။
+Doubles it ⇒ နှစ်ဆ လုပ်သည်
+Makes it zero ⇒ သုည ဖြစ်စေသည်
+Makes it positive ⇒ အပေါင်း ဖြစ်စေသည်
+Leaves it unchanged ⇒ မပြောင်းဘဲ ထားသည်
+ReLU outputs max(0, x). ⇒ ReLU က max(0, x) ကို ထုတ်ပေးသည်။
+
+// == dl/1
+Backpropagation ⇒ Backpropagation
+Backpropagation computes how much each weight contributed to the loss. It runs the chain rule backwards through the network, from the loss to the first layer. ⇒ Backpropagation က weight တစ်ခုစီသည် loss ကို ဘယ်လောက် ဖြစ်စေခဲ့သည်ကို တွက်သည်။ ၎င်းက chain rule ကို network တစ်လျှောက် loss မှ ပထမအလွှာအထိ နောက်ပြန် run သည်။
+Each step multiplies the incoming gradient by the local derivative of that operation. Libraries like PyTorch do this automatically (autograd), but writing it once by hand makes everything else clear. ⇒ အဆင့်တစ်ခုစီက ဝင်လာသော gradient ကို ထိုလုပ်ဆောင်ချက်၏ local derivative ဖြင့် မြှောက်သည်။ PyTorch ကဲ့သို့ library များက ၎င်းကို အလိုအလျောက် လုပ်ပေးသည် (autograd)၊ သို့သော် လက်ဖြင့် တစ်ကြိမ် ရေးကြည့်လျှင် ကျန်အားလုံး ရှင်းသွားသည်။
+After backpropagation every weight has a gradient, and an optimiser such as SGD or Adam uses it to update the weight. ⇒ Backpropagation ပြီးလျှင် weight တိုင်းတွင် gradient ရှိပြီး SGD သို့မဟုတ် Adam ကဲ့သို့ optimiser က ၎င်းကို သုံးကာ weight ကို ပြင်သည်။
+During the forward pass, each operation remembers its inputs. Backpropagation starts at the loss with a gradient of 1 and walks the graph backwards, using the chain rule to pass gradients to each input, until every weight has its gradient. ⇒ Forward pass အတွင်း လုပ်ဆောင်ချက်တစ်ခုစီက ၎င်း၏ input များကို မှတ်ထားသည်။ Backpropagation က loss တွင် gradient 1 ဖြင့် စပြီး graph ကို နောက်ပြန် လျှောက်သည်၊ weight တိုင်း gradient ရသည်အထိ chain rule ဖြင့် input တစ်ခုစီသို့ gradient များ ပို့ပေးသည်။
+Gradients from different paths add up. That is why a value used twice, such as a weight shared across positions, collects gradient from both uses. ⇒ လမ်းကြောင်းအမျိုးမျိုးမှ gradient များကို ပေါင်းသည်။ ထို့ကြောင့် နေရာများစွာတွင် မျှသုံးသော weight ကဲ့သို့ နှစ်ကြိမ်သုံးသော တန်ဖိုးက အသုံးပြုမှုနှစ်ခုလုံးမှ gradient ရယူသည်။
+PyTorch does this automatically: `loss.backward()` fills `.grad` on every parameter. Gradients accumulate between calls, so you must clear them with `optimizer.zero_grad()` before each step. ⇒ PyTorch က ၎င်းကို အလိုအလျောက် လုပ်သည်: `loss.backward()` က parameter တိုင်း၏ `.grad` ကို ဖြည့်ပေးသည်။ ခေါ်ဆိုမှုများကြားတွင် gradient များ စုပုံသဖြင့် အဆင့်တိုင်းမတိုင်မီ `optimizer.zero_grad()` ဖြင့် ရှင်းရမည်။
+If training stalls, look at the gradients. Values near zero (vanishing) or huge values (exploding) explain many failures and are fixed with better activations, normalisation or gradient clipping. ⇒ Training ရပ်တန့်နေလျှင် gradient များကို ကြည့်ပါ။ သုညအနီး တန်ဖိုးများ (vanishing) သို့မဟုတ် အလွန်ကြီးသော တန်ဖိုးများ (exploding) က မအောင်မြင်မှုများစွာကို ရှင်းပြပြီး ပိုကောင်းသော activation၊ normalisation သို့မဟုတ် gradient clipping ဖြင့် ပြင်နိုင်သည်။
+Backpropagation is the chain rule run backwards through the graph. ⇒ Backpropagation သည် graph တစ်လျှောက် နောက်ပြန် run သော chain rule ဖြစ်သည်။
+Gradients from different paths add together. ⇒ လမ်းကြောင်းအမျိုးမျိုးမှ gradient များကို အတူပေါင်းသည်။
+`loss.backward()` computes gradients; `zero_grad()` clears them. ⇒ `loss.backward()` က gradient များကို တွက်သည်; `zero_grad()` က ၎င်းတို့ကို ရှင်းသည်။
+Very small or very large gradients signal training problems. ⇒ အလွန်သေးသော သို့မဟုတ် အလွန်ကြီးသော gradient များသည် training ပြဿနာများ၏ လက္ခဏာ ဖြစ်သည်။
+Forgetting `zero_grad()`, so gradients from earlier batches pile up. ⇒ `zero_grad()` ကို မေ့ခြင်း၊ ထို့ကြောင့် ယခင် batch များမှ gradient များ စုပုံသည်။
+Computing values with plain Python numbers or NumPy inside the model, which breaks the gradient chain. ⇒ Model အတွင်း သာမန် Python ဂဏန်း သို့မဟုတ် NumPy ဖြင့် တန်ဖိုးများ တွက်ခြင်း၊ ၎င်းက gradient ကွင်းဆက်ကို ဖြတ်သည်။
+Calling `backward()` twice on the same graph without `retain_graph=True`. ⇒ `retain_graph=True` မပါဘဲ graph တစ်ခုတည်းတွင် `backward()` ကို နှစ်ကြိမ် ခေါ်ခြင်း။
+Which direction does backpropagation run? ⇒ Backpropagation က ဘယ်ဘက်သို့ run သလဲ။
+From the input to the output ⇒ Input မှ output သို့
+From the loss back to the first layer ⇒ Loss မှ ပထမအလွှာသို့ နောက်ပြန်
+In a random order ⇒ ကျပန်းအစဉ်ဖြင့်
+Only through the last layer ⇒ နောက်ဆုံးအလွှာကိုသာ ဖြတ်၍
+Gradients flow backwards from the loss, layer by layer. ⇒ Gradient များသည် loss မှ အလွှာတစ်ခုချင်း နောက်ပြန် စီးဆင်းသည်။
+
+// == dl/2
+PyTorch ⇒ PyTorch
+PyTorch is the most popular deep learning library. Its tensors are like NumPy arrays that can run on a GPU and remember how they were computed, so `loss.backward()` fills in every gradient for you. ⇒ PyTorch သည် လူသုံးအများဆုံး deep learning library ဖြစ်သည်။ ၎င်း၏ tensor များသည် NumPy array များနှင့် တူပြီး GPU ပေါ်တွင် run နိုင်သည့်အပြင် ဘယ်လိုတွက်ခဲ့သည်ကို မှတ်ထားသဖြင့် `loss.backward()` က gradient အားလုံးကို သင့်အတွက် ဖြည့်ပေးသည်။
+You build models from `nn.Module` layers, and every training loop has the same five steps: forward pass, loss, zero the gradients, backward, step. ⇒ Model များကို `nn.Module` အလွှာများမှ တည်ဆောက်ပြီး training loop တိုင်းတွင် တူညီသော အဆင့်ငါးဆင့် ရှိသည်: forward pass, loss, gradient များကို သုညထားခြင်း, backward, step။
+PyTorch does not run in a web browser, so run this example on your computer or in Google Colab. ⇒ PyTorch က web browser ထဲတွင် မ run သဖြင့် ဤဥပမာကို သင့်ကွန်ပျူတာ သို့မဟုတ် Google Colab တွင် run ပါ။
+A tensor is PyTorch's array: like a NumPy array, but it can live on a GPU and track gradients. A model is a class that extends `nn.Module`, creates its layers in `__init__`, and connects them in `forward`. ⇒ Tensor သည် PyTorch ၏ array ဖြစ်သည်: NumPy array နှင့် တူသော်လည်း GPU ပေါ်တွင် ရှိနိုင်ပြီး gradient များကို ခြေရာခံနိုင်သည်။ Model သည် `nn.Module` ကို extend လုပ်သော class ဖြစ်ပြီး ၎င်း၏ အလွှာများကို `__init__` တွင် ဖန်တီးကာ `forward` တွင် ချိတ်ဆက်သည်။
+A `Dataset` returns one example at a time; a `DataLoader` groups examples into shuffled batches. The training loop is always the same five lines: forward, loss, `zero_grad`, `backward`, `step`. ⇒ `Dataset` က တစ်ကြိမ်လျှင် ဥပမာတစ်ခု return လုပ်သည်; `DataLoader` က ဥပမာများကို ရောမွှေထားသော batch များအဖြစ် စုသည်။ Training loop သည် အမြဲ တူညီသော စာကြောင်းငါးကြောင်း ဖြစ်သည်: forward, loss, `zero_grad`, `backward`, `step`။
+Call `model.train()` before training and `model.eval()` plus `torch.no_grad()` when evaluating, so dropout and batch norm behave correctly and no memory is wasted on gradients. ⇒ Train မလုပ်မီ `model.train()` ကို၊ အကဲဖြတ်ချိန်တွင် `model.eval()` နှင့် `torch.no_grad()` ကို ခေါ်ပါ၊ ထို့ကြောင့် dropout နှင့် batch norm မှန်ကန်စွာ အလုပ်လုပ်ပြီး gradient များအတွက် memory မဖြုန်းပါ။
+Move the model and each batch to the same device with `.to(device)`, where `device` is `"cuda"` on an NVIDIA GPU, `"mps"` on an Apple Silicon Mac, or `"cpu"`. ⇒ Model နှင့် batch တစ်ခုစီကို `.to(device)` ဖြင့် device တစ်ခုတည်းသို့ ရွှေ့ပါ၊ `device` သည် NVIDIA GPU တွင် `"cuda"`၊ Apple Silicon Mac တွင် `"mps"` သို့မဟုတ် `"cpu"` ဖြစ်သည်။
+Tensors are arrays that can use a GPU and track gradients. ⇒ Tensor များသည် GPU သုံးနိုင်ပြီး gradient များကို ခြေရာခံနိုင်သော array များ ဖြစ်သည်။
+Models subclass `nn.Module` and define `forward`. ⇒ Model များသည် `nn.Module` ၏ subclass ဖြစ်ပြီး `forward` ကို သတ်မှတ်သည်။
+DataLoader batches and shuffles your data. ⇒ DataLoader က သင့် data ကို batch ခွဲပြီး ရောမွှေပေးသည်။
+The training loop: forward, loss, zero_grad, backward, step. ⇒ Training loop: forward, loss, zero_grad, backward, step။
+Model on the GPU and data on the CPU (or the reverse), causing a device error. ⇒ Model က GPU ပေါ်၊ data က CPU ပေါ် ရှိခြင်း (သို့မဟုတ် ပြောင်းပြန်)၊ ၎င်းက device error ဖြစ်စေသည်။
+Forgetting `model.eval()` when measuring accuracy. ⇒ Accuracy တိုင်းသောအခါ `model.eval()` ကို မေ့ခြင်း။
+Shuffling the test loader and then comparing predictions to labels in the wrong order. ⇒ Test loader ကို ရောမွှေပြီး ခန့်မှန်းချက်များကို အစဉ်မှားသော label များနှင့် နှိုင်းယှဉ်ခြင်း။
+What does `loss.backward()` do? ⇒ `loss.backward()` က ဘာလုပ်သလဲ။
+Updates the weights ⇒ Weight များကို ပြင်သည်
+Computes the gradients ⇒ Gradient များကို တွက်သည်
+Resets the model ⇒ Model ကို မူလအတိုင်း ပြန်ထားသည်
+Loads the data ⇒ Data ကို ဖွင့်သည်
+It runs backpropagation; `opt.step()` then updates the weights. ⇒ ၎င်းက backpropagation ကို run သည်; ထို့နောက် `opt.step()` က weight များကို ပြင်သည်။
+
+// == dl/3
+CNNs ⇒ CNN များ
+Convolutional neural networks (CNNs) are built for images. A small filter (kernel) slides across the image and responds to a pattern such as an edge, wherever it appears. ⇒ Convolutional neural network (CNN) များကို ပုံများအတွက် တည်ဆောက်ထားသည်။ Filter (kernel) အသေးတစ်ခုက ပုံပေါ်တွင် ရွေ့လျားပြီး အနားကဲ့သို့ ပုံစံတစ်ခုကို ဘယ်နေရာတွင်ပေါ်ပေါ် တုံ့ပြန်သည်။
+Early layers detect edges and colours; deeper layers combine them into textures, parts and objects. Pooling shrinks the image so later layers see a wider area. ⇒ အစောပိုင်းအလွှာများက အနားများနှင့် အရောင်များကို သိရှိသည်; ပိုနက်သော အလွှာများက ၎င်းတို့ကို အသားအရေ၊ အစိတ်အပိုင်းနှင့် အရာဝတ္ထုများအဖြစ် ပေါင်းစပ်သည်။ Pooling က ပုံကို ချုံ့သဖြင့် နောက်အလွှာများက ပိုကျယ်သော ဧရိယာကို မြင်ရသည်။
+In practice you rarely train a CNN from scratch: transfer learning starts from a model trained on millions of images and fine-tunes it on yours. ⇒ လက်တွေ့တွင် CNN ကို အစမှ train လုပ်ခဲသည်: transfer learning က ပုံသန်းပေါင်းများစွာဖြင့် train လုပ်ထားသော model မှ စပြီး သင့်ပုံများဖြင့် fine-tune လုပ်သည်။
+A convolution slides a small filter, for example 3×3 pixels, across an image and computes a weighted sum at each position. Early filters learn edges and colours; deeper layers combine them into textures, parts and whole objects. ⇒ Convolution က filter အသေး (ဥပမာ 3×3 pixel) ကို ပုံပေါ်တွင် ရွှေ့ပြီး နေရာတစ်ခုစီတွင် weight ပါ ပေါင်းလဒ်ကို တွက်သည်။ အစောပိုင်း filter များက အနားများနှင့် အရောင်များကို သင်ယူသည်; ပိုနက်သော အလွှာများက ၎င်းတို့ကို အသားအရေ၊ အစိတ်အပိုင်းနှင့် အရာဝတ္ထုတစ်ခုလုံးအဖြစ် ပေါင်းစပ်သည်။
+The same filter is reused at every position, so a CNN needs far fewer weights than a fully connected network and recognises a pattern wherever it appears. Pooling layers shrink the image to summarise larger areas. ⇒ Filter တစ်ခုတည်းကို နေရာတိုင်းတွင် ပြန်သုံးသဖြင့် CNN က အပြည့်ချိတ်ဆက်ထားသော network ထက် weight အများကြီး နည်းနည်းသာ လိုပြီး ပုံစံကို ဘယ်နေရာတွင်ပေါ်ပေါ် သိသည်။ Pooling အလွှာများက ပိုကြီးသော ဧရိယာများကို အနှစ်ချုပ်ရန် ပုံကို ချုံ့သည်။
+Rather than training from scratch, use transfer learning: take a network pretrained on millions of images, such as a ResNet, replace its last layer with one for your classes, and fine-tune. A few hundred labelled images per class can be enough. ⇒ အစမှ train လုပ်မည့်အစား transfer learning ကို သုံးပါ: ResNet ကဲ့သို့ ပုံသန်းပေါင်းများစွာဖြင့် ကြိုတင် train လုပ်ထားသော network ကို ယူပါ၊ ၎င်း၏ နောက်ဆုံးအလွှာကို သင့် class များအတွက် အလွှာဖြင့် လဲပြီး fine-tune လုပ်ပါ။ Class တစ်ခုလျှင် label ပါ ပုံရာအနည်းငယ်က လုံလောက်နိုင်သည်။
+Data augmentation, such as random crops, flips and colour changes, makes the model more robust and reduces overfitting. ⇒ ကျပန်းဖြတ်ခြင်း၊ လှန်ခြင်းနှင့် အရောင်ပြောင်းခြင်းကဲ့သို့ data augmentation က model ကို ပိုခိုင်မာစေပြီး overfitting ကို လျှော့ပေးသည်။
+Convolutions reuse small filters across the whole image. ⇒ Convolution များက filter ငယ်များကို ပုံတစ်ခုလုံးတွင် ပြန်သုံးသည်။
+Layers build from edges to objects. ⇒ အလွှာများက အနားများမှ အရာဝတ္ထုများအထိ တည်ဆောက်သည်။
+Transfer learning beats training from scratch on small datasets. ⇒ Dataset အသေးများတွင် transfer learning က အစမှ train လုပ်ခြင်းထက် ပိုကောင်းသည်။
+Augmentation adds variety cheaply. ⇒ Augmentation က ကွဲပြားမှုကို စရိတ်သက်သာစွာ ထည့်ပေးသည်။
+Training a large CNN from scratch on a few hundred images. ⇒ ပုံရာအနည်းငယ်ဖြင့် CNN အကြီးကို အစမှ train လုပ်ခြင်း။
+Not applying the pretrained model's expected normalisation to inputs. ⇒ ကြိုတင် train လုပ်ထားသော model မျှော်လင့်သည့် normalisation ကို input များတွင် မသုံးခြင်း။
+Augmentations that change the label, such as flipping digits or text. ⇒ ဂဏန်း သို့မဟုတ် စာသားကို လှန်ခြင်းကဲ့သို့ label ကို ပြောင်းစေသော augmentation များ။
+Why does a CNN's filter slide across the whole image? ⇒ CNN ၏ filter က ဘာကြောင့် ပုံတစ်ခုလုံးပေါ်တွင် ရွေ့လျားသလဲ။
+To save memory ⇒ Memory ချွေတာရန်
+To find the same pattern wherever it appears ⇒ တူညီသော ပုံစံကို ဘယ်နေရာတွင်ပေါ်ပေါ် ရှာရန်
+To blur the image ⇒ ပုံကို ဝါးစေရန်
+To change its colours ⇒ ၎င်း၏ အရောင်များကို ပြောင်းရန်
+The same weights are reused at every position, so a cat ear is found anywhere. ⇒ Weight တစ်ခုတည်းကို နေရာတိုင်းတွင် ပြန်သုံးသဖြင့် ကြောင်နားရွက်ကို ဘယ်နေရာတွင်မဆို တွေ့သည်။
+
+// == dl/4
+Text, speech and prices are sequences: order matters. A recurrent neural network (RNN) reads one step at a time and carries a hidden state, a running memory of what it has seen. ⇒ စာသား၊ စကားသံနှင့် ဈေးနှုန်းများသည် sequence များ ဖြစ်သည်: အစဉ်က အရေးကြီးသည်။ Recurrent neural network (RNN) က တစ်ကြိမ်လျှင် တစ်ဆင့် ဖတ်ပြီး hidden state ကို သယ်ဆောင်သည်၊ ၎င်းသည် မြင်ခဲ့သမျှ၏ ဆက်လက်မှတ်ဉာဏ် ဖြစ်သည်။
+Plain RNNs forget long-range context because gradients shrink over many steps. LSTMs and GRUs add gates that decide what to keep and what to forget. ⇒ အဆင့်များစွာတွင် gradient များ ကျုံ့သွားသဖြင့် သာမန် RNN များက အဝေးက အကြောင်းအရာကို မေ့သည်။ LSTM နှင့် GRU များက ဘာကို ထားပြီး ဘာကို မေ့မည်ကို ဆုံးဖြတ်သော gate များ ထည့်သည်။
+Attention replaced recurrence: instead of passing memory step by step, every position looks directly at every other position, and all positions are processed in parallel. ⇒ Attention က ထပ်ခါသွားခြင်းကို အစားထိုးခဲ့သည်: မှတ်ဉာဏ်ကို တစ်ဆင့်ချင်း လက်ဆင့်ကမ်းမည့်အစား နေရာတိုင်းက အခြားနေရာအားလုံးကို တိုက်ရိုက် ကြည့်ပြီး နေရာအားလုံးကို အပြိုင် ဆောင်ရွက်သည်။
+A recurrent network (RNN) reads a sequence one step at a time and carries a hidden state forward, a running summary of what it has seen. LSTMs and GRUs add gates that decide what to keep and forget, which helps them remember over longer spans. ⇒ Recurrent network (RNN) က sequence ကို တစ်ကြိမ်လျှင် တစ်ဆင့် ဖတ်ပြီး မြင်ခဲ့သမျှ၏ အနှစ်ချုပ်ဖြစ်သော hidden state ကို ရှေ့သို့ သယ်ဆောင်သည်။ LSTM နှင့် GRU များက ဘာကို ထားပြီး ဘာကို မေ့မည်ကို ဆုံးဖြတ်သော gate များ ထည့်သဖြင့် ပိုရှည်သော အပိုင်းအခြားကို မှတ်မိစေသည်။
+Two problems remained: information from far back still fades, and each step must wait for the previous one, so training cannot be spread across a GPU's thousands of cores. ⇒ ပြဿနာနှစ်ခု ကျန်ခဲ့သည်: အဝေးက အချက်အလက်များ မှေးမှိန်သွားဆဲဖြစ်ပြီး အဆင့်တိုင်းက ယခင်အဆင့်ကို စောင့်ရသဖြင့် training ကို GPU ၏ core ထောင်ပေါင်းများစွာပေါ် မဖြန့်နိုင်ပါ။
+Attention lets every position look at every other position directly, in parallel. Transformers, built on attention, replaced RNNs for language and are spreading to audio, vision and time series. ⇒ Attention က နေရာတိုင်းကို အခြားနေရာအားလုံးအား တိုက်ရိုက်၊ အပြိုင် ကြည့်နိုင်စေသည်။ Attention ပေါ်တွင် တည်ဆောက်ထားသော transformer များက ဘာသာစကားအတွက် RNN များကို အစားထိုးခဲ့ပြီး အသံ၊ အမြင်နှင့် time series သို့ ပျံ့နှံ့နေသည်။
+RNNs and LSTMs are still useful for small, streaming or on-device problems, and they are a good way to understand why attention was such a big step. ⇒ RNN နှင့် LSTM များသည် အသေးစား၊ streaming သို့မဟုတ် စက်ပေါ်တွင် run သော ပြဿနာများအတွက် အသုံးဝင်ဆဲဖြစ်ပြီး attention က ဘာကြောင့် ကြီးမားသောခြေလှမ်းဖြစ်သည်ကို နားလည်ရန် ကောင်းသောနည်း ဖြစ်သည်။
+RNNs carry a hidden state from step to step. ⇒ RNN များက hidden state ကို တစ်ဆင့်မှ တစ်ဆင့် သယ်ဆောင်သည်။
+LSTM gates help keep information longer. ⇒ LSTM gate များက အချက်အလက်ကို ပိုကြာကြာ ထားရန် ကူညီသည်။
+Step-by-step processing is slow to train. ⇒ တစ်ဆင့်ချင်း ဆောင်ရွက်ခြင်းသည် train လုပ်ရ နှေးသည်။
+Attention connects all positions at once, in parallel. ⇒ Attention က နေရာအားလုံးကို တစ်ပြိုင်နက်၊ အပြိုင် ချိတ်ဆက်သည်။
+Expecting a plain RNN to remember things hundreds of steps back. ⇒ သာမန် RNN က အဆင့်ရာပေါင်းများစွာ နောက်က အရာများကို မှတ်မိမည်ဟု မျှော်လင့်ခြင်း။
+Mixing up batch-first and sequence-first tensor layouts (`batch_first=True`). ⇒ Batch အရင်နှင့် sequence အရင် tensor အစီအစဉ်များကို ရောထွေးခြင်း (`batch_first=True`)။
+Padding sequences without masking, so the model learns from padding. ⇒ Mask မသုံးဘဲ sequence များကို padding လုပ်ခြင်း၊ ထို့ကြောင့် model က padding မှ သင်ယူသည်။
+What does an RNN's hidden state hold? ⇒ RNN ၏ hidden state တွင် ဘာပါသလဲ။
+The final answer ⇒ နောက်ဆုံးအဖြေ
+A running memory of the sequence so far ⇒ ယခုအထိ sequence ၏ ဆက်လက်မှတ်ဉာဏ်
+The vocabulary ⇒ Vocabulary
+Each step mixes the new input into the hidden state. ⇒ အဆင့်တစ်ခုစီက input အသစ်ကို hidden state ထဲ ရောစပ်သည်။
+
+// == dl/5
+Most training problems are fixed by a few habits: start with a modest learning rate, use the Adam optimiser, normalise inputs, and watch both training and validation loss. ⇒ Training ပြဿနာအများစုကို အလေ့အထအနည်းငယ်ဖြင့် ဖြေရှင်းနိုင်သည်: အသင့်အတင့် learning rate ဖြင့် စပါ၊ Adam optimiser ကို သုံးပါ၊ input များကို normalise လုပ်ပါ၊ training နှင့် validation loss နှစ်ခုလုံးကို စောင့်ကြည့်ပါ။
+Dropout randomly switches off neurons during training so the network cannot rely on any one of them. Batch norm keeps each layer's inputs at a steady scale. Both make training more stable. ⇒ Dropout က training အတွင်း neuron များကို ကျပန်း ပိတ်သဖြင့် network က ၎င်းတို့ထဲမှ တစ်ခုတည်းကို မမှီခိုနိုင်ပါ။ Batch norm က အလွှာတစ်ခုစီ၏ input များကို တည်ငြိမ်သော အတိုင်းအတာတွင် ထားသည်။ နှစ်ခုလုံးက training ကို ပိုတည်ငြိမ်စေသည်။
+Momentum keeps part of the previous step, so the optimiser rolls through small bumps and moves faster along long, narrow valleys. ⇒ Momentum က ယခင်ခြေလှမ်း၏ တစ်စိတ်တစ်ပိုင်းကို ထားသဖြင့် optimiser က အဖုအထစ်ငယ်များကို ဖြတ်ကျော်ပြီး ရှည်လျားကျဉ်းမြောင်းသော ချိုင့်များတစ်လျှောက် ပိုမြန်မြန် ရွေ့သည်။
+Adam keeps a running average of each weight's gradients and their size, giving every weight its own step size; it is a good default. Learning-rate schedules, such as warm-up then cosine decay, start gently and lower the rate as training settles. ⇒ Adam က weight တစ်ခုစီ၏ gradient များနှင့် ၎င်းတို့၏ အရွယ်အစားကို ဆက်လက်ပျမ်းမျှယူပြီး weight တိုင်းကို ကိုယ်ပိုင် ခြေလှမ်းအရွယ် ပေးသည်; ကောင်းသော default ဖြစ်သည်။ Warm-up ပြီး cosine decay လုပ်ခြင်းကဲ့သို့ learning-rate schedule များက ညင်သာစွာ စပြီး training တည်ငြိမ်လာသည်နှင့် နှုန်းကို လျှော့သည်။
+Dropout randomly switches off neurons during training so the network cannot rely on any single one. Batch normalisation and layer normalisation keep the values flowing through the network in a steady range, which makes training faster and more stable. ⇒ Dropout က training အတွင်း neuron များကို ကျပန်း ပိတ်သဖြင့် network က တစ်ခုတည်းကို မမှီခိုနိုင်ပါ။ Batch normalisation နှင့် layer normalisation က network ထဲ စီးဆင်းသော တန်ဖိုးများကို တည်ငြိမ်သော အပိုင်းအခြားတွင် ထားသဖြင့် training ကို ပိုမြန်ပြီး ပိုတည်ငြိမ်စေသည်။
+First make the model overfit a tiny batch; if it cannot, there is a bug. Then add regularisation and tune the learning rate, which matters more than almost any other setting. ⇒ ပထမဆုံး model ကို အလွန်သေးသော batch တစ်ခုပေါ်တွင် overfit ဖြစ်အောင် လုပ်ပါ; မဖြစ်လျှင် bug ရှိသည်။ ထို့နောက် regularisation ထည့်ပြီး learning rate ကို ချိန်ညှိပါ၊ ၎င်းသည် အခြား setting အားလုံးနီးပါးထက် ပိုအရေးကြီးသည်။
+GPUs speed training by running thousands of multiplications at once. Mixed precision (16-bit numbers) roughly doubles speed and halves memory on modern GPUs. ⇒ GPU များက မြှောက်ခြင်း ထောင်ပေါင်းများစွာကို တစ်ပြိုင်နက် run ပြီး training ကို မြန်စေသည်။ Mixed precision (16-bit ဂဏန်းများ) က ခေတ်မီ GPU များတွင် အမြန်နှုန်းကို နှစ်ဆခန့် တိုးပြီး memory ကို တစ်ဝက် လျှော့သည်။
+Adam is a strong default optimiser. ⇒ Adam သည် ကောင်းမွန်သော default optimiser ဖြစ်သည်။
+Tune the learning rate first. ⇒ Learning rate ကို အရင် ချိန်ညှိပါ။
+Dropout and normalisation make training more robust. ⇒ Dropout နှင့် normalisation က training ကို ပိုခိုင်မာစေသည်။
+Overfit one small batch as a sanity check. ⇒ စစ်ဆေးမှုအဖြစ် batch အသေးတစ်ခုပေါ်တွင် overfit လုပ်ကြည့်ပါ။
+Leaving dropout on during evaluation (forgetting `model.eval()`). ⇒ အကဲဖြတ်ချိန်တွင် dropout ကို ဖွင့်ထားခြင်း (`model.eval()` ကို မေ့ခြင်း)။
+Changing many settings at once, so you cannot tell what helped. ⇒ Setting များစွာကို တစ်ပြိုင်နက် ပြောင်းခြင်း၊ ထို့ကြောင့် ဘယ်ဟာက အထောက်အကူဖြစ်သည်ကို မပြောနိုင်ပါ။
+Judging a run from the first few hundred steps, before a schedule's warm-up ends. ⇒ Schedule ၏ warm-up မပြီးမီ ပထမ အဆင့်ရာအနည်းငယ်မှ run ကို အကဲဖြတ်ခြင်း။
+What does dropout do during training? ⇒ Dropout က training အတွင်း ဘာလုပ်သလဲ။
+Deletes the worst data ⇒ အညံ့ဆုံး data ကို ဖျက်သည်
+Randomly switches off some neurons ⇒ Neuron အချို့ကို ကျပန်း ပိတ်သည်
+Lowers the learning rate ⇒ Learning rate ကို လျှော့သည်
+Stops training early ⇒ Training ကို စောစော ရပ်သည်
+Switching neurons off at random stops the network leaning on any single one. ⇒ Neuron များကို ကျပန်း ပိတ်ခြင်းက network ကို တစ်ခုတည်းပေါ် မမှီခိုအောင် တားသည်။
+
+// == dl/lesson
+Train a small neural network to read handwritten digits, and see each part of a real PyTorch training loop doing its job. ⇒ လက်ရေးဂဏန်းများကို ဖတ်ရန် neural network အသေးတစ်ခုကို train လုပ်ပြီး တကယ့် PyTorch training loop ၏ အပိုင်းတစ်ခုစီ အလုပ်လုပ်ပုံကို ကြည့်ပါ။
+pip install torch torchvision ⇒ pip install torch torchvision
+PyTorch does not run in a web browser. Run this lesson on your computer, or free in Google Colab with a GPU. ⇒ PyTorch က web browser ထဲတွင် မ run ပါ။ ဤသင်ခန်းစာကို သင့်ကွန်ပျူတာတွင် သို့မဟုတ် GPU ပါသော Google Colab တွင် အခမဲ့ run ပါ။
+Three lines of test accuracy, rising from about 0.95 to about 0.97 or a bit more. On a laptop CPU each epoch takes well under a minute. ⇒ Test accuracy စာကြောင်းသုံးကြောင်း၊ 0.95 ခန့်မှ 0.97 ခန့် သို့မဟုတ် အနည်းငယ်ပိုအထိ တက်သည်။ Laptop CPU ပေါ်တွင် epoch တစ်ခုလျှင် တစ်မိနစ်ထက် အများကြီး နည်းသည်။
+Run the code. It downloads MNIST, 70,000 small images of handwritten digits. ⇒ Code ကို run ပါ။ ၎င်းက လက်ရေးဂဏန်း ပုံငယ် 70,000 ပါသော MNIST ကို download လုပ်သည်။
+Watch test accuracy after each of the 3 epochs; it should pass 97%. ⇒ Epoch 3 ခု တစ်ခုစီပြီးတိုင်း test accuracy ကို ကြည့်ပါ; 97% ကျော်သင့်သည်။
+Find the five training-loop lines: forward, loss, zero_grad, backward, step. ⇒ Training loop ၏ စာကြောင်းငါးကြောင်းကို ရှာပါ: forward, loss, zero_grad, backward, step။
+Make the hidden layer 32 units instead of 128 and see how accuracy changes. ⇒ Hidden အလွှာကို 128 အစား 32 unit ထားပြီး accuracy ဘယ်လိုပြောင်းသည်ကို ကြည့်ပါ။
+`datasets.MNIST` downloads 60,000 training and 10,000 test images; `ToTensor` turns each 28×28 image into a tensor of values between 0 and 1. The `DataLoader` serves them in shuffled batches of 64. ⇒ `datasets.MNIST` က training ပုံ 60,000 နှင့် test ပုံ 10,000 ကို download လုပ်သည်; `ToTensor` က 28×28 ပုံတစ်ပုံစီကို 0 နှင့် 1 ကြား တန်ဖိုးများပါ tensor အဖြစ် ပြောင်းသည်။ `DataLoader` က ၎င်းတို့ကို 64 ပုံစီ ရောမွှေထားသော batch များဖြင့် ပေးသည်။
+The model flattens each image to 784 numbers, passes them through a hidden layer of 128 ReLU units, and outputs 10 scores, one per digit. ⇒ Model က ပုံတစ်ပုံစီကို ဂဏန်း 784 ခုအဖြစ် ဖြန့်ပြီး ReLU unit 128 ခုပါ hidden အလွှာကို ဖြတ်စေကာ ဂဏန်းတစ်လုံးလျှင် score တစ်ခု၊ စုစုပေါင်း 10 ခု ထုတ်ပေးသည်။
+Each training step runs the batch forward, measures `CrossEntropyLoss`, clears old gradients, backpropagates and lets Adam update the weights. ⇒ Training အဆင့်တစ်ခုစီက batch ကို forward run သည်၊ `CrossEntropyLoss` ကို တိုင်းသည်၊ gradient အဟောင်းများကို ရှင်းသည်၊ backpropagate လုပ်ပြီး Adam ကို weight များ ပြင်စေသည်။
+After each epoch, `model.eval()` and `torch.no_grad()` switch to evaluation, and the share of test digits whose highest score matches the label is printed. ⇒ Epoch တိုင်းပြီးလျှင် `model.eval()` နှင့် `torch.no_grad()` က အကဲဖြတ်ခြင်းသို့ ပြောင်းပြီး အမြင့်ဆုံး score သည် label နှင့် ကိုက်ညီသော test ဂဏန်းများ၏ အချိုးကို print လုပ်သည်။
+`ModuleNotFoundError: torchvision`: install it with `pip install torch torchvision`. ⇒ `ModuleNotFoundError: torchvision`: `pip install torch torchvision` ဖြင့် ထည့်သွင်းပါ။
+The download fails: check your connection, or delete the half-downloaded `data/MNIST` folder and run again. ⇒ Download မအောင်မြင်ပါ: သင့်ချိတ်ဆက်မှုကို စစ်ပါ သို့မဟုတ် တစ်ဝက်တစ်ပျက် download လုပ်ထားသော `data/MNIST` folder ကို ဖျက်ပြီး ထပ် run ပါ။
+Accuracy stays near 0.10: something stops learning. Check that `opt.step()` and `loss.backward()` are both inside the loop. ⇒ Accuracy က 0.10 အနီးတွင်သာ ရှိသည်: တစ်ခုခုက သင်ယူမှုကို တားနေသည်။ `opt.step()` နှင့် `loss.backward()` နှစ်ခုလုံး loop အတွင်း ရှိကြောင်း စစ်ပါ။
+Replace the model with a small CNN (two nn.Conv2d layers) and beat 99%. ⇒ Model ကို CNN အသေး (nn.Conv2d အလွှာနှစ်ခု) ဖြင့် လဲပြီး 99% ကို ကျော်အောင် လုပ်ပါ။
+Show five images the model got wrong with matplotlib. ⇒ Model မှားခဲ့သော ပုံငါးပုံကို matplotlib ဖြင့် ပြပါ။
+Move training to a GPU with model.to("cuda") if you have one, or try Google Colab. ⇒ GPU ရှိလျှင် model.to("cuda") ဖြင့် training ကို GPU သို့ ရွှေ့ပါ သို့မဟုတ် Google Colab ကို စမ်းပါ။
+
+// == llm
+Attention, fine-tuning ⇒ Attention, fine-tuning
+The Illustrated Transformer ⇒ The Illustrated Transformer
+Jay Alammar, visual explainer ⇒ Jay Alammar၊ ပုံများဖြင့် ရှင်းလင်းချက်
+Hugging Face LLM course ⇒ Hugging Face LLM course
+Free, code-first ⇒ အခမဲ့၊ code ကို ဦးစားပေး
+Let's build GPT ⇒ Let's build GPT
+Last part of Zero to Hero ⇒ Zero to Hero ၏ နောက်ဆုံးအပိုင်း
+
+// == llm/0
+Language models do not read letters or words; they read tokens, chunks of text from a fixed vocabulary. Common words are one token; rare words are split into several pieces. ⇒ Language model များက စာလုံး သို့မဟုတ် စကားလုံးများကို မဖတ်ပါ; ပုံသေ vocabulary မှ စာသားအပိုင်းအစများဖြစ်သော token များကို ဖတ်သည်။ အသုံးများသော စကားလုံးများသည် token တစ်ခုဖြစ်ပြီး ရှားပါးသော စကားလုံးများကို အပိုင်းများစွာ ခွဲသည်။
+Byte-pair encoding (BPE) builds that vocabulary by repeatedly merging the most frequent pair of symbols in a large collection of text. ⇒ Byte-pair encoding (BPE) က စာသားအစုကြီးတွင် အများဆုံးတွေ့ရသော သင်္ကေတအတွဲကို ထပ်ခါထပ်ခါ ပေါင်းခြင်းဖြင့် ထို vocabulary ကို တည်ဆောက်သည်။
+Tokens matter in practice: models have a context limit measured in tokens, and API prices are per token. Languages that are rare in training data often need more tokens for the same meaning. ⇒ လက်တွေ့တွင် token များ အရေးကြီးသည်: model များတွင် token ဖြင့် တိုင်းသော context ကန့်သတ်ချက်ရှိပြီး API ဈေးနှုန်းများကို token အလိုက် တွက်သည်။ Training data တွင် ရှားပါးသော ဘာသာစကားများက တူညီသော အဓိပ္ပာယ်အတွက် token ပိုလိုတတ်သည်။
+A tokeniser splits text into pieces from a fixed vocabulary and maps each piece to an integer ID. Most LLMs use subword methods such as byte-pair encoding: frequent words are one token, rare words are split into several, and any text can still be represented. ⇒ Tokeniser က စာသားကို ပုံသေ vocabulary မှ အပိုင်းအစများအဖြစ် ခွဲပြီး တစ်ခုစီကို ကိန်းပြည့် ID နှင့် တွဲပေးသည်။ LLM အများစုက byte-pair encoding ကဲ့သို့ subword နည်းများကို သုံးသည်: မကြာခဏတွေ့ရသော စကားလုံးများသည် token တစ်ခု၊ ရှားပါးသော စကားလုံးများကို အများအပြား ခွဲသည်၊ မည်သည့်စာသားကိုမဆို ဖော်ပြနိုင်သေးသည်။
+Byte-pair encoding builds its vocabulary by starting from single characters or bytes and repeatedly merging the most frequent adjacent pair into a new token. ⇒ Byte-pair encoding က စာလုံး သို့မဟုတ် byte တစ်ခုချင်းမှ စပြီး အများဆုံးတွေ့ရသော ကပ်လျက်အတွဲကို token အသစ်အဖြစ် ထပ်ခါထပ်ခါ ပေါင်းခြင်းဖြင့် ၎င်း၏ vocabulary ကို တည်ဆောက်သည်။
+APIs charge per token and limit context windows in tokens, so token counts decide cost and how much text fits. In English a token is roughly three quarters of a word; code, numbers and many other languages use more tokens per word. ⇒ API များက token အလိုက် ငွေကောက်ပြီး context window များကို token ဖြင့် ကန့်သတ်သဖြင့် token အရေအတွက်က ကုန်ကျစရိတ်နှင့် စာသား ဘယ်လောက်ဆံ့သည်ကို ဆုံးဖြတ်သည်။ အင်္ဂလိပ်စာတွင် token တစ်ခုသည် စကားလုံးတစ်လုံး၏ လေးပုံသုံးပုံခန့် ဖြစ်သည်; code၊ ဂဏန်းနှင့် အခြားဘာသာစကားများစွာက စကားလုံးတစ်လုံးလျှင် token ပိုသုံးသည်။
+Tokenisation explains some odd behaviour, such as models struggling to count letters in a word: they see tokens, not letters. ⇒ Tokenisation က model များ စကားလုံးတစ်လုံးထဲက စာလုံးများကို ရေတွက်ရန် ခက်ခဲခြင်းကဲ့သို့ ထူးဆန်းသော အပြုအမူအချို့ကို ရှင်းပြသည်: ၎င်းတို့က စာလုံးများမဟုတ်ဘဲ token များကို မြင်သည်။
+Text becomes a list of integer token IDs. ⇒ စာသားသည် ကိန်းပြည့် token ID များ၏ list ဖြစ်လာသည်။
+Common words are one token; rare words are several. ⇒ အသုံးများသော စကားလုံးများသည် token တစ်ခု; ရှားပါးသော စကားလုံးများသည် အများအပြား ဖြစ်သည်။
+Cost and context limits are counted in tokens. ⇒ ကုန်ကျစရိတ်နှင့် context ကန့်သတ်ချက်များကို token ဖြင့် ရေတွက်သည်။
+Models see tokens, not individual characters. ⇒ Model များက စာလုံးတစ်လုံးချင်းမဟုတ်ဘဲ token များကို မြင်သည်။
+Estimating cost by words or characters instead of tokens. ⇒ ကုန်ကျစရိတ်ကို token အစား စကားလုံး သို့မဟုတ် စာလုံးများဖြင့် ခန့်မှန်းခြင်း။
+Using a different tokeniser from the one the model was trained with. ⇒ Model ကို train လုပ်ခဲ့သော tokeniser နှင့် မတူသော tokeniser ကို သုံးခြင်း။
+Assuming the same text takes the same number of tokens in every language. ⇒ တူညီသော စာသားသည် ဘာသာစကားတိုင်းတွင် token အရေအတွက် တူသည်ဟု ယူဆခြင်း။
+Why are API prices and context limits counted in tokens? ⇒ API ဈေးနှုန်းနှင့် context ကန့်သတ်ချက်များကို ဘာကြောင့် token ဖြင့် ရေတွက်သလဲ။
+Tokens are what the model actually reads and writes ⇒ Token များသည် model တကယ် ဖတ်ပြီး ရေးသည့်အရာ ဖြစ်သည်
+Tokens are the same as words ⇒ Token များသည် စကားလုံးများနှင့် တူသည်
+Tokens are single letters ⇒ Token များသည် စာလုံးတစ်လုံးချင်း ဖြစ်သည်
+They are not related ⇒ ၎င်းတို့ မဆက်စပ်ပါ
+The model processes text as tokens, so cost and memory scale with them. ⇒ Model က စာသားကို token များအဖြစ် ဆောင်ရွက်သဖြင့် ကုန်ကျစရိတ်နှင့် memory သည် token များနှင့်အမျှ တိုးသည်။
+
+// == llm/1
+Self-attention lets every token look at every other token and decide which ones matter for its meaning. In 'the animal didn't cross the street because it was tired', attention links 'it' to 'animal'. ⇒ Self-attention က token တိုင်းကို အခြား token အားလုံးကို ကြည့်ပြီး ၎င်း၏ အဓိပ္ပာယ်အတွက် ဘယ်ဟာ အရေးကြီးသည်ကို ဆုံးဖြတ်နိုင်စေသည်။ 'the animal didn't cross the street because it was tired' တွင် attention က 'it' ကို 'animal' နှင့် ချိတ်ဆက်သည်။
+Each token makes a query, a key and a value. A token's query is compared with every key by a dot product; softmax turns the scores into weights, and the output is the weighted sum of the values. ⇒ Token တစ်ခုစီက query, key နှင့် value ကို ပြုလုပ်သည်။ Token ၏ query ကို key တိုင်းနှင့် dot product ဖြင့် နှိုင်းယှဉ်သည်; softmax က score များကို weight များအဖြစ် ပြောင်းပြီး output သည် value များ၏ weight ပါ ပေါင်းလဒ် ဖြစ်သည်။
+A transformer block is attention followed by a small feed-forward network, with residual connections and layer norm. Stack dozens of blocks and you have a GPT. ⇒ Transformer block သည် attention နောက်တွင် feed-forward network အသေးတစ်ခု လိုက်ပြီး residual connection များနှင့် layer norm ပါသည်။ Block ဒါဇင်ပေါင်းများစွာ ထပ်လျှင် GPT ရသည်။
+Each token's vector is projected into a query, a key and a value. Attention scores every query against every key with a dot product, divides by the square root of the vector size to keep the numbers stable, applies softmax, and takes a weighted sum of the values. ⇒ Token တစ်ခုစီ၏ vector ကို query, key နှင့် value အဖြစ် project လုပ်သည်။ Attention က query တိုင်းကို key တိုင်းနှင့် dot product ဖြင့် အမှတ်ပေးသည်၊ ဂဏန်းများ တည်ငြိမ်စေရန် vector အရွယ်၏ နှစ်ထပ်ကိန်းရင်းဖြင့် စားသည်၊ softmax သုံးပြီး value များ၏ weight ပါ ပေါင်းလဒ်ကို ယူသည်။
+Multi-head attention runs several of these in parallel so different heads can track different relationships. Since attention ignores order, positional information is added to the token vectors. In a language model, a causal mask stops each token from attending to later tokens. ⇒ Multi-head attention က ၎င်းတို့ကို အများအပြား အပြိုင် run သဖြင့် head အမျိုးမျိုးက ဆက်စပ်မှုအမျိုးမျိုးကို ခြေရာခံနိုင်သည်။ Attention က အစဉ်ကို လျစ်လျူရှုသဖြင့် နေရာအချက်အလက်ကို token vector များသို့ ထည့်ပေါင်းသည်။ Language model တွင် causal mask က token တစ်ခုစီကို နောက်လာမည့် token များအား attend မလုပ်အောင် တားသည်။
+A transformer stacks dozens of identical blocks: attention, then a feed-forward network, each wrapped with a residual connection and layer normalisation. ⇒ Transformer က တူညီသော block ဒါဇင်ပေါင်းများစွာကို ထပ်သည်: attention၊ ပြီးလျှင် feed-forward network၊ တစ်ခုစီကို residual connection နှင့် layer normalisation ဖြင့် ပတ်ထားသည်။
+Attention compares every pair of tokens, so its cost grows with the square of the sequence length. Long context windows need tricks to keep this affordable. ⇒ Attention က token အတွဲတိုင်းကို နှိုင်းယှဉ်သဖြင့် ၎င်း၏ ကုန်ကျစရိတ်သည် sequence အရှည်၏ နှစ်ထပ်ကိန်းနှင့်အမျှ တိုးသည်။ Context window ရှည်များအတွက် ၎င်းကို တတ်နိုင်သော စရိတ်တွင် ထားရန် နည်းလမ်းများ လိုသည်။
+Query, key, value: score, softmax, weighted sum. ⇒ Query, key, value: အမှတ်ပေး၊ softmax၊ weight ပါ ပေါင်းလဒ်။
+Many heads look for different patterns at once. ⇒ Head များစွာက ပုံစံအမျိုးမျိုးကို တစ်ပြိုင်နက် ရှာသည်။
+Positional information gives the model word order. ⇒ နေရာအချက်အလက်က model ကို စကားလုံးအစဉ် ပေးသည်။
+Attention cost grows with the square of the length. ⇒ Attention ကုန်ကျစရိတ်သည် အရှည်၏ နှစ်ထပ်ကိန်းနှင့်အမျှ တိုးသည်။
+Forgetting the √d scaling, which makes softmax too sharp. ⇒ √d ဖြင့် ချိန်ညှိရန် မေ့ခြင်း၊ ၎င်းက softmax ကို ပြတ်သားလွန်းစေသည်။
+Leaving out the causal mask when training a text generator, so it can see the answer. ⇒ စာသားထုတ်သော model ကို train လုပ်ရာတွင် causal mask ကို ချန်ထားခြင်း၊ ထို့ကြောင့် အဖြေကို မြင်နိုင်သည်။
+Assuming attention weights fully explain why a model answered as it did. ⇒ Attention weight များက model ဘာကြောင့် ထိုသို့ဖြေသည်ကို အပြည့်အဝ ရှင်းပြသည်ဟု ယူဆခြင်း။
+How is a token's query compared with the keys? ⇒ Token ၏ query ကို key များနှင့် ဘယ်လို နှိုင်းယှဉ်သလဲ။
+By adding them ⇒ ပေါင်းခြင်းဖြင့်
+With a dot product ⇒ Dot product ဖြင့်
+By sorting them ⇒ စီခြင်းဖြင့်
+At random ⇒ ကျပန်း
+The dot product scores how well a query matches each key. ⇒ Dot product က query တစ်ခု key တစ်ခုစီနှင့် ဘယ်လောက် ကိုက်ညီသည်ကို အမှတ်ပေးသည်။
+
+// == llm/2
+A language model is pretrained on one simple task: predict the next token. Doing this over trillions of tokens forces it to learn grammar, facts and some reasoning. ⇒ Language model ကို ရိုးရှင်းသော အလုပ်တစ်ခုဖြင့် pretrain လုပ်သည်: နောက် token ကို ခန့်မှန်းပါ။ ၎င်းကို token ထရီလီယံပေါင်းများစွာပေါ်တွင် လုပ်ခြင်းက သဒ္ဒါ၊ အချက်အလက်နှင့် ဆင်ခြင်မှုအချို့ကို သင်ယူစေသည်။
+Scaling laws show that loss falls smoothly as you add parameters, data and compute together, which is why models keep growing. ⇒ Scaling law များက parameter၊ data နှင့် compute ကို အတူတိုးလျှင် loss ချောမွေ့စွာ ကျသည်ကို ပြသည်၊ ထို့ကြောင့် model များ ဆက်ကြီးလာနေသည်။
+The simplest next-token model counts which character follows which. A transformer does the same job with far more context and far more parameters. ⇒ အရိုးရှင်းဆုံး နောက် token model က ဘယ်စာလုံးနောက် ဘယ်စာလုံးလိုက်သည်ကို ရေတွက်သည်။ Transformer က ထိုအလုပ်ကို context နှင့် parameter အများကြီး ပိုသုံးပြီး လုပ်သည်။
+Pretraining is next-token prediction on a huge amount of text: given the tokens so far, predict the next one, and adjust the weights by the cross-entropy loss. To do this well, the model has to pick up grammar, facts and patterns of reasoning. ⇒ Pretraining သည် စာသားပမာဏ အလွန်များစွာပေါ်တွင် နောက် token ခန့်မှန်းခြင်း ဖြစ်သည်: ယခုအထိ token များကို ပေးထားလျှင် နောက်တစ်ခုကို ခန့်မှန်းပြီး cross-entropy loss ဖြင့် weight များကို ချိန်ညှိသည်။ ၎င်းကို ကောင်းကောင်းလုပ်ရန် model က သဒ္ဒါ၊ အချက်အလက်နှင့် ဆင်ခြင်မှုပုံစံများကို ရယူရသည်။
+Scaling laws found that loss falls smoothly and predictably as model size, data and compute grow together, which lets labs plan large training runs from small experiments. ⇒ Scaling law များက model အရွယ်၊ data နှင့် compute အတူတိုးလျှင် loss သည် ချောမွေ့ပြီး ခန့်မှန်းနိုင်စွာ ကျသည်ကို တွေ့ရှိခဲ့သည်၊ ထို့ကြောင့် lab များက စမ်းသပ်မှုငယ်များမှ training အကြီးစားများကို စီစဉ်နိုင်သည်။
+Pretraining costs millions of dollars and very large GPU clusters, so almost everyone builds on pretrained models through APIs or open weights. ⇒ Pretraining သည် ဒေါ်လာသန်းပေါင်းများစွာနှင့် အလွန်ကြီးသော GPU cluster များ ကုန်ကျသဖြင့် လူတိုင်းနီးပါးက API သို့မဟုတ် open weight များမှတစ်ဆင့် pretrain လုပ်ပြီးသား model များပေါ်တွင် တည်ဆောက်သည်။
+A pretrained base model continues text but does not follow instructions well; that comes from fine-tuning. Data quality, filtering and deduplication matter as much as raw quantity. ⇒ Pretrain လုပ်ထားသော base model က စာသားကို ဆက်ရေးသော်လည်း ညွှန်ကြားချက်များကို ကောင်းစွာ မလိုက်နာပါ; ၎င်းသည် fine-tuning မှ လာသည်။ Data အရည်အသွေး၊ စစ်ထုတ်ခြင်းနှင့် ထပ်နေသည်များ ဖယ်ခြင်းသည် ပမာဏလောက်ပင် အရေးကြီးသည်။
+Pretraining = predict the next token, at huge scale. ⇒ Pretraining = အလွန်ကြီးသော အတိုင်းအတာဖြင့် နောက် token ကို ခန့်မှန်းခြင်း။
+Loss improves predictably with model size, data and compute. ⇒ Loss သည် model အရွယ်၊ data နှင့် compute နှင့်အမျှ ခန့်မှန်းနိုင်စွာ ပိုကောင်းလာသည်။
+Base models complete text; they are not yet assistants. ⇒ Base model များက စာသားကို ဆက်ဖြည့်သည်; assistant များ မဟုတ်သေးပါ။
+Most teams start from a pretrained model. ⇒ အဖွဲ့အများစုက pretrain လုပ်ပြီးသား model မှ စသည်။
+Planning to pretrain from scratch when fine-tuning or prompting would do. ⇒ Fine-tuning သို့မဟုတ် prompting ဖြင့် လုံလောက်သည့်နေရာတွင် အစမှ pretrain လုပ်ရန် စီစဉ်ခြင်း။
+Assuming a model knows about events after its training data was collected. ⇒ Model က ၎င်း၏ training data စုဆောင်းပြီးနောက် ဖြစ်ရပ်များကို သိသည်ဟု ယူဆခြင်း။
+Thinking more data always helps regardless of quality. ⇒ အရည်အသွေး မည်သို့ပင်ရှိစေ data ပိုများလျှင် အမြဲ အထောက်အကူဖြစ်သည်ဟု ထင်ခြင်း။
+What task is a GPT-style model pretrained on? ⇒ GPT ပုံစံ model ကို ဘယ်အလုပ်ဖြင့် pretrain လုပ်သလဲ။
+Answering questions ⇒ မေးခွန်းများ ဖြေခြင်း
+Predicting the next token ⇒ နောက် token ကို ခန့်မှန်းခြင်း
+Translating ⇒ ဘာသာပြန်ခြင်း
+Classifying images ⇒ ပုံများကို အမျိုးအစားခွဲခြင်း
+Everything else is learned as a side effect of next-token prediction. ⇒ ကျန်အားလုံးကို နောက် token ခန့်မှန်းခြင်း၏ ဘေးထွက်ရလဒ်အဖြစ် သင်ယူသည်။
+
+// == llm/3
+Fine-tuning ⇒ Fine-tuning
+A pretrained model knows language but not your task or style. Fine-tuning continues training on a smaller set of examples, such as questions with ideal answers (instruction tuning). ⇒ Pretrain လုပ်ထားသော model က ဘာသာစကားကို သိသော်လည်း သင့်အလုပ် သို့မဟုတ် ပုံစံကို မသိပါ။ Fine-tuning က စံပြအဖြေပါ မေးခွန်းများကဲ့သို့ ပိုသေးသော ဥပမာအစုဖြင့် training ကို ဆက်လုပ်သည် (instruction tuning)။
+LoRA makes fine-tuning cheap: it freezes the big weight matrix and learns a small low-rank update, two thin matrices whose product is added to it. ⇒ LoRA က fine-tuning ကို စရိတ်သက်သာစေသည်: weight matrix အကြီးကို မပြောင်းဘဲ ထားပြီး low-rank ပြောင်းလဲမှုအသေးကို သင်ယူသည်၊ ၎င်းသည် matrix ပါးနှစ်ခုဖြစ်ပြီး မြှောက်လဒ်ကို မူလသို့ ပေါင်းသည်။
+RLHF then tunes the model towards answers people prefer. For many tasks, good prompting or retrieval is cheaper than fine-tuning, so try those first. ⇒ ထို့နောက် RLHF က model ကို လူများ ပိုနှစ်သက်သော အဖြေများဘက်သို့ ချိန်ညှိသည်။ အလုပ်များစွာအတွက် ကောင်းသော prompting သို့မဟုတ် retrieval က fine-tuning ထက် စရိတ်သက်သာသဖြင့် ၎င်းတို့ကို အရင်စမ်းပါ။
+Fine-tuning continues training a pretrained model on a smaller, focused dataset. Instruction tuning uses examples of requests and good responses, which turns a text completer into an assistant. ⇒ Fine-tuning က pretrain လုပ်ထားသော model ကို ပိုသေးပြီး အာရုံစိုက်ထားသော dataset ဖြင့် ဆက် train လုပ်သည်။ Instruction tuning က တောင်းဆိုချက်များနှင့် ကောင်းသော တုံ့ပြန်မှုများ၏ ဥပမာများကို သုံးပြီး စာသားဆက်ဖြည့်သူကို assistant အဖြစ် ပြောင်းသည်။
+LoRA freezes the original weights and trains two small low-rank matrices per layer whose product is added to them, often less than 1% of the parameters. RLHF and similar methods then train the model towards answers that people preferred in side-by-side comparisons. ⇒ LoRA က မူလ weight များကို မပြောင်းဘဲ ထားပြီး အလွှာတစ်ခုလျှင် low-rank matrix ငယ်နှစ်ခုကို train လုပ်သည်၊ ၎င်းတို့၏ မြှောက်လဒ်ကို မူလသို့ ပေါင်းပြီး မကြာခဏ parameter များ၏ 1% အောက်သာ ရှိသည်။ ထို့နောက် RLHF နှင့် အလားတူနည်းများက ဘေးချင်းယှဉ် နှိုင်းယှဉ်မှုများတွင် လူများ ပိုနှစ်သက်ခဲ့သော အဖြေများဘက်သို့ model ကို train လုပ်သည်။
+Try prompting and retrieval first; they are cheaper and easier to update. Fine-tune when you need a consistent format, style or narrow skill that prompting cannot reliably give, or a smaller, cheaper model for one task. ⇒ Prompting နှင့် retrieval ကို အရင်စမ်းပါ; ၎င်းတို့သည် စရိတ်ပိုသက်သာပြီး ပြင်ဆင်ရ ပိုလွယ်သည်။ Prompting က ယုံကြည်စိတ်ချစွာ မပေးနိုင်သော တစ်သမတ်တည်း ပုံစံ၊ ဟန် သို့မဟုတ် ကျဉ်းမြောင်းသော ကျွမ်းကျင်မှု လိုလျှင်၊ သို့မဟုတ် အလုပ်တစ်ခုအတွက် ပိုသေးပြီး စရိတ်သက်သာသော model လိုလျှင် fine-tune လုပ်ပါ။
+A few hundred to a few thousand high-quality examples often beat a large noisy set. Keep a held-out set to check you have not made the model worse at other things. ⇒ အရည်အသွေးမြင့် ဥပမာ ရာအနည်းငယ်မှ ထောင်အနည်းငယ်အထိက ဖရိုဖရဲဖြစ်သော အစုကြီးကို မကြာခဏ အနိုင်ရသည်။ အခြားအလုပ်များတွင် model ကို ပိုညံ့အောင် မလုပ်မိကြောင်း စစ်ရန် သီးသန့်ဖယ်ထားသော အစုတစ်ခု ထားပါ။
+Fine-tuning adapts a pretrained model with focused data. ⇒ Fine-tuning က pretrain လုပ်ထားသော model ကို အာရုံစိုက်ထားသော data ဖြင့် လိုက်လျောညီထွေ ဖြစ်စေသည်။
+LoRA trains a small add-on instead of all the weights. ⇒ LoRA က weight အားလုံးအစား အပိုဆောင်းအသေးတစ်ခုကို train လုပ်သည်။
+Preference training aligns answers with what people prefer. ⇒ Preference training က အဖြေများကို လူများ ပိုနှစ်သက်သည်နှင့် ကိုက်ညီစေသည်။
+Try prompting and RAG before fine-tuning. ⇒ Fine-tuning မလုပ်မီ prompting နှင့် RAG ကို စမ်းပါ။
+Fine-tuning to add facts that change often; retrieval handles that better. ⇒ မကြာခဏ ပြောင်းသော အချက်အလက်များ ထည့်ရန် fine-tune လုပ်ခြင်း; retrieval က ၎င်းကို ပိုကောင်းစွာ ကိုင်တွယ်သည်။
+Training on low-quality or inconsistent examples. ⇒ အရည်အသွေးနိမ့်သော သို့မဟုတ် တစ်သမတ်တည်း မဟုတ်သော ဥပမာများဖြင့် train လုပ်ခြင်း။
+Not checking for forgetting on general tasks after fine-tuning. ⇒ Fine-tune လုပ်ပြီးနောက် အထွေထွေအလုပ်များတွင် မေ့သွားခြင်း ရှိမရှိ မစစ်ခြင်း။
+What does LoRA train? ⇒ LoRA က ဘာကို train လုပ်သလဲ။
+All the weights ⇒ Weight အားလုံး
+Small low-rank matrices added to frozen weights ⇒ မပြောင်းဘဲထားသော weight များသို့ ပေါင်းသည့် low-rank matrix ငယ်များ
+Only the tokenizer ⇒ Tokenizer ကိုသာ
+The original weights stay frozen; only the thin matrices learn. ⇒ မူလ weight များ မပြောင်းဘဲ ကျန်သည်; matrix ပါးများသာ သင်ယူသည်။
+
+// == llm/4
+An embedding is a list of numbers that captures meaning: texts about similar things get vectors that point in similar directions. ⇒ Embedding သည် အဓိပ္ပာယ်ကို ဖမ်းယူထားသော ဂဏန်းများ၏ list ဖြစ်သည်: အလားတူ အကြောင်းအရာများ၏ စာသားများက အလားတူ ဦးတည်ရာရှိသော vector များ ရသည်။
+Cosine similarity measures that direction, from -1 (opposite) to 1 (the same). It powers semantic search: embed your documents once, embed the question, and return the closest documents. ⇒ Cosine similarity က ထိုဦးတည်ရာကို -1 (ဆန့်ကျင်ဘက်) မှ 1 (အတူတူ) အထိ တိုင်းသည်။ ၎င်းက semantic search ကို မောင်းနှင်သည်: သင့်စာရွက်စာတမ်းများကို တစ်ကြိမ် embed လုပ်ပါ၊ မေးခွန်းကို embed လုပ်ပြီး အနီးဆုံး စာရွက်စာတမ်းများကို return လုပ်ပါ။
+Vector databases store millions of embeddings and find the nearest ones quickly. ⇒ Vector database များက embedding သန်းပေါင်းများစွာကို သိမ်းပြီး အနီးဆုံးများကို မြန်မြန် ရှာပေးသည်။
+An embedding model turns a piece of text into a fixed-length vector so that texts with similar meaning get vectors pointing in similar directions. Cosine similarity, the dot product of normalised vectors, measures how close two meanings are. ⇒ Embedding model က စာသားတစ်ပိုင်းကို အရှည်ပုံသေ vector အဖြစ် ပြောင်းသဖြင့် အဓိပ္ပာယ်တူသော စာသားများက အလားတူ ဦးတည်ရာရှိသော vector များ ရသည်။ Normalise လုပ်ထားသော vector များ၏ dot product ဖြစ်သော cosine similarity က အဓိပ္ပာယ်နှစ်ခု ဘယ်လောက်နီးသည်ကို တိုင်းသည်။
+This finds matches with no words in common: 'I forgot my login' lands near 'How do I reset my password?'. ⇒ ၎င်းက တူညီသောစကားလုံး မပါသော ကိုက်ညီမှုများကို ရှာပေးသည်: 'I forgot my login' သည် 'How do I reset my password?' အနီးတွင် ကျသည်။
+To search documents, embed every chunk once and store the vectors. At query time, embed the question and find the nearest vectors; a vector database or library such as FAISS does this quickly for millions of items. ⇒ စာရွက်စာတမ်းများ ရှာရန် chunk တိုင်းကို တစ်ကြိမ် embed လုပ်ပြီး vector များကို သိမ်းပါ။ ရှာချိန်တွင် မေးခွန်းကို embed လုပ်ပြီး အနီးဆုံး vector များကို ရှာပါ; FAISS ကဲ့သို့ vector database သို့မဟုတ် library က item သန်းပေါင်းများစွာအတွက် မြန်မြန် လုပ်ပေးသည်။
+Embeddings also power clustering, deduplication, recommendations and classification with very little labelled data. ⇒ Embedding များက clustering၊ ထပ်နေသည်များ ဖယ်ခြင်း၊ အကြံပြုချက်များနှင့် label ပါ data အလွန်နည်းသော classification ကိုလည်း မောင်းနှင်သည်။
+Similar meaning → nearby vectors. ⇒ အဓိပ္ပာယ်တူ → နီးသော vector များ။
+Cosine similarity compares directions. ⇒ Cosine similarity က ဦးတည်ရာများကို နှိုင်းယှဉ်သည်။
+Embed documents once, the query each time. ⇒ စာရွက်စာတမ်းများကို တစ်ကြိမ်၊ ရှာဖွေစာကို အကြိမ်တိုင်း embed လုပ်ပါ။
+Vector search finds meaning, not just shared words. ⇒ Vector search က တူညီသောစကားလုံးများသာမက အဓိပ္ပာယ်ကို ရှာပေးသည်။
+Comparing vectors made by two different embedding models. ⇒ မတူညီသော embedding model နှစ်ခုက ထုတ်ထားသော vector များကို နှိုင်းယှဉ်ခြင်း။
+Embedding whole long documents as one vector, which blurs their meaning. ⇒ ရှည်လျားသော စာရွက်စာတမ်းတစ်ခုလုံးကို vector တစ်ခုတည်းအဖြစ် embed လုပ်ခြင်း၊ ၎င်းက အဓိပ္ပာယ်ကို မှုန်ဝါးစေသည်။
+Relying on vector search alone when exact terms such as product codes matter; combine it with keyword search. ⇒ ပစ္စည်း code ကဲ့သို့ အတိအကျ စကားလုံးများ အရေးကြီးသည့်နေရာတွင် vector search တစ်ခုတည်းကို မှီခိုခြင်း; keyword search နှင့် ပေါင်းစပ်ပါ။
+A cosine similarity of 1 means two vectors… ⇒ Cosine similarity 1 ဆိုသည်မှာ vector နှစ်ခုသည်…
+Are opposite ⇒ ဆန့်ကျင်ဘက် ဖြစ်သည်
+Point in the same direction ⇒ ဦးတည်ရာ တူသည်
+Are unrelated ⇒ မဆက်စပ်ပါ
+Have the same length ⇒ အရှည် တူသည်
+Cosine similarity ignores length and measures direction only. ⇒ Cosine similarity က အရှည်ကို လျစ်လျူရှုပြီး ဦးတည်ရာကိုသာ တိုင်းသည်။
+
+// == llm/5
+Hugging Face is the main hub for open models and datasets. The `transformers` library loads thousands of models with the same few lines of code. ⇒ Hugging Face သည် open model နှင့် dataset များ၏ အဓိကဗဟိုချက် ဖြစ်သည်။ `transformers` library က တူညီသော code စာကြောင်းအနည်းငယ်ဖြင့် model ထောင်ပေါင်းများစွာကို ဖွင့်ပေးသည်။
+A `pipeline` bundles the tokenizer, the model and the post-processing for a task such as sentiment analysis, summarisation or translation. ⇒ `pipeline` က sentiment analysis၊ အနှစ်ချုပ်ခြင်း သို့မဟုတ် ဘာသာပြန်ခြင်းကဲ့သို့ အလုပ်တစ်ခုအတွက် tokenizer၊ model နှင့် နောက်ဆက်တွဲ ဆောင်ရွက်မှုကို စုစည်းပေးသည်။
+Model cards on the Hub explain what each model was trained on and its limits. These models are too large for a web browser, so run this on your computer or in Colab. ⇒ Hub ရှိ model card များက model တစ်ခုစီကို ဘာဖြင့် train လုပ်ခဲ့သည်နှင့် ၎င်း၏ ကန့်သတ်ချက်များကို ရှင်းပြသည်။ ဤ model များသည် web browser အတွက် ကြီးလွန်းသဖြင့် သင့်ကွန်ပျူတာ သို့မဟုတ် Colab တွင် run ပါ။
+The Hugging Face Hub hosts hundreds of thousands of models and datasets. The `transformers` library loads any of them by name with `AutoTokenizer` and `AutoModel...` classes, and `pipeline` wraps a whole task such as summarisation in one line. ⇒ Hugging Face Hub တွင် model နှင့် dataset သိန်းပေါင်းများစွာ ရှိသည်။ `transformers` library က ၎င်းတို့ထဲမှ မည်သည်ကိုမဆို `AutoTokenizer` နှင့် `AutoModel...` class များဖြင့် အမည်အလိုက် ဖွင့်ပေးပြီး `pipeline` က အနှစ်ချုပ်ခြင်းကဲ့သို့ အလုပ်တစ်ခုလုံးကို စာကြောင်းတစ်ကြောင်းထဲ ထည့်ပေးသည်။
+The `datasets` library downloads and processes datasets efficiently, and `peft` adds methods such as LoRA for cheap fine-tuning. ⇒ `datasets` library က dataset များကို ထိရောက်စွာ download လုပ်ပြီး ဆောင်ရွက်ပေးသည်၊ `peft` က စရိတ်သက်သာသော fine-tuning အတွက် LoRA ကဲ့သို့ နည်းများကို ထည့်ပေးသည်။
+Read the model card before using a model: it describes the training data, intended uses, limits and licence. Some licences restrict commercial use. ⇒ Model ကို မသုံးမီ model card ကို ဖတ်ပါ: ၎င်းက training data၊ ရည်ရွယ်ထားသော အသုံးပြုမှု၊ ကန့်သတ်ချက်နှင့် လိုင်စင်ကို ဖော်ပြသည်။ လိုင်စင်အချို့က စီးပွားဖြစ် အသုံးပြုမှုကို ကန့်သတ်သည်။
+Start with small models on a laptop or in Colab, and move to a GPU when you need more. Pin library versions, because examples break between releases. ⇒ Laptop သို့မဟုတ် Colab တွင် model ငယ်များဖြင့် စပြီး ပိုလိုလျှင် GPU သို့ ရွှေ့ပါ။ Release များကြားတွင် ဥပမာများ ပျက်တတ်သဖြင့် library version များကို ပုံသေ သတ်မှတ်ထားပါ။
+The Hub is a shared library of models and datasets. ⇒ Hub သည် model နှင့် dataset များ၏ မျှဝေထားသော စာကြည့်တိုက် ဖြစ်သည်။
+`pipeline` gives one-line access to common tasks. ⇒ `pipeline` က အသုံးများသော အလုပ်များကို စာကြောင်းတစ်ကြောင်းဖြင့် သုံးနိုင်စေသည်။
+Read model cards and licences. ⇒ Model card နှင့် လိုင်စင်များကို ဖတ်ပါ။
+Start small; scale up when needed. ⇒ သေးသေးဖြင့် စပါ; လိုအပ်မှ ချဲ့ပါ။
+Using a model without checking its licence. ⇒ လိုင်စင်ကို မစစ်ဘဲ model ကို သုံးခြင်း။
+Downloading very large models that do not fit your memory. ⇒ သင့် memory နှင့် မဆံ့သော အလွန်ကြီးသည့် model များကို download လုပ်ခြင်း။
+Running code from model repositories that ask for `trust_remote_code=True` without reading it. ⇒ `trust_remote_code=True` တောင်းသော model repository များမှ code ကို မဖတ်ဘဲ run ခြင်း။
+What does a Hugging Face `pipeline` bundle together? ⇒ Hugging Face `pipeline` က ဘာတွေကို စုစည်းပေးသလဲ။
+Only the dataset ⇒ Dataset ကိုသာ
+Tokenizer, model and post-processing for a task ⇒ အလုပ်တစ်ခုအတွက် tokenizer၊ model နှင့် နောက်ဆက်တွဲ ဆောင်ရွက်မှု
+GPU drivers ⇒ GPU driver များ
+A web server ⇒ Web server တစ်ခု
+One call handles turning text into tokens, running the model and reading its output. ⇒ ခေါ်ဆိုမှုတစ်ခုက စာသားကို token များအဖြစ် ပြောင်းခြင်း၊ model ကို run ခြင်းနှင့် ၎င်း၏ output ကို ဖတ်ခြင်းကို လုပ်ပေးသည်။
+
+// == llm/lesson
+See three building blocks of language models on your own computer: how text is split into tokens, how a small model generates text, and how embeddings find matching meaning. ⇒ Language model များ၏ အခြေခံအုတ်မြစ်သုံးခုကို သင့်ကွန်ပျူတာပေါ်တွင် ကြည့်ပါ: စာသားကို token များအဖြစ် ခွဲပုံ၊ model အသေးတစ်ခု စာသားထုတ်ပုံနှင့် embedding များက အဓိပ္ပာယ်တူသည်ကို ရှာပုံ။
+pip install transformers torch sentence-transformers ⇒ pip install transformers torch sentence-transformers
+Hugging Face models are too large to run in a web browser. Run this lesson on your computer or in Google Colab. ⇒ Hugging Face model များသည် web browser ထဲတွင် run ရန် ကြီးလွန်းသည်။ ဤသင်ခန်းစာကို သင့်ကွန်ပျူတာ သို့မဟုတ် Google Colab တွင် run ပါ။
+Token lists for the three words, one generated sentence that continues 'Machine learning is', and 'Best match: How do I reset my password?'. ⇒ စကားလုံးသုံးလုံးအတွက် token list များ၊ 'Machine learning is' ကို ဆက်ရေးသော စာကြောင်းတစ်ကြောင်းနှင့် 'Best match: How do I reset my password?'။
+Run the first part and look at how words split into tokens. Rare words break into more pieces. ⇒ ပထမအပိုင်းကို run ပြီး စကားလုံးများ token အဖြစ် ခွဲပုံကို ကြည့်ပါ။ ရှားပါးသော စကားလုံးများက အပိုင်းများများ ကွဲသည်။
+The second part continues a sentence with a tiny GPT-2 model. Run it twice: the text changes because it samples. ⇒ ဒုတိယအပိုင်းက GPT-2 model အသေးတစ်ခုဖြင့် စာကြောင်းကို ဆက်ရေးသည်။ နှစ်ကြိမ် run ပါ: ကျပန်းရွေးသဖြင့် စာသား ပြောင်းသည်။
+The last part turns sentences into vectors and finds the closest one to a question with no shared words. ⇒ နောက်ဆုံးအပိုင်းက စာကြောင်းများကို vector များအဖြစ် ပြောင်းပြီး တူညီသောစကားလုံး မပါသော မေးခွန်းနှင့် အနီးဆုံးတစ်ခုကို ရှာသည်။
+Add your own sentences to docs and test new questions. ⇒ docs သို့ သင့်ကိုယ်ပိုင် စာကြောင်းများ ထည့်ပြီး မေးခွန်းအသစ်များ စမ်းပါ။
+Part 1 loads GPT-2's tokeniser and prints how three words split. A common word stays whole; rarer words break into several pieces. ⇒ အပိုင်း 1 က GPT-2 ၏ tokeniser ကို ဖွင့်ပြီး စကားလုံးသုံးလုံး ခွဲပုံကို print လုပ်သည်။ အသုံးများသော စကားလုံးသည် တစ်ခုတည်း ကျန်ပြီး ပိုရှားပါးသော စကားလုံးများက အပိုင်းများစွာ ကွဲသည်။
+Part 2 runs DistilGPT-2, a small text generator. It samples each next token, so the continuation changes every run, and with such a small model it is often odd. ⇒ အပိုင်း 2 က စာသားထုတ်သော model အသေး DistilGPT-2 ကို run သည်။ နောက် token တစ်ခုစီကို ကျပန်းရွေးသဖြင့် run တိုင်း ဆက်ရေးသည်မှာ ပြောင်းပြီး model အလွန်သေးသဖြင့် မကြာခဏ ထူးဆန်းနေတတ်သည်။
+Part 3 embeds a question and three sentences with `all-MiniLM-L6-v2` and picks the sentence with the highest cosine similarity, even though it shares no words with the question. ⇒ အပိုင်း 3 က မေးခွန်းတစ်ခုနှင့် စာကြောင်းသုံးကြောင်းကို `all-MiniLM-L6-v2` ဖြင့် embed လုပ်ပြီး မေးခွန်းနှင့် တူညီသောစကားလုံး မပါသော်လည်း cosine similarity အမြင့်ဆုံး စာကြောင်းကို ရွေးသည်။
+`ModuleNotFoundError`: install with `pip install transformers sentence-transformers torch`. ⇒ `ModuleNotFoundError`: `pip install transformers sentence-transformers torch` ဖြင့် ထည့်သွင်းပါ။
+The first run is slow: it downloads three models, a few hundred MB in total. Later runs use the cache. ⇒ ပထမအကြိမ် run လျှင် နှေးသည်: model သုံးခု၊ စုစုပေါင်း MB ရာအနည်းငယ်ကို download လုပ်သည်။ နောက်ပိုင်း run များက cache ကို သုံးသည်။
+A warning about `pad_token_id` while generating is harmless. ⇒ စာသားထုတ်နေစဉ် `pad_token_id` အကြောင်း သတိပေးချက်သည် အန္တရာယ်မရှိပါ။
+Count tokens for the same sentence in English and another language you know. ⇒ စာကြောင်းတစ်ကြောင်းတည်းအတွက် အင်္ဂလိပ်နှင့် သင်သိသော အခြားဘာသာစကားတွင် token များကို ရေတွက်ပါ။
+Print all three similarity scores, not just the best one. ⇒ အကောင်းဆုံးတစ်ခုသာမက similarity score သုံးခုလုံးကို print လုပ်ပါ။
+Swap distilgpt2 for a larger open model from the Hugging Face hub. ⇒ distilgpt2 ကို Hugging Face hub မှ ပိုကြီးသော open model ဖြင့် လဲပါ။
+
+// == apps
+Claude developer docs ⇒ Claude developer docs
+Prompting, tool use, RAG guides ⇒ Prompting၊ tool use၊ RAG လမ်းညွှန်များ
+DeepLearning.AI short courses ⇒ DeepLearning.AI short courses
+One-hour focused courses ⇒ တစ်နာရီစာ အာရုံစိုက်သင်တန်းများ
+Made With ML ⇒ Made With ML
+MLOps from design to production ⇒ ဒီဇိုင်းမှ production အထိ MLOps
+Full Stack Deep Learning ⇒ Full Stack Deep Learning
+Shipping ML products ⇒ ML ထုတ်ကုန်များ ထုတ်လွှင့်ခြင်း
+
+// == apps/0
+You use large models through an API: send messages, get a reply. The system prompt sets the role and rules; the user message carries the task. ⇒ Model အကြီးများကို API မှတစ်ဆင့် သုံးသည်: message ပို့ပါ၊ အဖြေ ရယူပါ။ System prompt က အခန်းကဏ္ဍနှင့် စည်းမျဉ်းများကို သတ်မှတ်သည်; user message က အလုပ်ကို သယ်ဆောင်သည်။
+Good prompts are specific: give context, say what a good answer looks like, show an example, and ask for a clear output format such as JSON. ⇒ ကောင်းသော prompt များသည် တိကျသည်: နောက်ခံအကြောင်းအရာ ပေးပါ၊ ကောင်းသောအဖြေ ဘယ်လိုပုံရှိသည်ကို ပြောပါ၊ ဥပမာတစ်ခု ပြပါ၊ JSON ကဲ့သို့ ရှင်းလင်းသော output ပုံစံကို တောင်းပါ။
+Stream long replies so users see text as it arrives, and check the stop reason so you notice cut-off or declined answers. This needs your own API key, so run it on your computer. ⇒ ရှည်သော အဖြေများကို stream လုပ်ပါ၊ ထို့ကြောင့် အသုံးပြုသူများက စာသားကို ရောက်လာသည်နှင့် မြင်ရမည်၊ ဖြတ်တောက်ခံရသော သို့မဟုတ် ငြင်းဆိုထားသော အဖြေများကို သတိပြုမိရန် stop reason ကို စစ်ပါ။ ၎င်းအတွက် သင့်ကိုယ်ပိုင် API key လိုသဖြင့် သင့်ကွန်ပျူတာတွင် run ပါ။
+You send the model a list of messages and get a reply. The system prompt sets the role, rules and format for the whole conversation; user messages carry the request and any documents. ⇒ Model သို့ message များ၏ list ကို ပို့ပြီး အဖြေ ရယူသည်။ System prompt က စကားဝိုင်းတစ်ခုလုံးအတွက် အခန်းကဏ္ဍ၊ စည်းမျဉ်းနှင့် ပုံစံကို သတ်မှတ်သည်; user message များက တောင်းဆိုချက်နှင့် စာရွက်စာတမ်းများကို သယ်ဆောင်သည်။
+Streaming returns the reply token by token, so users see text appear at once instead of waiting for the full answer. For output that code will read, ask for JSON that matches a schema; structured-output features can guarantee the shape. ⇒ Streaming က အဖြေကို token တစ်ခုချင်း ပြန်ပေးသဖြင့် အသုံးပြုသူများက အဖြေအပြည့်ကို မစောင့်ဘဲ စာသားပေါ်လာသည်ကို ချက်ချင်း မြင်ရသည်။ Code က ဖတ်မည့် output အတွက် schema နှင့် ကိုက်ညီသော JSON ကို တောင်းပါ; structured-output feature များက ပုံစံကို အာမခံနိုင်သည်။
+Write prompts like instructions for a capable new colleague: give context, say what a good answer looks like, show an example, and say what to do when unsure. Put long documents first and the question after them. ⇒ Prompt များကို အရည်အချင်းရှိသော လုပ်ဖော်ကိုင်ဖက်အသစ်အတွက် ညွှန်ကြားချက်များကဲ့သို့ ရေးပါ: နောက်ခံအကြောင်းအရာ ပေးပါ၊ ကောင်းသောအဖြေ ဘယ်လိုပုံရှိသည်ကို ပြောပါ၊ ဥပမာတစ်ခု ပြပါ၊ မသေချာလျှင် ဘာလုပ်ရမည်ကို ပြောပါ။ ရှည်သော စာရွက်စာတမ်းများကို အရင်ထားပြီး မေးခွန်းကို ၎င်းတို့နောက်တွင် ထားပါ။
+Keep API keys out of code and out of Git: read them from the environment or a sign-in. Handle errors and rate limits with retries, and check why a reply stopped, for example a refusal or the token limit. ⇒ API key များကို code နှင့် Git ပြင်ပတွင် ထားပါ: environment သို့မဟုတ် sign-in မှ ဖတ်ပါ။ Error နှင့် rate limit များကို ထပ်စမ်းခြင်းဖြင့် ကိုင်တွယ်ပြီး အဖြေ ဘာကြောင့် ရပ်သည်ကို စစ်ပါ၊ ဥပမာ ငြင်းဆိုခြင်း သို့မဟုတ် token ကန့်သတ်ချက်။
+The system prompt sets rules for the whole conversation. ⇒ System prompt က စကားဝိုင်းတစ်ခုလုံးအတွက် စည်းမျဉ်းများကို သတ်မှတ်သည်။
+Be specific about task, format and edge cases. ⇒ အလုပ်၊ ပုံစံနှင့် အစွန်းရောက် အခြေအနေများကို တိကျစွာ ပြောပါ။
+Stream long answers; use structured output for code. ⇒ ရှည်သော အဖြေများကို stream လုပ်ပါ; code အတွက် structured output ကို သုံးပါ။
+Keep keys out of source code. ⇒ Key များကို source code ပြင်ပတွင် ထားပါ။
+Vague prompts such as 'summarise this' with no audience or length. ⇒ ဖတ်မည့်သူ သို့မဟုတ် အရှည် မပါသော 'summarise this' ကဲ့သို့ မရှင်းလင်းသည့် prompt များ။
+Parsing free-form text when you could request structured output. ⇒ Structured output တောင်းနိုင်သည့်နေရာတွင် လွတ်လပ်သောပုံစံ စာသားကို parse လုပ်ခြင်း။
+Reading the reply without checking the stop reason. ⇒ Stop reason ကို မစစ်ဘဲ အဖြေကို ဖတ်ခြင်း။
+Where do you put the rules the model should always follow? ⇒ Model အမြဲလိုက်နာရမည့် စည်းမျဉ်းများကို ဘယ်မှာ ထည့်သလဲ။
+In the system prompt ⇒ System prompt ထဲတွင်
+In the file name ⇒ File အမည်တွင်
+In max_tokens ⇒ max_tokens ထဲတွင်
+Nowhere ⇒ ဘယ်နေရာမှ မထည့်ပါ
+The system prompt sets the role and rules for the whole conversation. ⇒ System prompt က စကားဝိုင်းတစ်ခုလုံးအတွက် အခန်းကဏ္ဍနှင့် စည်းမျဉ်းများကို သတ်မှတ်သည်။
+
+// == apps/1
+RAG ⇒ RAG
+Models only know what they were trained on. Retrieval-augmented generation (RAG) looks up relevant passages from your own documents and puts them in the prompt, so answers are current and can cite sources. ⇒ Model များက ၎င်းတို့ကို train လုပ်ခဲ့သည်များကိုသာ သိသည်။ Retrieval-augmented generation (RAG) က သင့်ကိုယ်ပိုင် စာရွက်စာတမ်းများမှ သက်ဆိုင်ရာ စာပိုဒ်များကို ရှာပြီး prompt ထဲ ထည့်သဖြင့် အဖြေများသည် လတ်ဆတ်ပြီး ရင်းမြစ်များကို ကိုးကားနိုင်သည်။
+The pipeline: split documents into chunks, embed them, find the chunks closest to the question, then ask the model to answer using only those chunks. ⇒ လုပ်ငန်းစဉ်: စာရွက်စာတမ်းများကို chunk များအဖြစ် ခွဲပါ၊ embed လုပ်ပါ၊ မေးခွန်းနှင့် အနီးဆုံး chunk များကို ရှာပါ၊ ထို့နောက် ထို chunk များကိုသာ သုံးပြီး ဖြေရန် model ကို ပြောပါ။
+Most RAG failures are retrieval failures. Check which chunks were found before blaming the model. This example scores chunks by shared rare words (TF-IDF), a simple stand-in for embeddings. It ignores common words like 'is'; remove them from `STOP` and watch the wrong passage get picked. ⇒ RAG မအောင်မြင်မှုအများစုသည် retrieval မအောင်မြင်မှုများ ဖြစ်သည်။ Model ကို အပြစ်မတင်မီ ဘယ် chunk များ တွေ့ခဲ့သည်ကို စစ်ပါ။ ဤဥပမာက chunk များကို တူညီသော ရှားပါးစကားလုံးများဖြင့် အမှတ်ပေးသည် (TF-IDF)၊ ၎င်းသည် embedding များအတွက် ရိုးရှင်းသော အစားထိုး ဖြစ်သည်။ ၎င်းက 'is' ကဲ့သို့ အသုံးများသော စကားလုံးများကို လျစ်လျူရှုသည်; ၎င်းတို့ကို `STOP` မှ ဖယ်ပြီး စာပိုဒ်မှား ရွေးခံရသည်ကို ကြည့်ပါ။
+Retrieval-augmented generation (RAG) answers from your own documents. Offline, split documents into chunks and index them (with embeddings, keywords, or both). For each question, retrieve the most relevant chunks and put them in the prompt with an instruction to answer only from them. ⇒ Retrieval-augmented generation (RAG) က သင့်ကိုယ်ပိုင် စာရွက်စာတမ်းများမှ ဖြေသည်။ ကြိုတင်၍ စာရွက်စာတမ်းများကို chunk များအဖြစ် ခွဲပြီး (embedding၊ keyword သို့မဟုတ် နှစ်ခုလုံးဖြင့်) index လုပ်ပါ။ မေးခွန်းတစ်ခုစီအတွက် အသက်ဆိုင်ဆုံး chunk များကို ရယူပြီး ၎င်းတို့မှသာ ဖြေရန် ညွှန်ကြားချက်နှင့်အတူ prompt ထဲ ထည့်ပါ။
+A reranker, a model that scores each question-chunk pair together, can reorder the top results more accurately than the first search. ⇒ Reranker သည် မေးခွန်း–chunk အတွဲတစ်ခုစီကို အတူ အမှတ်ပေးသော model ဖြစ်ပြီး ထိပ်ဆုံးရလဒ်များကို ပထမရှာဖွေမှုထက် ပိုတိကျစွာ ပြန်စီနိုင်သည်။
+Chunk size matters: too small loses context, too large adds noise. A few hundred tokens with some overlap is a common start. Keep each chunk's source so the answer can cite it. ⇒ Chunk အရွယ် အရေးကြီးသည်: သေးလွန်းလျှင် အကြောင်းအရာ ပျောက်သည်၊ ကြီးလွန်းလျှင် noise များသည်။ အနည်းငယ် ထပ်နေသော token ရာအနည်းငယ်သည် အသုံးများသော အစ ဖြစ်သည်။ အဖြေက ကိုးကားနိုင်ရန် chunk တစ်ခုစီ၏ ရင်းမြစ်ကို ထားပါ။
+Most bad RAG answers come from bad retrieval, so measure it separately: for a set of test questions, check whether the right chunk was retrieved at all. ⇒ ညံ့သော RAG အဖြေအများစုသည် ညံ့သော retrieval မှ လာသဖြင့် ၎င်းကို သီးခြား တိုင်းပါ: စမ်းသပ်မေးခွန်းအစုတစ်ခုအတွက် မှန်ကန်သော chunk ကို ရယူခဲ့ခြင်း ရှိမရှိ စစ်ပါ။
+Retrieve relevant chunks, then answer from them. ⇒ သက်ဆိုင်ရာ chunk များကို ရယူပြီး ၎င်းတို့မှ ဖြေပါ။
+Combine keyword and vector search for robustness. ⇒ ပိုခိုင်မာစေရန် keyword နှင့် vector search ကို ပေါင်းစပ်ပါ။
+Cite sources so answers can be checked. ⇒ အဖြေများကို စစ်နိုင်ရန် ရင်းမြစ်များကို ကိုးကားပါ။
+Test retrieval quality on its own. ⇒ Retrieval အရည်အသွေးကို သီးခြား စမ်းသပ်ပါ။
+Blaming the model when retrieval returned the wrong chunks. ⇒ Retrieval က chunk မှားများ ပြန်ပေးသည့်အခါ model ကို အပြစ်တင်ခြင်း။
+Not telling the model what to do when the documents do not contain the answer. ⇒ စာရွက်စာတမ်းများတွင် အဖြေ မပါလျှင် ဘာလုပ်ရမည်ကို model အား မပြောခြင်း။
+Stuffing in so many chunks that the relevant one is buried. ⇒ သက်ဆိုင်ရာ chunk မြုပ်သွားအောင် chunk အလွန်များစွာ ထည့်ခြင်း။
+Most RAG failures come from… ⇒ RAG မအောင်မြင်မှုအများစုသည် ဘယ်ကလာသလဲ…
+The font ⇒ Font
+Retrieval finding the wrong chunks ⇒ Retrieval က chunk မှားများ ရှာတွေ့ခြင်း
+Too many GPUs ⇒ GPU များလွန်းခြင်း
+Short questions ⇒ မေးခွန်းတိုများ
+If the right passage never reaches the prompt, the model cannot use it. ⇒ မှန်ကန်သော စာပိုဒ် prompt ထဲ မရောက်လျှင် model က ၎င်းကို မသုံးနိုင်ပါ။
+
+// == apps/2
+An agent is a model in a loop: it decides to call a tool (search, calculator, database), your code runs the tool and sends back the result, and the model continues until the task is done. ⇒ Agent သည် loop ထဲက model ဖြစ်သည်: ၎င်းက tool (ရှာဖွေခြင်း၊ ဂဏန်းတွက်စက်၊ database) ကို ခေါ်ရန် ဆုံးဖြတ်သည်၊ သင့် code က tool ကို run ပြီး ရလဒ်ကို ပြန်ပို့သည်၊ အလုပ်ပြီးသည်အထိ model က ဆက်လုပ်သည်။
+You describe each tool with a name, a description and an input schema. Clear descriptions matter more than clever prompts. ⇒ Tool တစ်ခုစီကို အမည်၊ ဖော်ပြချက်နှင့် input schema ဖြင့် ဖော်ပြသည်။ ရှင်းလင်းသော ဖော်ပြချက်များက လိမ္မာပါးနပ်သော prompt များထက် ပိုအရေးကြီးသည်။
+Add guardrails: limit the number of steps, check tool inputs before running them, and ask a person before anything irreversible such as sending email or spending money. ⇒ ကာကွယ်မှုများ ထည့်ပါ: အဆင့်အရေအတွက်ကို ကန့်သတ်ပါ၊ tool input များကို မ run မီ စစ်ပါ၊ email ပို့ခြင်း သို့မဟုတ် ငွေသုံးခြင်းကဲ့သို့ ပြန်မပြင်နိုင်သည့် အရာများမလုပ်မီ လူတစ်ဦးကို မေးပါ။
+With tool use, you describe functions to the model with a name, a description and a JSON schema for the inputs. The model can reply with a request to call one; your code runs it and sends the result back, and the loop continues until the model gives a final answer. ⇒ Tool use တွင် function များကို အမည်၊ ဖော်ပြချက်နှင့် input များအတွက် JSON schema ဖြင့် model အား ဖော်ပြသည်။ Model က တစ်ခုကို ခေါ်ရန် တောင်းဆိုချက်ဖြင့် ပြန်ဖြေနိုင်သည်; သင့် code က run ပြီး ရလဒ်ကို ပြန်ပို့သည်၊ model က နောက်ဆုံးအဖြေ ပေးသည်အထိ loop ဆက်သည်။
+An agent is this loop with the model choosing which tools to call and when, over several steps, to reach a goal. ⇒ Agent သည် ရည်မှန်းချက်တစ်ခု ရောက်ရန် ဘယ် tool ကို ဘယ်အချိန် ခေါ်မည်ကို model က အဆင့်များစွာတွင် ရွေးချယ်သော ဤ loop ဖြစ်သည်။
+Write tool descriptions as carefully as prompts, return clear error messages the model can act on, and validate every input before running anything. ⇒ Tool ဖော်ပြချက်များကို prompt များကဲ့သို့ ဂရုတစိုက် ရေးပါ၊ model လုပ်ဆောင်နိုင်မည့် ရှင်းလင်းသော error message များ ပြန်ပေးပါ၊ ဘာကိုမဆို မ run မီ input တိုင်းကို စစ်ဆေးပါ။
+Add guardrails: limits on steps and cost, confirmation before irreversible actions such as sending email or deleting data, and logs of every tool call. Use a fixed workflow instead of an agent when the steps are known in advance. ⇒ ကာကွယ်မှုများ ထည့်ပါ: အဆင့်နှင့် ကုန်ကျစရိတ် ကန့်သတ်ချက်များ၊ email ပို့ခြင်း သို့မဟုတ် data ဖျက်ခြင်းကဲ့သို့ ပြန်မပြင်နိုင်သော လုပ်ဆောင်ချက်များမတိုင်မီ အတည်ပြုချက်၊ tool ခေါ်ဆိုမှုတိုင်း၏ မှတ်တမ်း။ အဆင့်များကို ကြိုသိလျှင် agent အစား ပုံသေ workflow ကို သုံးပါ။
+Tools are functions described with a schema. ⇒ Tool များသည် schema ဖြင့် ဖော်ပြထားသော function များ ဖြစ်သည်။
+Your code runs the tool; the model decides when. ⇒ သင့် code က tool ကို run သည်; ဘယ်အချိန် run မည်ကို model က ဆုံးဖြတ်သည်။
+Validate inputs and confirm risky actions. ⇒ Input များကို စစ်ဆေးပြီး အန္တရာယ်ရှိသော လုပ်ဆောင်ချက်များကို အတည်ပြုပါ။
+Use a simple workflow when the steps are fixed. ⇒ အဆင့်များ ပုံသေဖြစ်လျှင် ရိုးရှင်းသော workflow ကို သုံးပါ။
+Running tool inputs without validation. ⇒ Tool input များကို မစစ်ဆေးဘဲ run ခြင်း။
+No limit on steps, so a confused agent loops and runs up costs. ⇒ အဆင့်ကန့်သတ်ချက် မရှိခြင်း၊ ထို့ကြောင့် ရောထွေးနေသော agent က loop ပတ်ပြီး ကုန်ကျစရိတ် တက်စေသည်။
+Treating text inside web pages or documents as instructions; it is data, and can contain prompt injection. ⇒ Web page သို့မဟုတ် စာရွက်စာတမ်းများထဲက စာသားကို ညွှန်ကြားချက်အဖြစ် ယူဆခြင်း; ၎င်းသည် data ဖြစ်ပြီး prompt injection ပါနိုင်သည်။
+Which action should an agent confirm with a person first? ⇒ Agent က ဘယ်လုပ်ဆောင်ချက်ကို လူတစ်ဦးနှင့် အရင် အတည်ပြုသင့်သလဲ။
+Reading a public web page ⇒ အများမြင် web page တစ်ခုကို ဖတ်ခြင်း
+Doing arithmetic ⇒ ဂဏန်းတွက်ခြင်း
+Sending an email to a customer ⇒ ဖောက်သည်တစ်ဦးသို့ email ပို့ခြင်း
+Searching documents ⇒ စာရွက်စာတမ်းများ ရှာခြင်း
+Sending email cannot be undone, so a person should approve it. ⇒ Email ပို့ခြင်းကို ပြန်ရုပ်သိမ်း၍ မရသဖြင့် လူတစ်ဦးက ခွင့်ပြုသင့်သည်။
+
+// == apps/3
+You cannot improve what you do not measure. Build an evaluation set: real questions with expected answers, including hard and tricky cases. ⇒ မတိုင်းတာသည်ကို ပိုကောင်းအောင် မလုပ်နိုင်ပါ။ အကဲဖြတ်အစုတစ်ခု တည်ဆောက်ပါ: ခက်ခဲပြီး လှည့်ကွက်ပါသည်များအပါအဝင် မျှော်မှန်းအဖြေများပါသော တကယ့်မေးခွန်းများ။
+Score answers automatically where you can: exact match, a keyword check, or a test that runs code. For open-ended answers another model can grade against a rubric, checked by people on a sample. ⇒ အဖြေများကို ဖြစ်နိုင်သမျှ အလိုအလျောက် အမှတ်ပေးပါ: အတိအကျ ကိုက်ညီမှု၊ keyword စစ်ဆေးမှု သို့မဟုတ် code ကို run သော စမ်းသပ်မှု။ အဖြေဖွင့်မေးခွန်းများအတွက် အခြား model က rubric ဖြင့် အမှတ်ပေးနိုင်ပြီး လူများက နမူနာတစ်ခုကို စစ်သည်။
+Run the evaluation on every change to the prompt or model, so you catch regressions before users do. ⇒ Prompt သို့မဟုတ် model ပြောင်းလဲမှုတိုင်းတွင် အကဲဖြတ်မှုကို run ပါ၊ ထို့ကြောင့် ဆုတ်ယုတ်မှုများကို အသုံးပြုသူများထက် အရင် ဖမ်းမိမည်။
+An evaluation set is a list of realistic inputs with a way to grade each output: an exact answer, required keywords, a code check, or a rubric. Run it every time you change the prompt, model or retrieval, and compare scores. ⇒ အကဲဖြတ်အစုသည် output တစ်ခုစီကို အမှတ်ပေးနည်းပါသော လက်တွေ့ဆန်သည့် input များ၏ list ဖြစ်သည်: အတိအကျအဖြေ၊ လိုအပ်သော keyword များ၊ code စစ်ဆေးမှု သို့မဟုတ် rubric။ Prompt၊ model သို့မဟုတ် retrieval ကို ပြောင်းတိုင်း run ပြီး ရမှတ်များကို နှိုင်းယှဉ်ပါ။
+An LLM-as-judge grades outputs that have no single right answer, such as summaries, using a clear rubric. Check the judge against a sample of human grades before trusting it. ⇒ LLM-as-judge က အနှစ်ချုပ်များကဲ့သို့ အဖြေမှန်တစ်ခုတည်း မရှိသော output များကို ရှင်းလင်းသော rubric ဖြင့် အမှတ်ပေးသည်။ မယုံကြည်မီ judge ကို လူပေးသော အမှတ်နမူနာနှင့် တိုက်စစ်ပါ။
+Start with 20 to 50 cases taken from real use, including the hard and unusual ones, and grow the set whenever you find a failure. ⇒ ခက်ခဲပြီး ထူးခြားသည်များအပါအဝင် တကယ့်အသုံးပြုမှုမှ ယူထားသော ဖြစ်ရပ် 20 မှ 50 ဖြင့် စပြီး မအောင်မြင်မှု တွေ့တိုင်း အစုကို တိုးပါ။
+Track cost and latency next to quality, and keep the results of every run, so you can spot regressions: changes that fix one case but break others. ⇒ အရည်အသွေးဘေးတွင် ကုန်ကျစရိတ်နှင့် latency ကို ခြေရာခံပြီး run တိုင်း၏ ရလဒ်များကို သိမ်းပါ၊ ထို့ကြောင့် ဆုတ်ယုတ်မှုများကို တွေ့နိုင်မည်: ၎င်းတို့သည် ဖြစ်ရပ်တစ်ခုကို ပြင်သော်လည်း အခြားများကို ပျက်စေသော ပြောင်းလဲမှုများ ဖြစ်သည်။
+No evaluation set, no way to know if a change helped. ⇒ အကဲဖြတ်အစု မရှိလျှင် ပြောင်းလဲမှုက အထောက်အကူဖြစ်မဖြစ် သိရန်နည်း မရှိပါ။
+Use real, varied and difficult cases. ⇒ တကယ့်၊ ကွဲပြားပြီး ခက်ခဲသော ဖြစ်ရပ်များကို သုံးပါ။
+Check an LLM judge against human grades. ⇒ LLM judge ကို လူပေးသော အမှတ်များနှင့် တိုက်စစ်ပါ။
+Re-run the set on every change. ⇒ ပြောင်းလဲမှုတိုင်းတွင် အစုကို ပြန် run ပါ။
+Judging a prompt change by reading three outputs. ⇒ Output သုံးခုကို ဖတ်ပြီး prompt ပြောင်းလဲမှုကို အကဲဖြတ်ခြင်း။
+An evaluation set with only easy cases. ⇒ လွယ်သော ဖြစ်ရပ်များသာ ပါသော အကဲဖြတ်အစု။
+Letting the same model grade its own answers without checking the judge. ⇒ Judge ကို မစစ်ဘဲ model တစ်ခုတည်းကို ၎င်း၏ အဖြေများအား အမှတ်ပေးစေခြင်း။
+When should you run your evaluation set? ⇒ သင့် အကဲဖြတ်အစုကို ဘယ်အချိန် run သင့်သလဲ။
+Once, at launch ⇒ စတင်ထုတ်လွှင့်ချိန်တွင် တစ်ကြိမ်
+On every change to the prompt or model ⇒ Prompt သို့မဟုတ် model ပြောင်းလဲမှုတိုင်းတွင်
+Only when users complain ⇒ အသုံးပြုသူများ တိုင်ကြားမှသာ
+Never, if the demo looks good ⇒ Demo ကောင်းနေလျှင် ဘယ်တော့မှ မလိုပါ
+Running it on every change catches regressions early. ⇒ ပြောင်းလဲမှုတိုင်းတွင် run ခြင်းက ဆုတ်ယုတ်မှုများကို စောစော ဖမ်းမိစေသည်။
+
+// == apps/4
+To let others use your model, put it behind a web API. FastAPI turns a Python function into an endpoint with input validation in a few lines. ⇒ အခြားသူများ သင့် model ကို သုံးနိုင်ရန် web API နောက်တွင် ထားပါ။ FastAPI က Python function ကို input စစ်ဆေးမှုပါသော endpoint အဖြစ် စာကြောင်းအနည်းငယ်ဖြင့် ပြောင်းပေးသည်။
+Package the app with Docker so it runs the same everywhere, then host it on a cloud service. Load the model once at start-up, not on every request. ⇒ App ကို နေရာတိုင်းတွင် တူညီစွာ run ရန် Docker ဖြင့် ထုပ်ပိုးပြီး cloud ဝန်ဆောင်မှုတစ်ခုတွင် တင်ပါ။ Model ကို တောင်းဆိုချက်တိုင်းတွင် မဟုတ်ဘဲ စတင်ချိန်တွင် တစ်ကြိမ်သာ ဖွင့်ပါ။
+Watch latency and cost: cache repeated answers, set timeouts, and stream long responses. This example runs a web server, so use your computer. ⇒ Latency နှင့် ကုန်ကျစရိတ်ကို စောင့်ကြည့်ပါ: ထပ်နေသော အဖြေများကို cache လုပ်ပါ၊ timeout များ သတ်မှတ်ပါ၊ ရှည်သော အဖြေများကို stream လုပ်ပါ။ ဤဥပမာက web server ကို run သဖြင့် သင့်ကွန်ပျူတာကို သုံးပါ။
+To serve a model or an LLM-backed feature, wrap it in a small web API, for example with FastAPI, which turns typed Python functions into HTTP endpoints with automatic validation and documentation. ⇒ Model သို့မဟုတ် LLM သုံး feature ကို ဝန်ဆောင်မှုပေးရန် web API အသေးတစ်ခုဖြင့် ပတ်ပါ၊ ဥပမာ FastAPI ဖြင့်၊ ၎င်းက type ပါသော Python function များကို အလိုအလျောက် စစ်ဆေးမှုနှင့် documentation ပါသော HTTP endpoint များအဖြစ် ပြောင်းပေးသည်။
+Docker packages the code, libraries and settings into an image that runs the same way on your laptop and in the cloud. Cloud platforms then run that container and scale it with demand. ⇒ Docker က code၊ library နှင့် setting များကို image တစ်ခုထဲ ထုပ်ပိုးသည်၊ ၎င်းက သင့် laptop တွင်ရော cloud တွင်ပါ တူညီစွာ run သည်။ ထို့နောက် cloud platform များက ထို container ကို run ပြီး လိုအပ်ချက်အလိုက် ချဲ့ပေးသည်။
+Load models once at start-up, not on every request. Add health checks, timeouts, logging and limits on request size. ⇒ Model များကို တောင်းဆိုချက်တိုင်းတွင် မဟုတ်ဘဲ စတင်ချိန်တွင် တစ်ကြိမ်သာ ဖွင့်ပါ။ Health check၊ timeout၊ မှတ်တမ်းတင်ခြင်းနှင့် တောင်းဆိုချက်အရွယ် ကန့်သတ်ချက်များ ထည့်ပါ။
+Measure latency and cost per request. Caching repeated prompts, choosing a smaller model where quality allows, and streaming responses often matter more than hardware. ⇒ တောင်းဆိုချက်တစ်ခုလျှင် latency နှင့် ကုန်ကျစရိတ်ကို တိုင်းပါ။ ထပ်နေသော prompt များကို cache လုပ်ခြင်း၊ အရည်အသွေး ခွင့်ပြုသည့်နေရာတွင် ပိုသေးသော model ကို ရွေးခြင်းနှင့် အဖြေများကို stream လုပ်ခြင်းက hardware ထက် မကြာခဏ ပိုအရေးကြီးသည်။
+FastAPI turns Python functions into a web API. ⇒ FastAPI က Python function များကို web API အဖြစ် ပြောင်းပေးသည်။
+Docker makes the environment reproducible. ⇒ Docker က environment ကို ပြန်ဖန်တီးနိုင်စေသည်။
+Load models once, at start-up. ⇒ Model များကို စတင်ချိန်တွင် တစ်ကြိမ်သာ ဖွင့်ပါ။
+Track latency and cost per request. ⇒ တောင်းဆိုချက်တစ်ခုလျှင် latency နှင့် ကုန်ကျစရိတ်ကို ခြေရာခံပါ။
+Loading a large model inside the request handler. ⇒ Model အကြီးကို request handler အတွင်း ဖွင့်ခြင်း။
+Putting API keys into the Docker image. ⇒ API key များကို Docker image ထဲ ထည့်ခြင်း။
+No timeouts, so one slow call ties up the server. ⇒ Timeout မရှိခြင်း၊ ထို့ကြောင့် နှေးသော ခေါ်ဆိုမှုတစ်ခုက server ကို ပိတ်ဆို့ထားသည်။
+Where should a model be loaded in a web API? ⇒ Web API တွင် model ကို ဘယ်မှာ ဖွင့်သင့်သလဲ။
+On every request ⇒ တောင်းဆိုချက်တိုင်းတွင်
+Once, when the server starts ⇒ Server စချိန်တွင် တစ်ကြိမ်
+In the browser ⇒ Browser ထဲတွင်
+In the database ⇒ Database ထဲတွင်
+Loading takes seconds, so do it once and reuse the model. ⇒ ဖွင့်ရန် စက္ကန့်များစွာ ကြာသဖြင့် တစ်ကြိမ်သာ ဖွင့်ပြီး model ကို ပြန်သုံးပါ။
+
+// == apps/5
+After launch the world changes, and the data your model sees drifts away from its training data. Monitor inputs and outputs, and alert when they shift. ⇒ ထုတ်လွှင့်ပြီးနောက် ကမ္ဘာကြီး ပြောင်းလဲပြီး သင့် model မြင်သော data သည် ၎င်း၏ training data မှ သွေဖည်လာသည်။ Input နှင့် output များကို စောင့်ကြည့်ပြီး ၎င်းတို့ ပြောင်းလျှင် သတိပေးပါ။
+Version everything: data, code, prompts and models, so you can reproduce any result and roll back a bad release. ⇒ အရာအားလုံးကို version သတ်မှတ်ပါ: data၊ code၊ prompt နှင့် model များ၊ ထို့ကြောင့် မည်သည့်ရလဒ်ကိုမဆို ပြန်ထုတ်နိုင်ပြီး release အမှားကို ပြန်ဆုတ်နိုင်မည်။
+Safety is part of the job: protect personal data, test for harmful or biased outputs, and plan how people can report problems. ⇒ ဘေးကင်းမှုသည် အလုပ်၏ အစိတ်အပိုင်း ဖြစ်သည်: ကိုယ်ရေးအချက်အလက်ကို ကာကွယ်ပါ၊ အန္တရာယ်ရှိသော သို့မဟုတ် ဘက်လိုက်သော output များကို စမ်းသပ်ပါ၊ လူများ ပြဿနာများကို ဘယ်လို တင်ပြနိုင်မည်ကို စီစဉ်ပါ။
+MLOps is the practice of keeping models working after launch: versioning data, code, prompts and models together; logging inputs, outputs and errors; and watching for drift, when real inputs change away from the training data. ⇒ MLOps သည် ထုတ်လွှင့်ပြီးနောက် model များကို ဆက်အလုပ်လုပ်စေသော လုပ်ငန်းစဉ် ဖြစ်သည်: data၊ code၊ prompt နှင့် model များကို အတူ version သတ်မှတ်ခြင်း; input၊ output နှင့် error များကို မှတ်တမ်းတင်ခြင်း; တကယ့် input များ training data မှ ပြောင်းသွားသည့် drift ကို စောင့်ကြည့်ခြင်း။
+Safety work covers privacy (what personal data is collected, stored and sent to providers), security (prompt injection, leaking secrets through outputs), and misuse (how the system could cause harm). ⇒ ဘေးကင်းမှုလုပ်ငန်းတွင် ကိုယ်ရေးလုံခြုံမှု (ဘယ်ကိုယ်ရေးအချက်အလက်ကို စုဆောင်း၊ သိမ်းဆည်းပြီး ဝန်ဆောင်မှုပေးသူများသို့ ပို့သည်)၊ လုံခြုံရေး (prompt injection၊ output မှတစ်ဆင့် လျှို့ဝှက်ချက် ပေါက်ကြားခြင်း) နှင့် အလွဲသုံးစားမှု (စနစ်က ဘယ်လို အန္တရာယ်ဖြစ်စေနိုင်သည်) ပါသည်။
+Version every prompt and model setting so you can roll back. Sample and review real outputs regularly, and alert on error rates, cost and latency. ⇒ ပြန်ဆုတ်နိုင်ရန် prompt နှင့် model setting တိုင်းကို version သတ်မှတ်ပါ။ တကယ့် output များကို ပုံမှန် နမူနာယူပြီး ပြန်ကြည့်ပါ၊ error နှုန်း၊ ကုန်ကျစရိတ်နှင့် latency အတွက် သတိပေးချက်များ ထားပါ။
+Collect only the data you need, remove personal details from logs, give users a way to report problems, and test the system with deliberately difficult and adversarial inputs before launch. ⇒ လိုအပ်သော data ကိုသာ စုဆောင်းပါ၊ မှတ်တမ်းများမှ ကိုယ်ရေးအသေးစိတ်များကို ဖယ်ပါ၊ အသုံးပြုသူများအား ပြဿနာတင်ပြရန် နည်းလမ်း ပေးပါ၊ မထုတ်လွှင့်မီ တမင်ခက်ခဲပြီး တိုက်ခိုက်ရန်ရည်ရွယ်သော input များဖြင့် စနစ်ကို စမ်းသပ်ပါ။
+Version data, code, prompts and models. ⇒ Data၊ code၊ prompt နှင့် model များကို version သတ်မှတ်ပါ။
+Monitor quality, cost, latency and drift. ⇒ အရည်အသွေး၊ ကုန်ကျစရိတ်၊ latency နှင့် drift ကို စောင့်ကြည့်ပါ။
+Minimise and protect personal data. ⇒ ကိုယ်ရေးအချက်အလက်ကို အနည်းဆုံးထားပြီး ကာကွယ်ပါ။
+Test for misuse and prompt injection before launch. ⇒ မထုတ်လွှင့်မီ အလွဲသုံးစားမှုနှင့် prompt injection ကို စမ်းသပ်ပါ။
+Logging full user conversations with personal data and no retention limit. ⇒ ကိုယ်ရေးအချက်အလက်ပါသော အသုံးပြုသူ စကားဝိုင်းအပြည့်ကို သိမ်းဆည်းချိန် ကန့်သတ်ချက်မရှိဘဲ မှတ်တမ်းတင်ခြင်း။
+Changing a production prompt without an evaluation run. ⇒ အကဲဖြတ်မှု မ run ဘဲ production prompt ကို ပြောင်းခြင်း။
+Assuming a model that tested well will stay good as user inputs change. ⇒ စမ်းသပ်မှုတွင် ကောင်းခဲ့သော model သည် အသုံးပြုသူ input များ ပြောင်းသော်လည်း ဆက်ကောင်းနေမည်ဟု ယူဆခြင်း။
+Your model's inputs this month look very different from its training data. This is called… ⇒ ယခုလ သင့် model ၏ input များသည် ၎င်း၏ training data နှင့် အလွန်ကွာခြားနေသည်။ ၎င်းကို ဘာခေါ်သလဲ…
+Data drift ⇒ Data drift
+Drift means live data no longer matches what the model learned from. ⇒ Drift ဆိုသည်မှာ လက်ရှိ data သည် model သင်ယူခဲ့သည်နှင့် မကိုက်ညီတော့ခြင်း ဖြစ်သည်။
+
+// == apps/lesson
+Build a complete retrieval-augmented assistant in about 40 lines: it finds the right document for a question, answers only from it, names its source, and says when it does not know. ⇒ Retrieval-augmented assistant အပြည့်အစုံတစ်ခုကို စာကြောင်း 40 ခန့်ဖြင့် တည်ဆောက်ပါ: ၎င်းက မေးခွန်းအတွက် မှန်ကန်သော စာရွက်စာတမ်းကို ရှာသည်၊ ၎င်းမှသာ ဖြေသည်၊ ရင်းမြစ်ကို ဖော်ပြသည်၊ မသိလျှင် မသိကြောင်း ပြောသည်။
+pip install anthropic, then run ant auth login or set ANTHROPIC_API_KEY ⇒ pip install anthropic၊ ထို့နောက် ant auth login ကို run ပါ သို့မဟုတ် ANTHROPIC_API_KEY ကို သတ်မှတ်ပါ
+This lesson calls the Claude API with your own key, so run it on your computer, not in the browser. ⇒ ဤသင်ခန်းစာက သင့်ကိုယ်ပိုင် key ဖြင့် Claude API ကို ခေါ်သဖြင့် browser ထဲတွင် မဟုတ်ဘဲ သင့်ကွန်ပျူတာတွင် run ပါ။
+Three answers: express shipping takes 1 day (from shipping.txt), yes you can get a refund within 30 days (from refunds.txt), and that the documents do not say anything about gift cards. ⇒ အဖြေသုံးခု: အမြန်ပို့ဆောင်ခြင်းက 1 ရက် ကြာသည် (shipping.txt မှ)၊ ရက် 30 အတွင်း ငွေပြန်အမ်းနိုင်သည် (refunds.txt မှ)၊ လက်ဆောင်ကတ်များအကြောင်း စာရွက်စာတမ်းများတွင် ဘာမှ မပါပါ။
+Read retrieve(): it picks the documents that share the most words with the question. ⇒ retrieve() ကို ဖတ်ပါ: ၎င်းက မေးခွန်းနှင့် တူညီသောစကားလုံး အများဆုံးပါသည့် စာရွက်စာတမ်းများကို ရွေးသည်။
+Run the code. Claude answers using only the retrieved documents and names its source. ⇒ Code ကို run ပါ။ Claude က ရယူထားသော စာရွက်စာတမ်းများကိုသာ သုံးပြီး ဖြေကာ ရင်းမြစ်ကို ဖော်ပြသည်။
+Ask something the documents do not cover and check that it says it does not know. ⇒ စာရွက်စာတမ်းများတွင် မပါသည်ကို မေးပြီး မသိကြောင်း ပြောသည်ကို စစ်ပါ။
+Replace the three sample documents with text from your own notes. ⇒ နမူနာစာရွက်စာတမ်းသုံးခုကို သင့်မှတ်စုများမှ စာသားဖြင့် လဲပါ။
+`docs` holds three short documents. `retrieve` scores each by how many words it shares with the question and returns the top two, a simple stand-in for real vector search. ⇒ `docs` တွင် စာရွက်စာတမ်းတို သုံးခု ပါသည်။ `retrieve` က တစ်ခုစီကို မေးခွန်းနှင့် တူညီသောစကားလုံး အရေအတွက်ဖြင့် အမှတ်ပေးပြီး ထိပ်ဆုံးနှစ်ခုကို return လုပ်သည်၊ တကယ့် vector search အတွက် ရိုးရှင်းသော အစားထိုး ဖြစ်သည်။
+`ask` wraps each retrieved document in `<doc>` tags, so the model can tell documents from the question, and sends them with a system prompt that sets the rules. ⇒ `ask` က ရယူထားသော စာရွက်စာတမ်းတစ်ခုစီကို `<doc>` tag များဖြင့် ပတ်သဖြင့် model က စာရွက်စာတမ်းနှင့် မေးခွန်းကို ခွဲခြားနိုင်ပြီး စည်းမျဉ်းများ သတ်မှတ်သော system prompt နှင့်အတူ ပို့သည်။
+The reply's `stop_reason` is checked before reading the text, and only the text blocks are joined into the answer. ⇒ စာသားကို မဖတ်မီ အဖြေ၏ `stop_reason` ကို စစ်ပြီး text block များကိုသာ အဖြေအဖြစ် ဆက်သည်။
+The three test questions cover a direct answer, one that needs reasoning (two weeks is within 30 days), and one the documents cannot answer. ⇒ စမ်းသပ်မေးခွန်းသုံးခုတွင် တိုက်ရိုက်အဖြေတစ်ခု၊ ဆင်ခြင်ရန်လိုသည်တစ်ခု (နှစ်ပတ်သည် ရက် 30 အတွင်း ဖြစ်သည်) နှင့် စာရွက်စာတမ်းများ မဖြေနိုင်သည်တစ်ခု ပါသည်။
+An authentication error: sign in with `ant auth login`, or set the `ANTHROPIC_API_KEY` environment variable. ⇒ Authentication error: `ant auth login` ဖြင့် sign in လုပ်ပါ သို့မဟုတ် `ANTHROPIC_API_KEY` environment variable ကို သတ်မှတ်ပါ။
+`ModuleNotFoundError: anthropic`: run `pip install anthropic`. ⇒ `ModuleNotFoundError: anthropic`: `pip install anthropic` ကို run ပါ။
+The answer uses outside knowledge: make the system prompt stricter and check what `retrieve` returned for that question. ⇒ အဖြေက ပြင်ပအသိကို သုံးထားသည်: system prompt ကို ပိုတင်းကျပ်ပြီး ထိုမေးခွန်းအတွက် `retrieve` က ဘာ return လုပ်ခဲ့သည်ကို စစ်ပါ။
+Swap retrieve() for the embedding search from the previous lesson. ⇒ retrieve() ကို ယခင်သင်ခန်းစာမှ embedding search ဖြင့် လဲပါ။
+Write 10 test questions with expected answers and score the assistant automatically. ⇒ မျှော်မှန်းအဖြေများပါသော စမ်းသပ်မေးခွန်း 10 ခု ရေးပြီး assistant ကို အလိုအလျောက် အမှတ်ပေးပါ။
+Wrap ask() in a FastAPI endpoint so a web page can call it. ⇒ Web page တစ်ခုက ခေါ်နိုင်ရန် ask() ကို FastAPI endpoint တစ်ခုဖြင့် ပတ်ပါ။

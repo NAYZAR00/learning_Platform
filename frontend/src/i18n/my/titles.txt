@@ -1,0 +1,489 @@
+// Titles and short descriptions. Python terms that programmers use every day stay in English.
+// ---- Learning path ----
+Unit #1 checkpoint ⇒ အခန်း #1 စစ်ဆေးမှတ်
+Python Fundamentals ⇒ Python အခြေခံ
+Run your first programs and learn how Python reads code. ⇒ ပထမဆုံး ပရိုဂရမ်များကို run ပြီး Python က code ကို ဘယ်လိုဖတ်သလဲ လေ့လာပါ။
+Hello, Python ⇒ မင်္ဂလာပါ Python
+Comments and print ⇒ Comment နှင့် print
+Running scripts ⇒ Script များ run ခြင်း
+Reading errors ⇒ Error များ ဖတ်ခြင်း
+Print a receipt ⇒ ဘောက်ချာ ထုတ်ပါ
+Variables and Data Types ⇒ Variable နှင့် Data Type များ
+Store values and work with numbers, text and booleans. ⇒ တန်ဖိုးများ သိမ်းပြီး ဂဏန်း၊ စာသားနှင့် boolean များကို သုံးပါ။
+Variables ⇒ Variable များ
+Numbers and maths ⇒ ဂဏန်းနှင့် တွက်ချက်မှု
+Strings ⇒ String များ
+Type conversion ⇒ Type ပြောင်းခြင်း
+Temperature converter ⇒ အပူချိန် ပြောင်းစက်
+Conditional Statements ⇒ အခြေအနေအလိုက် ဆုံးဖြတ်ခြင်း
+Make decisions with if, elif and else. ⇒ if၊ elif နှင့် else ဖြင့် ဆုံးဖြတ်ချက်ချပါ။
+Comparisons ⇒ နှိုင်းယှဉ်ခြင်း
+if and else ⇒ if နှင့် else
+elif chains ⇒ elif အဆက်များ
+Grade calculator ⇒ အဆင့်သတ်မှတ် တွက်စက်
+Loops ⇒ Loop များ
+Repeat work with for and while loops. ⇒ for နှင့် while loop ဖြင့် အလုပ်များကို ထပ်ခါထပ်ခါ လုပ်ပါ။
+for loops ⇒ for loop
+while loops ⇒ while loop
+break and continue ⇒ break နှင့် continue
+Lists and Dictionaries ⇒ List နှင့် Dictionary များ
+Group data in lists and look it up in dictionaries. ⇒ ဒေတာကို list တွင် စုပြီး dictionary တွင် ရှာဖွေပါ။
+Lists ⇒ List များ
+Slicing ⇒ Slicing (ဖြတ်ယူခြင်း)
+Dictionaries ⇒ Dictionary များ
+Comprehensions ⇒ Comprehension များ
+Word counter ⇒ စကားလုံး ရေတွက်စက်
+Functions ⇒ Function များ
+Package code into reusable functions. ⇒ Code ကို ပြန်သုံးနိုင်သော function များအဖြစ် စုစည်းပါ။
+Defining functions ⇒ Function သတ်မှတ်ခြင်း
+Parameters and returns ⇒ Parameter နှင့် return
+Default arguments ⇒ Default argument များ
+Scope ⇒ Scope (သက်ရောက်နယ်ပယ်)
+Password checker ⇒ Password စစ်ဆေးစက်
+Object-Oriented Programming ⇒ Object-Oriented Programming (OOP)
+Model things with classes, objects and methods. ⇒ Class၊ object နှင့် method များဖြင့် အရာဝတ္ထုများကို ပုံစံချပါ။
+Classes and objects ⇒ Class နှင့် object များ
+Methods ⇒ Method များ
+Inheritance ⇒ Inheritance (အမွေဆက်ခံခြင်း)
+Special methods ⇒ အထူး method များ
+Bank account class ⇒ ဘဏ်စာရင်း class
+Algorithms and Data Structures ⇒ Algorithm နှင့် Data Structure များ
+Search, sort and measure how fast code runs. ⇒ ရှာဖွေ၊ စီပြီး code ဘယ်လောက်မြန်သလဲ တိုင်းတာပါ။
+Big-O thinking ⇒ Big-O အတွေးအခေါ်
+Searching ⇒ ရှာဖွေခြင်း
+Sorting ⇒ စီခြင်း
+Stacks and queues ⇒ Stack နှင့် queue များ
+Binary search ⇒ Binary search
+Mathematics for AI ⇒ AI အတွက် သင်္ချာ
+Vectors, matrices, derivatives and probability for ML. ⇒ ML အတွက် vector၊ matrix၊ derivative နှင့် ဖြစ်တန်စွမ်း။
+Vectors ⇒ Vector များ
+Matrices ⇒ Matrix များ
+Derivatives ⇒ Derivative များ
+Probability ⇒ ဖြစ်တန်စွမ်း
+Dot product by hand ⇒ Dot product ကို ကိုယ်တိုင်တွက်ခြင်း
+Data Science ⇒ Data Science
+Explore and clean data with NumPy and pandas. ⇒ NumPy နှင့် pandas ဖြင့် ဒေတာကို လေ့လာပြီး သန့်စင်ပါ။
+NumPy arrays ⇒ NumPy array များ
+pandas DataFrames ⇒ pandas DataFrame များ
+Cleaning data ⇒ ဒေတာ သန့်စင်ခြင်း
+Charts ⇒ ဇယားပုံများ
+Machine Learning ⇒ Machine Learning
+Train, evaluate and improve models with scikit-learn. ⇒ scikit-learn ဖြင့် model များကို လေ့ကျင့်၊ အကဲဖြတ်၊ တိုးတက်အောင်လုပ်ပါ။
+Supervised learning ⇒ Supervised learning (အဖြေပါ ဒေတာဖြင့် သင်ခြင်း)
+Train and test sets ⇒ Train နှင့် test set များ
+Evaluation metrics ⇒ အကဲဖြတ် တိုင်းတာချက်များ
+Overfitting ⇒ Overfitting (အလွန်အကျွံ ကိုက်ညီခြင်း)
+k-nearest neighbours ⇒ k-nearest neighbours (အနီးဆုံး အိမ်နီးချင်း)
+Deep Learning ⇒ Deep Learning
+Build neural networks from neurons to training loops. ⇒ Neuron မှ training loop အထိ neural network များ တည်ဆောက်ပါ။
+Neurons and layers ⇒ Neuron နှင့် layer များ
+Activations ⇒ Activation များ
+Training loops ⇒ Training loop များ
+Tokens, attention, embeddings and building with LLMs. ⇒ Token၊ attention၊ embedding များနှင့် LLM ဖြင့် ဖန်တီးခြင်း။
+Tokens ⇒ Token များ
+Embeddings ⇒ Embedding များ
+Prompting and RAG ⇒ Prompt ရေးခြင်းနှင့် RAG
+
+// ---- Python course ----
+Python Programming ⇒ Python ပရိုဂရမ်ရေးခြင်း
+From your first line of code to job-ready Python for AI and machine learning. ⇒ ပထမဆုံး code စာကြောင်းမှ AI နှင့် machine learning အတွက် အလုပ်ဝင်နိုင်သည့် Python အထိ။
+Introduction to Python ⇒ Python မိတ်ဆက်
+Meet Python, set it up, and write and run your first programs. ⇒ Python နှင့် မိတ်ဆက်၊ ထည့်သွင်းပြီး ပထမဆုံး ပရိုဂရမ်များကို ရေး၍ run ပါ။
+What is Python? ⇒ Python ဆိုတာ ဘာလဲ။
+History of Python ⇒ Python သမိုင်း
+Features of Python ⇒ Python ၏ ထူးခြားချက်များ
+Python applications ⇒ Python အသုံးချမှုများ
+Python installation ⇒ Python ထည့်သွင်းခြင်း
+Python IDEs ⇒ Python IDE များ
+First Python program ⇒ ပထမဆုံး Python ပရိုဂရမ်
+Running Python programs ⇒ Python ပရိုဂရမ်များ run ခြင်း
+Python Syntax and Variables ⇒ Python Syntax နှင့် Variable များ
+Write correct Python and store values in variables. ⇒ မှန်ကန်သော Python ရေးပြီး တန်ဖိုးများကို variable တွင် သိမ်းပါ။
+Python syntax ⇒ Python syntax (ရေးထုံး)
+Comments ⇒ Comment များ
+Variable naming rules ⇒ Variable အမည်ပေး စည်းမျဉ်းများ
+Constants ⇒ Constant များ
+Multiple assignment ⇒ တစ်ပြိုင်တည်း တန်ဖိုးများ သတ်မှတ်ခြင်း
+Python Data Types ⇒ Python Data Type များ
+Work with numbers, text, truth values and None, and convert between them. ⇒ ဂဏန်း၊ စာသား၊ မှန်/မှားတန်ဖိုးနှင့် None ကို သုံးပြီး အချင်းချင်း ပြောင်းပါ။
+Integer ⇒ Integer (ကိန်းပြည့်)
+Float ⇒ Float (ဒသမကိန်း)
+String ⇒ String (စာသား)
+Boolean ⇒ Boolean (မှန်/မှား)
+Type checking ⇒ Type စစ်ဆေးခြင်း
+Type casting ⇒ Type casting
+Python Operators ⇒ Python Operator များ
+Calculate, compare and combine values. ⇒ တန်ဖိုးများကို တွက်၊ နှိုင်းယှဉ်၊ ပေါင်းစပ်ပါ။
+Arithmetic operators ⇒ ဂဏန်းတွက် operator များ
+Assignment operators ⇒ တန်ဖိုးသတ်မှတ် operator များ
+Comparison operators ⇒ နှိုင်းယှဉ် operator များ
+Logical operators ⇒ Logic operator များ
+Identity operators ⇒ Identity operator များ
+Membership operators ⇒ Membership operator များ
+Operator precedence ⇒ Operator ဦးစားပေးအစဉ်
+Python Strings ⇒ Python String များ
+Slice, search, format and change text. ⇒ စာသားကို ဖြတ်ယူ၊ ရှာဖွေ၊ ပုံစံချ၊ ပြောင်းလဲပါ။
+String creation ⇒ String ဖန်တီးခြင်း
+Indexing ⇒ Indexing (နေရာနံပါတ်ဖြင့် ယူခြင်း)
+String methods ⇒ String method များ
+String formatting ⇒ String ပုံစံချခြင်း
+String searching ⇒ String ထဲ ရှာဖွေခြင်း
+String manipulation ⇒ String ပြုပြင်ပြောင်းလဲခြင်း
+Make your programs decide. ⇒ သင့်ပရိုဂရမ်များကို ဆုံးဖြတ်ချက်ချတတ်အောင် လုပ်ပါ။
+Boolean expressions ⇒ Boolean expression များ
+Nested conditions ⇒ အထပ်ထပ် အခြေအနေများ
+Ternary operators ⇒ Ternary operator များ
+Repeat work with while and for. ⇒ while နှင့် for ဖြင့် အလုပ်များကို ထပ်ခါထပ်ခါ လုပ်ပါ။
+Nested loops ⇒ အထပ်ထပ် loop များ
+Loop else ⇒ Loop else
+Data Structures ⇒ Data Structure များ
+Store collections in lists, tuples, sets and dictionaries. ⇒ ဒေတာအစုများကို list၊ tuple၊ set နှင့် dictionary တွင် သိမ်းပါ။
+Tuples ⇒ Tuple များ
+Sets ⇒ Set များ
+Data structure methods ⇒ Data structure method များ
+Nested data structures ⇒ အထပ်ထပ် data structure များ
+List comprehensions ⇒ List comprehension များ
+Function definition ⇒ Function သတ်မှတ်ခြင်း
+Function calls ⇒ Function ခေါ်ခြင်း
+Parameters ⇒ Parameter များ
+Arguments ⇒ Argument များ
+Return values ⇒ Return တန်ဖိုးများ
+Default parameters ⇒ Default parameter များ
+Keyword arguments ⇒ Keyword argument များ
+Lambda functions ⇒ Lambda function များ
+Variable scope ⇒ Variable scope
+Recursion ⇒ Recursion (ကိုယ့်ကိုယ်ကို ပြန်ခေါ်ခြင်း)
+Error Handling ⇒ Error ကိုင်တွယ်ခြင်း
+Find, handle and raise errors. ⇒ Error များကို ရှာ၊ ကိုင်တွယ်၊ raise လုပ်ပါ။
+Syntax errors ⇒ Syntax error များ
+Runtime errors ⇒ Runtime error များ
+Logical errors ⇒ Logical error များ
+Multiple exceptions ⇒ Exception အများအပြား
+Custom exceptions ⇒ ကိုယ်ပိုင် exception များ
+File Handling ⇒ File ကိုင်တွယ်ခြင်း
+Read and write text, CSV and JSON files. ⇒ စာသား၊ CSV နှင့် JSON file များကို ဖတ်၍ ရေးပါ။
+Opening files ⇒ File ဖွင့်ခြင်း
+Reading files ⇒ File ဖတ်ခြင်း
+Writing files ⇒ File ရေးခြင်း
+Appending files ⇒ File တွင် ထပ်ဖြည့်ခြင်း
+Closing files ⇒ File ပိတ်ခြင်း
+CSV files ⇒ CSV file များ
+JSON files ⇒ JSON file များ
+File management ⇒ File စီမံခန့်ခွဲခြင်း
+Modules and Packages ⇒ Module နှင့် Package များ
+Organise code and use the wider Python ecosystem. ⇒ Code ကို စနစ်တကျ ခွဲပြီး Python ၏ library များကို သုံးပါ။
+Built-in modules ⇒ ပါပြီးသား module များ
+Custom modules ⇒ ကိုယ်ပိုင် module များ
+Packages ⇒ Package များ
+Virtual environments ⇒ Virtual environment များ
+Python standard library ⇒ Python standard library
+Model the world with classes and objects. ⇒ Class နှင့် object များဖြင့် ကမ္ဘာကို ပုံစံချပါ။
+Classes ⇒ Class များ
+Objects ⇒ Object များ
+Constructors ⇒ Constructor များ
+Attributes ⇒ Attribute များ
+Magic methods ⇒ Magic method များ
+Advanced Python ⇒ အဆင့်မြင့် Python
+Iterators, generators, decorators and more professional tools. ⇒ Iterator၊ generator၊ decorator နှင့် အခြား ပရော်ဖက်ရှင်နယ် ကိရိယာများ။
+Iterators ⇒ Iterator များ
+Generators ⇒ Generator များ
+Decorators ⇒ Decorator များ
+Closures ⇒ Closure များ
+Context managers ⇒ Context manager များ
+Regular expressions ⇒ Regular expression များ
+Type hints ⇒ Type hint များ
+Dataclasses ⇒ Dataclass များ
+Measure and design efficient code. ⇒ ထိရောက်သော code ကို တိုင်းတာ၍ ဒီဇိုင်းချပါ။
+Big O notation ⇒ Big O သင်္ကေတ
+Time complexity ⇒ Time complexity (ကြာချိန်)
+Space complexity ⇒ Space complexity (memory အသုံး)
+Sorting algorithms ⇒ စီသည့် algorithm များ
+Stacks ⇒ Stack များ
+Queues ⇒ Queue များ
+Linked lists ⇒ Linked list များ
+Trees ⇒ Tree များ
+Hash tables ⇒ Hash table များ
+Graph fundamentals ⇒ Graph အခြေခံ
+Professional Python Development ⇒ ပရော်ဖက်ရှင်နယ် Python ရေးသားခြင်း
+Write, test, ship and maintain real Python software. ⇒ Python software အစစ်ကို ရေး၊ စစ်၊ ထုတ်၊ ထိန်းသိမ်းပါ။
+Clean code ⇒ သန့်ရှင်းသော code
+Git and GitHub ⇒ Git နှင့် GitHub
+Project structure ⇒ Project ဖွဲ့စည်းပုံ
+Dependency management ⇒ Dependency စီမံခန့်ခွဲခြင်း
+API integration ⇒ API ချိတ်ဆက်ခြင်း
+Software architecture ⇒ Software တည်ဆောက်ပုံ
+Calculator ⇒ ဂဏန်းတွက်စက်
+Number guessing game ⇒ ဂဏန်းခန့်မှန်း ဂိမ်း
+Student management system ⇒ ကျောင်းသား စီမံခန့်ခွဲစနစ်
+Simple quiz application ⇒ ရိုးရှင်းသော quiz app
+Expense tracker ⇒ အသုံးစရိတ် မှတ်တမ်း
+Contact management system ⇒ အဆက်အသွယ် စီမံခန့်ခွဲစနစ်
+Library management system ⇒ စာကြည့်တိုက် စီမံခန့်ခွဲစနစ်
+Inventory management system ⇒ ကုန်ပစ္စည်း စီမံခန့်ခွဲစနစ်
+File management application ⇒ File စီမံ app
+Banking application ⇒ ဘဏ်လုပ်ငန်း app
+REST API application ⇒ REST API app
+
+// ---- Practice topics and classic challenges ----
+AI and Deep Learning ⇒ AI နှင့် Deep Learning
+NumPy and Pandas ⇒ NumPy နှင့် Pandas
+Average without the extremes ⇒ အစွန်းများ ဖယ်ထားသော ပျမ်းမျှ
+Count the words ⇒ စကားလုံးများ ရေတွက်ပါ
+Scale every column to 0 to 1 ⇒ ကော်လံတိုင်းကို 0 မှ 1 အတွင်း ချုံ့ပါ
+Matrix multiplication ⇒ Matrix မြှောက်ခြင်း
+Accuracy, precision and recall ⇒ Accuracy၊ precision နှင့် recall
+A dense layer with ReLU ⇒ ReLU ပါသော dense layer
+Most common pair ⇒ အတွေ့ရအများဆုံး အတွဲ
+Build a RAG prompt ⇒ RAG prompt တစ်ခု တည်ဆောက်ပါ
+Keyword retrieval ⇒ သော့ချက်စကားလုံးဖြင့် ရှာယူခြင်း
+Grade the answers ⇒ အဖြေများကို အမှတ်ပေးပါ
+
+// ---- AI roadmap ----
+Foundations ⇒ အခြေခံ
+Python & tools ⇒ Python နှင့် ကိရိယာများ
+Everything in AI is written in Python, and most of the work is loading, cleaning and looking at data. ⇒ AI လောကတွင် အများအားဖြင့် Python ဖြင့် ရေးပြီး အလုပ်အများစုမှာ ဒေတာကို ဖွင့်၊ သန့်စင်၊ ကြည့်ရှုခြင်း ဖြစ်သည်။
+Analyse a public dataset (for example city bike trips) in a notebook and publish three findings with charts. ⇒ အများသုံး dataset တစ်ခု (ဥပမာ မြို့တွင်း စက်ဘီးခရီးစဉ်များ) ကို notebook တွင် ခွဲခြမ်းပြီး တွေ့ရှိချက် သုံးခုကို ဇယားပုံဖြင့် တင်ပြပါ။
+Explore a real dataset with pandas ⇒ pandas ဖြင့် dataset အစစ်ကို လေ့လာပါ
+Python basics ⇒ Python အခြေခံ
+Variables, loops, functions, classes, modules ⇒ Variable၊ loop၊ function၊ class၊ module များ
+Arrays, broadcasting, vectorised maths ⇒ Array၊ broadcasting၊ vector ဖြင့် တွက်ချက်ခြင်း
+DataFrames, joins, grouping, cleaning ⇒ DataFrame၊ ချိတ်ဆက်၊ အုပ်စုဖွဲ့၊ သန့်စင်ခြင်း
+Plotting ⇒ ဇယားပုံဆွဲခြင်း
+Matplotlib or seaborn for quick charts ⇒ ဇယားပုံ အမြန်ဆွဲရန် Matplotlib သို့မဟုတ် seaborn
+Git and the command line ⇒ Git နှင့် command line
+Commit, branch, push; virtual environments ⇒ Commit၊ branch၊ push၊ virtual environment များ
+Jupyter notebooks ⇒ Jupyter notebook များ
+Interactive experiments and sharing results ⇒ အပြန်အလှန် စမ်းသပ်ပြီး ရလဒ် မျှဝေခြင်း
+Math for ML ⇒ ML အတွက် သင်္ချာ
+Linear algebra, calculus, stats ⇒ Linear algebra၊ calculus၊ စာရင်းအင်း
+Models are matrices and gradients. Intuition here makes everything later make sense instead of feeling like magic. ⇒ Model များသည် matrix နှင့် gradient များသာ ဖြစ်သည်။ ဤနေရာတွင် သဘောတရား နားလည်ထားလျှင် နောက်ပိုင်းအရာများ မှော်ဆန်မနေတော့ဘဲ အဓိပ္ပာယ်ရှိလာမည်။
+Implement linear regression with gradient descent in pure NumPy and plot the loss falling. ⇒ NumPy သက်သက်ဖြင့် linear regression ကို gradient descent သုံး၍ ရေးပြီး loss ကျသွားပုံကို ဆွဲပြပါ။
+Gradient descent by hand ⇒ Gradient descent ကို ကိုယ်တိုင်ရေးခြင်း
+Vectors and matrices ⇒ Vector နှင့် matrix များ
+Dot products, matrix multiply, shapes ⇒ Dot product၊ matrix မြှောက်ခြင်း၊ shape များ
+Eigenvectors and SVD ⇒ Eigenvector နှင့် SVD
+What PCA is actually doing ⇒ PCA က တကယ်ဘာလုပ်နေသလဲ
+Derivatives and the chain rule ⇒ Derivative နှင့် chain rule
+The heart of backpropagation ⇒ Backpropagation ၏ အနှစ်သာရ
+Following the slope to a minimum ⇒ အနိမ့်ဆုံးသို့ လျှောစောက်အတိုင်း ဆင်းခြင်း
+Distributions, Bayes rule, expectation ⇒ ဖြန့်ကျက်မှုများ၊ Bayes စည်းမျဉ်း၊ မျှော်မှန်းတန်ဖိုး
+Sampling, variance, hypothesis tests, bias ⇒ နမူနာကောက်ခြင်း၊ variance၊ hypothesis test၊ bias
+Most real business problems on tables are still solved best with these models, and they teach how to evaluate anything. ⇒ ဇယားဒေတာပါ လုပ်ငန်းပြဿနာအများစုကို ဤ model များဖြင့် အကောင်းဆုံး ဖြေရှင်းနိုင်ဆဲဖြစ်ပြီး အကဲဖြတ်နည်းကိုလည်း သင်ပေးသည်။
+Enter a Kaggle "Getting Started" competition and beat your own baseline by 3 points with better features. ⇒ Kaggle "Getting Started" ပြိုင်ပွဲတစ်ခု ဝင်ပြီး ပိုကောင်းသော feature များဖြင့် သင့်မူလရလဒ်ထက် 3 မှတ် ပိုရအောင်လုပ်ပါ။
+Train and compare two classifiers ⇒ Classifier နှစ်ခုကို လေ့ကျင့်၍ နှိုင်းယှဉ်ပါ
+Linear and logistic regression, k-NN ⇒ Linear နှင့် logistic regression၊ k-NN
+Trees and ensembles ⇒ Tree နှင့် ensemble များ
+Decision trees, random forests, gradient boosting ⇒ Decision tree၊ random forest၊ gradient boosting
+Unsupervised learning ⇒ Unsupervised learning (အဖြေမပါ ဒေတာဖြင့် သင်ခြင်း)
+Evaluation ⇒ အကဲဖြတ်ခြင်း
+Train/test splits, cross-validation, precision and recall ⇒ Train/test ခွဲခြင်း၊ cross-validation၊ precision နှင့် recall
+Bias-variance trade-off, regularisation ⇒ Bias-variance ချိန်ညှိမှု၊ regularisation
+Encoding, scaling, pipelines ⇒ Encoding၊ scaling၊ pipeline များ
+Deep learning ⇒ Deep learning
+Neural nets & PyTorch ⇒ Neural network နှင့် PyTorch
+Neural networks power vision, speech and language. Knowing how they train lets you debug and fine-tune them. ⇒ Neural network များသည် ရုပ်ပုံ၊ အသံနှင့် ဘာသာစကား AI ကို မောင်းနှင်သည်။ လေ့ကျင့်ပုံကို သိလျှင် အမှားရှာပြီး fine-tune လုပ်နိုင်မည်။
+Fine-tune a pretrained image model on photos you collect yourself and deploy it as a small web demo. ⇒ ကိုယ်တိုင်စုထားသော ဓာတ်ပုံများဖြင့် image model တစ်ခုကို fine-tune လုပ်ပြီး web demo ငယ်အဖြစ် တင်ပါ။
+Train a digit reader in PyTorch ⇒ PyTorch ဖြင့် ဂဏန်းဖတ် model လေ့ကျင့်ပါ
+Activations, forward pass, loss functions ⇒ Activation၊ forward pass၊ loss function များ
+Build a tiny autograd engine yourself ⇒ Autograd engine ငယ်တစ်ခု ကိုယ်တိုင်ဆောက်ပါ
+Tensors, modules, datasets, training loops ⇒ Tensor၊ module၊ dataset၊ training loop များ
+Convolutions for images; transfer learning ⇒ ရုပ်ပုံအတွက် convolution၊ transfer learning
+Sequence models ⇒ Sequence model များ
+RNNs, LSTMs and why attention replaced them ⇒ RNN၊ LSTM နှင့် attention က ဘာကြောင့် အစားထိုးသွားသလဲ
+Training tricks ⇒ လေ့ကျင့်ရေး နည်းလမ်းကောင်းများ
+Optimisers, learning rates, dropout, batch norm, GPUs ⇒ Optimiser၊ learning rate၊ dropout၊ batch norm၊ GPU များ
+Transformers & LLMs ⇒ Transformer နှင့် LLM များ
+Large language models are the centre of today's AI. Understanding attention and tokens explains their strengths and failures. ⇒ Large language model များသည် ယနေ့ AI ၏ ဗဟိုဖြစ်သည်။ Attention နှင့် token ကို နားလည်လျှင် ၎င်းတို့၏ အားသာချက်နှင့် အားနည်းချက်ကို သိမည်။
+Train a small character-level GPT on a book you like, then fine-tune an open model with LoRA on a niche task. ⇒ သင်ကြိုက်သော စာအုပ်ဖြင့် စာလုံးအဆင့် GPT ငယ်တစ်ခု လေ့ကျင့်ပြီး open model တစ်ခုကို LoRA ဖြင့် အထူးအလုပ်တစ်ခုအတွက် fine-tune လုပ်ပါ။
+See tokens and embeddings at work ⇒ Token နှင့် embedding အလုပ်လုပ်ပုံကို ကြည့်ပါ
+Tokenisation ⇒ Token ခွဲခြင်း
+How text becomes numbers; why it matters for cost ⇒ စာသားကို ဂဏန်းပြောင်းပုံ၊ ကုန်ကျစရိတ်အတွက် အရေးကြီးပုံ
+Attention and transformers ⇒ Attention နှင့် transformer များ
+Self-attention, positional encoding, the full block ⇒ Self-attention၊ positional encoding၊ block အပြည့်
+Pretraining and scaling ⇒ Pretraining နှင့် scaling
+Next-token prediction, data, compute ⇒ နောက် token ခန့်မှန်းခြင်း၊ ဒေတာ၊ တွက်ချက်အား
+Instruction tuning, LoRA, RLHF in outline ⇒ Instruction tuning၊ LoRA၊ RLHF အကျဉ်း
+Vector representations and similarity search ⇒ Vector ဖြင့် ဖော်ပြခြင်းနှင့် ဆင်တူရှာဖွေခြင်း
+Hugging Face ecosystem ⇒ Hugging Face ပတ်ဝန်းကျင်
+Transformers, datasets, the model hub ⇒ Transformers၊ datasets၊ model hub
+Building AI apps ⇒ AI app များ ဖန်တီးခြင်း
+Ship to users ⇒ အသုံးပြုသူများထံ ပို့ပါ
+The value is in products people use: reliable prompts, grounded answers, tools, evaluation and deployment. ⇒ တန်ဖိုးသည် လူများ သုံးသော ထုတ်ကုန်တွင် ရှိသည် - စိတ်ချရသော prompt၊ အထောက်အထားရှိသော အဖြေ၊ tool၊ အကဲဖြတ်မှုနှင့် deployment။
+Build a question-answering assistant over your own documents with citations, an eval set of 30 questions, and deploy it. ⇒ သင့်စာရွက်စာတမ်းများအပေါ် ကိုးကားချက်ပါ အမေးအဖြေ အကူတစ်ခုကို မေးခွန်း 30 ပါ eval set ဖြင့် တည်ဆောက်ပြီး deploy လုပ်ပါ။
+Build a tiny question-answering assistant ⇒ အမေးအဖြေ အကူငယ်တစ်ခု တည်ဆောက်ပါ
+Prompting and APIs ⇒ Prompt ရေးခြင်းနှင့် API များ
+System prompts, structured output, streaming ⇒ System prompt၊ ဖွဲ့စည်းထားသော output၊ streaming
+Chunking, retrieval, reranking, citing sources ⇒ အပိုင်းခွဲ၊ ရှာယူ၊ ပြန်စီ၊ ရင်းမြစ်ကိုးကားခြင်း
+Agents and tool use ⇒ Agent နှင့် tool အသုံးပြုခြင်း
+Function calling, loops, guardrails ⇒ Function calling၊ loop၊ guardrail များ
+Test sets, LLM-as-judge, regression checks ⇒ Test set၊ LLM ဖြင့် အကဲဖြတ်ခြင်း၊ regression စစ်ဆေးမှု
+Deployment ⇒ Deployment (လွှင့်တင်ခြင်း)
+FastAPI, Docker, cloud hosting, cost and latency ⇒ FastAPI၊ Docker၊ cloud hosting၊ ကုန်ကျစရိတ်နှင့် နှောင့်နှေးချိန်
+MLOps and safety ⇒ MLOps နှင့် ဘေးကင်းရေး
+Monitoring, versioning, privacy, misuse ⇒ စောင့်ကြည့်ခြင်း၊ version ထိန်းခြင်း၊ ကိုယ်ရေးလုံခြုံမှု၊ အလွဲသုံးမှု
+
+// ---- Practice, tests and projects ----
+Python fact card ⇒ Python အချက်အလက်ကတ်
+Version banner ⇒ Version ဆိုင်းဘုတ်
+Repair the script ⇒ Script ကို ပြင်ပါ
+Python Academy welcome kiosk ⇒ Python Academy ကြိုဆိုရေး kiosk
+Order with VAT ⇒ အခွန်ပါ အော်ဒါ
+Travel time ⇒ ခရီးကြာချိန်
+Repair the greeter ⇒ နှုတ်ဆက်ပရိုဂရမ်ကို ပြင်ပါ
+Student sign-up card ⇒ ကျောင်းသား စာရင်းသွင်းကတ်
+Better buy ⇒ ပိုတန်သော ဝယ်ယူမှု
+Stopwatch ⇒ အချိန်မှတ်နာရီ
+Repair the bill splitter ⇒ ငွေတောင်းခံလွှာ ခွဲစက်ကို ပြင်ပါ
+Pet check-in card ⇒ အိမ်မွေးတိရစ္ဆာန် စာရင်းသွင်းကတ်
+Clock arithmetic ⇒ နာရီ တွက်ချက်မှု
+Party guest check ⇒ ပါတီဧည့်သည် စစ်ဆေးမှု
+Repair the grade calculator ⇒ အဆင့်တွက်စက်ကို ပြင်ပါ
+Name badge ⇒ အမည်ကတ်
+Order line ⇒ အော်ဒါစာကြောင်း
+Repair the username builder ⇒ Username ဖန်တီးစက်ကို ပြင်ပါ
+Text Analyser ⇒ စာသား ခွဲခြမ်းစက်
+Library fine ⇒ စာကြည့်တိုက် ဒဏ်ကြေး
+Command parser ⇒ Command ခွဲခြမ်းစက်
+Repair the discount calculator ⇒ လျှော့ဈေးတွက်စက်ကို ပြင်ပါ
+Cinema ticket desk ⇒ ရုပ်ရှင်လက်မှတ် ကောင်တာ
+Shopping list ⇒ ဈေးဝယ်စာရင်း
+Staircase ⇒ လှေကားထစ်
+Repair the prime finder ⇒ Prime (သုဒ္ဓကိန်း) ရှာစက်ကို ပြင်ပါ
+Gradebook ⇒ အမှတ်စာရင်းစာအုပ်
+Word statistics ⇒ စကားလုံး စာရင်းအင်း
+Repair the grid report ⇒ ဇယားကွက် အစီရင်ခံစာကို ပြင်ပါ
+Class results ⇒ အတန်း ရလဒ်များ
+Nested totals ⇒ အထပ်ထပ် စုစုပေါင်းများ
+Repair the receipt ⇒ ဘောက်ချာကို ပြင်ပါ
+Safe calculator ⇒ ဘေးကင်းသော တွက်စက်
+Validate sign-ups ⇒ စာရင်းသွင်းမှုများ စစ်ဆေးခြင်း
+Repair the stock remover ⇒ ကုန်လက်ကျန် ဖယ်စက်ကို ပြင်ပါ
+Register import ⇒ စာရင်းစာအုပ် တင်သွင်းခြင်း
+Repair the backup tool ⇒ Backup ကိရိယာကို ပြင်ပါ
+Requirements check ⇒ လိုအပ်ချက် စစ်ဆေးခြင်း
+Visit report ⇒ လာရောက်မှု အစီရင်ခံစာ
+Repair the file organiser ⇒ File စီစဉ်စက်ကို ပြင်ပါ
+Shape report ⇒ ပုံသဏ္ဌာန် အစီရင်ခံစာ
+Inventory management ⇒ ကုန်ပစ္စည်း စီမံခန့်ခွဲခြင်း
+Repair the bank account ⇒ ဘဏ်စာရင်းကို ပြင်ပါ
+Sales data analysis ⇒ အရောင်းဒေတာ ခွဲခြမ်းခြင်း
+Logged calculations ⇒ Log မှတ်ထားသော တွက်ချက်မှုများ
+Repair the iteration tools ⇒ Iteration ကိရိယာများကို ပြင်ပါ
+Race results ⇒ ပြိုင်ပွဲ ရလဒ်များ
+Delivery planner ⇒ ပို့ဆောင်ရေး စီစဉ်စက်
+Repair the data structures ⇒ Data structure များကို ပြင်ပါ
+Algorithm visualizer ⇒ Algorithm ပုံဖော်စက်
+Test the booking system ⇒ Booking စနစ်ကို စစ်ဆေးပါ
+Order importer ⇒ အော်ဒါ တင်သွင်းစက်
+Repair the API client ⇒ API client ကို ပြင်ပါ
+Data analysis application ⇒ ဒေတာ ခွဲခြမ်း app
+Automated reporting system ⇒ အလိုအလျောက် အစီရင်ခံစနစ်
+Slice and dice ⇒ စာသား ဖြတ်ယူခြင်း
+Temperature report ⇒ အပူချိန် အစီရင်ခံစာ
+Receipt printer ⇒ ဘောက်ချာ ထုတ်စက်
+What type is it? ⇒ ဘယ် type လဲ။
+Kilos to grams ⇒ ကီလိုမှ ဂရမ်သို့
+Text to value ⇒ စာသားမှ တန်ဖိုးသို့
+Letter grades ⇒ အဆင့်အက္ခရာများ
+Leap year bugs ⇒ ရက်ထပ်နှစ် bug များ
+Shipping calculator ⇒ ပို့ဆောင်ခ တွက်စက်
+Vowel counter ⇒ သရ ရေတွက်စက်
+Collatz steps ⇒ Collatz အဆင့်များ
+Fast pair counting ⇒ အတွဲများကို အမြန်ရေတွက်ခြင်း
+Word counts ⇒ စကားလုံး အရေအတွက်
+Inventory merge ⇒ ကုန်ပစ္စည်းစာရင်း ပေါင်းခြင်း
+Gradebook app ⇒ အမှတ်စာရင်း app
+Scope surprise ⇒ Scope အံ့ဩစရာ
+Function pipeline ⇒ Function အဆက်အတန်း
+Build a memoizer ⇒ Memoizer တစ်ခု ဆောက်ပါ
+Rectangle class ⇒ ထောင့်မှန်စတုဂံ class
+Bank account bugs ⇒ ဘဏ်စာရင်း bug များ
+Library system ⇒ စာကြည့်တိုက်စနစ်
+Balanced brackets ⇒ ညီမျှသော ကွင်းများ
+Shortest path in a maze ⇒ ဝင်္ကပါထဲ အတိုဆုံးလမ်း
+Line of best fit ⇒ အကိုက်ညီဆုံး မျဉ်းဖြောင့်
+Vectorize the loop ⇒ Loop ကို vector ဖြင့် ပြောင်းပါ
+Top customers ⇒ ထိပ်တန်း ဖောက်သည်များ
+Accuracy score ⇒ မှန်ကန်မှု ရမှတ်
+Choose k with cross-validation ⇒ Cross-validation ဖြင့် k ရွေးခြင်း
+Train one neuron ⇒ Neuron တစ်ခုကို လေ့ကျင့်ပါ
+
+// ---- The learning paths and new units ----
+Python Foundations ⇒ Python အခြေခံများ
+Read and write real programs, from your first line to your own classes. ⇒ ပထမဆုံး စာကြောင်းမှ ကိုယ်ပိုင် class များအထိ တကယ့် program များကို ဖတ်ပြီး ရေးပါ။
+Conditions and Loops ⇒ Condition နှင့် Loop များ
+Write faster, cleaner code, and connect it to databases and the web. ⇒ ပိုမြန်ပြီး သန့်ရှင်းသော code ရေးကာ database နှင့် web တို့ဖြင့် ချိတ်ဆက်ပါ။
+Database Integration ⇒ Database ချိတ်ဆက်ခြင်း
+The ideas inside every model, worked out in plain Python. ⇒ Model တိုင်း၏ အတွင်းက အတွေးအခေါ်များကို Python သက်သက်ဖြင့် တွက်ကြည့်ပါ။
+Linear Algebra ⇒ Linear Algebra
+Matrix Operations ⇒ Matrix တွက်ချက်မှုများ
+Eigenvectors and Eigenvalues ⇒ Eigenvector နှင့် Eigenvalue များ
+Calculus ⇒ Calculus
+Derivatives and Chain Rule ⇒ Derivative နှင့် Chain Rule
+Gradient Descent ⇒ Gradient Descent
+Clean messy data, explore it, and show what it says. ⇒ ရှုပ်ထွေးသော data ကို သန့်ရှင်း၊ လေ့လာပြီး ဘာပြောသည်ကို ဖော်ပြပါ။
+Pandas ⇒ Pandas
+Matplotlib ⇒ Matplotlib
+Data Cleaning ⇒ Data သန့်ရှင်းရေး
+Data Visualization ⇒ Data ကို ပုံဖော်ခြင်း
+Exploratory Data Analysis ⇒ Data ကို စူးစမ်းလေ့လာခြင်း
+Train models that predict, sort and group, and measure them honestly. ⇒ ခန့်မှန်း၊ ခွဲခြား၊ အုပ်စုဖွဲ့သော model များကို train ပြီး ရိုးသားစွာ တိုင်းတာပါ။
+Supervised Learning ⇒ Supervised Learning
+Unsupervised Learning ⇒ Unsupervised Learning
+Decision Trees ⇒ Decision Tree များ
+Random Forest ⇒ Random Forest
+Model Evaluation ⇒ Model အကဲဖြတ်ခြင်း
+Deep Learning and AI ⇒ Deep Learning နှင့် AI
+From one neuron to transformers, and the apps built on them. ⇒ Neuron တစ်ခုမှ transformer များနှင့် ၎င်းတို့ပေါ် တည်ဆောက်ထားသော app များအထိ။
+Neural Networks ⇒ Neural Network များ
+CNN ⇒ CNN
+RNN ⇒ RNN
+Transformers ⇒ Transformer များ
+NLP ⇒ NLP
+Generative AI ⇒ Generative AI
+AI Application Development ⇒ AI Application တည်ဆောက်ခြင်း
+Real-world Projects ⇒ လက်တွေ့ Project များ
+Build complete programs, test them, and keep them in your portfolio. ⇒ Program အပြည့်အစုံ တည်ဆောက်၊ စမ်းသပ်ပြီး သင့် portfolio ထဲ သိမ်းပါ။
+and, or, not ⇒ and, or, not
+range() ⇒ range()
+FizzBuzz ⇒ FizzBuzz
+Databases and APIs ⇒ Database နှင့် API များ
+Store data in SQL tables and exchange it with web services. ⇒ Data ကို SQL table များတွင် သိမ်းပြီး web service များနှင့် ဖလှယ်ပါ။
+Tables and SELECT ⇒ Table နှင့် SELECT
+SQL from Python ⇒ Python မှ SQL သုံးခြင်း
+Safe queries and joins ⇒ လုံခြုံသော query နှင့် join များ
+JSON and web APIs ⇒ JSON နှင့် web API များ
+Save an API answer ⇒ API အဖြေကို သိမ်းခြင်း
+Statistics and Gradient Descent ⇒ Statistics နှင့် Gradient Descent
+Describe data with numbers, then learn how models improve step by step. ⇒ Data ကို ဂဏန်းများဖြင့် ဖော်ပြပြီး model များ တစ်ဆင့်ချင်း ဘယ်လိုတိုးတက်သည်ကို လေ့လာပါ။
+Mean and spread ⇒ Mean နှင့် ပြန့်နှံ့မှု
+Matrix operations and eigenvectors ⇒ Matrix တွက်ချက်မှုနှင့် eigenvector များ
+The chain rule ⇒ Chain rule
+Fit a line ⇒ မျဉ်းတစ်ကြောင်း ကိုက်ညှိခြင်း
+Min-max scaling ⇒ Min-max scaling
+Exploring Data ⇒ Data ကို လေ့လာခြင်း
+Group, compare and question a dataset until it makes sense. ⇒ Dataset ကို နားလည်သည်အထိ အုပ်စုဖွဲ့၊ နှိုင်းယှဉ်ပြီး မေးခွန်းထုတ်ပါ။
+Group and summarise ⇒ အုပ်စုဖွဲ့ပြီး အနှစ်ချုပ်ခြင်း
+Distributions and outliers ⇒ ပြန့်နှံ့ပုံနှင့် outlier များ
+Correlation ⇒ Correlation
+Exploring step by step ⇒ တစ်ဆင့်ချင်း လေ့လာခြင်း
+Column report ⇒ Column report
+Models in Practice ⇒ လက်တွေ့ Model များ
+Regression, classification, trees, forests and clustering. ⇒ Regression, classification, tree, forest နှင့် clustering။
+Trees and forests ⇒ Tree နှင့် forest များ
+One step of k-means ⇒ K-means ၏ တစ်ဆင့်
+Softmax ⇒ Softmax
+Vision, Sequences and Transformers ⇒ ပုံ၊ Sequence နှင့် Transformer များ
+The network designs behind image, speech and language AI. ⇒ ပုံ၊ အသံနှင့် ဘာသာစကား AI တို့၏ နောက်ကွယ်က network ဒီဇိုင်းများ။
+Convolutions ⇒ Convolution များ
+Image networks (CNN) ⇒ ပုံအတွက် network (CNN)
+Sequence networks (RNN) ⇒ Sequence အတွက် network (RNN)
+Convolution by hand ⇒ Convolution ကို ကိုယ်တိုင်တွက်ခြင်း
+Attention ⇒ Attention
+Building AI Apps ⇒ AI App များ တည်ဆောက်ခြင်း
+Turn text into data, call a model safely, and test what it says. ⇒ စာသားကို data အဖြစ် ပြောင်း၊ model ကို လုံခြုံစွာ ခေါ်ပြီး ၎င်းပြောသည်ကို စမ်းသပ်ပါ။
+Working with text (NLP) ⇒ စာသားနှင့် အလုပ်လုပ်ခြင်း (NLP)
+Generating text ⇒ စာသား ထုတ်လုပ်ခြင်း
+Calling an AI model ⇒ AI model ကို ခေါ်ခြင်း
+Testing and safety ⇒ စမ်းသပ်မှုနှင့် လုံခြုံရေး
+Find the best answer ⇒ အကောင်းဆုံးအဖြေကို ရှာခြင်း

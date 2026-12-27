@@ -1,0 +1,117 @@
+// Learning path, lessons of u14.json
+Ask a database questions with SELECT, WHERE and ORDER BY. ⇒ SELECT, WHERE နှင့် ORDER BY တို့ဖြင့် database ကို မေးခွန်းမေးပါ။
+A database keeps data in tables, like sheets in a spreadsheet: each **column** has a name and a type, each **row** is one record. Unlike a list, the data stays when your program ends, and many programs can use it at once. ⇒ Database သည် data ကို spreadsheet ထဲက sheet များကဲ့သို့ table များထဲတွင် သိမ်းသည်။ **Column** တစ်ခုစီတွင် အမည်နှင့် အမျိုးအစား ရှိပြီး **row** တစ်ခုစီသည် မှတ်တမ်းတစ်ခု ဖြစ်သည်။ List နှင့်မတူဘဲ program ပြီးသွားလည်း data ကျန်ရှိပြီး program များစွာက တစ်ပြိုင်နက် သုံးနိုင်သည်။
+You talk to it in SQL. `SELECT title, price FROM books` reads two columns, and `SELECT *` reads all of them. `WHERE price < 8` keeps matching rows, and `ORDER BY price DESC` sorts from high to low. ⇒ Database ကို SQL ဖြင့် ပြောသည်။ `SELECT title, price FROM books` က column နှစ်ခုကို ဖတ်ပြီး `SELECT *` က အားလုံးကို ဖတ်သည်။ `WHERE price < 8` က ကိုက်ညီသော row များကိုသာ ချန်ပြီး `ORDER BY price DESC` က အများမှ အနည်းသို့ စီသည်။
+SQL can also count and add up: `SELECT COUNT(*) FROM books` or `SELECT AVG(price) FROM books`. In SQL, one `=` compares, and text goes in single quotes. ⇒ SQL သည် ရေတွက်ခြင်းနှင့် ပေါင်းခြင်းကိုလည်း လုပ်နိုင်သည် - `SELECT COUNT(*) FROM books` သို့မဟုတ် `SELECT AVG(price) FROM books`။ SQL တွင် `=` တစ်ခုတည်းဖြင့် နှိုင်းယှဉ်ပြီး စာသားကို single quote ထဲ ထည့်သည်။
+Which columns to read ⇒ ဖတ်မည့် column များ
+Which table ⇒ ဘယ် table
+Which rows to keep ⇒ ချန်မည့် row များ
+How to sort ⇒ စီမည့်ပုံစံ
+How many rows ⇒ Row အရေအတွက်
+Which query finds books that cost more than 8? ⇒ 8 ထက် ပိုစျေးကြီးသော စာအုပ်များကို ဘယ် query က ရှာသလဲ။
+The order is always SELECT, FROM, WHERE. ⇒ အစီအစဉ်သည် အမြဲ SELECT, FROM, WHERE ဖြစ်သည်။
+SELECT * FROM books WHERE price > 8 ⇒ SELECT * FROM books WHERE price > 8
+SELECT books WHERE price > 8 ⇒ SELECT books WHERE price > 8
+FROM books SELECT price > 8 ⇒ FROM books SELECT price > 8
+SELECT * FROM books IF price > 8 ⇒ SELECT * FROM books IF price > 8
+Sorted by year, 1815 comes first. Each row is a tuple, even with one column. ⇒ နှစ်အလိုက် စီလျှင် 1815 က ပထမ လာသည်။ Column တစ်ခုတည်း ဖြစ်လျှင်တောင် row တစ်ခုစီသည် tuple ဖြစ်သည်။
+Fill the gaps to list the newest books first. ⇒ အသစ်ဆုံး စာအုပ်များကို အရင်ပြရန် ကွက်လပ်များ ဖြည့်ပါ။
+`DESC` sorts from the largest value to the smallest. The default is `ASC`, the other way round. ⇒ `DESC` က အကြီးဆုံးမှ အငယ်ဆုံးသို့ စီသည်။ မူလသတ်မှတ်ချက်မှာ ပြောင်းပြန်ဖြစ်သော `ASC` ဖြစ်သည်။
+The table has no column called `age`, only `name`. ⇒ Table တွင် `age` ဟူသော column မရှိပါ။ `name` သာ ရှိသည်။
+Set `query` to SQL that reads the `title` of every book from after 1900, cheapest first. ⇒ 1900 နောက်ပိုင်း စာအုပ်အားလုံး၏ `title` ကို စျေးအသက်သာဆုံးမှ စ၍ ဖတ်သော SQL ကို `query` ထဲ ထည့်ပါ။
+Start with `SELECT title FROM books`, then add `WHERE year > 1900` and `ORDER BY price`. ⇒ `SELECT title FROM books` ဖြင့် စပါ။ ထို့နောက် `WHERE year > 1900` နှင့် `ORDER BY price` ကို ထည့်ပါ။
+titles ⇒ ခေါင်းစဉ်များ
+uses WHERE ⇒ WHERE ကို သုံးသည်
+Create tables and add, change and delete rows from Python with sqlite3. ⇒ sqlite3 ဖြင့် Python မှ table များ ဆောက်ပြီး row များကို ထည့်၊ ပြောင်း၊ ဖျက်ပါ။
+SQLite is a small database that lives in one file, and Python's `sqlite3` module comes built in. `sqlite3.connect("shop.db")` opens the file, or makes it. The name `":memory:"` gives a temporary database, handy for practice and tests. ⇒ SQLite သည် ဖိုင်တစ်ဖိုင်ထဲတွင် ရှိသော database အသေးလေး ဖြစ်ပြီး Python ၏ `sqlite3` module မှာ တစ်ပါတည်း ပါလာသည်။ `sqlite3.connect("shop.db")` က ဖိုင်ကို ဖွင့်သည်၊ မရှိလျှင် ဖန်တီးသည်။ `":memory:"` ဟူသော အမည်က ယာယီ database ကို ပေးသဖြင့် လေ့ကျင့်ရန်နှင့် စမ်းသပ်ရန် အဆင်ပြေသည်။
+`db.execute(...)` runs one statement. `CREATE TABLE` makes a table, `INSERT INTO` adds a row, `UPDATE` changes rows and `DELETE` removes them. Without a `WHERE`, UPDATE and DELETE touch **every** row. ⇒ `db.execute(...)` က statement တစ်ခုကို run သည်။ `CREATE TABLE` က table ဆောက်သည်၊ `INSERT INTO` က row ထည့်သည်၊ `UPDATE` က row များကို ပြောင်းသည်၊ `DELETE` က ဖယ်ရှားသည်။ `WHERE` မပါလျှင် UPDATE နှင့် DELETE တို့သည် row **အားလုံး** ကို ထိသည်။
+Changes are saved only when you call `db.commit()`. Writing `with db:` commits for you when the block succeeds, and undoes everything if an error happens inside it. ⇒ `db.commit()` ခေါ်မှသာ ပြောင်းလဲမှုများကို သိမ်းသည်။ `with db:` ဟု ရေးလျှင် block အောင်မြင်သည့်အခါ သင့်အစား commit လုပ်ပေးပြီး အတွင်း၌ error ဖြစ်လျှင် အားလုံးကို မူလအတိုင်း ပြန်ထားသည်။
+Makes a new table ⇒ Table အသစ် ဆောက်သည်
+Adds a row ⇒ Row တစ်ခု ထည့်သည်
+Changes rows ⇒ Row များကို ပြောင်းသည်
+Removes rows ⇒ Row များကို ဖယ်ရှားသည်
+Saves the changes ⇒ ပြောင်းလဲမှုများကို သိမ်းသည်
+What does `DELETE FROM tasks` do? ⇒ `DELETE FROM tasks` က ဘာလုပ်သလဲ။
+Without a WHERE, every row goes. The empty table stays. ⇒ WHERE မပါလျှင် row အားလုံး ပျောက်သည်။ Table အလွတ်သာ ကျန်သည်။
+Removes every row of the table ⇒ Table ၏ row အားလုံးကို ဖယ်ရှားသည်
+Removes the first row ⇒ ပထမ row ကို ဖယ်ရှားသည်
+Removes the table itself ⇒ Table ကိုယ်တိုင်ကို ဖယ်ရှားသည်
+Nothing: it needs a WHERE ⇒ ဘာမှမလုပ်ပါ၊ WHERE လိုသည်
+Put the lines in order to save a row and read it back. ⇒ Row တစ်ခုကို သိမ်းပြီး ပြန်ဖတ်ရန် စာကြောင်းများကို အစဉ်လိုက် စီပါ။
+Connect, make the table, add the row, then read it. ⇒ ချိတ်ဆက်ပါ၊ table ဆောက်ပါ၊ row ထည့်ပါ၊ ထို့နောက် ဖတ်ပါ။
+The rows 2 and 3 are removed, so 0 and 1 are left. ⇒ Row 2 နှင့် 3 ကို ဖယ်ရှားသဖြင့် 0 နှင့် 1 ကျန်သည်။
+Your program adds rows, but they're gone the next time it runs. What did you probably forget? ⇒ သင့် program က row များ ထည့်သော်လည်း နောက်တစ်ကြိမ် run သည့်အခါ မရှိတော့ပါ။ ဘာကို မေ့ခဲ့တာ ဖြစ်နိုင်သလဲ။
+Without `commit()` or `with db:`, the changes are thrown away when the connection closes. ⇒ `commit()` သို့မဟုတ် `with db:` မပါလျှင် ချိတ်ဆက်မှု ပိတ်သည့်အခါ ပြောင်းလဲမှုများ ပျောက်သွားသည်။
+To commit the changes ⇒ ပြောင်းလဲမှုများကို commit လုပ်ရန်
+To sort the rows ⇒ Row များကို စီရန်
+To name the columns ⇒ Column များကို အမည်ပေးရန်
+To close the editor ⇒ Editor ကို ပိတ်ရန်
+The table has two columns, but only one value is given. ⇒ Table တွင် column နှစ်ခု ရှိသော်လည်း တန်ဖိုးတစ်ခုသာ ပေးထားသည်။
+Write `add_score(db, name, points)`: add a row to the `scores` table (columns `name` and `points`), and return how many rows the table has now. ⇒ `add_score(db, name, points)` ကို ရေးပါ - `scores` table (column `name` နှင့် `points`) ထဲ row တစ်ခု ထည့်ပြီး table တွင် ယခု row ဘယ်နှစ်ခု ရှိသည်ကို return လုပ်ပါ။
+`db.execute("INSERT INTO scores VALUES (?, ?)", (name, points))` adds the row. Then read `SELECT COUNT(*) FROM scores`. ⇒ `db.execute("INSERT INTO scores VALUES (?, ?)", (name, points))` က row ကို ထည့်သည်။ ထို့နောက် `SELECT COUNT(*) FROM scores` ကို ဖတ်ပါ။
+first row ⇒ ပထမ row
+second row ⇒ ဒုတိယ row
+saved values ⇒ သိမ်းထားသော တန်ဖိုးများ
+Put values into SQL safely, and combine two tables with a JOIN. ⇒ SQL ထဲသို့ တန်ဖိုးများကို လုံခြုံစွာ ထည့်ပြီး JOIN ဖြင့် table နှစ်ခုကို ပေါင်းပါ။
+Never build SQL with f-strings from what someone typed. A name like `x' OR '1'='1` can turn your question into a different one. This attack is called **SQL injection**. ⇒ တစ်စုံတစ်ဦး ရိုက်ထည့်ထားသည်ကို f-string ဖြင့် SQL အဖြစ် ဘယ်တော့မှ မဆောက်ပါနှင့်။ `x' OR '1'='1` ကဲ့သို့ အမည်က သင့်မေးခွန်းကို အခြားမေးခွန်း ဖြစ်သွားစေနိုင်သည်။ ဤတိုက်ခိုက်မှုကို **SQL injection** ဟု ခေါ်သည်။
+Put a `?` where each value goes and pass the values separately: `db.execute("SELECT * FROM users WHERE name = ?", (name,))`. The database then treats them as plain values, whatever they contain. One value still needs a tuple, so keep the comma. ⇒ တန်ဖိုးတစ်ခုစီ၏ နေရာတွင် `?` ထည့်ပြီး တန်ဖိုးများကို သီးခြား ပေးပါ - `db.execute("SELECT * FROM users WHERE name = ?", (name,))`။ ဤနည်းဖြင့် အထဲတွင် ဘာပါပါ database က သာမန်တန်ဖိုးအဖြစ်သာ သဘောထားသည်။ တန်ဖိုးတစ်ခုတည်း ဖြစ်လျှင်လည်း tuple လိုသဖြင့် comma ကို ချန်ထားပါ။
+Tables point at each other with ids. `JOIN` puts matching rows side by side: `SELECT orders.item, users.name FROM orders JOIN users ON orders.user_id = users.id`. `GROUP BY` then lets you count or add up per person. ⇒ Table များသည် id များဖြင့် တစ်ခုကိုတစ်ခု ညွှန်ပြသည်။ `JOIN` က ကိုက်ညီသော row များကို ဘေးချင်းကပ် ထားသည် - `SELECT orders.item, users.name FROM orders JOIN users ON orders.user_id = users.id`။ ထို့နောက် `GROUP BY` ဖြင့် လူတစ်ဦးချင်းအလိုက် ရေတွက် သို့မဟုတ် ပေါင်းနိုင်သည်။
+Which line is safe when `name` comes from a user? ⇒ `name` သည် အသုံးပြုသူထံမှ လာသည့်အခါ ဘယ်စာကြောင်းက လုံခြုံသလဲ။
+Only the `?` keeps the value apart from the SQL. ⇒ `?` ကသာ တန်ဖိုးကို SQL နှင့် ခွဲထားသည်။
+db.execute("SELECT * FROM users WHERE name = ?", (name,)) ⇒ db.execute("SELECT * FROM users WHERE name = ?", (name,))
+db.execute(f"SELECT * FROM users WHERE name = '{name}'") ⇒ db.execute(f"SELECT * FROM users WHERE name = '{name}'")
+db.execute("SELECT * FROM users WHERE name = " + name) ⇒ db.execute("SELECT * FROM users WHERE name = " + name)
+db.execute("SELECT * FROM users WHERE name = %s" % name) ⇒ db.execute("SELECT * FROM users WHERE name = %s" % name)
+The typed text has become part of the query. `'1'='1'` is always true, so every user would be returned. ⇒ ရိုက်ထည့်သော စာသားသည် query ၏ အစိတ်အပိုင်း ဖြစ်သွားသည်။ `'1'='1'` သည် အမြဲ မှန်သဖြင့် အသုံးပြုသူအားလုံး ပြန်ရလိမ့်မည်။
+What does `JOIN users ON orders.user_id = users.id` do? ⇒ `JOIN users ON orders.user_id = users.id` က ဘာလုပ်သလဲ။
+Rows are matched where the ids are equal. Neither table is changed. ⇒ Id တူသည့်နေရာတွင် row များကို တွဲသည်။ ဘယ် table မှ မပြောင်းပါ။
+Pairs each order with the user it belongs to ⇒ Order တစ်ခုစီကို ပိုင်ရှင် user နှင့် တွဲသည်
+Adds the orders to the users table ⇒ Order များကို users table ထဲ ထည့်သည်
+Deletes orders without a user ⇒ User မရှိသော order များကို ဖျက်သည်
+Sorts orders by user ⇒ Order များကို user အလိုက် စီသည်
+Fill the gaps to insert a value safely. ⇒ တန်ဖိုးတစ်ခုကို လုံခြုံစွာ ထည့်ရန် ကွက်လပ်များ ဖြည့်ပါ။
+`?` marks the place, and `(name,)` is a tuple with one value. ⇒ `?` က နေရာကို ပြပြီး `(name,)` သည် တန်ဖိုးတစ်ခုပါသော tuple ဖြစ်သည်။
+`("Ana")` is only text in brackets, so its 3 letters count as 3 values. Write `("Ana",)`. ⇒ `("Ana")` သည် ကွင်းထဲက စာသားသာ ဖြစ်သဖြင့် စာလုံး 3 လုံးကို တန်ဖိုး 3 ခုဟု တွက်သည်။ `("Ana",)` ဟု ရေးပါ။
+Place for a value ⇒ တန်ဖိုးတစ်ခု၏ နေရာ
+Pairs rows of two tables ⇒ Table နှစ်ခု၏ row များကို တွဲသည်
+One result per group ⇒ အုပ်စုတစ်ခုလျှင် ရလဒ်တစ်ခု
+Unique id of a row ⇒ Row တစ်ခု၏ မထပ်သော id
+Write `total_for(db, name)`: the sum of `amount` in `orders` for the user with that name. Use `?`, and return 0 when there are no orders. ⇒ `total_for(db, name)` ကို ရေးပါ - ထိုအမည်ရှိ user အတွက် `orders` ထဲက `amount` ၏ ပေါင်းလဒ်။ `?` ကို သုံးပြီး order မရှိလျှင် 0 ကို return လုပ်ပါ။
+Join the two tables, add `WHERE users.name = ?`, and read `SUM(amount)`. With no rows the sum is `None`, so return `row[0] or 0`. ⇒ Table နှစ်ခုကို join လုပ်ပါ၊ `WHERE users.name = ?` ထည့်ပြီး `SUM(amount)` ကို ဖတ်ပါ။ Row မရှိလျှင် ပေါင်းလဒ်သည် `None` ဖြစ်သဖြင့် `row[0] or 0` ကို return လုပ်ပါ။
+Ana ⇒ Ana
+nobody ⇒ ဘယ်သူမှ မဟုတ်
+safe from injection ⇒ injection မှ လုံခြုံသည်
+Read the answers of web APIs and handle the ways a request can fail. ⇒ Web API များ၏ အဖြေများကို ဖတ်ပြီး request မအောင်မြင်နိုင်သည့် ပုံစံများကို ကိုင်တွယ်ပါ။
+An **API** lets your program ask another one for data over the web. You send a request to an address, such as `https://api.example.com/weather?city=Oslo`, and usually get **JSON** back: text that looks like Python dictionaries and lists. ⇒ **API** က သင့် program ကို web မှတစ်ဆင့် အခြား program ထံမှ data တောင်းခွင့်ပေးသည်။ `https://api.example.com/weather?city=Oslo` ကဲ့သို့ လိပ်စာသို့ request ပို့လျှင် များသောအားဖြင့် **JSON** ပြန်ရသည်။ ၎င်းသည် Python dictionary နှင့် list များနှင့် တူသော စာသား ဖြစ်သည်။
+`json.loads(text)` turns JSON into Python data, and `json.dumps(data)` turns data into JSON. JSON writes `true`, `false` and `null` where Python has `True`, `False` and `None`. ⇒ `json.loads(text)` က JSON ကို Python data အဖြစ် ပြောင်းပြီး `json.dumps(data)` က data ကို JSON အဖြစ် ပြောင်းသည်။ Python ၏ `True`, `False` နှင့် `None` နေရာတွင် JSON က `true`, `false` နှင့် `null` ဟု ရေးသည်။
+Every answer has a **status code**: 200 means OK, 404 not found, 401 not signed in, 429 too many requests, and 500 or above a problem on the server. Check it before using the data, and set a timeout so your program never waits for ever. ⇒ အဖြေတိုင်းတွင် **status code** ရှိသည် - 200 သည် OK, 404 သည် မတွေ့ပါ, 401 သည် sign in မလုပ်ရသေး, 429 သည် request များလွန်း, 500 နှင့် အထက်သည် server ဘက်က ပြဿနာ ဖြစ်သည်။ Data ကို မသုံးမီ ၎င်းကို စစ်ပါ။ Program က ထာဝရ စောင့်မနေစေရန် timeout သတ်မှတ်ပါ။
+OK ⇒ OK
+Problem on the server ⇒ Server ဘက်က ပြဿနာ
+JSON's `true` becomes Python's `True`, and lists count from 0. ⇒ JSON ၏ `true` သည် Python ၏ `True` ဖြစ်လာပြီး list များကို 0 မှ ရေတွက်သည်။
+`None` is written as `null`, and JSON always uses double quotes. ⇒ `None` ကို `null` ဟု ရေးပြီး JSON က double quote ကိုသာ အမြဲ သုံးသည်။
+An API answers with 429. What should your program do? ⇒ API က 429 ဖြင့် ဖြေသည်။ သင့် program က ဘာလုပ်သင့်သလဲ။
+You sent too many requests. Trying again straight away makes it worse. ⇒ Request များလွန်းစွာ ပို့ခဲ့သည်။ ချက်ချင်း ထပ်ကြိုးစားလျှင် ပိုဆိုးသည်။
+Wait a little, then try again ⇒ ခဏစောင့်ပြီး ထပ်ကြိုးစားရန်
+Try again at once, many times ⇒ ချက်ချင်း အကြိမ်များစွာ ထပ်ကြိုးစားရန်
+Read the data as usual ⇒ Data ကို ပုံမှန်အတိုင်း ဖတ်ရန်
+Delete the address ⇒ လိပ်စာကို ဖျက်ရန်
+JSON needs double quotes around text, so this can't be read. ⇒ JSON တွင် စာသားကို double quote ဖြင့် ဝိုင်းရသဖြင့် ဤဟာကို ဖတ်၍ မရပါ။
+Where should a secret API key live? ⇒ လျှို့ဝှက် API key ကို ဘယ်မှာ ထားသင့်သလဲ။
+Code gets shared and copied. `os.environ["API_KEY"]` keeps the key out of it. ⇒ Code ကို မျှဝေကြ၊ ကူးယူကြသည်။ `os.environ["API_KEY"]` က key ကို code ထဲ မပါစေပါ။
+In an environment variable, outside the code ⇒ Code အပြင်ဘက်ရှိ environment variable ထဲတွင်
+At the top of the script ⇒ Script ၏ ထိပ်ဆုံးတွင်
+In the address you share ⇒ မျှဝေသော လိပ်စာထဲတွင်
+In a comment ⇒ Comment ထဲတွင်
+Write `temperature(status, body)`: return the number under `"temp"` in the JSON text `body` when `status` is 200. Return `None` for any other status or when `"temp"` is missing. ⇒ `temperature(status, body)` ကို ရေးပါ - `status` သည် 200 ဖြစ်လျှင် JSON စာသား `body` ထဲက `"temp"` ၏ ဂဏန်းကို return လုပ်ပါ။ အခြား status ဖြစ်လျှင် သို့မဟုတ် `"temp"` မရှိလျှင် `None` ကို return လုပ်ပါ။
+Check `status != 200` first: an error page may not be JSON at all. `.get("temp")` gives `None` when the key is missing. ⇒ `status != 200` ကို အရင်စစ်ပါ - error စာမျက်နှာသည် JSON မဟုတ်နိုင်ပါ။ Key မရှိလျှင် `.get("temp")` က `None` ကို ပေးသည်။
+no temp ⇒ temp မရှိ
+zero degrees ⇒ သုညဒီဂရီ
+Take the JSON answer of an API and save it in a database, without doubles. ⇒ API ၏ JSON အဖြေကို ယူပြီး ထပ်မနေစေဘဲ database ထဲ သိမ်းပါ။
+This is what many real programs do all day: fetch, check, store. `INSERT OR REPLACE` updates the row when the primary key already exists, so running the program twice doesn't store anything twice. ⇒ တကယ့် program အများအပြားက တစ်နေကုန် လုပ်နေသည်မှာ ဤအရာ ဖြစ်သည် - ယူ၊ စစ်၊ သိမ်း။ Primary key ရှိပြီးသား ဖြစ်လျှင် `INSERT OR REPLACE` က ထို row ကို update လုပ်သဖြင့် program ကို နှစ်ခါ run လည်း ဘာမှ နှစ်ခါ မသိမ်းပါ။
+The table `cities` has the columns `name` (the primary key) and `temp`. Skip every item without a `"temp"`. ⇒ `cities` table တွင် column `name` (primary key) နှင့် `temp` ရှိသည်။ `"temp"` မပါသော အရာတိုင်းကို ကျော်ပါ။
+Write `save(db, body)`: `body` is JSON such as `[{"name": "Oslo", "temp": 1}]`. Store each item in `cities` and return how many items were stored. ⇒ `save(db, body)` ကို ရေးပါ - `body` သည် `[{"name": "Oslo", "temp": 1}]` ကဲ့သို့ JSON ဖြစ်သည်။ တစ်ခုစီကို `cities` ထဲ သိမ်းပြီး ဘယ်နှစ်ခု သိမ်းခဲ့သည်ကို return လုပ်ပါ။
+Build a list of `(name, temp)` tuples for the items that have `"temp"`, then use `executemany` with two `?`. ⇒ `"temp"` ပါသော အရာများအတွက် `(name, temp)` tuple များ၏ list ကို ဆောက်ပါ။ ထို့နောက် `?` နှစ်ခုဖြင့် `executemany` ကို သုံးပါ။
+two cities ⇒ မြို့နှစ်မြို့
+skips a missing temp ⇒ temp မရှိလျှင် ကျော်သည်
+no doubles ⇒ ထပ်မနေ
+zero is a temperature ⇒ သုညသည်လည်း အပူချိန် ဖြစ်သည်

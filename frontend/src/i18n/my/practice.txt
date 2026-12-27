@@ -1,0 +1,413 @@
+// Coding Practice: the 36 problems, with their rules, examples, hints and test names. Titles are in titles.txt.
+
+// == slice-and-dice
+Read the program in the starter code and work out **exactly** what it prints. Store your prediction in the `prediction` string, one printed line per line. ⇒ မူလ code ထဲက program ကို ဖတ်ပြီး ၎င်း print လုပ်သည်ကို **အတိအကျ** ဖော်ထုတ်ပါ။ သင့်ခန့်မှန်းချက်ကို `prediction` string ထဲတွင် print လုပ်သော စာကြောင်းတစ်ကြောင်းလျှင် တစ်ကြောင်းစီ သိမ်းပါ။
+Set `prediction` to the program's output. ⇒ `prediction` ကို program ၏ output အဖြစ် သတ်မှတ်ပါ။
+Spaces and capital letters count. ⇒ Space နှင့် စာလုံးကြီးများကိုပါ ထည့်စစ်သည်။
+print puts a space between its arguments. ⇒ print က ၎င်း၏ argument များကြားတွင် space တစ်ခု ထည့်သည်။
+Reason it out before you run anything: that's the skill being practised. ⇒ ဘာမှ မ run မီ စဉ်းစားတွက်ချက်ပါ: ၎င်းသည် ဤနေရာတွင် လေ့ကျင့်နေသော ကျွမ်းကျင်မှု ဖြစ်သည်။
+`word[1:4]` takes the characters at positions 1, 2 and 3. Positions start at 0. ⇒ `word[1:4]` က နေရာ 1, 2 နှင့် 3 မှ စာလုံးများကို ယူသည်။ နေရာများကို 0 မှ စရေတွက်သည်။
+`word[-2:]` is the last two characters; `* 2` repeats a string. ⇒ `word[-2:]` သည် နောက်ဆုံး စာလုံးနှစ်လုံး ဖြစ်သည်; `* 2` က string ကို ထပ်ပေးသည်။
+`//` divides and drops the remainder; `len("academy")` is 7. ⇒ `//` က စားပြီး အကြွင်းကို ဖယ်သည်; `len("academy")` သည် 7 ဖြစ်သည်။
+three printed lines ⇒ print လုပ်သော စာကြောင်း သုံးကြောင်း
+
+// == temperature-report
+`report(city, temps)` should summarise a list of temperatures, but it crashes and its average is wrong. Find and fix the bugs. ⇒ `report(city, temps)` က အပူချိန်များ၏ list ကို အနှစ်ချုပ်ပေးသင့်သော်လည်း ပျက်ကျပြီး ပျမ်းမျှလည်း မှားနေသည်။ Bug များကို ရှာပြီး ပြင်ပါ။
+Return `"<city>: min <min>, max <max>, average <avg>"`. ⇒ `"<city>: min <min>, max <max>, average <avg>"` ကို return လုပ်ပါ။
+Round the average to 1 decimal place with `round`. ⇒ ပျမ်းမျှကို `round` ဖြင့် ဒသမ 1 နေရာသို့ ဖြတ်ပါ။
+An empty list returns `"<city>: no data"`. ⇒ List အလွတ်ဆိုလျှင် `"<city>: no data"` ကို return လုပ်သည်။
+Temperatures are ints or floats. ⇒ အပူချိန်များသည် int သို့မဟုတ် float ဖြစ်သည်။
+Run it: the first error is a `TypeError`. You can't join a number to a string with `+`. ⇒ Run ကြည့်ပါ: ပထမဆုံး error သည် `TypeError` ဖြစ်သည်။ ဂဏန်းကို string နှင့် `+` ဖြင့် ဆက်၍ မရပါ။
+Look at where the loop starts. Which temperature does it skip? ⇒ Loop ဘယ်မှာ စသည်ကို ကြည့်ပါ။ ဘယ်အပူချိန်ကို ကျော်သွားသလဲ။
+What does `len(temps)` do to the division when the list is empty? Check for that first. ⇒ List အလွတ်ဖြစ်လျှင် `len(temps)` က စားခြင်းကို ဘာဖြစ်စေသလဲ။ ၎င်းကို အရင်စစ်ပါ။
+three days ⇒ သုံးရက်
+below zero ⇒ သုညအောက်
+
+// == receipt-printer
+Build the text receipt for a small café. `format_receipt(items, tax_percent)` gets a list of `(name, quantity, unit_price_in_cents)` and returns the receipt as one string, lines joined with `⧵n`. ⇒ ကော်ဖီဆိုင်လေးတစ်ဆိုင်အတွက် စာသားဘောက်ချာကို တည်ဆောက်ပါ။ `format_receipt(items, tax_percent)` သည် `(name, quantity, unit_price_in_cents)` ၏ list ကို လက်ခံပြီး စာကြောင်းများကို `⧵n` ဖြင့် ဆက်ထားသော string တစ်ခုအဖြစ် ဘောက်ချာကို return လုပ်သည်။
+One line per item: label `"<qty> x <name>"` on the left, the line total on the right. ⇒ ပစ္စည်းတစ်ခုလျှင် စာကြောင်းတစ်ကြောင်း: ဘယ်ဘက်တွင် အညွှန်း `"<qty> x <name>"`၊ ညာဘက်တွင် ထိုစာကြောင်း၏ စုစုပေါင်း။
+Then a line of 24 dashes, then `Subtotal`, `Tax (<p>%)` and `Total` lines. ⇒ ထို့နောက် မျဉ်းတို 24 ခုပါ စာကြောင်း၊ ပြီးလျှင် `Subtotal`, `Tax (<p>%)` နှင့် `Total` စာကြောင်းများ။
+Every line is exactly 24 characters: label, spaces, then the amount as `D.CC`. ⇒ စာကြောင်းတိုင်းသည် စာလုံး 24 လုံး အတိအကျ ဖြစ်သည်: အညွှန်း၊ space များ၊ ပြီးလျှင် `D.CC` ပုံစံဖြင့် ပမာဏ။
+If a label is too long, cut it so exactly one space is left before the amount. ⇒ အညွှန်း ရှည်လွန်းလျှင် ပမာဏရှေ့တွင် space တစ်ခုတည်း ကျန်အောင် ဖြတ်ပါ။
+Tax in cents rounds halves up: `(subtotal * tax_percent + 50) // 100`. ⇒ Cent ဖြင့် အခွန်ကို တစ်ဝက်ဆိုလျှင် အပေါ်သို့ ဖြတ်သည်: `(subtotal * tax_percent + 50) // 100`။
+Raise `ValueError` for an empty list or a quantity below 1. ⇒ List အလွတ် သို့မဟုတ် အရေအတွက် 1 အောက်ဆိုလျှင် `ValueError` ကို raise လုပ်ပါ။
+Prices are whole cents (ints), so no float rounding is needed. ⇒ ဈေးနှုန်းများသည် cent အပြည့် (int) ဖြစ်သဖြင့် float ကို ဖြတ်ရန် မလိုပါ။
+`tax_percent` is an int from 0 to 100. ⇒ `tax_percent` သည် 0 မှ 100 အထိ int ဖြစ်သည်။
+Write a helper that formats one line from a label and an amount in cents; every line uses it. ⇒ အညွှန်းနှင့် cent ဖြင့် ပမာဏတစ်ခုမှ စာကြောင်းတစ်ကြောင်းကို ပုံစံချသော အကူ function ရေးပါ; စာကြောင်းတိုင်းက ၎င်းကို သုံးသည်။
+`f"{cents // 100}.{cents % 100:02d}"` turns 705 into `7.05`. The padding is `24 - len(label) - len(amount)` spaces. ⇒ `f"{cents // 100}.{cents % 100:02d}"` က 705 ကို `7.05` အဖြစ် ပြောင်းသည်။ ဖြည့်ရမည့် space အရေအတွက်သည် `24 - len(label) - len(amount)` ဖြစ်သည်။
+Cut the label to `24 - 1 - len(amount)` characters before padding. ⇒ Space မဖြည့်မီ အညွှန်းကို စာလုံး `24 - 1 - len(amount)` လုံးသို့ ဖြတ်ပါ။
+first line ⇒ ပထမစာကြောင်း
+tax line ⇒ အခွန်စာကြောင်း
+total line ⇒ စုစုပေါင်းစာကြောင်း
+
+// == type-label
+Write `describe(value)` that returns a friendly name for the type of `value`. ⇒ `value` ၏ type အတွက် နားလည်လွယ်သော အမည်ကို return လုပ်သည့် `describe(value)` ကို ရေးပါ။
+`bool` → `"boolean"`, `int` → `"integer"`, `float` → `"decimal"`, `str` → `"text"` ⇒ `bool` → `"boolean"`, `int` → `"integer"`, `float` → `"decimal"`, `str` → `"text"`
+`list` → `"list"`, `None` → `"nothing"`, anything else → `"other"` ⇒ `list` → `"list"`, `None` → `"nothing"`၊ ကျန်သည်များ → `"other"`
+Use `isinstance` or `type`, not string tricks. ⇒ `isinstance` သို့မဟုတ် `type` ကို သုံးပါ၊ string လှည့်ကွက်များ မသုံးပါနှင့်။
+`isinstance(value, int)` asks whether value is an int. ⇒ `isinstance(value, int)` က value သည် int ဟုတ်မဟုတ် မေးသည်။
+Surprise: `isinstance(True, int)` is `True`, because bool is a kind of int. ⇒ အံ့ဩစရာ: bool သည် int တစ်မျိုးဖြစ်သဖြင့် `isinstance(True, int)` သည် `True` ဖြစ်သည်။
+So check for `bool` before you check for `int`. ⇒ ထို့ကြောင့် `int` ကို မစစ်မီ `bool` ကို စစ်ပါ။
+integer ⇒ ကိန်းပြည့်
+text ⇒ စာသား
+boolean ⇒ boolean
+
+// == unit-converter
+`to_grams(text)` turns a weight written as text into a number of grams. Fill in every `____` gap. ⇒ `to_grams(text)` က စာသားဖြင့် ရေးထားသော အလေးချိန်ကို ဂရမ်အရေအတွက်အဖြစ် ပြောင်းသည်။ `____` ကွက်လပ်တိုင်းကို ဖြည့်ပါ။
+`"1.5kg"` → `1500.0` and `"250g"` → `250.0` ⇒ `"1.5kg"` → `1500.0` နှင့် `"250g"` → `250.0`
+Ignore spaces and letter case. ⇒ Space နှင့် စာလုံးကြီးသေးကို လျစ်လျူရှုပါ။
+Any other unit raises `ValueError`. ⇒ အခြားယူနစ်များက `ValueError` ဖြစ်စေသည်။
+Only change the `____` gaps. ⇒ `____` ကွက်လပ်များကိုသာ ပြောင်းပါ။
+`text[:-2]` is the text without its last two characters. ⇒ `text[:-2]` သည် နောက်ဆုံး စာလုံးနှစ်လုံး မပါသော စာသား ဖြစ်သည်။
+`float("1.5")` turns text into a number. ⇒ `float("1.5")` က စာသားကို ဂဏန်းအဖြစ် ပြောင်းသည်။
+`raise ValueError("...")` is how you complain. ⇒ `raise ValueError("...")` သည် မှားကြောင်း ပြောသည့်နည်း ဖြစ်သည်။
+kilograms ⇒ ကီလိုဂရမ်
+grams ⇒ ဂရမ်
+
+// == parse-value
+Settings files store everything as text. Write `parse_value(s)` that turns a setting into the right Python value. ⇒ Setting file များက အားလုံးကို စာသားအဖြစ် သိမ်းသည်။ Setting တစ်ခုကို မှန်ကန်သော Python တန်ဖိုးအဖြစ် ပြောင်းသော `parse_value(s)` ကို ရေးပါ။
+`"true"` / `"false"` (any case) → `True` / `False` ⇒ `"true"` / `"false"` (စာလုံးကြီးသေး မရွေး) → `True` / `False`
+`"null"`, `"none"` or an empty string → `None` ⇒ `"null"`, `"none"` သို့မဟုတ် string အလွတ် → `None`
+Whole numbers → `int` (`"-12"` → `-12`); other numbers → `float` (`"1e3"` → `1000.0`) ⇒ ကိန်းပြည့်များ → `int` (`"-12"` → `-12`); အခြားဂဏန်းများ → `float` (`"1e3"` → `1000.0`)
+Text in matching single or double quotes → the text inside (`"'007'"` → `"007"`) ⇒ တူညီသော quote တစ်ထပ် သို့မဟုတ် နှစ်ထပ်ထဲက စာသား → အတွင်းက စာသား (`"'007'"` → `"007"`)
+`"nan"` and `"inf"` stay text; anything else → the text with outer spaces removed ⇒ `"nan"` နှင့် `"inf"` သည် စာသားအဖြစ် ကျန်သည်; ကျန်သည်များ → အပြင်ဘက် space များ ဖယ်ထားသော စာသား
+Don't use `eval`. ⇒ `eval` ကို မသုံးပါနှင့်။
+Strip the text first, and compare a lower-case copy for the words. ⇒ စာသားကို အရင် strip လုပ်ပြီး စကားလုံးများအတွက် စာလုံးသေး copy ကို နှိုင်းယှဉ်ပါ။
+Try `int(t)` inside `try`/`except ValueError`, then `float(t)` the same way. ⇒ `try`/`except ValueError` ထဲတွင် `int(t)` ကို စမ်းပါ၊ ပြီးလျှင် `float(t)` ကိုလည်း ထိုနည်းတူ စမ်းပါ။
+`float("nan")` works, so check the float you got: `f != f` is only true for NaN. ⇒ `float("nan")` က အလုပ်လုပ်သဖြင့် ရလာသော float ကို စစ်ပါ: `f != f` သည် NaN အတွက်သာ မှန်သည်။
+
+// == letter-grade
+Write `grade(score)` that turns a test score into a letter. ⇒ စာမေးပွဲရမှတ်ကို အက္ခရာအဖြစ် ပြောင်းသော `grade(score)` ကို ရေးပါ။
+90 and up → `"A"`, 80 → `"B"`, 70 → `"C"`, 60 → `"D"`, below 60 → `"F"` ⇒ 90 နှင့်အထက် → `"A"`, 80 → `"B"`, 70 → `"C"`, 60 → `"D"`, 60 အောက် → `"F"`
+A score below 0 or above 100 raises `ValueError`. ⇒ ရမှတ် 0 အောက် သို့မဟုတ် 100 အထက်က `ValueError` ဖြစ်စေသည်။
+Scores can have decimals, like 89.99. ⇒ ရမှတ်များတွင် 89.99 ကဲ့သို့ ဒသမ ပါနိုင်သည်။
+Check the invalid scores first and `raise ValueError`. ⇒ မမှန်သော ရမှတ်များကို အရင်စစ်ပြီး `raise ValueError` လုပ်ပါ။
+Then test from the top grade down with `>=`: the first match wins. ⇒ ထို့နောက် အမြင့်ဆုံးအဆင့်မှ စ၍ `>=` ဖြင့် စစ်ပါ: ပထမဆုံး ကိုက်ညီသည်ကို ယူသည်။
+Is 80 a B? Make sure the boundaries use `>=`, not `>`. ⇒ 80 သည် B လား။ နယ်နိမိတ်များတွင် `>` မဟုတ်ဘဲ `>=` သုံးထားကြောင်း သေချာပါစေ။
+boundary B ⇒ နယ်နိမိတ် B
+
+// == leap-years
+These calendar helpers give wrong answers. Fix them. ⇒ ဤပြက္ခဒိန် အကူ function များက အဖြေမှား ပေးနေသည်။ ပြင်ပါ။
+A year is a leap year if it divides by 4, except years that divide by 100, unless they also divide by 400. ⇒ နှစ်တစ်နှစ်သည် 4 ဖြင့် စား၍ပြတ်လျှင် ရက်ထပ်နှစ် ဖြစ်သည်။ 100 ဖြင့် စား၍ပြတ်သော နှစ်များ မပါ၊ သို့သော် 400 ဖြင့်ပါ စား၍ပြတ်လျှင် ရက်ထပ်နှစ် ဖြစ်သည်။
+`days_in_month(month, year)` raises `ValueError` for months outside 1–12. ⇒ `days_in_month(month, year)` က 1–12 ပြင်ပ လများအတွက် `ValueError` ကို raise လုပ်သည်။
+Keep both functions. ⇒ Function နှစ်ခုလုံးကို ထားပါ။
+Trace `is_leap(1900)`: which branch runs first? ⇒ `is_leap(1900)` ကို လိုက်ကြည့်ပါ: ဘယ်လမ်းခွဲ အရင် run သလဲ။
+In an if/elif chain only the first true branch runs, so the most specific rule must come first. ⇒ if/elif အဆက်တွင် ပထမဆုံး မှန်သော လမ်းခွဲသာ run သဖြင့် အတိကျဆုံး စည်းမျဉ်းက အရင်လာရမည်။
+`days_in_month(13, 2023)` returns 31 right now. Add a check at the top. ⇒ `days_in_month(13, 2023)` က ယခု 31 ကို return လုပ်နေသည်။ ထိပ်ဆုံးတွင် စစ်ဆေးမှုတစ်ခု ထည့်ပါ။
+
+// == shipping-cost
+Write `shipping_cost(weight_kg, zone, express=False)` for a parcel service. ⇒ ပါဆယ်ပို့ဆောင်ရေးဝန်ဆောင်မှုအတွက် `shipping_cost(weight_kg, zone, express=False)` ကို ရေးပါ။
+Zones: `local` costs 3.00 plus 0.50 per extra kg; `national` 5.00 plus 1.00; `international` 12.00 plus 3.00. ⇒ ဇုန်များ: `local` သည် 3.00 နှင့် အပိုတစ် kg လျှင် 0.50; `national` သည် 5.00 နှင့် 1.00; `international` သည် 12.00 နှင့် 3.00 ကျသည်။
+The first kg is included; each started kg after it counts in full (1.2 extra kg is 2). ⇒ ပထမ kg ပါဝင်ပြီး ဖြစ်သည်; ၎င်းနောက် စတင်သွားသော kg တိုင်းကို အပြည့်တွက်သည် (အပို 1.2 kg သည် 2 ဖြစ်သည်)။
+Express doubles the price, except `local`, where it adds a flat 4.00. ⇒ Express က ဈေးကို နှစ်ဆ ဖြစ်စေသည်၊ `local` တွင်မူ 4.00 ပုံသေ ပေါင်းသည်။
+Parcels of 20 kg or more get 10% off the final price. ⇒ 20 kg နှင့်အထက် ပါဆယ်များက နောက်ဆုံးဈေးမှ 10% လျှော့ရသည်။
+Weights must be above 0 and at most 30; unknown zones or bad weights raise `ValueError`. ⇒ အလေးချိန်သည် 0 ထက် ကြီးပြီး အများဆုံး 30 ဖြစ်ရမည်; မသိသော ဇုန် သို့မဟုတ် အလေးချိန်မှားက `ValueError` ဖြစ်စေသည်။
+Return the price rounded to 2 decimals. ⇒ ဈေးကို ဒသမ 2 နေရာသို့ ဖြတ်၍ return လုပ်ပါ။
+Use `math.ceil` for started kilograms. ⇒ စတင်သွားသော ကီလိုဂရမ်များအတွက် `math.ceil` ကို သုံးပါ။
+Put the zone prices in a dict: `{"local": (3.0, 0.5), ...}`. ⇒ ဇုန်ဈေးများကို dict ထဲ ထည့်ပါ: `{"local": (3.0, 0.5), ...}`။
+Extra kilograms: `math.ceil(weight_kg - 1)`, but never below 0. ⇒ အပို ကီလိုဂရမ်များ: `math.ceil(weight_kg - 1)`၊ သို့သော် 0 အောက် ဘယ်တော့မှ မရောက်ရ။
+Apply the rules in order: base price, express, then the 20 kg discount. ⇒ စည်းမျဉ်းများကို အစဉ်လိုက် သုံးပါ: အခြေခံဈေး၊ express၊ ပြီးလျှင် 20 kg လျှော့ဈေး။
+one kg local ⇒ local တစ် kg
+national ⇒ national
+international express ⇒ international express
+
+// == count-vowels
+Finish `count_vowels(text)` by filling the `____` gaps. ⇒ `____` ကွက်လပ်များကို ဖြည့်ပြီး `count_vowels(text)` ကို ပြီးအောင် ရေးပါ။
+Count a, e, i, o and u, in upper or lower case. ⇒ a, e, i, o နှင့် u ကို စာလုံးကြီးဖြစ်စေ စာလုံးသေးဖြစ်စေ ရေတွက်ပါ။
+Only change the gaps. ⇒ ကွက်လပ်များကိုသာ ပြောင်းပါ။
+A `for` loop over a string gives you one character at a time. ⇒ String ပေါ်တွင် `for` loop ပတ်လျှင် တစ်ကြိမ်လျှင် စာလုံးတစ်လုံး ရသည်။
+Which string method makes a letter lower case? ⇒ ဘယ် string method က စာလုံးကို စာလုံးသေး ဖြစ်စေသလဲ။
+`count += 1` adds one to count. ⇒ `count += 1` က count ကို တစ်ပေါင်းသည်။
+capitals ⇒ စာလုံးကြီးများ
+
+// == collatz-steps
+Start with a number n. If it's even, halve it; if it's odd, make it `3n + 1`. Repeat until you reach 1. Write `steps(n)` that returns how many steps that takes. ⇒ ဂဏန်း n ဖြင့် စပါ။ စုံဂဏန်းဖြစ်လျှင် တစ်ဝက်ချပါ; မဂဏန်းဖြစ်လျှင် `3n + 1` ပြောင်းပါ။ 1 ရောက်သည်အထိ ထပ်လုပ်ပါ။ အဆင့် ဘယ်နှစ်ဆင့် ကြာသည်ကို return လုပ်သော `steps(n)` ကို ရေးပါ။
+`steps(1)` is 0. ⇒ `steps(1)` သည် 0 ဖြစ်သည်။
+Numbers below 1 raise `ValueError`. ⇒ 1 အောက် ဂဏန်းများက `ValueError` ဖြစ်စေသည်။
+Use integer division `//` so the numbers stay ints. ⇒ ဂဏန်းများ int အဖြစ် ကျန်စေရန် ကိန်းပြည့်စားခြင်း `//` ကို သုံးပါ။
+You don't know how many steps there will be, so use `while`, not `for`. ⇒ အဆင့် ဘယ်နှစ်ဆင့်ရှိမည်ကို မသိသဖြင့် `for` မဟုတ်ဘဲ `while` ကို သုံးပါ။
+`n % 2 == 0` tells you n is even. ⇒ `n % 2 == 0` က n သည် စုံဂဏန်းဖြစ်ကြောင်း ပြောပြသည်။
+Count each change of n, not each number you see. ⇒ မြင်ရသော ဂဏန်းတိုင်းကို မဟုတ်ဘဲ n ပြောင်းသည့်အကြိမ်တိုင်းကို ရေတွက်ပါ။
+six ⇒ ခြောက်
+
+// == pair-count
+`count_pairs(nums, target)` counts the pairs of positions `i < j` where `nums[i] + nums[j] == target`. The starter is correct but checks every pair, which is far too slow for 4,000 numbers. Make it fast. ⇒ `count_pairs(nums, target)` က `nums[i] + nums[j] == target` ဖြစ်သော နေရာအတွဲ `i < j` များကို ရေတွက်သည်။ မူလ code သည် မှန်သော်လည်း အတွဲတိုင်းကို စစ်သဖြင့် ဂဏန်း 4,000 အတွက် အလွန်နှေးသည်။ မြန်အောင် လုပ်ပါ။
+Same answers as the starter. ⇒ မူလ code နှင့် အဖြေများ တူရမည်။
+4,000 numbers must take under 100 ms. ⇒ ဂဏန်း 4,000 အတွက် 100 ms အောက် ကြာရမည်။
+2 + 4 and 3 + 3 ⇒ 2 + 4 နှင့် 3 + 3
+Aim for one pass over the list (O(n)). ⇒ List ပေါ်တွင် တစ်ကြိမ်သာ ဖြတ်ရန် ရည်ရွယ်ပါ (O(n))။
+The double loop does about 8 million checks for 4,000 numbers. ⇒ နှစ်ထပ် loop က ဂဏန်း 4,000 အတွက် စစ်ဆေးမှု 8 သန်းခန့် လုပ်သည်။
+Walk the list once. For each number x, how many earlier numbers would pair with it? ⇒ List ကို တစ်ကြိမ်သာ ဖြတ်ပါ။ ဂဏန်း x တစ်ခုစီအတွက် အရင်တွေ့ခဲ့သော ဂဏန်း ဘယ်နှစ်ခုက ၎င်းနှင့် တွဲနိုင်သလဲ။
+Keep a dict of how often each number has appeared so far: `seen[target - x]` is the number of new pairs. ⇒ ဂဏန်းတစ်ခုစီ ယခုအထိ ဘယ်နှစ်ကြိမ် ပေါ်ခဲ့သည်ကို dict ဖြင့် မှတ်ထားပါ: `seen[target - x]` သည် အတွဲအသစ် အရေအတွက် ဖြစ်သည်။
+repeats ⇒ ထပ်နေသောအခါ
+
+// == word-counts
+Write `word_counts(text)` that returns a dict of how often each word appears. ⇒ စကားလုံးတစ်လုံးစီ ဘယ်နှစ်ကြိမ် ပေါ်သည်ကို dict အဖြစ် return လုပ်သော `word_counts(text)` ကို ရေးပါ။
+Words are separated by whitespace and counted in lower case. ⇒ စကားလုံးများကို whitespace ဖြင့် ခြားပြီး စာလုံးသေးဖြင့် ရေတွက်သည်။
+Remove `. , ! ? ; :` from both ends of each word; skip words that end up empty. ⇒ စကားလုံးတစ်လုံးစီ၏ အစွန်းနှစ်ဖက်မှ `. , ! ? ; :` ကို ဖယ်ပါ; အလွတ်ဖြစ်သွားသော စကားလုံးများကို ကျော်ပါ။
+Apostrophes inside words stay: `don't` is one word. ⇒ စကားလုံးအတွင်းရှိ apostrophe များ ကျန်ရမည်: `don't` သည် စကားလုံးတစ်လုံး ဖြစ်သည်။
+`text.split()` splits on any whitespace. ⇒ `text.split()` က မည်သည့် whitespace တွင်မဆို ခွဲသည်။
+`word.strip(".,!?;:")` removes those characters from both ends. ⇒ `word.strip(".,!?;:")` က ထိုစာလုံးများကို အစွန်းနှစ်ဖက်မှ ဖယ်သည်။
+`counts.get(word, 0) + 1` works even for a new word. ⇒ `counts.get(word, 0) + 1` က စကားလုံးအသစ်အတွက်ပါ အလုပ်လုပ်သည်။
+
+// == merge-inventory
+`merge_inventory(a, b)` should add two stock counts together. It crashes on new items and changes its input. Fix it. ⇒ `merge_inventory(a, b)` က ကုန်လက်ကျန်စာရင်းနှစ်ခုကို ပေါင်းသင့်သည်။ ၎င်းသည် ပစ္စည်းအသစ်များတွင် ပျက်ကျပြီး input ကိုလည်း ပြောင်းလိုက်သည်။ ပြင်ပါ။
+Return a **new** dict; `a` and `b` must not change. ⇒ Dict **အသစ်** ကို return လုပ်ပါ; `a` နှင့် `b` မပြောင်းရ။
+Items in only one dict keep their count. ⇒ Dict တစ်ခုတည်းတွင်သာ ရှိသော ပစ္စည်းများ၏ အရေအတွက် မပြောင်းပါ။
+Leave out items whose total is 0 or less. ⇒ စုစုပေါင်း 0 သို့မဟုတ် အောက်ဖြစ်သော ပစ္စည်းများကို ချန်ထားပါ။
+Counts are ints. ⇒ အရေအတွက်များသည် int ဖြစ်သည်။
+`result = a` doesn't copy: both names point at the same dict. Try `dict(a)`. ⇒ `result = a` က copy မကူးပါ: အမည်နှစ်ခုလုံးက dict တစ်ခုတည်းကို ညွှန်သည်။ `dict(a)` ကို စမ်းကြည့်ပါ။
+`result[item]` fails for a new item. `result.get(item, 0)` doesn't. ⇒ `result[item]` က ပစ္စည်းအသစ်အတွက် မအောင်မြင်ပါ။ `result.get(item, 0)` က အောင်မြင်သည်။
+Build the answer from the items with a positive count. ⇒ အရေအတွက် အပေါင်းဖြစ်သော ပစ္စည်းများမှ အဖြေကို တည်ဆောက်ပါ။
+new item ⇒ ပစ္စည်းအသစ်
+input unchanged ⇒ input မပြောင်းပါ
+
+// == gradebook
+Build a small `Gradebook` class that a teacher could use. ⇒ ဆရာတစ်ဦး သုံးနိုင်မည့် `Gradebook` class အသေးတစ်ခု တည်ဆောက်ပါ။
+`add(student, subject, score)`: scores 0–100, otherwise `ValueError`; adding the same subject again replaces the score. ⇒ `add(student, subject, score)`: ရမှတ် 0–100၊ မဟုတ်လျှင် `ValueError`; ဘာသာတစ်ခုတည်းကို ထပ်ထည့်လျှင် ရမှတ်ကို အစားထိုးသည်။
+`average(student)`: the mean of their scores, rounded to 1 decimal; unknown students raise `KeyError`. ⇒ `average(student)`: ၎င်း၏ ရမှတ်များ၏ ပျမ်းမျှ၊ ဒသမ 1 နေရာသို့ ဖြတ်ထား; မသိသော ကျောင်းသားများက `KeyError` ဖြစ်စေသည်။
+`top(n)`: up to n `(student, average)` tuples, best average first, ties by name A–Z. ⇒ `top(n)`: `(student, average)` tuple အများဆုံး n ခု၊ ပျမ်းမျှ အမြင့်ဆုံး အရင်၊ တူလျှင် အမည် A–Z အလိုက်။
+`subject_report(subject)`: dict of student → score for that subject, students A–Z. ⇒ `subject_report(subject)`: ထိုဘာသာအတွက် ကျောင်းသား → ရမှတ် dict၊ ကျောင်းသားများ A–Z အလိုက်။
+`remove(student)` deletes a student. ⇒ `remove(student)` က ကျောင်းသားတစ်ဦးကို ဖျက်သည်။
+Use a dict of dicts: `{student: {subject: score}}`. ⇒ Dict များ၏ dict ကို သုံးပါ: `{student: {subject: score}}`။
+`self.scores.setdefault(student, {})[subject] = score` creates the inner dict when needed. ⇒ `self.scores.setdefault(student, {})[subject] = score` က လိုအပ်လျှင် အတွင်း dict ကို ဖန်တီးသည်။
+`sorted(..., key=lambda s: (-average, s))` sorts high averages first and names A–Z on ties. ⇒ `sorted(..., key=lambda s: (-average, s))` က ပျမ်းမျှမြင့်သည်ကို အရင်စီပြီး တူလျှင် အမည် A–Z အလိုက် စီသည်။
+`self.scores[student]` raises `KeyError` for you when the student doesn't exist. ⇒ ကျောင်းသား မရှိလျှင် `self.scores[student]` က သင့်အတွက် `KeyError` ကို raise လုပ်ပေးသည်။
+average ⇒ ပျမ်းမျှ
+top two ⇒ ထိပ်ဆုံး နှစ်ဦး
+
+// == scope-surprise
+Predict exactly what this program prints. Two of Python's classic surprises are hiding in it. ⇒ ဤ program က ဘာ print လုပ်မည်ကို အတိအကျ ခန့်မှန်းပါ။ Python ၏ ကျော်ကြားသော အံ့ဩစရာ နှစ်ခု ပုန်းနေသည်။
+Set `prediction` to the program's output, one printed line per line. ⇒ `prediction` ကို program ၏ output အဖြစ်၊ print လုပ်သော စာကြောင်းတစ်ကြောင်းလျှင် တစ်ကြောင်းစီ သတ်မှတ်ပါ။
+Think about which `x` each line uses, and when `box=[]` is created. ⇒ စာကြောင်းတစ်ကြောင်းစီက ဘယ် `x` ကို သုံးပြီး `box=[]` ကို ဘယ်အချိန် ဖန်တီးသည်ကို စဉ်းစားပါ။
+Inside `change`, `x` is a parameter: a new local name. Does the outer `x` change? ⇒ `change` အတွင်း `x` သည် parameter ဖြစ်သည်: local အမည်အသစ် ဖြစ်သည်။ အပြင်ဘက် `x` ပြောင်းသလား။
+A default value like `box=[]` is created once, when the function is defined. ⇒ `box=[]` ကဲ့သို့ default တန်ဖိုးကို function သတ်မှတ်ချိန်တွင် တစ်ကြိမ်သာ ဖန်တီးသည်။
+So both calls to `add_item` share the same list. ⇒ ထို့ကြောင့် `add_item` ခေါ်ဆိုမှုနှစ်ခုလုံးက list တစ်ခုတည်းကို မျှသုံးသည်။
+two printed lines ⇒ print လုပ်သော စာကြောင်း နှစ်ကြောင်း
+
+// == compose
+`compose(f, g, h)` returns a new function that applies h, then g, then f. Fill in the gaps. ⇒ `compose(f, g, h)` က h၊ ပြီးလျှင် g၊ ပြီးလျှင် f ကို သုံးသော function အသစ်ကို return လုပ်သည်။ ကွက်လပ်များကို ဖြည့်ပါ။
+`compose()` with no functions returns its input unchanged. ⇒ Function မပါသော `compose()` က ၎င်း၏ input ကို မပြောင်းဘဲ return လုပ်သည်။
+The last function listed runs first. Which built-in walks a sequence backwards? ⇒ နောက်ဆုံး ရေးထားသော function က အရင် run သည်။ ဘယ် built-in က sequence ကို နောက်ပြန် သွားသလဲ။
+Each step feeds the current value into the next function. ⇒ အဆင့်တစ်ခုစီက လက်ရှိတန်ဖိုးကို နောက် function ထဲ ထည့်ပေးသည်။
+`compose` returns the inner function itself, not a call to it. ⇒ `compose` က အတွင်း function ကိုယ်တိုင်ကို return လုပ်သည်၊ ၎င်းကို ခေါ်ဆိုခြင်းကို မဟုတ်ပါ။
+str of abs ⇒ abs ၏ str
+order matters ⇒ အစဉ် အရေးကြီးသည်
+
+// == memoize
+Write a decorator `memoize(fn)` that remembers results, so a call with the same arguments is answered from a cache. ⇒ ရလဒ်များကို မှတ်ထားသော decorator `memoize(fn)` ကို ရေးပါ၊ ထို့ကြောင့် argument တူသော ခေါ်ဆိုမှုကို cache မှ ဖြေသည်။
+Cache by the positional arguments. ⇒ Positional argument များအလိုက် cache လုပ်ပါ။
+The wrapper counts `hits` and `misses` as attributes. ⇒ Wrapper က `hits` နှင့် `misses` ကို attribute များအဖြစ် ရေတွက်သည်။
+`wrapper.clear()` empties the cache and resets both counts to 0. ⇒ `wrapper.clear()` က cache ကို ရှင်းပြီး အရေအတွက်နှစ်ခုလုံးကို 0 ပြန်ထားသည်။
+The wrapper keeps the original function's `__name__`. ⇒ Wrapper က မူရင်း function ၏ `__name__` ကို ထားသည်။
+Use `functools.wraps`. Arguments are hashable. ⇒ `functools.wraps` ကို သုံးပါ။ Argument များသည် hashable ဖြစ်သည်။
+Keep a dict inside `memoize`; the inner function can read and change it. ⇒ `memoize` အတွင်း dict တစ်ခု ထားပါ; အတွင်း function က ၎င်းကို ဖတ်ပြီး ပြောင်းနိုင်သည်။
+Functions are objects: `wrapper.hits = 0` gives the wrapper an attribute. ⇒ Function များသည် object များ ဖြစ်သည်: `wrapper.hits = 0` က wrapper ကို attribute တစ်ခု ပေးသည်။
+`args` (a tuple) can be the dict key. ⇒ `args` (tuple တစ်ခု) သည် dict key ဖြစ်နိုင်သည်။
+caches ⇒ cache လုပ်သည်
+keeps the name ⇒ အမည်ကို ထားသည်
+
+// == rectangle
+Finish the `Rectangle` class by filling the `____` gaps. ⇒ `____` ကွက်လပ်များကို ဖြည့်ပြီး `Rectangle` class ကို ပြီးအောင် ရေးပါ။
+`area()`, `perimeter()` and `is_square()` work as their names say. ⇒ `area()`, `perimeter()` နှင့် `is_square()` တို့သည် ၎င်းတို့၏ အမည်အတိုင်း အလုပ်လုပ်သည်။
+`__init__` stores the arguments on `self`. ⇒ `__init__` က argument များကို `self` တွင် သိမ်းသည်။
+Methods read them back as `self.width` and `self.height`. ⇒ Method များက ၎င်းတို့ကို `self.width` နှင့် `self.height` အဖြစ် ပြန်ဖတ်သည်။
+`is_square` returns a comparison, which is already True or False. ⇒ `is_square` က နှိုင်းယှဉ်မှုတစ်ခုကို return လုပ်ပြီး ၎င်းသည် True သို့မဟုတ် False ဖြစ်ပြီးသား ဖြစ်သည်။
+perimeter ⇒ ပတ်လည်အနား
+
+// == bank-account
+This `Account` class has three bugs. One of them makes every account share the same history. Find them all. ⇒ ဤ `Account` class တွင် bug သုံးခု ရှိသည်။ တစ်ခုက account တိုင်းကို မှတ်တမ်းတစ်ခုတည်း မျှသုံးစေသည်။ အားလုံးကို ရှာပါ။
+Each account has its own `history` list of `(action, amount)` tuples. ⇒ Account တစ်ခုစီတွင် `(action, amount)` tuple များ၏ ကိုယ်ပိုင် `history` list ရှိသည်။
+`withdraw` raises `ValueError` for amounts of 0 or less, or more than the balance. ⇒ ပမာဏ 0 သို့မဟုတ် အောက်၊ သို့မဟုတ် လက်ကျန်ထက် ပိုလျှင် `withdraw` က `ValueError` ကို raise လုပ်သည်။
+A failed withdrawal leaves the balance and history unchanged. ⇒ မအောင်မြင်သော ငွေထုတ်မှုက လက်ကျန်နှင့် မှတ်တမ်းကို မပြောင်းစေပါ။
+Keep the method names. ⇒ Method အမည်များကို ထားပါ။
+Every method needs `self` as its first parameter. ⇒ Method တိုင်းတွင် ပထမ parameter အဖြစ် `self` လိုသည်။
+A list written in the class body belongs to the class, so all accounts share it. Create it in `__init__`. ⇒ Class ကိုယ်ထည်ထဲ ရေးထားသော list သည် class ၏ ပိုင်ဆိုင်မှုဖြစ်သဖြင့် account အားလုံးက မျှသုံးသည်။ ၎င်းကို `__init__` ထဲတွင် ဖန်တီးပါ။
+What happens with `withdraw(0)` or `withdraw(-5)`? ⇒ `withdraw(0)` သို့မဟုတ် `withdraw(-5)` ဆိုလျှင် ဘာဖြစ်သလဲ။
+deposit and withdraw ⇒ ငွေသွင်းခြင်းနှင့် ငွေထုတ်ခြင်း
+own history ⇒ ကိုယ်ပိုင် မှတ်တမ်း
+
+// == library
+Build a small library app with two classes: `Book(title, author, isbn)` and `Library`. ⇒ Class နှစ်ခုဖြင့် စာကြည့်တိုက် app အသေးတစ်ခု တည်ဆောက်ပါ: `Book(title, author, isbn)` နှင့် `Library`။
+`add_book(book)`: a second book with the same ISBN raises `ValueError`. ⇒ `add_book(book)`: ISBN တူသော ဒုတိယစာအုပ်က `ValueError` ဖြစ်စေသည်။
+`checkout(isbn, member, day)`: unknown ISBN → `KeyError`; already out → `ValueError`; a member can have at most 3 books (`ValueError`). ⇒ `checkout(isbn, member, day)`: မသိသော ISBN → `KeyError`; ငှားထားပြီး → `ValueError`; အဖွဲ့ဝင်တစ်ဦးသည် အများဆုံး စာအုပ် 3 အုပ်သာ ငှားနိုင်သည် (`ValueError`)။
+`return_book(isbn, day)` returns the late fee: loans last 14 days, then 0.25 per day, at most 5.00. Returning a book that isn't out → `ValueError`. ⇒ `return_book(isbn, day)` က နောက်ကျကြေးကို return လုပ်သည်: ငှားရမ်းချိန် 14 ရက်၊ ထို့နောက် တစ်ရက်လျှင် 0.25၊ အများဆုံး 5.00။ မငှားထားသော စာအုပ်ကို ပြန်အပ်လျှင် → `ValueError`။
+`available()`: titles on the shelf, A–Z. `loans_of(member)`: that member's titles, A–Z. ⇒ `available()`: စင်ပေါ်ရှိ စာအုပ်အမည်များ၊ A–Z။ `loans_of(member)`: ထိုအဖွဲ့ဝင် ငှားထားသော အမည်များ၊ A–Z။
+Due on day 15, 5 days late. ⇒ နေ့ 15 တွင် ပြန်အပ်ရမည်၊ 5 ရက် နောက်ကျသည်။
+Days are whole numbers. ⇒ ရက်များသည် ကိန်းပြည့် ဖြစ်သည်။
+Keep loans in a dict from ISBN to `(member, day)`; a book is out if its ISBN is a key. ⇒ ငှားရမ်းမှုများကို ISBN မှ `(member, day)` သို့ dict ဖြင့် ထားပါ; ၎င်း၏ ISBN သည် key ဖြစ်နေလျှင် စာအုပ်ကို ငှားထားသည်။
+The fee: `late = max(0, day - (start + 14))`, then `min(5.0, late * 0.25)`. ⇒ ကြေး: `late = max(0, day - (start + 14))`၊ ပြီးလျှင် `min(5.0, late * 0.25)`။
+Count a member's loans with `sum(1 for m, _ in self.loans.values() if m == member)`. ⇒ အဖွဲ့ဝင်တစ်ဦး၏ ငှားရမ်းမှုများကို `sum(1 for m, _ in self.loans.values() if m == member)` ဖြင့် ရေတွက်ပါ။
+shelf ⇒ စင်
+checkout ⇒ ငှားခြင်း
+
+// == binary-search
+Write `binary_search(items, target)` for a sorted list of distinct numbers. Return the index of `target`, or -1 if it isn't there. ⇒ မတူညီသော ဂဏန်းများ၏ စီထားသော list အတွက် `binary_search(items, target)` ကို ရေးပါ။ `target` ၏ index ကို return လုပ်ပါ၊ မရှိလျှင် -1။
+Halve the search range each step: O(log n). ⇒ အဆင့်တိုင်းတွင် ရှာဖွေမည့် အပိုင်းကို တစ်ဝက်ချပါ: O(log n)။
+Don't use `in`, `.index()` or a loop over every item. ⇒ `in`, `.index()` သို့မဟုတ် item တိုင်းပေါ် ပတ်သော loop ကို မသုံးပါနှင့်။
+Up to 1,000,000 items; 51 searches must finish in 30 ms. ⇒ Item 1,000,000 အထိ; ရှာဖွေမှု 51 ခုသည် 30 ms အတွင်း ပြီးရမည်။
+Keep two indexes, `lo` and `hi`, for the part of the list that could still hold the target. ⇒ Target ရှိနိုင်သေးသော list အပိုင်းအတွက် index နှစ်ခု `lo` နှင့် `hi` ကို ထားပါ။
+Look at the middle item. If it's too small, the target must be to its right. ⇒ အလယ် item ကို ကြည့်ပါ။ ၎င်း သေးလွန်းလျှင် target သည် ၎င်း၏ ညာဘက်တွင် ရှိရမည်။
+Stop when `lo > hi`: the range is empty, so return -1. ⇒ `lo > hi` ဖြစ်လျှင် ရပ်ပါ: အပိုင်း ကုန်သွားသဖြင့် -1 ကို return လုပ်ပါ။
+found ⇒ တွေ့သောအခါ
+
+// == balanced-brackets
+Write `is_balanced(s)`: True when every `(`, `[` and `{` is closed by the matching bracket in the right order. ⇒ `is_balanced(s)` ကို ရေးပါ: `(`, `[` နှင့် `{` တိုင်းကို ကိုက်ညီသော ကွင်းပိတ်ဖြင့် မှန်ကန်သော အစဉ်အတိုင်း ပိတ်ထားလျှင် True။
+Ignore every other character. ⇒ အခြား စာလုံးအားလုံးကို လျစ်လျူရှုပါ။
+An empty string is balanced. ⇒ String အလွတ်သည် ညီမျှသည်။
+Use a list as a stack. ⇒ List ကို stack အဖြစ် သုံးပါ။
+Push each opening bracket onto a list. ⇒ ကွင်းဖွင့်တစ်ခုစီကို list ထဲ push လုပ်ပါ။
+A closing bracket must match the most recent opening one: `stack.pop()`. ⇒ ကွင်းပိတ်သည် နောက်ဆုံးဖွင့်ထားသော ကွင်းနှင့် ကိုက်ညီရမည်: `stack.pop()`။
+At the end, anything left on the stack was never closed. ⇒ အဆုံးတွင် stack ပေါ် ကျန်နေသည်များကို ဘယ်တော့မှ မပိတ်ခဲ့ပါ။
+nested ⇒ အထပ်ထပ်
+crossed ⇒ ကွင်းများ ဖြတ်နေသောအခါ
+
+// == grid-path
+A maze is a list of strings: `S` start, `E` exit, `#` wall, `.` open. You move up, down, left or right. Write `shortest_path(grid)` that returns the fewest moves from S to E, or -1 if E can't be reached. ⇒ ဝင်္ကပါသည် string များ၏ list ဖြစ်သည်: `S` အစ၊ `E` ထွက်ပေါက်၊ `#` နံရံ၊ `.` လွတ်နေသော နေရာ။ အပေါ်၊ အောက်၊ ဘယ် သို့မဟုတ် ညာသို့ ရွှေ့နိုင်သည်။ S မှ E သို့ အနည်းဆုံး ရွှေ့ရသည့်အကြိမ်ကို၊ E ကို မရောက်နိုင်လျှင် -1 ကို return လုပ်သော `shortest_path(grid)` ကို ရေးပါ။
+Raise `ValueError` if the grid has no S or no E. ⇒ Grid တွင် S သို့မဟုတ် E မရှိလျှင် `ValueError` ကို raise လုပ်ပါ။
+Big open grids (60 × 60) must take under 200 ms. ⇒ လွတ်နေသော grid ကြီးများ (60 × 60) သည် 200 ms အောက် ကြာရမည်။
+Breadth-first search finds shortest paths in grids like this. ⇒ Breadth-first search က ဤကဲ့သို့ grid များတွင် အတိုဆုံးလမ်းကို ရှာပေးသည်။
+Find S and E first. ⇒ S နှင့် E ကို အရင်ရှာပါ။
+Use a queue (`deque`) of `(position, distance)` and a set of cells you've already queued. ⇒ `(position, distance)` ၏ queue (`deque`) နှင့် queue ထဲ ထည့်ပြီးသော အကွက်များ၏ set ကို သုံးပါ။
+Because BFS explores in order of distance, the first time you reach E is the shortest path. ⇒ BFS က အကွာအဝေး အစဉ်အတိုင်း ရှာသဖြင့် E ကို ပထမဆုံး ရောက်သည့်အကြိမ်သည် အတိုဆုံးလမ်း ဖြစ်သည်။
+small ⇒ အသေး
+blocked ⇒ ပိတ်ဆို့နေသောအခါ
+
+// == dot-product
+Dot product ⇒ Dot product
+The dot product multiplies two vectors position by position and adds it all up. It's the heart of every neural network layer. Write `dot(u, v)`. ⇒ Dot product က vector နှစ်ခုကို နေရာချင်း မြှောက်ပြီး အားလုံးကို ပေါင်းသည်။ ၎င်းသည် neural network အလွှာတိုင်း၏ အသည်းနှလုံး ဖြစ်သည်။ `dot(u, v)` ကို ရေးပါ။
+Vectors of different lengths raise `ValueError`. ⇒ အရှည်မတူသော vector များက `ValueError` ဖြစ်စေသည်။
+Two empty vectors give 0. ⇒ Vector အလွတ်နှစ်ခုက 0 ပေးသည်။
+Plain Python lists; no NumPy. ⇒ သာမန် Python list များ; NumPy မသုံးရ။
+`zip(u, v)` pairs up the items. ⇒ `zip(u, v)` က item များကို တွဲပေးသည်။
+`sum(a * b for a, b in zip(u, v))` does it in one line. ⇒ `sum(a * b for a, b in zip(u, v))` က တစ်ကြောင်းတည်းဖြင့် လုပ်ပေးသည်။
+Check the lengths first. ⇒ အရှည်များကို အရင်စစ်ပါ။
+
+// == cosine-similarity
+Cosine similarity ⇒ Cosine similarity
+Search engines and chatbots compare meaning with cosine similarity: the dot product divided by both lengths. Write `cosine_similarity(u, v)`. ⇒ Search engine နှင့် chatbot များက အဓိပ္ပာယ်ကို cosine similarity ဖြင့် နှိုင်းယှဉ်သည်: dot product ကို အရှည်နှစ်ခုလုံးဖြင့် စားခြင်း ဖြစ်သည်။ `cosine_similarity(u, v)` ကို ရေးပါ။
+Return a float from -1 to 1. ⇒ -1 မှ 1 အထိ float ကို return လုပ်ပါ။
+If either vector is all zeros, return 0.0. ⇒ Vector တစ်ခုခုသည် သုညချည်းဖြစ်လျှင် 0.0 ကို return လုပ်ပါ။
+Different lengths raise `ValueError`. ⇒ အရှည် မတူလျှင် `ValueError` ဖြစ်စေသည်။
+Same direction. ⇒ ဦးတည်ရာ တူသည်။
+At right angles. ⇒ ထောင့်မှန်ကျသည်။
+Use `math.sqrt`; no NumPy. ⇒ `math.sqrt` ကို သုံးပါ; NumPy မသုံးရ။
+A vector's length is `math.sqrt(sum(x * x for x in u))`. ⇒ Vector ၏ အရှည်သည် `math.sqrt(sum(x * x for x in u))` ဖြစ်သည်။
+Divide the dot product by the two lengths multiplied together. ⇒ Dot product ကို အရှည်နှစ်ခု၏ မြှောက်လဒ်ဖြင့် စားပါ။
+Check for a zero length before you divide. ⇒ မစားမီ အရှည် သုည ဟုတ်မဟုတ် စစ်ပါ။
+right angle ⇒ ထောင့်မှန်
+
+// == least-squares
+Linear regression by hand. Write `fit_line(xs, ys)` returning `(slope, intercept)` of the least-squares line, and `r_squared(xs, ys)` saying how well that line fits. ⇒ Linear regression ကို လက်ဖြင့် တွက်ပါ။ Least-squares မျဉ်း၏ `(slope, intercept)` ကို return လုပ်သော `fit_line(xs, ys)` နှင့် ထိုမျဉ်း ဘယ်လောက် ကိုက်ညီသည်ကို ပြောသော `r_squared(xs, ys)` ကို ရေးပါ။
+slope = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)², intercept = ȳ − slope · x̄ ⇒ slope = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)², intercept = ȳ − slope · x̄
+R² = 1 − SS_res / SS_tot, and 1.0 when all ys are equal. ⇒ R² = 1 − SS_res / SS_tot၊ ys အားလုံး တူလျှင် 1.0။
+Raise `ValueError` for fewer than 2 points, different lengths, or all xs equal. ⇒ အမှတ် 2 ခုထက် နည်းလျှင်၊ အရှည် မတူလျှင် သို့မဟုတ် xs အားလုံး တူလျှင် `ValueError` ကို raise လုပ်ပါ။
+No NumPy: the point is to see the formula work. ⇒ NumPy မသုံးရ: ရည်ရွယ်ချက်မှာ ဖော်မြူလာ အလုပ်လုပ်ပုံကို မြင်ရန် ဖြစ်သည်။
+Work out the two means first. ⇒ ပျမ်းမျှနှစ်ခုကို အရင်တွက်ပါ။
+Σ(x − x̄)² is 0 exactly when all xs are equal: that's your error check. ⇒ xs အားလုံး တူမှသာ Σ(x − x̄)² သည် 0 ဖြစ်သည်: ၎င်းသည် သင့် error စစ်ဆေးမှု ဖြစ်သည်။
+For R², predict each y with the line, then compare squared errors with the spread of ys around their mean. ⇒ R² အတွက် y တစ်ခုစီကို မျဉ်းဖြင့် ခန့်မှန်းပြီး နှစ်ထပ်ကိန်း error များကို ys ၏ ပျမ်းမျှမှ ပြန့်ကျဲမှုနှင့် နှိုင်းယှဉ်ပါ။
+perfect line ⇒ မျဉ်းဖြောင့် အတိအကျ
+noisy ⇒ ဖရိုဖရဲ data
+
+// == min-max-scale
+Min–max scaling ⇒ Min–max scaling
+Before training, features are often scaled to the range 0–1. Write `normalize(arr)` for a NumPy array. ⇒ Train မလုပ်မီ feature များကို 0–1 အပိုင်းအခြားသို့ မကြာခဏ ချိန်ညှိသည်။ NumPy array အတွက် `normalize(arr)` ကို ရေးပါ။
+Return a new NumPy array: `(x − min) / (max − min)`. ⇒ NumPy array အသစ်ကို return လုပ်ပါ: `(x − min) / (max − min)`။
+If all values are equal, return an array of zeros. ⇒ တန်ဖိုးအားလုံး တူလျှင် သုညများ၏ array ကို return လုပ်ပါ။
+Don't change the input. ⇒ Input ကို မပြောင်းပါနှင့်။
+Use NumPy operations, not a Python loop. ⇒ Python loop မဟုတ်ဘဲ NumPy လုပ်ဆောင်ချက်များ သုံးပါ။
+`arr.min()` and `arr.max()` give the range. ⇒ `arr.min()` နှင့် `arr.max()` က အပိုင်းအခြားကို ပေးသည်။
+Arithmetic on an array works on every element at once. ⇒ Array ပေါ်တွင် တွက်ချက်လျှင် element အားလုံးပေါ် တစ်ပြိုင်နက် သက်ရောက်သည်။
+`np.zeros_like(arr)` makes zeros of the same shape. ⇒ `np.zeros_like(arr)` က ပုံစံတူ သုညများ ပြုလုပ်သည်။
+returns an array ⇒ array ကို return လုပ်သည်
+
+// == vectorize-totals
+`order_totals` works out price × quantity for each order and gives a discount on orders over 100. It loops in Python, which is slow for a million orders. Rewrite it with NumPy. ⇒ `order_totals` က order တစ်ခုစီအတွက် ဈေးနှုန်း × အရေအတွက်ကို တွက်ပြီး 100 ကျော်သော order များကို လျှော့ဈေး ပေးသည်။ ၎င်းသည် Python loop သုံးသဖြင့် order တစ်သန်းအတွက် နှေးသည်။ NumPy ဖြင့် ပြန်ရေးပါ။
+Same results as the starter (a NumPy float array). ⇒ မူလ code နှင့် ရလဒ်များ တူရမည် (NumPy float array)။
+Exactly 100 gets no discount. ⇒ 100 အတိအကျက လျှော့ဈေး မရပါ။
+1,000,000 orders must take under 50 ms. ⇒ Order 1,000,000 အတွက် 50 ms အောက် ကြာရမည်။
+120 is over 100, so half off. ⇒ 120 သည် 100 ကျော်သဖြင့် တစ်ဝက် လျှော့ရသည်။
+Use `np.where` instead of `if` inside a loop. ⇒ Loop အတွင်း `if` အစား `np.where` ကို သုံးပါ။
+`prices * quantities` multiplies whole arrays at once. ⇒ `prices * quantities` က array တစ်ခုလုံးကို တစ်ပြိုင်နက် မြှောက်သည်။
+`np.where(condition, a, b)` picks from a where the condition holds, else from b. ⇒ `np.where(condition, a, b)` က condition မှန်သည့်နေရာတွင် a မှ၊ မဟုတ်လျှင် b မှ ယူသည်။
+No loop, no list: the whole function is two lines. ⇒ Loop မပါ၊ list မပါ: function တစ်ခုလုံးသည် နှစ်ကြောင်းသာ ဖြစ်သည်။
+
+// == top-customers
+Write `top_customers(df, n)` for a pandas DataFrame of orders with columns `customer`, `amount` and `status`. ⇒ `customer`, `amount` နှင့် `status` column များပါသော order များ၏ pandas DataFrame အတွက် `top_customers(df, n)` ကို ရေးပါ။
+Only count orders whose status is `"paid"`. ⇒ Status သည် `"paid"` ဖြစ်သော order များကိုသာ ထည့်တွက်ပါ။
+Total the amount per customer. ⇒ ဖောက်သည်တစ်ဦးစီအလိုက် amount ကို ပေါင်းပါ။
+Return up to n `(customer, total)` tuples: highest total first, ties by name A–Z, totals rounded to 2 decimals. ⇒ `(customer, total)` tuple အများဆုံး n ခုကို return လုပ်ပါ: စုစုပေါင်း အများဆုံး အရင်၊ တူလျှင် အမည် A–Z အလိုက်၊ စုစုပေါင်းများကို ဒသမ 2 နေရာသို့ ဖြတ်ပါ။
+Don't change the DataFrame. ⇒ DataFrame ကို မပြောင်းပါနှင့်။
+Use `groupby`, not a loop over rows. ⇒ Row များပေါ် loop ပတ်မည့်အစား `groupby` ကို သုံးပါ။
+Filter first: `df[df["status"] == "paid"]`. ⇒ အရင် စစ်ထုတ်ပါ: `df[df["status"] == "paid"]`။
+`groupby("customer")["amount"].sum()` gives one total per customer. ⇒ `groupby("customer")["amount"].sum()` က ဖောက်သည်တစ်ဦးလျှင် စုစုပေါင်းတစ်ခု ပေးသည်။
+`sort_values(["amount", "customer"], ascending=[False, True])` handles the tie rule. ⇒ `sort_values(["amount", "customer"], ascending=[False, True])` က တူညီသည့်အခါ စည်းမျဉ်းကို ကိုင်တွယ်သည်။
+
+// == accuracy
+Accuracy is the share of predictions that are right. Write `accuracy(y_true, y_pred)`. ⇒ Accuracy သည် မှန်ကန်သော ခန့်မှန်းချက်များ၏ အချိုး ဖြစ်သည်။ `accuracy(y_true, y_pred)` ကို ရေးပါ။
+Return a float from 0 to 1. ⇒ 0 မှ 1 အထိ float ကို return လုပ်ပါ။
+Empty lists or different lengths raise `ValueError`. ⇒ List အလွတ် သို့မဟုတ် အရှည်မတူလျှင် `ValueError` ဖြစ်စေသည်။
+No scikit-learn: write it yourself. ⇒ scikit-learn မသုံးရ: ကိုယ်တိုင် ရေးပါ။
+`zip` pairs each true label with its prediction. ⇒ `zip` က အမှန် label တစ်ခုစီကို ၎င်း၏ ခန့်မှန်းချက်နှင့် တွဲပေးသည်။
+`t == p` is True or False, and True counts as 1 in `sum`. ⇒ `t == p` သည် True သို့မဟုတ် False ဖြစ်ပြီး `sum` ထဲတွင် True ကို 1 ဟု ရေတွက်သည်။
+Divide by the number of labels. ⇒ Label အရေအတွက်ဖြင့် စားပါ။
+two of three ⇒ သုံးခုတွင် နှစ်ခု
+
+// == knn
+Write `knn_predict(train_X, train_y, x, k)`: find the k training points closest to x and return their most common label. ⇒ `knn_predict(train_X, train_y, x, k)` ကို ရေးပါ: x နှင့် အနီးဆုံး training အမှတ် k ခုကို ရှာပြီး ၎င်းတို့တွင် အများဆုံးတွေ့ရသော label ကို return လုပ်ပါ။
+Use Euclidean distance. When distances tie, the earlier training point counts as closer. ⇒ Euclidean အကွာအဝေးကို သုံးပါ။ အကွာအဝေး တူလျှင် အရင်လာသော training အမှတ်ကို ပိုနီးသည်ဟု ယူသည်။
+If labels tie in the vote, return the tied label whose nearest point is closest. ⇒ မဲတွင် label များ တူနေလျှင် ၎င်းတို့အနက် အနီးဆုံးအမှတ် ပိုနီးသော label ကို return လုပ်ပါ။
+`k` larger than the training set raises `ValueError`. ⇒ Training set ထက် ကြီးသော `k` က `ValueError` ဖြစ်စေသည်။
+No scikit-learn: build it from lists, `math.dist` and sorting. ⇒ scikit-learn မသုံးရ: list များ၊ `math.dist` နှင့် စီခြင်းဖြင့် တည်ဆောက်ပါ။
+Sort the training indexes by `math.dist(train_X[i], x)`; Python's sort keeps ties in order. ⇒ Training index များကို `math.dist(train_X[i], x)` အလိုက် စီပါ; Python ၏ sort က တူနေသည်များ၏ အစဉ်ကို ထားသည်။
+Take the first k and count the labels. ⇒ ပထမ k ခုကို ယူပြီး label များကို ရေတွက်ပါ။
+For the tie rule, remember the rank of each label's first (nearest) point. ⇒ တူညီသည့်အခါ စည်းမျဉ်းအတွက် label တစ်ခုစီ၏ ပထမ (အနီးဆုံး) အမှတ်၏ အဆင့်ကို မှတ်ထားပါ။
+near a ⇒ a အနီး
+near b ⇒ b အနီး
+
+// == pick-k
+Use scikit-learn to pick the best number of neighbours. Write `best_k(X, y, ks)` that scores a `KNeighborsClassifier` for each k with 5-fold cross-validation and returns `(best_k, best_mean_accuracy)`. ⇒ အကောင်းဆုံး အိမ်နီးချင်းအရေအတွက်ကို ရွေးရန် scikit-learn ကို သုံးပါ။ k တစ်ခုစီအတွက် `KNeighborsClassifier` ကို 5-fold cross-validation ဖြင့် အမှတ်ပေးပြီး `(best_k, best_mean_accuracy)` ကို return လုပ်သော `best_k(X, y, ks)` ကို ရေးပါ။
+Use `cross_val_score(model, X, y, cv=5)` and its mean. ⇒ `cross_val_score(model, X, y, cv=5)` နှင့် ၎င်း၏ ပျမ်းမျှကို သုံးပါ။
+On a tie, the smaller k wins. ⇒ တူလျှင် ပိုသေးသော k က အနိုင်ရသည်။
+Round the accuracy to 3 decimals and return it as a Python float. ⇒ Accuracy ကို ဒသမ 3 နေရာသို့ ဖြတ်ပြီး Python float အဖြစ် return လုပ်ပါ။
+Default `KNeighborsClassifier` settings apart from `n_neighbors`. ⇒ `n_neighbors` မှလွဲ၍ `KNeighborsClassifier` ၏ default setting များကို သုံးပါ။
+Loop over the ks in increasing order and keep the best `(k, score)` so far. ⇒ ks များကို ငယ်စဉ်ကြီးလိုက် loop ပတ်ပြီး ယခုအထိ အကောင်းဆုံး `(k, score)` ကို ထားပါ။
+Only replace the best on a strictly higher score: that makes the smaller k win ties. ⇒ ရမှတ် အမှန်တကယ် ပိုမြင့်မှသာ အကောင်းဆုံးကို အစားထိုးပါ: ၎င်းက တူလျှင် ပိုသေးသော k ကို အနိုင်ရစေသည်။
+`.mean()` returns a NumPy float; wrap it in `float()` before rounding. ⇒ `.mean()` က NumPy float ကို return လုပ်သည်; မဖြတ်မီ ၎င်းကို `float()` ဖြင့် ပတ်ပါ။
+one choice ⇒ ရွေးစရာ တစ်ခုတည်း
+returns a float ⇒ float ကို return လုပ်သည်
+
+// == relu
+ReLU activation ⇒ ReLU activation
+ReLU is the most common activation in deep learning: negative numbers become 0, others stay. Write `relu(xs)` for a list. ⇒ ReLU သည် deep learning တွင် အသုံးအများဆုံး activation ဖြစ်သည်: အနုတ်ဂဏန်းများသည် 0 ဖြစ်သွားပြီး ကျန်သည်များ မပြောင်းပါ။ List အတွက် `relu(xs)` ကို ရေးပါ။
+Return a new list; don't change the input. ⇒ List အသစ်ကို return လုပ်ပါ; input ကို မပြောင်းပါနှင့်။
+Plain Python. ⇒ သာမန် Python။
+A list comprehension builds the new list. ⇒ List comprehension က list အသစ်ကို တည်ဆောက်ပေးသည်။
+`max(0, x)` or `x if x > 0 else 0`. ⇒ `max(0, x)` သို့မဟုတ် `x if x > 0 else 0`။
+Return the new list. ⇒ List အသစ်ကို return လုပ်ပါ။
+
+// == neuron-step
+A single neuron with a sigmoid: `predict` gives a probability, and `train_step` nudges the weights towards the target with one step of gradient descent. Fill in the gaps. ⇒ Sigmoid ပါသော neuron တစ်ခု: `predict` က ဖြစ်နိုင်ခြေကို ပေးပြီး `train_step` က gradient descent တစ်ဆင့်ဖြင့် weight များကို target ဘက်သို့ အနည်းငယ် ရွှေ့သည်။ ကွက်လပ်များကို ဖြည့်ပါ။
+`predict`: sigmoid of (weights · inputs + bias). ⇒ `predict`: (weights · inputs + bias) ၏ sigmoid။
+`train_step`: error = prediction − target; each weight moves by −lr · error · input; the bias by −lr · error. ⇒ `train_step`: error = prediction − target; weight တစ်ခုစီသည် −lr · error · input ဖြင့် ရွှေ့သည်; bias သည် −lr · error ဖြင့် ရွှေ့သည်။
+Return `(new_weights, new_bias)`, without changing the inputs. ⇒ Input များကို မပြောင်းဘဲ `(new_weights, new_bias)` ကို return လုပ်ပါ။
+z is a dot product plus the bias. ⇒ z သည် dot product နှင့် bias ၏ ပေါင်းလဒ် ဖြစ်သည်။
+The error is prediction minus target, so it's negative when the prediction is too low. ⇒ Error သည် prediction မှ target ကို နုတ်ထားသည်ဖြစ်၍ ခန့်မှန်းချက် နိမ့်လွန်းလျှင် အနုတ် ဖြစ်သည်။
+The list comprehension needs pairs of weights and inputs: `zip`. ⇒ List comprehension တွင် weight နှင့် input အတွဲများ လိုသည်: `zip`။
+untrained ⇒ မလေ့ကျင့်ရသေး
+weighted ⇒ weight များပါသောအခါ
+
+// == attention
+Scaled dot-product attention ⇒ Scaled dot-product attention
+Attention is the core of transformers like the models behind chatbots. Write `attention(Q, K, V, mask=None)` with NumPy: softmax(Q·Kᵀ / √d) · V. ⇒ Attention သည် chatbot များ၏ နောက်ကွယ်က model များကဲ့သို့ transformer များ၏ အဓိကအချက် ဖြစ်သည်။ NumPy ဖြင့် `attention(Q, K, V, mask=None)` ကို ရေးပါ: softmax(Q·Kᵀ / √d) · V။
+Q is (n, d), K is (m, d), V is (m, dv); the result is (n, dv). ⇒ Q သည် (n, d)၊ K သည် (m, d)၊ V သည် (m, dv); ရလဒ်သည် (n, dv) ဖြစ်သည်။
+The softmax must be numerically stable: huge scores must not give `nan`. ⇒ Softmax သည် ဂဏန်းတွက်ချက်မှုအရ တည်ငြိမ်ရမည်: အလွန်ကြီးသော score များက `nan` မပေးရ။
+`mask` (n, m) of booleans: False positions get no attention. ⇒ boolean များ၏ `mask` (n, m): False နေရာများက attention မရပါ။
+Mismatched shapes raise `ValueError`. ⇒ မကိုက်ညီသော ပုံစံများက `ValueError` ဖြစ်စေသည်။
+Equal scores: the average of V. ⇒ Score များ တူသည်: V ၏ ပျမ်းမျှ။
+NumPy only; no loops over rows needed. ⇒ NumPy သာ; row များပေါ် loop ပတ်ရန် မလိုပါ။
+`Q @ K.T` gives every query–key score at once. ⇒ `Q @ K.T` က query–key score အားလုံးကို တစ်ပြိုင်နက် ပေးသည်။
+Subtract each row's maximum before `np.exp`: the softmax doesn't change, but overflow goes away. ⇒ `np.exp` မတိုင်မီ row တစ်ခုစီ၏ အကြီးဆုံးကို နုတ်ပါ: softmax မပြောင်းသော်လည်း overflow ပျောက်သွားသည်။
+For the mask, set blocked scores to `-np.inf` with `np.where`; `exp(-inf)` is 0. ⇒ Mask အတွက် ပိတ်ထားသော score များကို `np.where` ဖြင့် `-np.inf` ထားပါ; `exp(-inf)` သည် 0 ဖြစ်သည်။
+shape ⇒ ပုံစံ (shape)
+equal scores average V ⇒ score တူလျှင် V ၏ ပျမ်းမျှ

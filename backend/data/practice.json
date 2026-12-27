@@ -1,0 +1,1967 @@
+{
+ "categories": [
+  {
+   "id": "fundamentals",
+   "title": "Python Fundamentals"
+  },
+  {
+   "id": "types",
+   "title": "Variables and Data Types"
+  },
+  {
+   "id": "conditionals",
+   "title": "Conditional Statements"
+  },
+  {
+   "id": "loops",
+   "title": "Loops"
+  },
+  {
+   "id": "collections",
+   "title": "Lists and Dictionaries"
+  },
+  {
+   "id": "functions",
+   "title": "Functions"
+  },
+  {
+   "id": "oop",
+   "title": "Object-Oriented Programming"
+  },
+  {
+   "id": "algorithms",
+   "title": "Algorithms and Data Structures"
+  },
+  {
+   "id": "math",
+   "title": "Mathematics for AI"
+  },
+  {
+   "id": "data",
+   "title": "NumPy and Pandas"
+  },
+  {
+   "id": "ml",
+   "title": "Machine Learning"
+  },
+  {
+   "id": "ai",
+   "title": "AI and Deep Learning"
+  }
+ ],
+ "kinds": {
+  "complete": "Complete the code",
+  "fix": "Fix the bugs",
+  "predict": "Predict the output",
+  "function": "Write a function",
+  "algorithm": "Algorithm problem",
+  "optimize": "Optimize the code",
+  "app": "Build a small app"
+ },
+ "challenges": [
+  {
+   "id": "slice-and-dice",
+   "position": 0,
+   "title": "Slice and dice",
+   "category": "fundamentals",
+   "difficulty": "easy",
+   "kind": "predict",
+   "xp": 10,
+   "description": "Read the program in the starter code and work out **exactly** what it prints. Store your prediction in the `prediction` string, one printed line per line.",
+   "requirements": [
+    "Set `prediction` to the program's output.",
+    "Spaces and capital letters count."
+   ],
+   "examples": [
+    {
+     "input": "print(\"hi\"[0], len(\"hi\"))",
+     "output": "h 2",
+     "explain": "print puts a space between its arguments."
+    }
+   ],
+   "constraints": [
+    "Reason it out before you run anything: that's the skill being practised."
+   ],
+   "starter": "# What does this program print?\n#\n#   word = \"academy\"\n#   print(word[1:4])\n#   print(word[-2:] * 2)\n#   print(len(word) // 2, word.upper()[0])\n#\n# Type the exact output between the triple quotes.\nprediction = \"\"\"\n\"\"\"\n",
+   "hints": [
+    "`word[1:4]` takes the characters at positions 1, 2 and 3. Positions start at 0.",
+    "`word[-2:]` is the last two characters; `* 2` repeats a string.",
+    "`//` divides and drops the remainder; `len(\"academy\")` is 7."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "three printed lines",
+     "call": "len(prediction.strip().splitlines())",
+     "expected": "3",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 1,
+   "timeLimit": 5,
+   "solution": "prediction = \"\"\"\ncad\nmymy\n3 A\n\"\"\"\n",
+   "testsCode": "\n\ncheck('three printed lines', lambda: len(prediction.strip().splitlines()), 3, hidden=False, max_ms=None)\ncheck('exact output', lambda: prediction.strip(), 'cad\\nmymy\\n3 A', hidden=True, max_ms=None)\n"
+  },
+  {
+   "id": "temperature-report",
+   "position": 1,
+   "title": "Temperature report",
+   "category": "fundamentals",
+   "difficulty": "medium",
+   "kind": "fix",
+   "xp": 20,
+   "description": "`report(city, temps)` should summarise a list of temperatures, but it crashes and its average is wrong. Find and fix the bugs.",
+   "requirements": [
+    "Return `\"<city>: min <min>, max <max>, average <avg>\"`.",
+    "Round the average to 1 decimal place with `round`.",
+    "An empty list returns `\"<city>: no data\"`."
+   ],
+   "examples": [
+    {
+     "input": "report(\"Yangon\", [30, 32, 34])",
+     "output": "\"Yangon: min 30, max 34, average 32.0\""
+    },
+    {
+     "input": "report(\"Lima\", [])",
+     "output": "\"Lima: no data\""
+    }
+   ],
+   "constraints": [
+    "Temperatures are ints or floats."
+   ],
+   "starter": "def report(city, temps):\n    \"\"\"Returns 'City: min X, max Y, average Z' with Z rounded to 1 decimal.\"\"\"\n    total = 0\n    for i in range(1, len(temps)):\n        total += temps[i]\n    average = total / len(temps)\n    return city + \": min \" + min(temps) + \", max \" + max(temps) + \", average \" + round(average, 1)\n",
+   "hints": [
+    "Run it: the first error is a `TypeError`. You can't join a number to a string with `+`.",
+    "Look at where the loop starts. Which temperature does it skip?",
+    "What does `len(temps)` do to the division when the list is empty? Check for that first."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "three days",
+     "call": "report(\"Yangon\", [30, 32, 34])",
+     "expected": "'Yangon: min 30, max 34, average 32.0'",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "below zero",
+     "call": "report(\"Oslo\", [-3, 1, 0, 4])",
+     "expected": "'Oslo: min -3, max 4, average 0.5'",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 3,
+   "timeLimit": 5,
+   "solution": "def report(city, temps):\n    if not temps:\n        return f\"{city}: no data\"\n    average = sum(temps) / len(temps)\n    return f\"{city}: min {min(temps)}, max {max(temps)}, average {round(average, 1)}\"\n",
+   "testsCode": "\n\ncheck('three days', lambda: report(\"Yangon\", [30, 32, 34]), 'Yangon: min 30, max 34, average 32.0', hidden=False, max_ms=None)\ncheck('below zero', lambda: report(\"Oslo\", [-3, 1, 0, 4]), 'Oslo: min -3, max 4, average 0.5', hidden=False, max_ms=None)\ncheck('empty list', lambda: report(\"Lima\", []), 'Lima: no data', hidden=True, max_ms=None)\ncheck('one day', lambda: report(\"Rome\", [18]), 'Rome: min 18, max 18, average 18.0', hidden=True, max_ms=None)\ncheck('decimals', lambda: report(\"Pune\", [21.5, 22.25]), 'Pune: min 21.5, max 22.25, average 21.9', hidden=True, max_ms=None)\n"
+  },
+  {
+   "id": "receipt-printer",
+   "position": 2,
+   "title": "Receipt printer",
+   "category": "fundamentals",
+   "difficulty": "hard",
+   "kind": "app",
+   "xp": 30,
+   "description": "Build the text receipt for a small café. `format_receipt(items, tax_percent)` gets a list of `(name, quantity, unit_price_in_cents)` and returns the receipt as one string, lines joined with `\\n`.",
+   "requirements": [
+    "One line per item: label `\"<qty> x <name>\"` on the left, the line total on the right.",
+    "Then a line of 24 dashes, then `Subtotal`, `Tax (<p>%)` and `Total` lines.",
+    "Every line is exactly 24 characters: label, spaces, then the amount as `D.CC`.",
+    "If a label is too long, cut it so exactly one space is left before the amount.",
+    "Tax in cents rounds halves up: `(subtotal * tax_percent + 50) // 100`.",
+    "Raise `ValueError` for an empty list or a quantity below 1."
+   ],
+   "examples": [
+    {
+     "input": "format_receipt([(\"Coffee\", 2, 350), (\"Bagel\", 1, 250)], 8)",
+     "output": "2 x Coffee          7.00\n1 x Bagel           2.50\n------------------------\nSubtotal            9.50\nTax (8%)            0.76\nTotal              10.26"
+    }
+   ],
+   "constraints": [
+    "Prices are whole cents (ints), so no float rounding is needed.",
+    "`tax_percent` is an int from 0 to 100."
+   ],
+   "starter": "WIDTH = 24\n\ndef format_receipt(items, tax_percent):\n    \"\"\"Returns the receipt text for [(name, qty, cents), ...].\"\"\"\n    pass\n",
+   "hints": [
+    "Write a helper that formats one line from a label and an amount in cents; every line uses it.",
+    "`f\"{cents // 100}.{cents % 100:02d}\"` turns 705 into `7.05`. The padding is `24 - len(label) - len(amount)` spaces.",
+    "Cut the label to `24 - 1 - len(amount)` characters before padding."
+   ],
+   "setup": "_CAFE = [(\"Coffee\", 2, 350), (\"Bagel\", 1, 250)]\n",
+   "sampleTests": [
+    {
+     "name": "first line",
+     "call": "format_receipt(_CAFE, 8).splitlines()[0]",
+     "expected": "'2 x Coffee          7.00'",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "tax line",
+     "call": "format_receipt(_CAFE, 8).splitlines()[-2]",
+     "expected": "'Tax (8%)            0.76'",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "total line",
+     "call": "format_receipt(_CAFE, 8).splitlines()[-1]",
+     "expected": "'Total              10.26'",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 6,
+   "timeLimit": 5,
+   "solution": "WIDTH = 24\n\ndef _line(label, cents):\n    amount = f\"{cents // 100}.{cents % 100:02d}\"\n    label = label[:WIDTH - 1 - len(amount)]\n    return label + \" \" * (WIDTH - len(label) - len(amount)) + amount\n\ndef format_receipt(items, tax_percent):\n    if not items:\n        raise ValueError(\"empty receipt\")\n    lines, subtotal = [], 0\n    for name, qty, cents in items:\n        if qty < 1:\n            raise ValueError(f\"bad quantity for {name}\")\n        subtotal += qty * cents\n        lines.append(_line(f\"{qty} x {name}\", qty * cents))\n    tax = (subtotal * tax_percent + 50) // 100\n    lines += [\"-\" * WIDTH, _line(\"Subtotal\", subtotal),\n              _line(f\"Tax ({tax_percent}%)\", tax), _line(\"Total\", subtotal + tax)]\n    return \"\\n\".join(lines)\n",
+   "testsCode": "_CAFE = [(\"Coffee\", 2, 350), (\"Bagel\", 1, 250)]\n\n\ncheck('first line', lambda: format_receipt(_CAFE, 8).splitlines()[0], '2 x Coffee          7.00', hidden=False, max_ms=None)\ncheck('tax line', lambda: format_receipt(_CAFE, 8).splitlines()[-2], 'Tax (8%)            0.76', hidden=False, max_ms=None)\ncheck('total line', lambda: format_receipt(_CAFE, 8).splitlines()[-1], 'Total              10.26', hidden=False, max_ms=None)\ncheck('whole receipt', lambda: format_receipt(_CAFE, 8), '2 x Coffee          7.00\\n1 x Bagel           2.50\\n------------------------\\nSubtotal            9.50\\nTax (8%)            0.76\\nTotal              10.26', hidden=True, max_ms=None)\ncheck('long name is cut', lambda: format_receipt([(\"Extra large oat milk latte\", 1, 595)], 0).splitlines()[0], '1 x Extra large oat 5.95', hidden=True, max_ms=None)\ncheck('tax rounds half up', lambda: format_receipt([(\"Tea\", 1, 150)], 5).splitlines()[-2], 'Tax (5%)            0.08', hidden=True, max_ms=None)\ncheck('big amounts', lambda: format_receipt([(\"Laptop\", 1, 129999)], 10).splitlines()[-1], 'Total            1429.99', hidden=True, max_ms=None)\ncheck_raises('empty list', lambda: format_receipt([], 8), ValueError, hidden=True)\ncheck_raises('zero quantity', lambda: format_receipt([(\"Tea\", 0, 150)], 8), ValueError, hidden=True)\n"
+  },
+  {
+   "id": "type-label",
+   "position": 3,
+   "title": "What type is it?",
+   "category": "types",
+   "difficulty": "easy",
+   "kind": "function",
+   "xp": 10,
+   "description": "Write `describe(value)` that returns a friendly name for the type of `value`.",
+   "requirements": [
+    "`bool` → `\"boolean\"`, `int` → `\"integer\"`, `float` → `\"decimal\"`, `str` → `\"text\"`",
+    "`list` → `\"list\"`, `None` → `\"nothing\"`, anything else → `\"other\"`"
+   ],
+   "examples": [
+    {
+     "input": "describe(7)",
+     "output": "\"integer\""
+    },
+    {
+     "input": "describe(\"7\")",
+     "output": "\"text\""
+    },
+    {
+     "input": "describe(True)",
+     "output": "\"boolean\""
+    }
+   ],
+   "constraints": [
+    "Use `isinstance` or `type`, not string tricks."
+   ],
+   "starter": "def describe(value):\n    pass\n",
+   "hints": [
+    "`isinstance(value, int)` asks whether value is an int.",
+    "Surprise: `isinstance(True, int)` is `True`, because bool is a kind of int.",
+    "So check for `bool` before you check for `int`."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "integer",
+     "call": "describe(7)",
+     "expected": "'integer'",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "text",
+     "call": "describe(\"7\")",
+     "expected": "'text'",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "boolean",
+     "call": "describe(True)",
+     "expected": "'boolean'",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 5,
+   "timeLimit": 5,
+   "solution": "def describe(value):\n    if isinstance(value, bool):\n        return \"boolean\"\n    if isinstance(value, int):\n        return \"integer\"\n    if isinstance(value, float):\n        return \"decimal\"\n    if isinstance(value, str):\n        return \"text\"\n    if isinstance(value, list):\n        return \"list\"\n    if value is None:\n        return \"nothing\"\n    return \"other\"\n",
+   "testsCode": "\n\ncheck('integer', lambda: describe(7), 'integer', hidden=False, max_ms=None)\ncheck('text', lambda: describe(\"7\"), 'text', hidden=False, max_ms=None)\ncheck('boolean', lambda: describe(True), 'boolean', hidden=False, max_ms=None)\ncheck('decimal', lambda: describe(3.0), 'decimal', hidden=True, max_ms=None)\ncheck('None', lambda: describe(None), 'nothing', hidden=True, max_ms=None)\ncheck('list', lambda: describe([1]), 'list', hidden=True, max_ms=None)\ncheck('dict', lambda: describe({\"a\": 1}), 'other', hidden=True, max_ms=None)\ncheck('False', lambda: describe(False), 'boolean', hidden=True, max_ms=None)\n"
+  },
+  {
+   "id": "unit-converter",
+   "position": 4,
+   "title": "Kilos to grams",
+   "category": "types",
+   "difficulty": "medium",
+   "kind": "complete",
+   "xp": 20,
+   "description": "`to_grams(text)` turns a weight written as text into a number of grams. Fill in every `____` gap.",
+   "requirements": [
+    "`\"1.5kg\"` → `1500.0` and `\"250g\"` → `250.0`",
+    "Ignore spaces and letter case.",
+    "Any other unit raises `ValueError`."
+   ],
+   "examples": [
+    {
+     "input": "to_grams(\"1.5kg\")",
+     "output": "1500.0"
+    },
+    {
+     "input": "to_grams(\" 0.25 KG \")",
+     "output": "250.0"
+    }
+   ],
+   "constraints": [
+    "Only change the `____` gaps."
+   ],
+   "starter": "def to_grams(text):\n    \"\"\"'1.5kg' -> 1500.0, '250 g' -> 250.0. Raises ValueError for other units.\"\"\"\n    text = text.strip().lower().replace(\" \", \"\")\n    if text.endswith(\"kg\"):\n        number = ____          # the part before \"kg\", as a float\n        return number * ____\n    elif text.endswith(\"g\"):\n        return float(____)\n    else:\n        ____                   # complain about the unit\n",
+   "hints": [
+    "`text[:-2]` is the text without its last two characters.",
+    "`float(\"1.5\")` turns text into a number.",
+    "`raise ValueError(\"...\")` is how you complain."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "kilograms",
+     "call": "to_grams(\"1.5kg\")",
+     "expected": "1500",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "grams",
+     "call": "to_grams(\"250g\")",
+     "expected": "250",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 4,
+   "timeLimit": 5,
+   "solution": "def to_grams(text):\n    text = text.strip().lower().replace(\" \", \"\")\n    if text.endswith(\"kg\"):\n        number = float(text[:-2])\n        return number * 1000\n    elif text.endswith(\"g\"):\n        return float(text[:-1])\n    else:\n        raise ValueError(f\"unknown unit in {text!r}\")\n",
+   "testsCode": "\n\ncheck('kilograms', lambda: to_grams(\"1.5kg\"), 1500, hidden=False, max_ms=None)\ncheck('grams', lambda: to_grams(\"250g\"), 250, hidden=False, max_ms=None)\ncheck('spaces', lambda: to_grams(\"2 kg\"), 2000, hidden=True, max_ms=None)\ncheck('capitals', lambda: to_grams(\" 0.25 KG \"), 250, hidden=True, max_ms=None)\ncheck('small', lambda: to_grams(\"10g\"), 10, hidden=True, max_ms=None)\ncheck_raises('pounds', lambda: to_grams(\"3lb\"), ValueError, hidden=True)\n"
+  },
+  {
+   "id": "parse-value",
+   "position": 5,
+   "title": "Text to value",
+   "category": "types",
+   "difficulty": "hard",
+   "kind": "function",
+   "xp": 30,
+   "description": "Settings files store everything as text. Write `parse_value(s)` that turns a setting into the right Python value.",
+   "requirements": [
+    "`\"true\"` / `\"false\"` (any case) → `True` / `False`",
+    "`\"null\"`, `\"none\"` or an empty string → `None`",
+    "Whole numbers → `int` (`\"-12\"` → `-12`); other numbers → `float` (`\"1e3\"` → `1000.0`)",
+    "Text in matching single or double quotes → the text inside (`\"'007'\"` → `\"007\"`)",
+    "`\"nan\"` and `\"inf\"` stay text; anything else → the text with outer spaces removed"
+   ],
+   "examples": [
+    {
+     "input": "parse_value(\" 42 \")",
+     "output": "42"
+    },
+    {
+     "input": "parse_value(\"TRUE\")",
+     "output": "True"
+    },
+    {
+     "input": "parse_value(\"'007'\")",
+     "output": "'007'"
+    }
+   ],
+   "constraints": [
+    "Don't use `eval`."
+   ],
+   "starter": "def parse_value(s):\n    pass\n",
+   "hints": [
+    "Strip the text first, and compare a lower-case copy for the words.",
+    "Try `int(t)` inside `try`/`except ValueError`, then `float(t)` the same way.",
+    "`float(\"nan\")` works, so check the float you got: `f != f` is only true for NaN."
+   ],
+   "setup": "def _typed(s):\n    v = parse_value(s)\n    return v, type(v).__name__\n",
+   "sampleTests": [
+    {
+     "name": "integer",
+     "call": "_typed(\" 42 \")",
+     "expected": "(42, 'int')",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "float",
+     "call": "_typed(\"3.5\")",
+     "expected": "(3.5, 'float')",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "boolean",
+     "call": "_typed(\"TRUE\")",
+     "expected": "(True, 'bool')",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 8,
+   "timeLimit": 5,
+   "solution": "def parse_value(s):\n    t = s.strip()\n    low = t.lower()\n    if low in (\"true\", \"false\"):\n        return low == \"true\"\n    if low in (\"null\", \"none\", \"\"):\n        return None\n    if len(t) >= 2 and t[0] == t[-1] and t[0] in \"'\\\"\":\n        return t[1:-1]\n    try:\n        return int(t)\n    except ValueError:\n        pass\n    try:\n        f = float(t)\n    except ValueError:\n        return t\n    if f != f or f in (float(\"inf\"), float(\"-inf\")):\n        return t\n    return f\n",
+   "testsCode": "def _typed(s):\n    v = parse_value(s)\n    return v, type(v).__name__\n\n\ncheck('integer', lambda: _typed(\" 42 \"), (42, 'int'), hidden=False, max_ms=None)\ncheck('float', lambda: _typed(\"3.5\"), (3.5, 'float'), hidden=False, max_ms=None)\ncheck('boolean', lambda: _typed(\"TRUE\"), (True, 'bool'), hidden=False, max_ms=None)\ncheck('negative float', lambda: _typed(\"-0.5\"), (-0.5, 'float'), hidden=True, max_ms=None)\ncheck('exponent', lambda: _typed(\"1e3\"), (1000.0, 'float'), hidden=True, max_ms=None)\ncheck('null', lambda: _typed(\"null\"), (None, 'NoneType'), hidden=True, max_ms=None)\ncheck('empty', lambda: _typed(\"\"), (None, 'NoneType'), hidden=True, max_ms=None)\ncheck('quoted', lambda: _typed(\"'007'\"), ('007', 'str'), hidden=True, max_ms=None)\ncheck('text', lambda: _typed(\"hello world \"), ('hello world', 'str'), hidden=True, max_ms=None)\ncheck('nan stays text', lambda: _typed(\"nan\"), ('nan', 'str'), hidden=True, max_ms=None)\ncheck('negative int', lambda: _typed(\"-12\"), (-12, 'int'), hidden=True, max_ms=None)\n"
+  },
+  {
+   "id": "letter-grade",
+   "position": 6,
+   "title": "Letter grades",
+   "category": "conditionals",
+   "difficulty": "easy",
+   "kind": "function",
+   "xp": 10,
+   "description": "Write `grade(score)` that turns a test score into a letter.",
+   "requirements": [
+    "90 and up → `\"A\"`, 80 → `\"B\"`, 70 → `\"C\"`, 60 → `\"D\"`, below 60 → `\"F\"`",
+    "A score below 0 or above 100 raises `ValueError`."
+   ],
+   "examples": [
+    {
+     "input": "grade(95)",
+     "output": "\"A\""
+    },
+    {
+     "input": "grade(80)",
+     "output": "\"B\""
+    }
+   ],
+   "constraints": [
+    "Scores can have decimals, like 89.99."
+   ],
+   "starter": "def grade(score):\n    pass\n",
+   "hints": [
+    "Check the invalid scores first and `raise ValueError`.",
+    "Then test from the top grade down with `>=`: the first match wins.",
+    "Is 80 a B? Make sure the boundaries use `>=`, not `>`."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "A",
+     "call": "grade(95)",
+     "expected": "'A'",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "boundary B",
+     "call": "grade(80)",
+     "expected": "'B'",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "F",
+     "call": "grade(59.5)",
+     "expected": "'F'",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 6,
+   "timeLimit": 5,
+   "solution": "def grade(score):\n    if score < 0 or score > 100:\n        raise ValueError(\"score must be 0-100\")\n    if score >= 90:\n        return \"A\"\n    if score >= 80:\n        return \"B\"\n    if score >= 70:\n        return \"C\"\n    if score >= 60:\n        return \"D\"\n    return \"F\"\n",
+   "testsCode": "\n\ncheck('A', lambda: grade(95), 'A', hidden=False, max_ms=None)\ncheck('boundary B', lambda: grade(80), 'B', hidden=False, max_ms=None)\ncheck('F', lambda: grade(59.5), 'F', hidden=False, max_ms=None)\ncheck('100', lambda: grade(100), 'A', hidden=True, max_ms=None)\ncheck('0', lambda: grade(0), 'F', hidden=True, max_ms=None)\ncheck('C', lambda: grade(70), 'C', hidden=True, max_ms=None)\ncheck('decimals', lambda: grade(89.99), 'B', hidden=True, max_ms=None)\ncheck_raises('too high', lambda: grade(101), ValueError, hidden=True)\ncheck_raises('negative', lambda: grade(-1), ValueError, hidden=True)\n"
+  },
+  {
+   "id": "leap-years",
+   "position": 7,
+   "title": "Leap year bugs",
+   "category": "conditionals",
+   "difficulty": "medium",
+   "kind": "fix",
+   "xp": 20,
+   "description": "These calendar helpers give wrong answers. Fix them.",
+   "requirements": [
+    "A year is a leap year if it divides by 4, except years that divide by 100, unless they also divide by 400.",
+    "`days_in_month(month, year)` raises `ValueError` for months outside 1–12."
+   ],
+   "examples": [
+    {
+     "input": "is_leap(2024)",
+     "output": "True"
+    },
+    {
+     "input": "is_leap(1900)",
+     "output": "False"
+    },
+    {
+     "input": "days_in_month(2, 2000)",
+     "output": "29"
+    }
+   ],
+   "constraints": [
+    "Keep both functions."
+   ],
+   "starter": "def is_leap(year):\n    if year % 4 == 0:\n        return True\n    elif year % 100 == 0:\n        return False\n    elif year % 400 == 0:\n        return True\n    else:\n        return False\n\ndef days_in_month(month, year):\n    if month == 2:\n        return 29 if is_leap(year) else 28\n    elif month in (4, 6, 9, 11):\n        return 30\n    else:\n        return 31\n",
+   "hints": [
+    "Trace `is_leap(1900)`: which branch runs first?",
+    "In an if/elif chain only the first true branch runs, so the most specific rule must come first.",
+    "`days_in_month(13, 2023)` returns 31 right now. Add a check at the top."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "2024",
+     "call": "is_leap(2024)",
+     "expected": "True",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "1900",
+     "call": "is_leap(1900)",
+     "expected": "False",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 8,
+   "timeLimit": 5,
+   "solution": "def is_leap(year):\n    if year % 400 == 0:\n        return True\n    if year % 100 == 0:\n        return False\n    return year % 4 == 0\n\ndef days_in_month(month, year):\n    if not 1 <= month <= 12:\n        raise ValueError(\"month must be 1-12\")\n    if month == 2:\n        return 29 if is_leap(year) else 28\n    if month in (4, 6, 9, 11):\n        return 30\n    return 31\n",
+   "testsCode": "\n\ncheck('2024', lambda: is_leap(2024), True, hidden=False, max_ms=None)\ncheck('1900', lambda: is_leap(1900), False, hidden=False, max_ms=None)\ncheck('2000', lambda: is_leap(2000), True, hidden=True, max_ms=None)\ncheck('2023', lambda: is_leap(2023), False, hidden=True, max_ms=None)\ncheck('February 1900', lambda: days_in_month(2, 1900), 28, hidden=True, max_ms=None)\ncheck('February 2000', lambda: days_in_month(2, 2000), 29, hidden=True, max_ms=None)\ncheck('April', lambda: days_in_month(4, 2023), 30, hidden=True, max_ms=None)\ncheck('December', lambda: days_in_month(12, 2023), 31, hidden=True, max_ms=None)\ncheck_raises('month 13', lambda: days_in_month(13, 2023), ValueError, hidden=True)\ncheck_raises('month 0', lambda: days_in_month(0, 2023), ValueError, hidden=True)\n"
+  },
+  {
+   "id": "shipping-cost",
+   "position": 8,
+   "title": "Shipping calculator",
+   "category": "conditionals",
+   "difficulty": "hard",
+   "kind": "function",
+   "xp": 30,
+   "description": "Write `shipping_cost(weight_kg, zone, express=False)` for a parcel service.",
+   "requirements": [
+    "Zones: `local` costs 3.00 plus 0.50 per extra kg; `national` 5.00 plus 1.00; `international` 12.00 plus 3.00.",
+    "The first kg is included; each started kg after it counts in full (1.2 extra kg is 2).",
+    "Express doubles the price, except `local`, where it adds a flat 4.00.",
+    "Parcels of 20 kg or more get 10% off the final price.",
+    "Weights must be above 0 and at most 30; unknown zones or bad weights raise `ValueError`.",
+    "Return the price rounded to 2 decimals."
+   ],
+   "examples": [
+    {
+     "input": "shipping_cost(2.5, \"national\")",
+     "output": "7.0"
+    },
+    {
+     "input": "shipping_cost(3, \"international\", express=True)",
+     "output": "36.0"
+    }
+   ],
+   "constraints": [
+    "Use `math.ceil` for started kilograms."
+   ],
+   "starter": "import math\n\ndef shipping_cost(weight_kg, zone, express=False):\n    pass\n",
+   "hints": [
+    "Put the zone prices in a dict: `{\"local\": (3.0, 0.5), ...}`.",
+    "Extra kilograms: `math.ceil(weight_kg - 1)`, but never below 0.",
+    "Apply the rules in order: base price, express, then the 20 kg discount."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "one kg local",
+     "call": "shipping_cost(1, \"local\")",
+     "expected": "3.0",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "national",
+     "call": "shipping_cost(2.5, \"national\")",
+     "expected": "7.0",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "international express",
+     "call": "shipping_cost(3, \"international\", True)",
+     "expected": "36.0",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 7,
+   "timeLimit": 5,
+   "solution": "import math\n\nRATES = {\"local\": (3.0, 0.5), \"national\": (5.0, 1.0), \"international\": (12.0, 3.0)}\n\ndef shipping_cost(weight_kg, zone, express=False):\n    if zone not in RATES:\n        raise ValueError(f\"unknown zone {zone!r}\")\n    if not 0 < weight_kg <= 30:\n        raise ValueError(\"weight must be above 0 and at most 30 kg\")\n    base, per_kg = RATES[zone]\n    cost = base + max(0, math.ceil(weight_kg - 1)) * per_kg\n    if express:\n        cost = cost + 4 if zone == \"local\" else cost * 2\n    if weight_kg >= 20:\n        cost *= 0.9\n    return round(cost, 2)\n",
+   "testsCode": "\n\ncheck('one kg local', lambda: shipping_cost(1, \"local\"), 3.0, hidden=False, max_ms=None)\ncheck('national', lambda: shipping_cost(2.5, \"national\"), 7.0, hidden=False, max_ms=None)\ncheck('international express', lambda: shipping_cost(3, \"international\", True), 36.0, hidden=False, max_ms=None)\ncheck('local express', lambda: shipping_cost(0.5, \"local\", True), 7.0, hidden=True, max_ms=None)\ncheck('heavy discount', lambda: shipping_cost(20, \"national\"), 21.6, hidden=True, max_ms=None)\ncheck('everything', lambda: shipping_cost(25.2, \"international\", True), 156.6, hidden=True, max_ms=None)\ncheck('30 kg', lambda: shipping_cost(30, \"local\"), 15.75, hidden=True, max_ms=None)\ncheck_raises('zero weight', lambda: shipping_cost(0, \"local\"), ValueError, hidden=True)\ncheck_raises('too heavy', lambda: shipping_cost(31, \"local\"), ValueError, hidden=True)\ncheck_raises('unknown zone', lambda: shipping_cost(5, \"mars\"), ValueError, hidden=True)\n"
+  },
+  {
+   "id": "count-vowels",
+   "position": 9,
+   "title": "Vowel counter",
+   "category": "loops",
+   "difficulty": "easy",
+   "kind": "complete",
+   "xp": 10,
+   "description": "Finish `count_vowels(text)` by filling the `____` gaps.",
+   "requirements": [
+    "Count a, e, i, o and u, in upper or lower case."
+   ],
+   "examples": [
+    {
+     "input": "count_vowels(\"Python\")",
+     "output": "1"
+    },
+    {
+     "input": "count_vowels(\"AEIOU\")",
+     "output": "5"
+    }
+   ],
+   "constraints": [
+    "Only change the gaps."
+   ],
+   "starter": "def count_vowels(text):\n    \"\"\"How many of a, e, i, o, u (any case) are in text?\"\"\"\n    count = 0\n    for ch in ____:\n        if ch.____() in \"aeiou\":\n            count ____ 1\n    return count\n",
+   "hints": [
+    "A `for` loop over a string gives you one character at a time.",
+    "Which string method makes a letter lower case?",
+    "`count += 1` adds one to count."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "Python",
+     "call": "count_vowels(\"Python\")",
+     "expected": "1",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "capitals",
+     "call": "count_vowels(\"AEIOU\")",
+     "expected": "5",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 3,
+   "timeLimit": 5,
+   "solution": "def count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch.lower() in \"aeiou\":\n            count += 1\n    return count\n",
+   "testsCode": "\n\ncheck('Python', lambda: count_vowels(\"Python\"), 1, hidden=False, max_ms=None)\ncheck('capitals', lambda: count_vowels(\"AEIOU\"), 5, hidden=False, max_ms=None)\ncheck('empty', lambda: count_vowels(\"\"), 0, hidden=True, max_ms=None)\ncheck('no vowels', lambda: count_vowels(\"rhythm\"), 0, hidden=True, max_ms=None)\ncheck('sentence', lambda: count_vowels(\"Hello, World!\"), 3, hidden=True, max_ms=None)\n"
+  },
+  {
+   "id": "collatz-steps",
+   "position": 10,
+   "title": "Collatz steps",
+   "category": "loops",
+   "difficulty": "medium",
+   "kind": "function",
+   "xp": 20,
+   "description": "Start with a number n. If it's even, halve it; if it's odd, make it `3n + 1`. Repeat until you reach 1. Write `steps(n)` that returns how many steps that takes.",
+   "requirements": [
+    "`steps(1)` is 0.",
+    "Numbers below 1 raise `ValueError`."
+   ],
+   "examples": [
+    {
+     "input": "steps(6)",
+     "output": "8",
+     "explain": "6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1"
+    }
+   ],
+   "constraints": [
+    "Use integer division `//` so the numbers stay ints."
+   ],
+   "starter": "def steps(n):\n    pass\n",
+   "hints": [
+    "You don't know how many steps there will be, so use `while`, not `for`.",
+    "`n % 2 == 0` tells you n is even.",
+    "Count each change of n, not each number you see."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "six",
+     "call": "steps(6)",
+     "expected": "8",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "one",
+     "call": "steps(1)",
+     "expected": "0",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 3,
+   "timeLimit": 5,
+   "solution": "def steps(n):\n    if n < 1:\n        raise ValueError(\"n must be at least 1\")\n    count = 0\n    while n != 1:\n        n = n // 2 if n % 2 == 0 else 3 * n + 1\n        count += 1\n    return count\n",
+   "testsCode": "\n\ncheck('six', lambda: steps(6), 8, hidden=False, max_ms=None)\ncheck('one', lambda: steps(1), 0, hidden=False, max_ms=None)\ncheck('seven', lambda: steps(7), 16, hidden=True, max_ms=None)\ncheck('twenty-seven', lambda: steps(27), 111, hidden=True, max_ms=None)\ncheck_raises('zero', lambda: steps(0), ValueError, hidden=True)\n"
+  },
+  {
+   "id": "pair-count",
+   "position": 11,
+   "title": "Fast pair counting",
+   "category": "loops",
+   "difficulty": "hard",
+   "kind": "optimize",
+   "xp": 30,
+   "description": "`count_pairs(nums, target)` counts the pairs of positions `i < j` where `nums[i] + nums[j] == target`. The starter is correct but checks every pair, which is far too slow for 4,000 numbers. Make it fast.",
+   "requirements": [
+    "Same answers as the starter.",
+    "4,000 numbers must take under 100 ms."
+   ],
+   "examples": [
+    {
+     "input": "count_pairs([1, 2, 3, 4, 3], 6)",
+     "output": "2",
+     "explain": "2 + 4 and 3 + 3"
+    }
+   ],
+   "constraints": [
+    "Aim for one pass over the list (O(n))."
+   ],
+   "starter": "def count_pairs(nums, target):\n    count = 0\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                count += 1\n    return count\n",
+   "hints": [
+    "The double loop does about 8 million checks for 4,000 numbers.",
+    "Walk the list once. For each number x, how many earlier numbers would pair with it?",
+    "Keep a dict of how often each number has appeared so far: `seen[target - x]` is the number of new pairs."
+   ],
+   "setup": "_BIG = [(i * 7919) % 1000 for i in range(4000)]\n",
+   "sampleTests": [
+    {
+     "name": "example",
+     "call": "count_pairs([1, 2, 3, 4, 3], 6)",
+     "expected": "2",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "repeats",
+     "call": "count_pairs([1, 1, 1], 2)",
+     "expected": "3",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 4,
+   "timeLimit": 8,
+   "solution": "def count_pairs(nums, target):\n    seen = {}\n    count = 0\n    for x in nums:\n        count += seen.get(target - x, 0)\n        seen[x] = seen.get(x, 0) + 1\n    return count\n",
+   "testsCode": "_BIG = [(i * 7919) % 1000 for i in range(4000)]\n\n\ncheck('example', lambda: count_pairs([1, 2, 3, 4, 3], 6), 2, hidden=False, max_ms=None)\ncheck('repeats', lambda: count_pairs([1, 1, 1], 2), 3, hidden=False, max_ms=None)\ncheck('empty', lambda: count_pairs([], 5), 0, hidden=True, max_ms=None)\ncheck('one number', lambda: count_pairs([5], 10), 0, hidden=True, max_ms=None)\ncheck('negatives', lambda: count_pairs([-1, 7, 3, -3, 4], 4), 1, hidden=True, max_ms=None)\ncheck('4,000 numbers, fast', lambda: count_pairs(_BIG, 1000), 7990, hidden=True, max_ms=100)\n"
+  },
+  {
+   "id": "word-counts",
+   "position": 12,
+   "title": "Word counts",
+   "category": "collections",
+   "difficulty": "easy",
+   "kind": "function",
+   "xp": 10,
+   "description": "Write `word_counts(text)` that returns a dict of how often each word appears.",
+   "requirements": [
+    "Words are separated by whitespace and counted in lower case.",
+    "Remove `. , ! ? ; :` from both ends of each word; skip words that end up empty."
+   ],
+   "examples": [
+    {
+     "input": "word_counts(\"The cat. the CAT!\")",
+     "output": "{'the': 2, 'cat': 2}"
+    }
+   ],
+   "constraints": [
+    "Apostrophes inside words stay: `don't` is one word."
+   ],
+   "starter": "def word_counts(text):\n    pass\n",
+   "hints": [
+    "`text.split()` splits on any whitespace.",
+    "`word.strip(\".,!?;:\")` removes those characters from both ends.",
+    "`counts.get(word, 0) + 1` works even for a new word."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "example",
+     "call": "word_counts(\"The cat. the CAT!\")",
+     "expected": "{'the': 2, 'cat': 2}",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 5,
+   "timeLimit": 5,
+   "solution": "def word_counts(text):\n    counts = {}\n    for word in text.lower().split():\n        word = word.strip(\".,!?;:\")\n        if word:\n            counts[word] = counts.get(word, 0) + 1\n    return counts\n",
+   "testsCode": "\n\ncheck('example', lambda: word_counts(\"The cat. the CAT!\"), {'the': 2, 'cat': 2}, hidden=False, max_ms=None)\ncheck('empty', lambda: word_counts(\"\"), {}, hidden=True, max_ms=None)\ncheck('punctuation', lambda: word_counts(\"Hi, hi; HI?\"), {'hi': 3}, hidden=True, max_ms=None)\ncheck('extra spaces', lambda: word_counts(\"a b  c\"), {'a': 1, 'b': 1, 'c': 1}, hidden=True, max_ms=None)\ncheck('only dots', lambda: word_counts(\"...\"), {}, hidden=True, max_ms=None)\ncheck('apostrophe', lambda: word_counts(\"Don't stop\"), {\"don't\": 1, 'stop': 1}, hidden=True, max_ms=None)\n"
+  },
+  {
+   "id": "merge-inventory",
+   "position": 13,
+   "title": "Inventory merge",
+   "category": "collections",
+   "difficulty": "medium",
+   "kind": "fix",
+   "xp": 20,
+   "description": "`merge_inventory(a, b)` should add two stock counts together. It crashes on new items and changes its input. Fix it.",
+   "requirements": [
+    "Return a **new** dict; `a` and `b` must not change.",
+    "Items in only one dict keep their count.",
+    "Leave out items whose total is 0 or less."
+   ],
+   "examples": [
+    {
+     "input": "merge_inventory({\"apple\": 2}, {\"pear\": 1})",
+     "output": "{'apple': 2, 'pear': 1}"
+    }
+   ],
+   "constraints": [
+    "Counts are ints."
+   ],
+   "starter": "def merge_inventory(a, b):\n    \"\"\"Returns a new dict with the counts from a and b added together.\"\"\"\n    result = a\n    for item in b:\n        result[item] = result[item] + b[item]\n    return result\n",
+   "hints": [
+    "`result = a` doesn't copy: both names point at the same dict. Try `dict(a)`.",
+    "`result[item]` fails for a new item. `result.get(item, 0)` doesn't.",
+    "Build the answer from the items with a positive count."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "new item",
+     "call": "merge_inventory({\"apple\": 2}, {\"pear\": 1})",
+     "expected": "{'apple': 2, 'pear': 1}",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "input unchanged",
+     "call": "(lambda a: (merge_inventory(a, {\"apple\": 1}), a)[1])({\"apple\": 2})",
+     "expected": "{'apple': 2}",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 3,
+   "timeLimit": 5,
+   "solution": "def merge_inventory(a, b):\n    result = dict(a)\n    for item, count in b.items():\n        result[item] = result.get(item, 0) + count\n    return {item: n for item, n in result.items() if n > 0}\n",
+   "testsCode": "\n\ncheck('new item', lambda: merge_inventory({\"apple\": 2}, {\"pear\": 1}), {'apple': 2, 'pear': 1}, hidden=False, max_ms=None)\ncheck('input unchanged', lambda: (lambda a: (merge_inventory(a, {\"apple\": 1}), a)[1])({\"apple\": 2}), {'apple': 2}, hidden=False, max_ms=None)\ncheck('cancel out', lambda: merge_inventory({\"x\": 1}, {\"x\": -1}), {}, hidden=True, max_ms=None)\ncheck('both empty', lambda: merge_inventory({}, {}), {}, hidden=True, max_ms=None)\ncheck('mixed', lambda: merge_inventory({\"a\": 1, \"b\": 2}, {\"b\": 3, \"c\": 0}), {'a': 1, 'b': 5}, hidden=True, max_ms=None)\n"
+  },
+  {
+   "id": "gradebook",
+   "position": 14,
+   "title": "Gradebook app",
+   "category": "collections",
+   "difficulty": "hard",
+   "kind": "app",
+   "xp": 30,
+   "description": "Build a small `Gradebook` class that a teacher could use.",
+   "requirements": [
+    "`add(student, subject, score)`: scores 0–100, otherwise `ValueError`; adding the same subject again replaces the score.",
+    "`average(student)`: the mean of their scores, rounded to 1 decimal; unknown students raise `KeyError`.",
+    "`top(n)`: up to n `(student, average)` tuples, best average first, ties by name A–Z.",
+    "`subject_report(subject)`: dict of student → score for that subject, students A–Z.",
+    "`remove(student)` deletes a student."
+   ],
+   "examples": [
+    {
+     "input": "g.add(\"Ana\", \"math\", 90); g.add(\"Ana\", \"art\", 80); g.average(\"Ana\")",
+     "output": "85.0"
+    }
+   ],
+   "constraints": [
+    "Use a dict of dicts: `{student: {subject: score}}`."
+   ],
+   "starter": "class Gradebook:\n    def __init__(self):\n        self.scores = {}\n\n    def add(self, student, subject, score):\n        pass\n\n    def average(self, student):\n        pass\n\n    def top(self, n):\n        pass\n\n    def subject_report(self, subject):\n        pass\n\n    def remove(self, student):\n        pass\n",
+   "hints": [
+    "`self.scores.setdefault(student, {})[subject] = score` creates the inner dict when needed.",
+    "`sorted(..., key=lambda s: (-average, s))` sorts high averages first and names A–Z on ties.",
+    "`self.scores[student]` raises `KeyError` for you when the student doesn't exist."
+   ],
+   "setup": "def _book():\n    g = Gradebook()\n    g.add(\"Ana\", \"math\", 90); g.add(\"Ana\", \"art\", 80)\n    g.add(\"Ben\", \"math\", 70)\n    g.add(\"Cy\", \"math\", 85); g.add(\"Cy\", \"art\", 85)\n    return g\n",
+   "sampleTests": [
+    {
+     "name": "average",
+     "call": "_book().average(\"Ana\")",
+     "expected": "85.0",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "top two",
+     "call": "_book().top(2)",
+     "expected": "[('Ana', 85.0), ('Cy', 85.0)]",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 7,
+   "timeLimit": 5,
+   "solution": "class Gradebook:\n    def __init__(self):\n        self.scores = {}\n\n    def add(self, student, subject, score):\n        if not 0 <= score <= 100:\n            raise ValueError(\"score must be 0-100\")\n        self.scores.setdefault(student, {})[subject] = score\n\n    def average(self, student):\n        marks = self.scores[student]\n        return round(sum(marks.values()) / len(marks), 1)\n\n    def top(self, n):\n        ranked = sorted(self.scores, key=lambda s: (-self.average(s), s))\n        return [(s, self.average(s)) for s in ranked[:n]]\n\n    def subject_report(self, subject):\n        return {s: marks[subject] for s, marks in sorted(self.scores.items()) if subject in marks}\n\n    def remove(self, student):\n        del self.scores[student]\n",
+   "testsCode": "def _book():\n    g = Gradebook()\n    g.add(\"Ana\", \"math\", 90); g.add(\"Ana\", \"art\", 80)\n    g.add(\"Ben\", \"math\", 70)\n    g.add(\"Cy\", \"math\", 85); g.add(\"Cy\", \"art\", 85)\n    return g\n\n\ncheck('average', lambda: _book().average(\"Ana\"), 85.0, hidden=False, max_ms=None)\ncheck('top two', lambda: _book().top(2), [('Ana', 85.0), ('Cy', 85.0)], hidden=False, max_ms=None)\ncheck('replace a score', lambda: (lambda g: (g.add(\"Ben\", \"math\", 100), g.average(\"Ben\"))[1])(_book()), 100.0, hidden=True, max_ms=None)\ncheck_raises('unknown student', lambda: _book().average(\"Zed\"), KeyError, hidden=True)\ncheck_raises('score too high', lambda: _book().add(\"Ana\", \"pe\", 101), ValueError, hidden=True)\ncheck('subject report', lambda: _book().subject_report(\"math\"), {'Ana': 90, 'Ben': 70, 'Cy': 85}, hidden=True, max_ms=None)\ncheck('top more than all', lambda: len(_book().top(10)), 3, hidden=True, max_ms=None)\ncheck('remove', lambda: (lambda g: (g.remove(\"Ana\"), g.top(1))[1])(_book()), [('Cy', 85.0)], hidden=True, max_ms=None)\ncheck('rounding', lambda: (lambda g: (g.add(\"Z\", \"a\", 1), g.add(\"Z\", \"b\", 2), g.add(\"Z\", \"c\", 2), g.average(\"Z\"))[3])(Gradebook()), 1.7, hidden=True, max_ms=None)\n"
+  },
+  {
+   "id": "scope-surprise",
+   "position": 15,
+   "title": "Scope surprise",
+   "category": "functions",
+   "difficulty": "easy",
+   "kind": "predict",
+   "xp": 10,
+   "description": "Predict exactly what this program prints. Two of Python's classic surprises are hiding in it.",
+   "requirements": [
+    "Set `prediction` to the program's output, one printed line per line."
+   ],
+   "examples": [
+    {
+     "input": "print(1, 2)",
+     "output": "1 2"
+    }
+   ],
+   "constraints": [
+    "Think about which `x` each line uses, and when `box=[]` is created."
+   ],
+   "starter": "# What does this program print?\n#\n#   x = 10\n#\n#   def change(x):\n#       x = x + 5\n#       return x\n#\n#   def add_item(item, box=[]):\n#       box.append(item)\n#       return len(box)\n#\n#   print(change(x), x)\n#   print(add_item(\"a\"), add_item(\"b\"))\n#\nprediction = \"\"\"\n\"\"\"\n",
+   "hints": [
+    "Inside `change`, `x` is a parameter: a new local name. Does the outer `x` change?",
+    "A default value like `box=[]` is created once, when the function is defined.",
+    "So both calls to `add_item` share the same list."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "two printed lines",
+     "call": "len(prediction.strip().splitlines())",
+     "expected": "2",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 1,
+   "timeLimit": 5,
+   "solution": "prediction = \"\"\"\n15 10\n1 2\n\"\"\"\n",
+   "testsCode": "\n\ncheck('two printed lines', lambda: len(prediction.strip().splitlines()), 2, hidden=False, max_ms=None)\ncheck('exact output', lambda: prediction.strip(), '15 10\\n1 2', hidden=True, max_ms=None)\n"
+  },
+  {
+   "id": "compose",
+   "position": 16,
+   "title": "Function pipeline",
+   "category": "functions",
+   "difficulty": "medium",
+   "kind": "complete",
+   "xp": 20,
+   "description": "`compose(f, g, h)` returns a new function that applies h, then g, then f. Fill in the gaps.",
+   "requirements": [
+    "`compose(f, g)(x) == f(g(x))`",
+    "`compose()` with no functions returns its input unchanged."
+   ],
+   "examples": [
+    {
+     "input": "compose(str, abs)(-5)",
+     "output": "'5'"
+    },
+    {
+     "input": "compose(lambda x: x + 1, lambda x: x * 2)(3)",
+     "output": "7"
+    }
+   ],
+   "constraints": [
+    "Only change the gaps."
+   ],
+   "starter": "def compose(*funcs):\n    \"\"\"compose(f, g, h)(x) == f(g(h(x))).\"\"\"\n    def composed(x):\n        for f in ____(funcs):\n            x = ____\n        return x\n    return ____\n",
+   "hints": [
+    "The last function listed runs first. Which built-in walks a sequence backwards?",
+    "Each step feeds the current value into the next function.",
+    "`compose` returns the inner function itself, not a call to it."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "str of abs",
+     "call": "compose(str, abs)(-5)",
+     "expected": "'5'",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "order matters",
+     "call": "compose(lambda x: x + 1, lambda x: x * 2)(3)",
+     "expected": "7",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 3,
+   "timeLimit": 5,
+   "solution": "def compose(*funcs):\n    def composed(x):\n        for f in reversed(funcs):\n            x = f(x)\n        return x\n    return composed\n",
+   "testsCode": "\n\ncheck('str of abs', lambda: compose(str, abs)(-5), '5', hidden=False, max_ms=None)\ncheck('order matters', lambda: compose(lambda x: x + 1, lambda x: x * 2)(3), 7, hidden=False, max_ms=None)\ncheck('no functions', lambda: compose()(42), 42, hidden=True, max_ms=None)\ncheck('one function', lambda: compose(len)(\"abc\"), 3, hidden=True, max_ms=None)\ncheck('three functions', lambda: compose(lambda x: x - 1, lambda x: x * x, abs)(-3), 8, hidden=True, max_ms=None)\n"
+  },
+  {
+   "id": "memoize",
+   "position": 17,
+   "title": "Build a memoizer",
+   "category": "functions",
+   "difficulty": "hard",
+   "kind": "function",
+   "xp": 30,
+   "description": "Write a decorator `memoize(fn)` that remembers results, so a call with the same arguments is answered from a cache.",
+   "requirements": [
+    "Cache by the positional arguments.",
+    "The wrapper counts `hits` and `misses` as attributes.",
+    "`wrapper.clear()` empties the cache and resets both counts to 0.",
+    "The wrapper keeps the original function's `__name__`."
+   ],
+   "examples": [
+    {
+     "input": "m = memoize(square); m(3); m(3); m.hits, m.misses",
+     "output": "(1, 1)"
+    }
+   ],
+   "constraints": [
+    "Use `functools.wraps`. Arguments are hashable."
+   ],
+   "starter": "import functools\n\ndef memoize(fn):\n    pass\n",
+   "hints": [
+    "Keep a dict inside `memoize`; the inner function can read and change it.",
+    "Functions are objects: `wrapper.hits = 0` gives the wrapper an attribute.",
+    "`args` (a tuple) can be the dict key."
+   ],
+   "setup": "def _factory():\n    calls = []\n    def square(n):\n        calls.append(n)\n        return n * n\n    return square, calls\n\ndef _demo():\n    sq, calls = _factory()\n    m = memoize(sq)\n    return m(3), m(3), m(4), calls, m.hits, m.misses\n\ndef _clear():\n    sq, calls = _factory()\n    m = memoize(sq)\n    m(2); m(2); m.clear(); m(2)\n    return calls, m.hits, m.misses\n\ndef _fib():\n    @memoize\n    def fib(n):\n        return n if n < 2 else fib(n - 1) + fib(n - 2)\n    return fib(80)\n",
+   "sampleTests": [
+    {
+     "name": "caches",
+     "call": "_demo()",
+     "expected": "(9, 9, 16, [3, 4], 1, 2)",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "keeps the name",
+     "call": "memoize(abs).__name__",
+     "expected": "'abs'",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 3,
+   "timeLimit": 5,
+   "solution": "import functools\n\ndef memoize(fn):\n    cache = {}\n\n    @functools.wraps(fn)\n    def wrapper(*args):\n        if args in cache:\n            wrapper.hits += 1\n            return cache[args]\n        wrapper.misses += 1\n        cache[args] = result = fn(*args)\n        return result\n\n    def clear():\n        cache.clear()\n        wrapper.hits = wrapper.misses = 0\n\n    wrapper.hits = wrapper.misses = 0\n    wrapper.clear = clear\n    return wrapper\n",
+   "testsCode": "def _factory():\n    calls = []\n    def square(n):\n        calls.append(n)\n        return n * n\n    return square, calls\n\ndef _demo():\n    sq, calls = _factory()\n    m = memoize(sq)\n    return m(3), m(3), m(4), calls, m.hits, m.misses\n\ndef _clear():\n    sq, calls = _factory()\n    m = memoize(sq)\n    m(2); m(2); m.clear(); m(2)\n    return calls, m.hits, m.misses\n\ndef _fib():\n    @memoize\n    def fib(n):\n        return n if n < 2 else fib(n - 1) + fib(n - 2)\n    return fib(80)\n\n\ncheck('caches', lambda: _demo(), (9, 9, 16, [3, 4], 1, 2), hidden=False, max_ms=None)\ncheck('keeps the name', lambda: memoize(abs).__name__, 'abs', hidden=False, max_ms=None)\ncheck('clear', lambda: _clear(), ([2, 2], 0, 1), hidden=True, max_ms=None)\ncheck('two arguments', lambda: (lambda m: (m(1, 2), m(1, 2), m.hits))(memoize(lambda a, b: a + b)), (3, 3, 1), hidden=True, max_ms=None)\ncheck('fast fibonacci', lambda: _fib(), 23416728348467685, hidden=True, max_ms=50)\n"
+  },
+  {
+   "id": "rectangle",
+   "position": 18,
+   "title": "Rectangle class",
+   "category": "oop",
+   "difficulty": "easy",
+   "kind": "complete",
+   "xp": 10,
+   "description": "Finish the `Rectangle` class by filling the `____` gaps.",
+   "requirements": [
+    "`area()`, `perimeter()` and `is_square()` work as their names say."
+   ],
+   "examples": [
+    {
+     "input": "Rectangle(3, 4).area()",
+     "output": "12"
+    },
+    {
+     "input": "Rectangle(3, 4).perimeter()",
+     "output": "14"
+    }
+   ],
+   "constraints": [
+    "Only change the gaps."
+   ],
+   "starter": "class Rectangle:\n    def __init__(self, width, height):\n        if width <= 0 or height <= 0:\n            raise ValueError(\"sides must be positive\")\n        self.width = ____\n        self.height = ____\n\n    def area(self):\n        return ____\n\n    def perimeter(self):\n        return ____\n\n    def is_square(self):\n        return ____\n\n    def __repr__(self):\n        return f\"Rectangle({self.width}, {self.height})\"\n",
+   "hints": [
+    "`__init__` stores the arguments on `self`.",
+    "Methods read them back as `self.width` and `self.height`.",
+    "`is_square` returns a comparison, which is already True or False."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "area",
+     "call": "Rectangle(3, 4).area()",
+     "expected": "12",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "perimeter",
+     "call": "Rectangle(3, 4).perimeter()",
+     "expected": "14",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 4,
+   "timeLimit": 5,
+   "solution": "class Rectangle:\n    def __init__(self, width, height):\n        if width <= 0 or height <= 0:\n            raise ValueError(\"sides must be positive\")\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\n    def perimeter(self):\n        return 2 * (self.width + self.height)\n\n    def is_square(self):\n        return self.width == self.height\n\n    def __repr__(self):\n        return f\"Rectangle({self.width}, {self.height})\"\n",
+   "testsCode": "\n\ncheck('area', lambda: Rectangle(3, 4).area(), 12, hidden=False, max_ms=None)\ncheck('perimeter', lambda: Rectangle(3, 4).perimeter(), 14, hidden=False, max_ms=None)\ncheck('square', lambda: Rectangle(5, 5).is_square(), True, hidden=True, max_ms=None)\ncheck('not square', lambda: Rectangle(5, 4).is_square(), False, hidden=True, max_ms=None)\ncheck('repr', lambda: repr(Rectangle(3, 4)), 'Rectangle(3, 4)', hidden=True, max_ms=None)\ncheck_raises('zero side', lambda: Rectangle(0, 1), ValueError, hidden=True)\n"
+  },
+  {
+   "id": "bank-account",
+   "position": 19,
+   "title": "Bank account bugs",
+   "category": "oop",
+   "difficulty": "medium",
+   "kind": "fix",
+   "xp": 20,
+   "description": "This `Account` class has three bugs. One of them makes every account share the same history. Find them all.",
+   "requirements": [
+    "Each account has its own `history` list of `(action, amount)` tuples.",
+    "`withdraw` raises `ValueError` for amounts of 0 or less, or more than the balance.",
+    "A failed withdrawal leaves the balance and history unchanged."
+   ],
+   "examples": [
+    {
+     "input": "a = Account(\"Ana\", 100); a.deposit(50); a.withdraw(30); a.balance",
+     "output": "120"
+    }
+   ],
+   "constraints": [
+    "Keep the method names."
+   ],
+   "starter": "class Account:\n    history = []\n\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError(\"deposit must be positive\")\n        self.balance += amount\n        self.history.append((\"deposit\", amount))\n\n    def withdraw(amount):\n        if amount > self.balance:\n            raise ValueError(\"insufficient funds\")\n        self.balance -= amount\n        self.history.append((\"withdraw\", amount))\n",
+   "hints": [
+    "Every method needs `self` as its first parameter.",
+    "A list written in the class body belongs to the class, so all accounts share it. Create it in `__init__`.",
+    "What happens with `withdraw(0)` or `withdraw(-5)`?"
+   ],
+   "setup": "def _acct():\n    a = Account(\"Ana\", 100)\n    a.deposit(50)\n    a.withdraw(30)\n    return a.balance, a.history\n\ndef _failed():\n    a = Account(\"A\", 10)\n    try:\n        a.withdraw(99)\n    except ValueError:\n        pass\n    return a.balance, a.history\n",
+   "sampleTests": [
+    {
+     "name": "deposit and withdraw",
+     "call": "_acct()",
+     "expected": "(120, [('deposit', 50), ('withdraw', 30)])",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "own history",
+     "call": "(lambda a, b: (a.deposit(5), b.history)[1])(Account(\"A\"), Account(\"B\"))",
+     "expected": "[]",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 4,
+   "timeLimit": 5,
+   "solution": "class Account:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n        self.history = []\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError(\"deposit must be positive\")\n        self.balance += amount\n        self.history.append((\"deposit\", amount))\n\n    def withdraw(self, amount):\n        if amount <= 0:\n            raise ValueError(\"withdrawal must be positive\")\n        if amount > self.balance:\n            raise ValueError(\"insufficient funds\")\n        self.balance -= amount\n        self.history.append((\"withdraw\", amount))\n",
+   "testsCode": "def _acct():\n    a = Account(\"Ana\", 100)\n    a.deposit(50)\n    a.withdraw(30)\n    return a.balance, a.history\n\ndef _failed():\n    a = Account(\"A\", 10)\n    try:\n        a.withdraw(99)\n    except ValueError:\n        pass\n    return a.balance, a.history\n\n\ncheck('deposit and withdraw', lambda: _acct(), (120, [('deposit', 50), ('withdraw', 30)]), hidden=False, max_ms=None)\ncheck('own history', lambda: (lambda a, b: (a.deposit(5), b.history)[1])(Account(\"A\"), Account(\"B\")), [], hidden=False, max_ms=None)\ncheck_raises('too much', lambda: Account(\"A\", 10).withdraw(20), ValueError, hidden=True)\ncheck_raises('zero', lambda: Account(\"A\", 10).withdraw(0), ValueError, hidden=True)\ncheck_raises('negative deposit', lambda: Account(\"A\").deposit(-1), ValueError, hidden=True)\ncheck('failed withdrawal changes nothing', lambda: _failed(), (10, []), hidden=True, max_ms=None)\n"
+  },
+  {
+   "id": "library",
+   "position": 20,
+   "title": "Library system",
+   "category": "oop",
+   "difficulty": "hard",
+   "kind": "app",
+   "xp": 30,
+   "description": "Build a small library app with two classes: `Book(title, author, isbn)` and `Library`.",
+   "requirements": [
+    "`add_book(book)`: a second book with the same ISBN raises `ValueError`.",
+    "`checkout(isbn, member, day)`: unknown ISBN → `KeyError`; already out → `ValueError`; a member can have at most 3 books (`ValueError`).",
+    "`return_book(isbn, day)` returns the late fee: loans last 14 days, then 0.25 per day, at most 5.00. Returning a book that isn't out → `ValueError`.",
+    "`available()`: titles on the shelf, A–Z. `loans_of(member)`: that member's titles, A–Z."
+   ],
+   "examples": [
+    {
+     "input": "lib.checkout(\"isbn0\", \"sam\", 1); lib.return_book(\"isbn0\", 20)",
+     "output": "1.25",
+     "explain": "Due on day 15, 5 days late."
+    }
+   ],
+   "constraints": [
+    "Days are whole numbers."
+   ],
+   "starter": "class Book:\n    def __init__(self, title, author, isbn):\n        self.title = title\n        self.author = author\n        self.isbn = isbn\n\n\nclass Library:\n    LOAN_DAYS = 14\n    FEE_PER_DAY = 0.25\n    MAX_FEE = 5.0\n    MAX_LOANS = 3\n\n    def __init__(self):\n        self.books = {}   # isbn -> Book\n        self.loans = {}   # isbn -> (member, day)\n\n    def add_book(self, book):\n        pass\n\n    def checkout(self, isbn, member, day):\n        pass\n\n    def return_book(self, isbn, day):\n        pass\n\n    def available(self):\n        pass\n\n    def loans_of(self, member):\n        pass\n",
+   "hints": [
+    "Keep loans in a dict from ISBN to `(member, day)`; a book is out if its ISBN is a key.",
+    "The fee: `late = max(0, day - (start + 14))`, then `min(5.0, late * 0.25)`.",
+    "Count a member's loans with `sum(1 for m, _ in self.loans.values() if m == member)`."
+   ],
+   "setup": "def _lib():\n    lib = Library()\n    for i, t in enumerate([\"Dune\", \"Emma\", \"Ulysses\", \"Beloved\", \"Kindred\"]):\n        lib.add_book(Book(t, \"Author\", f\"isbn{i}\"))\n    return lib\n\ndef _out():\n    lib = _lib()\n    lib.checkout(\"isbn0\", \"sam\", 1)\n    return lib.available(), lib.loans_of(\"sam\")\n\ndef _fee(return_day):\n    lib = _lib()\n    lib.checkout(\"isbn0\", \"sam\", 1)\n    return lib.return_book(\"isbn0\", return_day)\n\ndef _fourth():\n    lib = _lib()\n    for i in range(4):\n        lib.checkout(f\"isbn{i}\", \"sam\", 1)\n",
+   "sampleTests": [
+    {
+     "name": "shelf",
+     "call": "_lib().available()",
+     "expected": "['Beloved', 'Dune', 'Emma', 'Kindred', 'Ulysses']",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "checkout",
+     "call": "_out()",
+     "expected": "(['Beloved', 'Emma', 'Kindred', 'Ulysses'], ['Dune'])",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 8,
+   "timeLimit": 5,
+   "solution": "class Book:\n    def __init__(self, title, author, isbn):\n        self.title = title\n        self.author = author\n        self.isbn = isbn\n\n\nclass Library:\n    LOAN_DAYS = 14\n    FEE_PER_DAY = 0.25\n    MAX_FEE = 5.0\n    MAX_LOANS = 3\n\n    def __init__(self):\n        self.books = {}\n        self.loans = {}\n\n    def add_book(self, book):\n        if book.isbn in self.books:\n            raise ValueError(\"duplicate ISBN\")\n        self.books[book.isbn] = book\n\n    def checkout(self, isbn, member, day):\n        if isbn not in self.books:\n            raise KeyError(isbn)\n        if isbn in self.loans:\n            raise ValueError(\"already checked out\")\n        if sum(1 for m, _ in self.loans.values() if m == member) >= self.MAX_LOANS:\n            raise ValueError(\"too many loans\")\n        self.loans[isbn] = (member, day)\n\n    def return_book(self, isbn, day):\n        if isbn not in self.loans:\n            raise ValueError(\"not checked out\")\n        _, start = self.loans.pop(isbn)\n        late = max(0, day - (start + self.LOAN_DAYS))\n        return min(self.MAX_FEE, late * self.FEE_PER_DAY)\n\n    def available(self):\n        return sorted(b.title for i, b in self.books.items() if i not in self.loans)\n\n    def loans_of(self, member):\n        return sorted(self.books[i].title for i, (m, _) in self.loans.items() if m == member)\n",
+   "testsCode": "def _lib():\n    lib = Library()\n    for i, t in enumerate([\"Dune\", \"Emma\", \"Ulysses\", \"Beloved\", \"Kindred\"]):\n        lib.add_book(Book(t, \"Author\", f\"isbn{i}\"))\n    return lib\n\ndef _out():\n    lib = _lib()\n    lib.checkout(\"isbn0\", \"sam\", 1)\n    return lib.available(), lib.loans_of(\"sam\")\n\ndef _fee(return_day):\n    lib = _lib()\n    lib.checkout(\"isbn0\", \"sam\", 1)\n    return lib.return_book(\"isbn0\", return_day)\n\ndef _fourth():\n    lib = _lib()\n    for i in range(4):\n        lib.checkout(f\"isbn{i}\", \"sam\", 1)\n\n\ncheck('shelf', lambda: _lib().available(), ['Beloved', 'Dune', 'Emma', 'Kindred', 'Ulysses'], hidden=False, max_ms=None)\ncheck('checkout', lambda: _out(), (['Beloved', 'Emma', 'Kindred', 'Ulysses'], ['Dune']), hidden=False, max_ms=None)\ncheck('on time', lambda: _fee(15), 0.0, hidden=True, max_ms=None)\ncheck('five days late', lambda: _fee(20), 1.25, hidden=True, max_ms=None)\ncheck('fee cap', lambda: _fee(100), 5.0, hidden=True, max_ms=None)\ncheck_raises('checked out twice', lambda: (lambda l: (l.checkout(\"isbn1\", \"a\", 1), l.checkout(\"isbn1\", \"b\", 2)))(_lib()), ValueError, hidden=True)\ncheck_raises('fourth book', lambda: _fourth(), ValueError, hidden=True)\ncheck_raises('unknown book', lambda: _lib().checkout(\"nope\", \"sam\", 1), KeyError, hidden=True)\ncheck_raises('return without loan', lambda: _lib().return_book(\"isbn1\", 5), ValueError, hidden=True)\ncheck_raises('duplicate ISBN', lambda: _lib().add_book(Book(\"X\", \"Y\", \"isbn0\")), ValueError, hidden=True)\n"
+  },
+  {
+   "id": "binary-search",
+   "position": 21,
+   "title": "Binary search",
+   "category": "algorithms",
+   "difficulty": "easy",
+   "kind": "algorithm",
+   "xp": 10,
+   "description": "Write `binary_search(items, target)` for a sorted list of distinct numbers. Return the index of `target`, or -1 if it isn't there.",
+   "requirements": [
+    "Halve the search range each step: O(log n).",
+    "Don't use `in`, `.index()` or a loop over every item."
+   ],
+   "examples": [
+    {
+     "input": "binary_search([1, 3, 5, 7], 5)",
+     "output": "2"
+    },
+    {
+     "input": "binary_search([1, 3, 5, 7], 4)",
+     "output": "-1"
+    }
+   ],
+   "constraints": [
+    "Up to 1,000,000 items; 51 searches must finish in 30 ms."
+   ],
+   "starter": "def binary_search(items, target):\n    pass\n",
+   "hints": [
+    "Keep two indexes, `lo` and `hi`, for the part of the list that could still hold the target.",
+    "Look at the middle item. If it's too small, the target must be to its right.",
+    "Stop when `lo > hi`: the range is empty, so return -1."
+   ],
+   "setup": "_BIG = list(range(0, 2_000_000, 2))\ndef _many():\n    return [binary_search(_BIG, t) for t in range(0, 2_000_000, 40_000)] + [binary_search(_BIG, 7)]\n",
+   "sampleTests": [
+    {
+     "name": "found",
+     "call": "binary_search([1, 3, 5, 7], 5)",
+     "expected": "2",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "missing",
+     "call": "binary_search([1, 3, 5, 7], 4)",
+     "expected": "-1",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 4,
+   "timeLimit": 8,
+   "solution": "def binary_search(items, target):\n    lo, hi = 0, len(items) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if items[mid] == target:\n            return mid\n        if items[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n",
+   "testsCode": "_BIG = list(range(0, 2_000_000, 2))\ndef _many():\n    return [binary_search(_BIG, t) for t in range(0, 2_000_000, 40_000)] + [binary_search(_BIG, 7)]\n\n\ncheck('found', lambda: binary_search([1, 3, 5, 7], 5), 2, hidden=False, max_ms=None)\ncheck('missing', lambda: binary_search([1, 3, 5, 7], 4), -1, hidden=False, max_ms=None)\ncheck('empty', lambda: binary_search([], 3), -1, hidden=True, max_ms=None)\ncheck('single', lambda: binary_search([9], 9), 0, hidden=True, max_ms=None)\ncheck('first and last', lambda: (binary_search([2, 4, 6], 2), binary_search([2, 4, 6], 6)), (0, 2), hidden=True, max_ms=None)\ncheck('a million items, fast', lambda: _many(), [0, 20000, 40000, 60000, 80000, 100000, 120000, 140000, 160000, 180000, 200000, 220000, 240000, 260000, 280000, 300000, 320000, 340000, 360000, 380000, 400000, 420000, 440000, 460000, 480000, 500000, 520000, 540000, 560000, 580000, 600000, 620000, 640000, 660000, 680000, 700000, 720000, 740000, 760000, 780000, 800000, 820000, 840000, 860000, 880000, 900000, 920000, 940000, 960000, 980000, -1], hidden=True, max_ms=30)\n"
+  },
+  {
+   "id": "balanced-brackets",
+   "position": 22,
+   "title": "Balanced brackets",
+   "category": "algorithms",
+   "difficulty": "medium",
+   "kind": "algorithm",
+   "xp": 20,
+   "description": "Write `is_balanced(s)`: True when every `(`, `[` and `{` is closed by the matching bracket in the right order.",
+   "requirements": [
+    "Ignore every other character.",
+    "An empty string is balanced."
+   ],
+   "examples": [
+    {
+     "input": "is_balanced(\"(a[b]{c})\")",
+     "output": "True"
+    },
+    {
+     "input": "is_balanced(\"([)]\")",
+     "output": "False"
+    }
+   ],
+   "constraints": [
+    "Use a list as a stack."
+   ],
+   "starter": "def is_balanced(s):\n    pass\n",
+   "hints": [
+    "Push each opening bracket onto a list.",
+    "A closing bracket must match the most recent opening one: `stack.pop()`.",
+    "At the end, anything left on the stack was never closed."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "nested",
+     "call": "is_balanced(\"(a[b]{c})\")",
+     "expected": "True",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "crossed",
+     "call": "is_balanced(\"([)]\")",
+     "expected": "False",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 5,
+   "timeLimit": 5,
+   "solution": "def is_balanced(s):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for ch in s:\n        if ch in \"([{\":\n            stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n    return not stack\n",
+   "testsCode": "\n\ncheck('nested', lambda: is_balanced(\"(a[b]{c})\"), True, hidden=False, max_ms=None)\ncheck('crossed', lambda: is_balanced(\"([)]\"), False, hidden=False, max_ms=None)\ncheck('empty', lambda: is_balanced(\"\"), True, hidden=True, max_ms=None)\ncheck('unclosed', lambda: is_balanced(\"(((\"), False, hidden=True, max_ms=None)\ncheck('lonely closer', lambda: is_balanced(\"}\"), False, hidden=True, max_ms=None)\ncheck('code', lambda: is_balanced(\"x = [1, {2: (3)}]\"), True, hidden=True, max_ms=None)\ncheck('backwards', lambda: is_balanced(\")(\"), False, hidden=True, max_ms=None)\n"
+  },
+  {
+   "id": "grid-path",
+   "position": 23,
+   "title": "Shortest path in a maze",
+   "category": "algorithms",
+   "difficulty": "hard",
+   "kind": "algorithm",
+   "xp": 30,
+   "description": "A maze is a list of strings: `S` start, `E` exit, `#` wall, `.` open. You move up, down, left or right. Write `shortest_path(grid)` that returns the fewest moves from S to E, or -1 if E can't be reached.",
+   "requirements": [
+    "Raise `ValueError` if the grid has no S or no E.",
+    "Big open grids (60 × 60) must take under 200 ms."
+   ],
+   "examples": [
+    {
+     "input": "shortest_path([\"S.#\", \".##\", \"..E\"])",
+     "output": "4"
+    }
+   ],
+   "constraints": [
+    "Breadth-first search finds shortest paths in grids like this."
+   ],
+   "starter": "from collections import deque\n\ndef shortest_path(grid):\n    pass\n",
+   "hints": [
+    "Find S and E first.",
+    "Use a queue (`deque`) of `(position, distance)` and a set of cells you've already queued.",
+    "Because BFS explores in order of distance, the first time you reach E is the shortest path."
+   ],
+   "setup": "_MAZE = [\"S.....\", \"####.#\", \"...#..\", \".#.##.\", \".#...E\"]\n_OPEN = [\"S\" + \".\" * 59] + [\".\" * 60] * 58 + [\".\" * 59 + \"E\"]\n",
+   "sampleTests": [
+    {
+     "name": "small",
+     "call": "shortest_path([\"S.#\", \".##\", \"..E\"])",
+     "expected": "4",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "blocked",
+     "call": "shortest_path([\"S#E\"])",
+     "expected": "-1",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 4,
+   "timeLimit": 5,
+   "solution": "from collections import deque\n\ndef shortest_path(grid):\n    start = end = None\n    for r, row in enumerate(grid):\n        for c, ch in enumerate(row):\n            if ch == \"S\":\n                start = (r, c)\n            elif ch == \"E\":\n                end = (r, c)\n    if start is None or end is None:\n        raise ValueError(\"the grid needs S and E\")\n    queue, seen = deque([(start, 0)]), {start}\n    while queue:\n        (r, c), d = queue.popleft()\n        if (r, c) == end:\n            return d\n        for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n            if 0 <= nr < len(grid) and 0 <= nc < len(grid[nr]) and grid[nr][nc] != \"#\" and (nr, nc) not in seen:\n                seen.add((nr, nc))\n                queue.append(((nr, nc), d + 1))\n    return -1\n",
+   "testsCode": "_MAZE = [\"S.....\", \"####.#\", \"...#..\", \".#.##.\", \".#...E\"]\n_OPEN = [\"S\" + \".\" * 59] + [\".\" * 60] * 58 + [\".\" * 59 + \"E\"]\n\n\ncheck('small', lambda: shortest_path([\"S.#\", \".##\", \"..E\"]), 4, hidden=False, max_ms=None)\ncheck('blocked', lambda: shortest_path([\"S#E\"]), -1, hidden=False, max_ms=None)\ncheck('neighbours', lambda: shortest_path([\"SE\"]), 1, hidden=True, max_ms=None)\ncheck('maze', lambda: shortest_path(_MAZE), 9, hidden=True, max_ms=None)\ncheck('60 × 60, fast', lambda: shortest_path(_OPEN), 118, hidden=True, max_ms=200)\ncheck_raises('no start', lambda: shortest_path([\"..E\"]), ValueError, hidden=True)\n"
+  },
+  {
+   "id": "dot-product",
+   "position": 24,
+   "title": "Dot product",
+   "category": "math",
+   "difficulty": "easy",
+   "kind": "function",
+   "xp": 10,
+   "description": "The dot product multiplies two vectors position by position and adds it all up. It's the heart of every neural network layer. Write `dot(u, v)`.",
+   "requirements": [
+    "Vectors of different lengths raise `ValueError`.",
+    "Two empty vectors give 0."
+   ],
+   "examples": [
+    {
+     "input": "dot([1, 2, 3], [4, 5, 6])",
+     "output": "32",
+     "explain": "1·4 + 2·5 + 3·6"
+    }
+   ],
+   "constraints": [
+    "Plain Python lists; no NumPy."
+   ],
+   "starter": "def dot(u, v):\n    pass\n",
+   "hints": [
+    "`zip(u, v)` pairs up the items.",
+    "`sum(a * b for a, b in zip(u, v))` does it in one line.",
+    "Check the lengths first."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "example",
+     "call": "dot([1, 2, 3], [4, 5, 6])",
+     "expected": "32",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "empty",
+     "call": "dot([], [])",
+     "expected": "0",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 3,
+   "timeLimit": 5,
+   "solution": "def dot(u, v):\n    if len(u) != len(v):\n        raise ValueError(\"vectors must have the same length\")\n    return sum(a * b for a, b in zip(u, v))\n",
+   "testsCode": "\n\ncheck('example', lambda: dot([1, 2, 3], [4, 5, 6]), 32, hidden=False, max_ms=None)\ncheck('empty', lambda: dot([], []), 0, hidden=False, max_ms=None)\ncheck('decimals', lambda: dot([0.5, 1.5], [2, 4]), 7.0, hidden=True, max_ms=None)\ncheck('negatives', lambda: dot([-1, 2], [3, -4]), -11, hidden=True, max_ms=None)\ncheck_raises('different lengths', lambda: dot([1], [1, 2]), ValueError, hidden=True)\n"
+  },
+  {
+   "id": "cosine-similarity",
+   "position": 25,
+   "title": "Cosine similarity",
+   "category": "math",
+   "difficulty": "medium",
+   "kind": "function",
+   "xp": 20,
+   "description": "Search engines and chatbots compare meaning with cosine similarity: the dot product divided by both lengths. Write `cosine_similarity(u, v)`.",
+   "requirements": [
+    "Return a float from -1 to 1.",
+    "If either vector is all zeros, return 0.0.",
+    "Different lengths raise `ValueError`."
+   ],
+   "examples": [
+    {
+     "input": "cosine_similarity([1, 2], [2, 4])",
+     "output": "1.0",
+     "explain": "Same direction."
+    },
+    {
+     "input": "cosine_similarity([1, 0], [0, 1])",
+     "output": "0.0",
+     "explain": "At right angles."
+    }
+   ],
+   "constraints": [
+    "Use `math.sqrt`; no NumPy."
+   ],
+   "starter": "import math\n\ndef cosine_similarity(u, v):\n    pass\n",
+   "hints": [
+    "A vector's length is `math.sqrt(sum(x * x for x in u))`.",
+    "Divide the dot product by the two lengths multiplied together.",
+    "Check for a zero length before you divide."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "right angle",
+     "call": "cosine_similarity([1, 0], [0, 1])",
+     "expected": "0.0",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "same direction",
+     "call": "cosine_similarity([1, 2], [2, 4])",
+     "expected": "1.0",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 4,
+   "timeLimit": 5,
+   "solution": "import math\n\ndef cosine_similarity(u, v):\n    if len(u) != len(v):\n        raise ValueError(\"vectors must have the same length\")\n    nu = math.sqrt(sum(a * a for a in u))\n    nv = math.sqrt(sum(b * b for b in v))\n    if nu == 0 or nv == 0:\n        return 0.0\n    return sum(a * b for a, b in zip(u, v)) / (nu * nv)\n",
+   "testsCode": "\n\ncheck('right angle', lambda: cosine_similarity([1, 0], [0, 1]), 0.0, hidden=False, max_ms=None)\ncheck('same direction', lambda: cosine_similarity([1, 2], [2, 4]), 1.0, hidden=False, max_ms=None)\ncheck('opposite', lambda: cosine_similarity([1, 0], [-1, 0]), -1.0, hidden=True, max_ms=None)\ncheck('close', lambda: cosine_similarity([3, 4], [4, 3]), 0.96, hidden=True, max_ms=None)\ncheck('zero vector', lambda: cosine_similarity([0, 0], [1, 2]), 0.0, hidden=True, max_ms=None)\ncheck_raises('different lengths', lambda: cosine_similarity([1], [1, 2]), ValueError, hidden=True)\n"
+  },
+  {
+   "id": "least-squares",
+   "position": 26,
+   "title": "Line of best fit",
+   "category": "math",
+   "difficulty": "hard",
+   "kind": "function",
+   "xp": 30,
+   "description": "Linear regression by hand. Write `fit_line(xs, ys)` returning `(slope, intercept)` of the least-squares line, and `r_squared(xs, ys)` saying how well that line fits.",
+   "requirements": [
+    "slope = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)², intercept = ȳ − slope · x̄",
+    "R² = 1 − SS_res / SS_tot, and 1.0 when all ys are equal.",
+    "Raise `ValueError` for fewer than 2 points, different lengths, or all xs equal."
+   ],
+   "examples": [
+    {
+     "input": "fit_line([1, 2, 3, 4], [2, 3, 5, 4])",
+     "output": "(0.8, 1.5)"
+    },
+    {
+     "input": "r_squared([1, 2, 3, 4], [2, 3, 5, 4])",
+     "output": "0.64"
+    }
+   ],
+   "constraints": [
+    "No NumPy: the point is to see the formula work."
+   ],
+   "starter": "def fit_line(xs, ys):\n    pass\n\ndef r_squared(xs, ys):\n    pass\n",
+   "hints": [
+    "Work out the two means first.",
+    "Σ(x − x̄)² is 0 exactly when all xs are equal: that's your error check.",
+    "For R², predict each y with the line, then compare squared errors with the spread of ys around their mean."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "perfect line",
+     "call": "fit_line([1, 2, 3], [2, 4, 6])",
+     "expected": "(2.0, 0.0)",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "noisy",
+     "call": "fit_line([1, 2, 3, 4], [2, 3, 5, 4])",
+     "expected": "(0.8, 1.5)",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 7,
+   "timeLimit": 5,
+   "solution": "def fit_line(xs, ys):\n    if len(xs) != len(ys) or len(xs) < 2:\n        raise ValueError(\"need at least 2 points with matching lengths\")\n    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)\n    sxx = sum((x - mx) ** 2 for x in xs)\n    if sxx == 0:\n        raise ValueError(\"all xs are equal\")\n    slope = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sxx\n    return slope, my - slope * mx\n\ndef r_squared(xs, ys):\n    slope, intercept = fit_line(xs, ys)\n    my = sum(ys) / len(ys)\n    ss_tot = sum((y - my) ** 2 for y in ys)\n    if ss_tot == 0:\n        return 1.0\n    ss_res = sum((y - (slope * x + intercept)) ** 2 for x, y in zip(xs, ys))\n    return 1 - ss_res / ss_tot\n",
+   "testsCode": "\n\ncheck('perfect line', lambda: fit_line([1, 2, 3], [2, 4, 6]), (2.0, 0.0), hidden=False, max_ms=None)\ncheck('noisy', lambda: fit_line([1, 2, 3, 4], [2, 3, 5, 4]), (0.8, 1.5), hidden=False, max_ms=None)\ncheck('with intercept', lambda: fit_line([0, 1, 2, 3], [1, 3, 5, 7]), (2.0, 1.0), hidden=True, max_ms=None)\ncheck('R² noisy', lambda: r_squared([1, 2, 3, 4], [2, 3, 5, 4]), 0.64, hidden=True, max_ms=None)\ncheck('R² perfect', lambda: r_squared([1, 2, 3], [2, 4, 6]), 1.0, hidden=True, max_ms=None)\ncheck('R² flat', lambda: r_squared([1, 2, 3], [5, 5, 5]), 1.0, hidden=True, max_ms=None)\ncheck_raises('one point', lambda: fit_line([1], [2]), ValueError, hidden=True)\ncheck_raises('same xs', lambda: fit_line([2, 2], [1, 3]), ValueError, hidden=True)\ncheck_raises('lengths', lambda: fit_line([1, 2], [1]), ValueError, hidden=True)\n"
+  },
+  {
+   "id": "min-max-scale",
+   "position": 27,
+   "title": "Min–max scaling",
+   "category": "data",
+   "difficulty": "easy",
+   "kind": "function",
+   "xp": 10,
+   "description": "Before training, features are often scaled to the range 0–1. Write `normalize(arr)` for a NumPy array.",
+   "requirements": [
+    "Return a new NumPy array: `(x − min) / (max − min)`.",
+    "If all values are equal, return an array of zeros.",
+    "Don't change the input."
+   ],
+   "examples": [
+    {
+     "input": "normalize(np.array([2, 4, 6]))",
+     "output": "array([0. , 0.5, 1. ])"
+    }
+   ],
+   "constraints": [
+    "Use NumPy operations, not a Python loop."
+   ],
+   "starter": "import numpy as np\n\ndef normalize(arr):\n    pass\n",
+   "hints": [
+    "`arr.min()` and `arr.max()` give the range.",
+    "Arithmetic on an array works on every element at once.",
+    "`np.zeros_like(arr)` makes zeros of the same shape."
+   ],
+   "setup": "import numpy as np\n",
+   "sampleTests": [
+    {
+     "name": "example",
+     "call": "normalize(np.array([2, 4, 6]))",
+     "expected": "[0.0, 0.5, 1.0]",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "returns an array",
+     "call": "type(normalize(np.array([1.0, 2.0]))).__name__",
+     "expected": "'ndarray'",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 3,
+   "timeLimit": 5,
+   "solution": "import numpy as np\n\ndef normalize(arr):\n    arr = np.asarray(arr, dtype=float)\n    lo, hi = arr.min(), arr.max()\n    if hi == lo:\n        return np.zeros_like(arr)\n    return (arr - lo) / (hi - lo)\n",
+   "testsCode": "import numpy as np\n\n\ncheck('example', lambda: normalize(np.array([2, 4, 6])), [0.0, 0.5, 1.0], hidden=False, max_ms=None)\ncheck('returns an array', lambda: type(normalize(np.array([1.0, 2.0]))).__name__, 'ndarray', hidden=False, max_ms=None)\ncheck('constant', lambda: normalize(np.array([3, 3, 3])), [0.0, 0.0, 0.0], hidden=True, max_ms=None)\ncheck('negatives', lambda: normalize(np.array([-5, 0, 5])), [0.0, 0.5, 1.0], hidden=True, max_ms=None)\ncheck('input unchanged', lambda: (lambda a: (normalize(a), a)[1])(np.array([1.0, 3.0])), [1.0, 3.0], hidden=True, max_ms=None)\n"
+  },
+  {
+   "id": "vectorize-totals",
+   "position": 28,
+   "title": "Vectorize the loop",
+   "category": "data",
+   "difficulty": "medium",
+   "kind": "optimize",
+   "xp": 20,
+   "description": "`order_totals` works out price × quantity for each order and gives a discount on orders over 100. It loops in Python, which is slow for a million orders. Rewrite it with NumPy.",
+   "requirements": [
+    "Same results as the starter (a NumPy float array).",
+    "Exactly 100 gets no discount.",
+    "1,000,000 orders must take under 50 ms."
+   ],
+   "examples": [
+    {
+     "input": "order_totals(np.array([10.0, 60.0]), np.array([2, 2]), 0.5)",
+     "output": "array([20., 60.])",
+     "explain": "120 is over 100, so half off."
+    }
+   ],
+   "constraints": [
+    "Use `np.where` instead of `if` inside a loop."
+   ],
+   "starter": "import numpy as np\n\ndef order_totals(prices, quantities, discount):\n    \"\"\"Total per order: price * quantity, minus `discount` (a fraction) on totals over 100.\"\"\"\n    totals = []\n    for p, q in zip(prices, quantities):\n        t = p * q\n        if t > 100:\n            t = t * (1 - discount)\n        totals.append(t)\n    return np.array(totals, dtype=float)\n",
+   "hints": [
+    "`prices * quantities` multiplies whole arrays at once.",
+    "`np.where(condition, a, b)` picks from a where the condition holds, else from b.",
+    "No loop, no list: the whole function is two lines."
+   ],
+   "setup": "import numpy as np\n",
+   "sampleTests": [
+    {
+     "name": "example",
+     "call": "order_totals(np.array([10.0, 60.0]), np.array([2, 2]), 0.5)",
+     "expected": "[20.0, 60.0]",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 2,
+   "timeLimit": 10,
+   "solution": "import numpy as np\n\ndef order_totals(prices, quantities, discount):\n    totals = np.asarray(prices, dtype=float) * np.asarray(quantities)\n    return np.where(totals > 100, totals * (1 - discount), totals)\n",
+   "testsCode": "import numpy as np\n\n_rng = np.random.default_rng(0)\n_P = _rng.uniform(1, 50, 1_000_000)\n_Q = _rng.integers(1, 10, 1_000_000)\n_T = _P * _Q\n_EXPECTED = np.where(_T > 100, _T * 0.9, _T)\n\ncheck('example', lambda: order_totals(np.array([10.0, 60.0]), np.array([2, 2]), 0.5), [20.0, 60.0], hidden=False, max_ms=None)\ncheck('exactly 100', lambda: order_totals(np.array([50.0]), np.array([2]), 0.5), [100.0], hidden=True, max_ms=None)\ncheck('a million orders, fast', lambda: bool(np.allclose(order_totals(_P, _Q, 0.1), _EXPECTED)), True, hidden=True, max_ms=50)\n"
+  },
+  {
+   "id": "top-customers",
+   "position": 29,
+   "title": "Top customers",
+   "category": "data",
+   "difficulty": "hard",
+   "kind": "function",
+   "xp": 30,
+   "description": "Write `top_customers(df, n)` for a pandas DataFrame of orders with columns `customer`, `amount` and `status`.",
+   "requirements": [
+    "Only count orders whose status is `\"paid\"`.",
+    "Total the amount per customer.",
+    "Return up to n `(customer, total)` tuples: highest total first, ties by name A–Z, totals rounded to 2 decimals.",
+    "Don't change the DataFrame."
+   ],
+   "examples": [
+    {
+     "input": "top_customers(orders, 2)",
+     "output": "[('cy', 50.0), ('ana', 35.5)]"
+    }
+   ],
+   "constraints": [
+    "Use `groupby`, not a loop over rows."
+   ],
+   "starter": "import pandas as pd\n\ndef top_customers(df, n):\n    pass\n",
+   "hints": [
+    "Filter first: `df[df[\"status\"] == \"paid\"]`.",
+    "`groupby(\"customer\")[\"amount\"].sum()` gives one total per customer.",
+    "`sort_values([\"amount\", \"customer\"], ascending=[False, True])` handles the tie rule."
+   ],
+   "setup": "import pandas as pd\n_orders = pd.DataFrame({\n    \"customer\": [\"ana\", \"ben\", \"ana\", \"cy\", \"ben\", \"dee\", \"cy\"],\n    \"amount\": [20.0, 35.5, 15.5, 50.0, 10.0, 5.0, 0.0],\n    \"status\": [\"paid\", \"paid\", \"paid\", \"paid\", \"refunded\", \"paid\", \"paid\"],\n})\n",
+   "sampleTests": [
+    {
+     "name": "top two",
+     "call": "top_customers(_orders, 2)",
+     "expected": "[('cy', 50.0), ('ana', 35.5)]",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 4,
+   "timeLimit": 5,
+   "solution": "import pandas as pd\n\ndef top_customers(df, n):\n    paid = df[df[\"status\"] == \"paid\"]\n    totals = paid.groupby(\"customer\")[\"amount\"].sum().reset_index()\n    totals = totals.sort_values([\"amount\", \"customer\"], ascending=[False, True]).head(n)\n    return [(c, round(float(a), 2)) for c, a in zip(totals[\"customer\"], totals[\"amount\"])]\n",
+   "testsCode": "import pandas as pd\n_orders = pd.DataFrame({\n    \"customer\": [\"ana\", \"ben\", \"ana\", \"cy\", \"ben\", \"dee\", \"cy\"],\n    \"amount\": [20.0, 35.5, 15.5, 50.0, 10.0, 5.0, 0.0],\n    \"status\": [\"paid\", \"paid\", \"paid\", \"paid\", \"refunded\", \"paid\", \"paid\"],\n})\n\n\ncheck('top two', lambda: top_customers(_orders, 2), [('cy', 50.0), ('ana', 35.5)], hidden=False, max_ms=None)\ncheck('everyone', lambda: top_customers(_orders, 10), [('cy', 50.0), ('ana', 35.5), ('ben', 35.5), ('dee', 5.0)], hidden=True, max_ms=None)\ncheck('none paid', lambda: top_customers(_orders[_orders[\"status\"] == \"refunded\"], 3), [], hidden=True, max_ms=None)\ncheck('n is 0', lambda: top_customers(_orders, 0), [], hidden=True, max_ms=None)\ncheck('DataFrame unchanged', lambda: (lambda d: (top_customers(d, 1), len(d), list(d.columns))[1:])(_orders.copy()), (7, ['customer', 'amount', 'status']), hidden=True, max_ms=None)\n"
+  },
+  {
+   "id": "accuracy",
+   "position": 30,
+   "title": "Accuracy score",
+   "category": "ml",
+   "difficulty": "easy",
+   "kind": "function",
+   "xp": 10,
+   "description": "Accuracy is the share of predictions that are right. Write `accuracy(y_true, y_pred)`.",
+   "requirements": [
+    "Return a float from 0 to 1.",
+    "Empty lists or different lengths raise `ValueError`."
+   ],
+   "examples": [
+    {
+     "input": "accuracy([\"cat\", \"dog\", \"cat\"], [\"cat\", \"cat\", \"cat\"])",
+     "output": "0.6666666666666666"
+    }
+   ],
+   "constraints": [
+    "No scikit-learn: write it yourself."
+   ],
+   "starter": "def accuracy(y_true, y_pred):\n    pass\n",
+   "hints": [
+    "`zip` pairs each true label with its prediction.",
+    "`t == p` is True or False, and True counts as 1 in `sum`.",
+    "Divide by the number of labels."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "two of three",
+     "call": "accuracy([\"cat\", \"dog\", \"cat\"], [\"cat\", \"cat\", \"cat\"])",
+     "expected": "0.6666666666666666",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "perfect",
+     "call": "accuracy([1, 0, 1], [1, 0, 1])",
+     "expected": "1.0",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 3,
+   "timeLimit": 5,
+   "solution": "def accuracy(y_true, y_pred):\n    if not y_true or len(y_true) != len(y_pred):\n        raise ValueError(\"need two non-empty lists of the same length\")\n    return sum(t == p for t, p in zip(y_true, y_pred)) / len(y_true)\n",
+   "testsCode": "\n\ncheck('two of three', lambda: accuracy([\"cat\", \"dog\", \"cat\"], [\"cat\", \"cat\", \"cat\"]), 0.6666666666666666, hidden=False, max_ms=None)\ncheck('perfect', lambda: accuracy([1, 0, 1], [1, 0, 1]), 1.0, hidden=False, max_ms=None)\ncheck('all wrong', lambda: accuracy([1, 1], [0, 0]), 0.0, hidden=True, max_ms=None)\ncheck_raises('empty', lambda: accuracy([], []), ValueError, hidden=True)\ncheck_raises('lengths', lambda: accuracy([1], [1, 0]), ValueError, hidden=True)\n"
+  },
+  {
+   "id": "knn",
+   "position": 31,
+   "title": "k-nearest neighbours",
+   "category": "ml",
+   "difficulty": "medium",
+   "kind": "algorithm",
+   "xp": 20,
+   "description": "Write `knn_predict(train_X, train_y, x, k)`: find the k training points closest to x and return their most common label.",
+   "requirements": [
+    "Use Euclidean distance. When distances tie, the earlier training point counts as closer.",
+    "If labels tie in the vote, return the tied label whose nearest point is closest.",
+    "`k` larger than the training set raises `ValueError`."
+   ],
+   "examples": [
+    {
+     "input": "knn_predict([[0, 0], [1, 0], [5, 5]], ['a', 'a', 'b'], [0.5, 0], 3)",
+     "output": "'a'"
+    }
+   ],
+   "constraints": [
+    "No scikit-learn: build it from lists, `math.dist` and sorting."
+   ],
+   "starter": "import math\n\ndef knn_predict(train_X, train_y, x, k):\n    pass\n",
+   "hints": [
+    "Sort the training indexes by `math.dist(train_X[i], x)`; Python's sort keeps ties in order.",
+    "Take the first k and count the labels.",
+    "For the tie rule, remember the rank of each label's first (nearest) point."
+   ],
+   "setup": "_X = [[0, 0], [1, 0], [0, 1], [5, 5], [6, 5], [5, 6]]\n_y = [\"a\", \"a\", \"a\", \"b\", \"b\", \"b\"]\n",
+   "sampleTests": [
+    {
+     "name": "near a",
+     "call": "knn_predict(_X, _y, [0.5, 0.5], 3)",
+     "expected": "'a'",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "near b",
+     "call": "knn_predict(_X, _y, [5.5, 5.5], 3)",
+     "expected": "'b'",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 3,
+   "timeLimit": 5,
+   "solution": "import math\n\ndef knn_predict(train_X, train_y, x, k):\n    if not 1 <= k <= len(train_X):\n        raise ValueError(\"k must be between 1 and the number of training points\")\n    order = sorted(range(len(train_X)), key=lambda i: math.dist(train_X[i], x))[:k]\n    votes = {}\n    for rank, i in enumerate(order):\n        label = train_y[i]\n        count, first = votes.get(label, (0, rank))\n        votes[label] = (count + 1, first)\n    return min(votes, key=lambda label: (-votes[label][0], votes[label][1]))\n",
+   "testsCode": "_X = [[0, 0], [1, 0], [0, 1], [5, 5], [6, 5], [5, 6]]\n_y = [\"a\", \"a\", \"a\", \"b\", \"b\", \"b\"]\n\n\ncheck('near a', lambda: knn_predict(_X, _y, [0.5, 0.5], 3), 'a', hidden=False, max_ms=None)\ncheck('near b', lambda: knn_predict(_X, _y, [5.5, 5.5], 3), 'b', hidden=False, max_ms=None)\ncheck('k = 1', lambda: knn_predict(_X, _y, [4, 4], 1), 'b', hidden=True, max_ms=None)\ncheck('vote tie', lambda: knn_predict([[0], [2], [10]], [\"x\", \"y\", \"z\"], [1.2], 2), 'y', hidden=True, max_ms=None)\ncheck_raises('k too big', lambda: knn_predict(_X, _y, [0, 0], 7), ValueError, hidden=True)\n"
+  },
+  {
+   "id": "pick-k",
+   "position": 32,
+   "title": "Choose k with cross-validation",
+   "category": "ml",
+   "difficulty": "hard",
+   "kind": "function",
+   "xp": 30,
+   "description": "Use scikit-learn to pick the best number of neighbours. Write `best_k(X, y, ks)` that scores a `KNeighborsClassifier` for each k with 5-fold cross-validation and returns `(best_k, best_mean_accuracy)`.",
+   "requirements": [
+    "Use `cross_val_score(model, X, y, cv=5)` and its mean.",
+    "On a tie, the smaller k wins.",
+    "Round the accuracy to 3 decimals and return it as a Python float."
+   ],
+   "examples": [
+    {
+     "input": "best_k(X, y, [1, 3, 5])",
+     "output": "(k, accuracy)"
+    }
+   ],
+   "constraints": [
+    "Default `KNeighborsClassifier` settings apart from `n_neighbors`."
+   ],
+   "starter": "from sklearn.model_selection import cross_val_score\nfrom sklearn.neighbors import KNeighborsClassifier\n\ndef best_k(X, y, ks):\n    pass\n",
+   "hints": [
+    "Loop over the ks in increasing order and keep the best `(k, score)` so far.",
+    "Only replace the best on a strictly higher score: that makes the smaller k win ties.",
+    "`.mean()` returns a NumPy float; wrap it in `float()` before rounding."
+   ],
+   "setup": "from sklearn.datasets import load_iris\n_X, _y = load_iris(return_X_y=True)\n",
+   "sampleTests": [
+    {
+     "name": "one choice",
+     "call": "best_k(_X, _y, [1])[0]",
+     "expected": "1",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "returns a float",
+     "call": "type(best_k(_X, _y, [1, 3])[1]).__name__",
+     "expected": "'float'",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 2,
+   "timeLimit": 10,
+   "solution": "from sklearn.model_selection import cross_val_score\nfrom sklearn.neighbors import KNeighborsClassifier\n\ndef best_k(X, y, ks):\n    best = None\n    for k in sorted(ks):\n        score = cross_val_score(KNeighborsClassifier(n_neighbors=k), X, y, cv=5).mean()\n        if best is None or score > best[1]:\n            best = (k, score)\n    return best[0], round(float(best[1]), 3)\n",
+   "testsCode": "from sklearn.datasets import load_iris\n_X, _y = load_iris(return_X_y=True)\n\nfrom sklearn.datasets import make_classification\nfrom sklearn.model_selection import cross_val_score as _cvs\nfrom sklearn.neighbors import KNeighborsClassifier as _KNN\ndef _ref(X, y, ks):\n    best = None\n    for k in sorted(ks):\n        s = _cvs(_KNN(n_neighbors=k), X, y, cv=5).mean()\n        if best is None or s > best[1]:\n            best = (k, s)\n    return best[0], round(float(best[1]), 3)\n_X2, _y2 = make_classification(n_samples=300, n_features=6, random_state=0)\n_KS = [1, 3, 5, 7, 9, 11, 15]\n_R1 = _ref(_X, _y, _KS)\n_R2 = _ref(_X2, _y2, [15, 1, 7, 3])\n\ncheck('one choice', lambda: best_k(_X, _y, [1])[0], 1, hidden=False, max_ms=None)\ncheck('returns a float', lambda: type(best_k(_X, _y, [1, 3])[1]).__name__, 'float', hidden=False, max_ms=None)\ncheck('iris', lambda: best_k(_X, _y, _KS) == _R1, True, hidden=True, max_ms=None)\ncheck('unsorted ks', lambda: best_k(_X2, _y2, [15, 1, 7, 3]) == _R2, True, hidden=True, max_ms=None)\n"
+  },
+  {
+   "id": "relu",
+   "position": 33,
+   "title": "ReLU activation",
+   "category": "ai",
+   "difficulty": "easy",
+   "kind": "function",
+   "xp": 10,
+   "description": "ReLU is the most common activation in deep learning: negative numbers become 0, others stay. Write `relu(xs)` for a list.",
+   "requirements": [
+    "Return a new list; don't change the input."
+   ],
+   "examples": [
+    {
+     "input": "relu([-2, 0, 3.5])",
+     "output": "[0, 0, 3.5]"
+    }
+   ],
+   "constraints": [
+    "Plain Python."
+   ],
+   "starter": "def relu(xs):\n    pass\n",
+   "hints": [
+    "A list comprehension builds the new list.",
+    "`max(0, x)` or `x if x > 0 else 0`.",
+    "Return the new list."
+   ],
+   "setup": "",
+   "sampleTests": [
+    {
+     "name": "example",
+     "call": "relu([-2, 0, 3.5])",
+     "expected": "[0, 0, 3.5]",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 2,
+   "timeLimit": 5,
+   "solution": "def relu(xs):\n    return [x if x > 0 else 0 for x in xs]\n",
+   "testsCode": "\n\ncheck('example', lambda: relu([-2, 0, 3.5]), [0, 0, 3.5], hidden=False, max_ms=None)\ncheck('empty', lambda: relu([]), [], hidden=True, max_ms=None)\ncheck('input unchanged', lambda: (lambda a: (relu(a), a)[1])([-1, 1]), [-1, 1], hidden=True, max_ms=None)\n"
+  },
+  {
+   "id": "neuron-step",
+   "position": 34,
+   "title": "Train one neuron",
+   "category": "ai",
+   "difficulty": "medium",
+   "kind": "complete",
+   "xp": 20,
+   "description": "A single neuron with a sigmoid: `predict` gives a probability, and `train_step` nudges the weights towards the target with one step of gradient descent. Fill in the gaps.",
+   "requirements": [
+    "`predict`: sigmoid of (weights · inputs + bias).",
+    "`train_step`: error = prediction − target; each weight moves by −lr · error · input; the bias by −lr · error.",
+    "Return `(new_weights, new_bias)`, without changing the inputs."
+   ],
+   "examples": [
+    {
+     "input": "predict([0, 0], 0, [1, 1])",
+     "output": "0.5"
+    },
+    {
+     "input": "train_step([0, 0], 0, [1, 2], 1, 0.1)",
+     "output": "([0.05, 0.1], 0.05)"
+    }
+   ],
+   "constraints": [
+    "Only change the gaps."
+   ],
+   "starter": "import math\n\ndef sigmoid(z):\n    return 1 / (1 + math.exp(-z))\n\ndef predict(weights, bias, inputs):\n    z = ____\n    return sigmoid(z)\n\ndef train_step(weights, bias, inputs, target, lr):\n    p = predict(weights, bias, inputs)\n    error = ____\n    new_weights = [w - lr * error * x for w, x in ____]\n    new_bias = ____\n    return new_weights, new_bias\n",
+   "hints": [
+    "z is a dot product plus the bias.",
+    "The error is prediction minus target, so it's negative when the prediction is too low.",
+    "The list comprehension needs pairs of weights and inputs: `zip`."
+   ],
+   "setup": "def _learns():\n    w, b = [0.0, 0.0], 0.0\n    for _ in range(200):\n        w, b = train_step(w, b, [1, 2], 1, 0.5)\n    return predict(w, b, [1, 2]) > 0.9\n",
+   "sampleTests": [
+    {
+     "name": "untrained",
+     "call": "predict([0, 0], 0, [1, 1])",
+     "expected": "0.5",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "weighted",
+     "call": "predict([1, -1], 0.5, [2, 1])",
+     "expected": "0.8175744761936437",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 2,
+   "timeLimit": 5,
+   "solution": "import math\n\ndef sigmoid(z):\n    return 1 / (1 + math.exp(-z))\n\ndef predict(weights, bias, inputs):\n    z = sum(w * x for w, x in zip(weights, inputs)) + bias\n    return sigmoid(z)\n\ndef train_step(weights, bias, inputs, target, lr):\n    p = predict(weights, bias, inputs)\n    error = p - target\n    new_weights = [w - lr * error * x for w, x in zip(weights, inputs)]\n    new_bias = bias - lr * error\n    return new_weights, new_bias\n",
+   "testsCode": "def _learns():\n    w, b = [0.0, 0.0], 0.0\n    for _ in range(200):\n        w, b = train_step(w, b, [1, 2], 1, 0.5)\n    return predict(w, b, [1, 2]) > 0.9\n\n\ncheck('untrained', lambda: predict([0, 0], 0, [1, 1]), 0.5, hidden=False, max_ms=None)\ncheck('weighted', lambda: predict([1, -1], 0.5, [2, 1]), 0.8175744761936437, hidden=False, max_ms=None)\ncheck('one step', lambda: train_step([0, 0], 0, [1, 2], 1, 0.1), ([0.05, 0.1], 0.05), hidden=True, max_ms=None)\ncheck('it learns', lambda: _learns(), True, hidden=True, max_ms=None)\n"
+  },
+  {
+   "id": "attention",
+   "position": 35,
+   "title": "Scaled dot-product attention",
+   "category": "ai",
+   "difficulty": "hard",
+   "kind": "function",
+   "xp": 30,
+   "description": "Attention is the core of transformers like the models behind chatbots. Write `attention(Q, K, V, mask=None)` with NumPy: softmax(Q·Kᵀ / √d) · V.",
+   "requirements": [
+    "Q is (n, d), K is (m, d), V is (m, dv); the result is (n, dv).",
+    "The softmax must be numerically stable: huge scores must not give `nan`.",
+    "`mask` (n, m) of booleans: False positions get no attention.",
+    "Mismatched shapes raise `ValueError`."
+   ],
+   "examples": [
+    {
+     "input": "attention(np.zeros((1, 2)), np.ones((3, 2)), np.array([[1.], [2.], [3.]]))",
+     "output": "array([[2.]])",
+     "explain": "Equal scores: the average of V."
+    }
+   ],
+   "constraints": [
+    "NumPy only; no loops over rows needed."
+   ],
+   "starter": "import numpy as np\n\ndef attention(Q, K, V, mask=None):\n    pass\n",
+   "hints": [
+    "`Q @ K.T` gives every query–key score at once.",
+    "Subtract each row's maximum before `np.exp`: the softmax doesn't change, but overflow goes away.",
+    "For the mask, set blocked scores to `-np.inf` with `np.where`; `exp(-inf)` is 0."
+   ],
+   "setup": "import numpy as np\n",
+   "sampleTests": [
+    {
+     "name": "shape",
+     "call": "attention(np.ones((3, 4)), np.ones((5, 4)), np.ones((5, 2))).shape",
+     "expected": "(3, 2)",
+     "raises": null,
+     "maxMs": null
+    },
+    {
+     "name": "equal scores average V",
+     "call": "attention(np.zeros((1, 2)), np.ones((3, 2)), np.array([[1.], [2.], [3.]]))",
+     "expected": "[[2.0]]",
+     "raises": null,
+     "maxMs": null
+    }
+   ],
+   "hiddenCount": 4,
+   "timeLimit": 5,
+   "solution": "import numpy as np\n\ndef attention(Q, K, V, mask=None):\n    Q, K, V = (np.asarray(a, dtype=float) for a in (Q, K, V))\n    if Q.ndim != 2 or K.ndim != 2 or V.ndim != 2 or Q.shape[1] != K.shape[1] or K.shape[0] != V.shape[0]:\n        raise ValueError(\"shapes don't match\")\n    scores = Q @ K.T / np.sqrt(Q.shape[1])\n    if mask is not None:\n        scores = np.where(mask, scores, -np.inf)\n    scores = scores - scores.max(axis=1, keepdims=True)\n    weights = np.exp(scores)\n    weights = weights / weights.sum(axis=1, keepdims=True)\n    return weights @ V\n",
+   "testsCode": "import numpy as np\n\ndef _ref(Q, K, V, mask=None):\n    s = Q @ K.T / np.sqrt(Q.shape[1])\n    if mask is not None:\n        s = np.where(mask, s, -np.inf)\n    s = s - s.max(axis=1, keepdims=True)\n    w = np.exp(s); w = w / w.sum(axis=1, keepdims=True)\n    return w @ V\n_r = np.random.default_rng(1)\n_Q, _K, _V = _r.normal(size=(4, 8)), _r.normal(size=(6, 8)), _r.normal(size=(6, 3))\n_M = _r.random((4, 6)) > 0.3\n_M[:, 0] = True\n\ncheck('shape', lambda: attention(np.ones((3, 4)), np.ones((5, 4)), np.ones((5, 2))).shape, (3, 2), hidden=False, max_ms=None)\ncheck('equal scores average V', lambda: attention(np.zeros((1, 2)), np.ones((3, 2)), np.array([[1.], [2.], [3.]])), [[2.0]], hidden=False, max_ms=None)\ncheck('random matrices', lambda: bool(np.allclose(attention(_Q, _K, _V), _ref(_Q, _K, _V))), True, hidden=True, max_ms=None)\ncheck('huge scores stay finite', lambda: bool(np.isfinite(attention(_Q * 1000, _K * 1000, _V)).all()), True, hidden=True, max_ms=None)\ncheck('mask', lambda: bool(np.allclose(attention(_Q, _K, _V, _M), _ref(_Q, _K, _V, _M))), True, hidden=True, max_ms=None)\ncheck_raises('bad shapes', lambda: attention(np.ones((2, 3)), np.ones((2, 4)), np.ones((2, 1))), ValueError, hidden=True)\n"
+  }
+ ]
+}

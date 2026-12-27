@@ -1,0 +1,1563 @@
+// Python Course, Module 12 (backend/data/course/python.json, module py-m12)
+
+// == Lesson 1: Import
+Import ⇒ Import
+Explain what a module is and why Python splits code into modules. ⇒ Module ဆိုသည်မှာ ဘာလဲ၊ Python က code ကို module များအဖြစ် ဘာကြောင့် ခွဲသည်ကို ရှင်းပြရန်။
+Load a module with `import` and use its contents with a dot. ⇒ `import` ဖြင့် module ကို ယူပြီး အတွင်းရှိသည်များကို dot ဖြင့် သုံးရန်။
+Bring in single names with `from ... import`. ⇒ `from ... import` ဖြင့် အမည်တစ်ခုချင်း ယူရန်။
+Shorten names with `as`. ⇒ `as` ဖြင့် အမည်များကို တိုအောင် လုပ်ရန်။
+Explore a module with `dir()` and `help()`. ⇒ `dir()` နှင့် `help()` ဖြင့် module ကို လေ့လာရန်။
+You've already used `import csv`, `import json` and `import os` as ready-made tools. Now it's time to see what `import` really does.\n\nPython itself is small. Most of its power lives in **modules**: files of ready-written code for maths, dates, random numbers, the web and much more. `import` is how you borrow them. ⇒ `import csv`၊ `import json` နှင့် `import os` ကို အသင့်သုံး ကိရိယာများအဖြစ် သုံးခဲ့ပြီးပြီ။ ယခု `import` က တကယ်ဘာလုပ်သည်ကို ကြည့်ရမည့်အချိန် ဖြစ်သည်။\n\nPython ကိုယ်တိုင်သည် သေးငယ်သည်။ ၎င်း၏ စွမ်းအားအများစုသည် **module** များတွင် ရှိသည် - သင်္ချာ၊ ရက်စွဲ၊ ကျပန်းဂဏန်း၊ web နှင့် အခြားအရာများစွာအတွက် အသင့်ရေးထားသော code file များ။ `import` သည် ၎င်းတို့ကို ငှားသုံးသည့် နည်းလမ်း ဖြစ်သည်။
+A **module** is a file of Python code (functions, variables, classes) that other programs can use. **Importing** runs that file once and gives you access to what it defines:\n\n```\nimport math\nprint(math.sqrt(25))    # 5.0\n```\n\n`math` is the module; `math.sqrt` is a function inside it. ⇒ **Module** သည် အခြား program များ သုံးနိုင်သော Python code (function၊ variable၊ class) ပါသည့် file ဖြစ်သည်။ **Import** လုပ်ခြင်းက ထို file ကို တစ်ကြိမ် run ပြီး ၎င်းသတ်မှတ်ထားသည်များကို သုံးခွင့်ပေးသည် -\n\n```\nimport math\nprint(math.sqrt(25))    # 5.0\n```\n\n`math` သည် module ဖြစ်ပြီး `math.sqrt` သည် ၎င်းအတွင်းက function ဖြစ်သည်။
+- **Don't reinvent the wheel**: thousands of tested functions are ready to use.\n- **Stay organised**: each module groups related tools under one name.\n- **Avoid clashes**: `math.floor` and your own `floor` can live side by side. ⇒ - **အစမှ ပြန်မတီထွင်ပါနှင့်** - စမ်းသပ်ပြီးသား function ထောင်ပေါင်းများစွာ အသင့်ရှိသည်။\n- **စနစ်တကျ ရှိစေသည်** - module တစ်ခုစီက ဆက်စပ်သော ကိရိယာများကို အမည်တစ်ခုအောက်တွင် စုထားသည်။\n- **အမည်တိုက်ခြင်း ရှောင်သည်** - `math.floor` နှင့် သင့်ကိုယ်ပိုင် `floor` တို့ အတူ ရှိနိုင်သည်။
+1. `import math` finds the module, runs it once, and creates the name `math`.\n2. `math.sqrt` reaches inside it with a dot.\n3. `from math import sqrt` copies just the name `sqrt` into your program.\n4. `import statistics as st` gives the module a shorter name.\n5. Python looks for modules in the folders listed in `sys.path`; a missing one raises `ModuleNotFoundError`. ⇒ 1. `import math` က module ကို ရှာပြီး တစ်ကြိမ် run ကာ `math` အမည်ကို ဖန်တီးသည်။\n2. `math.sqrt` က dot ဖြင့် ၎င်းအတွင်းသို့ ဝင်ယူသည်။\n3. `from math import sqrt` က `sqrt` အမည်ကိုသာ သင့် program ထဲ ကူးယူသည်။\n4. `import statistics as st` က module ကို အမည်တိုတစ်ခု ပေးသည်။\n5. Python က `sys.path` ထဲ စာရင်းပြုထားသော folder များတွင် module များကို ရှာသည်၊ မတွေ့လျှင် `ModuleNotFoundError` ဖြစ်သည်။
+Import a whole module. ⇒ Module တစ်ခုလုံးကို import လုပ်သည်။
+Import one name from a module. ⇒ Module မှ အမည်တစ်ခုကို import လုပ်သည်။
+Import a module under a shorter name. ⇒ Module ကို အမည်တိုဖြင့် import လုပ်သည်။
+Use the module name and a dot. ⇒ Module အမည်နှင့် dot ကို သုံးသည်။
+Use the short name. ⇒ အမည်တိုကို သုံးသည်။
+```\nimport math\narea = math.pi * 3 ** 2\n```\n\nPut imports at the **top** of the file. Everything from the module is reached with `module.name`. ⇒ ```\nimport math\narea = math.pi * 3 ** 2\n```\n\nImport များကို file ၏ **အပေါ်ဆုံး** တွင် ထားပါ။ Module ထဲက အားလုံးကို `module.name` ဖြင့် ယူသုံးသည်။
+```\nfrom math import sqrt, ceil\nprint(sqrt(16), ceil(2.1))\n```\n\nThe names are used without the module prefix. Avoid `from math import *`: it brings in everything, and you can't tell where names came from. ⇒ ```\nfrom math import sqrt, ceil\nprint(sqrt(16), ceil(2.1))\n```\n\nအမည်များကို module အမည် ရှေ့မထည့်ဘဲ သုံးသည်။ `from math import *` ကို ရှောင်ပါ - ၎င်းက အားလုံးကို ယူလာသဖြင့် အမည်များ ဘယ်ကလာသည်ကို မသိနိုင်တော့ပါ။
+Aliases with as ⇒ as ဖြင့် alias များ
+```\nimport statistics as st\nfrom math import factorial as fact\n```\n\nHandy for long names. Some aliases are traditions: `import pandas as pd`, `import numpy as np`. ⇒ ```\nimport statistics as st\nfrom math import factorial as fact\n```\n\nအမည်ရှည်များအတွက် အသုံးဝင်သည်။ Alias အချို့သည် အစဉ်အလာ ဖြစ်နေသည် - `import pandas as pd`, `import numpy as np`။
+Where Python finds modules ⇒ Python က module များကို ဘယ်မှာ ရှာသလဲ
+Python searches, in order:\n\n1. the folder of the program you're running,\n2. the standard library that comes with Python,\n3. packages installed with pip (lesson 5).\n\nThe list is in `sys.path`. If nothing matches: `ModuleNotFoundError: No module named '...'`. ⇒ Python က အောက်ပါအစဉ်အတိုင်း ရှာသည် -\n\n1. သင် run နေသော program ၏ folder၊\n2. Python နှင့်အတူ ပါလာသော standard library၊\n3. pip ဖြင့် install လုပ်ထားသော package များ (သင်ခန်းစာ 5)။\n\nစာရင်းသည် `sys.path` ထဲတွင် ရှိသည်။ ဘာမှ မကိုက်ညီလျှင် - `ModuleNotFoundError: No module named '...'`။
+dir() and help() ⇒ dir() နှင့် help()
+```\nimport math\nprint(dir(math))          # every name in the module\nhelp(math.sqrt)           # its documentation\nprint(math.sqrt.__doc__)  # just the doc text\n```\n\nGreat for discovering what a module offers. ⇒ ```\nimport math\nprint(dir(math))          # every name in the module\nhelp(math.sqrt)           # its documentation\nprint(math.sqrt.__doc__)  # just the doc text\n```\n\nModule တစ်ခုက ဘာတွေပေးသည်ကို ရှာဖွေရန် အလွန်ကောင်းသည်။
+Importing a module ⇒ Module ကို import လုပ်ခြင်း
+Load the math module. ⇒ math module ကို ယူသည်။
+A function from it. ⇒ ၎င်းမှ function တစ်ခု။
+A value from it. ⇒ ၎င်းမှ တန်ဖိုးတစ်ခု။
+Importing names ⇒ အမည်များကို import လုပ်ခြင်း
+Bring in two names. ⇒ အမည်နှစ်ခု ယူသည်။
+Use them without math. in front. ⇒ ရှေ့တွင် math. မပါဘဲ သုံးသည်။
+Aliases ⇒ Alias များ
+A shorter name for the module. ⇒ Module အတွက် အမည်တို။
+A shorter name for a function. ⇒ Function အတွက် အမည်တို။
+Use both. ⇒ နှစ်ခုလုံးကို သုံးသည်။
+When a module can't be found ⇒ Module ကို ရှာမတွေ့သောအခါ
+sys knows where Python looks. ⇒ sys က Python ရှာသည့်နေရာများကို သိသည်။
+sys.path is a list of folders. ⇒ sys.path သည် folder များ၏ list ဖြစ်သည်။
+...a module that doesn't exist. ⇒ ...မရှိသော module တစ်ခု။
+Python couldn't find it... ⇒ Python က ရှာမတွေ့ပါ...
+...and says so. ⇒ ...ပြီးနောက် ထိုသို့ ပြောသည်။
+Exploring with dir() ⇒ dir() ဖြင့် လေ့လာခြင်း
+Load math. ⇒ math ကို ယူသည်။
+Names in math starting with is. ⇒ math ထဲက is ဖြင့် စသော အမည်များ။
+The documentation of sqrt. ⇒ sqrt ၏ documentation။
+Maths and science ⇒ သင်္ချာနှင့် သိပ္ပံ
+math, statistics and fractions for calculations. ⇒ တွက်ချက်မှုများအတွက် math၊ statistics နှင့် fractions။
+random for dice, cards and shuffles. ⇒ အန်စာတုံး၊ ဖဲချပ်နှင့် ရောမွှေခြင်းအတွက် random။
+Data work ⇒ Data အလုပ်
+csv, json and later pandas, all imported. ⇒ csv၊ json နှင့် နောက်ပိုင်း pandas၊ အားလုံးကို import လုပ်သုံးသည်။
+Big projects ⇒ Project ကြီးများ
+Split your own code into modules (lesson 3). ⇒ သင့်ကိုယ်ပိုင် code ကို module များအဖြစ် ခွဲပါ (သင်ခန်းစာ 3)။
+Ways to import ⇒ Import လုပ်သည့် နည်းလမ်းများ
+Four forms, one module. ⇒ ပုံစံလေးမျိုး၊ module တစ်ခု။
+Use it as ⇒ သုံးပုံ
+clarity: you see where it came from ⇒ ရှင်းလင်းမှု - ဘယ်ကလာသည်ကို မြင်ရသည်
+a few names used often ⇒ မကြာခဏသုံးသော အမည်အနည်းငယ်
+long module names ⇒ ရှည်သော module အမည်များ
+avoid: names appear from nowhere ⇒ ရှောင်ပါ - အမည်များ ဘယ်ကမှန်းမသိ ပေါ်လာသည်
+Forgetting the module name ⇒ Module အမည်ကို မေ့ခြင်း
+import math creates only the name math. ⇒ import math က math အမည်ကိုသာ ဖန်တီးသည်။
+Using a module before importing it ⇒ Import မလုပ်မီ module ကို သုံးခြင်း
+Put imports at the top. ⇒ Import များကို အပေါ်ဆုံးတွင် ထားပါ။
+Naming a variable like a module ⇒ Variable ကို module ကဲ့သို့ အမည်ပေးခြင်း
+The variable replaced the module. ⇒ Variable က module ကို အစားထိုးသွားသည်။
+A typo in the module name ⇒ Module အမည်တွင် စာလုံးပေါင်းမှားခြင်း
+Module names must be exact. ⇒ Module အမည်များသည် အတိအကျ မှန်ရမည်။
+Put all imports at the top of the file. ⇒ Import အားလုံးကို file ၏ အပေါ်ဆုံးတွင် ထားပါ။
+Prefer import module, or from module import a few names. ⇒ import module ကို သို့မဟုတ် အမည်အနည်းငယ်အတွက် from module import ကို ဦးစားပေးပါ။
+Avoid from module import *. ⇒ from module import * ကို ရှောင်ပါ။
+Use aliases for long names, and the usual ones (np, pd). ⇒ အမည်ရှည်များအတွက် alias ကို သုံးပါ၊ အသုံးများသည်များ (np, pd) ကိုလည်း သုံးပါ။
+Don't reuse a module's name for a variable. ⇒ Module ၏ အမည်ကို variable အတွက် မသုံးပါနှင့်။
+A module is a file of reusable Python code. ⇒ Module သည် ပြန်သုံးနိုင်သော Python code file ဖြစ်သည်။
+import module gives you module.name. ⇒ import module က module.name ကို ပေးသည်။
+from module import name brings in one name. ⇒ from module import name က အမည်တစ်ခု ယူလာသည်။
+as gives a module or name a shorter alias. ⇒ as က module သို့မဟုတ် အမည်ကို alias တို ပေးသည်။
+dir() lists a module's names; missing modules raise ModuleNotFoundError. ⇒ dir() က module ၏ အမည်များကို စာရင်းပြသည်၊ module မရှိလျှင် ModuleNotFoundError ဖြစ်သည်။
+floor rounds down, ceil rounds up. ⇒ floor က အောက်သို့၊ ceil က အပေါ်သို့ ပိုင်းသည်။
+That's the other way round. ⇒ ၎င်းသည် ပြောင်းပြန် ဖြစ်သည်။
+They round to whole numbers. ⇒ ၎င်းတို့က ကိန်းပြည့်သို့ ပိုင်းသည်။
+sqrt returns a float. ⇒ sqrt က float ကို return လုပ်သည်။
+sqrt always gives a float. ⇒ sqrt က အမြဲ float ပေးသည်။
+It's the square root. ⇒ ၎င်းသည် နှစ်ထပ်ကိန်းရင်း ဖြစ်သည်။
+The middle value of 1, 5, 9. ⇒ 1၊ 5၊ 9 ၏ အလယ်တန်ဖိုး။
+That's the smallest. ⇒ ၎င်းသည် အငယ်ဆုံး ဖြစ်သည်။
+That's the largest. ⇒ ၎င်းသည် အကြီးဆုံး ဖြစ်သည်။
+dir() lists the names a module really has. ⇒ dir() က module တွင် တကယ်ရှိသော အမည်များကို စာရင်းပြသည်။
+math has no square function. ⇒ math တွင် square function မရှိပါ။
+sqrt is in math. ⇒ sqrt သည် math ထဲတွင် ရှိသည်။
+After `import math`, which line works? ⇒ `import math` ပြီးနောက် မည်သည့်စာကြောင်း အလုပ်လုပ်သနည်း။
+Reach inside with a dot. ⇒ Dot ဖြင့် အတွင်းသို့ ဝင်ယူပါ။
+Only math was created, not pi. ⇒ pi မဟုတ်ဘဲ math ကိုသာ ဖန်တီးခဲ့သည်။
+math isn't a function. ⇒ math သည် function မဟုတ်ပါ။
+Where does Python look first for a module you import? ⇒ သင် import လုပ်သော module ကို Python က ဘယ်မှာ အရင်ရှာသနည်း။
+The folder of the program being run ⇒ Run နေသော program ၏ folder
+The internet ⇒ Internet
+Your Documents folder ⇒ သင့် Documents folder
+Only the standard library ⇒ Standard library တွင်သာ
+Then the standard library, then installed packages. ⇒ ထို့နောက် standard library၊ ပြီးမှ install လုပ်ထားသော package များ။
+Python never downloads on import. ⇒ Import လုပ်ရာတွင် Python က ဘယ်တော့မှ download မလုပ်ပါ။
+Not unless it's in sys.path. ⇒ sys.path ထဲ မပါလျှင် မရှာပါ။
+Your own folder comes first. ⇒ သင့်ကိုယ်ပိုင် folder အရင်လာသည်။
+The module is called math, not maths. ⇒ Module ၏ အမည်သည် maths မဟုတ်ဘဲ math ဖြစ်သည်။
+Complete the code so it prints `120`. ⇒ `120` ကို print စေရန် code ကို ဖြည့်ပါ။
+Match each line to what it lets you do. ⇒ စာကြောင်းတစ်ကြောင်းစီကို ၎င်းကြောင့် လုပ်နိုင်သည်နှင့် တွဲပါ။
+Use math.sqrt ⇒ math.sqrt ကို သုံးရန်
+Use sqrt ⇒ sqrt ကို သုံးရန်
+Use m.sqrt ⇒ m.sqrt ကို သုံးရန်
+List the names in math ⇒ math ထဲက အမည်များကို စာရင်းပြရန်
+Arrange the lines so the program prints `3.0`. ⇒ Program က `3.0` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Import first, then use it. ⇒ အရင် import လုပ်ပြီးမှ သုံးပါ။
+Import `ceil` from math and print how many 6-egg boxes are needed for 20 eggs. ⇒ math မှ `ceil` ကို import လုပ်ပြီး ကြက်ဥ 20 လုံးအတွက် 6 လုံးဝင်ဘူး ဘယ်နှဘူးလိုသည်ကို print ပါ။
+ceil rounds up. ⇒ ceil က အပေါ်သို့ ပိုင်းသည်။
+
+// == Lesson 2: Built-in modules
+Use math for rounding, roots and other calculations. ⇒ ပိုင်းခြင်း၊ ကိန်းရင်းနှင့် အခြားတွက်ချက်မှုများအတွက် math ကို သုံးရန်။
+Make random choices, and repeat them with a seed. ⇒ ကျပန်းရွေးချယ်မှုများ ပြုလုပ်ပြီး seed ဖြင့် ပြန်ထပ်စေရန်။
+Work with dates using datetime. ⇒ datetime ဖြင့် ရက်စွဲများနှင့် အလုပ်လုပ်ရန်။
+Find facts about Python itself with sys. ⇒ sys ဖြင့် Python ကိုယ်တိုင်၏ အချက်အလက်များကို ရှာရန်။
+Pick the right module for a job. ⇒ အလုပ်နှင့် ကိုက်ညီသော module ကို ရွေးရန်။
+Python comes with "batteries included": hundreds of modules installed with it, ready to import. You don't need to download anything.\n\nThis lesson tours four you'll use constantly: **math**, **random**, **datetime** and **sys**. ⇒ Python သည် "ဘက်ထရီ အသင့်ပါ" ဖြစ်သည် - ၎င်းနှင့်အတူ install ဖြစ်ပြီး import လုပ်ရန် အသင့်ရှိသော module ရာပေါင်းများစွာ ပါသည်။ ဘာမှ download လုပ်ရန် မလိုပါ။\n\nဤသင်ခန်းစာတွင် သင်အမြဲသုံးရမည့် လေးခုကို လေ့လာမည် - **math**၊ **random**၊ **datetime** နှင့် **sys**။
+A **built-in** (standard) module ships with Python itself:\n\n```\nimport math, random, datetime, sys\n```\n\nEach one groups tools for one kind of job: calculations, chance, dates and the Python system. ⇒ **Built-in** (standard) module သည် Python နှင့်အတူ ပါလာသည် -\n\n```\nimport math, random, datetime, sys\n```\n\nတစ်ခုစီက အလုပ်တစ်မျိုးအတွက် ကိရိယာများကို စုထားသည် - တွက်ချက်မှု၊ ကံတရား၊ ရက်စွဲနှင့် Python system။
+- **Tested**: used by millions of programs.\n- **Always there**: anyone with Python has them.\n- **Fast**: many are written in C under the hood. ⇒ - **စမ်းသပ်ပြီး** - program သန်းပေါင်းများစွာက သုံးထားသည်။\n- **အမြဲရှိသည်** - Python ရှိသူတိုင်းတွင် ရှိသည်။\n- **မြန်သည်** - အများအပြားကို အတွင်းပိုင်းတွင် C ဖြင့် ရေးထားသည်။
+1. `math`: `floor`, `ceil`, `sqrt`, `pi`, `factorial`, `gcd`, `isqrt`.\n2. `random`: `randint`, `choice`, `shuffle`, `sample`; `random.seed(n)` makes the "random" sequence repeat exactly.\n3. `datetime`: `date(2026, 3, 14)`, `timedelta(days=7)`, subtracting dates, `strftime` for formatting.\n4. `sys`: `sys.version_info`, `sys.path`, `sys.argv`. ⇒ 1. `math` - `floor`, `ceil`, `sqrt`, `pi`, `factorial`, `gcd`, `isqrt`။\n2. `random` - `randint`, `choice`, `shuffle`, `sample`၊ `random.seed(n)` က "ကျပန်း" အစဉ်ကို အတိအကျ ပြန်ထပ်စေသည်။\n3. `datetime` - `date(2026, 3, 14)`, `timedelta(days=7)`, ရက်စွဲများ နုတ်ခြင်း၊ ပုံစံချရန် `strftime`။\n4. `sys` - `sys.version_info`, `sys.path`, `sys.argv`။
+Random numbers. ⇒ ကျပန်းဂဏန်းများ။
+Dates and gaps between dates. ⇒ ရက်စွဲများနှင့် ရက်စွဲကြား ကွာဟချက်များ။
+Fix the starting point, so results repeat. ⇒ ရလဒ်များ ပြန်ထပ်စေရန် အစမှတ်ကို သတ်မှတ်သည်။
+A dice roll: always 6 with this seed. ⇒ အန်စာတုံး ပစ်ခြင်း - ဤ seed ဖြင့် အမြဲ 6 ဖြစ်သည်။
+30 days later: 2026-04-13. ⇒ နောက် ရက် 30 - 2026-04-13။
+```\nrandom.randint(1, 6)          # 1 to 6, both included\nrandom.choice(["a", "b"])     # one item\nrandom.shuffle(cards)         # mixes the list in place\nrandom.sample(range(1, 50), 6)  # 6 different items\nrandom.seed(42)               # same "random" results every run\n```\n\nSeeds make programs testable: games use no seed, tests use one. ⇒ ```\nrandom.randint(1, 6)          # 1 to 6, both included\nrandom.choice(["a", "b"])     # one item\nrandom.shuffle(cards)         # mixes the list in place\nrandom.sample(range(1, 50), 6)  # 6 different items\nrandom.seed(42)               # same "random" results every run\n```\n\nSeed များက program များကို စမ်းသပ်နိုင်စေသည် - ဂိမ်းများက seed မသုံးပါ၊ test များက သုံးသည်။
+Choosing a module ⇒ Module ရွေးခြင်း
+| Job | Module |\n|---|---|\n| calculations | math, statistics |\n| chance, games | random |\n| dates and times | datetime |\n| files and folders | os, pathlib, shutil |\n| data formats | csv, json |\n\nSearch "python standard library" plus your task before writing it yourself. ⇒ | အလုပ် | Module |\n|---|---|\n| တွက်ချက်မှု | math, statistics |\n| ကံတရား၊ ဂိမ်း | random |\n| ရက်စွဲနှင့် အချိန် | datetime |\n| file နှင့် folder | os, pathlib, shutil |\n| data ပုံစံ | csv, json |\n\nကိုယ်တိုင် မရေးမီ "python standard library" နှင့် သင့်အလုပ်ကို ရှာကြည့်ပါ။
+A math toolkit ⇒ math ကိရိယာစု
+Round down, round up, 5!, greatest common divisor. ⇒ အောက်ပိုင်း၊ အပေါ်ပိုင်း၊ 5!၊ အကြီးဆုံး ဘုံဆခွဲကိန်း။
+Repeatable dice ⇒ ပြန်ထပ်နိုင်သော အန်စာတုံး
+Load random. ⇒ random ကို ယူသည်။
+Fix the seed. ⇒ Seed ကို သတ်မှတ်သည်။
+Five rolls: the same five every run. ⇒ ငါးကြိမ်ပစ် - run တိုင်း တူညီသော ငါးခု။
+Choices and shuffles ⇒ ရွေးခြင်းနှင့် ရောမွှေခြင်း
+A seed for the choice. ⇒ ရွေးခြင်းအတွက် seed။
+Pick one item. ⇒ Item တစ်ခု ရွေးသည်။
+A seed for the shuffle. ⇒ ရောမွှေခြင်းအတွက် seed။
+A list to mix. ⇒ ရောမွှေမည့် list။
+shuffle changes the list itself. ⇒ shuffle က list ကိုယ်တိုင်ကို ပြောင်းသည်။
+The new order. ⇒ အစဉ်အသစ်။
+Dates ⇒ ရက်စွဲများ
+Load the date tools. ⇒ ရက်စွဲ ကိရိယာများကို ယူသည်။
+A date. ⇒ ရက်စွဲတစ်ခု။
+Format it in words. ⇒ စာလုံးဖြင့် ပုံစံချသည်။
+Subtracting dates gives a gap; .days is its length. ⇒ ရက်စွဲများ နုတ်လျှင် ကွာဟချက် ရသည်၊ .days သည် ၎င်း၏ အရှည် ဖြစ်သည်။
+Adding a gap gives a new date. ⇒ ကွာဟချက် ပေါင်းလျှင် ရက်စွဲအသစ် ရသည်။
+Facts about Python ⇒ Python အကြောင်း အချက်အလက်များ
+Load sys. ⇒ sys ကို ယူသည်။
+The main Python version. ⇒ Python ၏ အဓိက version။
+Is it at least 3.8? ⇒ အနည်းဆုံး 3.8 ဟုတ်သလား။
+argv is a list of words. ⇒ argv သည် စကားလုံးများ၏ list ဖြစ်သည်။
+random for dice, cards, enemies and loot. ⇒ အန်စာတုံး၊ ဖဲချပ်၊ ရန်သူနှင့် ဆုပစ္စည်းများအတွက် random။
+Planners ⇒ အစီအစဉ်ဆွဲ app များ
+datetime for due dates, countdowns and ages. ⇒ နောက်ဆုံးရက်၊ ရက်ချန်ရေတွက်ခြင်းနှင့် အသက်များအတွက် datetime။
+Calculators ⇒ ဂဏန်းတွက်စက်များ
+math for geometry, finance and science. ⇒ ဂျီသြမေတြီ၊ ဘဏ္ဍာရေးနှင့် သိပ္ပံအတွက် math။
+sys for checking the Python version and reading command-line words. ⇒ Python version စစ်ရန်နှင့် command line မှ စကားလုံးများ ဖတ်ရန် sys။
+random tools ⇒ random ကိရိယာများ
+Which one to use. ⇒ မည်သည်ကို သုံးမလဲ။
+a whole number from a to b ⇒ a မှ b အထိ ကိန်းပြည့်တစ်ခု
+a dice roll ⇒ အန်စာတုံး ပစ်ခြင်း
+one item ⇒ item တစ်ခု
+a random player ⇒ ကျပန်း ကစားသမား
+nothing; mixes the list ⇒ ဘာမှမပေး၊ list ကို ရောမွှေသည်
+shuffling cards ⇒ ဖဲချပ် ရောမွှေခြင်း
+k different items ⇒ မတူသော item k ခု
+lottery numbers ⇒ ထီဂဏန်းများ
+Seeding after drawing ⇒ ပစ်ပြီးမှ seed ထည့်ခြင်း
+The seed only affects what comes after it. ⇒ Seed သည် ၎င်း၏ နောက်မှလာသည်များကိုသာ သက်ရောက်သည်။
+Saving shuffle's result ⇒ shuffle ၏ ရလဒ်ကို သိမ်းခြင်း
+shuffle changes the list and returns None. ⇒ shuffle က list ကို ပြောင်းပြီး None ကို return လုပ်သည်။
+Month and day swapped ⇒ လနှင့် ရက် လဲနေခြင်း
+date takes year, month, day. ⇒ date က နှစ်၊ လ၊ ရက် ကို ယူသည်။
+Expecting randint to exclude the end ⇒ randint က အဆုံးကို မထည့်ဟု ထင်ခြင်း
+randint includes both ends. ⇒ randint က အစွန်းနှစ်ဖက်လုံး ပါသည်။
+Seed random in tests and examples, not in real games. ⇒ Test နှင့် ဥပမာများတွင် random ကို seed လုပ်ပါ၊ တကယ့်ဂိမ်းများတွင် မလုပ်ပါနှင့်။
+Use date objects, not strings, for date maths. ⇒ ရက်စွဲတွက်ချက်ရန် string မဟုတ်ဘဲ date object များကို သုံးပါ။
+Format dates with strftime at the end. ⇒ အဆုံးတွင် ရက်စွဲများကို strftime ဖြင့် ပုံစံချပါ။
+Check the standard library before writing your own tool. ⇒ ကိုယ်ပိုင်ကိရိယာ မရေးမီ standard library ကို စစ်ပါ။
+Import only the modules you use. ⇒ သင်သုံးသော module များကိုသာ import လုပ်ပါ။
+math: rounding, roots, factorials and constants. ⇒ math - ပိုင်းခြင်း၊ ကိန်းရင်း၊ factorial နှင့် ကိန်းသေများ။
+random: randint, choice, shuffle, sample and seed. ⇒ random - randint၊ choice၊ shuffle၊ sample နှင့် seed။
+datetime: date, timedelta, subtraction and strftime. ⇒ datetime - date၊ timedelta၊ နုတ်ခြင်းနှင့် strftime။
+sys: version information, the import path and argv. ⇒ sys - version အချက်အလက်၊ import path နှင့် argv။
+The standard library has a module for most everyday jobs. ⇒ Standard library တွင် နေ့စဉ်အလုပ်အများစုအတွက် module ရှိသည်။
+Seed 42 always starts 6, 1. ⇒ Seed 42 သည် အမြဲ 6၊ 1 ဖြင့် စသည်။
+The order is fixed by the seed. ⇒ အစဉ်ကို seed က သတ်မှတ်ထားသည်။
+The second roll is 1. ⇒ ဒုတိယအကြိမ် ပစ်ရာတွင် 1 ဖြစ်သည်။
+The gap between the 1st and the 10th is 9 days. ⇒ 1 ရက်နှင့် 10 ရက်ကြား ကွာဟချက်သည် 9 ရက် ဖြစ်သည်။
+Count the gap, not the days. ⇒ ရက်များကို မဟုတ်ဘဲ ကွာဟချက်ကို ရေတွက်ပါ။
+It's the whole gap. ⇒ ၎င်းသည် ကွာဟချက် တစ်ခုလုံး ဖြစ်သည်။
+isqrt gives the whole-number root; gcd the greatest common divisor. ⇒ isqrt က ကိန်းပြည့် ကိန်းရင်းကို၊ gcd က အကြီးဆုံး ဘုံဆခွဲကိန်းကို ပေးသည်။
+isqrt returns an int. ⇒ isqrt က int ကို return လုပ်သည်။
+4 divides both 8 and 12. ⇒ 4 သည် 8 နှင့် 12 နှစ်ခုလုံးကို စားပြတ်သည်။
+A shuffled list ⇒ ရောမွှေထားသော list
+The result isn't the list. ⇒ ရလဒ်သည် list မဟုတ်ပါ။
+Look at the list itself, not the result. ⇒ ရလဒ်ကို မဟုတ်ဘဲ list ကိုယ်တိုင်ကို ကြည့်ပါ။
+Which makes a program's random numbers the same every run? ⇒ မည်သည်က program ၏ ကျပန်းဂဏန်းများကို run တိုင်း တူစေသနည်း။
+A seed fixes the sequence. ⇒ Seed က အစဉ်ကို သတ်မှတ်ပေးသည်။
+That mixes a list. ⇒ ၎င်းက list ကို ရောမွှေသည်။
+There's no such function. ⇒ ထိုသို့သော function မရှိပါ။
+An alias changes nothing. ⇒ Alias က ဘာမှ မပြောင်းပါ။
+Which module would you use to find what day of the week 1 January 2030 is? ⇒ 2030 ဇန်နဝါရီ 1 ရက်သည် ဘာနေ့ဖြစ်သည်ကို ရှာရန် မည်သည့် module ကို သုံးမလဲ။
+Dates live in datetime. ⇒ ရက်စွဲများသည် datetime ထဲတွင် ရှိသည်။
+math is for calculations. ⇒ math သည် တွက်ချက်မှုများအတွက် ဖြစ်သည်။
+random is for chance. ⇒ random သည် ကံတရားအတွက် ဖြစ်သည်။
+sys is about Python itself. ⇒ sys သည် Python ကိုယ်တိုင်အကြောင်း ဖြစ်သည်။
+date takes year, month, day: there's no month 30. ⇒ date က နှစ်၊ လ၊ ရက် ကို ယူသည် - 30 လပိုင်း မရှိပါ။
+Complete the code so it prints `2026-01-08`. ⇒ `2026-01-08` ကို print စေရန် code ကို ဖြည့်ပါ။
+timedelta(days=7) is a 7-day gap. ⇒ timedelta(days=7) သည် 7 ရက် ကွာဟချက် ဖြစ်သည်။
+Match each module to a job. ⇒ Module တစ်ခုစီကို အလုပ်နှင့် တွဲပါ။
+Square roots and rounding ⇒ နှစ်ထပ်ကိန်းရင်းနှင့် ပိုင်းခြင်း
+Dice rolls and shuffles ⇒ အန်စာတုံး ပစ်ခြင်းနှင့် ရောမွှေခြင်း
+Countdowns and due dates ⇒ ရက်ချန်ရေတွက်ခြင်းနှင့် နောက်ဆုံးရက်များ
+The Python version ⇒ Python version
+Arrange the lines so the program prints `True`. ⇒ Program က `True` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Import, read the version, compare. ⇒ Import လုပ်၊ version ကို ဖတ်၊ နှိုင်းယှဉ်ပါ။
+Seed random with 42 and print a list of three dice rolls (randint 1 to 6). ⇒ random ကို 42 ဖြင့် seed လုပ်ပြီး အန်စာတုံးသုံးကြိမ် ပစ်ထားသော list (randint 1 မှ 6) ကို print ပါ။
+Seed first, then roll. ⇒ အရင် seed လုပ်ပြီးမှ ပစ်ပါ။
+
+// == Lesson 3: Custom modules
+Turn a file of functions into a module. ⇒ Function များပါသော file ကို module အဖြစ် ပြောင်းရန်။
+Import your own module from another program. ⇒ ကိုယ်ပိုင် module ကို အခြား program မှ import လုပ်ရန်။
+Know what runs when a module is imported. ⇒ Module ကို import လုပ်ချိန်တွင် ဘာ run သည်ကို သိရန်။
+Use `if __name__ == "__main__":` for code that should only run directly. ⇒ တိုက်ရိုက် run ချိန်တွင်သာ run သင့်သော code အတွက် `if __name__ == "__main__":` ကို သုံးရန်။
+Name and organise modules sensibly. ⇒ Module များကို သင့်တော်စွာ အမည်ပေးပြီး စနစ်တကျ ထားရန်။
+Once a program grows past a few hundred lines, one file gets hard to work with. The fix is simple: move related functions into their own file, and **import** it, exactly like `math`.\n\nEvery `.py` file you write is already a module. You just haven't imported one yet. ⇒ Program သည် စာကြောင်းရာဂဏန်း ကျော်လာလျှင် file တစ်ခုတည်းဖြင့် အလုပ်လုပ်ရ ခက်လာသည်။ ဖြေရှင်းနည်းသည် ရိုးရှင်းသည် - ဆက်စပ်သော function များကို ကိုယ်ပိုင် file ထဲ ရွှေ့ပြီး `math` ကဲ့သို့ပင် **import** လုပ်ပါ။\n\nသင်ရေးသော `.py` file တိုင်းသည် module ဖြစ်ပြီးသား ဖြစ်သည်။ တစ်ခုကို import မလုပ်ဖူးသေးရုံသာ ဖြစ်သည်။
+A **custom module** is any `.py` file of your own. If `greetings.py` contains\n\n```\ndef hello(name):\n    return f"Hello, {name}!"\n```\n\nthen another program in the same folder can write `import greetings` and call `greetings.hello("Ana")`. ⇒ **ကိုယ်ပိုင် module** ဆိုသည်မှာ သင့်ကိုယ်ပိုင် `.py` file မှန်သမျှ ဖြစ်သည်။ `greetings.py` တွင် ဤသို့ ပါလျှင် -\n\n```\ndef hello(name):\n    return f"Hello, {name}!"\n```\n\nထို folder ထဲက အခြား program သည် `import greetings` ဟု ရေးပြီး `greetings.hello("Ana")` ကို ခေါ်နိုင်သည်။
+- **Reuse**: write a function once, use it in many programs.\n- **Clarity**: each file has one job, so it's easier to find things.\n- **Teamwork**: people can work on different modules at the same time. ⇒ - **ပြန်သုံးခြင်း** - function ကို တစ်ကြိမ်ရေးပြီး program များစွာတွင် သုံးပါ။\n- **ရှင်းလင်းမှု** - file တစ်ခုစီတွင် အလုပ်တစ်ခုသာ ရှိသဖြင့် ရှာရ ပိုလွယ်သည်။\n- **အဖွဲ့လိုက်အလုပ်** - လူများသည် module ကွဲများတွင် တစ်ပြိုင်နက် အလုပ်လုပ်နိုင်သည်။
+1. Save functions, constants and classes in a file such as `greetings.py`.\n2. Put your main program in the same folder.\n3. `import greetings` runs `greetings.py` **once** and makes its names available.\n4. Code at the top level of the module (not inside a function) runs on that first import.\n5. Wrap demo or test code in `if __name__ == "__main__":` so it only runs when the file is run directly. ⇒ 1. Function၊ constant နှင့် class များကို `greetings.py` ကဲ့သို့ file ထဲ သိမ်းပါ။\n2. သင့် program အဓိကကို ထို folder ထဲတွင်ပင် ထားပါ။\n3. `import greetings` က `greetings.py` ကို **တစ်ကြိမ်** run ပြီး ၎င်း၏ အမည်များကို သုံးနိုင်စေသည်။\n4. Module ၏ အပေါ်ဆုံးအဆင့်က code (function အတွင်း မဟုတ်) သည် ထိုပထမ import တွင် run သည်။\n5. Demo သို့မဟုတ် စမ်းသပ် code ကို file တိုက်ရိုက် run ချိန်တွင်သာ run စေရန် `if __name__ == "__main__":` ထဲ ထည့်ပါ။
+The module file. ⇒ Module file။
+A function to share. ⇒ မျှသုံးမည့် function။
+It returns a greeting. ⇒ ၎င်းက နှုတ်ဆက်စာကို return လုပ်သည်။
+True only when greetings.py itself is run... ⇒ greetings.py ကိုယ်တိုင်ကို run မှသာ True ဖြစ်သည်...
+...so this demo doesn't run on import. ⇒ ...ထို့ကြောင့် import လုပ်လျှင် ဤ demo မ run ပါ။
+The program that uses it. ⇒ ၎င်းကို သုံးသော program။
+Import by file name, without .py. ⇒ .py မပါဘဲ file အမည်ဖြင့် import လုပ်သည်။
+Making a module ⇒ Module ပြုလုပ်ခြင်း
+Any `.py` file is a module. Its **name** is the file name without `.py`: `greetings.py` is the module `greetings`.\n\nPut functions, constants (`LANG = "English"`) and, later, classes in it. Start it with a docstring saying what it's for. ⇒ `.py` file တိုင်းသည် module ဖြစ်သည်။ ၎င်း၏ **အမည်** သည် `.py` မပါသော file အမည် ဖြစ်သည် - `greetings.py` သည် module `greetings` ဖြစ်သည်။\n\n၎င်းထဲတွင် function၊ constant (`LANG = "English"`) နှင့် နောက်ပိုင်းတွင် class များ ထည့်ပါ။ ဘာအတွက်ဖြစ်သည်ကို ပြောသော docstring ဖြင့် စပါ။
+Importing your own module ⇒ ကိုယ်ပိုင် module ကို import လုပ်ခြင်း
+```\nimport greetings\nfrom greetings import hello\nimport greetings as g\n```\n\nAll three forms from lesson 1 work. Python finds the file because the program's own folder is the first place on `sys.path`. ⇒ ```\nimport greetings\nfrom greetings import hello\nimport greetings as g\n```\n\nသင်ခန်းစာ 1 က ပုံစံသုံးမျိုးလုံး အလုပ်လုပ်သည်။ Program ၏ ကိုယ်ပိုင် folder သည် `sys.path` ၏ ပထမနေရာ ဖြစ်သဖြင့် Python က file ကို တွေ့သည်။
+What runs on import ⇒ Import လုပ်လျှင် ဘာ run သလဲ
+Importing runs the module's top-level code **once**: definitions, constants and any `print` calls. A second `import` of the same module reuses it and runs nothing.\n\nSo keep modules quiet: definitions only, no printing or input at the top level. ⇒ Import လုပ်ခြင်းက module ၏ အပေါ်ဆုံးအဆင့် code ကို **တစ်ကြိမ်** run သည် - သတ်မှတ်ချက်များ၊ constant များနှင့် `print` call များ။ ထို module ကို ဒုတိယအကြိမ် `import` လုပ်လျှင် ရှိပြီးသားကို ပြန်သုံးပြီး ဘာမှ မ run ပါ။\n\nထို့ကြောင့် module များကို တိတ်ဆိတ်စွာ ထားပါ - သတ်မှတ်ချက်များသာ၊ အပေါ်ဆုံးအဆင့်တွင် print သို့မဟုတ် input မထည့်ပါနှင့်။
+Every module has a `__name__`. When you **run** a file, its `__name__` is `"__main__"`; when it's **imported**, it's the module's name.\n\n```\nif __name__ == "__main__":\n    print(hello("test"))   # only when run directly\n```\n\nThis lets one file be both a reusable module and a runnable program. ⇒ Module တိုင်းတွင် `__name__` ရှိသည်။ File ကို **run** လျှင် ၎င်း၏ `__name__` သည် `"__main__"` ဖြစ်ပြီး **import** လုပ်လျှင် module ၏ အမည် ဖြစ်သည်။\n\n```\nif __name__ == "__main__":\n    print(hello("test"))   # only when run directly\n```\n\nဤနည်းဖြင့် file တစ်ခုသည် ပြန်သုံးနိုင်သော module လည်းဖြစ်၊ run နိုင်သော program လည်းဖြစ်နိုင်သည်။
+Naming and organising ⇒ အမည်ပေးခြင်းနှင့် စီစဉ်ခြင်း
+- Lower-case names with underscores: `shop_tools.py`.\n- **Never** name a file after a module you use: a `random.py` of your own hides the real `random`.\n- Group by job: `prices.py`, `basket.py`, `receipts.py`.\n- Names starting with `_` (like `_check`) are private helpers by convention. ⇒ - Underscore ပါသော စာလုံးသေး အမည်များ - `shop_tools.py`။\n- သင်သုံးသော module ၏ အမည်ကို file အား **ဘယ်တော့မှ** မပေးပါနှင့် - သင့်ကိုယ်ပိုင် `random.py` က `random` အစစ်ကို ဖုံးကွယ်သည်။\n- အလုပ်အလိုက် စုပါ - `prices.py`, `basket.py`, `receipts.py`။\n- `_` ဖြင့် စသော အမည်များ (`_check` ကဲ့သို့) သည် အစဉ်အလာအရ private helper များ ဖြစ်သည်။
+Your first module ⇒ သင့် ပထမဆုံး module
+Setup only: create the module file. ⇒ Setup သာ - module file ကို ဖန်တီးသည်။
+Tools for the setup. ⇒ Setup အတွက် ကိရိယာများ။
+Open greetings.py... ⇒ greetings.py ကို ဖွင့်သည်...
+...and write one function into it. ⇒ ...ပြီးနောက် function တစ်ခုကို ၎င်းထဲ ရေးသည်။
+Let Python find modules in this folder. ⇒ Python အား ဤ folder ထဲက module များကို ရှာတွေ့စေသည်။
+Import it by name. ⇒ အမည်ဖြင့် import လုပ်သည်။
+Call its function. ⇒ ၎င်း၏ function ကို ခေါ်သည်။
+Importing names from it ⇒ ၎င်းမှ အမည်များကို import လုပ်ခြင်း
+Setup only. ⇒ Setup သာ။
+Open geometry.py... ⇒ geometry.py ကို ဖွင့်သည်...
+...with a function and a constant. ⇒ ...function တစ်ခုနှင့် constant တစ်ခုဖြင့်။
+Let Python find it. ⇒ Python အား ၎င်းကို ရှာတွေ့စေသည်။
+Import two names. ⇒ အမည်နှစ်ခုကို import လုပ်သည်။
+Use them directly. ⇒ တိုက်ရိုက် သုံးသည်။
+Code runs once on import ⇒ Import လုပ်လျှင် code တစ်ကြိမ် run သည်
+Open noisy.py... ⇒ noisy.py ကို ဖွင့်သည်...
+...a module that prints at the top level. ⇒ ...အပေါ်ဆုံးအဆင့်တွင် print သော module။
+The first import runs the file. ⇒ ပထမ import က file ကို run သည်။
+The second reuses it: no second message. ⇒ ဒုတိယက ပြန်သုံးသည် - message ဒုတိယအကြိမ် မပေါ်ပါ။
+__name__ in a module ⇒ Module ထဲက __name__
+Open shapes.py... ⇒ shapes.py ကို ဖွင့်သည်...
+...a function plus a guarded demo. ⇒ ...function တစ်ခုနှင့် ကာထားသော demo။
+Importing: the demo doesn't run. ⇒ Import လုပ်ခြင်း - demo မ run ပါ။
+Inside the import, __name__ was "shapes". ⇒ Import အတွင်းတွင် __name__ သည် "shapes" ဖြစ်ခဲ့သည်။
+The program being run is "__main__". ⇒ Run နေသော program သည် "__main__" ဖြစ်သည်။
+A private helper ⇒ Private helper တစ်ခု
+Open units.py... ⇒ units.py ကို ဖွင့်သည်...
+...a helper starting with _ and a public function. ⇒ ..._ ဖြင့် စသော helper နှင့် public function တစ်ခု။
+Import the module. ⇒ Module ကို import လုပ်သည်။
+Use the public function. ⇒ Public function ကို သုံးသည်။
+The public names: _round2 is left out. ⇒ Public အမည်များ - _round2 မပါပါ။
+Shared helpers ⇒ မျှသုံးသော helper များ
+A validation.py used by every form in an app. ⇒ App ထဲက form တိုင်းက သုံးသော validation.py။
+Separate modules for the board, the players and the scores. ⇒ ကစားခုံ၊ ကစားသမားများနှင့် အမှတ်များအတွက် သီးခြား module များ။
+loading.py, cleaning.py and charts.py. ⇒ loading.py၊ cleaning.py နှင့် charts.py။
+Tests import the module they test. ⇒ Test များက ၎င်းတို့စမ်းသပ်သော module ကို import လုပ်သည်။
+Running versus importing a file ⇒ File ကို run ခြင်းနှင့် import လုပ်ခြင်း
+The same greetings.py, used two ways. ⇒ greetings.py တစ်ခုတည်းကို နည်းနှစ်မျိုးဖြင့် သုံးခြင်း။
+Top-level code ⇒ အပေါ်ဆုံးအဆင့် code
+runs ⇒ run သည်
+runs once ⇒ တစ်ကြိမ် run သည်
+Code under the __main__ check ⇒ __main__ စစ်ဆေးချက်အောက်က code
+Naming your file like a real module ⇒ File ကို module အစစ်ကဲ့သို့ အမည်ပေးခြင်း
+Your file hides the standard module. ⇒ သင့် file က standard module ကို ဖုံးကွယ်သည်။
+Including .py in the import ⇒ Import တွင် .py ထည့်ခြင်း
+Import by module name, not file name. ⇒ File အမည်မဟုတ်ဘဲ module အမည်ဖြင့် import လုပ်ပါ။
+Demo code that runs on import ⇒ Import လုပ်လျှင် run သော demo code
+Guard demo code with the __main__ check. ⇒ Demo code ကို __main__ စစ်ဆေးချက်ဖြင့် ကာထားပါ။
+Module in a different folder ⇒ အခြား folder ထဲက module
+Python looks in the program's folder first. ⇒ Python က program ၏ folder ထဲတွင် အရင်ရှာသည်။
+One module, one job; give it a docstring. ⇒ Module တစ်ခု၊ အလုပ်တစ်ခု၊ docstring ထည့်ပါ။
+Keep modules quiet: definitions only at the top level. ⇒ Module များကို တိတ်ဆိတ်စွာ ထားပါ - အပေါ်ဆုံးအဆင့်တွင် သတ်မှတ်ချက်များသာ။
+Guard demos and quick tests with if __name__ == "__main__". ⇒ Demo နှင့် အမြန်စမ်းသပ်မှုများကို if __name__ == "__main__" ဖြင့် ကာထားပါ။
+Use lower_case names that don't clash with standard modules. ⇒ Standard module များနှင့် မတိုက်သော lower_case အမည်များကို သုံးပါ။
+Prefix private helpers with _. ⇒ Private helper များကို _ ဖြင့် စပါ။
+Every .py file is a module named after the file. ⇒ .py file တိုင်းသည် file အမည်ကို ယူထားသော module ဖြစ်သည်။
+Import your own modules like built-in ones. ⇒ ကိုယ်ပိုင် module များကို built-in များကဲ့သို့ import လုပ်ပါ။
+A module's top-level code runs once, on the first import. ⇒ Module ၏ အပေါ်ဆုံးအဆင့် code သည် ပထမ import တွင် တစ်ကြိမ် run သည်။
+__name__ is "__main__" only when the file is run directly. ⇒ File ကို တိုက်ရိုက် run မှသာ __name__ သည် "__main__" ဖြစ်သည်။
+Good names avoid clashes and show each module's job. ⇒ အမည်ကောင်းများက တိုက်ခြင်းကို ရှောင်ပြီး module တစ်ခုစီ၏ အလုပ်ကို ပြသည်။
+The module's function doubles 21. ⇒ Module ၏ function က 21 ကို နှစ်ဆ လုပ်သည်။
+The call is run, not printed as text. ⇒ Call ကို စာသားအဖြစ် print ခြင်းမဟုတ်ဘဲ run သည်။
+A module runs once, on the first import. ⇒ Module သည် ပထမ import တွင် တစ်ကြိမ် run သည်။
+The second import reuses the module. ⇒ ဒုတိယ import က module ကို ပြန်သုံးသည်။
+The first import runs its print. ⇒ ပထမ import က ၎င်း၏ print ကို run သည်။
+An imported module's __name__ is its own name. ⇒ Import လုပ်ထားသော module ၏ __name__ သည် ၎င်း၏ ကိုယ်ပိုင်အမည် ဖြစ်သည်။
+Only the program being run is __main__. ⇒ Run နေသော program သာ __main__ ဖြစ်သည်။
+The running program is __main__. ⇒ Run နေသော program သည် __main__ ဖြစ်သည်။
+The guarded demo doesn't run on import. ⇒ Import လုပ်လျှင် ကာထားသော demo မ run ပါ။
+The demo is guarded. ⇒ Demo ကို ကာထားသည်။
+sq(5) is printed. ⇒ sq(5) ကို print သည်။
+What is the module name of the file `shop_tools.py`? ⇒ `shop_tools.py` file ၏ module အမည်မှာ ဘာလဲ။
+The file name without .py. ⇒ .py မပါသော file အမည်။
+Leave out .py. ⇒ .py ကို ဖြုတ်ပါ။
+It's the whole name. ⇒ ၎င်းသည် အမည်အပြည့်အစုံ ဖြစ်သည်။
+You save your dice program as `random.py` and it does `import random`. What goes wrong? ⇒ သင့်အန်စာတုံး program ကို `random.py` အဖြစ် သိမ်းပြီး ၎င်းက `import random` လုပ်သည်။ ဘာမှားသွားသနည်း။
+It imports itself instead of the real random module ⇒ random module အစစ်အစား ၎င်းကိုယ်တိုင်ကို import လုပ်သည်
+Python renames the file ⇒ Python က file ကို အမည်ပြောင်းသည်
+It deletes the real module ⇒ Module အစစ်ကို ဖျက်သည်
+Your folder comes first on sys.path. ⇒ သင့် folder သည် sys.path တွင် အရင်လာသည်။
+The names clash. ⇒ အမည်များ တိုက်နေသည်။
+Python never renames files. ⇒ Python က file များကို ဘယ်တော့မှ အမည်မပြောင်းပါ။
+Nothing is deleted, only hidden. ⇒ ဘာမှ မဖျက်ပါ၊ ဖုံးကွယ်ရုံသာ ဖြစ်သည်။
+import q_mods only creates the name q_mods. ⇒ import q_mods က q_mods အမည်ကိုသာ ဖန်တီးသည်။
+Complete the module so its demo only runs when the file is run directly. ⇒ File ကို တိုက်ရိုက် run မှသာ demo run စေရန် module ကို ဖြည့်ပါ။
+A module file ⇒ Module file တစ်ခု
+Loads it once ⇒ ၎င်းကို တစ်ကြိမ် ယူသည်
+A function inside it ⇒ ၎င်းအတွင်းက function
+A private name by convention ⇒ အစဉ်အလာအရ private အမည်
+Arrange the lines so the program prints `3.0` after writing and importing its own module. ⇒ Program က ကိုယ်ပိုင် module ကို ရေးပြီး import လုပ်ကာ `3.0` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Write the module, let Python find it, import, use. ⇒ Module ကို ရေး၊ Python အား ရှာတွေ့စေ၊ import လုပ်၊ သုံးပါ။
+Write `q_wr.py` containing `def triple(n): return n * 3` (with open, as text), put this folder on `sys.path`, import it and print `triple(4)`. ⇒ `def triple(n): return n * 3` ပါသော `q_wr.py` ကို ရေးပါ (open ဖြင့်၊ စာသားအဖြစ်)၊ ဤ folder ကို `sys.path` ထဲ ထည့်ပါ၊ import လုပ်ပြီး `triple(4)` ကို print ပါ။
+Write the file before importing it. ⇒ Import မလုပ်မီ file ကို ရေးပါ။
+
+// == Lesson 4: Packages
+Explain what a package is: a folder of modules. ⇒ Package ဆိုသည်မှာ module များပါသော folder ဖြစ်ကြောင်း ရှင်းပြရန်။
+Know what `__init__.py` does. ⇒ `__init__.py` က ဘာလုပ်သည်ကို သိရန်။
+Import modules and names from packages with dotted paths. ⇒ Dot ပါသော path များဖြင့် package မှ module နှင့် အမည်များကို import လုပ်ရန်။
+Use relative imports inside a package. ⇒ Package အတွင်း relative import များကို သုံးရန်။
+Lay out a small project as a package. ⇒ Project အသေးတစ်ခုကို package အဖြစ် စီစဉ်ရန်။
+Modules organise functions into files. When you have many modules, you organise the **files** into folders. A folder of modules is a **package**.\n\nYou've met packages already without noticing: `os.path` is the `path` module inside the `os` package, and libraries like pandas are packages with hundreds of modules. ⇒ Module များက function များကို file များထဲ စီစဉ်ပေးသည်။ Module များစွာ ရှိလာလျှင် **file** များကို folder များထဲ စီစဉ်ရသည်။ Module များပါသော folder သည် **package** ဖြစ်သည်။\n\nသတိမထားမိဘဲ package များကို တွေ့ခဲ့ပြီးပြီ - `os.path` သည် `os` package အတွင်းက `path` module ဖြစ်ပြီး pandas ကဲ့သို့ library များသည် module ရာပေါင်းများစွာပါသော package များ ဖြစ်သည်။
+A **package** is a folder of modules, usually with an `__init__.py` file:\n\n```\nshop/\n    __init__.py\n    prices.py\n    basket.py\n```\n\nYou import its parts with dots: `import shop.prices` or `from shop.basket import total`. ⇒ **Package** သည် module များပါသော folder ဖြစ်ပြီး များသောအားဖြင့် `__init__.py` file ပါသည် -\n\n```\nshop/\n    __init__.py\n    prices.py\n    basket.py\n```\n\n၎င်း၏ အစိတ်အပိုင်းများကို dot ဖြင့် import လုပ်သည် - `import shop.prices` သို့မဟုတ် `from shop.basket import total`။
+- **Scale**: big programs stay navigable.\n- **Namespaces**: `shop.prices` and `school.prices` can't clash.\n- **Sharing**: packages are what pip installs (next lesson). ⇒ - **ကြီးထွားနိုင်မှု** - program ကြီးများတွင်လည်း ရှာဖွေရ လွယ်နေသည်။\n- **Namespace များ** - `shop.prices` နှင့် `school.prices` တို့ မတိုက်နိုင်ပါ။\n- **မျှဝေခြင်း** - pip က install လုပ်သည်မှာ package များ ဖြစ်သည် (နောက်သင်ခန်းစာ)။
+1. Make a folder, e.g. `shop`, next to your program.\n2. Add `__init__.py` (it can be empty). It runs when the package is first imported.\n3. Put modules in the folder: `shop/prices.py`.\n4. Import with dots: `from shop.prices import price_of`.\n5. Inside the package, modules import each other with relative imports: `from .prices import price_of`. ⇒ 1. သင့် program ဘေးတွင် folder တစ်ခု လုပ်ပါ၊ ဥပမာ `shop`။\n2. `__init__.py` ထည့်ပါ (ဗလာ ဖြစ်နိုင်သည်)။ Package ကို ပထမဆုံး import လုပ်ချိန်တွင် ၎င်း run သည်။\n3. Folder ထဲ module များ ထည့်ပါ - `shop/prices.py`။\n4. Dot ဖြင့် import လုပ်ပါ - `from shop.prices import price_of`။\n5. Package အတွင်းတွင် module များက အချင်းချင်း relative import ဖြင့် import လုပ်သည် - `from .prices import price_of`။
+The package's start-up file. ⇒ Package ၏ start-up file။
+Make price_of available as shop.price_of. ⇒ price_of ကို shop.price_of အဖြစ် သုံးနိုင်စေသည်။
+A module inside the package. ⇒ Package အတွင်းက module တစ်ခု။
+A function. ⇒ Function တစ်ခု။
+It looks up a price. ⇒ ၎င်းက ဈေးနှုန်းကို ရှာပေးသည်။
+The program using the package. ⇒ Package ကို သုံးသော program။
+A dotted import. ⇒ Dot ပါသော import။
+Import the package itself. ⇒ Package ကိုယ်တိုင်ကို import လုပ်သည်။
+What a package is ⇒ Package ဆိုသည်မှာ
+A folder that Python treats as a module containing other modules. Its name is the folder name; its modules are reached with dots: `shop.prices`, `shop.basket`.\n\nPackages can contain packages too: `zoo.animals.cats`. ⇒ Python က အခြား module များပါသော module အဖြစ် သတ်မှတ်သည့် folder ဖြစ်သည်။ ၎င်း၏ အမည်သည် folder အမည် ဖြစ်ပြီး ၎င်း၏ module များကို dot ဖြင့် ယူသုံးသည် - `shop.prices`, `shop.basket`။\n\nPackage များထဲတွင်လည်း package များ ပါနိုင်သည် - `zoo.animals.cats`။
+`__init__.py` marks the folder as a regular package and runs on the first import of the package. Use it for:\n\n- a docstring describing the package,\n- shortcuts: `from .prices import price_of` lets users write `shop.price_of`,\n- package-wide constants like `VERSION`.\n\nIt can be empty. ⇒ `__init__.py` က folder ကို ပုံမှန် package အဖြစ် သတ်မှတ်ပြီး package ကို ပထမဆုံး import လုပ်ချိန်တွင် run သည်။ ၎င်းကို အောက်ပါတို့အတွက် သုံးပါ -\n\n- package ကို ဖော်ပြသော docstring၊\n- ဖြတ်လမ်းများ - `from .prices import price_of` ကြောင့် သုံးသူများက `shop.price_of` ဟု ရေးနိုင်သည်၊\n- `VERSION` ကဲ့သို့ package တစ်ခုလုံးသုံး constant များ။\n\n၎င်းသည် ဗလာ ဖြစ်နိုင်သည်။
+Importing from packages ⇒ Package မှ import လုပ်ခြင်း
+Relative imports ⇒ Relative import များ
+Inside a package, a dot means "this package":\n\n```\n# shop/basket.py\nfrom .prices import price_of     # shop/prices.py\nfrom . import prices              # the same module\n```\n\nRelative imports only work **inside** packages. In your main program, use the full name. ⇒ Package အတွင်းတွင် dot သည် "ဤ package" ဟု ဆိုလိုသည် -\n\n```\n# shop/basket.py\nfrom .prices import price_of     # shop/prices.py\nfrom . import prices              # the same module\n```\n\nRelative import များသည် package **အတွင်း** တွင်သာ အလုပ်လုပ်သည်။ သင့် program အဓိကတွင် အမည်အပြည့်အစုံကို သုံးပါ။
+Organising a project ⇒ Project ကို စီစဉ်ခြင်း
+```\nmy_game/\n    main.py           # starts the program\n    game/\n        __init__.py\n        board.py\n        players.py\n        scores.py\n```\n\nKeep `main.py` short: it imports the package and starts things. ⇒ ```\nmy_game/\n    main.py           # starts the program\n    game/\n        __init__.py\n        board.py\n        players.py\n        scores.py\n```\n\n`main.py` ကို တိုတိုထားပါ - ၎င်းက package ကို import လုပ်ပြီး စတင်ပေးရုံသာ ဖြစ်သည်။
+A first package ⇒ ပထမဆုံး package
+Create __init__.py... ⇒ __init__.py ကို ဖန်တီးသည်...
+...empty is fine. ⇒ ...ဗလာ ဖြစ်လည်း ရသည်။
+Create a module inside it... ⇒ ၎င်းအတွင်း module တစ်ခု ဖန်တီးသည်...
+...with one function. ⇒ ...function တစ်ခုပါသည်။
+Let Python find the package. ⇒ Python အား package ကို ရှာတွေ့စေသည်။
+Import with a dot. ⇒ Dot ဖြင့် import လုပ်သည်။
+Three ways to import ⇒ Import လုပ်သည့် နည်းသုံးမျိုး
+The folder. ⇒ Folder။
+A module in it... ⇒ ၎င်းထဲက module တစ်ခု...
+...with a function. ⇒ ...function တစ်ခုပါသည်။
+The full path. ⇒ Path အပြည့်အစုံ။
+Just the module. ⇒ Module ကိုသာ။
+Just the function. ⇒ Function ကိုသာ။
+All three reach the same function. ⇒ သုံးမျိုးလုံးက function တစ်ခုတည်းသို့ ရောက်သည်။
+__init__.py runs first ⇒ __init__.py အရင် run သည်
+Open __init__.py... ⇒ __init__.py ကို ဖွင့်သည်...
+...a message and a shortcut using a relative import. ⇒ ...message တစ်ခုနှင့် relative import သုံးသော ဖြတ်လမ်းတစ်ခု။
+Open a module... ⇒ Module တစ်ခုကို ဖွင့်သည်...
+Importing the package runs __init__.py. ⇒ Package ကို import လုပ်လျှင် __init__.py run သည်။
+The shortcut works: pets.bark. ⇒ ဖြတ်လမ်း အလုပ်လုပ်သည် - pets.bark။
+Relative imports between modules ⇒ Module များကြား relative import
+Open a menu module... ⇒ menu module ကို ဖွင့်သည်...
+...with prices. ⇒ ...ဈေးနှုန်းများပါသည်။
+Open a till module... ⇒ till module ကို ဖွင့်သည်...
+...that imports the menu with a dot. ⇒ ...menu ကို dot ဖြင့် import လုပ်သည်။
+Import the till's function. ⇒ till ၏ function ကို import လုပ်သည်။
+It uses the menu behind the scenes. ⇒ ၎င်းက နောက်ကွယ်တွင် menu ကို သုံးသည်။
+Packages inside packages ⇒ Package အတွင်းက package များ
+A folder inside a folder. ⇒ Folder အတွင်းက folder။
+Open a module in the inner folder... ⇒ အတွင်း folder ထဲက module ကို ဖွင့်သည်...
+Two dots: package, subpackage, module. ⇒ Dot နှစ်ခု - package၊ subpackage၊ module။
+Its full dotted name, and the function. ⇒ Dot ပါသော ၎င်း၏ အမည်အပြည့်အစုံနှင့် function။
+pandas, requests and flask are packages of many modules. ⇒ pandas၊ requests နှင့် flask တို့သည် module များစွာပါသော package များ ဖြစ်သည်။
+A game package with board, players and scores modules. ⇒ board၊ players နှင့် scores module များပါသော ဂိမ်း package။
+Web projects split routes, models and templates into packages. ⇒ Web project များက route၊ model နှင့် template များကို package များအဖြစ် ခွဲသည်။
+Your own tools ⇒ သင့်ကိုယ်ပိုင် ကိရိယာများ
+Group the helpers you reuse into one package. ⇒ ပြန်သုံးသော helper များကို package တစ်ခုထဲ စုပါ။
+Module versus package ⇒ Module နှင့် package
+Both are imported the same way. ⇒ နှစ်ခုလုံးကို တူညီစွာ import လုပ်သည်။
+Is a ⇒ ဖြစ်သည်မှာ
+file (shop.py) ⇒ file (shop.py)
+folder (shop/) ⇒ folder (shop/)
+Contains ⇒ ပါဝင်သည်
+functions, constants, classes ⇒ function၊ constant၊ class များ
+modules and subpackages ⇒ module နှင့် subpackage များ
+Start-up code ⇒ Start-up code
+the whole file ⇒ file တစ်ခုလုံး
+A relative import in the main program ⇒ Program အဓိကတွင် relative import သုံးခြင်း
+Relative imports only work inside a package. ⇒ Relative import များသည် package အတွင်းတွင်သာ အလုပ်လုပ်သည်။
+Forgetting the package name ⇒ Package အမည်ကို မေ့ခြင်း
+Modules in a package are reached through the package. ⇒ Package ထဲက module များကို package မှတစ်ဆင့် ယူသုံးရသည်။
+Slashes instead of dots ⇒ Dot အစား slash သုံးခြင်း
+Imports use dots. ⇒ Import များက dot ကို သုံးသည်။
+Doing too much in __init__.py ⇒ __init__.py ထဲတွင် အလုပ်များလွန်းခြင်း
+Keep __init__.py light: docstring, shortcuts, constants. ⇒ __init__.py ကို ပေါ့ပေါ့ထားပါ - docstring၊ ဖြတ်လမ်း၊ constant။
+Give packages short, lower-case names. ⇒ Package များကို တိုပြီး စာလုံးသေးဖြင့် အမည်ပေးပါ။
+Keep __init__.py small. ⇒ __init__.py ကို သေးသေးထားပါ။
+Use relative imports between modules of the same package. ⇒ Package တစ်ခုတည်းက module များကြားတွင် relative import သုံးပါ။
+Use full dotted names in your main program. ⇒ သင့် program အဓိကတွင် dot ပါသော အမည်အပြည့်အစုံကို သုံးပါ။
+Keep main.py tiny: import, then start. ⇒ main.py ကို အလွန်တိုအောင် ထားပါ - import လုပ်ပြီး စတင်ပါ။
+A package is a folder of modules. ⇒ Package သည် module များပါသော folder ဖြစ်သည်။
+__init__.py runs on the first import of the package. ⇒ Package ကို ပထမဆုံး import လုပ်ချိန်တွင် __init__.py run သည်။
+Dotted imports reach modules inside packages. ⇒ Dot ပါသော import များက package အတွင်းက module များသို့ ရောက်သည်။
+from .module import name is a relative import inside a package. ⇒ from .module import name သည် package အတွင်းသုံးသော relative import ဖြစ်သည်။
+Packages can hold packages. ⇒ Package များထဲတွင် package များ ပါနိုင်သည်။
+from qp import m gives the module m. ⇒ from qp import m က module m ကို ပေးသည်။
+X is doubled. ⇒ X ကို နှစ်ဆ လုပ်သည်။
+X is a number, not text. ⇒ X သည် စာသားမဟုတ်ဘဲ ဂဏန်း ဖြစ်သည်။
+The package's __init__.py runs before its module. ⇒ Package ၏ __init__.py သည် ၎င်း၏ module ထက် အရင် run သည်။
+__init__.py runs too. ⇒ __init__.py လည်း run သည်။
+__init__.py runs first. ⇒ __init__.py အရင် run သည်။
+A module in a package has a dotted name. ⇒ Package ထဲက module တွင် dot ပါသော အမည် ရှိသည်။
+It includes the package. ⇒ ၎င်းတွင် package အမည် ပါသည်။
+It's imported, not run. ⇒ ၎င်းကို run ခြင်းမဟုတ်ဘဲ import လုပ်ထားသည်။
+calc imports data with a relative import. ⇒ calc က data ကို relative import ဖြင့် ယူသည်။
+total adds them. ⇒ total က ၎င်းတို့ကို ပေါင်းသည်။
+Relative imports work inside a package. ⇒ Relative import များသည် package အတွင်းတွင် အလုပ်လုပ်သည်။
+What is a package? ⇒ Package ဆိုသည်မှာ ဘာလဲ။
+A folder of modules ⇒ Module များပါသော folder
+A single .py file ⇒ .py file တစ်ခုတည်း
+A zip file of Python ⇒ Python ပါသော zip file
+A function inside a module ⇒ Module အတွင်းက function
+Modules go in files; packages are folders of them. ⇒ Module များသည် file များ ဖြစ်ပြီး package များသည် ၎င်းတို့ပါသော folder များ ဖြစ်သည်။
+Not in this course. ⇒ ဤသင်တန်းတွင် မဟုတ်ပါ။
+Functions live in modules. ⇒ Function များသည် module များထဲတွင် ရှိသည်။
+Inside `shop/basket.py`, how do you import `price_of` from `shop/prices.py`? ⇒ `shop/basket.py` အတွင်းတွင် `shop/prices.py` မှ `price_of` ကို ဘယ်လို import လုပ်မလဲ။
+A dot means this package. ⇒ Dot သည် ဤ package ကို ဆိုလိုသည်။
+prices alone isn't on the path. ⇒ prices တစ်ခုတည်းသည် path ပေါ်တွင် မရှိပါ။
+Imports don't use slashes. ⇒ Import များက slash မသုံးပါ။
+Use dots, not slashes. ⇒ Slash မဟုတ်ဘဲ dot ကို သုံးပါ။
+tools lives inside the qp5 package. ⇒ tools သည် qp5 package အတွင်းတွင် ရှိသည်။
+Complete the import so the program prints `purr`. ⇒ Program က `purr` ကို print စေရန် import ကို ဖြည့်ပါ။
+Runs when the package is imported ⇒ Package ကို import လုပ်ချိန်တွင် run သည်
+A module inside a package ⇒ Package အတွင်းက module
+A relative import ⇒ Relative import
+Starts the program ⇒ Program ကို စတင်သည်
+Arrange the lines so the program prints `8`. ⇒ Program က `8` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Folder, module, path, import, use. ⇒ Folder၊ module၊ path၊ import၊ သုံးခြင်း။
+Make a package folder `qw` with an empty `__init__.py` and a module `qw/hi.py` holding `def hi(): return "hi"`. Put this folder on sys.path, then print `hi()` imported with `from qw.hi import hi`. ⇒ ဗလာ `__init__.py` နှင့် `def hi(): return "hi"` ပါသော module `qw/hi.py` ပါသည့် package folder `qw` ကို လုပ်ပါ။ ဤ folder ကို sys.path ထဲ ထည့်ပြီး `from qw.hi import hi` ဖြင့် import လုပ်ထားသော `hi()` ကို print ပါ။
+Folder, files, path, then import. ⇒ Folder၊ file များ၊ path၊ ပြီးမှ import။
+
+// == Lesson 5: pip
+pip ⇒ pip
+Explain what PyPI and pip are. ⇒ PyPI နှင့် pip ဆိုသည်မှာ ဘာလဲကို ရှင်းပြရန်။
+Install, upgrade and remove packages with pip commands. ⇒ pip command များဖြင့် package များကို install၊ upgrade လုပ်ပြီး ဖယ်ရှားရန်။
+Read and compare version numbers. ⇒ Version နံပါတ်များကို ဖတ်ပြီး နှိုင်းယှဉ်ရန်။
+Record a project's packages in requirements.txt. ⇒ Project ၏ package များကို requirements.txt ထဲ မှတ်တမ်းတင်ရန်။
+Check from Python whether a package is installed. ⇒ Package ကို install လုပ်ထားခြင်း ရှိမရှိ Python မှ စစ်ရန်။
+The standard library is big, but the wider Python world is far bigger: over half a million packages for web apps, games, data science, AI and more.\n\nThey live on **PyPI**, the Python Package Index, and **pip** is the tool that downloads and installs them. ⇒ Standard library သည် ကြီးသော်လည်း ပြင်ပက Python ကမ္ဘာသည် များစွာ ပိုကြီးသည် - web app၊ ဂိမ်း၊ data science၊ AI နှင့် အခြားအရာများအတွက် package ငါးသိန်းကျော် ရှိသည်။\n\n၎င်းတို့သည် **PyPI** (Python Package Index) တွင် ရှိပြီး **pip** သည် ၎င်းတို့ကို download လုပ်ကာ install လုပ်ပေးသော ကိရိယာ ဖြစ်သည်။
+**pip** is Python's package installer. You run it in a terminal (not inside a Python program):\n\n```\npython -m pip install requests\n```\n\nIt downloads the package from **PyPI**, installs it, and installs anything it depends on. Then `import requests` works. ⇒ **pip** သည် Python ၏ package installer ဖြစ်သည်။ ၎င်းကို terminal တွင် run ရသည် (Python program အတွင်း မဟုတ်ပါ) -\n\n```\npython -m pip install requests\n```\n\n၎င်းက package ကို **PyPI** မှ download လုပ်၊ install လုပ်ပြီး ထို package မှီခိုသော အရာများကိုပါ install လုပ်သည်။ ထို့နောက် `import requests` အလုပ်လုပ်သည်။
+- **Power**: use expert-built tools instead of writing everything yourself.\n- **Repeatable**: a `requirements.txt` lets anyone install the same packages.\n- **Up to date**: upgrade a package with one command. ⇒ - **စွမ်းအား** - အားလုံးကို ကိုယ်တိုင်မရေးဘဲ ကျွမ်းကျင်သူများ လုပ်ထားသော ကိရိယာများကို သုံးပါ။\n- **ပြန်လုပ်နိုင်သည်** - `requirements.txt` ကြောင့် မည်သူမဆို တူညီသော package များကို install လုပ်နိုင်သည်။\n- **နောက်ဆုံးပေါ်** - command တစ်ခုဖြင့် package ကို upgrade လုပ်နိုင်သည်။
+1. `python -m pip install NAME` installs the newest version.\n2. `python -m pip install NAME==1.2.3` installs an exact version.\n3. `python -m pip install --upgrade NAME` upgrades; `python -m pip uninstall NAME` removes.\n4. `python -m pip list` shows what's installed; `python -m pip freeze > requirements.txt` saves exact versions.\n5. `python -m pip install -r requirements.txt` installs everything in the file.\n\nWriting `python -m pip` (rather than plain `pip`) makes sure pip installs into the Python you actually run. ⇒ 1. `python -m pip install NAME` က နောက်ဆုံး version ကို install လုပ်သည်။\n2. `python -m pip install NAME==1.2.3` က version အတိအကျကို install လုပ်သည်။\n3. `python -m pip install --upgrade NAME` က upgrade လုပ်ပြီး `python -m pip uninstall NAME` က ဖယ်ရှားသည်။\n4. `python -m pip list` က install လုပ်ထားသည်များကို ပြပြီး `python -m pip freeze > requirements.txt` က version အတိအကျများကို သိမ်းသည်။\n5. `python -m pip install -r requirements.txt` က file ထဲက အားလုံးကို install လုပ်သည်။\n\n(`pip` သက်သက်အစား) `python -m pip` ဟု ရေးခြင်းက သင်တကယ် run နေသော Python ထဲသို့ pip က install လုပ်ကြောင်း သေချာစေသည်။
+pip commands go in a terminal... ⇒ pip command များကို terminal တွင် ရေးသည်...
+...this installs an exact version... ⇒ ...ဤသည်က version အတိအကျကို install လုပ်သည်...
+...this saves what's installed. ⇒ ...ဤသည်က install လုပ်ထားသည်များကို သိမ်းသည်။
+From Python you can check what's installed. ⇒ Install လုပ်ထားသည်များကို Python မှ စစ်နိုင်သည်။
+True: json is available. ⇒ True - json ရှိသည်။
+PyPI and pip ⇒ PyPI နှင့် pip
+- **PyPI** (pypi.org) is the public library of Python packages.\n- **pip** downloads from it and installs into your Python.\n- A package's **install name** and **import name** can differ: `pip install beautifulsoup4`, then `import bs4`. ⇒ - **PyPI** (pypi.org) သည် Python package များ၏ အများသုံး library ဖြစ်သည်။\n- **pip** က ၎င်းမှ download လုပ်ပြီး သင့် Python ထဲ install လုပ်သည်။\n- Package ၏ **install အမည်** နှင့် **import အမည်** ကွဲနိုင်သည် - `pip install beautifulsoup4` ပြီးနောက် `import bs4`။
+Installing packages ⇒ Package များကို install လုပ်ခြင်း
+```\npython -m pip install rich\npython -m pip install --upgrade rich\npython -m pip uninstall rich\npython -m pip show rich        # version, summary, dependencies\n```\n\nOnly install packages you trust: anyone can publish to PyPI, so check the name carefully. ⇒ ```\npython -m pip install rich\npython -m pip install --upgrade rich\npython -m pip uninstall rich\npython -m pip show rich        # version, summary, dependencies\n```\n\nယုံကြည်ရသော package များကိုသာ install လုပ်ပါ - PyPI တွင် မည်သူမဆို တင်နိုင်သဖြင့် အမည်ကို ဂရုတစိုက် စစ်ပါ။
+Versions look like `MAJOR.MINOR.PATCH`, e.g. `2.31.0`:\n\n- **patch**: bug fixes\n- **minor**: new features, nothing broken\n- **major**: changes that can break your code\n\nCompare versions as numbers, not text: `"1.10.0" < "1.9.0"` is True as text but wrong as versions. Split on dots and compare tuples of ints. ⇒ Version များသည် `MAJOR.MINOR.PATCH` ပုံစံ ဖြစ်သည်၊ ဥပမာ `2.31.0` -\n\n- **patch** - bug ပြင်ဆင်မှုများ\n- **minor** - feature အသစ်များ၊ ဘာမှ မပျက်ပါ\n- **major** - သင့် code ကို ပျက်စေနိုင်သော ပြောင်းလဲမှုများ\n\nVersion များကို စာသားမဟုတ်ဘဲ ဂဏန်းအဖြစ် နှိုင်းယှဉ်ပါ - `"1.10.0" < "1.9.0"` သည် စာသားအဖြစ် True ဖြစ်သော်လည်း version အဖြစ် မှားသည်။ Dot များတွင် ခွဲပြီး int tuple များကို နှိုင်းယှဉ်ပါ။
+Versions ⇒ Version များ
+```\n# requirements.txt\nrequests==2.31.0     # exactly this version\nflask>=3.0           # this version or newer\nrich                 # any version\n```\n\nCommit it with your code. Others run `python -m pip install -r requirements.txt` to get the same packages. ⇒ ```\n# requirements.txt\nrequests==2.31.0     # exactly this version\nflask>=3.0           # this version or newer\nrich                 # any version\n```\n\n၎င်းကို သင့် code နှင့်အတူ commit လုပ်ပါ။ တူညီသော package များ ရရန် အခြားသူများက `python -m pip install -r requirements.txt` ကို run သည်။
+Checking what's installed ⇒ Install လုပ်ထားသည်များကို စစ်ခြင်း
+Is it installed? ⇒ Install လုပ်ထားသလား။
+find_spec looks for a module without importing it. ⇒ find_spec က module ကို import မလုပ်ဘဲ ရှာသည်။
+Two names to check. ⇒ စစ်မည့် အမည်နှစ်ခု။
+None means Python can't find it. ⇒ None သည် Python ရှာမတွေ့ဟု ဆိုလိုသည်။
+Report each one. ⇒ တစ်ခုစီကို ဖော်ပြသည်။
+Reading a pinned requirement ⇒ Version သတ်မှတ်ထားသော requirement ကို ဖတ်ခြင်း
+A line from requirements.txt. ⇒ requirements.txt မှ စာကြောင်းတစ်ကြောင်း။
+Split at ==. ⇒ == တွင် ခွဲသည်။
+The package and its exact version. ⇒ Package နှင့် ၎င်း၏ version အတိအကျ။
+Comparing versions properly ⇒ Version များကို မှန်ကန်စွာ နှိုင်းယှဉ်ခြင်း
+Two versions: 1.10 is newer. ⇒ Version နှစ်ခု - 1.10 က ပိုသစ်သည်။
+As text, "1" < "9", so this is wrong. ⇒ စာသားအဖြစ် "1" < "9" ဖြစ်သဖြင့် ဤသည် မှားသည်။
+As tuples of numbers, (1, 10, 0) > (1, 9, 0): right. ⇒ ဂဏန်း tuple အဖြစ် (1, 10, 0) > (1, 9, 0) - မှန်သည်။
+Setup: a small requirements file... ⇒ Setup - requirements file အသေးတစ်ခု...
+...with a comment and a blank line. ⇒ ...comment နှင့် စာကြောင်းဗလာ ပါသည်။
+Read it. ⇒ ၎င်းကို ဖတ်သည်။
+...without spaces and newlines. ⇒ ...space နှင့် newline မပါဘဲ။
+Skip blanks and comments... ⇒ ဗလာနှင့် comment များကို ကျော်သည်...
+...and show the requirements. ⇒ ...ပြီးနောက် requirement များကို ပြသည်။
+Building pip commands ⇒ pip command များ တည်ဆောက်ခြင်း
+Packages a project needs. ⇒ Project လိုအပ်သော package များ။
+One command installs them all. ⇒ Command တစ်ခုက အားလုံးကို install လုပ်သည်။
+Or install from the file. ⇒ သို့မဟုတ် file မှ install လုပ်သည်။
+Web apps ⇒ Web app များ
+flask and django are installed with pip. ⇒ flask နှင့် django ကို pip ဖြင့် install လုပ်သည်။
+pandas, numpy and matplotlib come from PyPI. ⇒ pandas၊ numpy နှင့် matplotlib တို့သည် PyPI မှ လာသည်။
+pygame for graphics and sound. ⇒ ပုံရိပ်နှင့် အသံအတွက် pygame။
+Sharing projects ⇒ Project များ မျှဝေခြင်း
+requirements.txt tells others what to install. ⇒ requirements.txt က ဘာ install လုပ်ရမည်ကို အခြားသူများအား ပြောပြသည်။
+Requirement styles ⇒ Requirement ပုံစံများ
+How strict to be. ⇒ ဘယ်လောက် တင်းကျပ်မလဲ။
+Means ⇒ အဓိပ္ပာယ်
+any version ⇒ မည်သည့် version မဆို
+quick experiments ⇒ အမြန် စမ်းသပ်မှုများ
+3.0 or newer ⇒ 3.0 သို့မဟုတ် ပိုသစ်သော version
+libraries that should allow upgrades ⇒ upgrade ခွင့်ပြုသင့်သော library များ
+exactly this ⇒ ဤ version အတိအကျ
+apps that must behave the same everywhere ⇒ နေရာတိုင်းတွင် တူညီစွာ အလုပ်လုပ်ရမည့် app များ
+Running pip inside Python ⇒ Python အတွင်း pip ကို run ခြင်း
+pip is a terminal command. ⇒ pip သည် terminal command ဖြစ်သည်။
+Turn versions into tuples of ints. ⇒ Version များကို int tuple အဖြစ် ပြောင်းပါ။
+A misspelt package name ⇒ စာလုံးပေါင်းမှားသော package အမည်
+Check names carefully: typo-squatting is real. ⇒ အမည်များကို ဂရုတစိုက် စစ်ပါ - စာလုံးပေါင်းမှားကို အသုံးချသော typo-squatting တကယ် ရှိသည်။
+Forgetting to record packages ⇒ Package များကို မှတ်တမ်းတင်ရန် မေ့ခြင်း
+Keep requirements.txt with your code. ⇒ requirements.txt ကို သင့် code နှင့်အတူ ထားပါ။
+Use python -m pip so pip matches your Python. ⇒ pip နှင့် သင့် Python ကိုက်ညီစေရန် python -m pip ကို သုံးပါ။
+Pin exact versions for apps you ship. ⇒ ဖြန့်ချိသော app များအတွက် version အတိအကျ သတ်မှတ်ပါ။
+Install only packages you trust, spelt correctly. ⇒ ယုံကြည်ရသော package များကိုသာ စာလုံးပေါင်းမှန်စွာ install လုပ်ပါ။
+Install into a virtual environment (next lesson). ⇒ Virtual environment ထဲ install လုပ်ပါ (နောက်သင်ခန်းစာ)။
+PyPI hosts packages; pip installs them. ⇒ PyPI က package များကို သိမ်းထားပြီး pip က install လုပ်ပေးသည်။
+pip install, --upgrade, uninstall, list, show and freeze. ⇒ pip install၊ --upgrade၊ uninstall၊ list၊ show နှင့် freeze။
+Versions are MAJOR.MINOR.PATCH; compare them as numbers. ⇒ Version များသည် MAJOR.MINOR.PATCH ဖြစ်သည်၊ ဂဏန်းအဖြစ် နှိုင်းယှဉ်ပါ။
+requirements.txt records what a project needs. ⇒ requirements.txt က project လိုအပ်သည်များကို မှတ်တမ်းတင်သည်။
+importlib.util.find_spec checks whether something is installed. ⇒ importlib.util.find_spec က တစ်ခုခု install လုပ်ထားခြင်း ရှိမရှိ စစ်သည်။
+Text is compared character by character: "1" < "9". ⇒ စာသားကို စာလုံးတစ်လုံးချင်း နှိုင်းယှဉ်သည် - "1" < "9"။
+That's true for versions, not for text. ⇒ ၎င်းသည် version များအတွက် မှန်သော်လည်း စာသားအတွက် မမှန်ပါ။
+Strings can be compared. ⇒ String များကို နှိုင်းယှဉ်နိုင်သည်။
+A tuple of ints. ⇒ int များ၏ tuple။
+int() converts each part. ⇒ int() က အပိုင်းတစ်ခုစီကို ပြောင်းသည်။
+tuple() makes a tuple. ⇒ tuple() က tuple ကို ဖန်တီးသည်။
+find_spec returns None when nothing is found. ⇒ ဘာမှ မတွေ့လျှင် find_spec က None ကို return လုပ်သည်။
+It returns None, not False. ⇒ ၎င်းက False မဟုတ်ဘဲ None ကို return လုပ်သည်။
+find_spec doesn't raise. ⇒ find_spec က error မဖြစ်စေပါ။
+Split at the operator. ⇒ Operator တွင် ခွဲပါ။
+The line contains >=. ⇒ စာကြောင်းတွင် >= ပါသည်။
+split returns a list. ⇒ split က list ကို return လုပ်သည်။
+Where do you type `python -m pip install rich`? ⇒ `python -m pip install rich` ကို ဘယ်မှာ ရိုက်ရမလဲ။
+In a terminal ⇒ Terminal တွင်
+Inside a Python program ⇒ Python program အတွင်း
+In requirements.txt ⇒ requirements.txt တွင်
+On pypi.org ⇒ pypi.org တွင်
+pip is a command-line tool. ⇒ pip သည် command-line ကိရိယာ ဖြစ်သည်။
+It's not Python code. ⇒ ၎င်းသည် Python code မဟုတ်ပါ။
+That file only lists names. ⇒ ထို file သည် အမည်များကိုသာ စာရင်းပြုသည်။
+The website is where packages live. ⇒ Website သည် package များ ရှိသောနေရာ ဖြစ်သည်။
+Which line installs everything a project lists? ⇒ မည်သည့်စာကြောင်းက project စာရင်းပြုထားသော အားလုံးကို install လုပ်သနည်း။
+-r reads the file. ⇒ -r က file ကို ဖတ်သည်။
+Without -r pip looks for a package called requirements.txt. ⇒ -r မပါလျှင် pip က requirements.txt ဟု အမည်ရသော package ကို ရှာသည်။
+freeze lists what's installed. ⇒ freeze က install လုပ်ထားသည်များကို စာရင်းပြသည်။
+That's not how files are read. ⇒ File များကို ထိုသို့ မဖတ်ပါ။
+An unpinned line has no ==, so there's only one part to unpack. ⇒ Version မသတ်မှတ်ထားသော စာကြောင်းတွင် == မပါသဖြင့် unpack လုပ်ရန် အပိုင်းတစ်ခုသာ ရှိသည်။
+Complete the code so it prints `True` for an installed module. ⇒ Install လုပ်ထားသော module အတွက် `True` ကို print စေရန် code ကို ဖြည့်ပါ။
+Adds a package ⇒ Package ကို ထည့်သည်
+Removes a package ⇒ Package ကို ဖယ်ရှားသည်
+Lists exact installed versions ⇒ Install လုပ်ထားသော version အတိအကျများကို စာရင်းပြသည်
+Installs from a list ⇒ စာရင်းမှ install လုပ်သည်
+Arrange the lines so the program prints `newer`. ⇒ Program က `newer` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Convert both, then compare. ⇒ နှစ်ခုလုံးကို ပြောင်းပြီးမှ နှိုင်းယှဉ်ပါ။
+Print the install command for the packages `rich` and `pandas` (in that order), joined with spaces after `python -m pip install`. ⇒ Package `rich` နှင့် `pandas` (ထိုအစဉ်အတိုင်း) အတွက် install command ကို `python -m pip install` နောက်တွင် space ဖြင့် ဆက်ပြီး print ပါ။
+
+// == Lesson 6: Virtual environments
+Explain why each project should have its own environment. ⇒ Project တစ်ခုစီတွင် ကိုယ်ပိုင် environment ဘာကြောင့် ရှိသင့်သည်ကို ရှင်းပြရန်။
+Create a virtual environment with `python -m venv`. ⇒ `python -m venv` ဖြင့် virtual environment ကို ဖန်တီးရန်။
+Activate and deactivate it on Windows, macOS and Linux. ⇒ Windows၊ macOS နှင့် Linux တွင် ၎င်းကို activate နှင့် deactivate လုပ်ရန်။
+Tell from Python whether a virtual environment is active. ⇒ Virtual environment ဖွင့်ထားခြင်း ရှိမရှိ Python မှ သိရန်။
+Share a project with requirements.txt instead of the environment folder. ⇒ Environment folder အစား requirements.txt ဖြင့် project ကို မျှဝေရန်။
+Project A needs `flask` version 2; project B needs version 3. If both install into the same Python, one of them breaks.\n\nA **virtual environment** gives each project its own private set of packages, so they never get in each other's way. ⇒ Project A က `flask` version 2 လိုပြီး project B က version 3 လိုသည်။ နှစ်ခုလုံးက Python တစ်ခုတည်းထဲ install လုပ်လျှင် တစ်ခု ပျက်မည်။\n\n**Virtual environment** က project တစ်ခုစီကို ကိုယ်ပိုင် package အစုံ ပေးသဖြင့် အချင်းချင်း ဘယ်တော့မှ မနှောင့်ယှက်ပါ။
+A **virtual environment** (venv) is a folder containing a link to Python plus its own place for installed packages:\n\n```\npython -m venv .venv\n```\n\nWhile it's **activated**, `python` and `pip` use that folder, so installs only affect this project. ⇒ **Virtual environment** (venv) သည် Python သို့ link နှင့် install လုပ်ထားသော package များအတွက် ကိုယ်ပိုင်နေရာ ပါသည့် folder ဖြစ်သည် -\n\n```\npython -m venv .venv\n```\n\n၎င်းကို **activate** လုပ်ထားချိန်တွင် `python` နှင့် `pip` က ထို folder ကို သုံးသဖြင့် install လုပ်မှုများက ဤ project ကိုသာ သက်ရောက်သည်။
+- **No clashes**: different projects can need different versions.\n- **Clean**: your main Python stays tidy.\n- **Reproducible**: `pip freeze` lists exactly this project's packages. ⇒ - **မတိုက်ပါ** - project ကွဲများက version ကွဲများကို လိုနိုင်သည်။\n- **သန့်ရှင်းသည်** - သင့် Python အဓိက ရှင်းလင်းနေသည်။\n- **ပြန်လုပ်နိုင်သည်** - `pip freeze` က ဤ project ၏ package များကိုသာ အတိအကျ စာရင်းပြသည်။
+1. In the project folder: `python -m venv .venv` (`.venv` is the usual name).\n2. Activate it: `.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on macOS and Linux. The prompt shows `(.venv)`.\n3. Install packages with `python -m pip install ...`: they go into `.venv`.\n4. `python -m pip freeze > requirements.txt` records them.\n5. `deactivate` returns to the normal Python. Never put `.venv` in git: share requirements.txt instead. ⇒ 1. Project folder ထဲတွင် - `python -m venv .venv` (`.venv` သည် အသုံးများသော အမည် ဖြစ်သည်)။\n2. Activate လုပ်ပါ - Windows တွင် `.venv\Scripts\activate`၊ macOS နှင့် Linux တွင် `source .venv/bin/activate`။ Prompt တွင် `(.venv)` ပေါ်သည်။\n3. `python -m pip install ...` ဖြင့် package များကို install လုပ်ပါ - ၎င်းတို့ `.venv` ထဲ ရောက်သည်။\n4. `python -m pip freeze > requirements.txt` က ၎င်းတို့ကို မှတ်တမ်းတင်သည်။\n5. `deactivate` က ပုံမှန် Python သို့ ပြန်သွားသည်။ `.venv` ကို git ထဲ ဘယ်တော့မှ မထည့်ပါနှင့် - requirements.txt ကို မျှဝေပါ။
+Commands for a terminal... ⇒ Terminal အတွက် command များ...
+...create the environment... ⇒ ...environment ကို ဖန်တီးသည်...
+...switch it on... ⇒ ...၎င်းကို ဖွင့်သည်...
+...install the project's packages. ⇒ ...project ၏ package များကို install လုပ်သည်။
+From Python you can tell whether one is active. ⇒ ဖွင့်ထားခြင်း ရှိမရှိ Python မှ သိနိုင်သည်။
+False here: no venv is active. ⇒ ဤနေရာတွင် False - venv ဖွင့်မထားပါ။
+Why virtual environments ⇒ Virtual environment ဘာကြောင့် လိုသလဲ
+Without them, every project shares one set of packages. Upgrading for one project can silently break another. With one venv per project, each has exactly what it needs. ⇒ ၎င်းတို့မရှိလျှင် project တိုင်းက package အစုံတစ်ခုတည်းကို မျှသုံးသည်။ Project တစ်ခုအတွက် upgrade လုပ်ခြင်းက အခြားတစ်ခုကို တိတ်တဆိတ် ပျက်စေနိုင်သည်။ Project တစ်ခုလျှင် venv တစ်ခုဖြင့် တစ်ခုစီတွင် လိုအပ်သည်များသာ ရှိသည်။
+Creating a venv ⇒ venv ဖန်တီးခြင်း
+```\npython -m venv .venv\n```\n\nThis makes a `.venv` folder with `pyvenv.cfg` (settings), `bin/` or `Scripts/` (python, pip, activate) and `lib/` (installed packages). From Python: `import venv; venv.create(".venv", with_pip=True)`. ⇒ ```\npython -m venv .venv\n```\n\nဤသည်က `pyvenv.cfg` (setting များ)၊ `bin/` သို့မဟုတ် `Scripts/` (python, pip, activate) နှင့် `lib/` (install လုပ်ထားသော package များ) ပါသည့် `.venv` folder ကို ဖန်တီးသည်။ Python မှ - `import venv; venv.create(".venv", with_pip=True)`။
+Activating and deactivating ⇒ Activate နှင့် deactivate လုပ်ခြင်း
+| System | Activate |\n|---|---|\n| Windows (PowerShell / cmd) | `.venv\Scripts\activate` |\n| macOS / Linux | `source .venv/bin/activate` |\n\nType `deactivate` to leave. Editors like VS Code can pick the venv for you. ⇒ | စနစ် | Activate |\n|---|---|\n| Windows (PowerShell / cmd) | `.venv\Scripts\activate` |\n| macOS / Linux | `source .venv/bin/activate` |\n\nထွက်ရန် `deactivate` ဟု ရိုက်ပါ။ VS Code ကဲ့သို့ editor များက သင့်အတွက် venv ကို ရွေးပေးနိုင်သည်။
+Inside a venv ⇒ venv အတွင်း
+```\nimport sys\nsys.prefix        # the environment's folder when active\nsys.base_prefix   # the Python it was made from\n```\n\nThey differ only inside a venv, so `sys.prefix != sys.base_prefix` tells you whether one is active. ⇒ ```\nimport sys\nsys.prefix        # the environment's folder when active\nsys.base_prefix   # the Python it was made from\n```\n\n၎င်းတို့သည် venv အတွင်းတွင်သာ ကွဲပြားသဖြင့် `sys.prefix != sys.base_prefix` က venv ဖွင့်ထားခြင်း ရှိမရှိ ပြောပြသည်။
+Working with a team ⇒ အဖွဲ့နှင့် အလုပ်လုပ်ခြင်း
+```\n.gitignore:        .venv/\nrequirements.txt:  requests==2.31.0\n```\n\nA teammate clones the code, creates their own venv, and runs `python -m pip install -r requirements.txt`. The venv folder itself is never shared: it's specific to one computer. ⇒ ```\n.gitignore:        .venv/\nrequirements.txt:  requests==2.31.0\n```\n\nအဖွဲ့ဖော်က code ကို clone လုပ်၊ ကိုယ်ပိုင် venv ဖန်တီးပြီး `python -m pip install -r requirements.txt` ကို run သည်။ venv folder ကိုယ်တိုင်ကို ဘယ်တော့မှ မမျှဝေပါ - ၎င်းသည် ကွန်ပျူတာတစ်လုံးအတွက်သာ ဖြစ်သည်။
+Am I in a venv? ⇒ venv အတွင်း ရောက်နေသလား။
+sys knows where Python lives. ⇒ Python ဘယ်မှာရှိသည်ကို sys က သိသည်။
+Equal prefixes: the normal Python is running. ⇒ Prefix တူလျှင် ပုံမှန် Python run နေသည်။
+Making one from Python ⇒ Python မှ ဖန်တီးခြင်း
+File tools. ⇒ File ကိရိယာများ။
+The venv module does what python -m venv does. ⇒ venv module က python -m venv လုပ်သည်ကို လုပ်သည်။
+Create an environment (without pip, to be quick). ⇒ Environment ကို ဖန်တီးသည် (မြန်စေရန် pip မပါဘဲ)။
+Its settings file exists... ⇒ ၎င်း၏ setting file ရှိသည်...
+...open it... ⇒ ...ဖွင့်သည်...
+...it keeps packages separate from the main Python. ⇒ ...၎င်းက package များကို Python အဓိကနှင့် ခွဲထားသည်။
+Activation commands ⇒ Activate command များ
+One command per system. ⇒ စနစ်တစ်ခုလျှင် command တစ်ခု။
+Windows uses Scripts and backslashes. ⇒ Windows က Scripts နှင့် backslash ကို သုံးသည်။
+macOS... ⇒ macOS...
+...and Linux use bin and source. ⇒ ...နှင့် Linux က bin နှင့် source ကို သုံးသည်။
+The end of the dictionary. ⇒ Dictionary ၏ အဆုံး။
+Windows. ⇒ Windows။
+Linux. ⇒ Linux။
+Reading pyvenv.cfg ⇒ pyvenv.cfg ကို ဖတ်ခြင်း
+Setup: a sample settings file... ⇒ Setup - နမူနာ setting file...
+...like the one in every venv. ⇒ ...venv တိုင်းတွင် ပါသည်ကဲ့သို့။
+An empty dictionary. ⇒ Dictionary ဗလာ။
+Read the file. ⇒ File ကို ဖတ်သည်။
+...is key = value. ⇒ ...သည် key = value ဖြစ်သည်။
+The Python version and the isolation setting. ⇒ Python version နှင့် ခွဲထားမှု setting။
+A .gitignore for the venv ⇒ venv အတွက် .gitignore
+Tell git which folders to leave out... ⇒ ချန်ထားမည့် folder များကို git အား ပြောသည်...
+...the venv and Python's cache. ⇒ ...venv နှင့် Python ၏ cache။
+Read it back... ⇒ ၎င်းကို ပြန်ဖတ်သည်...
+...two lines. ⇒ ...စာကြောင်းနှစ်ကြောင်း။
+Every project ⇒ Project တိုင်း
+One .venv per project is the professional habit. ⇒ Project တစ်ခုလျှင် .venv တစ်ခုသည် ကျွမ်းကျင်သူများ၏ အလေ့အကျင့် ဖြစ်သည်။
+Teams ⇒ အဖွဲ့များ
+Same requirements.txt, separate venvs, same results. ⇒ requirements.txt တူ၊ venv သီးခြားစီ၊ ရလဒ် တူ။
+Trying packages ⇒ Package များ စမ်းသပ်ခြင်း
+Experiment in a throwaway venv, then delete the folder. ⇒ ယာယီ venv တွင် စမ်းသပ်ပြီး folder ကို ဖျက်ပါ။
+Old projects ⇒ Project ဟောင်းများ
+Keep an old project working with its old versions. ⇒ Project ဟောင်းကို ၎င်း၏ version ဟောင်းများဖြင့် ဆက်အလုပ်လုပ်စေပါ။
+Global Python versus a venv ⇒ Global Python နှင့် venv
+Where pip install puts things. ⇒ pip install က ဘယ်မှာ ထားသလဲ။
+Global Python ⇒ Global Python
+Virtual environment ⇒ Virtual environment
+Packages shared by ⇒ Package ကို မျှသုံးသူ
+every project ⇒ project တိုင်း
+one project ⇒ project တစ်ခု
+Version clashes ⇒ Version တိုက်ခြင်း
+likely ⇒ ဖြစ်နိုင်ခြေများသည်
+avoided ⇒ ရှောင်နိုင်သည်
+Delete to reset ⇒ ဖျက်ပြီး ပြန်စခြင်း
+delete the folder ⇒ folder ကို ဖျက်ပါ
+Installing before activating ⇒ Activate မလုပ်မီ install လုပ်ခြင်း
+Activate first. ⇒ အရင် activate လုပ်ပါ။
+Committing the venv folder ⇒ venv folder ကို commit လုပ်ခြင်း
+Share requirements.txt, not the environment. ⇒ Environment မဟုတ်ဘဲ requirements.txt ကို မျှဝေပါ။
+Windows path on macOS ⇒ macOS တွင် Windows path သုံးခြင်း
+Windows uses Scripts; macOS and Linux use bin. ⇒ Windows က Scripts ကို သုံးပြီး macOS နှင့် Linux က bin ကို သုံးသည်။
+Forgetting which Python is running ⇒ မည်သည့် Python run နေသည်ကို မေ့ခြင်း
+Check with sys.prefix or the editor's interpreter picker. ⇒ sys.prefix သို့မဟုတ် editor ၏ interpreter ရွေးသည့်နေရာဖြင့် စစ်ပါ။
+Create a .venv in every project folder. ⇒ Project folder တိုင်းတွင် .venv ကို ဖန်တီးပါ။
+Activate before installing. ⇒ Install မလုပ်မီ activate လုပ်ပါ။
+Keep .venv out of git; commit requirements.txt. ⇒ .venv ကို git ထဲ မထည့်ပါနှင့်၊ requirements.txt ကို commit လုပ်ပါ။
+Use python -m pip so you install into the active Python. ⇒ ဖွင့်ထားသော Python ထဲ install လုပ်ရန် python -m pip ကို သုံးပါ။
+If an environment breaks, delete it and recreate it. ⇒ Environment ပျက်လျှင် ဖျက်ပြီး ပြန်ဖန်တီးပါ။
+A venv gives a project its own packages. ⇒ venv က project ကို ကိုယ်ပိုင် package များ ပေးသည်။
+python -m venv .venv creates one. ⇒ python -m venv .venv က တစ်ခု ဖန်တီးသည်။
+Activate with Scripts\activate (Windows) or source bin/activate. ⇒ Scripts\activate (Windows) သို့မဟုတ် source bin/activate ဖြင့် activate လုပ်ပါ။
+sys.prefix != sys.base_prefix inside a venv. ⇒ venv အတွင်းတွင် sys.prefix != sys.base_prefix ဖြစ်သည်။
+Share requirements.txt, never the venv folder. ⇒ requirements.txt ကို မျှဝေပါ၊ venv folder ကို ဘယ်တော့မှ မမျှဝေပါနှင့်။
+No virtual environment is active here, so they're equal. ⇒ ဤနေရာတွင် virtual environment ဖွင့်မထားသဖြင့် တူညီသည်။
+They differ only inside a venv. ⇒ ၎င်းတို့သည် venv အတွင်းတွင်သာ ကွဲပြားသည်။
+== gives True or False. ⇒ == က True သို့မဟုတ် False ပေးသည်။
+Everything except Windows uses bin. ⇒ Windows မှလွဲ၍ အားလုံးက bin ကို သုံးသည်။
+That's for Windows. ⇒ ၎င်းသည် Windows အတွက် ဖြစ်သည်။
+The function always returns a command. ⇒ Function က အမြဲ command တစ်ခု return လုပ်သည်။
+The value part is the text false. ⇒ Value အပိုင်းသည် စာသား false ဖြစ်သည်။
+The text matches. ⇒ စာသား ကိုက်ညီသည်။
+== gives a bool. ⇒ == က bool ပေးသည်။
+The venv is ignored; requirements.txt is shared. ⇒ venv ကို လျစ်လျူရှုပြီး requirements.txt ကို မျှဝေသည်။
+requirements.txt must be committed. ⇒ requirements.txt ကို commit လုပ်ရမည်။
+.venv/ is in the list. ⇒ .venv/ သည် list ထဲတွင် ပါသည်။
+Which command creates a virtual environment called .venv? ⇒ မည်သည့် command က .venv ဟု အမည်ရသော virtual environment ကို ဖန်တီးသနည်း။
+The venv module makes it. ⇒ venv module က ၎င်းကို ဖန်တီးသည်။
+venv is built in. ⇒ venv သည် Python တွင် ပါပြီးသား ဖြစ်သည်။
+That would run a file. ⇒ ၎င်းက file တစ်ခုကို run မည်။
+That's not a command. ⇒ ၎င်းသည် command မဟုတ်ပါ။
+Why use a virtual environment? ⇒ Virtual environment ကို ဘာကြောင့် သုံးသနည်း။
+So each project has its own packages and versions ⇒ Project တစ်ခုစီတွင် ကိုယ်ပိုင် package နှင့် version များ ရှိစေရန်
+To make Python run faster ⇒ Python ကို ပိုမြန်စေရန်
+To get internet access ⇒ Internet ချိတ်နိုင်ရန်
+Because pip doesn't work without one ⇒ ၎င်းမရှိလျှင် pip အလုပ်မလုပ်သောကြောင့်
+Isolation avoids clashes. ⇒ သီးခြားထားခြင်းက တိုက်ခြင်းကို ရှောင်စေသည်။
+pip works either way, but installs globally. ⇒ pip က နှစ်မျိုးလုံးတွင် အလုပ်လုပ်သော်လည်း global တွင် install လုပ်သည်။
+"broken line" has no " = " to split at. ⇒ "broken line" တွင် ခွဲရန် " = " မပါပါ။
+Complete the function so it says whether a venv is active. ⇒ venv ဖွင့်ထားခြင်း ရှိမရှိ ပြောစေရန် function ကို ဖြည့်ပါ။
+Compare prefix with base_prefix. ⇒ prefix ကို base_prefix နှင့် နှိုင်းယှဉ်ပါ။
+Activate on macOS/Linux ⇒ macOS/Linux တွင် activate လုပ်သည်
+Activate on Windows ⇒ Windows တွင် activate လုပ်သည်
+Leave ⇒ ထွက်သည်
+Arrange the steps a teammate follows, as printed lines, so the program prints them in order. ⇒ အဖွဲ့ဖော် လိုက်လုပ်ရမည့် အဆင့်များကို print စာကြောင်းများအဖြစ် program က အစဉ်အတိုင်း print စေရန် စီပါ။
+Create, activate, install. ⇒ ဖန်တီး၊ activate လုပ်၊ install လုပ်။
+Write `python_path(env, system)` returning `ENV\\Scripts\\python.exe` on `windows` and `ENV/bin/python` otherwise, then print it for `.venv` on `linux`. ⇒ `windows` တွင် `ENV\\Scripts\\python.exe` ကိုလည်းကောင်း၊ အခြားတွင် `ENV/bin/python` ကိုလည်းကောင်း return လုပ်သော `python_path(env, system)` ကို ရေးပြီး `linux` ပေါ်က `.venv` အတွက် print ပါ။
+Windows uses Scripts and .exe. ⇒ Windows က Scripts နှင့် .exe ကို သုံးသည်။
+
+// == Lesson 7: Standard library
+Count and group things with `collections`. ⇒ `collections` ဖြင့် ရေတွက်ပြီး အုပ်စုဖွဲ့ရန်။
+Combine and repeat sequences with `itertools`. ⇒ `itertools` ဖြင့် sequence များကို ပေါင်းစပ်ပြီး ထပ်ခါသုံးရန်။
+Summarise numbers with `statistics`. ⇒ `statistics` ဖြင့် ဂဏန်းများကို အနှစ်ချုပ်ရန်။
+Work with paths and copy files using `pathlib` and `shutil`. ⇒ `pathlib` နှင့် `shutil` ဖြင့် path များနှင့် အလုပ်လုပ်ပြီး file များကို ကူးရန်။
+Format text with `string` and `textwrap`. ⇒ `string` နှင့် `textwrap` ဖြင့် စာသားကို ပုံစံချရန်။
+Python comes with "batteries included": over 200 modules that are installed with every copy of Python, no pip needed. Together they're the **standard library**.\n\nYou've already used `math`, `random`, `datetime`, `sys`, `os`, `csv` and `json`. This lesson tours five more that save you writing code you'd otherwise write again and again. ⇒ Python သည် "ဘက်ထရီ အသင့်ပါ" ဖြစ်သည် - Python တိုင်းနှင့်အတူ install ဖြစ်သော module 200 ကျော် ပါပြီး pip မလိုပါ။ ၎င်းတို့ အားလုံးသည် **standard library** ဖြစ်သည်။\n\n`math`, `random`, `datetime`, `sys`, `os`, `csv` နှင့် `json` ကို သုံးခဲ့ပြီးပြီ။ ဤသင်ခန်းစာတွင် ထပ်ခါထပ်ခါ ရေးရမည့် code ကို သက်သာစေသော နောက်ထပ်ငါးခုကို လေ့လာမည်။
+The **standard library** is the set of modules that ships with Python. Import any of them directly:\n\n```\nfrom collections import Counter\nCounter("banana")      # Counter({'a': 3, 'n': 2, 'b': 1})\n```\n\nThe full list is in the official documentation at docs.python.org. ⇒ **Standard library** သည် Python နှင့်အတူ ပါလာသော module အစုအဝေး ဖြစ်သည်။ မည်သည်ကိုမဆို တိုက်ရိုက် import လုပ်ပါ -\n\n```\nfrom collections import Counter\nCounter("banana")      # Counter({'a': 3, 'n': 2, 'b': 1})\n```\n\nစာရင်းအပြည့်အစုံသည် docs.python.org ရှိ တရားဝင် documentation တွင် ရှိသည်။
+- **Always there**: no installing, works on every computer with Python.\n- **Tested**: used by millions of programs, so it's reliable.\n- **Less code**: one call replaces a loop you'd have to write and debug. ⇒ - **အမြဲရှိသည်** - install လုပ်ရန်မလို၊ Python ရှိသော ကွန်ပျူတာတိုင်းတွင် အလုပ်လုပ်သည်။\n- **စမ်းသပ်ပြီး** - program သန်းပေါင်းများစွာက သုံးထားသဖြင့် စိတ်ချရသည်။\n- **Code ပိုနည်းသည်** - call တစ်ခုက သင်ရေးပြီး debug လုပ်ရမည့် loop ကို အစားထိုးသည်။
+1. Describe the job: "count words", "average marks", "copy a file".\n2. Check whether a standard module does it (search the docs, or ask Pip).\n3. Import the module or just the name you need.\n4. Read its documentation with `help()` for details.\n5. Reach for pip only when the standard library doesn't cover it. ⇒ 1. အလုပ်ကို ဖော်ပြပါ - "စကားလုံးများ ရေတွက်"၊ "ပျမ်းမျှအမှတ်"၊ "file ကူး"။\n2. Standard module တစ်ခုက လုပ်ပေးသလား စစ်ပါ (docs တွင် ရှာပါ သို့မဟုတ် Pip ကို မေးပါ)။\n3. Module ကို သို့မဟုတ် လိုအပ်သော အမည်ကိုသာ import လုပ်ပါ။\n4. အသေးစိတ်အတွက် `help()` ဖြင့် documentation ကို ဖတ်ပါ။\n5. Standard library တွင် မပါမှသာ pip ကို သုံးပါ။
+Counter counts things. ⇒ Counter က ပစ္စည်းများကို ရေတွက်သည်။
+statistics summarises numbers. ⇒ statistics က ဂဏန်းများကို အနှစ်ချုပ်သည်။
+Path handles file paths. ⇒ Path က file path များကို ကိုင်တွယ်သည်။
+- `Counter(items)` counts each item; `.most_common(n)` gives the top n.\n- `defaultdict(list)` makes missing keys start as an empty list, ideal for grouping.\n- `namedtuple("Point", "x y")` makes small records with named fields.\n- `deque` is a list that's fast to add to and remove from at both ends. ⇒ - `Counter(items)` က item တစ်ခုစီကို ရေတွက်သည်၊ `.most_common(n)` က အများဆုံး n ခုကို ပေးသည်။\n- `defaultdict(list)` က မရှိသော key များကို list ဗလာဖြင့် စစေသည်၊ အုပ်စုဖွဲ့ရန် အလွန်သင့်တော်သည်။\n- `namedtuple("Point", "x y")` က အမည်ပါသော field များရှိသည့် record အသေးများကို ဖန်တီးသည်။\n- `deque` သည် အစွန်းနှစ်ဖက်လုံးတွင် မြန်မြန် ထည့်နိုင်၊ ဖယ်နိုင်သော list ဖြစ်သည်။
+- `combinations(items, 2)`: every pair, order doesn't matter.\n- `permutations(items, 2)`: every ordered pair.\n- `product(a, b)`: every pairing of one from a and one from b.\n- `chain(a, b)`: one sequence after another.\n- `cycle(items)`: repeat forever (stop it yourself, e.g. with zip or islice).\n- `accumulate(nums)`: running totals. ⇒ - `combinations(items, 2)` - အတွဲတိုင်း၊ အစဉ် အရေးမကြီးပါ။\n- `permutations(items, 2)` - အစဉ်ပါသော အတွဲတိုင်း။\n- `product(a, b)` - a မှတစ်ခုနှင့် b မှတစ်ခု တွဲနိုင်သမျှ။\n- `chain(a, b)` - sequence တစ်ခုပြီး တစ်ခု။\n- `cycle(items)` - အဆုံးမရှိ ထပ်ခါသည် (zip သို့မဟုတ် islice ကဲ့သို့ဖြင့် ကိုယ်တိုင် ရပ်ပါ)။\n- `accumulate(nums)` - လက်ရှိအထိ စုစုပေါင်းများ။
+```\nimport statistics\nstatistics.mean(marks)     # average\nstatistics.median(marks)   # middle value\nstatistics.mode(marks)     # most common\nstatistics.stdev(marks)    # how spread out\n```\n\nThey raise `statistics.StatisticsError` for empty data. ⇒ ```\nimport statistics\nstatistics.mean(marks)     # average\nstatistics.median(marks)   # middle value\nstatistics.mode(marks)     # most common\nstatistics.stdev(marks)    # how spread out\n```\n\nData ဗလာအတွက် ၎င်းတို့က `statistics.StatisticsError` ဖြစ်စေသည်။
+pathlib and shutil ⇒ pathlib နှင့် shutil
+string and textwrap ⇒ string နှင့် textwrap
+- `string.ascii_lowercase`, `string.digits`, `string.punctuation`: ready-made character sets.\n- `textwrap.wrap(text, width)`: a list of lines no wider than width.\n- `textwrap.fill(text, width)`: the same lines joined with newlines.\n- `textwrap.shorten(text, width)`: cut to fit, ending with `[...]`.\n- `textwrap.indent(text, "> ")`: put a prefix on every line. ⇒ - `string.ascii_lowercase`, `string.digits`, `string.punctuation` - အသင့်သုံး စာလုံးအစုများ။\n- `textwrap.wrap(text, width)` - width ထက် မကျယ်သော စာကြောင်းများ၏ list။\n- `textwrap.fill(text, width)` - ထိုစာကြောင်းများကို newline ဖြင့် ဆက်ထားသည်။\n- `textwrap.shorten(text, width)` - ဝင်အောင် ဖြတ်ပြီး `[...]` ဖြင့် ဆုံးသည်။\n- `textwrap.indent(text, "> ")` - စာကြောင်းတိုင်း၏ ရှေ့တွင် prefix ထည့်သည်။
+Counting words ⇒ စကားလုံးများ ရေတွက်ခြင်း
+Import just Counter. ⇒ Counter ကိုသာ import လုပ်သည်။
+Count every word. ⇒ စကားလုံးတိုင်းကို ရေတွက်သည်။
+Missing items count as 0, no KeyError. ⇒ မရှိသော item များကို 0 ဟု ရေတွက်သည်၊ KeyError မဖြစ်ပါ။
+The two most common; ties keep first-seen order. ⇒ အများဆုံး နှစ်ခု၊ အရေအတွက်တူလျှင် အရင်တွေ့သည့် အစဉ်အတိုင်း ရှိသည်။
+Grouping with defaultdict ⇒ defaultdict ဖြင့် အုပ်စုဖွဲ့ခြင်း
+defaultdict makes missing keys for us. ⇒ defaultdict က မရှိသော key များကို ဖန်တီးပေးသည်။
+Each new key starts as an empty list. ⇒ Key အသစ်တစ်ခုစီသည် list ဗလာဖြင့် စသည်။
+For each name... ⇒ အမည်တစ်ခုစီအတွက်...
+...add it to the list for its first letter. ⇒ ...၎င်း၏ ပထမစာလုံးအတွက် list ထဲ ထည့်သည်။
+Show it as an ordinary dictionary. ⇒ ရိုးရိုး dictionary အဖြစ် ပြသည်။
+Pairs and running totals ⇒ အတွဲများနှင့် လက်ရှိအထိ စုစုပေါင်း
+Two itertools functions. ⇒ itertools function နှစ်ခု။
+Three teams. ⇒ အသင်းသုံးသင်း။
+Every pair plays once... ⇒ အတွဲတိုင်း တစ်ကြိမ် ကစားသည်...
+...print each match. ⇒ ...ပွဲတစ်ပွဲစီကို print သည်။
+Running totals: 5, 5+3, 5+3+8. ⇒ လက်ရှိအထိ စုစုပေါင်း - 5၊ 5+3၊ 5+3+8။
+Summarising marks ⇒ အမှတ်များကို အနှစ်ချုပ်ခြင်း
+The statistics module. ⇒ statistics module။
+Some marks. ⇒ အမှတ်အချို့။
+The average. ⇒ ပျမ်းမျှ။
+The middle value once sorted. ⇒ စီပြီးနောက် အလယ်တန်ဖိုး။
+The most common value. ⇒ အများဆုံး ပါသော တန်ဖိုး။
+Paths and wrapping ⇒ Path များနှင့် စာကြောင်းဖြတ်ခြင်း
+Path objects. ⇒ Path object များ။
+Text wrapping. ⇒ စာသားကို စာကြောင်းဖြတ်ခြင်း။
+Join folder and file with /. ⇒ Folder နှင့် file ကို / ဖြင့် ဆက်သည်။
+Its parts: name, name without extension, extension. ⇒ ၎င်း၏ အပိုင်းများ - အမည်၊ extension မပါသော အမည်၊ extension။
+Lines of at most 16 characters. ⇒ အများဆုံး စာလုံး 16 လုံးပါသော စာကြောင်းများ။
+Counter and statistics turn raw data into summaries. ⇒ Counter နှင့် statistics က data ကြမ်းကို အနှစ်ချုပ်အဖြစ် ပြောင်းပေးသည်။
+Tournaments ⇒ ပြိုင်ပွဲများ
+itertools.combinations builds fixture lists. ⇒ itertools.combinations က ပွဲစဉ်စာရင်းများကို တည်ဆောက်သည်။
+File tools ⇒ File ကိရိယာများ
+pathlib and shutil organise, copy and back up files. ⇒ pathlib နှင့် shutil က file များကို စီစဉ်၊ ကူးပြီး backup လုပ်သည်။
+Text output ⇒ စာသား output
+textwrap keeps messages tidy in a terminal. ⇒ textwrap က terminal ထဲက message များကို သပ်ရပ်စေသည်။
+By hand versus the standard library ⇒ ကိုယ်တိုင်ရေးခြင်းနှင့် standard library
+Same result, less code. ⇒ ရလဒ်တူ၊ code ပိုနည်း။
+By hand ⇒ ကိုယ်တိုင်ရေး
+Count items ⇒ Item များ ရေတွက်ခြင်း
+a dict and a loop ⇒ dict တစ်ခုနှင့် loop တစ်ခု
+Average ⇒ ပျမ်းမျှ
+All pairs ⇒ အတွဲအားလုံး
+two nested loops ⇒ အထပ်ထပ် loop နှစ်ခု
+File extension ⇒ File extension
+split on the last dot ⇒ နောက်ဆုံး dot တွင် ခွဲသည်
+Forgetting to import from the module ⇒ Module မှ import လုပ်ရန် မေ့ခြင်း
+Standard modules still need importing. ⇒ Standard module များကိုလည်း import လုပ်ရသည်။
+Statistics on empty data ⇒ Data ဗလာပေါ်တွင် statistics သုံးခြင်း
+Check there is data first. ⇒ Data ရှိမရှိ အရင် စစ်ပါ။
+An endless cycle ⇒ အဆုံးမရှိသော cycle
+Stop cycle with zip, islice or break. ⇒ cycle ကို zip၊ islice သို့မဟုတ် break ဖြင့် ရပ်ပါ။
+rmtree on the wrong folder ⇒ Folder မှားပေါ်တွင် rmtree သုံးခြင်း
+rmtree deletes everything with no undo: check first. ⇒ rmtree က ပြန်ယူ၍မရအောင် အားလုံးကို ဖျက်သည် - အရင် စစ်ပါ။
+Look in the standard library before writing it yourself or installing a package. ⇒ ကိုယ်တိုင်မရေးမီ သို့မဟုတ် package install မလုပ်မီ standard library ထဲ ကြည့်ပါ။
+Import the specific names you use: from collections import Counter. ⇒ သင်သုံးသော အမည်များကို သီးသန့် import လုပ်ပါ - from collections import Counter။
+Prefer pathlib for new code that handles paths. ⇒ Path ကိုင်တွယ်သော code အသစ်အတွက် pathlib ကို ဦးစားပေးပါ။
+Guard statistics calls against empty data. ⇒ statistics call များကို data ဗလာမှ ကာကွယ်ပါ။
+Treat shutil.rmtree with great care. ⇒ shutil.rmtree ကို အလွန် ဂရုစိုက်သုံးပါ။
+collections: Counter, defaultdict, namedtuple, deque. ⇒ collections - Counter၊ defaultdict၊ namedtuple၊ deque။
+itertools: combinations, permutations, product, chain, cycle, accumulate. ⇒ itertools - combinations၊ permutations၊ product၊ chain၊ cycle၊ accumulate။
+statistics: mean, median, mode, stdev. ⇒ statistics - mean၊ median၊ mode၊ stdev။
+pathlib for paths, shutil for copying, moving and deleting. ⇒ Path များအတွက် pathlib၊ ကူး၊ ရွှေ့၊ ဖျက်ရန် shutil။
+string for character sets, textwrap for tidy text. ⇒ စာလုံးအစုများအတွက် string၊ သပ်ရပ်သော စာသားအတွက် textwrap။
+a appears 3 times. ⇒ a သည် 3 ကြိမ် ပါသည်။
+b appears only once. ⇒ b သည် တစ်ကြိမ်သာ ပါသည်။
+most_common returns a list of pairs. ⇒ most_common က အတွဲများ၏ list ကို return လုပ်သည်။
+4 items make 6 unordered pairs. ⇒ Item 4 ခုမှ အစဉ်မပါသော အတွဲ 6 တွဲ ရသည်။
+That's permutations: order matters there. ⇒ ၎င်းသည် permutations ဖြစ်သည် - ထိုတွင် အစဉ် အရေးကြီးသည်။
+That's product with itself. ⇒ ၎င်းသည် ကိုယ့်ဘာသာနှင့် product ဖြစ်သည်။
+Sorted: 1 1 3 4 5; the middle is 3. ⇒ စီပြီး - 1 1 3 4 5၊ အလယ်သည် 3 ဖြစ်သည်။
+That's the mean. ⇒ ၎င်းသည် mean ဖြစ်သည်။
+That's the mode. ⇒ ၎င်းသည် mode ဖြစ်သည်။
+stem is the name without its extension. ⇒ stem သည် extension မပါသော အမည် ဖြစ်သည်။
+That's name. ⇒ ၎င်းသည် name ဖြစ်သည်။
+That's suffix. ⇒ ၎င်းသည် suffix ဖြစ်သည်။
+Each line holds at most 9 characters. ⇒ စာကြောင်းတစ်ကြောင်းစီတွင် အများဆုံး စာလုံး 9 လုံး ပါနိုင်သည်။
+The text is wider than 9. ⇒ စာသားသည် 9 ထက် ကျယ်သည်။
+"one two" fits in 9. ⇒ "one two" သည် 9 ထဲ ဝင်သည်။
+Which tool gives every ordered pair from a list? ⇒ မည်သည့်ကိရိယာက list မှ အစဉ်ပါသော အတွဲတိုင်းကို ပေးသနည်း။
+Ordered means (a, b) and (b, a) both appear. ⇒ အစဉ်ပါသည်ဆိုသည်မှာ (a, b) နှင့် (b, a) နှစ်ခုလုံး ပါသည်။
+combinations ignores order. ⇒ combinations က အစဉ်ကို လျစ်လျူရှုသည်။
+chain joins sequences. ⇒ chain က sequence များကို ဆက်သည်။
+Counter counts. ⇒ Counter က ရေတွက်သည်။
+What does `string.digits` contain? ⇒ `string.digits` တွင် ဘာပါသနည်း။
+A string of the ten digit characters. ⇒ ဂဏန်းစာလုံးဆယ်လုံး၏ string။
+It's a string, not a list. ⇒ ၎င်းသည် list မဟုတ်ဘဲ string ဖြစ်သည်။
+It lists every digit. ⇒ ၎င်းတွင် ဂဏန်းတိုင်း ပါသည်။
+It's text, not a count. ⇒ ၎င်းသည် အရေအတွက် မဟုတ်ဘဲ စာသား ဖြစ်သည်။
+There is no average of no numbers. ⇒ ဂဏန်းမရှိလျှင် ပျမ်းမျှ မရှိပါ။
+Complete the code so it groups words by length and prints `{3: ['cat', 'dog'], 4: ['bird']}`. ⇒ စကားလုံးများကို အရှည်အလိုက် အုပ်စုဖွဲ့ပြီး `{3: ['cat', 'dog'], 4: ['bird']}` ကို print စေရန် code ကို ဖြည့်ပါ။
+defaultdict(list) starts each key as []. ⇒ defaultdict(list) က key တစ်ခုစီကို [] ဖြင့် စသည်။
+Match each tool to its module. ⇒ ကိရိယာတစ်ခုစီကို ၎င်း၏ module နှင့် တွဲပါ။
+Use `Counter` to print the most common letter in `"mississippi"` and its count, like `i 4`. (i and s both appear 4 times; i comes first.) ⇒ `Counter` ကို သုံးပြီး `"mississippi"` ထဲက အများဆုံးစာလုံးနှင့် ၎င်း၏ အရေအတွက်ကို `i 4` ကဲ့သို့ print ပါ။ (i နှင့် s နှစ်ခုလုံး 4 ကြိမ် ပါသည်၊ i က အရင်လာသည်။)
+most_common(1)[0] is a (letter, count) pair. ⇒ most_common(1)[0] သည် (စာလုံး, အရေအတွက်) အတွဲ ဖြစ်သည်။
+Arrange the lines so the program prints `Ana v Ben` then `Ana v Cy` then `Ben v Cy`. ⇒ Program က `Ana v Ben`၊ ထို့နောက် `Ana v Cy`၊ ထို့နောက် `Ben v Cy` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Import, data, loop, print. ⇒ Import၊ data၊ loop၊ print။
+
+// == Tasks: Lesson 1
+Import math and print the area of a circle with radius 3 (π r², 2 decimals):\n\n```\nArea: 28.27\n``` ⇒ math ကို import လုပ်ပြီး အချင်းဝက် 3 ရှိသော စက်ဝိုင်း၏ ဧရိယာကို print ပါ (π r²၊ ဒဿမ 2 နေရာ) -\n\n```\nArea: 28.27\n```
+Use math.pi. ⇒ math.pi ကို သုံးပါ။
+import math at the top. ⇒ အပေါ်ဆုံးတွင် import math ထည့်ပါ။
+Hypotenuse ⇒ ထောင့်မှန်ခံအနား
+Use `from math import sqrt` to print the long side of a right-angled triangle with sides 3 and 4:\n\n```\n5.0\n``` ⇒ ထောင့်မှန်ခံဘေးအနား 3 နှင့် 4 ရှိသော ထောင့်မှန်တြိဂံ၏ အရှည်ဆုံးအနားကို `from math import sqrt` သုံးပြီး print ပါ -\n\n```\n5.0\n```
+Use from ... import. ⇒ from ... import ကို သုံးပါ။
+Mean and median ⇒ Mean နှင့် median
+Import statistics as `st` and print the mean and median of MARKS:\n\n```\nMean: 79\nMedian: 85\n``` ⇒ statistics ကို `st` အဖြစ် import လုပ်ပြီး MARKS ၏ mean နှင့် median ကို print ပါ -\n\n```\nMean: 79\nMedian: 85\n```
+Use the alias st. ⇒ Alias st ကို သုံးပါ။
+st.mean(MARKS) and st.median(MARKS) ⇒ st.mean(MARKS) နှင့် st.median(MARKS)
+Egg boxes ⇒ ကြက်ဥဘူးများ
+Ask how many eggs there are and print how many 12-egg boxes are needed, using `ceil` from math:\n\n```\nEggs: 47\nBoxes: 4\n``` ⇒ ကြက်ဥ ဘယ်နှလုံးရှိသည်ကို မေးပြီး math မှ `ceil` ဖြင့် 12 လုံးဝင်ဘူး ဘယ်နှဘူး လိုသည်ကို print ပါ -\n\n```\nEggs: 47\nBoxes: 4\n```
+Round up with ceil. ⇒ ceil ဖြင့် အပေါ်သို့ ပိုင်းပါ။
+Is it in math? ⇒ math ထဲမှာ ရှိသလား။
+Use `dir(math)` to print whether each name in NAMES exists in the math module:\n\n```\ntau: True\ncube: False\nfactorial: True\n``` ⇒ `dir(math)` ကို သုံးပြီး NAMES ထဲက အမည်တစ်ခုစီ math module တွင် ရှိမရှိ print ပါ -\n\n```\ntau: True\ncube: False\nfactorial: True\n```
+Use dir(). ⇒ dir() ကို သုံးပါ။
+Loop over NAMES. ⇒ NAMES ကို loop ပတ်ပါ။
+Optional extra ⇒ ရွေးချယ်နိုင်သော အပိုပစ္စည်း
+Try to import a module called `fancy_colours`. If it isn't installed, print `fancy_colours not installed: using plain text`. Then print the message in capitals:\n\n```\nfancy_colours not installed: using plain text\nWELL DONE!\n``` ⇒ `fancy_colours` ဟူသော module ကို import လုပ်ကြည့်ပါ။ Install လုပ်မထားလျှင် `fancy_colours not installed: using plain text` ကို print ပါ။ ထို့နောက် message ကို စာလုံးကြီးဖြင့် print ပါ -\n\n```\nfancy_colours not installed: using plain text\nWELL DONE!\n```
+Catch ModuleNotFoundError. ⇒ ModuleNotFoundError ကို ဖမ်းပါ။
+Put the import inside try. ⇒ import ကို try အတွင်း ထည့်ပါ။
+Walking route ⇒ လမ်းလျှောက်လမ်းကြောင်း
+Use `math.dist` to add up the distances between the POINTS in order. Print the total to 2 decimals:\n\n```\nPath length: 18.00\n``` ⇒ POINTS အမှတ်များကြား အကွာအဝေးများကို အစဉ်အတိုင်း `math.dist` ဖြင့် ပေါင်းပါ။ စုစုပေါင်းကို ဒဿမ 2 နေရာဖြင့် print ပါ -\n\n```\nPath length: 18.00\n```
+Use math.dist. ⇒ math.dist ကို သုံးပါ။
+math.dist(p, q) is the straight-line distance. ⇒ math.dist(p, q) သည် မျဉ်းဖြောင့် အကွာအဝေး ဖြစ်သည်။
+Pair each point with the next. ⇒ အမှတ်တစ်ခုစီကို နောက်တစ်ခုနှင့် တွဲပါ။
+Sine table ⇒ Sine ဇယား
+Print the sine of each angle in ANGLES (degrees), to 2 decimals, using `math.radians` and `math.sin`:\n\n```\n0: 0.00\n30: 0.50\n90: 1.00\n180: 0.00\n``` ⇒ ANGLES ထဲက ထောင့်တစ်ခုစီ (ဒီဂရီ) ၏ sine ကို `math.radians` နှင့် `math.sin` သုံးပြီး ဒဿမ 2 နေရာဖြင့် print ပါ -\n\n```\n0: 0.00\n30: 0.50\n90: 1.00\n180: 0.00\n```
+Convert degrees to radians first. ⇒ ဒီဂရီကို အရင် radian အဖြစ် ပြောင်းပါ။
+math.sin(...) works in radians. ⇒ math.sin(...) က radian ဖြင့် အလုပ်လုပ်သည်။
+Simplify a fraction ⇒ အပိုင်းကိန်းကို ရှင်းခြင်း
+Ask for a fraction like `12/18` and print it in its simplest form using `gcd` from math:\n\n```\nFraction: 12/18\nSimplified: 2/3\n``` ⇒ `12/18` ကဲ့သို့ အပိုင်းကိန်းကို မေးပြီး math မှ `gcd` ဖြင့် အရှင်းဆုံးပုံစံကို print ပါ -\n\n```\nFraction: 12/18\nSimplified: 2/3\n```
+Use gcd. ⇒ gcd ကို သုံးပါ။
+split("/") gives the two numbers. ⇒ split("/") က ဂဏန်းနှစ်ခုကို ပေးသည်။
+Divide both by gcd(top, bottom). ⇒ နှစ်ခုလုံးကို gcd(top, bottom) ဖြင့် စားပါ။
+Fair split ⇒ မျှတစွာ ခွဲခြင်း
+Ask for a bill and a number of people. Print what each pays, rounded **up** to the penny with math.ceil so the bill is always covered:\n\n```\nBill: 100\nPeople: 3\nEach pays: £33.34\n``` ⇒ ငွေတောင်းခံလွှာနှင့် လူဦးရေကို မေးပါ။ ငွေအမြဲ လုံလောက်စေရန် math.ceil ဖြင့် penny အထိ **အပေါ်သို့** ပိုင်းပြီး တစ်ယောက်စီ ပေးရမည့်ငွေကို print ပါ -\n\n```\nBill: 100\nPeople: 3\nEach pays: £33.34\n```
+Round up in pennies. ⇒ Penny ဖြင့် အပေါ်သို့ ပိုင်းပါ။
+Work in pennies: bill * 100. ⇒ Penny ဖြင့် တွက်ပါ - bill * 100။
+Module explorer ⇒ Module လေ့လာသူ
+Write `public_names(module)` that returns the sorted names in a module that don't start with `_`. Print the first five public names of math, then the ones starting with `f`:\n\n```\n['acos', 'acosh', 'asin', 'asinh', 'atan']\n['fabs', 'factorial', 'floor', 'fmod', 'frexp', 'fsum']\n``` ⇒ Module ထဲက `_` ဖြင့် မစသော အမည်များကို စီပြီး return လုပ်သော `public_names(module)` ကို ရေးပါ။ math ၏ ပထမ public အမည်ငါးခု၊ ထို့နောက် `f` ဖြင့် စသည်များကို print ပါ -\n\n```\n['acos', 'acosh', 'asin', 'asinh', 'atan']\n['fabs', 'factorial', 'floor', 'fmod', 'frexp', 'fsum']\n```
+Pass the module itself to the function. ⇒ Module ကိုယ်တိုင်ကို function ထဲ ပေးပါ။
+A module is a value you can pass around. ⇒ Module သည် လက်ဆင့်ကမ်းပေးနိုင်သော တန်ဖိုး ဖြစ်သည်။
+dir(module), then filter and sort. ⇒ dir(module) ပြီးနောက် စစ်ထုတ်ပြီး စီပါ။
+Fast prime test ⇒ သုဒ္ဓကိန်း အမြန်စစ်ခြင်း
+Write `is_prime(n)` that checks divisors only up to `math.isqrt(n)`. Print the primes below 30 on one line:\n\n```\n2 3 5 7 11 13 17 19 23 29\n``` ⇒ `math.isqrt(n)` အထိသာ ဆခွဲကိန်းများကို စစ်သော `is_prime(n)` ကို ရေးပါ။ 30 အောက် သုဒ္ဓကိန်းများကို စာကြောင်းတစ်ကြောင်းတည်းတွင် print ပါ -\n\n```\n2 3 5 7 11 13 17 19 23 29\n```
+Use math.isqrt. ⇒ math.isqrt ကို သုံးပါ။
+math.isqrt(n) is the whole-number square root. ⇒ math.isqrt(n) သည် ကိန်းပြည့် နှစ်ထပ်ကိန်းရင်း ဖြစ်သည်။
+Check range(2, math.isqrt(n) + 1). ⇒ range(2, math.isqrt(n) + 1) ကို စစ်ပါ။
+Doubling time ⇒ နှစ်ဆတိုးချိန်
+Ask for a yearly interest rate (%) and print how many whole years it takes money to double: `ceil(log(2) / log(1 + rate / 100))`:\n\n```\nRate %: 7\nYears to double: 11\n``` ⇒ နှစ်စဉ်အတိုးနှုန်း (%) ကို မေးပြီး ငွေနှစ်ဆဖြစ်ရန် နှစ်ပြည့် ဘယ်နှနှစ်ကြာသည်ကို print ပါ - `ceil(log(2) / log(1 + rate / 100))` -\n\n```\nRate %: 7\nYears to double: 11\n```
+Use math.log and math.ceil. ⇒ math.log နှင့် math.ceil ကို သုံးပါ။
+math.log is the natural logarithm. ⇒ math.log သည် natural logarithm ဖြစ်သည်။
+Round up with math.ceil. ⇒ math.ceil ဖြင့် အပေါ်သို့ ပိုင်းပါ။
+`import math` only creates the name `math`. Fix the line that uses sqrt:\n\n```\n9.0\n``` ⇒ `import math` က `math` အမည်ကိုသာ ဖန်တီးသည်။ sqrt သုံးသော စာကြောင်းကို ပြင်ပါ -\n\n```\n9.0\n```
+Keep import math. ⇒ import math ကို ထားပါ။
+sqrt lives inside math. ⇒ sqrt သည် math အတွင်းတွင် ရှိသည်။
+Fix: the module was replaced ⇒ ပြင်ပါ - module အစားထိုးခံရခြင်း
+A variable called `math` replaces the module, so `math.ceil` fails. Rename the variable to `whole`:\n\n```\n7\n8\n``` ⇒ `math` ဟူသော variable က module ကို အစားထိုးသဖြင့် `math.ceil` မအောင်မြင်ပါ။ Variable အမည်ကို `whole` ဟု ပြောင်းပါ -\n\n```\n7\n8\n```
+Keep the module name math. ⇒ Module အမည် math ကို ထားပါ။
+After math = ..., math is a number. ⇒ math = ... ပြီးနောက် math သည် ဂဏန်း ဖြစ်သွားသည်။
+Use a different variable name. ⇒ Variable အမည် တခြားတစ်ခု သုံးပါ။
+Pizza party ⇒ Pizza ပါတီ
+Ask for the number of guests and slices each. A pizza has 8 slices and costs £9.50. Print the pizzas needed (rounded up with math) and the cost:\n\n```\nGuests: 13\nSlices each: 3\nPizzas: 5\nCost: £47.50\n``` ⇒ ဧည့်သည်ဦးရေနှင့် တစ်ယောက်စီ စားမည့် အချပ်အရေအတွက်ကို မေးပါ။ Pizza တစ်ခုတွင် 8 ချပ် ပါပြီး £9.50 ကျသည်။ လိုအပ်သော pizza အရေအတွက် (math ဖြင့် အပေါ်သို့ ပိုင်းထား) နှင့် ကုန်ကျငွေကို print ပါ -\n\n```\nGuests: 13\nSlices each: 3\nPizzas: 5\nCost: £47.50\n```
+Use math.ceil. ⇒ math.ceil ကို သုံးပါ။
+Total slices = guests * slices. ⇒ စုစုပေါင်း အချပ် = guests * slices။
+Largest angle ⇒ အကြီးဆုံးထောင့်
+For each triangle in TRIANGLES (three sides, longest last), print its largest angle in degrees to 1 decimal, using the cosine rule: `acos((a² + b² - c²) / (2ab))`:\n\n```\n3-4-5: 90.0\n5-5-5: 60.0\n7-8-9: 73.4\n``` ⇒ TRIANGLES ထဲက တြိဂံတစ်ခုစီ (အနားသုံးဖက်၊ အရှည်ဆုံး နောက်ဆုံး) အတွက် အကြီးဆုံးထောင့်ကို cosine rule သုံးပြီး ဒီဂရီ ဒဿမ 1 နေရာဖြင့် print ပါ - `acos((a² + b² - c²) / (2ab))` -\n\n```\n3-4-5: 90.0\n5-5-5: 60.0\n7-8-9: 73.4\n```
+Use math.acos and math.degrees. ⇒ math.acos နှင့် math.degrees ကို သုံးပါ။
+math.acos gives radians. ⇒ math.acos က radian ပေးသည်။
+math.degrees converts to degrees. ⇒ math.degrees က ဒီဂရီသို့ ပြောင်းသည်။
+
+// == Tasks: Lesson 2
+Five dice ⇒ အန်စာတုံး ငါးခု
+Seed random with 42, roll five dice (randint 1 to 6), and print the rolls and their total:\n\n```\n[6, 1, 1, 6, 3]\nTotal: 17\n``` ⇒ random ကို 42 ဖြင့် seed လုပ်ပြီး အန်စာတုံး ငါးကြိမ် ပစ်ပါ (randint 1 မှ 6)။ ရလဒ်များနှင့် စုစုပေါင်းကို print ပါ -\n\n```\n[6, 1, 1, 6, 3]\nTotal: 17\n```
+Seed with 42. ⇒ 42 ဖြင့် seed လုပ်ပါ။
+random.seed(42) first. ⇒ အရင် random.seed(42)။
+A list comprehension with randint(1, 6). ⇒ randint(1, 6) ပါသော list comprehension။
+Today's helper ⇒ ယနေ့ ကူညီသူ
+Seed random with 2026 and pick today's helper from NAMES with `random.choice`:\n\n```\nToday's helper: Ana\n``` ⇒ random ကို 2026 ဖြင့် seed လုပ်ပြီး NAMES ထဲမှ ယနေ့ ကူညီသူကို `random.choice` ဖြင့် ရွေးပါ -\n\n```\nToday's helper: Ana\n```
+Use random.choice. ⇒ random.choice ကို သုံးပါ။
+Independence Day ⇒ လွတ်လပ်ရေးနေ့
+Make the date 4 July 2026 and print it with `strftime("%A %d %B %Y")`:\n\n```\nSaturday 04 July 2026\n``` ⇒ 2026 ဇူလိုင် 4 ရက် ရက်စွဲကို လုပ်ပြီး `strftime("%A %d %B %Y")` ဖြင့် print ပါ -\n\n```\nSaturday 04 July 2026\n```
+Use datetime.date. ⇒ datetime.date ကို သုံးပါ။
+%A is the weekday, %B the month name. ⇒ %A သည် နေ့အမည်၊ %B သည် လအမည် ဖြစ်သည်။
+Print how many days there are from 20 July 2026 to 1 September 2026:\n\n```\n43 days until school starts\n``` ⇒ 2026 ဇူလိုင် 20 ရက်မှ 2026 စက်တင်ဘာ 1 ရက်အထိ ရက်ပေါင်း ဘယ်လောက်ရှိသည်ကို print ပါ -\n\n```\n43 days until school starts\n```
+Subtract two dates. ⇒ ရက်စွဲနှစ်ခုကို နုတ်ပါ။
+Subtracting dates gives a timedelta. ⇒ ရက်စွဲများ နုတ်လျှင် timedelta ရသည်။
+Famous numbers ⇒ နာမည်ကြီး ဂဏန်းများ
+Print math.pi and math.e to 4 decimals, then whether math.tau equals 2 × math.pi:\n\n```\npi: 3.1416\ne: 2.7183\ntau is 2 pi: True\n``` ⇒ math.pi နှင့် math.e ကို ဒဿမ 4 နေရာဖြင့် print ပြီး math.tau သည် 2 × math.pi နှင့် ညီမညီ print ပါ -\n\n```\npi: 3.1416\ne: 2.7183\ntau is 2 pi: True\n```
+Use the math constants. ⇒ math ၏ constant များကို သုံးပါ။
+Coin flips ⇒ ခေါင်းပန်းလှန်ခြင်း
+Seed random with 99 and flip a coin 8 times with `random.choice("HT")`. Print the flips joined together and the counts:\n\n```\nTTHHHHHH\nHeads: 6, tails: 2\n``` ⇒ random ကို 99 ဖြင့် seed လုပ်ပြီး `random.choice("HT")` ဖြင့် အကြွေစေ့ကို 8 ကြိမ် လှန်ပါ။ ရလဒ်များကို ဆက်ပြီး print ကာ အရေအတွက်များကိုပါ print ပါ -\n\n```\nTTHHHHHH\nHeads: 6, tails: 2\n```
+Seed with 99. ⇒ 99 ဖြင့် seed လုပ်ပါ။
+"".join(...) builds the string. ⇒ "".join(...) က string ကို တည်ဆောက်ပေးသည်။
+Shuffled quiz ⇒ ရောမွှေထားသော ဉာဏ်စမ်း
+Seed random with 3, shuffle QUESTIONS and print them numbered:\n\n```\n1. Capital of France?\n2. 7 x 8?\n3. Largest planet?\n4. H2O is?\n5. Fastest land animal?\n``` ⇒ random ကို 3 ဖြင့် seed လုပ်ပြီး QUESTIONS ကို ရောမွှေကာ နံပါတ်တပ်၍ print ပါ -\n\n```\n1. Capital of France?\n2. 7 x 8?\n3. Largest planet?\n4. H2O is?\n5. Fastest land animal?\n```
+Use random.shuffle. ⇒ random.shuffle ကို သုံးပါ။
+Lottery numbers ⇒ ထီဂဏန်းများ
+Seed random with 10 and draw 6 different numbers from 1 to 49 with `random.sample`. Print them sorted:\n\n```\nNumbers: 1 3 28 31 37 49\n``` ⇒ random ကို 10 ဖြင့် seed လုပ်ပြီး 1 မှ 49 အတွင်း မတူသော ဂဏန်း 6 ခုကို `random.sample` ဖြင့် နှိုက်ပါ။ စီပြီး print ပါ -\n\n```\nNumbers: 1 3 28 31 37 49\n```
+Use random.sample. ⇒ random.sample ကို သုံးပါ။
+How old? ⇒ အသက် ဘယ်လောက်လဲ။
+Ask for a birth date as `YYYY-MM-DD` and print the age in whole years on TODAY:\n\n```\nBorn: 2012-05-30\nAge: 14\n``` ⇒ မွေးနေ့ကို `YYYY-MM-DD` ပုံစံဖြင့် မေးပြီး TODAY တွင် အသက် ဘယ်နှနှစ်ပြည့်သည်ကို print ပါ -\n\n```\nBorn: 2012-05-30\nAge: 14\n```
+Use date.fromisoformat. ⇒ date.fromisoformat ကို သုံးပါ။
+Start with the difference in years. ⇒ နှစ်များ၏ ကွာခြားချက်ဖြင့် စပါ။
+Subtract 1 if this year's birthday hasn't come yet. ⇒ ဤနှစ် မွေးနေ့ မရောက်သေးလျှင် 1 နုတ်ပါ။
+Library due date ⇒ စာအုပ် ပြန်အပ်ရမည့်ရက်
+Ask for the borrowing date (`YYYY-MM-DD`). Books are due 21 days later. Print the due date with `strftime("%a %d %b %Y")`:\n\n```\nBorrowed: 2026-12-10\nDue: Thu 31 Dec 2026\n``` ⇒ ငှားသည့်ရက်စွဲ (`YYYY-MM-DD`) ကို မေးပါ။ စာအုပ်များကို 21 ရက်အကြာတွင် ပြန်အပ်ရသည်။ ပြန်အပ်ရမည့်ရက်ကို `strftime("%a %d %b %Y")` ဖြင့် print ပါ -\n\n```\nBorrowed: 2026-12-10\nDue: Thu 31 Dec 2026\n```
+Use timedelta. ⇒ timedelta ကို သုံးပါ။
+%a is the short weekday, %b the short month. ⇒ %a သည် နေ့အမည်အတို၊ %b သည် လအမည်အတို ဖြစ်သည်။
+Dice totals ⇒ အန်စာတုံး စုစုပေါင်းများ
+Seed random with 8 and roll two dice 1000 times. Count the totals and print the three most common (most first), then how often 2 and 12 came up:\n\n```\n7: 179\n8: 154\n6: 133\nSnake eyes: 25\nDouble six: 23\n``` ⇒ random ကို 8 ဖြင့် seed လုပ်ပြီး အန်စာတုံးနှစ်ခုကို အကြိမ် 1000 ပစ်ပါ။ စုစုပေါင်းများကို ရေတွက်ပြီး အများဆုံးသုံးခု (အများဆုံး အရင်)၊ ထို့နောက် 2 နှင့် 12 ဘယ်နှကြိမ်ကျသည်ကို print ပါ -\n\n```\n7: 179\n8: 154\n6: 133\nSnake eyes: 25\nDouble six: 23\n```
+Roll both dice for each throw, in that order. ⇒ ပစ်တိုင်း အန်စာတုံးနှစ်ခုလုံးကို ထိုအစဉ်အတိုင်း ပစ်ပါ။
+A dictionary counts each total. ⇒ Dictionary က စုစုပေါင်းတစ်ခုစီကို ရေတွက်သည်။
+Password maker ⇒ Password ဖန်တီးစက်
+Write `make_password()` that picks 6 letters from LETTERS then 2 digits from DIGITS with random.choice. Seed with 5 and print a password:\n\n```\nwjnzxt29\n``` ⇒ random.choice ဖြင့် LETTERS မှ စာလုံး 6 လုံး၊ ထို့နောက် DIGITS မှ ဂဏန်း 2 လုံး ရွေးသော `make_password()` ကို ရေးပါ။ 5 ဖြင့် seed လုပ်ပြီး password တစ်ခု print ပါ -\n\n```\nwjnzxt29\n```
+Letters first, then digits. ⇒ စာလုံးများ အရင်၊ ပြီးမှ ဂဏန်းများ။
+Seed before calling the function. ⇒ Function မခေါ်မီ seed လုပ်ပါ။
+Friday the 13th ⇒ 13 ရက် သောကြာနေ့
+Print the months of 2026 whose 13th falls on a Friday (`weekday()` is 4 for Friday), then how many there are:\n\n```\nFebruary\nMarch\nNovember\n3 in 2026\n``` ⇒ 2026 ထဲတွင် 13 ရက်သည် သောကြာနေ့ကျသော လများကို print ပါ (`weekday()` သည် သောကြာအတွက် 4)၊ ထို့နောက် ဘယ်နှလရှိသည်ကို print ပါ -\n\n```\nFebruary\nMarch\nNovember\n3 in 2026\n```
+Use date.weekday(). ⇒ date.weekday() ကို သုံးပါ။
+Monday is 0, so Friday is 4. ⇒ တနင်္လာသည် 0 ဖြစ်သဖြင့် သောကြာသည် 4 ဖြစ်သည်။
+%B gives the month name. ⇒ %B က လအမည်ကို ပေးသည်။
+Fix: seed too late ⇒ ပြင်ပါ - seed နောက်ကျခြင်း
+The seed comes after the random number, so the result changes every run. Move it so the program always prints:\n\n```\n18\n``` ⇒ Seed သည် ကျပန်းဂဏန်းပြီးမှ လာသဖြင့် run တိုင်း ရလဒ် ပြောင်းသည်။ Program က အမြဲ ဤသို့ print စေရန် ရွှေ့ပါ -\n\n```\n18\n```
+Seed with 1. ⇒ 1 ဖြင့် seed လုပ်ပါ။
+A seed only affects later random calls. ⇒ Seed က နောက်မှလာသော random call များကိုသာ သက်ရောက်သည်။
+Swap the two lines. ⇒ စာကြောင်းနှစ်ကြောင်းကို နေရာလဲပါ။
+Fix: month and day ⇒ ပြင်ပါ - လနှင့် ရက်
+`date` takes year, month, day, but the program swaps month and day. Fix it so it prints Christmas Day's weekday:\n\n```\nFriday\n``` ⇒ `date` က နှစ်၊ လ၊ ရက် ကို ယူသော်လည်း program က လနှင့် ရက်ကို လဲထားသည်။ ခရစ္စမတ်နေ့၏ နေ့အမည်ကို print စေရန် ပြင်ပါ -\n\n```\nFriday\n```
+Keep strftime("%A"). ⇒ strftime("%A") ကို ထားပါ။
+There's no month 25. ⇒ 25 လပိုင်း မရှိပါ။
+Seed random with 4 and pick a secret number from 1 to 20. Ask for guesses until it's right, saying `Too low` or `Too high`, and `Please type a number` for bad input (not counted). Then print the number of guesses:\n\n```\nGuess: 10\nToo high\nGuess: 5\nToo low\nGuess: abc\nPlease type a number\nGuess: 8\nCorrect in 3 guesses!\n``` ⇒ random ကို 4 ဖြင့် seed လုပ်ပြီး 1 မှ 20 အတွင်း လျှို့ဝှက်ဂဏန်း ရွေးပါ။ မှန်သည်အထိ ခန့်မှန်းချက် မေးပြီး `Too low` သို့မဟုတ် `Too high` ဟု ပြောပါ၊ input မှားလျှင် `Please type a number` ဟု ပြောပါ (မရေတွက်ပါ)။ ထို့နောက် ခန့်မှန်းသည့် အကြိမ်ရေကို print ပါ -\n\n```\nGuess: 10\nToo high\nGuess: 5\nToo low\nGuess: abc\nPlease type a number\nGuess: 8\nCorrect in 3 guesses!\n```
+Seed with 4 before choosing the number. ⇒ လျှို့ဝှက်ဂဏန်း မရွေးမီ 4 ဖြင့် seed လုပ်ပါ။
+random.seed(4), then random.randint(1, 20). ⇒ random.seed(4) ပြီးမှ random.randint(1, 20)။
+Catch ValueError around int(input(...)). ⇒ int(input(...)) ပတ်လည်တွင် ValueError ကို ဖမ်းပါ။
+Birthday weekdays ⇒ မွေးနေ့ကျသော နေ့များ
+Print the weekday of a 30 May birthday for each year from 2026 to 2030:\n\n```\n2026: Saturday\n2027: Sunday\n2028: Tuesday\n2029: Wednesday\n2030: Thursday\n``` ⇒ 2026 မှ 2030 အထိ နှစ်တိုင်းအတွက် မေ 30 ရက် မွေးနေ့ကျသော နေ့ကို print ပါ -\n\n```\n2026: Saturday\n2027: Sunday\n2028: Tuesday\n2029: Wednesday\n2030: Thursday\n```
+Use datetime.date and strftime. ⇒ datetime.date နှင့် strftime ကို သုံးပါ။
+Loop over range(2026, 2031). ⇒ range(2026, 2031) ကို loop ပတ်ပါ။
+
+// == Tasks: Lesson 3
+Import the `greetings` module and print a hello for Sam, a goodbye for Sam, and the module's LANG:\n\n```\nHello, Sam!\nGoodbye, Sam.\nLanguage: English\n``` ⇒ `greetings` module ကို import လုပ်ပြီး Sam အတွက် hello၊ Sam အတွက် goodbye နှင့် module ၏ LANG ကို print ပါ -\n\n```\nHello, Sam!\nGoodbye, Sam.\nLanguage: English\n```
+Use greetings.hello, greetings.goodbye and greetings.LANG. ⇒ greetings.hello၊ greetings.goodbye နှင့် greetings.LANG ကို သုံးပါ။
+The setup block writes the module files and lets Python find them in this folder; in your own projects they're files you make in your editor. ⇒ Setup block က module file များကို ရေးပြီး Python အား ဤ folder ထဲတွင် ရှာတွေ့စေသည်၊ သင့်ကိုယ်ပိုင် project များတွင် ၎င်းတို့သည် editor ထဲ သင်လုပ်သော file များ ဖြစ်သည်။
+Room area ⇒ အခန်းဧရိယာ
+Use `from geometry import area_rect, area_circle` to print the area of a 4 × 5 room and a rug of radius 1.5:\n\n```\nRoom: 20\nRug: 7.07\n``` ⇒ `from geometry import area_rect, area_circle` ကို သုံးပြီး 4 × 5 အခန်းနှင့် အချင်းဝက် 1.5 ကော်ဇော၏ ဧရိယာကို print ပါ -\n\n```\nRoom: 20\nRug: 7.07\n```
+Call them without geometry. in front. ⇒ ရှေ့တွင် geometry. မပါဘဲ ခေါ်ပါ။
+Import `temperature_tools` as `tt` and print each Celsius value in TEMPS in Fahrenheit:\n\n```\n0C = 32.0F\n37C = 98.6F\n100C = 212.0F\n``` ⇒ `temperature_tools` ကို `tt` အဖြစ် import လုပ်ပြီး TEMPS ထဲက Celsius တန်ဖိုးတစ်ခုစီကို Fahrenheit ဖြင့် print ပါ -\n\n```\n0C = 32.0F\n37C = 98.6F\n100C = 212.0F\n```
+Use the alias tt. ⇒ Alias tt ကို သုံးပါ။
+Make a module ⇒ Module ပြုလုပ်ပါ
+Write a module `mathkit.py` (from your code, with open) containing `double(n)` and `square(n)`. Then import it and print `double(21)` and `square(7)`:\n\n```\n42\n49\n``` ⇒ `double(n)` နှင့် `square(n)` ပါသော module `mathkit.py` ကို (သင့် code မှ open ဖြင့်) ရေးပါ။ ထို့နောက် import လုပ်ပြီး `double(21)` နှင့် `square(7)` ကို print ပါ -\n\n```\n42\n49\n```
+Write mathkit.py, then import it. ⇒ mathkit.py ကို ရေးပြီးမှ import လုပ်ပါ။
+Write the functions as text, with ⧵n for new lines. ⇒ Function များကို စာသားအဖြစ် ရေးပါ၊ စာကြောင်းအသစ်အတွက် ⧵n သုံးပါ။
+Import it after the file is written. ⇒ File ရေးပြီးမှ import လုပ်ပါ။
+Game settings ⇒ ဂိမ်း setting များ
+Import GAME and MAX_PLAYERS from the `settings` module and print:\n\n```\nSpace Race for up to 4 players\n``` ⇒ `settings` module မှ GAME နှင့် MAX_PLAYERS ကို import လုပ်ပြီး print ပါ -\n\n```\nSpace Race for up to 4 players\n```
+Use from settings import ... ⇒ from settings import ... ကို သုံးပါ။
+Import twice ⇒ နှစ်ကြိမ် import လုပ်ခြင်း
+`noisy.py` prints a message when it loads. Import it twice, then print its VALUE. Notice the message appears once:\n\n```\nnoisy is loading\n7\n``` ⇒ `noisy.py` က load လုပ်ချိန်တွင် message တစ်ခု print သည်။ ၎င်းကို နှစ်ကြိမ် import လုပ်ပြီး VALUE ကို print ပါ။ Message တစ်ကြိမ်သာ ပေါ်သည်ကို သတိပြုပါ -\n\n```\nnoisy is loading\n7\n```
+Two import lines. ⇒ Import စာကြောင်း နှစ်ကြောင်း။
+A module runs only on its first import. ⇒ Module သည် ပထမ import တွင်သာ run သည်။
+Guard the demo ⇒ Demo ကို ကာထားပါ
+Write `counter.py` (with open) holding `count_vowels(text)` and a demo `print("Demo:", count_vowels("education"))` that only runs when the file is run directly. Import it and print the vowels in `programming`:\n\n```\n3\n``` ⇒ `count_vowels(text)` နှင့် file ကို တိုက်ရိုက် run မှသာ run သော demo `print("Demo:", count_vowels("education"))` ပါသည့် `counter.py` ကို (open ဖြင့်) ရေးပါ။ Import လုပ်ပြီး `programming` ထဲက သရအရေအတွက်ကို print ပါ -\n\n```\n3\n```
+Use if __name__ == "__main__": in counter.py. ⇒ counter.py ထဲတွင် if __name__ == "__main__": ကို သုံးပါ။
+The demo goes under if __name__ == "__main__": inside counter.py. ⇒ Demo ကို counter.py အတွင်း if __name__ == "__main__": အောက်တွင် ထားပါ။
+Write the whole module as one string. ⇒ Module တစ်ခုလုံးကို string တစ်ခုအဖြစ် ရေးပါ။
+Use the `units` module to print 30 cm in inches, 10 inches in cm and 5 km in miles. Then print the module's public names (not starting with `_`):\n\n```\n11.81\n25.4\n3.11\n['cm_to_inch', 'inch_to_cm', 'km_to_miles']\n``` ⇒ `units` module ကို သုံးပြီး 30 cm ကို inch ဖြင့်၊ 10 inch ကို cm ဖြင့်၊ 5 km ကို mile ဖြင့် print ပါ။ ထို့နောက် module ၏ public အမည်များ (`_` ဖြင့် မစသည်များ) ကို print ပါ -\n\n```\n11.81\n25.4\n3.11\n['cm_to_inch', 'inch_to_cm', 'km_to_miles']\n```
+dir(units) lists every name. ⇒ dir(units) က အမည်တိုင်းကို စာရင်းပြသည်။
+Leave out names starting with _. ⇒ _ ဖြင့် စသော အမည်များကို ချန်ထားပါ။
+Read the docs ⇒ Documentation ဖတ်ခြင်း
+Print the docstring of the `textkit` module and of its `shout` function, then use shout:\n\n```\ntextkit.py: small tools for text.\nReturn the text in capitals with an exclamation mark.\nWELL DONE!\n``` ⇒ `textkit` module နှင့် ၎င်း၏ `shout` function ၏ docstring ကို print ပြီးနောက် shout ကို သုံးပါ -\n\n```\ntextkit.py: small tools for text.\nReturn the text in capitals with an exclamation mark.\nWELL DONE!\n```
+Use __doc__. ⇒ __doc__ ကို သုံးပါ။
+Bad lengths ⇒ မမှန်သော အလျားများ
+`units.cm_to_inch` raises ValueError for negative lengths. Convert each value in VALUES, printing `Error: MESSAGE` for bad ones:\n\n```\n2.54 cm = 1.0 in\nError: lengths can't be negative\n100 cm = 39.37 in\n``` ⇒ `units.cm_to_inch` က အနုတ်အလျားများအတွက် ValueError ဖြစ်စေသည်။ VALUES ထဲက တန်ဖိုးတစ်ခုစီကို ပြောင်းပြီး မမှန်သည်များအတွက် `Error: MESSAGE` ကို print ပါ -\n\n```\n2.54 cm = 1.0 in\nError: lengths can't be negative\n100 cm = 39.37 in\n```
+Catch the module's ValueError. ⇒ Module ၏ ValueError ကို ဖမ်းပါ။
+Errors raised inside a module reach your code. ⇒ Module အတွင်းဖြစ်သော error များသည် သင့် code သို့ ရောက်လာသည်။
+Modules working together ⇒ အတူအလုပ်လုပ်သော module များ
+`basket.py` imports `prices.py`. Use both: print each item in ORDER with its price from `prices.PRICES`, then the total from `basket.total`:\n\n```\ntea: £1.50\ncake: £2.75\ntea: £1.50\nTotal: £5.75\n``` ⇒ `basket.py` က `prices.py` ကို import လုပ်သည်။ နှစ်ခုလုံးကို သုံးပါ - ORDER ထဲက item တစ်ခုစီကို `prices.PRICES` မှ ဈေးနှုန်းနှင့်အတူ print ပြီးနောက် `basket.total` မှ စုစုပေါင်းကို print ပါ -\n\n```\ntea: £1.50\ncake: £2.75\ntea: £1.50\nTotal: £5.75\n```
+Import both modules. ⇒ Module နှစ်ခုလုံးကို import လုပ်ပါ။
+import basket and import prices. ⇒ import basket နှင့် import prices။
+Generate a config module ⇒ config module ကို ဖန်တီးခြင်း
+Write `config.py` from CONFIG: one line `NAME = VALUE` per item, using `repr(value)` so strings get quotes. Import it and print its settings:\n\n```\nApp: Notes\nDark mode: True\nFont size: 14\n``` ⇒ CONFIG မှ `config.py` ကို ရေးပါ - item တစ်ခုလျှင် `NAME = VALUE` စာကြောင်းတစ်ကြောင်း၊ string များတွင် quote ပါစေရန် `repr(value)` ကို သုံးပါ။ Import လုပ်ပြီး setting များကို print ပါ -\n\n```\nApp: Notes\nDark mode: True\nFont size: 14\n```
+Write config.py from the dictionary, then import it. ⇒ Dictionary မှ config.py ကို ရေးပြီးမှ import လုပ်ပါ။
+f"{name} = {value!r}⧵n" writes valid Python. ⇒ f"{name} = {value!r}⧵n" က မှန်ကန်သော Python ကို ရေးပေးသည်။
+Import after writing. ⇒ ရေးပြီးမှ import လုပ်ပါ။
+Write `find_module_file(name)` that returns the path of `name + ".py"` in the first folder of `sys.path` that has it, or `None`. Print the file name found for `local_tool` and the result for a missing module:\n\n```\nlocal_tool.py\nNone\n``` ⇒ `sys.path` ထဲက `name + ".py"` ရှိသော ပထမ folder ထဲရှိ ၎င်း၏ path ကို၊ မရှိလျှင် `None` ကို return လုပ်သော `find_module_file(name)` ကို ရေးပါ။ `local_tool` အတွက် တွေ့သော file အမည်နှင့် မရှိသော module အတွက် ရလဒ်ကို print ပါ -\n\n```\nlocal_tool.py\nNone\n```
+Loop over sys.path; use os.path.join and os.path.exists. ⇒ sys.path ကို loop ပတ်ပါ၊ os.path.join နှင့် os.path.exists ကို သုံးပါ။
+Fix: module name typo ⇒ ပြင်ပါ - module အမည် စာလုံးပေါင်းမှားခြင်း
+The program imports `randomtools`, but the module is called `random_tools`. Fix the import:\n\n```\nToday: apple\n``` ⇒ Program က `randomtools` ကို import လုပ်သော်လည်း module ၏ အမည်မှာ `random_tools` ဖြစ်သည်။ Import ကို ပြင်ပါ -\n\n```\nToday: apple\n```
+Keep from ... import pick. ⇒ from ... import pick ကို ထားပါ။
+Module names must match file names exactly. ⇒ Module အမည်များသည် file အမည်များနှင့် အတိအကျ ကိုက်ညီရမည်။
+Fix: noisy import ⇒ ပြင်ပါ - ဆူညံသော import
+The module this program writes prints a test line whenever it's imported. Guard the test inside the module so the program only prints:\n\n```\n25\n``` ⇒ ဤ program ရေးသော module က import လုပ်တိုင်း စမ်းသပ်စာကြောင်းကို print သည်။ Program က အောက်ပါကိုသာ print စေရန် module အတွင်းက စမ်းသပ်မှုကို ကာထားပါ -\n\n```\n25\n```
+Keep the test, but under the __main__ check. ⇒ စမ်းသပ်မှုကို ထားပါ၊ သို့သော် __main__ စစ်ဆေးချက်အောက်တွင် ထားပါ။
+Top-level prints run on import. ⇒ အပေါ်ဆုံးအဆင့် print များသည် import လုပ်လျှင် run သည်။
+if __name__ == "__main__": inside the module text. ⇒ Module စာသားအတွင်း if __name__ == "__main__":။
+Report card ⇒ အမှတ်စာရင်း
+Use the `grades` module: read marks until `done`, then print each mark with its letter, the average and the letter for the average. Bad input prints `Not a number`:\n\n```\nMark: 72\nMark: 58\nMark: abc\nNot a number\nMark: 64\nMark: done\n72: A\n58: C\n64: B\nAverage: 64.7 (B)\n``` ⇒ `grades` module ကို သုံးပါ - `done` အထိ အမှတ်များကို ဖတ်ပြီး အမှတ်တစ်ခုစီကို ၎င်း၏ အက္ခရာအဆင့်နှင့်အတူ၊ ပျမ်းမျှနှင့် ပျမ်းမျှ၏ အက္ခရာအဆင့်ကို print ပါ။ Input မှားလျှင် `Not a number` ကို print ပါ -\n\n```\nMark: 72\nMark: 58\nMark: abc\nNot a number\nMark: 64\nMark: done\n72: A\n58: C\n64: B\nAverage: 64.7 (B)\n```
+Use grades.letter and grades.average. ⇒ grades.letter နှင့် grades.average ကို သုံးပါ။
+Collect the marks first. ⇒ အမှတ်များကို အရင် စုပါ။
+grades.average(marks), then grades.letter(avg). ⇒ grades.average(marks) ပြီးမှ grades.letter(avg)။
+Word tools ⇒ စကားလုံး ကိရိယာများ
+Write `wordtools.py` (with open) with `count_words(text)` and `longest_word(text)` (the first longest). Import it and use it on SENTENCE:\n\n```\nWords: 9\nLongest: elephants\n``` ⇒ `count_words(text)` နှင့် `longest_word(text)` (ပထမ အရှည်ဆုံး) ပါသော `wordtools.py` ကို (open ဖြင့်) ရေးပါ။ Import လုပ်ပြီး SENTENCE ပေါ်တွင် သုံးပါ -\n\n```\nWords: 9\nLongest: elephants\n```
+Write the module, then import it. ⇒ Module ကို ရေးပြီးမှ import လုပ်ပါ။
+max(words, key=len) gives the first longest. ⇒ max(words, key=len) က ပထမ အရှည်ဆုံးကို ပေးသည်။
+Import after writing the file. ⇒ File ကို ရေးပြီးမှ import လုပ်ပါ။
+
+// == Tasks: Lesson 4
+Price check ⇒ ဈေးနှုန်း စစ်ခြင်း
+Use `from shop import prices` to print the price of cake:\n\n```\nCake: £2.75\n``` ⇒ `from shop import prices` ကို သုံးပြီး cake ၏ ဈေးနှုန်းကို print ပါ -\n\n```\nCake: £2.75\n```
+prices is a module inside shop. ⇒ prices သည် shop အတွင်းက module ဖြစ်သည်။
+Full dotted name ⇒ Dot ပါသော အမည်အပြည့်အစုံ
+Use `import shop.prices` and call `shop.prices.price_of` for soup:\n\n```\n3.2\n``` ⇒ `import shop.prices` ကို သုံးပြီး soup အတွက် `shop.prices.price_of` ကို ခေါ်ပါ -\n\n```\n3.2\n```
+Use the full dotted name. ⇒ Dot ပါသော အမည်အပြည့်အစုံကို သုံးပါ။
+Import a function ⇒ Function ကို import လုပ်ခြင်း
+Import just `total` from `shop.basket` and print the total of tea and soup:\n\n```\n4.7\n``` ⇒ `shop.basket` မှ `total` ကိုသာ import လုပ်ပြီး tea နှင့် soup ၏ စုစုပေါင်းကို print ပါ -\n\n```\n4.7\n```
+Package shortcuts ⇒ Package ဖြတ်လမ်းများ
+`shop/__init__.py` defines VERSION and a shortcut to price_of. Use `import shop` only:\n\n```\nshop 1.0\ntea costs 1.5\n``` ⇒ `shop/__init__.py` က VERSION နှင့် price_of သို့ ဖြတ်လမ်းကို သတ်မှတ်ထားသည်။ `import shop` ကိုသာ သုံးပါ -\n\n```\nshop 1.0\ntea costs 1.5\n```
+Only import shop. ⇒ shop ကိုသာ import လုပ်ပါ။
+__init__.py's names become shop.NAME. ⇒ __init__.py ထဲက အမည်များသည် shop.NAME ဖြစ်လာသည်။
+Inside the folder ⇒ Folder အတွင်း
+Print whether `shop/__init__.py` exists and the sorted `.py` files in the shop folder:\n\n```\nRegular package: True\n['__init__.py', 'basket.py', 'prices.py']\n``` ⇒ `shop/__init__.py` ရှိမရှိနှင့် shop folder ထဲက `.py` file များကို စီပြီး print ပါ -\n\n```\nRegular package: True\n['__init__.py', 'basket.py', 'prices.py']\n```
+Use os.path.exists and os.listdir. ⇒ os.path.exists နှင့် os.listdir ကို သုံးပါ။
+A package is just a folder. ⇒ Package သည် folder တစ်ခုသာ ဖြစ်သည်။
+Filter names ending in .py and sort them. ⇒ .py ဖြင့် ဆုံးသော အမည်များကို စစ်ထုတ်ပြီး စီပါ။
+Relative imports at work ⇒ Relative import များ အလုပ်လုပ်ပုံ
+`shop/basket.py` gets prices through a relative import. Print the total for each order in ORDERS using `shop.basket.total`:\n\n```\nOrder 1: £4.25\nOrder 2: £6.40\nOrder 3: £0.00\n``` ⇒ `shop/basket.py` က ဈေးနှုန်းများကို relative import ဖြင့် ယူသည်။ ORDERS ထဲက အော်ဒါတစ်ခုစီ၏ စုစုပေါင်းကို `shop.basket.total` သုံးပြီး print ပါ -\n\n```\nOrder 1: £4.25\nOrder 2: £6.40\nOrder 3: £0.00\n```
+Use shop.basket. ⇒ shop.basket ကို သုံးပါ။
+Make the package `games` (with open): an empty `games/__init__.py` and `games/dice.py` with `describe(sides)` returning `A SIDES-sided die`. Import and use it:\n\n```\nA 6-sided die\nA 20-sided die\n``` ⇒ Package `games` ကို (open ဖြင့်) လုပ်ပါ - ဗလာ `games/__init__.py` နှင့် `A SIDES-sided die` ကို return လုပ်သော `describe(sides)` ပါသည့် `games/dice.py`။ Import လုပ်ပြီး သုံးပါ -\n\n```\nA 6-sided die\nA 20-sided die\n```
+Create the folder and both files, then import. ⇒ Folder နှင့် file နှစ်ခုလုံးကို ဖန်တီးပြီးမှ import လုပ်ပါ။
+Write both files before importing. ⇒ Import မလုပ်မီ file နှစ်ခုလုံးကို ရေးပါ။
+Zoo sounds ⇒ တိရစ္ဆာန်ရုံ အသံများ
+The `zoo` package has a subpackage `animals` with `cats` and `birds` modules. Print each module's dotted name and sound, then the cat NAMES:\n\n```\nzoo.animals.cats: purr\nzoo.animals.birds: tweet\nlion, tiger, lynx\n``` ⇒ `zoo` package တွင် `cats` နှင့် `birds` module ပါသော `animals` subpackage ရှိသည်။ Module တစ်ခုစီ၏ dot ပါသော အမည်နှင့် အသံကို print ပြီးနောက် ကြောင်များ၏ NAMES ကို print ပါ -\n\n```\nzoo.animals.cats: purr\nzoo.animals.birds: tweet\nlion, tiger, lynx\n```
+Import both modules from zoo.animals. ⇒ zoo.animals မှ module နှစ်ခုလုံးကို import လုပ်ပါ။
+module.__name__ gives the dotted name. ⇒ module.__name__ က dot ပါသော အမည်ကို ပေးသည်။
+Package docs ⇒ Package documentation
+Print the docstring of the `library` package, then each book from `library.books.BOOKS` as `TITLE (YEAR)`:\n\n```\nlibrary: books and searching.\nWonder (2012)\nMatilda (1988)\nThe BFG (1982)\nHoles (1998)\n``` ⇒ `library` package ၏ docstring ကို print ပြီးနောက် `library.books.BOOKS` ထဲက စာအုပ်တစ်အုပ်စီကို `TITLE (YEAR)` ပုံစံဖြင့် print ပါ -\n\n```\nlibrary: books and searching.\nWonder (2012)\nMatilda (1988)\nThe BFG (1982)\nHoles (1998)\n```
+Use __doc__ and library.books. ⇒ __doc__ နှင့် library.books ကို သုံးပါ။
+The package docstring is in __init__.py. ⇒ Package docstring သည် __init__.py ထဲတွင် ရှိသည်။
+Search the library ⇒ Library ထဲ ရှာခြင်း
+Use `library.search` to print Dahl's books and the books from before 1990:\n\n```\nDahl: Matilda, The BFG\nBefore 1990: Matilda, The BFG\n``` ⇒ `library.search` ကို သုံးပြီး Dahl ၏ စာအုပ်များနှင့် 1990 မတိုင်မီက စာအုပ်များကို print ပါ -\n\n```\nDahl: Matilda, The BFG\nBefore 1990: Matilda, The BFG\n```
+Use by_author and before. ⇒ by_author နှင့် before ကို သုံးပါ။
+Package from a plan ⇒ အစီအစဉ်မှ package
+Write every file in PLAN (a dictionary of path to text), making folders as needed. Then import `tools.text` and `tools.numbers` and use them:\n\n```\nHELLO\n15\n``` ⇒ PLAN (path မှ စာသားသို့ dictionary) ထဲက file တိုင်းကို လိုအပ်သော folder များ လုပ်ပြီး ရေးပါ။ ထို့နောက် `tools.text` နှင့် `tools.numbers` ကို import လုပ်ပြီး သုံးပါ -\n\n```\nHELLO\n15\n```
+Use os.makedirs with os.path.dirname. ⇒ os.makedirs ကို os.path.dirname နှင့် သုံးပါ။
+os.path.dirname("tools/text.py") is "tools". ⇒ os.path.dirname("tools/text.py") သည် "tools" ဖြစ်သည်။
+Write all files before importing. ⇒ Import မလုပ်မီ file အားလုံးကို ရေးပါ။
+Plugin loader ⇒ Plugin loader
+The `plugins` package has one module per plugin, each with `run()`. Use `importlib.import_module("plugins." + name)` to load each name in ENABLED and print its result:\n\n```\nhello: Hello from a plugin\nupper: SHOUTING\nreverse: desrever\n``` ⇒ `plugins` package တွင် plugin တစ်ခုလျှင် module တစ်ခု ရှိပြီး တစ်ခုစီတွင် `run()` ပါသည်။ ENABLED ထဲက အမည်တစ်ခုစီကို `importlib.import_module("plugins." + name)` ဖြင့် load လုပ်ပြီး ရလဒ်ကို print ပါ -\n\n```\nhello: Hello from a plugin\nupper: SHOUTING\nreverse: desrever\n```
+Load the modules by name with importlib. ⇒ importlib ဖြင့် module များကို အမည်အလိုက် load လုပ်ပါ။
+importlib.import_module takes the dotted name as a string. ⇒ importlib.import_module က dot ပါသော အမည်ကို string အဖြစ် ယူသည်။
+It returns the module. ⇒ ၎င်းက module ကို return လုပ်သည်။
+Package tree ⇒ Package သစ်ပင်ပုံ
+Print the `library` package as a tree: folder names end with `/`, contents are indented 4 spaces per level, everything sorted, `__pycache__` left out:\n\n```\nlibrary/\n    __init__.py\n    books.py\n    search.py\n``` ⇒ `library` package ကို သစ်ပင်ပုံဖြင့် print ပါ - folder အမည်များသည် `/` ဖြင့် ဆုံးပြီး ပါဝင်သည်များကို အဆင့်တစ်ဆင့်လျှင် space 4 ခု indent လုပ်ပါ၊ အားလုံးကို စီပြီး `__pycache__` ကို ချန်ထားပါ -\n\n```\nlibrary/\n    __init__.py\n    books.py\n    search.py\n```
+Write a recursive function using os.listdir and os.path.isdir. ⇒ os.listdir နှင့် os.path.isdir သုံးသော recursive function ကို ရေးပါ။
+The function calls itself for folders. ⇒ Folder များအတွက် function က ၎င်းကိုယ်တိုင်ကို ခေါ်သည်။
+"    " * depth indents. ⇒ "    " * depth က indent လုပ်ပေးသည်။
+Fix: relative import in main ⇒ ပြင်ပါ - program အဓိကတွင် relative import
+The main program uses a relative import, which only works inside packages. Use the full name instead:\n\n```\n2.75\n``` ⇒ Program အဓိကက relative import ကို သုံးထားသည်၊ ၎င်းသည် package အတွင်းတွင်သာ အလုပ်လုပ်သည်။ အမည်အပြည့်အစုံကို သုံးပါ -\n\n```\n2.75\n```
+Import from shop.prices. ⇒ shop.prices မှ import လုပ်ပါ။
+The dot means "this package", but main isn't in one. ⇒ Dot သည် "ဤ package" ဟု ဆိုလိုသော်လည်း program အဓိကသည် package ထဲတွင် မရှိပါ။
+Fix: wrong path ⇒ ပြင်ပါ - path မှားခြင်း
+The program imports `price` from `shop`, but the function is `price_of` in `shop.prices`... and `shop.basket` is spelt `shop.baskets`. Fix both imports:\n\n```\n1.5\n4.25\n``` ⇒ Program က `shop` မှ `price` ကို import လုပ်သော်လည်း function သည် `shop.prices` ထဲက `price_of` ဖြစ်သည်... ပြီးတော့ `shop.basket` ကို `shop.baskets` ဟု ရေးထားသည်။ Import နှစ်ခုလုံးကို ပြင်ပါ -\n\n```\n1.5\n4.25\n```
+Fix the two import lines. ⇒ Import စာကြောင်းနှစ်ကြောင်းကို ပြင်ပါ။
+Look at the file names in the setup. ⇒ Setup ထဲက file အမည်များကို ကြည့်ပါ။
+price_of, and basket without s. ⇒ price_of၊ ပြီးတော့ s မပါသော basket။
+Library desk ⇒ Library ကောင်တာ
+Commands until `quit`, using the `library` package: `author NAME` lists that author's titles (or `None found`), `before YEAR` lists older titles, anything else prints `Unknown command`:\n\n```\n> author dahl\nMatilda, The BFG\n> author smith\nNone found\n> before 2000\nMatilda, The BFG, Holes\n> borrow\nUnknown command\n> quit\n``` ⇒ `library` package ကို သုံးပြီး `quit` အထိ command များ - `author NAME` က ထိုစာရေးဆရာ၏ စာအုပ်အမည်များ (သို့မဟုတ် `None found`) ကို၊ `before YEAR` က ပိုဟောင်းသော စာအုပ်အမည်များကို စာရင်းပြသည်၊ အခြားအရာမှန်သမျှ `Unknown command` ကို print သည် -\n\n```\n> author dahl\nMatilda, The BFG\n> author smith\nNone found\n> before 2000\nMatilda, The BFG, Holes\n> borrow\nUnknown command\n> quit\n```
+Use library.search. ⇒ library.search ကို သုံးပါ။
+split(maxsplit=1) separates the command from its value. ⇒ split(maxsplit=1) က command ကို ၎င်း၏ တန်ဖိုးနှင့် ခွဲသည်။
+Shop receipt ⇒ ဆိုင် ပြေစာ
+Use the `shop` package to print a receipt for ORDER: each item and price, then the total from `shop.basket` and the package version:\n\n```\ntea   £1.50\ncake  £2.75\nsoup  £3.20\nTotal £7.45\n(shop 1.0)\n``` ⇒ `shop` package ကို သုံးပြီး ORDER အတွက် ပြေစာ print ပါ - item တစ်ခုစီနှင့် ဈေးနှုန်း၊ ထို့နောက် `shop.basket` မှ စုစုပေါင်းနှင့် package version -\n\n```\ntea   £1.50\ncake  £2.75\nsoup  £3.20\nTotal £7.45\n(shop 1.0)\n```
+Use shop.price_of, shop.basket.total and shop.VERSION. ⇒ shop.price_of၊ shop.basket.total နှင့် shop.VERSION ကို သုံးပါ။
+f"{item:<6}" pads to 6 characters. ⇒ f"{item:<6}" က စာလုံး 6 လုံးအထိ space ဖြည့်သည်။
+
+// == Tasks: Lesson 5
+Installed or missing ⇒ Install လုပ်ထားသလား၊ မရှိသလား
+Use `importlib.util.find_spec` to print whether each module in NAMES is installed:\n\n```\njson: installed\ncsv: installed\nmade_up_pkg_xyz: missing\n``` ⇒ `importlib.util.find_spec` ကို သုံးပြီး NAMES ထဲက module တစ်ခုစီ install လုပ်ထားခြင်း ရှိမရှိ print ပါ -\n\n```\njson: installed\ncsv: installed\nmade_up_pkg_xyz: missing\n```
+Use find_spec. ⇒ find_spec ကို သုံးပါ။
+The exercises run without internet, so they work with package names, versions and files instead of installing anything. ⇒ လေ့ကျင့်ခန်းများသည် internet မပါဘဲ run သဖြင့် ဘာမှ install မလုပ်ဘဲ package အမည်၊ version နှင့် file များဖြင့် အလုပ်လုပ်သည်။
+Read a pin ⇒ သတ်မှတ်ထားသော version ကို ဖတ်ခြင်း
+Split the requirement PIN into the package and its version:\n\n```\nPackage: flask\nVersion: 3.0.2\n``` ⇒ Requirement PIN ကို package နှင့် ၎င်း၏ version အဖြစ် ခွဲပါ -\n\n```\nPackage: flask\nVersion: 3.0.2\n```
+One install command ⇒ Install command တစ်ခုတည်း
+Print one pip command that installs every package in PACKAGES:\n\n```\npython -m pip install requests rich pandas\n``` ⇒ PACKAGES ထဲက package တိုင်းကို install လုပ်သော pip command တစ်ခု print ပါ -\n\n```\npython -m pip install requests rich pandas\n```
+Use join. ⇒ join ကို သုံးပါ။
+Start with "python -m pip install ". ⇒ "python -m pip install " ဖြင့် စပါ။
+Version to numbers ⇒ Version မှ ဂဏန်းများသို့
+Write `as_tuple(version)` that turns `"2.31.0"` into `(2, 31, 0)`. Print it for each version in VERSIONS:\n\n```\n(2, 31, 0)\n(1, 10, 2)\n(3, 0, 0)\n``` ⇒ `"2.31.0"` ကို `(2, 31, 0)` အဖြစ် ပြောင်းသော `as_tuple(version)` ကို ရေးပါ။ VERSIONS ထဲက version တစ်ခုစီအတွက် print ပါ -\n\n```\n(2, 31, 0)\n(1, 10, 2)\n(3, 0, 0)\n```
+Return a tuple of ints. ⇒ int များ၏ tuple ကို return လုပ်ပါ။
+Write requirements.txt ⇒ requirements.txt ကို ရေးခြင်း
+Write PINS to `requirements.txt` as `name==version` lines in alphabetical order, then print the count:\n\n```\nWrote 3 requirements\n``` ⇒ PINS ကို `requirements.txt` ထဲ `name==version` စာကြောင်းများအဖြစ် အက္ခရာစဉ်အတိုင်း ရေးပြီး အရေအတွက်ကို print ပါ -\n\n```\nWrote 3 requirements\n```
+Sorted by name. ⇒ အမည်အလိုက် စီပါ။
+sorted(PINS) gives the names in order. ⇒ sorted(PINS) က အမည်များကို အစဉ်အတိုင်း ပေးသည်။
+List the requirements ⇒ Requirement များကို စာရင်းပြခြင်း
+Read `requirements.txt`, skipping blank lines and comments, and print the package names (without versions or operators) and the count:\n\n```\nrequests\nflask\nrich\npandas\n4 packages\n``` ⇒ `requirements.txt` ကို စာကြောင်းဗလာနှင့် comment များ ကျော်ပြီး ဖတ်ပါ၊ package အမည်များ (version နှင့် operator မပါ) နှင့် အရေအတွက်ကို print ပါ -\n\n```\nrequests\nflask\nrich\npandas\n4 packages\n```
+Handle ==, >= and plain names. ⇒ ==၊ >= နှင့် အမည်သက်သက်များကို ကိုင်တွယ်ပါ။
+Skip lines that are empty or start with #. ⇒ ဗလာဖြစ်သော သို့မဟုတ် # ဖြင့် စသော စာကြောင်းများကို ကျော်ပါ။
+split("==")[0] keeps the name. ⇒ split("==")[0] က အမည်ကို ယူသည်။
+Which is newer? ⇒ ဘယ်ဟာ ပိုသစ်သလဲ။
+Write `newer(a, b)` that returns the newer of two versions, comparing tuples of ints. Print it for each pair:\n\n```\n1.10.0\n2.0.1\n3.2.0\n``` ⇒ int tuple များကို နှိုင်းယှဉ်ပြီး version နှစ်ခုအနက် ပိုသစ်သည်ကို return လုပ်သော `newer(a, b)` ကို ရေးပါ။ အတွဲတစ်ခုစီအတွက် print ပါ -\n\n```\n1.10.0\n2.0.1\n3.2.0\n```
+Compare as numbers, not text. ⇒ စာသားမဟုတ်ဘဲ ဂဏန်းအဖြစ် နှိုင်းယှဉ်ပါ။
+Text comparison gets 1.10 vs 1.9 wrong. ⇒ စာသားအဖြစ် နှိုင်းယှဉ်လျှင် 1.10 နှင့် 1.9 မှားသည်။
+Compare tuples of ints. ⇒ int tuple များကို နှိုင်းယှဉ်ပါ။
+Parse any requirement ⇒ မည်သည့် requirement မဆို ခွဲခြမ်းခြင်း
+Write `parse(line)` returning `(name, operator, version)`: operator is `==`, `>=` or `<=`, or `(name, "", "")` for a plain name. Print it for LINES:\n\n```\n('requests', '==', '2.31.0')\n('flask', '>=', '3.0')\n('numpy', '<=', '1.26.4')\n('rich', '', '')\n``` ⇒ `(name, operator, version)` ကို return လုပ်သော `parse(line)` ကို ရေးပါ - operator သည် `==`၊ `>=` သို့မဟုတ် `<=` ဖြစ်ပြီး အမည်သက်သက်အတွက် `(name, "", "")` ဖြစ်သည်။ LINES အတွက် print ပါ -\n\n```\n('requests', '==', '2.31.0')\n('flask', '>=', '3.0')\n('numpy', '<=', '1.26.4')\n('rich', '', '')\n```
+Check each operator. ⇒ Operator တစ်ခုစီကို စစ်ပါ။
+Try each operator in turn. ⇒ Operator တစ်ခုစီကို အလှည့်ကျ စမ်းပါ။
+Strip spaces from both parts. ⇒ အပိုင်းနှစ်ခုလုံးမှ space များကို ဖယ်ပါ။
+Outdated packages ⇒ ခေတ်နောက်ကျသော package များ
+Compare INSTALLED with LATEST and print the packages that need upgrading, alphabetically, as `name: old -> new`, then the count:\n\n```\nflask: 2.3.3 -> 3.0.2\nrequests: 2.30.0 -> 2.31.0\n2 to upgrade\n``` ⇒ INSTALLED ကို LATEST နှင့် နှိုင်းယှဉ်ပြီး upgrade လုပ်ရန် လိုသော package များကို အက္ခရာစဉ်အတိုင်း `name: old -> new` ပုံစံဖြင့် print ပါ၊ ထို့နောက် အရေအတွက်ကို print ပါ -\n\n```\nflask: 2.3.3 -> 3.0.2\nrequests: 2.30.0 -> 2.31.0\n2 to upgrade\n```
+Compare versions as numbers. ⇒ Version များကို ဂဏန်းအဖြစ် နှိုင်းယှဉ်ပါ။
+numpy 1.26.10 is newer than 1.26.4: text comparison would get this wrong. ⇒ numpy 1.26.10 သည် 1.26.4 ထက် ပိုသစ်သည် - စာသားအဖြစ် နှိုင်းယှဉ်လျှင် မှားမည်။
+Only print when the latest is bigger. ⇒ နောက်ဆုံး version ပိုကြီးမှသာ print ပါ။
+Tidy a freeze ⇒ freeze ကို ရှင်းလင်းခြင်း
+FREEZE is the output of `pip freeze`, in a messy order with mixed case. Write it to `requirements.txt` in lower case, sorted by name, and print the count:\n\n```\nSaved 4 pinned packages\n``` ⇒ FREEZE သည် အစဉ်မကျ၊ စာလုံးကြီးသေး ရောနေသော `pip freeze` ၏ output ဖြစ်သည်။ ၎င်းကို စာလုံးသေးဖြင့် အမည်အလိုက် စီပြီး `requirements.txt` ထဲ ရေးကာ အရေအတွက်ကို print ပါ -\n\n```\nSaved 4 pinned packages\n```
+Lower case, sorted. ⇒ စာလုံးသေး၊ စီထား။
+splitlines() gives one line each. ⇒ splitlines() က တစ်ကြောင်းချင်း ပေးသည်။
+Write `satisfies(version, spec)` where spec is an operator (`==`, `!=`, `>=`, `<=`, `>`, `<`) followed by a version. Compare as tuples. Print the TABLE results:\n\n```\n2.31.0 ==2.31.0 True\n2.31.0 >=3.0.0 False\n1.10.0 >1.9.0 True\n3.0.0 <3.0.0 False\n1.2.3 !=1.2.4 True\n``` ⇒ Operator (`==`, `!=`, `>=`, `<=`, `>`, `<`) နောက်တွင် version ပါသော spec အတွက် `satisfies(version, spec)` ကို ရေးပါ။ Tuple အဖြစ် နှိုင်းယှဉ်ပါ။ TABLE ရလဒ်များကို print ပါ -\n\n```\n2.31.0 ==2.31.0 True\n2.31.0 >=3.0.0 False\n1.10.0 >1.9.0 True\n3.0.0 <3.0.0 False\n1.2.3 !=1.2.4 True\n```
+Check two-character operators before one-character ones. ⇒ စာလုံးတစ်လုံး operator များမတိုင်မီ စာလုံးနှစ်လုံး operator များကို စစ်ပါ။
+Check ">=" before ">", or ">=3" looks like ">" plus "=3". ⇒ ">=" ကို ">" မတိုင်မီ စစ်ပါ၊ မဟုတ်လျှင် ">=3" သည် ">" နှင့် "=3" ဟု ထင်ရမည်။
+spec[len(op):] is the version part. ⇒ spec[len(op):] သည် version အပိုင်း ဖြစ်သည်။
+For each requirement in REQUIRED (`name==version`), print `OK`, `missing` or `wrong version (have X)` using INSTALLED, then a summary:\n\n```\nrequests: OK\nflask: wrong version (have 2.3.3)\nrich: missing\npandas: OK\n2 of 4 OK\n``` ⇒ REQUIRED (`name==version`) ထဲက requirement တစ်ခုစီအတွက် INSTALLED ကို သုံးပြီး `OK`၊ `missing` သို့မဟုတ် `wrong version (have X)` ကို print ပါ၊ ထို့နောက် အနှစ်ချုပ်ကို print ပါ -\n\n```\nrequests: OK\nflask: wrong version (have 2.3.3)\nrich: missing\npandas: OK\n2 of 4 OK\n```
+Compare each requirement with INSTALLED. ⇒ Requirement တစ်ခုစီကို INSTALLED နှင့် နှိုင်းယှဉ်ပါ။
+INSTALLED.get(name) is None when missing. ⇒ မရှိလျှင် INSTALLED.get(name) သည် None ဖြစ်သည်။
+Count the OK ones. ⇒ OK ဖြစ်သည်များကို ရေတွက်ပါ။
+Merge two lists ⇒ စာရင်းနှစ်ခု ပေါင်းခြင်း
+Two teammates have their own requirements files. Merge them into `requirements.txt` (sorted, one line per package). If they pin different versions, keep the newer and print a warning:\n\n```\nflask: 2.3.3 vs 3.0.2, keeping 3.0.2\nMerged 4 packages\n``` ⇒ အဖွဲ့ဖော်နှစ်ယောက်တွင် ကိုယ်ပိုင် requirements file များ ရှိသည်။ ၎င်းတို့ကို `requirements.txt` ထဲ ပေါင်းပါ (စီထား၊ package တစ်ခုလျှင် တစ်ကြောင်း)။ Version မတူလျှင် ပိုသစ်သည်ကို ထားပြီး သတိပေးချက် print ပါ -\n\n```\nflask: 2.3.3 vs 3.0.2, keeping 3.0.2\nMerged 4 packages\n```
+Compare versions as tuples. ⇒ Version များကို tuple အဖြစ် နှိုင်းယှဉ်ပါ။
+A dictionary from name to version. ⇒ အမည်မှ version သို့ dictionary တစ်ခု။
+max(a, b, key=as_tuple) picks the newer. ⇒ max(a, b, key=as_tuple) က ပိုသစ်သည်ကို ရွေးသည်။
+Fix: text comparison ⇒ ပြင်ပါ - စာသားဖြင့် နှိုင်းယှဉ်ခြင်း
+The program says 1.9.0 is the newest, because it compares versions as text. Compare tuples of ints instead:\n\n```\nNewest: 1.10.0\n``` ⇒ Program က version များကို စာသားအဖြစ် နှိုင်းယှဉ်သဖြင့် 1.9.0 သည် အသစ်ဆုံးဟု ပြောသည်။ int tuple များကို နှိုင်းယှဉ်ပါ -\n\n```\nNewest: 1.10.0\n```
+Keep max(). ⇒ max() ကို ထားပါ။
+max can take a key function. ⇒ max က key function ကို ယူနိုင်သည်။
+Fix: comments and blanks ⇒ ပြင်ပါ - comment နှင့် စာကြောင်းဗလာများ
+The program crashes on the comment and blank lines in requirements.txt. Skip them:\n\n```\nrequests 2.31.0\npandas 2.2.1\n``` ⇒ requirements.txt ထဲက comment နှင့် စာကြောင်းဗလာများတွင် program ရပ်သွားသည်။ ၎င်းတို့ကို ကျော်ပါ -\n\n```\nrequests 2.31.0\npandas 2.2.1\n```
+Keep the split at ==. ⇒ == တွင် ခွဲသည်ကို ထားပါ။
+Strip the line first. ⇒ စာကြောင်းကို အရင် strip လုပ်ပါ။
+continue past empty lines and comments. ⇒ စာကြောင်းဗလာနှင့် comment များကို continue ဖြင့် ကျော်ပါ။
+Requirements editor ⇒ Requirements editor
+Commands until `quit`: `add NAME==VERSION` (adds or replaces), `remove NAME`, `list` (sorted, or `No packages`), `save` (writes requirements.txt sorted and prints `Saved N`). Bad commands print `Unknown command`:\n\n```\n> add rich==13.7.1\n> add flask==3.0.2\n> add flask==3.0.3\n> list\nflask==3.0.3\nrich==13.7.1\n> remove rich\n> save\nSaved 1\n> fly\nUnknown command\n> quit\n``` ⇒ `quit` အထိ command များ - `add NAME==VERSION` (ထည့် သို့မဟုတ် အစားထိုး)၊ `remove NAME`၊ `list` (စီထား၊ သို့မဟုတ် `No packages`)၊ `save` (requirements.txt ကို စီပြီး ရေးကာ `Saved N` ကို print)။ Command မှားလျှင် `Unknown command` ကို print ပါ -\n\n```\n> add rich==13.7.1\n> add flask==3.0.2\n> add flask==3.0.3\n> list\nflask==3.0.3\nrich==13.7.1\n> remove rich\n> save\nSaved 1\n> fly\nUnknown command\n> quit\n```
+Keep the packages in a dictionary. ⇒ Package များကို dictionary ထဲ ထားပါ။
+pop(name, None) removes without an error. ⇒ pop(name, None) က error မဖြစ်ဘဲ ဖယ်ရှားသည်။
+Pin report ⇒ Version သတ်မှတ်မှု အစီရင်ခံစာ
+Read `requirements.txt` (skip comments and blanks) and sort the packages into pinned (`==`), ranged (`>=`, `<=`) and unpinned. Print each group:\n\n```\nPinned: requests, pandas\nRanged: flask\nUnpinned: rich\n``` ⇒ `requirements.txt` ကို ဖတ်ပြီး (comment နှင့် ဗလာများ ကျော်ပါ) package များကို pinned (`==`)၊ ranged (`>=`, `<=`) နှင့် unpinned ဟု ခွဲပါ။ အုပ်စုတစ်ခုစီကို print ပါ -\n\n```\nPinned: requests, pandas\nRanged: flask\nUnpinned: rich\n```
+Check == before the others. ⇒ အခြားသည်များမတိုင်မီ == ကို စစ်ပါ။
+Skip blank lines and comments. ⇒ စာကြောင်းဗလာနှင့် comment များကို ကျော်ပါ။
+Collect names in three lists. ⇒ အမည်များကို list သုံးခုထဲ စုပါ။
+
+// == Tasks: Lesson 6
+Am I in one? ⇒ အထဲမှာ ရောက်နေသလား။
+Write `in_venv()` that returns True when a virtual environment is active. Print the answer as yes or no:\n\n```\nVirtual environment: no\n``` ⇒ Virtual environment ဖွင့်ထားချိန်တွင် True ကို return လုပ်သော `in_venv()` ကို ရေးပါ။ အဖြေကို yes သို့မဟုတ် no ဖြင့် print ပါ -\n\n```\nVirtual environment: no\n```
+Compare sys.prefix with sys.base_prefix. ⇒ sys.prefix ကို sys.base_prefix နှင့် နှိုင်းယှဉ်ပါ။
+How do I activate? ⇒ ဘယ်လို activate လုပ်မလဲ။
+Ask for the system (`windows`, `macos` or `linux`) and print the activate command for `.venv`, or `Unknown system`:\n\n```\nSystem: windows\n.venv\Scripts\activate\n``` ⇒ စနစ်ကို မေးပြီး (`windows`, `macos` သို့မဟုတ် `linux`) `.venv` အတွက် activate command ကို သို့မဟုတ် `Unknown system` ကို print ပါ -\n\n```\nSystem: windows\n.venv\Scripts\activate\n```
+Handle all three systems. ⇒ စနစ်သုံးမျိုးလုံးကို ကိုင်တွယ်ပါ။
+A raw string r"..." keeps backslashes. ⇒ Raw string r"..." က backslash များကို မပြောင်းဘဲ ထားသည်။
+lower() makes macOS match macos. ⇒ lower() ကြောင့် macOS သည် macos နှင့် ကိုက်ညီသည်။
+The create command ⇒ ဖန်တီးသည့် command
+Write `create_command(name)` returning the command that creates a venv with that name. Print it for `.venv` and `env2`:\n\n```\npython -m venv .venv\npython -m venv env2\n``` ⇒ ထိုအမည်ဖြင့် venv ကို ဖန်တီးသော command ကို return လုပ်သည့် `create_command(name)` ကို ရေးပါ။ `.venv` နှင့် `env2` အတွက် print ပါ -\n\n```\npython -m venv .venv\npython -m venv env2\n```
+Return the text. ⇒ စာသားကို return လုပ်ပါ။
+Ignore the venv ⇒ venv ကို လျစ်လျူရှုခြင်း
+Write `.gitignore` containing `.venv/` and `__pycache__/` (one per line), then print the file:\n\n```\n.venv/\n__pycache__/\n``` ⇒ `.venv/` နှင့် `__pycache__/` ပါသော `.gitignore` ကို (တစ်ကြောင်းလျှင် တစ်ခု) ရေးပြီး file ကို print ပါ -\n\n```\n.venv/\n__pycache__/\n```
+One entry per line. ⇒ တစ်ကြောင်းလျှင် တစ်ခု။
+Write both lines with ⧵n. ⇒ စာကြောင်းနှစ်ကြောင်းလုံးကို ⧵n ဖြင့် ရေးပါ။
+Is there a venv here? ⇒ ဤနေရာတွင် venv ရှိသလား။
+Print `Found a virtual environment in .venv` if `.venv/pyvenv.cfg` exists, otherwise `No virtual environment`:\n\n```\nFound a virtual environment in .venv\n``` ⇒ `.venv/pyvenv.cfg` ရှိလျှင် `Found a virtual environment in .venv` ကို၊ မရှိလျှင် `No virtual environment` ကို print ပါ -\n\n```\nFound a virtual environment in .venv\n```
+Check for pyvenv.cfg. ⇒ pyvenv.cfg ရှိမရှိ စစ်ပါ။
+Every venv has a pyvenv.cfg. ⇒ venv တိုင်းတွင် pyvenv.cfg ရှိသည်။
+Read pyvenv.cfg ⇒ pyvenv.cfg ကို ဖတ်ခြင်း
+Read `.venv/pyvenv.cfg` into a dictionary (each line is `key = value`) and print some settings:\n\n```\nPython 3.12.4\nShares system packages: false\nMade with: python3 -m venv\n``` ⇒ `.venv/pyvenv.cfg` ကို dictionary ထဲ ဖတ်ပြီး (စာကြောင်းတစ်ကြောင်းစီသည် `key = value`) setting အချို့ကို print ပါ -\n\n```\nPython 3.12.4\nShares system packages: false\nMade with: python3 -m venv\n```
+Build a dictionary first. ⇒ အရင် dictionary တည်ဆောက်ပါ။
+split(" = ", 1) splits only at the first one. ⇒ split(" = ", 1) က ပထမတစ်ခုတွင်သာ ခွဲသည်။
+os.path.basename of the first word gives python3. ⇒ ပထမစကားလုံး၏ os.path.basename က python3 ကို ပေးသည်။
+Find the environments ⇒ Environment များကို ရှာခြင်း
+The `projects` folder has several subfolders. Print the ones that contain a `pyvenv.cfg` (sorted), then the count:\n\n```\napp_env\ngame_env\n2 environments\n``` ⇒ `projects` folder တွင် subfolder များစွာ ရှိသည်။ `pyvenv.cfg` ပါသည်များကို (စီထား) print ပြီးနောက် အရေအတွက်ကို print ပါ -\n\n```\napp_env\ngame_env\n2 environments\n```
+Use os.listdir and os.path.exists. ⇒ os.listdir နှင့် os.path.exists ကို သုံးပါ။
+Sort os.listdir("projects"). ⇒ os.listdir("projects") ကို စီပါ။
+Check os.path.join("projects", name, "pyvenv.cfg"). ⇒ os.path.join("projects", name, "pyvenv.cfg") ကို စစ်ပါ။
+Make a real venv ⇒ တကယ့် venv ပြုလုပ်ခြင်း
+Use `venv.create("tools_env", with_pip=False)` to create an environment, then print whether its pyvenv.cfg exists and its include-system-site-packages setting:\n\n```\npyvenv.cfg: True\ninclude-system-site-packages: false\n``` ⇒ `venv.create("tools_env", with_pip=False)` ဖြင့် environment ကို ဖန်တီးပြီးနောက် ၎င်း၏ pyvenv.cfg ရှိမရှိနှင့် include-system-site-packages setting ကို print ပါ -\n\n```\npyvenv.cfg: True\ninclude-system-site-packages: false\n```
+Use the venv module. ⇒ venv module ကို သုံးပါ။
+Read the cfg line by line. ⇒ cfg ကို တစ်ကြောင်းချင်း ဖတ်ပါ။
+Setup script ⇒ Setup script
+Write `setup.sh` for macOS/Linux with the commands to create `.venv`, activate it and install from requirements.txt, one per line. Print it with line numbers:\n\n```\n1 python -m venv .venv\n2 source .venv/bin/activate\n3 python -m pip install -r requirements.txt\n``` ⇒ `.venv` ကို ဖန်တီး၊ activate လုပ်ပြီး requirements.txt မှ install လုပ်သော command များကို တစ်ကြောင်းလျှင် တစ်ခု ထည့်၍ macOS/Linux အတွက် `setup.sh` ကို ရေးပါ။ စာကြောင်းနံပါတ်များဖြင့် print ပါ -\n\n```\n1 python -m venv .venv\n2 source .venv/bin/activate\n3 python -m pip install -r requirements.txt\n```
+Write the file, then read it back. ⇒ File ကို ရေးပြီးမှ ပြန်ဖတ်ပါ။
+Write each step with ⧵n. ⇒ အဆင့်တစ်ဆင့်စီကို ⧵n ဖြင့် ရေးပါ။
+Where's python? ⇒ python ဘယ်မှာလဲ။
+Write `python_path(env, system)`: on `windows` it's `ENV\Scripts\python.exe`, otherwise `ENV/bin/python`. Print it for each case:\n\n```\n.venv\Scripts\python.exe\n.venv/bin/python\nenv2/bin/python\n``` ⇒ `python_path(env, system)` ကို ရေးပါ - `windows` တွင် `ENV\Scripts\python.exe`၊ အခြားတွင် `ENV/bin/python` ဖြစ်သည်။ အခြေအနေတစ်ခုစီအတွက် print ပါ -\n\n```\n.venv\Scripts\python.exe\n.venv/bin/python\nenv2/bin/python\n```
+Build the text yourself (os.path.join uses this computer's separator). ⇒ စာသားကို ကိုယ်တိုင် တည်ဆောက်ပါ (os.path.join က ဤကွန်ပျူတာ၏ ခြားသင်္ကေတကို သုံးသည်)။
+"\\" is one backslash in a normal string. ⇒ ပုံမှန် string ထဲတွင် "\\" သည် backslash တစ်ခု ဖြစ်သည်။
+Compare two environments ⇒ Environment နှစ်ခုကို နှိုင်းယှဉ်ခြင်း
+A and B are `pip freeze` outputs from two venvs. Print the packages only in A, only in B, and those with different versions (all sorted):\n\n```\nOnly in A: click\nOnly in B: numpy, rich\nDifferent: flask (2.3.3 vs 3.0.2)\n``` ⇒ A နှင့် B သည် venv နှစ်ခု၏ `pip freeze` output များ ဖြစ်သည်။ A တွင်သာရှိသော၊ B တွင်သာရှိသော နှင့် version မတူသော package များကို (အားလုံး စီထား) print ပါ -\n\n```\nOnly in A: click\nOnly in B: numpy, rich\nDifferent: flask (2.3.3 vs 3.0.2)\n```
+Turn each freeze into a dictionary. ⇒ freeze တစ်ခုစီကို dictionary အဖြစ် ပြောင်းပါ။
+Set differences and intersections. ⇒ Set difference နှင့် intersection များ။
+Project health check ⇒ Project ကျန်းမာရေး စစ်ဆေးခြင်း
+Check the `quiz_app` folder and print a report: requirements.txt present, a venv present (`.venv/pyvenv.cfg`), and `.venv/` listed in `.gitignore`. Then `Ready to share` or `N problem(s)`:\n\n```\nrequirements.txt: yes\nvirtual environment: yes\n.venv ignored by git: no\n1 problem(s)\n``` ⇒ `quiz_app` folder ကို စစ်ပြီး အစီရင်ခံစာ print ပါ - requirements.txt ရှိခြင်း၊ venv ရှိခြင်း (`.venv/pyvenv.cfg`) နှင့် `.gitignore` ထဲတွင် `.venv/` ပါခြင်း။ ထို့နောက် `Ready to share` သို့မဟုတ် `N problem(s)` -\n\n```\nrequirements.txt: yes\nvirtual environment: yes\n.venv ignored by git: no\n1 problem(s)\n```
+Check each item with os.path.exists or by reading the file. ⇒ တစ်ခုစီကို os.path.exists ဖြင့် သို့မဟုတ် file ကို ဖတ်ပြီး စစ်ပါ။
+Write a small ignored(folder) function. ⇒ ignored(folder) function အသေးတစ်ခု ရေးပါ။
+Count the checks that are False. ⇒ False ဖြစ်သော စစ်ဆေးချက်များကို ရေတွက်ပါ။
+Newest allowed version ⇒ ခွင့်ပြုထားသော အသစ်ဆုံး version
+Write `pick(available, low, high)` that returns the newest version in `available` that is at least `low` and below `high` (compare as tuples), or None. Print it for each case:\n\n```\n2.9.1\n3.0.2\nNone\n``` ⇒ `available` ထဲမှ အနည်းဆုံး `low` ဖြစ်ပြီး `high` အောက်ရှိသော အသစ်ဆုံး version ကို (tuple အဖြစ် နှိုင်းယှဉ်) သို့မဟုတ် None ကို return လုပ်သော `pick(available, low, high)` ကို ရေးပါ။ အခြေအနေတစ်ခုစီအတွက် print ပါ -\n\n```\n2.9.1\n3.0.2\nNone\n```
+Filter, then max with key=as_tuple. ⇒ စစ်ထုတ်ပြီးမှ key=as_tuple ဖြင့် max။
+Return None when nothing is allowed. ⇒ ခွင့်ပြုထားသည် မရှိလျှင် None ကို return လုပ်ပါ။
+Fix: backwards check ⇒ ပြင်ပါ - ပြောင်းပြန် စစ်ဆေးချက်
+`in_venv` is the wrong way round: it says yes outside a venv. Fix it:\n\n```\nVirtual environment: no\n``` ⇒ `in_venv` သည် ပြောင်းပြန် ဖြစ်နေသည် - venv ပြင်ပတွင် yes ဟု ပြောသည်။ ၎င်းကို ပြင်ပါ -\n\n```\nVirtual environment: no\n```
+Inside a venv the prefixes differ. ⇒ venv အတွင်းတွင် prefix များ ကွဲပြားသည်။
+Use != ⇒ != ကို သုံးပါ
+Fix: Windows path ⇒ ပြင်ပါ - Windows path
+On Windows the activate script is in `Scripts`, not `bin`. Fix the Windows branch:\n\n```\n.venv\Scripts\activate\nsource .venv/bin/activate\n``` ⇒ Windows တွင် activate script သည် `bin` မဟုတ်ဘဲ `Scripts` ထဲတွင် ရှိသည်။ Windows branch ကို ပြင်ပါ -\n\n```\n.venv\Scripts\activate\nsource .venv/bin/activate\n```
+Keep the macOS/Linux branch. ⇒ macOS/Linux branch ကို ထားပါ။
+Windows venvs use a Scripts folder. ⇒ Windows venv များက Scripts folder ကို သုံးသည်။
+New project assistant ⇒ Project အသစ် အကူ
+Ask for a project name, the system and the packages (comma separated). Write `requirements.txt` (one package per line, sorted) and print the steps to get started:\n\n```\nProject: weather\nSystem: linux\nPackages: requests, rich\n1. mkdir weather && cd weather\n2. python -m venv .venv\n3. source .venv/bin/activate\n4. python -m pip install -r requirements.txt\nrequirements.txt: 2 packages\n``` ⇒ Project အမည်၊ စနစ်နှင့် package များ (comma ဖြင့် ခြား) ကို မေးပါ။ `requirements.txt` ကို ရေးပြီး (တစ်ကြောင်းလျှင် package တစ်ခု၊ စီထား) စတင်ရန် အဆင့်များကို print ပါ -\n\n```\nProject: weather\nSystem: linux\nPackages: requests, rich\n1. mkdir weather && cd weather\n2. python -m venv .venv\n3. source .venv/bin/activate\n4. python -m pip install -r requirements.txt\nrequirements.txt: 2 packages\n```
+Use the right activate command for the system. ⇒ စနစ်အတွက် မှန်ကန်သော activate command ကို သုံးပါ။
+split(",") then strip each name, skipping empty ones. ⇒ split(",") ပြီးနောက် အမည်တစ်ခုစီကို strip လုပ်၊ ဗလာများကို ကျော်ပါ။
+Choose the activate command from the system. ⇒ စနစ်အလိုက် activate command ကို ရွေးပါ။
+Environment card ⇒ Environment ကတ်
+Read `pyvenv.cfg` and print a card with the Python version, whether system packages are shared (`yes`/`no`) and the home folder:\n\n```\n+ venv ---------------\n| Python: 3.12.4\n| Shared: no\n| Home: /usr/local/bin\n+---------------------\n``` ⇒ `pyvenv.cfg` ကို ဖတ်ပြီး Python version၊ system package များ မျှသုံးခြင်း ရှိမရှိ (`yes`/`no`) နှင့် home folder ပါသော ကတ်ကို print ပါ -\n\n```\n+ venv ---------------\n| Python: 3.12.4\n| Shared: no\n| Home: /usr/local/bin\n+---------------------\n```
+Read the settings into a dictionary. ⇒ Setting များကို dictionary ထဲ ဖတ်ပါ။
+
+// == Tasks: Lesson 7
+Use `Counter` to print the three most common words in STORY, one per line as `WORD: COUNT`:\n\n```\nthe: 4\nsat: 2\non: 2\n``` ⇒ `Counter` ကို သုံးပြီး STORY ထဲက အများဆုံး စကားလုံးသုံးလုံးကို တစ်ကြောင်းလျှင် တစ်ခု `WORD: COUNT` ပုံစံဖြင့် print ပါ -\n\n```\nthe: 4\nsat: 2\non: 2\n```
+Use Counter.most_common. ⇒ Counter.most_common ကို သုံးပါ။
+.most_common(3) gives (word, count) pairs. ⇒ .most_common(3) က (word, count) အတွဲများ ပေးသည်။
+Class average ⇒ အတန်း ပျမ်းမျှ
+Use the `statistics` module to print the mean, median and highest-scoring mode of MARKS:\n\n```\nMean: 74\nMedian: 70.0\nMode: 65\n``` ⇒ `statistics` module ကို သုံးပြီး MARKS ၏ mean၊ median နှင့် အများဆုံးပါသော mode ကို print ပါ -\n\n```\nMean: 74\nMedian: 70.0\nMode: 65\n```
+Use statistics.mean, median and mode. ⇒ statistics.mean၊ median နှင့် mode ကို သုံးပါ။
+For each path in PATHS, use `Path` to print its name, stem and suffix separated by ` | `:\n\n```\nholiday.jpg | holiday | .jpg\nnotes.txt | notes | .txt\nREADME | README |\n``` ⇒ PATHS ထဲက path တစ်ခုစီအတွက် `Path` ကို သုံးပြီး ၎င်း၏ name၊ stem နှင့် suffix ကို ` | ` ဖြင့် ခြားကာ print ပါ -\n\n```\nholiday.jpg | holiday | .jpg\nnotes.txt | notes | .txt\nREADME | README |\n```
+Use pathlib.Path. ⇒ pathlib.Path ကို သုံးပါ။
+README has no suffix, so strip the trailing space. ⇒ README တွင် suffix မရှိသဖြင့် နောက်ဆုံးက space ကို ဖယ်ပါ။
+All the matches ⇒ ပွဲစဉ်အားလုံး
+Use `itertools.combinations` to print every match between the TEAMS, then the number of matches:\n\n```\nLions v Tigers\nLions v Bears\nTigers v Bears\n3 matches\n``` ⇒ `itertools.combinations` ကို သုံးပြီး TEAMS ကြား ပွဲတိုင်းကို print ပြီးနောက် ပွဲအရေအတွက်ကို print ပါ -\n\n```\nLions v Tigers\nLions v Bears\nTigers v Bears\n3 matches\n```
+Use combinations. ⇒ combinations ကို သုံးပါ။
+Turn it into a list to count it. ⇒ ရေတွက်ရန် list အဖြစ် ပြောင်းပါ။
+Tidy paragraph ⇒ သပ်ရပ်သော စာပိုဒ်
+Use `textwrap.fill` to print TEXT in lines of at most 20 characters:\n\n```\nThe standard library\nis full of useful\ntools that save you\ntime.\n``` ⇒ `textwrap.fill` ကို သုံးပြီး TEXT ကို တစ်ကြောင်းလျှင် အများဆုံး စာလုံး 20 ဖြင့် print ပါ -\n\n```\nThe standard library\nis full of useful\ntools that save you\ntime.\n```
+Use textwrap.fill. ⇒ textwrap.fill ကို သုံးပါ။
+Use `defaultdict(list)` to group NAMES by first letter, then print the groups in alphabetical order:\n\n```\nA: Ana, Amir\nB: Ben\nC: Cleo, Cy, Cal\n``` ⇒ `defaultdict(list)` ကို သုံးပြီး NAMES ကို ပထမစာလုံးအလိုက် အုပ်စုဖွဲ့ကာ အက္ခရာစဉ်အတိုင်း print ပါ -\n\n```\nA: Ana, Amir\nB: Ben\nC: Cleo, Cy, Cal\n```
+Use defaultdict. ⇒ defaultdict ကို သုံးပါ။
+sorted(groups) gives the letters in order. ⇒ sorted(groups) က စာလုံးများကို အစဉ်အတိုင်း ပေးသည်။
+Running balance ⇒ လက်ရှိ လက်ကျန်ငွေ
+Use `itertools.accumulate` to print the balance after each transaction in MOVES, starting from 0:\n\n```\n+20 -> 20\n-5 -> 15\n+12 -> 27\n-30 -> -3\n``` ⇒ 0 မှ စပြီး MOVES ထဲက ငွေလွှဲမှုတစ်ခုစီပြီးနောက် လက်ကျန်ငွေကို `itertools.accumulate` သုံးကာ print ပါ -\n\n```\n+20 -> 20\n-5 -> 15\n+12 -> 27\n-30 -> -3\n```
+Use accumulate. ⇒ accumulate ကို သုံးပါ။
+zip the moves with their running totals. ⇒ MOVES ကို လက်ရှိအထိ စုစုပေါင်းများနှင့် zip လုပ်ပါ။
+f"{move:+}" shows the sign. ⇒ f"{move:+}" က အပေါင်းအနုတ်လက္ခဏာကို ပြသည်။
+Menu deals ⇒ Menu အတွဲများ
+Use `itertools.product` to print every main-and-drink deal with its total price:\n\n```\nPasta + Juice: £6.50\nPasta + Tea: £6.20\nSoup + Juice: £5.00\nSoup + Tea: £4.70\n``` ⇒ `itertools.product` ကို သုံးပြီး အဓိကဟင်းနှင့် အဖျော်ယမကာ တွဲနိုင်သမျှကို စုစုပေါင်းဈေးနှင့်အတူ print ပါ -\n\n```\nPasta + Juice: £6.50\nPasta + Tea: £6.20\nSoup + Juice: £5.00\nSoup + Tea: £4.70\n```
+Use product. ⇒ product ကို သုံးပါ။
+product(MAINS, DRINKS) pairs every key with every key. ⇒ product(MAINS, DRINKS) က key တိုင်းကို key တိုင်းနှင့် တွဲသည်။
+:.2f for prices. ⇒ ဈေးနှုန်းများအတွက် :.2f။
+Organise by type ⇒ အမျိုးအစားအလိုက် စီစဉ်ခြင်း
+The `inbox` folder has mixed files. Use pathlib and shutil to move each file into a subfolder named after its extension (without the dot). Then print each subfolder and its files, sorted:\n\n```\njpg: cat.jpg, dog.jpg\npdf: essay.pdf\ntxt: list.txt, notes.txt\n``` ⇒ `inbox` folder တွင် file အမျိုးမျိုး ရောနေသည်။ pathlib နှင့် shutil ကို သုံးပြီး file တစ်ခုစီကို ၎င်း၏ extension အမည် (dot မပါ) ရှိသော subfolder ထဲ ရွှေ့ပါ။ ထို့နောက် subfolder တစ်ခုစီနှင့် ၎င်း၏ file များကို စီပြီး print ပါ -\n\n```\njpg: cat.jpg, dog.jpg\npdf: essay.pdf\ntxt: list.txt, notes.txt\n```
+Use Path.iterdir (or glob) and shutil.move. ⇒ Path.iterdir (သို့မဟုတ် glob) နှင့် shutil.move ကို သုံးပါ။
+item.suffix[1:] drops the dot. ⇒ item.suffix[1:] က dot ကို ဖယ်သည်။
+Make the folder with mkdir(exist_ok=True) before moving. ⇒ မရွှေ့မီ mkdir(exist_ok=True) ဖြင့် folder လုပ်ပါ။
+Points with names ⇒ အမည်ပါသော အမှတ်များ
+Use `namedtuple` to make a `City` with fields name, x and y. Build the CITIES, then print the one furthest right and the one furthest down (largest y):\n\n```\nFurthest right: Eastford (9, 2)\nFurthest down: Southby (4, 8)\n``` ⇒ name၊ x နှင့် y field များပါသော `City` ကို `namedtuple` ဖြင့် လုပ်ပါ။ CITIES ကို တည်ဆောက်ပြီး ညာဘက်အကျဆုံးနှင့် အောက်ဘက်အကျဆုံး (y အကြီးဆုံး) မြို့ကို print ပါ -\n\n```\nFurthest right: Eastford (9, 2)\nFurthest down: Southby (4, 8)\n```
+Use collections.namedtuple and max with a key. ⇒ collections.namedtuple နှင့် key ပါသော max ကို သုံးပါ။
+Backup with a date stamp ⇒ ရက်စွဲတံဆိပ်ပါသော backup
+Copy every `.txt` file in `work` into a new `backup` folder, adding `_v1` before the extension (`plan.txt` → `plan_v1.txt`). Skip other files. Print each copy and the total size copied in bytes:\n\n```\nplan.txt -> backup/plan_v1.txt\ntodo.txt -> backup/todo_v1.txt\nCopied 2 files, 24 bytes\n``` ⇒ `work` ထဲက `.txt` file တိုင်းကို `backup` folder အသစ်ထဲ extension ရှေ့တွင် `_v1` ထည့်ပြီး ကူးပါ (`plan.txt` → `plan_v1.txt`)။ အခြား file များကို ကျော်ပါ။ ကူးသည်တစ်ခုစီနှင့် စုစုပေါင်း ကူးခဲ့သော byte အရွယ်အစားကို print ပါ -\n\n```\nplan.txt -> backup/plan_v1.txt\ntodo.txt -> backup/todo_v1.txt\nCopied 2 files, 24 bytes\n```
+Use Path.glob, shutil.copy and Path.stat().st_size. ⇒ Path.glob၊ shutil.copy နှင့် Path.stat().st_size ကို သုံးပါ။
+Rota ⇒ တာဝန်ဇယား
+Use `itertools.cycle` to give out the JOBS to the PEOPLE in turn for 7 days (job 1 to person 1 on Monday, then everyone moves on one job each day). Print one line per day:\n\n```\nMon: Ana=dishes, Ben=bins, Cy=hoover\nTue: Ana=bins, Ben=hoover, Cy=dishes\nWed: Ana=hoover, Ben=dishes, Cy=bins\nThu: Ana=dishes, Ben=bins, Cy=hoover\nFri: Ana=bins, Ben=hoover, Cy=dishes\nSat: Ana=hoover, Ben=dishes, Cy=bins\nSun: Ana=dishes, Ben=bins, Cy=hoover\n``` ⇒ `itertools.cycle` ကို သုံးပြီး JOBS ကို PEOPLE အား 7 ရက်ကြာ အလှည့်ကျ ပေးပါ (တနင်္လာတွင် အလုပ် 1 ကို လူ 1 သို့၊ ထို့နောက် နေ့တိုင်း လူတိုင်း အလုပ်တစ်ခု ရွှေ့သည်)။ တစ်နေ့လျှင် တစ်ကြောင်း print ပါ -\n\n```\nMon: Ana=dishes, Ben=bins, Cy=hoover\nTue: Ana=bins, Ben=hoover, Cy=dishes\nWed: Ana=hoover, Ben=dishes, Cy=bins\nThu: Ana=dishes, Ben=bins, Cy=hoover\nFri: Ana=bins, Ben=hoover, Cy=dishes\nSat: Ana=hoover, Ben=dishes, Cy=bins\nSun: Ana=dishes, Ben=bins, Cy=hoover\n```
+Use cycle and islice (or zip) so nothing runs forever. ⇒ ဘာမှ အဆုံးမရှိ မ run စေရန် cycle နှင့် islice (သို့မဟုတ် zip) ကို သုံးပါ။
+islice(cycle(JOBS), n, n + 3) starts n jobs along. ⇒ islice(cycle(JOBS), n, n + 3) က အလုပ် n ခု ကျော်ပြီး စသည်။
+zip pairs people with jobs. ⇒ zip က လူများကို အလုပ်များနှင့် တွဲသည်။
+Write `strength(pw)` returning a score from 0 to 4: one point each for a lower-case letter, an upper-case letter, a digit and a punctuation mark (use the `string` module's sets). Print each password's score, plus `weak` (0–2) or `strong` (3–4):\n\n```\nsunshine: 1 weak\nSunshine7: 3 strong\nSun!shine7: 4 strong\n1234: 1 weak\n``` ⇒ 0 မှ 4 အထိ အမှတ်ကို return လုပ်သော `strength(pw)` ကို ရေးပါ - စာလုံးသေး၊ စာလုံးကြီး၊ ဂဏန်းနှင့် ပုဒ်ဖြတ်သင်္ကေတ တစ်မျိုးစီအတွက် တစ်မှတ် (`string` module ၏ စာလုံးအစုများကို သုံးပါ)။ Password တစ်ခုစီ၏ အမှတ်နှင့် `weak` (0–2) သို့မဟုတ် `strong` (3–4) ကို print ပါ -\n\n```\nsunshine: 1 weak\nSunshine7: 3 strong\nSun!shine7: 4 strong\n1234: 1 weak\n```
+Use string.ascii_lowercase, ascii_uppercase, digits and punctuation. ⇒ string.ascii_lowercase၊ ascii_uppercase၊ digits နှင့် punctuation ကို သုံးပါ။
+any(ch in chars for ch in pw) checks one set. ⇒ any(ch in chars for ch in pw) က စာလုံးအစုတစ်ခုကို စစ်သည်။
+Add one per set that matched. ⇒ ကိုက်ညီသော စာလုံးအစုတစ်ခုလျှင် 1 ပေါင်းပါ။
+Fix: missing import ⇒ ပြင်ပါ - import မပါခြင်း
+The program uses `Counter` without importing it. Add the import:\n\n```\n[('red', 2)]\n``` ⇒ Program က `Counter` ကို import မလုပ်ဘဲ သုံးထားသည်။ Import ကို ထည့်ပါ -\n\n```\n[('red', 2)]\n```
+Import Counter from collections. ⇒ collections မှ Counter ကို import လုပ်ပါ။
+Counter lives in collections. ⇒ Counter သည် collections ထဲတွင် ရှိသည်။
+Fix: empty data ⇒ ပြင်ပါ - data ဗလာ
+The program crashes when a class has no marks. Print `No marks` for an empty list instead:\n\n```\nRed: 75\nBlue: No marks\nGreen: 62.5\n``` ⇒ အတန်းတစ်ခုတွင် အမှတ်မရှိလျှင် program ရပ်သွားသည်။ List ဗလာအတွက် `No marks` ကို print ပါ -\n\n```\nRed: 75\nBlue: No marks\nGreen: 62.5\n```
+Keep statistics.mean. ⇒ statistics.mean ကို ထားပါ။
+An empty list is False. ⇒ List ဗလာသည် False ဖြစ်သည်။
+Check before calling mean. ⇒ mean ကို မခေါ်မီ စစ်ပါ။
+Survey report ⇒ စစ်တမ်း အစီရင်ခံစာ
+Read answers until `done` (each is a favourite subject). Then print the number of answers, the top 3 subjects with counts and a bar of `#` per vote, and the subjects nobody else chose (once only), sorted. Blank answers are ignored; answers are compared in lower case:\n\n```\nSubject: maths\nSubject: Art\nSubject: maths\nSubject:\nSubject: science\nSubject: art\nSubject: MATHS\nSubject: music\nSubject: done\n7 answers\nmaths  3 ###\nart    2 ##\nscience 1 #\nOnly once: music, science\n``` ⇒ `done` အထိ အဖြေများကို ဖတ်ပါ (တစ်ခုစီသည် အကြိုက်ဆုံး ဘာသာရပ် ဖြစ်သည်)။ ထို့နောက် အဖြေအရေအတွက်၊ ထိပ်ဆုံး ဘာသာရပ် 3 ခုကို အရေအတွက်နှင့် မဲတစ်မဲလျှင် `#` တစ်ခုပါသော bar ဖြင့်၊ တစ်ကြိမ်သာ ရွေးခံရသော ဘာသာရပ်များကို စီပြီး print ပါ။ အဖြေဗလာများကို လျစ်လျူရှုပါ၊ အဖြေများကို စာလုံးသေးဖြင့် နှိုင်းယှဉ်ပါ -\n\n```\nSubject: maths\nSubject: Art\nSubject: maths\nSubject:\nSubject: science\nSubject: art\nSubject: MATHS\nSubject: music\nSubject: done\n7 answers\nmaths  3 ###\nart    2 ##\nscience 1 #\nOnly once: music, science\n```
+Use Counter. ⇒ Counter ကို သုံးပါ။
+counts[answer] += 1 works on a Counter even for new keys. ⇒ counts[answer] += 1 သည် Counter တွင် key အသစ်များအတွက်ပင် အလုပ်လုပ်သည်။
+most_common(3) gives the top three. ⇒ most_common(3) က ထိပ်ဆုံးသုံးခုကို ပေးသည်။
+Letter frequency ⇒ စာလုံး အကြိမ်ရေ
+Count only the letters in TEXT (lower case, ignoring spaces and punctuation, using `string.ascii_lowercase`) and print the top 4 as a bar chart:\n\n```\ne #######\nt ######\nh ####\no ###\n``` ⇒ TEXT ထဲက စာလုံးများကိုသာ ရေတွက်ပြီး (စာလုံးသေး၊ space နှင့် ပုဒ်ဖြတ်များ လျစ်လျူရှု၊ `string.ascii_lowercase` သုံး) ထိပ်ဆုံး 4 လုံးကို bar chart အဖြစ် print ပါ -\n\n```\ne #######\nt ######\nh ####\no ###\n```
+Use Counter and string.ascii_lowercase. ⇒ Counter နှင့် string.ascii_lowercase ကို သုံးပါ။
+Keep only characters in string.ascii_lowercase. ⇒ string.ascii_lowercase ထဲပါသော စာလုံးများကိုသာ ထားပါ။
+
+// == Tests and project
+Read `requirements.txt` (skip blank lines and comments). Write `as_tuple(version)`, `parse(line)`, which returns `(name, operator, version)` with operator `==`, `>=` or `""` for a plain name, and `problem(name, op, version)`, which compares with INSTALLED and returns `None` or one of `missing`, `needs VERSION (have X)` (for `==`) or `needs VERSION or newer (have X)` (for `>=`, compared as numbers). Print each package's result, write a `python -m pip install REQUIREMENT` line to `todo.txt` for each problem, then print the summary:\n\n```\nrequests: OK\nflask: needs 3.0.0 or newer (have 2.3.3)\nrich: missing\nnumpy: OK\npandas: needs 2.2.1 (have 2.1.0)\n2 OK, 3 to fix\nWrote todo.txt\n``` ⇒ `requirements.txt` ကို ဖတ်ပါ (စာကြောင်းဗလာနှင့် comment များကို ကျော်ပါ)။ `as_tuple(version)`၊ operator `==`, `>=` သို့မဟုတ် အမည်သက်သက်အတွက် `""` ပါသော `(name, operator, version)` ကို return လုပ်သည့် `parse(line)` နှင့် INSTALLED နှင့် နှိုင်းယှဉ်ပြီး `None` သို့မဟုတ် `missing`၊ (`==` အတွက်) `needs VERSION (have X)`၊ (ဂဏန်းအဖြစ် နှိုင်းယှဉ်သော `>=` အတွက်) `needs VERSION or newer (have X)` တစ်ခုခုကို return လုပ်သည့် `problem(name, op, version)` တို့ကို ရေးပါ။ Package တစ်ခုစီ၏ ရလဒ်ကို print ပါ၊ ပြဿနာတစ်ခုစီအတွက် `python -m pip install REQUIREMENT` စာကြောင်းကို `todo.txt` ထဲ ရေးပြီးနောက် အနှစ်ချုပ်ကို print ပါ -\n\n```\nrequests: OK\nflask: needs 3.0.0 or newer (have 2.3.3)\nrich: missing\nnumpy: OK\npandas: needs 2.2.1 (have 2.1.0)\n2 OK, 3 to fix\nWrote todo.txt\n```
+Compare versions as tuples of ints, never as text. ⇒ Version များကို int tuple အဖြစ် နှိုင်းယှဉ်ပါ၊ စာသားအဖြစ် ဘယ်တော့မှ မနှိုင်းယှဉ်ပါနှင့်။
+Define as_tuple, parse and problem. ⇒ as_tuple၊ parse နှင့် problem ကို သတ်မှတ်ပါ။
+Use only what Modules 1 to 12 taught: everything up to file handling, plus your own modules, the standard library modules from this module and version handling. ⇒ Module 1 မှ 12 အထိ သင်ခဲ့သည်များကိုသာ သုံးပါ - file ကိုင်တွယ်ခြင်းအထိ အားလုံး၊ ထို့အပြင် ကိုယ်ပိုင် module များ၊ ဤ module မှ standard library module များနှင့် version ကိုင်တွယ်ခြင်း။
+Check for == and >= in the line to split it. ⇒ စာကြောင်းကို ခွဲရန် ၎င်းထဲတွင် == နှင့် >= ရှိမရှိ စစ်ပါ။
+numpy 1.26.10 is newer than 1.26.0: compare tuples, not strings. ⇒ numpy 1.26.10 သည် 1.26.0 ထက် ပိုသစ်သည် - string မဟုတ်ဘဲ tuple များကို နှိုင်းယှဉ်ပါ။
+Each line of `visits.log` is `PAGE SECONDS`; lines that don't fit are bad. Write `read_visits(filename)` returning the list of `(page, seconds)` pairs and the number of bad lines. Use `Counter` for the top 3 pages (ties in alphabetical order), `statistics` for the mean and median time, and `defaultdict(list)` to find each page's average time. Save `report.json` (indent=2) with `visits`, `bad`, `top` (`[page, count]` lists), `mean`, `median` and `averages` (page to average, rounded to 1 place). Print:\n\n```\nVisits: 8 (2 bad lines)\nTop pages:\n  home: 4\n  shop: 2\n  about: 1\nMean time: 18.0s\nMedian time: 13.0s\nLongest average: shop (37.5s)\nSaved report.json\n``` ⇒ `visits.log` ၏ စာကြောင်းတစ်ကြောင်းစီသည် `PAGE SECONDS` ဖြစ်သည်၊ မကိုက်ညီသော စာကြောင်းများသည် အမှားများ ဖြစ်သည်။ `(page, seconds)` အတွဲများ၏ list နှင့် စာကြောင်းမှား အရေအတွက်ကို return လုပ်သော `read_visits(filename)` ကို ရေးပါ။ ထိပ်ဆုံး page 3 ခုအတွက် `Counter` ကို (အရေအတွက်တူလျှင် အက္ခရာစဉ်)၊ mean နှင့် median အချိန်အတွက် `statistics` ကို၊ page တစ်ခုစီ၏ ပျမ်းမျှအချိန်ကို ရှာရန် `defaultdict(list)` ကို သုံးပါ။ `visits`, `bad`, `top` (`[page, count]` list များ), `mean`, `median` နှင့် `averages` (page မှ ပျမ်းမျှသို့၊ 1 နေရာအထိ ပိုင်းထား) ပါသော `report.json` ကို (indent=2) သိမ်းပါ။ ဤသို့ print ပါ -\n\n```\nVisits: 8 (2 bad lines)\nTop pages:\n  home: 4\n  shop: 2\n  about: 1\nMean time: 18.0s\nMedian time: 13.0s\nLongest average: shop (37.5s)\nSaved report.json\n```
+Use Counter, defaultdict and the statistics module. ⇒ Counter၊ defaultdict နှင့် statistics module ကို သုံးပါ။
+Define read_visits. ⇒ read_visits ကို သတ်မှတ်ပါ။
+parts[1].isdigit() tells you whether the time is a whole number. ⇒ parts[1].isdigit() က အချိန်သည် ကိန်းပြည့် ဟုတ်မဟုတ် ပြောပြသည်။
+This program moves each file in `downloads` into a subfolder named after its extension (`cat.jpg` → `downloads/jpg/cat.jpg`; files with no extension go to `other`), saves the counts in `summary.txt` and prints them. It has three bugs: a module name is misspelt, the folder names keep the dot (`.jpg`), and the files are copied instead of moved. Fix it so it prints:\n\n```\ndocx: 1\njpg: 2\nother: 1\ntxt: 2\nFiles left at the top: 0\n``` ⇒ ဤ program က `downloads` ထဲက file တစ်ခုစီကို ၎င်း၏ extension အမည်ရှိသော subfolder ထဲ ရွှေ့သည် (`cat.jpg` → `downloads/jpg/cat.jpg`၊ extension မရှိသော file များ `other` ထဲ သွားသည်)၊ အရေအတွက်များကို `summary.txt` ထဲ သိမ်းပြီး print သည်။ ၎င်းတွင် bug သုံးခု ရှိသည် - module အမည် စာလုံးပေါင်းမှားသည်၊ folder အမည်များတွင် dot ကျန်နေသည် (`.jpg`)၊ file များကို ရွှေ့မည့်အစား ကူးထားသည်။ ဤသို့ print စေရန် ပြင်ပါ -\n\n```\ndocx: 1\njpg: 2\nother: 1\ntxt: 2\nFiles left at the top: 0\n```
+Fix every bug; keep the function, the file names and the messages. ⇒ Bug တိုင်းကို ပြင်ပါ၊ function၊ file အမည်များနှင့် message များကို ထားပါ။
+Read the error message first: which module can't be found? ⇒ Error message ကို အရင် ဖတ်ပါ - မည်သည့် module ကို ရှာမတွေ့သနည်း။
+suffix[1:] drops the dot; shutil.move leaves nothing behind. ⇒ suffix[1:] က dot ကို ဖယ်သည်၊ shutil.move က ဘာမှ မကျန်စေပါ။
+Build a command-line file manager that creates, reads, copies, moves, finds and deletes files and folders, all safely inside one `files` folder. It reports statistics with a Counter and draws the folder as a tree. It brings Module 12 together: pathlib, shutil and collections from the standard library, small reusable functions, and a module that only starts its menu when run directly. ⇒ File နှင့် folder များကို `files` folder တစ်ခုအတွင်းတွင် လုံခြုံစွာ ဖန်တီး၊ ဖတ်၊ ကူး၊ ရွှေ့၊ ရှာပြီး ဖျက်သော command-line file manager ကို တည်ဆောက်ပါ။ ၎င်းက Counter ဖြင့် စာရင်းအင်းများ ဖော်ပြပြီး folder ကို သစ်ပင်ပုံဖြင့် ပြသည်။ ၎င်းက Module 12 ကို ပေါင်းစည်းသည် - standard library မှ pathlib၊ shutil နှင့် collections၊ ပြန်သုံးနိုင်သော function အသေးများနှင့် တိုက်ရိုက် run မှသာ menu စသော module။
+Imports `shutil`, `Counter` from collections and `Path` from pathlib. A constant `ROOT = Path("files")` names the working folder, which `main()` creates if it's missing. ⇒ `shutil`၊ collections မှ `Counter` နှင့် pathlib မှ `Path` ကို import လုပ်ပါ။ Constant `ROOT = Path("files")` က အလုပ်လုပ်မည့် folder ကို သတ်မှတ်ပြီး မရှိလျှင် `main()` က ဖန်တီးသည်။
+`safe_path(name)` returns `ROOT / name`, or `None` if that path (once resolved) is ROOT itself or outside ROOT. Every command that takes a name uses it and prints `Not allowed: NAME` when it returns None (`cat` and `ls` print their own not-found message instead). ⇒ `safe_path(name)` က `ROOT / name` ကို return လုပ်သည်၊ ထို path သည် (resolve လုပ်ပြီးနောက်) ROOT ကိုယ်တိုင် သို့မဟုတ် ROOT ပြင်ပ ဖြစ်လျှင် `None` ကို return လုပ်သည်။ အမည်ယူသော command တိုင်းက ၎င်းကို သုံးပြီး None ရလျှင် `Not allowed: NAME` ကို print သည် (`cat` နှင့် `ls` က ၎င်းတို့၏ ကိုယ်ပိုင် မတွေ့ပါ message ကို print သည်)။
+`size_text(n)` returns `1 byte` or `N bytes`. `list_folder(folder)` returns one line per item: folders as `NAME/` first, then files as `NAME (SIZE)`, each group in name order, or `["(empty)"]`. ⇒ `size_text(n)` က `1 byte` သို့မဟုတ် `N bytes` ကို return လုပ်သည်။ `list_folder(folder)` က item တစ်ခုလျှင် တစ်ကြောင်း return လုပ်သည် - folder များကို `NAME/` ဖြင့် အရင်၊ ထို့နောက် file များကို `NAME (SIZE)` ဖြင့်၊ အုပ်စုတစ်ခုစီကို အမည်စဉ်အတိုင်း၊ သို့မဟုတ် `["(empty)"]`။
+`find_files(root, text)` returns the sorted paths (relative to root, written with `/`) of files whose name contains text in any case. `folder_stats(root)` returns a dictionary with `files`, `folders`, `bytes` and `types` (a Counter of lower-case extensions, `(none)` for files without one), counting everything inside root. ⇒ `find_files(root, text)` က အမည်ထဲတွင် text ပါသော (စာလုံးကြီးသေး မခွဲ) file များ၏ path များကို (root နှင့် ဆက်စပ်၊ `/` ဖြင့် ရေးထား) စီပြီး return လုပ်သည်။ `folder_stats(root)` က root အတွင်းရှိ အားလုံးကို ရေတွက်ပြီး `files`, `folders`, `bytes` နှင့် `types` (စာလုံးသေး extension များ၏ Counter၊ မရှိသော file များအတွက် `(none)`) ပါသော dictionary ကို return လုပ်သည်။
+Commands after the prompt `> ` until `quit` (which prints `Goodbye!`): `help`; `ls [FOLDER]`; `mkdir NAME` (`Created folder NAME` or `Already exists: NAME`); `write NAME TEXT` (saves TEXT and a newline, making folders as needed: `Saved NAME (SIZE)`); `cat NAME` (prints the file, or `No such file: NAME`); `cp SRC DST` and `mv SRC DST` (into DST if it's a folder: `Copied SRC to DST`, `Moved SRC to DST`; `cp` needs a file, `mv` also moves folders; an existing target prints `Already exists: PATH`); `rm NAME` (`Deleted NAME`, or `Deleted folder NAME (N files)` for a folder and everything in it); `find TEXT` (one path per line, or `No matches`); `stats`; `tree`. ⇒ Prompt `> ` နောက်တွင် `quit` အထိ (`Goodbye!` ကို print သည်) command များ - `help`၊ `ls [FOLDER]`၊ `mkdir NAME` (`Created folder NAME` သို့မဟုတ် `Already exists: NAME`)၊ `write NAME TEXT` (TEXT နှင့် newline ကို သိမ်းပြီး လိုအပ်သော folder များ လုပ်သည် - `Saved NAME (SIZE)`)၊ `cat NAME` (file ကို print သည်၊ သို့မဟုတ် `No such file: NAME`)၊ `cp SRC DST` နှင့် `mv SRC DST` (DST သည် folder ဖြစ်လျှင် ၎င်းထဲသို့ - `Copied SRC to DST`, `Moved SRC to DST`၊ `cp` က file လိုသည်၊ `mv` က folder များကိုလည်း ရွှေ့သည်၊ ပစ်မှတ် ရှိပြီးသားဖြစ်လျှင် `Already exists: PATH` ကို print သည်)၊ `rm NAME` (`Deleted NAME`၊ folder နှင့် ၎င်းထဲက အားလုံးအတွက် `Deleted folder NAME (N files)`)၊ `find TEXT` (တစ်ကြောင်းလျှင် path တစ်ခု၊ သို့မဟုတ် `No matches`)၊ `stats`၊ `tree`။
+Missing sources print `No such file or folder: NAME` (`No such folder: NAME` for ls). The wrong number of words prints `Usage: ` and the command's pattern from the help line; anything else prints `Unknown command (type help)`. ⇒ မူရင်း မရှိလျှင် `No such file or folder: NAME` ကို print သည် (ls အတွက် `No such folder: NAME`)။ စကားလုံးအရေအတွက် မှားလျှင် `Usage: ` နှင့် help စာကြောင်းထဲက command ပုံစံကို print ပြီး အခြားအရာမှန်သမျှ `Unknown command (type help)` ကို print သည်။
+`stats` prints `Files: N, folders: M, total: SIZE` and `Types: ` with each extension and count, most common first, ties in alphabetical order (or `Types: none`). `tree` prints `files/` then every item indented two spaces per level, folders first. ⇒ `stats` က `Files: N, folders: M, total: SIZE` နှင့် `Types: ` နောက်တွင် extension တစ်ခုစီနှင့် အရေအတွက်ကို အများဆုံး အရင်၊ တူလျှင် အက္ခရာစဉ်အတိုင်း (သို့မဟုတ် `Types: none`) print သည်။ `tree` က `files/` ကို print ပြီးနောက် item တိုင်းကို အဆင့်တစ်ဆင့်လျှင် space နှစ်ခု indent လုပ်ကာ folder များကို အရင် print သည်။
+Use only what Modules 1 to 12 taught. ⇒ Module 1 မှ 12 အထိ သင်ခဲ့သည်များကိုသာ သုံးပါ။
+No command may read, change or delete anything outside the files folder. ⇒ မည်သည့် command မျှ files folder ပြင်ပက ဘာကိုမျှ မဖတ်၊ မပြောင်း၊ မဖျက်ရပါ။
+Write and test safe_path first: every command depends on it. ⇒ safe_path ကို အရင်ရေးပြီး စမ်းသပ်ပါ - command တိုင်းက ၎င်းကို မှီခိုသည်။
+Path.rglob("*") visits everything inside a folder, at every level. ⇒ Path.rglob("*") က folder အတွင်းက အဆင့်တိုင်းရှိ အားလုံးကို ရောက်သည်။
+Sort folder contents with key=lambda p: (p.is_file(), p.name) to put folders first. ⇒ Folder များကို အရင်ထားရန် folder ပါဝင်သည်များကို key=lambda p: (p.is_file(), p.name) ဖြင့် စီပါ။
+Use pathlib and shutil to manage real files and folders. ⇒ တကယ့် file နှင့် folder များကို စီမံရန် pathlib နှင့် shutil ကို သုံးရန်။
+Use collections.Counter to summarise data. ⇒ Data ကို အနှစ်ချုပ်ရန် collections.Counter ကို သုံးရန်။
+Keep every path safely inside one folder. ⇒ Path တိုင်းကို folder တစ်ခုအတွင်း လုံခြုံစွာ ထားရန်။
+Write a program that is also an importable module, using `if __name__ == "__main__":`. ⇒ `if __name__ == "__main__":` ကို သုံးပြီး import လုပ်နိုင်သော module လည်း ဖြစ်သည့် program ကို ရေးရန်။
+Create, read, copy, move and delete files and folders. ⇒ File နှင့် folder များကို ဖန်တီး၊ ဖတ်၊ ကူး၊ ရွှေ့ပြီး ဖျက်ခြင်း။
+Search by name and summarise the folder with a Counter. ⇒ အမည်ဖြင့် ရှာပြီး folder ကို Counter ဖြင့် အနှစ်ချုပ်ခြင်း။
+A tree view of the whole folder. ⇒ Folder တစ်ခုလုံး၏ သစ်ပင်ပုံ မြင်ကွင်း။
+A safety check that never lets a command touch anything outside `files`. ⇒ Command တစ်ခုမျှ `files` ပြင်ပကို မထိစေသော လုံခြုံရေး စစ်ဆေးချက်။
+Create `filemanager.py` with the docstring, imports, ROOT and the help text. ⇒ Docstring၊ import များ၊ ROOT နှင့် help စာသားပါသော `filemanager.py` ကို ဖန်တီးပါ။
+Write `safe_path` and `size_text`, and test them with names such as `a.txt`, `../x` and `.`. ⇒ `safe_path` နှင့် `size_text` ကို ရေးပြီး `a.txt`, `../x` နှင့် `.` ကဲ့သို့ အမည်များဖြင့် စမ်းသပ်ပါ။
+Write `list_folder`, `find_files`, `folder_stats` and a tree function, and test them on a small folder. ⇒ `list_folder`, `find_files`, `folder_stats` နှင့် သစ်ပင်ပုံ function ကို ရေးပြီး folder အသေးတစ်ခုပေါ်တွင် စမ်းသပ်ပါ။
+Write `main()` with the command loop: start with ls, mkdir, write and cat, then cp, mv, rm, find, stats and tree. ⇒ Command loop ပါသော `main()` ကို ရေးပါ - ls၊ mkdir၊ write နှင့် cat ဖြင့် စပြီး cp၊ mv၊ rm၊ find၊ stats နှင့် tree ကို ဆက်ရေးပါ။
+Add the usage and error messages, and finish with `if __name__ == "__main__": main()`. ⇒ Usage နှင့် error message များကို ထည့်ပြီး `if __name__ == "__main__": main()` ဖြင့် အဆုံးသတ်ပါ။
+Run the sample session after deleting the files folder, and compare every line. ⇒ files folder ကို ဖျက်ပြီးနောက် နမူနာ session ကို run ကာ စာကြောင်းတိုင်းကို နှိုင်းယှဉ်ပါ။
+Delete the files folder, run the sample commands and compare every line with the expected output. ⇒ files folder ကို ဖျက်၊ နမူနာ command များကို run ပြီး စာကြောင်းတိုင်းကို မျှော်မှန်း output နှင့် နှိုင်းယှဉ်ပါ။
+Run it again and type `ls`: hello.txt is still there, because the files are real. ⇒ ထပ် run ပြီး `ls` ဟု ရိုက်ပါ - file များသည် တကယ့် file များ ဖြစ်သဖြင့် hello.txt ရှိနေဆဲ ဖြစ်သည်။
+Try names such as `../x.txt`, `/tmp/x` and `.`: each must print `Not allowed`. ⇒ `../x.txt`, `/tmp/x` နှင့် `.` ကဲ့သို့ အမည်များကို စမ်းပါ - တစ်ခုစီက `Not allowed` ကို print ရမည်။
+Import your module from another program: the menu must not start. ⇒ သင့် module ကို အခြား program မှ import လုပ်ပါ - menu မစရပါ။
+Submit: sample tests check the first lines and the line count; hidden tests run other sessions, look at the files left in the folder and call your functions. ⇒ တင်ပါ - နမူနာ test များက ပထမစာကြောင်းများနှင့် စာကြောင်းအရေအတွက်ကို စစ်သည်၊ ဝှက်ထားသော test များက အခြား session များကို run ပြီး folder ထဲ ကျန်သော file များကို ကြည့်ကာ သင့် function များကို ခေါ်သည်။
+Correct output and files for other sessions, including the safety checks (35%). ⇒ လုံခြုံရေး စစ်ဆေးချက်များအပါအဝင် အခြား session များအတွက် output နှင့် file များ မှန်ခြင်း (35%)။
+Correct results from safe_path, size_text, list_folder, find_files and folder_stats (20%). ⇒ safe_path၊ size_text၊ list_folder၊ find_files နှင့် folder_stats တို့၏ ရလဒ် မှန်ခြင်း (20%)။
+Docstrings, comments, the __main__ check and use of pathlib, shutil and Counter (15%). ⇒ Docstring၊ comment၊ __main__ စစ်ဆေးချက်နှင့် pathlib၊ shutil၊ Counter အသုံးပြုမှု (15%)။
+
+// == Exam
+math.sqrt returns a float. ⇒ math.sqrt က float ကို return လုပ်သည်။
+pi * 10 is 31.41..., floor rounds down to 31. ⇒ pi * 10 သည် 31.41... ဖြစ်ပြီး floor က 31 သို့ ပိုင်းသည်။
+floor removes the decimals. ⇒ floor က ဒဿမများကို ဖယ်သည်။
+It's pi times 10. ⇒ ၎င်းသည် pi အမြှောက် 10 ဖြစ်သည်။
+import math only creates the name math; pi must be written math.pi. ⇒ import math က math အမည်ကိုသာ ဖန်တီးသည်၊ pi ကို math.pi ဟု ရေးရမည်။
+What does `import statistics as st` let you write? ⇒ `import statistics as st` ကြောင့် ဘာကို ရေးနိုင်သနည်း။
+The alias replaces the module name. ⇒ Alias က module အမည်ကို အစားထိုးသည်။
+st is the module's new name. ⇒ st သည် module ၏ အမည်အသစ် ဖြစ်သည်။
+That needs from ... import. ⇒ ၎င်းအတွက် from ... import လိုသည်။
+as isn't a name. ⇒ as သည် အမည် မဟုတ်ပါ။
+Where does Python look first when you import a module? ⇒ Module ကို import လုပ်လျှင် Python က ဘယ်မှာ အရင်ရှာသနည်း။
+The Desktop ⇒ Desktop
+The last folder you opened ⇒ သင် နောက်ဆုံးဖွင့်ခဲ့သော folder
+The program's folder is the first entry of sys.path. ⇒ Program ၏ folder သည် sys.path ၏ ပထမဆုံး ဖြစ်သည်။
+Python never imports from the internet. ⇒ Python က internet မှ ဘယ်တော့မှ import မလုပ်ပါ။
+Only if the program is there. ⇒ Program ထိုနေရာတွင် ရှိမှသာ ဖြစ်သည်။
+It follows sys.path. ⇒ ၎င်းက sys.path အတိုင်း လိုက်သည်။
+Lists the names in a module ⇒ Module ထဲက အမည်များကို စာရင်းပြသည်
+Shows how to use something ⇒ တစ်ခုခုကို ဘယ်လိုသုံးရမည်ကို ပြသည်
+Where Python searches for modules ⇒ Python က module များကို ရှာသည့်နေရာ
+Gives a module a shorter name ⇒ Module ကို အမည်တို ပေးသည်
+It changes every run ⇒ Run တိုင်း ပြောင်းသည်
+The same seed gives the same numbers. ⇒ Seed တူလျှင် ဂဏန်းများ တူသည်။
+Both calls start from seed 3. ⇒ Call နှစ်ခုလုံးက seed 3 မှ စသည်။
+Seeding makes it repeatable. ⇒ Seed လုပ်ခြင်းက ပြန်ထပ်နိုင်စေသည်။
+ceil rounds up, floor rounds down. ⇒ ceil က အပေါ်သို့၊ floor က အောက်သို့ ပိုင်းသည်။
+ceil goes up and floor goes down. ⇒ ceil က အပေါ်သို့၊ floor က အောက်သို့ သွားသည်။
+ceil(4.1) is 5. ⇒ ceil(4.1) သည် 5 ဖြစ်သည်။
+February 2026 has 28 days. ⇒ 2026 ဖေဖော်ဝါရီတွင် 28 ရက် ရှိသည်။
+2026 isn't a leap year. ⇒ 2026 သည် ရက်ထပ်နှစ် မဟုတ်ပါ။
+February is shorter. ⇒ ဖေဖော်ဝါရီက ပိုတိုသည်။
+%d day, %m month, %Y year. ⇒ %d သည် ရက်၊ %m သည် လ၊ %Y သည် နှစ် ဖြစ်သည်။
+The day comes first here. ⇒ ဤနေရာတွင် ရက်က အရင်လာသည်။
+That's the default str() form. ⇒ ၎င်းသည် ပုံမှန် str() ပုံစံ ဖြစ်သည်။
+Complete the code so it prints the Python major version, `3`. ⇒ Python major version `3` ကို print စေရန် code ကို ဖြည့်ပါ။
+Which module would you use to work out someone's age in days? ⇒ တစ်စုံတစ်ယောက်၏ အသက်ကို ရက်ဖြင့် တွက်ရန် မည်သည့် module ကို သုံးမလဲ။
+Dates and differences between them live in datetime. ⇒ ရက်စွဲများနှင့် ၎င်းတို့၏ ကွာခြားချက်များသည် datetime ထဲတွင် ရှိသည်။
+math has no dates. ⇒ math တွင် ရက်စွဲ မရှိပါ။
+You save useful functions in `helpers.py`. How does another program in the same folder use them? ⇒ အသုံးဝင်သော function များကို `helpers.py` ထဲ သိမ်းထားသည်။ ထို folder ထဲက အခြား program က ၎င်းတို့ကို ဘယ်လိုသုံးမလဲ။
+Import by module name, without .py. ⇒ .py မပါဘဲ module အမည်ဖြင့် import လုပ်ပါ။
+Python has no include. ⇒ Python တွင် include မရှိပါ။
+That just opens the file as text. ⇒ ၎င်းက file ကို စာသားအဖြစ် ဖွင့်ရုံသာ ဖြစ်သည်။
+A module's code runs once, on the first import. ⇒ Module ၏ code သည် ပထမ import တွင် တစ်ကြိမ် run သည်။
+The first import runs the print. ⇒ ပထမ import က print ကို run သည်။
+When `tools.py` is imported by another program, what is `__name__` inside tools.py? ⇒ `tools.py` ကို အခြား program က import လုပ်ချိန်တွင် tools.py အတွင်း `__name__` သည် ဘာလဲ။
+No .py. ⇒ .py မပါပါ။
+Every module has a name. ⇒ Module တိုင်းတွင် အမည် ရှိသည်။
+Why is `random.py` a bad name for your own file? ⇒ `random.py` သည် သင့်ကိုယ်ပိုင် file အတွက် ဘာကြောင့် အမည်မကောင်းသနည်း။
+It hides the real random module from your imports ⇒ random module အစစ်ကို သင့် import များမှ ဖုံးကွယ်သည်
+Python refuses to run it ⇒ Python က run ရန် ငြင်းသည်
+Names can't contain the letter r ⇒ အမည်များတွင် စာလုံး r မပါနိုင်ပါ
+Your folder is searched first, so your file wins. ⇒ သင့် folder ကို အရင်ရှာသဖြင့် သင့် file ကို ယူသည်။
+It runs, then imports go wrong. ⇒ Run သော်လည်း import များ မှားသွားသည်။
+Any letters are fine. ⇒ မည်သည့်စာလုံးမဆို ရသည်။
+Arrange the module so its demo only runs when the file itself is run. ⇒ File ကိုယ်တိုင်ကို run မှသာ demo run စေရန် module ကို စီပါ။
+Define first, then the guarded demo. ⇒ အရင် သတ်မှတ်ပြီးမှ ကာထားသော demo။
+What makes a folder a regular package? ⇒ Folder ကို ပုံမှန် package ဖြစ်စေသည်မှာ ဘာလဲ။
+An __init__.py file inside it ⇒ ၎င်းအတွင်းက __init__.py file
+A name in capital letters ⇒ စာလုံးကြီးဖြင့် အမည်
+A requirements.txt ⇒ requirements.txt တစ်ခု
+A .venv folder ⇒ .venv folder တစ်ခု
+__init__.py marks it and runs on import. ⇒ __init__.py က ၎င်းကို သတ်မှတ်ပေးပြီး import လုပ်လျှင် run သည်။
+That lists dependencies. ⇒ ၎င်းက မှီခိုသော package များကို စာရင်းပြုသည်။
+That's a virtual environment. ⇒ ၎င်းသည် virtual environment ဖြစ်သည်။
+/ doesn't round. ⇒ / က မပိုင်းပါ။
+The function is called. ⇒ Function ကို ခေါ်ထားသည်။
+Inside `shop/basket.py`, which line imports `PRICES` from `shop/prices.py`? ⇒ `shop/basket.py` အတွင်းတွင် မည်သည့်စာကြောင်းက `shop/prices.py` မှ `PRICES` ကို import လုပ်သနည်း။
+One dot means this package. ⇒ Dot တစ်ခုသည် ဤ package ကို ဆိုလိုသည်။
+No .py in imports. ⇒ Import များတွင် .py မပါပါ။
+No slashes in imports. ⇒ Import များတွင် slash မပါပါ။
+Two dots means the parent package. ⇒ Dot နှစ်ခုသည် အပေါ်က package ကို ဆိုလိုသည်။
+A main program (not in a package) says `from .tools import x`. What happens? ⇒ Program အဓိက (package ထဲ မဟုတ်) က `from .tools import x` ဟု ရေးထားသည်။ ဘာဖြစ်မလဲ။
+ImportError: a relative import needs a package ⇒ ImportError: relative import အတွက် package လိုသည်
+It works ⇒ အလုပ်လုပ်သည်
+It imports tools from the internet ⇒ tools ကို internet မှ import လုပ်သည်
+Relative imports only work inside packages. ⇒ Relative import များသည် package များအတွင်းတွင်သာ အလုပ်လုပ်သည်။
+The main program has no parent package. ⇒ Program အဓိကတွင် အပေါ်က package မရှိပါ။
+Never. ⇒ ဘယ်တော့မှ မလုပ်ပါ။
+Match each part of the project to its role. ⇒ Project ၏ အပိုင်းတစ်ခုစီကို ၎င်း၏ အခန်းကဏ္ဍနှင့် တွဲပါ။
+A package folder ⇒ Package folder တစ်ခု
+A module in the package ⇒ Package ထဲက module
+Where do you run `python -m pip install rich`? ⇒ `python -m pip install rich` ကို ဘယ်မှာ run ရသနည်း။
+Inside a .py file ⇒ .py file အတွင်း
+In the Python shell after >>> ⇒ Python shell တွင် >>> နောက်မှာ
+It isn't Python code. ⇒ ၎င်းသည် Python code မဟုတ်ပါ။
+That gives a SyntaxError. ⇒ ၎င်းက SyntaxError ဖြစ်စေသည်။
+That file only lists packages. ⇒ ထို file သည် package များကိုသာ စာရင်းပြုသည်။
+As text, "9" > "1", so this comparison is wrong for versions. ⇒ စာသားအဖြစ် "9" > "1" ဖြစ်သဖြင့် ဤနှိုင်းယှဉ်မှုသည် version များအတွက် မှားသည်။
+That's true for versions, but these are strings. ⇒ ၎င်းသည် version များအတွက် မှန်သော်လည်း ဤနေရာတွင် string များ ဖြစ်သည်။
+Strings compare fine. ⇒ String များကို နှိုင်းယှဉ်နိုင်သည်။
+(2, 9, 0) < (2, 10, 0) as numbers. ⇒ ဂဏန်းအဖြစ် (2, 9, 0) < (2, 10, 0) ဖြစ်သည်။
+9 < 10 as numbers. ⇒ ဂဏန်းအဖြစ် 9 < 10 ဖြစ်သည်။
+The comparison gives a bool. ⇒ နှိုင်းယှဉ်မှုက bool ပေးသည်။
+Blank lines and comments are skipped. ⇒ စာကြောင်းဗလာနှင့် comment များကို ကျော်သည်။
+The comment is skipped. ⇒ Comment ကို ကျော်သည်။
+flask>=3.0 is kept. ⇒ flask>=3.0 ကို ထားသည်။
+csv is part of the standard library, so it's always found. ⇒ csv သည် standard library ၏ အစိတ်အပိုင်း ဖြစ်သဖြင့် အမြဲ တွေ့သည်။
+csv is always installed. ⇒ csv သည် အမြဲ install ဖြစ်ပြီးသား ဖြစ်သည်။
+is not gives a bool. ⇒ is not က bool ပေးသည်။
+What is PyPI? ⇒ PyPI ဆိုသည်မှာ ဘာလဲ။
+The public online index of Python packages that pip installs from ⇒ pip က install လုပ်ရာ Python package များ၏ အများသုံး online စာရင်း
+A Python editor ⇒ Python editor တစ်ခု
+A built-in module ⇒ Built-in module တစ်ခု
+Python's maths library ⇒ Python ၏ သင်္ချာ library
+pip downloads packages from PyPI. ⇒ pip က PyPI မှ package များကို download လုပ်သည်။
+It's a package index. ⇒ ၎င်းသည် package စာရင်း ဖြစ်သည်။
+It's a website. ⇒ ၎င်းသည် website ဖြစ်သည်။
+That's math. ⇒ ၎င်းသည် math ဖြစ်သည်။
+Why give each project its own virtual environment? ⇒ Project တစ်ခုစီကို ကိုယ်ပိုင် virtual environment ဘာကြောင့် ပေးသနည်း။
+So projects can use different package versions without clashing ⇒ Project များက မတိုက်ဘဲ package version ကွဲများ သုံးနိုင်ရန်
+To make Python faster ⇒ Python ကို ပိုမြန်စေရန်
+To get free packages ⇒ အခမဲ့ package များ ရရန်
+Because Python won't run otherwise ⇒ မဟုတ်လျှင် Python မ run သောကြောင့်
+Isolation stops one project breaking another. ⇒ သီးခြားထားခြင်းက project တစ်ခုက အခြားတစ်ခုကို ပျက်စေခြင်းမှ တားသည်။
+Packages are free anyway. ⇒ Package များသည် မည်သို့ဆိုစေ အခမဲ့ ဖြစ်သည်။
+Python runs without one. ⇒ ၎င်းမရှိဘဲ Python run သည်။
+Which command creates a virtual environment in `.venv`? ⇒ မည်သည့် command က `.venv` ထဲတွင် virtual environment ကို ဖန်တီးသနည်း။
+The built-in venv module makes it. ⇒ Built-in venv module က ၎င်းကို ဖန်တီးသည်။
+venv isn't installed with pip. ⇒ venv ကို pip ဖြင့် install မလုပ်ပါ။
+That would try to run it. ⇒ ၎င်းက run ရန် ကြိုးစားမည်။
+Not a command. ⇒ Command မဟုတ်ပါ။
+How do you activate `.venv` on macOS or Linux? ⇒ macOS သို့မဟုတ် Linux တွင် `.venv` ကို ဘယ်လို activate လုပ်မလဲ။
+macOS and Linux use bin and source. ⇒ macOS နှင့် Linux က bin နှင့် source ကို သုံးသည်။
+That's Windows. ⇒ ၎င်းသည် Windows အတွက် ဖြစ်သည်။
+Not a module. ⇒ Module မဟုတ်ပါ။
+No virtual environment is active here. ⇒ ဤနေရာတွင် virtual environment ဖွင့်မထားပါ။
+They only differ inside a venv. ⇒ ၎င်းတို့သည် venv အတွင်းတွင်သာ ကွဲပြားသည်။
+!= gives a bool. ⇒ != က bool ပေးသည်။
+What should you commit to git so a teammate can recreate your environment? ⇒ အဖွဲ့ဖော်က သင့် environment ကို ပြန်ဖန်တီးနိုင်ရန် git ထဲ ဘာကို commit လုပ်သင့်သနည်း။
+The .venv folder ⇒ .venv folder
+Your pyvenv.cfg ⇒ သင့် pyvenv.cfg
+They make their own venv and install from requirements.txt. ⇒ ၎င်းတို့က ကိုယ်ပိုင် venv လုပ်ပြီး requirements.txt မှ install လုပ်သည်။
+Venvs are specific to one computer. ⇒ venv များသည် ကွန်ပျူတာတစ်လုံးအတွက်သာ ဖြစ်သည်။
+It points at your Python. ⇒ ၎င်းက သင့် Python ကို ညွှန်ထားသည်။
+They need the package list. ⇒ ၎င်းတို့က package စာရင်းကို လိုသည်။
+There are three l's; missing items count as 0. ⇒ l သုံးလုံး ရှိသည်၊ မရှိသော item များကို 0 ဟု ရေတွက်သည်။
+Count the l in world too. ⇒ world ထဲက l ကိုလည်း ရေတွက်ပါ။
+Counter gives 0, not an error. ⇒ Counter က error မဟုတ်ဘဲ 0 ပေးသည်။
+defaultdict(int) starts missing keys at 0. ⇒ defaultdict(int) က မရှိသော key များကို 0 ဖြင့် စသည်။
+Missing keys are created. ⇒ မရှိသော key များကို ဖန်တီးပေးသည်။
+a appears twice. ⇒ a သည် နှစ်ကြိမ် ပါသည်။
+Ordered pairs: 3 × 2. ⇒ အစဉ်ပါသော အတွဲများ - 3 × 2။
+That's combinations. ⇒ ၎င်းသည် combinations ဖြစ်သည်။
+Letters can't pair with themselves. ⇒ စာလုံးများကို ကိုယ့်ဘာသာ မတွဲနိုင်ပါ။
+Mean 21/3 = 7; the middle value is 8. ⇒ Mean 21/3 = 7၊ အလယ်တန်ဖိုးသည် 8 ဖြစ်သည်။
+The mean comes first. ⇒ Mean က အရင်လာသည်။
+With three values the median is the middle one. ⇒ တန်ဖိုးသုံးခုဖြင့် median သည် အလယ်တစ်ခု ဖြစ်သည်။
+suffix keeps the dot; parent is the folder. ⇒ suffix က dot ကို ထားသည်၊ parent သည် folder ဖြစ်သည်။
+suffix includes the dot. ⇒ suffix တွင် dot ပါသည်။
+That's the stem. ⇒ ၎င်းသည် stem ဖြစ်သည်။
+There is no file to copy. ⇒ ကူးရန် file မရှိပါ။
+Complete the code so it prints `abc`. ⇒ `abc` ကို print စေရန် code ကို ဖြည့်ပါ။
+The first three lower-case letters. ⇒ ပထမ စာလုံးသေး သုံးလုံး။
+
+// Code and terms: the same in both languages
+from math import factorial as fact ⇒ from math import factorial as fact
+from math import sqrt ⇒ from math import sqrt
+import math as m ⇒ import math as m
+import random as fixed ⇒ import random as fixed
+from prices import price_of ⇒ from prices import price_of
+from shop/prices import price_of ⇒ from shop/prices import price_of
+from qz.cats import sound ⇒ from qz.cats import sound
+python -m pip install -r requirements.txt ⇒ python -m pip install -r requirements.txt
+python -m pip install requirements.txt ⇒ python -m pip install requirements.txt
+python -m pip freeze ⇒ python -m pip freeze
+find_spec(...) is not None ⇒ find_spec(...) is not None
+pip install -r file ⇒ pip install -r file
+pip install venv ⇒ pip install venv
+source .venv/bin/activate ⇒ source .venv/bin/activate
+import shop/prices ⇒ import shop/prices
+import statistics as st ⇒ import statistics as st
+from math import ceil ⇒ from math import ceil
+from geometry import area_rect, area_circle ⇒ from geometry import area_rect, area_circle
+import temperature_tools as tt ⇒ import temperature_tools as tt
+from settings import GAME, MAX_PLAYERS ⇒ from settings import GAME, MAX_PLAYERS
+from shop import prices ⇒ from shop import prices
+from shop.basket import total ⇒ from shop.basket import total
+from shop import basket ⇒ from shop import basket
+from zoo.animals import cats, birds ⇒ from zoo.animals import cats, birds
+from library import search ⇒ from library import search
+", ".join(found) if found else "None found" ⇒ ", ".join(found) if found else "None found"
+find_spec(name) is not None ⇒ find_spec(name) is not None
+from collections import Counter ⇒ from collections import Counter

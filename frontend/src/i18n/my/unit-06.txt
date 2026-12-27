@@ -1,0 +1,109 @@
+// Learning path, Unit 6: functions (backend/data/lessons/u6.json)
+// ---- 1. Defining functions ----
+Name a block of code with def, then run it whenever you need it. ⇒ def ဖြင့် code block တစ်ခုကို အမည်ပေးပြီး လိုသည့်အခါတိုင်း run ပါ။
+`def` defines a function: a named block of code. `def greet():` is followed by an indented body. ⇒ `def` သည် function တစ်ခုကို သတ်မှတ်သည်။ Function ဆိုသည်မှာ အမည်ပေးထားသော code block ဖြစ်သည်။ `def greet():` နောက်တွင် indent လုပ်ထားသော ကိုယ်ထည် (body) လိုက်သည်။
+Defining a function doesn't run it. You run it by calling it, with its name and brackets: `greet()`. You can call it as often as you like. ⇒ Function ကို သတ်မှတ်ရုံဖြင့် မ run ပါ။ ၎င်း၏ အမည်နှင့် ကွင်းဖြင့် ခေါ်မှသာ run သည် - `greet()`။ ကြိုက်သလောက် ခေါ်နိုင်သည်။
+A function must be defined before the line that calls it runs, so definitions usually go at the top of a program. ⇒ Function ကို ခေါ်သော စာကြောင်း မ run မီ သတ်မှတ်ပြီး ဖြစ်ရမည်။ ထို့ကြောင့် function များကို များသောအားဖြင့် ပရိုဂရမ်၏ ထိပ်ဆုံးတွင် ရေးသည်။
+The function is called twice, so its body runs twice. ⇒ Function ကို နှစ်ကြိမ် ခေါ်သဖြင့် ၎င်း၏ body သည် နှစ်ကြိမ် run သည်။
+`show` is defined but never called, so `A` never prints. ⇒ `show` ကို သတ်မှတ်ထားသော်လည်း ဘယ်တော့မှ မခေါ်သဖြင့် `A` ကို မထုတ်ပြပါ။
+Fill the gap to define the function. ⇒ Function ကို သတ်မှတ်ရန် ကွက်လပ်ဖြည့်ပါ။
+Python functions start with `def`. ⇒ Python function များကို `def` ဖြင့် စရေးသည်။
+Line 1 calls `greet` before it has been defined. ⇒ စာကြောင်း 1 သည် `greet` ကို မသတ်မှတ်ရသေးမီ ခေါ်နေသည်။
+Starts a function ⇒ Function တစ်ခုကို စသည်
+Calls the function ⇒ Function ကို ခေါ်သည်
+The function's body ⇒ Function ၏ body
+Follows variable-name rules ⇒ Variable အမည် စည်းမျဉ်းများကို လိုက်နာသည်
+Order the lines so the program prints *** then SALE. ⇒ ပရိုဂရမ်က *** ပြီးလျှင် SALE ဟု ထုတ်ပြစေရန် စာကြောင်းများကို စီပါ။
+Define the function with its body, then call it. ⇒ Function ကို ၎င်း၏ body နှင့်အတူ သတ်မှတ်ပါ၊ ထို့နောက် ခေါ်ပါ။
+Why write a function? ⇒ Function ကို ဘာကြောင့် ရေးသလဲ။
+Write it once, call it as often as you need, and fix it in one place. ⇒ တစ်ကြိမ်ရေး၊ လိုသလောက် ခေါ်ပြီး ပြင်စရာရှိလျှင် တစ်နေရာတည်းတွင် ပြင်နိုင်သည်။
+To reuse code without copying it ⇒ Code ကို မကူးဘဲ ပြန်သုံးရန်
+To make code run faster ⇒ Code ကို ပိုမြန်အောင် run ရန်
+Python needs all code in one ⇒ Python က code အားလုံးကို function ထဲ ထားရန် လိုသောကြောင့်
+To store numbers ⇒ ဂဏန်းများ သိမ်းရန်
+Define a function `line()` that prints ten dashes: `----------`. Then call it twice. ⇒ Dash ဆယ်ခု `----------` ကို ထုတ်ပြသော function `line()` ကို သတ်မှတ်ပါ။ ထို့နောက် နှစ်ကြိမ် ခေါ်ပါ။
+Inside the function, `print("-" * 10)`. After it, call `line()` twice. ⇒ Function ထဲတွင် `print("-" * 10)` ကို ရေးပါ။ ၎င်းနောက်တွင် `line()` ကို နှစ်ကြိမ် ခေါ်ပါ။
+line is a function ⇒ line သည် function ဖြစ်သည်
+prints two lines of dashes ⇒ Dash စာကြောင်း နှစ်ကြောင်း ထုတ်ပြသည်
+
+// ---- 2. Parameters and return ----
+Pass values into functions and get results back with return. ⇒ Function များထဲ တန်ဖိုးများ ထည့်ပေးပြီး return ဖြင့် ရလဒ်ကို ပြန်ယူပါ။
+Parameters let a function work on different values: in `def area(width, height):` the names in brackets are parameters. When you call `area(3, 4)`, the values 3 and 4 are the arguments. ⇒ Parameter များကြောင့် function သည် တန်ဖိုးအမျိုးမျိုးဖြင့် အလုပ်လုပ်နိုင်သည်။ `def area(width, height):` တွင် ကွင်းထဲက အမည်များသည် parameter များ ဖြစ်သည်။ `area(3, 4)` ဟု ခေါ်လျှင် တန်ဖိုး 3 နှင့် 4 သည် argument များ ဖြစ်သည်။
+`return` sends a result back to the caller and ends the function. The call then stands for that value: `big = area(10, 20)` stores 200. ⇒ `return` သည် ရလဒ်ကို ခေါ်သူထံ ပြန်ပို့ပြီး function ကို အဆုံးသတ်သည်။ ထိုအခါ ခေါ်ထားသောနေရာသည် ထိုတန်ဖိုး ဖြစ်လာသည်။ `big = area(10, 20)` သည် 200 ကို သိမ်းသည်။
+`print` only shows a value; `return` hands it back so other code can use it. A function without `return` gives back `None`. ⇒ `print` သည် တန်ဖိုးကို ပြရုံသာ ပြသည်။ `return` ကမူ အခြား code က သုံးနိုင်ရန် ပြန်ပေးသည်။ `return` မပါသော function သည် `None` ကို ပြန်ပေးသည်။
+7 goes in as `n`, and 14 comes back. ⇒ 7 သည် `n` အဖြစ် ဝင်သွားပြီး 14 ပြန်ထွက်လာသည်။
+The arguments are strings, so `+` joins them. ⇒ Argument များသည် string ဖြစ်သဖြင့် `+` က ၎င်းတို့ကို ဆက်ပေးသည်။
+Calling `f` prints x. It has no `return`, so `result` is `None`. ⇒ `f` ကို ခေါ်လျှင် x ကို ထုတ်ပြသည်။ `return` မပါသဖြင့် `result` သည် `None` ဖြစ်သည်။
+`return` ends the function at once, so the second `return` never runs. ⇒ `return` သည် function ကို ချက်ချင်း အဆုံးသတ်သဖြင့် ဒုတိယ `return` သည် ဘယ်တော့မှ မ run ပါ။
+Fill the gap so `square` gives its result back. ⇒ `square` က ၎င်း၏ ရလဒ်ကို ပြန်ပေးစေရန် ကွက်လပ်ဖြည့်ပါ။
+`return` hands the value back to the caller, which prints it. ⇒ `return` သည် တန်ဖိုးကို ခေါ်သူထံ ပြန်ပေးပြီး ခေါ်သူက ထုတ်ပြသည်။
+`greet` needs a name, but line 4 calls it with no argument. ⇒ `greet` တွင် အမည်တစ်ခု လိုသော်လည်း စာကြောင်း 4 က argument မပါဘဲ ခေါ်ထားသည်။
+The name in the def line ⇒ def စာကြောင်းထဲက အမည်
+The value you pass in ⇒ သင်ထည့်ပေးသော တန်ဖိုး
+Sends a value back ⇒ တန်ဖိုးကို ပြန်ပို့သည်
+What you get without return ⇒ return မပါလျှင် ရသည့်အရာ
+Write `average(nums)` so it returns the average of a list of numbers. ⇒ ဂဏန်း list တစ်ခု၏ ပျမ်းမျှကို ပြန်ပေးသော `average(nums)` ကို ရေးပါ။
+`sum(nums)` adds them up and `len(nums)` counts them. `return` the first divided by the second. ⇒ `sum(nums)` သည် ဂဏန်းများကို ပေါင်းပြီး `len(nums)` သည် ရေတွက်သည်။ ပထမကို ဒုတိယဖြင့် စားပြီး `return` လုပ်ပါ။
+returns, not prints ⇒ ထုတ်ပြခြင်း မဟုတ်ဘဲ return လုပ်သည်
+
+// ---- 3. Default and named arguments ----
+Make parameters optional with default values, and name arguments when you call. ⇒ Default တန်ဖိုးဖြင့် parameter များကို မထည့်လည်းရအောင် လုပ်ပါ၊ ခေါ်သောအခါ argument များကို အမည်ဖြင့် ပေးပါ။
+A parameter can have a default: `def greet(name, greeting="Hello"):`. If the caller leaves it out, the default is used. ⇒ Parameter တစ်ခုတွင် default တန်ဖိုး ရှိနိုင်သည် - `def greet(name, greeting="Hello"):`။ ခေါ်သူက ချန်ထားလျှင် default ကို သုံးသည်။
+You can name an argument when you call: `greet("Ana", greeting="Hi")`. Named arguments make calls easier to read, especially for options. ⇒ ခေါ်သောအခါ argument ကို အမည်ဖြင့် ပေးနိုင်သည် - `greet("Ana", greeting="Hi")`။ အမည်ပါသော argument များသည် code ကို ပိုဖတ်လွယ်စေသည်၊ အထူးသဖြင့် ရွေးချယ်စရာများအတွက် ဖြစ်သည်။
+Parameters with defaults must come after the ones without: `def f(a, b=1)` is fine, `def f(a=1, b)` is a SyntaxError. ⇒ Default ပါသော parameter များကို default မပါသည်များ၏ နောက်တွင် ထားရမည်။ `def f(a, b=1)` သည် မှန်ပြီး `def f(a=1, b)` သည် SyntaxError ဖြစ်သည်။
+`n` isn't given, so it is 2: 3 squared is 9. ⇒ `n` ကို မပေးထားသဖြင့် 2 ဖြစ်သည်။ 3 ၏ နှစ်ထပ်ကိန်းသည် 9 ဖြစ်သည်။
+The 3 replaces the default: 2 to the power 3 is 8. ⇒ 3 က default ကို အစားထိုးသည်။ 2 ၏ သုံးထပ်ကိန်းသည် 8 ဖြစ်သည်။
+`sym` is set by name to `"!"`. ⇒ `sym` ကို အမည်ဖြင့် `"!"` ဟု သတ်မှတ်ထားသည်။
+A parameter without a default can't come after one with a default. ⇒ Default မပါသော parameter သည် default ပါသည့်အရာ၏ နောက်တွင် မလာရပါ။
+Fill the gap so `repeat("ab")` gives the text twice by default. ⇒ `repeat("ab")` က default အားဖြင့် စာသားကို နှစ်ခါ ပေးစေရန် ကွက်လပ်ဖြည့်ပါ။
+Defaults are written `name=value` in the def line. ⇒ Default များကို def စာကြောင်းတွင် `name=value` ဟု ရေးသည်။
+A default value ⇒ Default တန်ဖိုး
+Uses the default ⇒ Default ကို သုံးသည်
+Replaces the default ⇒ Default ကို အစားထိုးသည်
+A named argument ⇒ အမည်ပါသော argument
+Which def line is allowed? ⇒ ဘယ် def စာကြောင်းကို ခွင့်ပြုသလဲ။
+Required parameters first, parameters with defaults after. ⇒ မဖြစ်မနေလိုသော parameter များ အရင်၊ default ပါသော parameter များ နောက်မှ ဖြစ်သည်။
+Change `price_with_tax` so it takes `price` and an optional `rate` (default `0.2`) and returns the price plus tax, rounded to 2 decimal places. ⇒ `price_with_tax` ကို `price` နှင့် မထည့်လည်းရသော `rate` (default `0.2`) လက်ခံပြီး အခွန်ပါပြီးဈေးကို ဒသမ 2 နေရာအထိ အနီးစပ်ဆုံးယူကာ ပြန်ပေးအောင် ပြောင်းပါ။
+`def price_with_tax(price, rate=0.2):` then `return round(price * (1 + rate), 2)`. ⇒ `def price_with_tax(price, rate=0.2):` ထို့နောက် `return round(price * (1 + rate), 2)`။
+10 at 20% ⇒ 10 ကို 20% ဖြင့်
+10 at 5% ⇒ 10 ကို 5% ဖြင့်
+named rate ⇒ rate ကို အမည်ဖြင့် ပေးသောအခါ
+rounds ⇒ အနီးစပ်ဆုံး ဂဏန်းယူသည်
+
+// ---- 4. Scope ----
+Understand where variables live: inside a function or outside it. ⇒ Variable များ ဘယ်မှာ ရှိသည်ကို နားလည်ပါ - function အတွင်းလား၊ အပြင်လား။
+Variables created inside a function are local: they exist only while the function runs. After it returns, they are gone. ⇒ Function အတွင်း ဖန်တီးသော variable များသည် local ဖြစ်သည်။ Function run နေစဉ်သာ ရှိပြီး function ပြီးသည်နှင့် ပျောက်သွားသည်။
+A function can read a variable from outside it. But assigning to a name inside a function creates a new local variable, and the outside one doesn't change. ⇒ Function သည် အပြင်က variable ကို ဖတ်နိုင်သည်။ သို့သော် function အတွင်း အမည်တစ်ခုကို တန်ဖိုးပေးလျှင် local variable အသစ် ဖြစ်လာပြီး အပြင်က variable မပြောင်းပါ။
+The clean way to get a result out of a function is to `return` it, and the clean way to get a value in is a parameter. ⇒ Function မှ ရလဒ်ကို ထုတ်ရန် ရှင်းလင်းသောနည်းမှာ `return` ဖြစ်ပြီး တန်ဖိုးကို သွင်းရန် ရှင်းလင်းသောနည်းမှာ parameter ဖြစ်သည်။
+`secret` is local to `make`. It disappears when the function finishes. ⇒ `secret` သည် `make` ၏ local variable ဖြစ်သည်။ Function ပြီးသောအခါ ပျောက်သွားသည်။
+`x = 99` makes a new local `x` inside the function. The outer `x` stays 1. ⇒ `x = 99` သည် function အတွင်း local `x` အသစ်ကို ဖန်တီးသည်။ အပြင်က `x` သည် 1 အတိုင်း ရှိသည်။
+Reading an outer variable inside a function works. ⇒ Function အတွင်းမှ အပြင် variable ကို ဖတ်၍ ရသည်။
+Each call returns one more, and the result is stored back in `count`. ⇒ ခေါ်တိုင်း တစ်တိုးပြီး ပြန်ပေးကာ ရလဒ်ကို `count` ထဲ ပြန်သိမ်းသည်။
+Made inside a function ⇒ Function အတွင်း ဖန်တီးထားသည်
+Made at the top level ⇒ Function များ၏ အပြင်တွင် ဖန်တီးထားသည်
+A local set by the caller ⇒ ခေါ်သူက တန်ဖိုးပေးသော local variable
+Gets a result out ⇒ ရလဒ်ကို အပြင်ထုတ်ပေးသည်
+A function needs to update a total kept outside it. What's the clearest way? ⇒ Function တစ်ခုသည် အပြင်တွင် သိမ်းထားသော စုစုပေါင်းကို ပြောင်းရန် လိုသည်။ အရှင်းလင်းဆုံးနည်းမှာ ဘာလဲ။
+Passing in and returning makes it obvious what the function uses and changes. ⇒ ထည့်ပေးပြီး ပြန်ယူခြင်းသည် function က ဘာသုံးပြီး ဘာပြောင်းသည်ကို ရှင်းလင်းစေသည်။
+Pass the total in and return the new total ⇒ စုစုပေါင်းကို ထည့်ပေးပြီး စုစုပေါင်းအသစ်ကို return လုပ်သည်
+Assign to a variable of the same name inside ⇒ အတွင်းတွင် အမည်တူ variable ကို တန်ဖိုးပေးသည်
+Print the new total ⇒ စုစုပေါင်းအသစ်ကို ထုတ်ပြသည်
+It can't be done ⇒ လုပ်၍ မရပါ
+Fill the gap so `tally` ends at 3. ⇒ `tally` သည် 3 ဖြင့် ဆုံးစေရန် ကွက်လပ်ဖြည့်ပါ။
+Call the function and store what it returns. ⇒ Function ကို ခေါ်ပြီး ပြန်ပေးသည်ကို သိမ်းပါ။
+This function tries to change `total` from inside, which fails. Rewrite `add_to` to take `total` and `amount` and **return** the new total. ⇒ ဤ function သည် အတွင်းမှ `total` ကို ပြောင်းရန် ကြိုးစားသော်လည်း မရပါ။ `add_to` ကို `total` နှင့် `amount` လက်ခံပြီး စုစုပေါင်းအသစ်ကို **return** လုပ်အောင် ပြန်ရေးပါ။
+Make `total` a parameter: `def add_to(total, amount):`, then `return total + amount`. ⇒ `total` ကို parameter လုပ်ပါ - `def add_to(total, amount):`၊ ထို့နောက် `return total + amount`။
+returns a value ⇒ တန်ဖိုးကို return လုပ်သည်
+
+// ---- Challenge ----
+Write a function that checks a password and explains what's wrong. ⇒ Password ကို စစ်ပြီး ဘာမှားနေသည်ကို ရှင်းပြသော function တစ်ခု ရေးပါ။
+Return a list of problems, in this order: `"too short"` if it has fewer than 8 characters, `"no digit"` if it has no digit, `"no capital"` if it has no capital letter. A strong password gives an empty list. ⇒ ပြဿနာများ၏ list ကို ဤအစဉ်အတိုင်း return လုပ်ပါ - စာလုံး 8 လုံးအောက် ဖြစ်လျှင် `"too short"`၊ ဂဏန်း မပါလျှင် `"no digit"`၊ စာလုံးကြီး မပါလျှင် `"no capital"`။ ခိုင်မာသော password သည် list အလွတ်ကို ပေးသည်။
+Each character has helpful methods: `c.isdigit()` and `c.isupper()`. ⇒ စာလုံးတစ်လုံးစီတွင် အသုံးဝင်သော method များ ရှိသည် - `c.isdigit()` နှင့် `c.isupper()`။
+Write `check_password(pw)` as described. ⇒ ဖော်ပြထားသည့်အတိုင်း `check_password(pw)` ကို ရေးပါ။
+Three separate `if`s (not elif: several problems can apply). For digits, loop over `pw` and check `c.isdigit()`. ⇒ သီးခြား `if` သုံးခု ရေးပါ (elif မဟုတ်ပါ၊ ပြဿနာများစွာ တစ်ပြိုင်နက် ရှိနိုင်သည်)။ ဂဏန်းများအတွက် `pw` ကို loop လုပ်ပြီး `c.isdigit()` ကို စစ်ပါ။
+strong ⇒ ခိုင်မာသော password
+abc ⇒ abc
+no capital ⇒ စာလုံးကြီး မပါသောအခါ
+no digit ⇒ ဂဏန်း မပါသောအခါ
+only too short ⇒ တိုလွန်းရုံသာ ဖြစ်သောအခါ
+exactly 8 ⇒ စာလုံး 8 လုံး အတိအကျ ဖြစ်သောအခါ

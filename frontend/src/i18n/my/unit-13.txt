@@ -1,0 +1,150 @@
+// Learning path, Unit 13: language models (backend/data/lessons/u13.json)
+// ---- 1. Tokens ----
+Understand tokens: the pieces of text a language model reads and writes. ⇒ Token များကို နားလည်ပါ - language model က ဖတ်ပြီး ရေးသော စာသားအပိုင်းအစများ။
+Language models don't see letters or whole words: they see **tokens**, chunks of text that are often a word or part of one. "unbelievable" might be split into "un", "believ" and "able". ⇒ Language model များသည် စာလုံးများ သို့မဟုတ် စကားလုံးအပြည့်များကို မမြင်ပါ။ **Token** များကို မြင်သည်။ Token သည် မကြာခဏ စကားလုံးတစ်လုံး သို့မဟုတ် ၎င်း၏ အစိတ်အပိုင်း ဖြစ်သည်။ "unbelievable" ကို "un", "believ" နှင့် "able" ဟု ခွဲနိုင်သည်။
+Each token has an ID number from the model's **vocabulary**. The model reads a list of IDs and predicts the next one, again and again, to write text. ⇒ Token တစ်ခုစီတွင် model ၏ **vocabulary** မှ ID နံပါတ်တစ်ခု ရှိသည်။ Model သည် ID list ကို ဖတ်ပြီး နောက်တစ်ခုကို ခန့်မှန်းသည်။ ဤသို့ ထပ်ခါထပ်ခါ လုပ်ပြီး စာသားကို ရေးသည်။
+Models have a **context window**: the most tokens they can consider at once. Prices and speed are measured in tokens too, so counting them matters. In English, a token is roughly ¾ of a word on average. ⇒ Model များတွင် **context window** ရှိသည်။ ၎င်းသည် တစ်ပြိုင်နက် ထည့်စဉ်းစားနိုင်သော token အများဆုံးပမာဏ ဖြစ်သည်။ ဈေးနှုန်းနှင့် အမြန်နှုန်းကိုလည်း token ဖြင့် တိုင်းသဖြင့် ရေတွက်ခြင်းသည် အရေးကြီးသည်။ အင်္ဂလိပ်စာတွင် token တစ်ခုသည် ပျမ်းမျှ စကားလုံးတစ်လုံး၏ ¾ ခန့် ဖြစ်သည်။
+Splitting on spaces gives 3 word-tokens. ⇒ Space များဖြင့် ခွဲလျှင် စကားလုံး token 3 ခု ရသည်။
+Each token is replaced by its ID. ⇒ Token တစ်ခုစီကို ၎င်း၏ ID ဖြင့် အစားထိုးသည်။
+The distinct tokens are to, be, or, not. ⇒ မတူသော token များမှာ to, be, or, not ဖြစ်သည်။
+What does a language model actually predict? ⇒ Language model က တကယ်တမ်း ဘာကို ခန့်မှန်းသလဲ။
+Text is generated one token at a time. ⇒ စာသားကို တစ်ကြိမ်လျှင် token တစ်ခု ထုတ်သည်။
+The next token ⇒ နောက် token
+The whole answer at once ⇒ အဖြေတစ်ခုလုံးကို တစ်ပြိုင်နက်
+The user's intent only ⇒ အသုံးပြုသူ၏ ရည်ရွယ်ချက်ကိုသာ
+Grammar rules ⇒ သဒ္ဒါစည်းမျဉ်းများ
+A model has a context window of 8,000 tokens. What does that limit? ⇒ Model တစ်ခု၏ context window သည် token 8,000 ဖြစ်သည်။ ၎င်းက ဘာကို ကန့်သတ်သလဲ။
+Prompt plus answer must fit in the window. ⇒ Prompt နှင့် အဖြေ ပေါင်းလျှင် window ထဲ ဆံ့ရမည်။
+How much text it can consider at once ⇒ တစ်ပြိုင်နက် ထည့်စဉ်းစားနိုင်သော စာသားပမာဏ
+How many users it has ⇒ အသုံးပြုသူ အရေအတွက်
+The size of its vocabulary ⇒ ၎င်း၏ vocabulary အရွယ်အစား
+How fast it types ⇒ စာရိုက်သည့် အမြန်နှုန်း
+A chunk of text ⇒ စာသားအပိုင်းအစ
+Every token the model knows ⇒ Model သိသော token အားလုံး
+A token's number ⇒ Token တစ်ခု၏ နံပါတ်
+Max tokens at once ⇒ တစ်ပြိုင်နက် token အများဆုံး
+Fill the gap to turn IDs back into text. ⇒ ID များကို စာသားအဖြစ် ပြန်ပြောင်းရန် ကွက်လပ်ဖြည့်ပါ။
+`" ".join` glues the tokens back together. ⇒ `" ".join` သည် token များကို ပြန်ဆက်ပေးသည်။
+Write `encode(text, vocab)` that splits `text` on spaces and returns the list of IDs, using the ID of `"<unk>"` for words not in `vocab`. ⇒ `text` ကို space များဖြင့် ခွဲပြီး ID များ၏ list ကို return လုပ်သော `encode(text, vocab)` ကို ရေးပါ။ `vocab` ထဲ မရှိသော စကားလုံးများအတွက် `"<unk>"` ၏ ID ကို သုံးပါ။
+Use `vocab.get(word, vocab["<unk>"])` for each word in `text.split()`. ⇒ `text.split()` ထဲက စကားလုံးတစ်လုံးစီအတွက် `vocab.get(word, vocab["<unk>"])` ကို သုံးပါ။
+known words ⇒ သိသော စကားလုံးများ
+unknown word ⇒ မသိသော စကားလုံး
+
+// ---- 2. Attention ----
+See how attention lets each word look at the words that matter to it. ⇒ Attention ကြောင့် စကားလုံးတစ်လုံးစီက ၎င်းအတွက် အရေးကြီးသော စကားလုံးများကို ဘယ်လိုကြည့်နိုင်သည်ကို လေ့လာပါ။
+In "The animal didn't cross the street because **it** was tired", the model must work out that "it" means the animal. **Attention** lets each token look at every other token and decide which ones matter. ⇒ "The animal didn't cross the street because **it** was tired" တွင် "it" သည် the animal ကို ဆိုလိုကြောင်း model က သိရမည်။ **Attention** ကြောင့် token တစ်ခုစီသည် အခြား token တိုင်းကို ကြည့်ပြီး ဘယ်ဟာ အရေးကြီးသည်ကို ဆုံးဖြတ်နိုင်သည်။
+Each token gets a **query** vector (what am I looking for?) and a **key** vector (what do I contain?). The score between two tokens is the dot product of one's query and the other's key. Softmax turns the scores into weights that add up to 1. ⇒ Token တစ်ခုစီတွင် **query** vector (ငါ ဘာရှာနေသလဲ) နှင့် **key** vector (ငါ့မှာ ဘာပါသလဲ) ရှိသည်။ Token နှစ်ခုကြား score သည် တစ်ခု၏ query နှင့် အခြားတစ်ခု၏ key တို့၏ dot product ဖြစ်သည်။ Softmax သည် score များကို ပေါင်းလဒ် 1 ဖြစ်သော weight များအဖြစ် ပြောင်းသည်။
+The token's new meaning is the weighted average of the others' **value** vectors. Transformers, the design behind today's language models, run many of these attention "heads" in parallel, in every layer. ⇒ Token ၏ အဓိပ္ပာယ်အသစ်သည် အခြား token များ၏ **value** vector များကို weight အလိုက် ပျမ်းမျှယူခြင်း ဖြစ်သည်။ ယနေ့ language model များ၏ ဒီဇိုင်းဖြစ်သော transformer များသည် layer တိုင်းတွင် ဤကဲ့သို့ attention "head" များစွာကို အပြိုင် run သည်။
+The attention score is a dot product: 1×3 + 2×1. ⇒ Attention score သည် dot product ဖြစ်သည် - 1×3 + 2×1။
+A weighted average: 7 + 4 + 3. Mostly the first value, because it got most of the attention. ⇒ Weight အလိုက် ပျမ်းမျှ - 7 + 4 + 3။ ပထမတန်ဖိုးက attention အများဆုံး ရသဖြင့် အများစုသည် ၎င်းမှ လာသည်။
+In attention, what do the softmax weights add up to? ⇒ Attention တွင် softmax weight များ၏ ပေါင်းလဒ်က ဘယ်လောက်လဲ။
+They're shares of attention, like percentages. ⇒ ၎င်းတို့သည် ရာခိုင်နှုန်းကဲ့သို့ attention ၏ ဝေစုများ ဖြစ်သည်။
+The number of tokens ⇒ Token အရေအတွက်
+It varies ⇒ အမျိုးမျိုး ဖြစ်နိုင်သည်
+What a token is looking for ⇒ Token က ရှာနေသည့်အရာ
+What a token offers ⇒ Token က ပေးနိုင်သည့်အရာ
+The information passed along ⇒ လက်ဆင့်ကမ်းပေးသော အချက်အလက်
+How much to focus on a token ⇒ Token တစ်ခုကို ဘယ်လောက် အာရုံစိုက်ရမည်
+Two tokens have query·key scores of 5 and 1. After softmax, which gets more attention? ⇒ Token နှစ်ခု၏ query·key score များသည် 5 နှင့် 1 ဖြစ်သည်။ Softmax ပြီးနောက် ဘယ်ဟာက attention ပိုရသလဲ။
+Higher scores get bigger weights. ⇒ Score ပိုမြင့်လျှင် weight ပိုကြီးသည်။
+The one scoring 5 ⇒ Score 5 ရသည့်တစ်ခု
+The one scoring 1 ⇒ Score 1 ရသည့်တစ်ခု
+They get equal attention ⇒ Attention တူညီစွာ ရသည်
+Neither ⇒ နှစ်ခုလုံး မရပါ
+What design do modern large language models use? ⇒ ခေတ်သစ် large language model များက ဘယ်ဒီဇိုင်းကို သုံးသလဲ။
+"Attention Is All You Need" introduced it in 2017. ⇒ "Attention Is All You Need" စာတမ်းက 2017 တွင် မိတ်ဆက်ခဲ့သည်။
+The transformer, built on attention ⇒ Attention ပေါ် အခြေခံသော transformer
+Decision trees ⇒ Decision tree များ
+Linear regression ⇒ Linear regression
+Fill the gap so the scores become weights that add up to 1. ⇒ Score များကို ပေါင်းလဒ် 1 ဖြစ်သော weight များ ဖြစ်စေရန် ကွက်လပ်ဖြည့်ပါ။
+Dividing by the total makes them add to 1. ⇒ စုစုပေါင်းဖြင့် စားလျှင် ပေါင်းလဒ် 1 ဖြစ်သည်။
+Write `attend(query, keys, values)`: score each key against the query with a dot product, softmax the scores, and return the weighted average of the values, rounded to 2 places. ⇒ `attend(query, keys, values)` ကို ရေးပါ။ Key တစ်ခုစီကို query နှင့် dot product ဖြင့် score တွက်ပါ၊ score များကို softmax လုပ်ပါ၊ value များကို weight အလိုက် ပျမ်းမျှယူပြီး ဒသမ 2 နေရာအထိ အနီးစပ်ဆုံးယူကာ return လုပ်ပါ။
+Dot each key with the query, softmax the scores (subtract the max first), then sum weight × value. ⇒ Key တစ်ခုစီကို query နှင့် dot product တွက်ပါ၊ score များကို softmax လုပ်ပါ (အကြီးဆုံးကို အရင်နုတ်ပါ)၊ ထို့နောက် weight × value များကို ပေါင်းပါ။
+strong match ⇒ အလွန်ကိုက်ညီသောအခါ
+mixed ⇒ ရောနေသောအခါ
+
+// ---- 3. Embeddings ----
+Represent meaning as numbers with embeddings, and find similar items. ⇒ Embedding များဖြင့် အဓိပ္ပာယ်ကို ဂဏန်းများအဖြစ် ဖော်ပြပြီး ဆင်တူသော အရာများကို ရှာပါ။
+An **embedding** is a vector that captures meaning: words, sentences or images with similar meanings get vectors that point in similar directions. ⇒ **Embedding** ဆိုသည်မှာ အဓိပ္ပာယ်ကို ဖမ်းယူထားသော vector ဖြစ်သည်။ အဓိပ္ပာယ်ဆင်တူသော စကားလုံး၊ ဝါကျ သို့မဟုတ် ပုံများသည် ဦးတည်ရာဆင်တူသော vector များ ရသည်။
+Similarity is usually measured with **cosine similarity** (unit 9): 1 means the same direction, around 0 means unrelated. ⇒ ဆင်တူမှုကို များသောအားဖြင့် **cosine similarity** (အခန်း 9) ဖြင့် တိုင်းသည်။ 1 သည် ဦးတည်ရာတူသည်၊ 0 ဝန်းကျင်သည် မသက်ဆိုင်ပါ ဟု ဆိုလိုသည်။
+Embeddings power semantic search ("find documents about this"), recommendations and the retrieval step of RAG. Real embeddings have hundreds of dimensions; we'll use tiny 3-number ones. ⇒ Embedding များကို semantic search ("ဒီအကြောင်း စာရွက်စာတမ်းများ ရှာပါ")၊ အကြံပြုချက်များနှင့် RAG ၏ retrieval အဆင့်တွင် သုံးသည်။ တကယ့် embedding များတွင် dimension ရာပေါင်းများစွာ ရှိသည်။ ဤနေရာတွင် ဂဏန်း 3 လုံးသာပါသော အသေးလေးများကို သုံးမည်။
+What does an embedding capture? ⇒ Embedding က ဘာကို ဖမ်းယူသလဲ။
+Similar meanings end up close together. ⇒ အဓိပ္ပာယ်ဆင်တူသည်များသည် နီးနီးကပ်ကပ် ရှိလာသည်။
+Meaning, as a vector of numbers ⇒ ဂဏန်း vector အဖြစ် ဖော်ပြထားသော အဓိပ္ပာယ်
+The spelling of a word ⇒ စကားလုံး၏ စာလုံးပေါင်း
+How long a text is ⇒ စာသား၏ အရှည်
+Which language it's in only ⇒ ဘယ်ဘာသာစကားဖြစ်သည်ကိုသာ
+Two sentence embeddings have a cosine similarity of 0.95. They are probably… ⇒ ဝါကျ embedding နှစ်ခု၏ cosine similarity သည် 0.95 ဖြစ်သည်။ ၎င်းတို့သည် ဖြစ်နိုင်သည်မှာ…
+Close to 1 means pointing the same way: similar meaning. ⇒ 1 နှင့် နီးခြင်းသည် ဦးတည်ရာတူသည်၊ အဓိပ္ပာယ်ဆင်တူသည်ဟု ဆိုလိုသည်။
+About the same thing ⇒ အကြောင်းအရာတစ်ခုတည်းအကြောင်း
+Opposites ⇒ ဆန့်ကျင်ဘက်များ
+Unrelated ⇒ မသက်ဆိုင်ပါ
+The same length ⇒ အရှည် တူသည်
+The dot product is 0: these directions are unrelated. ⇒ Dot product သည် 0 ဖြစ်သည် - ဤဦးတည်ရာများ မသက်ဆိုင်ပါ။
+"puppy" points almost the same way as "dog". ⇒ "puppy" သည် "dog" နှင့် ဦးတည်ရာ တူလုနီးပါး ဖြစ်သည်။
+A meaning vector ⇒ အဓိပ္ပာယ် vector
+How alike two directions are ⇒ ဦးတည်ရာနှစ်ခု ဘယ်လောက်ဆင်တူသည်
+Finding by meaning, not keywords ⇒ Keyword ဖြင့် မဟုတ်ဘဲ အဓိပ္ပာယ်ဖြင့် ရှာခြင်း
+One number in the vector ⇒ Vector ထဲက ဂဏန်းတစ်ခု
+Why can semantic search find "cheap flights" when you type "low-cost airfare"? ⇒ "low-cost airfare" ဟု ရိုက်လျှင် semantic search က "cheap flights" ကို ဘာကြောင့် ရှာတွေ့နိုင်သလဲ။
+Keyword search would miss it; embedding search doesn't. ⇒ Keyword search ဆိုလျှင် လွတ်သွားမည်။ Embedding search က မလွတ်ပါ။
+Their embeddings are close, though the words differ ⇒ စကားလုံးများ မတူသော်လည်း embedding များ နီးသောကြောင့်
+It matches the letters ⇒ စာလုံးများကို တိုက်ဆိုင်သောကြောင့်
+It guesses randomly ⇒ ကျပန်း မှန်းဆသောကြောင့်
+It translates them ⇒ ၎င်းတို့ကို ဘာသာပြန်သောကြောင့်
+Fill the gap to rank words from most to least similar. ⇒ စကားလုံးများကို အဆင်တူဆုံးမှ အနည်းဆုံးသို့ စီရန် ကွက်လပ်ဖြည့်ပါ။
+Highest similarity first. ⇒ ဆင်တူမှု အမြင့်ဆုံးမှ စသည်။
+Write `nearest(word, emb, k)` that returns the `k` other words in `emb` most similar to `word` by cosine similarity, most similar first. ⇒ `nearest(word, emb, k)` ကို ရေးပါ။ Cosine similarity အရ `word` နှင့် အဆင်တူဆုံး အခြားစကားလုံး `k` လုံးကို `emb` ထဲမှ ရှာပြီး အဆင်တူဆုံးမှ စ၍ return လုပ်ရမည်။
+Write a small cosine helper, leave `word` itself out, sort the rest by similarity (reverse=True) and slice `[:k]`. ⇒ Cosine တွက်သော function ငယ်တစ်ခု ရေးပါ၊ `word` ကိုယ်တိုင်ကို ချန်ထားပါ၊ ကျန်သည်များကို ဆင်တူမှုအလိုက် စီပြီး (reverse=True) `[:k]` ဖြင့် ဖြတ်ယူပါ။
+king ⇒ king
+apple ⇒ apple
+not itself ⇒ ကိုယ်တိုင် မပါပါ
+
+// ---- 4. Prompts and RAG ----
+Get better answers from language models with clear prompts and retrieval (RAG). ⇒ ရှင်းလင်းသော prompt များနှင့် retrieval (RAG) ဖြင့် language model များထံမှ ပိုကောင်းသော အဖြေများ ရယူပါ။
+A good prompt is specific: say who the answer is for, what format you want, and give the context and an example if you can. Vague prompts get vague answers. ⇒ ကောင်းသော prompt သည် တိကျသည်။ အဖြေသည် ဘယ်သူ့အတွက်ဖြစ်သည်၊ ဘယ်ပုံစံ လိုချင်သည်ကို ပြောပြီး ဖြစ်နိုင်လျှင် နောက်ခံအချက်အလက်နှင့် ဥပမာ ပေးပါ။ မရှင်းလင်းသော prompt သည် မရှင်းလင်းသော အဖြေကို ရသည်။
+Models only know what was in their training data. **Retrieval-augmented generation (RAG)** fixes that: search your own documents for the passages most relevant to the question, put them in the prompt, and ask the model to answer from them. ⇒ Model များသည် ၎င်းတို့၏ training data ထဲ ပါခဲ့သည်ကိုသာ သိသည်။ **Retrieval-augmented generation (RAG)** က ၎င်းကို ဖြေရှင်းပေးသည်။ သင့်ကိုယ်ပိုင် စာရွက်စာတမ်းများထဲမှ မေးခွန်းနှင့် အသက်ဆိုင်ဆုံး စာပိုဒ်များကို ရှာပါ၊ ၎င်းတို့ကို prompt ထဲ ထည့်ပါ၊ ၎င်းတို့မှ ဖြေရန် model ကို ခိုင်းပါ။
+RAG cuts down on made-up answers (hallucinations) and lets the model cite its sources. The retrieval step usually uses embeddings; here we'll score passages by shared words to see the idea. ⇒ RAG သည် လုပ်ကြံထားသော အဖြေများ (hallucination) ကို လျှော့ချပြီး model က ရင်းမြစ်များကို ကိုးကားနိုင်စေသည်။ Retrieval အဆင့်တွင် များသောအားဖြင့် embedding များကို သုံးသည်။ ဤနေရာတွင် သဘောတရားကို မြင်ရန် တူသောစကားလုံးများဖြင့် စာပိုဒ်များကို score ပေးမည်။
+Which prompt will probably get the most useful answer? ⇒ ဘယ် prompt က အသုံးအဝင်ဆုံး အဖြေကို ရနိုင်သလဲ။
+It says who it's for, how long, and what to include. ⇒ ဘယ်သူ့အတွက်၊ ဘယ်လောက်ရှည်ရမည်၊ ဘာပါရမည်ကို ပြောထားသည်။
+"Explain recursion to a 12-year-old in 3 short sentences, with one everyday example." ⇒ "Recursion ကို အသက် 12 နှစ် ကလေးအတွက် ဝါကျတို 3 ကြောင်းနှင့် နေ့စဉ်ဘဝ ဥပမာတစ်ခုဖြင့် ရှင်းပြပါ။"
+"Recursion?" ⇒ "Recursion?"
+"Tell me stuff about code." ⇒ "Code အကြောင်း တစ်ခုခု ပြောပြပါ။"
+"Explain everything about programming." ⇒ "Programming အကြောင်း အားလုံး ရှင်းပြပါ။"
+What problem does RAG mainly solve? ⇒ RAG က အဓိက ဘယ်ပြဿနာကို ဖြေရှင်းသလဲ။
+Retrieval brings the right facts into the prompt. ⇒ Retrieval က မှန်ကန်သော အချက်အလက်များကို prompt ထဲ ယူလာပေးသည်။
+The model doesn't know your private or recent information ⇒ Model သည် သင့်ကိုယ်ပိုင် သို့မဟုတ် လတ်တလော အချက်အလက်များကို မသိပါ
+The model is too slow ⇒ Model နှေးလွန်းသည်
+Prompts are too short ⇒ Prompt များ တိုလွန်းသည်
+Tokens are too expensive ⇒ Token များ ဈေးကြီးလွန်းသည်
+The instructions and context you send ⇒ သင်ပို့သော ညွှန်ကြားချက်နှင့် နောက်ခံအချက်အလက်
+A confident but made-up answer ⇒ ယုံကြည်မှုရှိဟန်ဖြင့် လုပ်ကြံထားသော အဖြေ
+Finding relevant passages ⇒ သက်ဆိုင်သော စာပိုဒ်များကို ရှာခြင်း
+Retrieve, then generate from them ⇒ ရှာပြီးမှ ၎င်းတို့မှ အဖြေထုတ်ခြင်း
+The shared words are "stores" and "open". ⇒ တူသောစကားလုံးများမှာ "stores" နှင့် "open" ဖြစ်သည်။
+Order the steps of a RAG pipeline. ⇒ RAG pipeline ၏ အဆင့်များကို စီပါ။
+Ask, retrieve, build the prompt with the passages, then generate. ⇒ မေးပါ၊ ရှာပါ၊ စာပိုဒ်များဖြင့် prompt တည်ဆောက်ပါ၊ ထို့နောက် အဖြေထုတ်ပါ။
+Why tell the model "answer only from the context; say if it isn't there"? ⇒ Model ကို "ပေးထားသော context မှသာ ဖြေပါ၊ မပါလျှင် မပါကြောင်း ပြောပါ" ဟု ဘာကြောင့် ပြောရသလဲ။
+It gives the model permission to say "I don't know". ⇒ Model ကို "မသိပါ" ဟု ပြောခွင့် ပေးသည်။
+It reduces made-up answers ⇒ လုပ်ကြံထားသော အဖြေများကို လျှော့ချသည်
+It makes the answer longer ⇒ အဖြေကို ပိုရှည်စေသည်
+It's required by the API ⇒ API က လိုအပ်သည်
+It speeds up retrieval ⇒ Retrieval ကို ပိုမြန်စေသည်
+Fill the gap to find the words two sets share. ⇒ Set နှစ်ခုလုံးတွင် ပါသော စကားလုံးများကို ရှာရန် ကွက်လပ်ဖြည့်ပါ။
+`&` is set intersection. ⇒ `&` သည် set နှစ်ခု၏ တူသောအပိုင်း (intersection) ဖြစ်သည်။
+Write `retrieve(question, docs, k)` that returns the names of the `k` documents sharing the most lower-case words with the question, best first. On a tie, keep the documents' original order. ⇒ `retrieve(question, docs, k)` ကို ရေးပါ။ စာလုံးသေးပြောင်းပြီးနောက် မေးခွန်းနှင့် စကားလုံး အများဆုံးတူသော စာရွက်စာတမ်း `k` ခု၏ အမည်များကို အကောင်းဆုံးမှ စ၍ return လုပ်ရမည်။ တူနေလျှင် မူလအစဉ်အတိုင်း ထားပါ။
+Turn the question into a set of lower-case words (drop the `?`), score each doc by `len(q & set(words))`, sort best first and slice `[:k]`. ⇒ မေးခွန်းကို စာလုံးသေး စကားလုံးများ၏ set အဖြစ် ပြောင်းပါ (`?` ကို ဖယ်ပါ)၊ doc တစ်ခုစီကို `len(q & set(words))` ဖြင့် score ပေးပါ၊ အကောင်းဆုံးမှ စီပြီး `[:k]` ဖြင့် ဖြတ်ယူပါ။
+returns ⇒ ပစ္စည်းပြန်အပ်ခြင်း မေးခွန်း
+opening ⇒ ဖွင့်ချိန် မေးခွန်း
+ignores case ⇒ စာလုံးအကြီးအသေး မခွဲပါ
+
+// ---- Challenge ----
+Build the search step of a RAG system: rank documents by embedding similarity. ⇒ RAG စနစ်၏ ရှာဖွေရေးအဆင့်ကို တည်ဆောက်ပါ - စာရွက်စာတမ်းများကို embedding ဆင်တူမှုအလိုက် အဆင့်စီပါ။
+`search(query_vec, docs, k)` gets a query embedding and a dictionary of document names to embeddings. Return the names of the `k` documents with the highest cosine similarity, best first. ⇒ `search(query_vec, docs, k)` သည် query embedding တစ်ခုနှင့် စာရွက်စာတမ်းအမည်များကို embedding များနှင့် တွဲထားသော dictionary ကို ရသည်။ Cosine similarity အမြင့်ဆုံး စာရွက်စာတမ်း `k` ခု၏ အမည်များကို အကောင်းဆုံးမှ စ၍ return လုပ်ပါ။
+Skip documents whose embedding is all zeros (they'd divide by zero). Don't use any libraries other than `math`. ⇒ Embedding သုညချည်းဖြစ်သော စာရွက်စာတမ်းများကို ကျော်ပါ (သုညဖြင့် စားမိမည်)။ `math` မှလွဲ၍ အခြား library များ မသုံးပါနှင့်။
+Write `search(query_vec, docs, k)`. ⇒ `search(query_vec, docs, k)` ကို ရေးပါ။
+Compute the cosine for each doc (skip zero-length vectors), sort by similarity, highest first, and return the first k names. ⇒ Doc တစ်ခုစီအတွက် cosine ကို တွက်ပါ (အလျားသုည vector များကို ကျော်ပါ)၊ ဆင်တူမှုအလိုက် အမြင့်ဆုံးမှ စီပါ၊ ပထမအမည် k ခုကို return လုပ်ပါ။
+food query ⇒ အစားအစာ query
+car query ⇒ ကား query
+skips zero vectors ⇒ သုည vector များကို ကျော်သည်
+k bigger than docs ⇒ k က docs အရေအတွက်ထက် ကြီးသောအခါ

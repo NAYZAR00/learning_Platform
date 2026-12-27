@@ -1,0 +1,500 @@
+{
+ "u7-l1": {
+  "objective": "Describe a kind of thing with a class, and make objects from it.",
+  "explain": [
+   "A class is a blueprint. `class Dog:` describes what every dog has; each dog you make from it is an object (also called an instance).",
+   "`__init__` runs when an object is made. Its first parameter, `self`, is the new object, and `self.name = name` stores a value on it. Values stored on `self` are called attributes.",
+   "You make an object by calling the class like a function: `rex = Dog(\"Rex\", 3)`. Then `rex.name` reads its attribute. Each object keeps its own values."
+  ],
+  "example": "class Dog:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\nrex = Dog(\"Rex\", 3)\nfido = Dog(\"Fido\", 5)\nprint(rex.name, rex.age)\nprint(fido.name)\nrex.age = 4\nprint(rex.age, fido.age)",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "class Cat:\n    def __init__(self, name):\n        self.name = name\n\nc = Cat(\"Tom\")\nprint(c.name)",
+    "options": [
+     "Tom",
+     "name",
+     "Cat"
+    ],
+    "answer": 0,
+    "explain": "`__init__` stored `\"Tom\"` on the object as `name`."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\na = Point(1, 2)\nb = Point(5, 6)\nprint(a.x + b.y)",
+    "options": [
+     "7",
+     "3",
+     "11"
+    ],
+    "answer": 0,
+    "explain": "Each object has its own values: `a.x` is 1 and `b.y` is 6."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "class Box:\n    def __init__(self, size):\n        self.size = size\n\nb = Box(3)\nb.size = 10\nprint(b.size)",
+    "options": [
+     "10",
+     "3",
+     "13"
+    ],
+    "answer": 0,
+    "explain": "An attribute can be changed after the object is made."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gaps so the class stores the title.",
+    "code": "class Book:\n    def ___(self, title):\n        ___.title = title\n\nprint(Book(\"Dune\").title)",
+    "bank": [
+     "__init__",
+     "self",
+     "init",
+     "this"
+    ],
+    "answers": [
+     "__init__",
+     "self"
+    ],
+    "explain": "`__init__` runs on creation and `self` is the new object.",
+    "expect": "Dune"
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "class Car:\n    def __init__(self, brand):\n        self.brand = brand\n\ncar = Car()\nprint(car.brand)",
+    "answer": 4,
+    "explain": "`Car` needs a brand, but line 5 makes one without passing it.",
+    "raises": "TypeError"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "class",
+      "A blueprint"
+     ],
+     [
+      "Object",
+      "One thing made from a class"
+     ],
+     [
+      "__init__",
+      "Runs when an object is made"
+     ],
+     [
+      "self",
+      "The object itself"
+     ],
+     [
+      "Attribute",
+      "A value stored on an object"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "choice",
+    "prompt": "What does `self` refer to inside `__init__`?",
+    "options": [
+     "The object being created",
+     "The class",
+     "The previous object",
+     "The program"
+    ],
+    "answer": 0,
+    "explain": "Python passes the new object in as `self` so you can store values on it."
+   },
+   {
+    "type": "write",
+    "prompt": "Write a class `Rectangle` whose `__init__` takes `width` and `height` and stores them, plus an attribute `area` set to width times height.",
+    "starter": "class Rectangle:\n    pass\n",
+    "tests": "check(\"width\", lambda: Rectangle(3, 4).width, 3)\ncheck(\"height\", lambda: Rectangle(3, 4).height, 4)\ncheck(\"area\", lambda: Rectangle(3, 4).area, 12)\ncheck(\"another rectangle\", lambda: Rectangle(10, 2).area, 20, hidden=True)\n",
+    "solution": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n        self.area = width * height\n",
+    "hint": "Inside `def __init__(self, width, height):` store `self.width = width`, the same for height, and `self.area = width * height`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u7-l2": {
+  "objective": "Give objects behaviour with methods.",
+  "explain": [
+   "A method is a function written inside a class. Its first parameter is always `self`, so it can read and change the object's attributes.",
+   "You call a method on an object with a dot: `counter.add()`. Python passes the object in as `self` for you, so you don't write it in the call.",
+   "Methods can take more parameters and can `return` values, just like other functions."
+  ],
+  "example": "class Counter:\n    def __init__(self):\n        self.count = 0\n\n    def add(self, n=1):\n        self.count = self.count + n\n\n    def is_big(self):\n        return self.count > 10\n\nc = Counter()\nc.add()\nc.add(20)\nprint(c.count, c.is_big())",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "class Light:\n    def __init__(self):\n        self.on = False\n\n    def flip(self):\n        self.on = not self.on\n\nl = Light()\nl.flip()\nl.flip()\nl.flip()\nprint(l.on)",
+    "options": [
+     "True",
+     "False",
+     "3"
+    ],
+    "answer": 0,
+    "explain": "Three flips from False: True, False, True."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "class Greeter:\n    def __init__(self, name):\n        self.name = name\n\n    def hello(self):\n        return \"Hi \" + self.name\n\nprint(Greeter(\"Ana\").hello())",
+    "options": [
+     "Hi Ana",
+     "Hi name",
+     "Hi self.name"
+    ],
+    "answer": 0,
+    "explain": "The method reads the object's `name` through `self`."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "class Wallet:\n    def __init__(self):\n        self.money = 0\n\n    def add(self, n):\n        self.money = self.money + n\n\na = Wallet()\nb = Wallet()\na.add(5)\nb.add(2)\na.add(1)\nprint(a.money, b.money)",
+    "options": [
+     "6 2",
+     "8 8",
+     "6 0"
+    ],
+    "answer": 0,
+    "explain": "Each wallet keeps its own money."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so the method can reach the object's attributes.",
+    "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(___):\n        return self.name + \" says woof\"\n\nprint(Dog(\"Rex\").speak())",
+    "bank": [
+     "self",
+     "dog",
+     "this"
+    ],
+    "answers": [
+     "self"
+    ],
+    "explain": "Every method's first parameter is `self`.",
+    "expect": "Rex says woof"
+   },
+   {
+    "type": "choice",
+    "prompt": "Why does this code fail?",
+    "options": [
+     "`tick` is missing its `self` parameter",
+     "`t.tick()` should be `Timer.tick()`",
+     "`seconds` must be set outside the class",
+     "Methods can't change attributes"
+    ],
+    "answer": 0,
+    "explain": "Python passes the object to every method, but `tick()` accepts nothing. The error shows on the call line, but the mistake is in the `def` line.",
+    "code": "class Timer:\n    def __init__(self):\n        self.seconds = 0\n\n    def tick():\n        self.seconds = self.seconds + 1\n\nt = Timer()\nt.tick()",
+    "raises": "TypeError"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Method",
+      "A function inside a class"
+     ],
+     [
+      "c.add()",
+      "Calls a method"
+     ],
+     [
+      "self.count",
+      "Reads an attribute in a method"
+     ],
+     [
+      "return in a method",
+      "Gives a value back"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "arrange",
+    "prompt": "Order the lines so the program prints 15.",
+    "lines": [
+     "class Score:",
+     "    def __init__(self):",
+     "        self.points = 0",
+     "    def win(self, n):",
+     "        self.points = self.points + n",
+     "s = Score()",
+     "s.win(10)",
+     "s.win(5)",
+     "print(s.points)"
+    ],
+    "explain": "Define the class and its methods, then make an object and use it.",
+    "expect": "15"
+   },
+   {
+    "type": "write",
+    "prompt": "Add two methods to `Cart`: `add(price)` appends a price to `self.items`, and `total()` returns the sum of the prices.",
+    "starter": "class Cart:\n    def __init__(self):\n        self.items = []\n",
+    "tests": "def _cart():\n    c = Cart()\n    c.add(5)\n    c.add(7)\n    return c\ncheck(\"total\", lambda: _cart().total(), 12)\ncheck(\"items\", lambda: _cart().items, [5, 7])\ncheck(\"empty cart\", lambda: Cart().total(), 0, hidden=True)\n",
+    "solution": "class Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, price):\n        self.items.append(price)\n\n    def total(self):\n        return sum(self.items)\n",
+    "hint": "`def add(self, price):` appends to `self.items`; `def total(self):` returns `sum(self.items)`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u7-l3": {
+  "objective": "Build a new class on top of an existing one with inheritance.",
+  "explain": [
+   "`class Dog(Animal):` makes `Dog` a child of `Animal`. A dog gets all of an animal's methods and attributes without writing them again.",
+   "A child can replace (override) a method by defining one with the same name. Python looks in the child first, then the parent.",
+   "`super().__init__(name)` runs the parent's `__init__`, so the child can add its own attributes without repeating the parent's code. `isinstance(rex, Animal)` is True for a Dog."
+  ],
+  "example": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return \"...\"\n\nclass Dog(Animal):\n    def speak(self):\n        return self.name + \": Woof\"\n\nclass Puppy(Dog):\n    def __init__(self, name, weeks):\n        super().__init__(name)\n        self.weeks = weeks\n\nprint(Animal(\"Generic\").speak())\nprint(Dog(\"Rex\").speak())\np = Puppy(\"Bit\", 8)\nprint(p.speak(), p.weeks)\nprint(isinstance(p, Animal))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "class A:\n    def hi(self):\n        return \"A\"\n\nclass B(A):\n    pass\n\nprint(B().hi())",
+    "options": [
+     "A",
+     "B",
+     "Error"
+    ],
+    "answer": 0,
+    "explain": "B has no `hi` of its own, so it uses A's."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "class A:\n    def hi(self):\n        return \"A\"\n\nclass B(A):\n    def hi(self):\n        return \"B\"\n\nprint(B().hi())",
+    "options": [
+     "B",
+     "A",
+     "AB"
+    ],
+    "answer": 0,
+    "explain": "B overrides `hi`, and Python looks in the child first."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "class Shape:\n    def __init__(self, name):\n        self.name = name\n\nclass Square(Shape):\n    def __init__(self, side):\n        super().__init__(\"square\")\n        self.side = side\n\ns = Square(3)\nprint(s.name, s.side)",
+    "options": [
+     "square 3",
+     "Square 3",
+     "3 square"
+    ],
+    "answer": 0,
+    "explain": "`super().__init__` set `name`, then the child set `side`."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so `Cat` inherits from `Pet`.",
+    "code": "class Pet:\n    def legs(self):\n        return 4\n\nclass Cat(___):\n    pass\n\nprint(Cat().legs())",
+    "bank": [
+     "Pet",
+     "self",
+     "object"
+    ],
+    "answers": [
+     "Pet"
+    ],
+    "explain": "The parent class goes in brackets after the child's name.",
+    "expect": "4"
+   },
+   {
+    "type": "choice",
+    "prompt": "What does `super().__init__(name)` do?",
+    "options": [
+     "Runs the parent class's __init__",
+     "Makes a new parent object",
+     "Deletes the parent",
+     "Calls __init__ twice on the child"
+    ],
+    "answer": 0,
+    "explain": "It reuses the parent's setup instead of repeating it."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "class B(A):",
+      "B inherits from A"
+     ],
+     [
+      "Override",
+      "Replace a parent's method"
+     ],
+     [
+      "super()",
+      "Reaches the parent class"
+     ],
+     [
+      "isinstance(x, A)",
+      "Is x an A (or a child of A)?"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "choice",
+    "prompt": "Why does `Bike().wheels` fail?",
+    "options": [
+     "Bike's `__init__` never runs the parent's `__init__`",
+     "Bike doesn't inherit from Vehicle",
+     "`wheels` is a method",
+     "`bell` overwrites `wheels`"
+    ],
+    "answer": 0,
+    "explain": "Bike's own `__init__` replaces the parent's. Adding `super().__init__(2)` would set `wheels`.",
+    "code": "class Vehicle:\n    def __init__(self, wheels):\n        self.wheels = wheels\n\nclass Bike(Vehicle):\n    def __init__(self):\n        self.bell = True\n\nprint(Bike().wheels)",
+    "raises": "AttributeError"
+   },
+   {
+    "type": "write",
+    "prompt": "Write `Employee(name, salary)` with a method `pay()` that returns the salary, and `Manager(Employee)` whose `pay()` returns the salary plus a bonus of 1000.",
+    "starter": "class Employee:\n    pass\n\nclass Manager:\n    pass\n",
+    "tests": "check(\"employee\", lambda: Employee(\"Ana\", 3000).pay(), 3000)\ncheck(\"manager\", lambda: Manager(\"Bo\", 5000).pay(), 6000)\ncheck(\"manager is an employee\", lambda: isinstance(Manager(\"Cy\", 1), Employee), True)\ncheck(\"name kept\", lambda: Manager(\"Di\", 1).name, \"Di\", hidden=True)\n",
+    "solution": "class Employee:\n    def __init__(self, name, salary):\n        self.name = name\n        self.salary = salary\n\n    def pay(self):\n        return self.salary\n\nclass Manager(Employee):\n    def pay(self):\n        return super().pay() + 1000\n",
+    "hint": "`Manager(Employee)` inherits `__init__`. Its own `pay` can return `super().pay() + 1000`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u7-l4": {
+  "objective": "Make your objects work with print, ==, len and + using special methods.",
+  "explain": [
+   "Special methods have double underscores on both sides, like `__init__`. Python calls them for you at the right moment.",
+   "`__str__` decides what `print(obj)` shows. Without it you get something like `<__main__.Point object at 0x...>`.",
+   "`__eq__` decides what `==` means, `__len__` what `len()` gives, and `__add__` what `+` does. They let your classes feel like built-in types."
+  ],
+  "example": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __str__(self):\n        return f\"({self.x}, {self.y})\"\n\n    def __eq__(self, other):\n        return self.x == other.x and self.y == other.y\n\n    def __add__(self, other):\n        return Point(self.x + other.x, self.y + other.y)\n\na = Point(1, 2)\nb = Point(3, 4)\nprint(a + b)\nprint(a == Point(1, 2))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "class Coin:\n    def __init__(self, value):\n        self.value = value\n\n    def __str__(self):\n        return f\"{self.value}c\"\n\nprint(Coin(50))",
+    "options": [
+     "50c",
+     "Coin(50)",
+     "50"
+    ],
+    "answer": 0,
+    "explain": "`print` uses `__str__`."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "class Team:\n    def __init__(self, members):\n        self.members = members\n\n    def __len__(self):\n        return len(self.members)\n\nprint(len(Team([\"a\", \"b\", \"c\"])))",
+    "options": [
+     "3",
+     "1",
+     "Error"
+    ],
+    "answer": 0,
+    "explain": "`len()` calls `__len__`."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "class Money:\n    def __init__(self, n):\n        self.n = n\n\n    def __eq__(self, other):\n        return self.n == other.n\n\nprint(Money(5) == Money(5))",
+    "options": [
+     "True",
+     "False",
+     "Error"
+    ],
+    "answer": 0,
+    "explain": "`__eq__` compares the amounts. Without it, two separate objects are never equal."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "class Money:\n    def __init__(self, n):\n        self.n = n\n\nprint(Money(5) == Money(5))",
+    "options": [
+     "False",
+     "True",
+     "Error"
+    ],
+    "answer": 0,
+    "explain": "Without `__eq__`, `==` asks whether they are the very same object, and they aren't."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so `print` shows the name.",
+    "code": "class User:\n    def __init__(self, name):\n        self.name = name\n\n    def ___(self):\n        return \"User \" + self.name\n\nprint(User(\"ana\"))",
+    "bank": [
+     "__str__",
+     "__print__",
+     "__len__"
+    ],
+    "answers": [
+     "__str__"
+    ],
+    "explain": "`print` looks for `__str__`.",
+    "expect": "User ana"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "__str__",
+      "Used by print()"
+     ],
+     [
+      "__eq__",
+      "Used by =="
+     ],
+     [
+      "__len__",
+      "Used by len()"
+     ],
+     [
+      "__add__",
+      "Used by +"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "class Bag:\n    def __init__(self):\n        self.items = []\n\nprint(len(Bag()))",
+    "answer": 4,
+    "explain": "`Bag` has no `__len__`, so `len()` doesn't know how to measure it.",
+    "raises": "TypeError"
+   },
+   {
+    "type": "write",
+    "prompt": "Give `Vector` an `__add__` that returns a new Vector with the x and y added, and a `__str__` that returns text like `Vector(4, 6)`.",
+    "starter": "class Vector:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n",
+    "tests": "def _v():\n    return Vector(1, 2) + Vector(3, 4)\ncheck(\"x\", lambda: _v().x, 4)\ncheck(\"y\", lambda: _v().y, 6)\ncheck(\"str\", lambda: str(_v()), \"Vector(4, 6)\")\ncheck(\"returns a Vector\", lambda: isinstance(_v(), Vector), True, hidden=True)\n",
+    "solution": "class Vector:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __add__(self, other):\n        return Vector(self.x + other.x, self.y + other.y)\n\n    def __str__(self):\n        return f\"Vector({self.x}, {self.y})\"\n",
+    "hint": "`def __add__(self, other):` returns `Vector(self.x + other.x, self.y + other.y)`. `__str__` returns an f-string.",
+    "explain": ""
+   }
+  ]
+ },
+ "u7-c": {
+  "objective": "Design a small class with rules: a bank account.",
+  "explain": [
+   "`BankAccount(owner, balance=0)` stores the owner and balance. `deposit(amount)` adds money. `withdraw(amount)` takes money out and returns `True`, but if there isn't enough it changes nothing and returns `False`.",
+   "`history` is a list of every successful change, like `[\"deposit 50\", \"withdraw 20\"]`."
+  ],
+  "example": "class Example:\n    def __init__(self):\n        self.log = []\n\ne = Example()\ne.log.append(\"hello\")\nprint(e.log)",
+  "exercises": [
+   {
+    "type": "write",
+    "prompt": "Write the `BankAccount` class.",
+    "starter": "class BankAccount:\n    pass\n",
+    "tests": "def _acct():\n    a = BankAccount(\"Ana\")\n    a.deposit(50)\n    a.withdraw(20)\n    return a\ndef _refused():\n    a = _acct()\n    return a.withdraw(100), a.balance\ncheck(\"balance after deposit 50, withdraw 20\", lambda: _acct().balance, 30)\ncheck(\"withdraw returns True\", lambda: BankAccount(\"Bo\", 50).withdraw(20), True)\ncheck(\"withdrawing too much: False, balance unchanged\", _refused, (False, 30))\ncheck(\"history\", lambda: _acct().history, [\"deposit 50\", \"withdraw 20\"])\ncheck(\"starting balance\", lambda: BankAccount(\"Bo\", 10).balance, 10, hidden=True)\ncheck(\"owner\", lambda: _acct().owner, \"Ana\", hidden=True)\ncheck(\"exact amount\", lambda: BankAccount(\"Cy\", 5).withdraw(5), True, hidden=True)\n",
+    "solution": "class BankAccount:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n        self.history = []\n\n    def deposit(self, amount):\n        self.balance = self.balance + amount\n        self.history.append(f\"deposit {amount}\")\n\n    def withdraw(self, amount):\n        if amount > self.balance:\n            return False\n        self.balance = self.balance - amount\n        self.history.append(f\"withdraw {amount}\")\n        return True\n",
+    "hint": "In `withdraw`, check `amount > self.balance` first and return False. Each successful change appends an f-string to `self.history`.",
+    "explain": ""
+   }
+  ]
+ }
+}

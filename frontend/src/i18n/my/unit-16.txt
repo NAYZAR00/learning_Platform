@@ -1,0 +1,111 @@
+// Learning path, lessons of u16.json
+Answer questions such as "how much per shop?" with groupby. ⇒ "ဆိုင်တစ်ဆိုင်လျှင် ဘယ်လောက်လဲ" ကဲ့သို့ မေးခွန်းများကို groupby ဖြင့် ဖြေပါ။
+Most questions about data are about groups: sales per shop, marks per class. `df.groupby("shop")["sold"].sum()` splits the rows by shop, adds up each part, and puts the results together. ⇒ Data ဆိုင်ရာ မေးခွန်းအများစုသည် အုပ်စုများအကြောင်း ဖြစ်သည် - ဆိုင်အလိုက် ရောင်းအား၊ အတန်းအလိုက် အမှတ်။ `df.groupby("shop")["sold"].sum()` က row များကို ဆိုင်အလိုက် ခွဲ၊ အပိုင်းတစ်ခုစီကို ပေါင်း၊ ရလဒ်များကို စုစည်းပေးသည်။
+Swap `sum` for `mean`, `count`, `max` or `min`. For several at once, use `.agg(["sum", "mean"])`. Group by two columns with a list: `df.groupby(["shop", "item"])`. ⇒ `sum` အစား `mean`, `count`, `max` သို့မဟုတ် `min` ကို သုံးနိုင်သည်။ တစ်ပြိုင်နက် အများအပြားအတွက် `.agg(["sum", "mean"])` ကို သုံးပါ။ Column နှစ်ခုဖြင့် အုပ်စုဖွဲ့ရန် list ပေးပါ - `df.groupby(["shop", "item"])`။
+`pivot_table` shows the same thing as a grid: `df.pivot_table(index="shop", columns="item", values="sold", aggfunc="sum")` has a row per shop and a column per item. And `df["shop"].value_counts()` counts the rows of each group. ⇒ `pivot_table` က ထိုအရာကိုပင် ဇယားကွက်အဖြစ် ပြသည် - `df.pivot_table(index="shop", columns="item", values="sold", aggfunc="sum")` တွင် ဆိုင်တစ်ဆိုင်လျှင် row တစ်ခု၊ ပစ္စည်းတစ်မျိုးလျှင် column တစ်ခု ရှိသည်။ `df["shop"].value_counts()` က အုပ်စုတစ်ခုစီ၏ row များကို ရေတွက်သည်။
+Shop A sold 10 + 4, shop B 7 + 3 + 6. ⇒ ဆိုင် A က 10 + 4၊ ဆိုင် B က 7 + 3 + 6 ရောင်းခဲ့သည်။
+`value_counts` counts rows. It doesn't add up what was sold. ⇒ `value_counts` က row များကို ရေတွက်သည်။ ရောင်းခဲ့သည်များကို မပေါင်းပါ။
+Fill the gaps to get the average sold per item. ⇒ ပစ္စည်းတစ်မျိုးလျှင် ပျမ်းမျှရောင်းအားကို ရရန် ကွက်လပ်များ ဖြည့်ပါ။
+Split by item, then take the mean of each part. ⇒ ပစ္စည်းအလိုက် ခွဲပြီး အပိုင်းတစ်ခုစီ၏ mean ကို ယူပါ။
+You want one row per shop and one column per month. What fits best? ⇒ ဆိုင်တစ်ဆိုင်လျှင် row တစ်ခု၊ တစ်လလျှင် column တစ်ခု လိုချင်သည်။ ဘာက အသင့်တော်ဆုံးလဲ။
+A pivot table spreads one column out across the top. ⇒ Pivot table က column တစ်ခုကို အပေါ်ဘက်တွင် ဖြန့်ပေးသည်။
+pivot_table ⇒ pivot_table
+value_counts ⇒ value_counts
+dropna ⇒ dropna
+sort_values ⇒ sort_values
+The column is called `shop`, not `store`. ⇒ Column ၏ အမည်သည် `store` မဟုတ်ဘဲ `shop` ဖြစ်သည်။
+Splits the rows by shop ⇒ Row များကို ဆိုင်အလိုက် ခွဲသည်
+Adds up each group ⇒ အုပ်စုတစ်ခုစီကို ပေါင်းသည်
+Several results at once ⇒ ရလဒ်များစွာကို တစ်ပြိုင်နက်
+Groups as a grid ⇒ အုပ်စုများကို ဇယားကွက်အဖြစ်
+From `df`, set `best_shop` to the shop that sold the most in total, and `tea_mean` to the average `sold` of the tea rows, rounded to 2 decimal places. ⇒ `df` မှ စုစုပေါင်း အများဆုံး ရောင်းခဲ့သော ဆိုင်ကို `best_shop` ထဲ ထည့်ပါ။ လက်ဖက်ရည် (tea) row များ၏ ပျမ်းမျှ `sold` ကို ဒဿမ 2 နေရာအထိ ဖြတ်ပြီး `tea_mean` ထဲ ထည့်ပါ။
+`.idxmax()` after a groupby sum gives the name of the group with the largest value. For the tea, filter the rows first. ⇒ Groupby sum ပြီးနောက် `.idxmax()` က တန်ဖိုးအကြီးဆုံး အုပ်စု၏ အမည်ကို ပေးသည်။ Tea အတွက် row များကို အရင် စစ်ထုတ်ပါ။
+best_shop ⇒ best_shop
+tea_mean ⇒ tea_mean
+See how values are spread, and find the ones that don't belong. ⇒ တန်ဖိုးများ ဘယ်လို ပြန့်နှံ့သည်ကို ကြည့်ပြီး မသက်ဆိုင်သည်များကို ရှာပါ။
+`df["price"].describe()` gives the count, mean, spread, smallest and largest value, and the quartiles. The quartiles cut the sorted values into four equal parts, so half of all values lie between the 25% and the 75% mark. ⇒ `df["price"].describe()` က အရေအတွက်၊ mean၊ ပြန့်နှံ့မှု၊ အငယ်ဆုံးနှင့် အကြီးဆုံးတန်ဖိုး၊ quartile များကို ပေးသည်။ Quartile များက စီထားသော တန်ဖိုးများကို လေးပိုင်း အညီအမျှ ပိုင်းသဖြင့် တန်ဖိုးတစ်ဝက်သည် 25% နှင့် 75% မှတ်ကြားတွင် ရှိသည်။
+A **histogram** shows the shape: one hill, two hills, or a long tail to one side. Two hills often mean two kinds of things have been mixed together, such as children's and adults' heights. ⇒ **Histogram** က ပုံသဏ္ဌာန်ကို ပြသည် - တောင်ကုန်းတစ်ခု၊ နှစ်ခု သို့မဟုတ် တစ်ဖက်သို့ ရှည်သော အမြီး။ တောင်ကုန်းနှစ်ခုသည် ကလေးနှင့် လူကြီး၏ အရပ်ကဲ့သို့ အမျိုးအစားနှစ်မျိုး ရောနေသည်ကို မကြာခဏ ဆိုလိုသည်။
+An **outlier** lies far from the rest. A common rule marks values more than 1.5 times the middle half's width (the **IQR**) beyond the quartiles. Then find out why. A price of 9999 may be a typing mistake, or it may be your best customer, so never delete it without looking. ⇒ **Outlier** သည် ကျန်တန်ဖိုးများနှင့် ဝေးသည်။ အသုံးများသော စည်းမျဉ်းမှာ quartile များမှ အလယ်တစ်ဝက်၏ အကျယ် (**IQR**) ၏ 1.5 ဆထက် ပိုကွာသော တန်ဖိုးများကို မှတ်သားခြင်း ဖြစ်သည်။ ထို့နောက် ဘာကြောင့်လဲ ရှာပါ။ စျေး 9999 သည် ရိုက်မှားခြင်း သို့မဟုတ် သင့်အကောင်းဆုံး ဖောက်သည် ဖြစ်နိုင်သဖြင့် မကြည့်ဘဲ ဘယ်တော့မှ မဖျက်ပါနှင့်။
+The 50% mark is the median. ⇒ 50% မှတ်သည် median ဖြစ်သည်။
+A histogram of heights shows two hills. What's the likely reason? ⇒ အရပ်အမြင့်များ၏ histogram တွင် တောင်ကုန်းနှစ်ခု ပေါ်သည်။ ဖြစ်နိုင်ခြေရှိသော အကြောင်းရင်းက ဘာလဲ။
+Look for a column that separates them, such as age. ⇒ ၎င်းတို့ကို ခွဲပေးသော column ကို ရှာပါ၊ ဥပမာ အသက်။
+Two groups are mixed together ⇒ အုပ်စုနှစ်ခု ရောနေသည်
+The data has no outliers ⇒ Data တွင် outlier မရှိပါ
+The heights are wrong ⇒ အရပ်အမြင့်များ မှားနေသည်
+There are too few colours ⇒ အရောင် နည်းလွန်းသည်
+One order is 100 times larger than any other. What do you do first? ⇒ Order တစ်ခုသည် အခြားအားလုံးထက် အဆ 100 ကြီးသည်။ ဘာကို အရင်လုပ်မလဲ။
+It could be an error or the most important row you have. ⇒ အမှား ဖြစ်နိုင်သလို သင့်တွင် ရှိသမျှထဲ အရေးကြီးဆုံး row လည်း ဖြစ်နိုင်သည်။
+Find out whether it's a mistake ⇒ အမှား ဟုတ်မဟုတ် စုံစမ်းရန်
+Delete it ⇒ ဖျက်ရန်
+Replace it with the mean ⇒ Mean ဖြင့် အစားထိုးရန်
+The quartiles are 11.5 and 14.5, so the middle half is 3 wide. ⇒ Quartile များသည် 11.5 နှင့် 14.5 ဖြစ်သဖြင့် အလယ်တစ်ဝက်၏ အကျယ်သည် 3 ဖြစ်သည်။
+Summary of a column ⇒ Column တစ်ခု၏ အနှစ်ချုပ်
+Cuts the values into quarters ⇒ တန်ဖိုးများကို လေးပိုင်း ပိုင်းသည်
+Width of the middle half ⇒ အလယ်တစ်ဝက်၏ အကျယ်
+A value far from the rest ⇒ ကျန်သည်များနှင့် ဝေးသော တန်ဖိုး
+Shape of the values ⇒ တန်ဖိုးများ၏ ပုံသဏ္ဌာန်
+Fill the gaps to keep only values inside the normal range. ⇒ ပုံမှန်အပိုင်းအခြားအတွင်းက တန်ဖိုးများကိုသာ ချန်ရန် ကွက်လပ်များ ဖြည့်ပါ။
+Pandas conditions are joined with `&`, each in its own brackets. ⇒ Pandas condition များကို `&` ဖြင့် ဆက်ပြီး တစ်ခုစီကို ကိုယ်ပိုင်ကွင်းထဲ ထည့်သည်။
+Write `outliers(values)`: a list of the values more than 1.5 × IQR below the first quartile or above the third, in their original order. Use pandas. ⇒ `outliers(values)` ကို ရေးပါ - ပထမ quartile အောက် သို့မဟုတ် တတိယ quartile အထက် 1.5 × IQR ထက် ပိုကွာသော တန်ဖိုးများ၏ list ကို မူလအစီအစဉ်အတိုင်း ပေးပါ။ Pandas ကို သုံးပါ။
+The example has every step. Put it in a function and return the last list. ⇒ ဥပမာတွင် အဆင့်တိုင်း ပါသည်။ Function ထဲ ထည့်ပြီး နောက်ဆုံး list ကို return လုပ်ပါ။
+one high value ⇒ မြင့်သော တန်ဖိုး တစ်ခု
+both sides ⇒ ဘက်နှစ်ဘက်စလုံး
+Measure how two columns move together, without mistaking it for a cause. ⇒ Column နှစ်ခု ဘယ်လို အတူရွေ့သည်ကို တိုင်းပါ၊ သို့သော် အကြောင်းရင်းဟု မမှားပါနှင့်။
+**Correlation** is a number from -1 to 1. Near 1, both columns rise together. Near -1, one rises while the other falls. Near 0, there's no straight-line pattern. `df["a"].corr(df["b"])` gives it for two columns, and `df.corr(numeric_only=True)` for all of them. ⇒ **Correlation** သည် -1 မှ 1 အထိ ဂဏန်း ဖြစ်သည်။ 1 အနီးတွင် column နှစ်ခု အတူတက်သည်။ -1 အနီးတွင် တစ်ခုတက်လျှင် အခြားတစ်ခု ကျသည်။ 0 အနီးတွင် မျဉ်းဖြောင့်ပုံစံ မရှိပါ။ `df["a"].corr(df["b"])` က column နှစ်ခုအတွက်၊ `df.corr(numeric_only=True)` က အားလုံးအတွက် ပေးသည်။
+Always draw the scatter plot too. A perfect curve can have a correlation of 0, and a single outlier can create a high one from nothing. ⇒ Scatter plot ကိုလည်း အမြဲ ဆွဲပါ။ ပြီးပြည့်စုံသော မျဉ်းကွေးတစ်ခု၏ correlation သည် 0 ဖြစ်နိုင်ပြီး outlier တစ်ခုတည်းက ဘာမှမရှိဘဲ မြင့်သော correlation ကို ဖန်တီးနိုင်သည်။
+Correlation is **not** cause. Ice cream sales and drownings rise together because of a third thing: hot weather. To claim a cause you need an experiment, or at least a good look at what else changed. ⇒ Correlation သည် အကြောင်းရင်း **မဟုတ်** ပါ။ ရေခဲမုန့်ရောင်းအားနှင့် ရေနစ်မှုများသည် တတိယအရာဖြစ်သော ပူသည့်ရာသီဥတုကြောင့် အတူတက်သည်။ အကြောင်းရင်းဟု ဆိုရန် စမ်းသပ်မှု လိုသည်၊ သို့မဟုတ် အနည်းဆုံး အခြားဘာတွေ ပြောင်းသည်ကို သေချာကြည့်ရမည်။
+They rise together in a perfectly straight line. ⇒ ပြီးပြည့်စုံသော မျဉ်းဖြောင့်အတိုင်း အတူတက်သည်။
+One rises while the other falls, in a straight line. It can't go below -1. ⇒ မျဉ်းဖြောင့်အတိုင်း တစ်ခုတက်လျှင် အခြားတစ်ခု ကျသည်။ -1 အောက် မရောက်နိုင်ပါ။
+Towns with more fire engines have more fires. What explains this best? ⇒ မီးသတ်ကား ပိုများသော မြို့များတွင် မီးလောင်မှု ပိုများသည်။ ဘာက အကောင်းဆုံး ရှင်းပြသလဲ။
+Size is the hidden third thing. ⇒ အရွယ်အစားသည် ဖုံးကွယ်နေသော တတိယအရာ ဖြစ်သည်။
+Bigger towns have more of both ⇒ မြို့ကြီးများတွင် နှစ်မျိုးလုံး ပိုများသည်
+Fire engines cause fires ⇒ မီးသတ်ကားများက မီးလောင်စေသည်
+Fires cause fire engines to appear at once ⇒ မီးလောင်လျှင် မီးသတ်ကားများ ချက်ချင်း ပေါ်လာသည်
+It must be a mistake ⇒ အမှားပဲ ဖြစ်ရမည်
+The correlation of two columns is 0. What do you know? ⇒ Column နှစ်ခု၏ correlation သည် 0 ဖြစ်သည်။ ဘာကို သိရသလဲ။
+They could still follow a curve, so look at the plot. ⇒ မျဉ်းကွေးအတိုင်း ဖြစ်နေနိုင်သေးသဖြင့် ပုံကို ကြည့်ပါ။
+There's no straight-line pattern ⇒ မျဉ်းဖြောင့်ပုံစံ မရှိပါ
+They have nothing to do with each other ⇒ တစ်ခုနှင့်တစ်ခု လုံးဝ မသက်ဆိုင်ပါ
+One column is empty ⇒ Column တစ်ခုသည် အလွတ်ဖြစ်သည်
+Rise together, almost in a line ⇒ မျဉ်းဖြောင့်နီးပါး အတူတက်သည်
+One rises, the other falls ⇒ တစ်ခုတက်လျှင် အခြားတစ်ခု ကျသည်
+No straight-line pattern ⇒ မျဉ်းဖြောင့်ပုံစံ မရှိ
+Shows what the number hides ⇒ ဂဏန်းက ဖုံးကွယ်ထားသည်ကို ပြသည်
+Fill the gap to get every pair of columns at once. ⇒ Column အတွဲတိုင်းကို တစ်ပြိုင်နက် ရရန် ကွက်လပ်ဖြည့်ပါ။
+`df.corr()` is a table with every column against every other. ⇒ `df.corr()` သည် column တိုင်းကို အခြား column တိုင်းနှင့် ယှဉ်ထားသော ဇယား ဖြစ်သည်။
+Write `strongest(df, target)`: the name of the other column whose correlation with `target` is strongest, whether positive or negative. Every column holds numbers. ⇒ `strongest(df, target)` ကို ရေးပါ - `target` နှင့် correlation အပေါင်းဖြစ်ဖြစ် အနုတ်ဖြစ်ဖြစ် အပြင်းဆုံးဖြစ်သော အခြား column ၏ အမည်။ Column တိုင်းတွင် ဂဏန်းများ ပါသည်။
+`df.corr()[target]` is one column of the table. Drop the target itself, take `.abs()`, then `.idxmax()`. ⇒ `df.corr()[target]` သည် ဇယား၏ column တစ်ခု ဖြစ်သည်။ Target ကိုယ်တိုင်ကို ဖယ်ပြီး `.abs()` ကို ယူ၊ ထို့နောက် `.idxmax()`။
+negative counts too ⇒ အနုတ်လည်း ထည့်တွက်သည်
+Explore a new dataset in a fixed order, from first look to finding. ⇒ Dataset အသစ်ကို ပထမအကြည့်မှ တွေ့ရှိချက်အထိ သတ်မှတ်ထားသော အစီအစဉ်အတိုင်း လေ့လာပါ။
+**Exploratory data analysis** means getting to know the data before you model it. A good order: look at a few rows (`head`), check size and types (`shape`, `dtypes`), count the gaps (`isna().sum()`), look at each column alone, and only then at pairs. ⇒ **Exploratory data analysis** သည် data ကို model မလုပ်မီ ၎င်းနှင့် ရင်းနှီးအောင် လုပ်ခြင်း ဖြစ်သည်။ ကောင်းသော အစီအစဉ် - row အနည်းငယ် ကြည့် (`head`)၊ အရွယ်နှင့် အမျိုးအစား စစ် (`shape`, `dtypes`)၊ ကွက်လပ်များ ရေတွက် (`isna().sum()`)၊ column တစ်ခုစီကို သီးခြားကြည့်၊ ပြီးမှ အတွဲများကို ကြည့်ပါ။
+Data often lives in several tables. `orders.merge(customers, on="customer_id", how="left")` adds the customer's columns to each order. With `how="left"` every order stays, even without a match; the default keeps only matches. ⇒ Data သည် မကြာခဏ table များစွာထဲတွင် ရှိသည်။ `orders.merge(customers, on="customer_id", how="left")` က order တစ်ခုစီသို့ customer ၏ column များကို ထည့်သည်။ `how="left"` ဖြင့် ကိုက်ညီမှုမရှိလည်း order တိုင်း ကျန်သည်။ မူလသတ်မှတ်ချက်က ကိုက်ညီသည်များကိုသာ ချန်သည်။
+Finish with a sentence, not a chart: "Weekend orders are 30% larger, mostly because of one shop." Name the numbers behind it and what could be wrong with them. Then someone can act on it. ⇒ ပုံတစ်ပုံဖြင့် မဟုတ်ဘဲ ဝါကျတစ်ကြောင်းဖြင့် အဆုံးသတ်ပါ - "စနေ၊ တနင်္ဂနွေ order များသည် 30% ပိုကြီးပြီး အများစုမှာ ဆိုင်တစ်ဆိုင်ကြောင့် ဖြစ်သည်။" နောက်ကွယ်က ဂဏန်းများနှင့် ဘာမှားနိုင်သည်ကို ပြောပါ။ ထိုအခါ တစ်စုံတစ်ဦးက အရေးယူနိုင်သည်။
+Put the steps of exploring a new table in order. ⇒ Table အသစ်တစ်ခုကို လေ့လာသည့် အဆင့်များကို အစဉ်လိုက် စီပါ။
+From the whole table, to its gaps, to single columns, to pairs. ⇒ Table တစ်ခုလုံးမှ ကွက်လပ်များ၊ column တစ်ခုချင်း၊ ထို့နောက် အတွဲများသို့။
+By default only ids found in both tables stay: 2 and 3. ⇒ မူလသတ်မှတ်ချက်အရ table နှစ်ခုစလုံးတွင် ရှိသော id များသာ ကျန်သည် - 2 နှင့် 3။
+All of a stays. The id 1 has no match, so its x is missing. ⇒ a အားလုံး ကျန်သည်။ Id 1 တွင် ကိုက်ညီမှု မရှိသဖြင့် ၎င်း၏ x မရှိပါ။
+Which finding is the most useful? ⇒ ဘယ်တွေ့ရှိချက်က အသုံးအဝင်ဆုံးလဲ။
+It says what, how much, and how sure you can be. ⇒ ဘာ၊ ဘယ်လောက်၊ ဘယ်လောက်သေချာသည်ကို ပြောသည်။
+Rainy days bring 20% fewer orders, based on 90 days ⇒ မိုးရွာသောနေ့များတွင် order 20% လျော့သည်၊ ရက် 90 အပေါ် အခြေခံသည်
+The chart goes up and down ⇒ ပုံက အတက်အကျ ဖြစ်သည်
+The data has 12 columns ⇒ Data တွင် column 12 ခု ရှိသည်
+Orders are interesting ⇒ Order များသည် စိတ်ဝင်စားစရာ ကောင်းသည်
+After a merge, your table has more rows than before. What happened? ⇒ Merge လုပ်ပြီးနောက် သင့် table တွင် အရင်ထက် row ပိုများလာသည်။ ဘာဖြစ်တာလဲ။
+Each match becomes a row. Check for repeated ids before you add anything up. ⇒ ကိုက်ညီမှုတစ်ခုစီသည် row တစ်ခု ဖြစ်လာသည်။ ဘာကိုမှ မပေါင်းမီ ထပ်နေသော id များကို စစ်ပါ။
+An id appears more than once in the other table ⇒ Id တစ်ခုသည် အခြား table တွင် တစ်ကြိမ်ထက် ပိုပါသည်
+Pandas made a mistake ⇒ Pandas က အမှားလုပ်သည်
+Some values were missing ⇒ တန်ဖိုးအချို့ ပျောက်နေသည်
+The columns were sorted ⇒ Column များကို စီထားသည်
+First look at the rows ⇒ Row များကို ပထမဆုံး ကြည့်ခြင်း
+Type of each column ⇒ Column တစ်ခုစီ၏ အမျိုးအစား
+Gaps per column ⇒ Column အလိုက် ကွက်လပ်များ
+Joins two tables ⇒ Table နှစ်ခုကို ပေါင်းသည်
+Keeps every row of the first table ⇒ ပထမ table ၏ row တိုင်းကို ချန်သည်
+Write `sales_by_city(orders, customers)`: join on `customer_id`, then return a dictionary with the sum of `total` per `city`. Orders without a known customer don't count. ⇒ `sales_by_city(orders, customers)` ကို ရေးပါ - `customer_id` ဖြင့် ပေါင်းပြီး `city` အလိုက် `total` ၏ ပေါင်းလဒ်ပါသော dictionary ကို return လုပ်ပါ။ Customer မသိသော order များကို မတွက်ပါ။
+`merge` keeps only matches by default. Then `groupby("city")["total"].sum().to_dict()`. ⇒ `merge` က မူလသတ်မှတ်ချက်အရ ကိုက်ညီသည်များကိုသာ ချန်သည်။ ထို့နောက် `groupby("city")["total"].sum().to_dict()`။
+shared city ⇒ မြို့တူသည်
+Write the report you'd want first for any dataset: one line of facts per column. ⇒ ဘယ် dataset အတွက်မဆို အရင်ဆုံး လိုချင်မည့် report ကို ရေးပါ - column တစ်ခုလျှင် အချက်အလက် တစ်ကြောင်း။
+For each column, report the number of missing values and the number of different values. For columns of numbers, add the mean, rounded to 1 decimal place. For the others, `mean` is `None`. ⇒ Column တစ်ခုစီအတွက် ပျောက်နေသော တန်ဖိုးအရေအတွက်နှင့် မတူသော တန်ဖိုးအရေအတွက်ကို ဖော်ပြပါ။ ဂဏန်း column များအတွက် mean ကို ဒဿမ 1 နေရာအထိ ဖြတ်၍ ထည့်ပါ။ ကျန်သည်များအတွက် `mean` သည် `None` ဖြစ်သည်။
+`pd.api.types.is_numeric_dtype(df[name])` tells you whether a column holds numbers. `nunique()` counts different values and leaves out missing ones. ⇒ `pd.api.types.is_numeric_dtype(df[name])` က column တစ်ခုတွင် ဂဏန်းများ ပါမပါ ပြောသည်။ `nunique()` က မတူသော တန်ဖိုးများကို ရေတွက်ပြီး ပျောက်နေသည်များကို ချန်ထားသည်။
+Write `report(df)`: a dictionary such as `{"age": {"missing": 1, "different": 2, "mean": 40.0}}`. ⇒ `report(df)` ကို ရေးပါ - `{"age": {"missing": 1, "different": 2, "mean": 40.0}}` ကဲ့သို့ dictionary။
+Loop over `df.columns` and build one small dictionary per column. Turn NumPy numbers into plain ones with `int()` and `float()`. ⇒ `df.columns` ကို loop ပတ်ပြီး column တစ်ခုလျှင် dictionary အသေးတစ်ခု ဆောက်ပါ။ NumPy ဂဏန်းများကို `int()` နှင့် `float()` ဖြင့် သာမန်ဂဏန်းအဖြစ် ပြောင်းပါ။

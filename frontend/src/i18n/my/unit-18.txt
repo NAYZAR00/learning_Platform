@@ -1,0 +1,122 @@
+// Learning path, lessons of u18.json
+Slide a small filter over an image and see what it finds. ⇒ ပုံတစ်ပုံပေါ်တွင် filter အသေးတစ်ခုကို ရွှေ့ပြီး ဘာတွေ့သည်ကို ကြည့်ပါ။
+To a computer, a grey image is a table of numbers: 0 is black, 255 is white. A colour image has three such tables, for red, green and blue. ⇒ ကွန်ပျူတာအတွက် မီးခိုးရောင်ပုံသည် ဂဏန်းဇယား ဖြစ်သည် - 0 သည် အနက်၊ 255 သည် အဖြူ။ ရောင်စုံပုံတွင် အနီ၊ အစိမ်း၊ အပြာအတွက် ဇယားသုံးခု ရှိသည်။
+A **convolution** slides a small table, the **kernel**, over the image. At each place it multiplies the numbers that lie on top of each other and adds them up. The results form a new image, the **feature map**. The kernel `[-1, 1]` gives 0 on flat areas and a large number at an edge. ⇒ **Convolution** သည် **kernel** ဟုခေါ်သော ဇယားအသေးကို ပုံပေါ်တွင် ရွှေ့သည်။ နေရာတိုင်းတွင် ထပ်နေသော ဂဏန်းများကို မြှောက်ပြီး ပေါင်းသည်။ ရလဒ်များသည် **feature map** ဟုခေါ်သော ပုံအသစ် ဖြစ်လာသည်။ Kernel `[-1, 1]` က ပြားသောနေရာတွင် 0၊ အနားစွန်းတွင် ဂဏန်းကြီး ပေးသည်။
+A 3 × 3 kernel on a 5 × 5 image fits in 3 × 3 places, so the result is smaller: size - kernel + 1. **Padding** adds a border to keep the size, and a **stride** of 2 moves two pixels at a time. ⇒ 3 × 3 kernel သည် 5 × 5 ပုံပေါ်တွင် 3 × 3 နေရာ ဆံ့သဖြင့် ရလဒ်က ပိုသေးသည် - size - kernel + 1။ **Padding** က အရွယ်မပြောင်းစေရန် ဘောင်ထည့်ပြီး **stride** 2 က တစ်ကြိမ်လျှင် pixel နှစ်ခု ရွှေ့သည်။
+The only change is between the second and third number. That's the edge. ⇒ ဒုတိယနှင့် တတိယဂဏန်းကြားတွင်သာ ပြောင်းသည်။ ၎င်းသည် အနားစွန်း ဖြစ်သည်။
+An image is 28 × 28 and the kernel is 5 × 5, without padding. How large is the feature map? ⇒ ပုံသည် 28 × 28၊ kernel သည် 5 × 5 ဖြစ်ပြီး padding မပါပါ။ Feature map က ဘယ်လောက်ကြီးသလဲ။
+Only the diagonal counts: 1 + 4. ⇒ Diagonal သာ အရေးပါသည် - 1 + 4။
+Why use one small kernel over the whole image, instead of a weight for every pixel? ⇒ Pixel တိုင်းအတွက် weight တစ်ခုစီ မထားဘဲ ပုံတစ်ခုလုံးပေါ်တွင် kernel အသေးတစ်ခုကို ဘာကြောင့် သုံးသလဲ။
+An edge is an edge, whether it's at the top or at the bottom. ⇒ အနားစွန်းသည် အပေါ်မှာဖြစ်ဖြစ် အောက်မှာဖြစ်ဖြစ် အနားစွန်းပင် ဖြစ်သည်။
+It finds the same pattern anywhere, with few weights ⇒ Weight အနည်းငယ်ဖြင့် ပုံစံတူကို နေရာတိုင်းတွင် တွေ့သည်
+It makes images brighter ⇒ ပုံများကို ပိုလင်းစေသည်
+It removes the colours ⇒ အရောင်များကို ဖယ်ရှားသည်
+It needs more data ⇒ Data ပိုလိုသည်
+Small table that slides over the image ⇒ ပုံပေါ်တွင် ရွှေ့သော ဇယားအသေး
+Where a pattern was found ⇒ ပုံစံတစ်ခု တွေ့ခဲ့သည့်နေရာ
+A border that keeps the size ⇒ အရွယ်မပြောင်းစေသော ဘောင်
+How far the kernel moves ⇒ Kernel ဘယ်လောက် ရွေ့သည်
+Fill the gap: the number of places a kernel fits. ⇒ ကွက်လပ်ဖြည့်ပါ - kernel ဆံ့သော နေရာအရေအတွက်။
+It starts at 0 and the last start is size - kernel, so there's one more. ⇒ 0 မှ စပြီး နောက်ဆုံးအစမှတ်သည် size - kernel ဖြစ်သဖြင့် တစ်ခု ပိုသည်။
+Write `slide(row, kernel)`: the convolution of two lists. At each place where the kernel fits, multiply matching numbers and add them up. ⇒ `slide(row, kernel)` ကို ရေးပါ - list နှစ်ခု၏ convolution။ Kernel ဆံ့သော နေရာတိုင်းတွင် နေရာတူ ဂဏန်းများကို မြှောက်ပြီး ပေါင်းပါ။
+The starts are `range(len(row) - len(kernel) + 1)`. At each one, `zip` the slice of the row with the kernel. ⇒ အစမှတ်များသည် `range(len(row) - len(kernel) + 1)` ဖြစ်သည်။ တစ်ခုစီတွင် row ၏ slice နှင့် kernel ကို `zip` လုပ်ပါ။
+edge ⇒ အနားစွန်း
+three wide ⇒ သုံးခု အကျယ်
+same length ⇒ အရှည်တူ
+Follow an image through the layers of a convolutional network. ⇒ ပုံတစ်ပုံကို convolutional network ၏ layer များတစ်လျှောက် လိုက်ကြည့်ပါ။
+A **CNN** (convolutional neural network) stacks convolutions. Nobody designs the kernels: they start random and training finds them. The first layers find edges, the next ones corners and textures, and the last ones wheels or faces. ⇒ **CNN** (convolutional neural network) သည် convolution များကို ထပ်ထားသည်။ Kernel များကို ဘယ်သူမှ ဒီဇိုင်းမဆွဲပါ - ကျပန်းစပြီး training က ရှာပေးသည်။ ပထမ layer များက အနားစွန်းများ၊ နောက် layer များက ထောင့်နှင့် အသားအရေ၊ နောက်ဆုံး layer များက ဘီး သို့မဟုတ် မျက်နှာများကို တွေ့သည်။
+Between them, **max pooling** keeps only the largest number of each 2 × 2 block. The image shrinks to half its width and height, the work becomes less, and a small shift of the object matters less. ⇒ ၎င်းတို့ကြားတွင် **max pooling** က 2 × 2 အကွက်တစ်ခုစီ၏ အကြီးဆုံးဂဏန်းကိုသာ ချန်သည်။ ပုံ၏ အကျယ်နှင့် အမြင့် တစ်ဝက်ကျပြီး အလုပ်လျော့ကာ အရာဝတ္ထု အနည်းငယ် ရွေ့ခြင်းက အရေးမကြီးတော့ပါ။
+At the end the numbers are laid out in one line (**flatten**), and an ordinary layer with softmax gives a probability for each class. With few images, start from a network that has already learned from millions and train only the end. This is **transfer learning**. ⇒ အဆုံးတွင် ဂဏန်းများကို တစ်တန်းတည်း ဖြန့်သည် (**flatten**)၊ ထို့နောက် softmax ပါသော သာမန် layer က class တစ်ခုစီအတွက် ဖြစ်နိုင်ခြေ ပေးသည်။ ပုံနည်းလျှင် ပုံသန်းပေါင်းများစွာမှ သင်ယူပြီးသား network မှ စပြီး အဆုံးပိုင်းကိုသာ train ပါ။ ၎င်းသည် **transfer learning** ဖြစ်သည်။
+Max pooling keeps the single largest number of the block. ⇒ Max pooling က အကွက်၏ အကြီးဆုံးဂဏန်း တစ်ခုတည်းကို ချန်သည်။
+A 32 × 32 feature map goes through 2 × 2 max pooling. What size comes out? ⇒ 32 × 32 feature map တစ်ခုသည် 2 × 2 max pooling ကို ဖြတ်သည်။ ဘယ်အရွယ် ထွက်လာသလဲ။
+Each 2 × 2 block becomes one number. ⇒ 2 × 2 အကွက်တစ်ခုစီသည် ဂဏန်းတစ်ခု ဖြစ်လာသည်။
+Put the parts of a simple CNN in order. ⇒ ရိုးရှင်းသော CNN ၏ အပိုင်းများကို အစဉ်လိုက် စီပါ။
+Find, filter, shrink, then decide. ⇒ ရှာ၊ စစ်ထုတ်၊ ချုံ့၊ ထို့နောက် ဆုံးဖြတ်။
+You have only 200 photos of plants. What works best? ⇒ သင့်တွင် အပင်ဓာတ်ပုံ 200 သာ ရှိသည်။ ဘာက အကောင်းဆုံးလဲ။
+Edges and textures look the same everywhere, so what was learned from millions of photos still helps. ⇒ အနားစွန်းနှင့် အသားအရေများသည် နေရာတိုင်းတွင် တူသဖြင့် ဓာတ်ပုံသန်းပေါင်းများစွာမှ သင်ယူခဲ့သည်က အထောက်အကူ ဖြစ်နေဆဲ ဖြစ်သည်။
+Start from a trained network and train the last layer ⇒ Train ပြီးသား network မှ စပြီး နောက်ဆုံး layer ကို train ရန်
+Train a very deep network from zero ⇒ အလွန်နက်သော network ကို သုညမှ train ရန်
+Use a single pixel ⇒ Pixel တစ်ခုတည်း သုံးရန်
+Leave out the test data ⇒ Test data ကို ချန်ထားရန်
+Eight feature maps of 12 × 12 are flattened. How many numbers is that? ⇒ 12 × 12 feature map ရှစ်ခုကို flatten လုပ်သည်။ ဂဏန်း ဘယ်နှစ်ခု ရသလဲ။
+8 maps with 144 numbers each. ⇒ Map 8 ခု၊ တစ်ခုလျှင် ဂဏန်း 144။
+Keeps the largest of each block ⇒ အကွက်တစ်ခုစီ၏ အကြီးဆုံးကို ချန်သည်
+Turns maps into one line ⇒ Map များကို တစ်တန်းတည်း ဖြစ်စေသည်
+Starts from a trained network ⇒ Train ပြီးသား network မှ စသည်
+Find edges ⇒ အနားစွန်းများကို ရှာသည်
+Find whole objects ⇒ အရာဝတ္ထုတစ်ခုလုံးကို ရှာသည်
+Write `max_pool(grid)`: take a list of rows with an even number of rows and columns, and return the largest number of each 2 × 2 block, as a smaller list of rows. ⇒ `max_pool(grid)` ကို ရေးပါ - row နှင့် column အရေအတွက် စုံသော row list ကို ယူပြီး 2 × 2 အကွက်တစ်ခုစီ၏ အကြီးဆုံးဂဏန်းကို ပိုသေးသော row list အဖြစ် return လုပ်ပါ။
+Go through rows and columns in steps of 2, and take the `max` of the four numbers that start there. ⇒ Row နှင့် column များကို 2 ခုစီ ကျော်သွားပြီး ထိုနေရာမှ စသော ဂဏန်းလေးခု၏ `max` ကို ယူပါ။
+4 x 4 ⇒ 4 x 4
+2 x 2 ⇒ 2 x 2
+negative numbers ⇒ အနုတ်ဂဏန်းများ
+See how a network can read a sequence one item at a time and remember. ⇒ Network တစ်ခုက အစဉ်လိုက် data ကို တစ်ခုချင်း ဖတ်ပြီး ဘယ်လို မှတ်မိသည်ကို ကြည့်ပါ။
+In a sentence, order matters: "dog bites man" is not "man bites dog". A **recurrent network** (RNN) reads one item at a time and keeps a **hidden state**, a short memory of everything so far. At each step: `h = tanh(w * x + u * h)`. ⇒ ဝါကျတစ်ခုတွင် အစီအစဉ် အရေးကြီးသည် - "dog bites man" သည် "man bites dog" မဟုတ်ပါ။ **Recurrent network** (RNN) သည် တစ်ကြိမ်လျှင် တစ်ခု ဖတ်ပြီး ယခုအထိ အားလုံး၏ မှတ်ဉာဏ်တိုဖြစ်သော **hidden state** ကို ထိန်းသည်။ အဆင့်တိုင်းတွင် - `h = tanh(w * x + u * h)`။
+The same weights are used at every step, so it can read a sequence of any length. Uses include speech, sensor data, and text before transformers came along. ⇒ အဆင့်တိုင်းတွင် weight များ တူသဖြင့် ဘယ်လောက်ရှည်သော sequence ကိုမဆို ဖတ်နိုင်သည်။ အသံ၊ sensor data နှင့် transformer များ မပေါ်မီ စာသားအတွက် သုံးသည်။
+Its weakness is a short memory. During training the signal is multiplied by u at every step backwards. When u is below 1 it fades to nothing (the **vanishing gradient**). **LSTM** and **GRU** networks add gates that decide what to keep and what to forget, which helps a lot. ⇒ ၎င်း၏ အားနည်းချက်မှာ မှတ်ဉာဏ်တိုခြင်း ဖြစ်သည်။ Training အတွင်း signal ကို နောက်ပြန်အဆင့်တိုင်း u ဖြင့် မြှောက်သည်။ u သည် 1 အောက် ဖြစ်လျှင် မရှိတော့သည်အထိ မှိန်သွားသည် (**vanishing gradient**)။ **LSTM** နှင့် **GRU** network များက ဘာကို ချန်၊ ဘာကို မေ့ရမည်ကို ဆုံးဖြတ်သော gate များ ထည့်သဖြင့် များစွာ ကူညီသည်။
+1, then 2 + 0.5 = 2.5, then 3 + 1.25 = 4.25. Older items count less. ⇒ 1၊ ထို့နောက် 2 + 0.5 = 2.5၊ ထို့နောက် 3 + 1.25 = 4.25။ ဟောင်းသောအရာများ အရေးပါမှု နည်းလာသည်။
+What does the hidden state hold? ⇒ Hidden state က ဘာကို သိမ်းသလဲ။
+It has a fixed size, so it can't keep everything. ⇒ အရွယ်သေချာသတ်မှတ်ထားသဖြင့် အားလုံးကို မသိမ်းနိုင်ပါ။
+A summary of the items read so far ⇒ ယခုအထိ ဖတ်ခဲ့သည်များ၏ အနှစ်ချုပ်
+The whole sequence, word for word ⇒ Sequence တစ်ခုလုံး စကားလုံးတစ်လုံးမကျန်
+A signal is halved at each of 10 steps. What is left? ⇒ Signal တစ်ခုသည် အဆင့် 10 ဆင့်စီတွင် တစ်ဝက် ကျသည်။ ဘာကျန်သလဲ။
+Less than a thousandth is left. This is the vanishing gradient. ⇒ တစ်ထောင်ပုံတစ်ပုံအောက်သာ ကျန်သည်။ ၎င်းသည် vanishing gradient ဖြစ်သည်။
+Why do LSTM networks have gates? ⇒ LSTM network များတွင် gate များ ဘာကြောင့် ရှိသလဲ။
+A gate that stays open carries information over many steps. ⇒ ဖွင့်ထားသော gate က အချက်အလက်ကို အဆင့်များစွာ သယ်သွားသည်။
+To decide what to remember and what to forget ⇒ ဘာကို မှတ်ပြီး ဘာကို မေ့ရမည် ဆုံးဖြတ်ရန်
+To run on phones ⇒ ဖုန်းပေါ်တွင် run ရန်
+To read images ⇒ ပုံများကို ဖတ်ရန်
+To remove the need for training ⇒ Training မလိုအောင် လုပ်ရန်
+Which of these is a sequence problem? ⇒ ဘယ်ဟာက sequence ပြဿနာ ဖြစ်သလဲ။
+The next word depends on the words before it, and on their order. ⇒ နောက်စကားလုံးသည် ရှေ့က စကားလုံးများနှင့် ၎င်းတို့၏ အစီအစဉ်ပေါ် မူတည်သည်။
+Predicting the next word of a sentence ⇒ ဝါကျတစ်ခု၏ နောက်စကားလုံးကို ခန့်မှန်းခြင်း
+Finding the largest of ten numbers ⇒ ဂဏန်းဆယ်ခုထဲမှ အကြီးဆုံးကို ရှာခြင်း
+Sorting names ⇒ အမည်များကို စီခြင်း
+Counting the pixels of an image ⇒ ပုံတစ်ပုံ၏ pixel များကို ရေတွက်ခြင်း
+The memory of an RNN ⇒ RNN ၏ မှတ်ဉာဏ်
+The signal fades over many steps ⇒ Signal သည် အဆင့်များစွာတွင် မှိန်သွားသည်
+An RNN with gates ⇒ Gate များပါသော RNN
+Data where the order matters ⇒ အစီအစဉ် အရေးကြီးသော data
+Write `run_rnn(xs, w, u)`: start with `h = 0`, apply `h = tanh(w * x + u * h)` for each x, and return the list of every h, rounded to 3 decimal places. ⇒ `run_rnn(xs, w, u)` ကို ရေးပါ - `h = 0` ဖြင့် စပါ၊ x တစ်ခုစီအတွက် `h = tanh(w * x + u * h)` ကို သုံးပြီး h အားလုံး၏ list ကို ဒဿမ 3 နေရာအထိ ဖြတ်၍ return လုပ်ပါ။
+Keep the exact `h` for the next step, and round only the copy that goes into the list. ⇒ နောက်အဆင့်အတွက် `h` ကို အတိအကျ ထားပြီး list ထဲ ထည့်မည့် မိတ္တူကိုသာ ဖြတ်ပါ။
+fading ⇒ မှိန်သွားခြင်း
+no memory ⇒ မှတ်ဉာဏ် မရှိ
+Put attention, positions and layers together into a transformer. ⇒ Attention, position နှင့် layer များကို ပေါင်းပြီး transformer တည်ဆောက်ပါ။
+A **transformer** doesn't read word by word. Every token looks at every other token at once, using attention. That makes it fast on modern chips, and the first word is as easy to reach as the last one. ⇒ **Transformer** သည် စကားလုံးတစ်လုံးချင်း မဖတ်ပါ။ Attention ဖြင့် token တိုင်းက အခြား token အားလုံးကို တစ်ပြိုင်နက် ကြည့်သည်။ ထို့ကြောင့် ခေတ်သစ် chip များပေါ်တွင် မြန်ပြီး ပထမစကားလုံးကို နောက်ဆုံးစကားလုံးကဲ့သို့ပင် လွယ်လွယ် ရောက်နိုင်သည်။
+But looking at everything at once loses the order, so each token also gets a **position**: numbers that say where it stands. Several attention **heads** work side by side. One may follow grammar, another what "it" refers to. ⇒ သို့သော် အားလုံးကို တစ်ပြိုင်နက် ကြည့်လျှင် အစီအစဉ် ပျောက်သဖြင့် token တစ်ခုစီတွင် ဘယ်မှာရပ်သည်ကို ပြောသော ဂဏန်းများဖြစ်သည့် **position** လည်း ပါသည်။ Attention **head** များစွာက ဘေးချင်းကပ် အလုပ်လုပ်သည်။ တစ်ခုက သဒ္ဒါကို၊ အခြားတစ်ခုက "it" က ဘာကို ဆိုလိုသည်ကို လိုက်နိုင်သည်။
+One **block** is attention, then a small ordinary network, each with a shortcut around it that keeps the signal strong. Stack dozens of blocks and you have a large language model. A model that writes text uses a **mask**, so that no token can see the ones that come after it. ⇒ **Block** တစ်ခုသည် attention နှင့် ထို့နောက် သာမန် network အသေးတစ်ခု ဖြစ်ပြီး တစ်ခုစီတွင် signal အားမလျော့စေသော ဖြတ်လမ်း ရှိသည်။ Block ဒါဇင်များစွာ ထပ်လျှင် large language model ရသည်။ စာရေးသော model သည် token တစ်ခုက ၎င်းနောက်မှ လာသည်များကို မမြင်စေရန် **mask** ကို သုံးသည်။
+Why does a transformer need positions? ⇒ Transformer တွင် position များ ဘာကြောင့် လိုသလဲ။
+Without them, "dog bites man" and "man bites dog" would look the same. ⇒ ၎င်းတို့မပါလျှင် "dog bites man" နှင့် "man bites dog" သည် တူနေမည်။
+Attention alone doesn't know the order of the tokens ⇒ Attention တစ်ခုတည်းက token များ၏ အစီအစဉ်ကို မသိပါ
+To count the tokens ⇒ Token များကို ရေတွက်ရန်
+To choose the learning rate ⇒ Learning rate ကို ရွေးရန်
+To make the text shorter ⇒ စာသားကို ပိုတိုစေရန်
+The second token sees the first and itself, but not the third. ⇒ ဒုတိယ token က ပထမနှင့် ၎င်းကိုယ်တိုင်ကို မြင်ပြီး တတိယကို မမြင်ပါ။
+A model is learning to predict the next word. Why must later words be masked? ⇒ Model တစ်ခုက နောက်စကားလုံး ခန့်မှန်းရန် သင်နေသည်။ နောက်မှလာသော စကားလုံးများကို ဘာကြောင့် ဖုံးရသလဲ။
+At the time of writing, the later words don't exist yet. ⇒ ရေးနေချိန်တွင် နောက်စကားလုံးများ မရှိသေးပါ။
+Otherwise it could just read the answer ⇒ မဟုတ်လျှင် အဖြေကို ဖတ်လိုက်ရုံသာ ဖြစ်မည်
+They are too long ⇒ ၎င်းတို့ ရှည်လွန်းသည်
+They use too much memory ⇒ မှတ်ဉာဏ် အများကြီး သုံးသည်
+They are always wrong ⇒ ၎င်းတို့ အမြဲ မှားသည်
+Each token looks at every token. How many pairs are there for 1,000 tokens? ⇒ Token တစ်ခုစီက token တိုင်းကို ကြည့်သည်။ Token 1,000 အတွက် အတွဲ ဘယ်နှစ်ခု ရှိသလဲ။
+Twice the text means four times the pairs. That's why long texts cost more. ⇒ စာသား နှစ်ဆဆိုလျှင် အတွဲ လေးဆ ဖြစ်သည်။ ထို့ကြောင့် စာသားရှည်များက ပိုစျေးကြီးသည်။
+Put the way of a sentence through a language model in order. ⇒ ဝါကျတစ်ခု language model ကို ဖြတ်သွားသည့် လမ်းကြောင်းကို အစဉ်လိုက် စီပါ။
+Then the new token is added to the text and the whole thing repeats. ⇒ ထို့နောက် token အသစ်ကို စာသားသို့ ထည့်ပြီး အားလုံးကို ထပ်လုပ်သည်။
+One way of looking at the tokens ⇒ Token များကို ကြည့်ပုံ တစ်မျိုး
+Says where a token stands ⇒ Token ဘယ်မှာ ရှိသည်ကို ပြောသည်
+Hides the tokens that come later ⇒ နောက်မှလာသော token များကို ဖုံးသည်
+Attention plus a small network ⇒ Attention နှင့် network အသေးတစ်ခု
+Keeps the signal strong ⇒ Signal ကို အားမလျော့စေပါ
+Write `causal_mask(scores)`: take a square NumPy array of attention scores and return a copy where every place above the diagonal is `-np.inf`, so later tokens get no attention. ⇒ `causal_mask(scores)` ကို ရေးပါ - attention score များ၏ စတုရန်း NumPy array ကို ယူပြီး diagonal အထက်နေရာတိုင်း `-np.inf` ဖြစ်သော မိတ္တူကို return လုပ်ပါ။ ထို့ကြောင့် နောက် token များက attention မရပါ။
+`np.tril(np.ones(scores.shape, dtype=bool))` marks the places to keep. Then `np.where(keep, scores, -np.inf)`. ⇒ `np.tril(np.ones(scores.shape, dtype=bool))` က ချန်မည့်နေရာများကို မှတ်သားသည်။ ထို့နောက် `np.where(keep, scores, -np.inf)`။
+one token ⇒ token တစ်ခု
+three tokens ⇒ token သုံးခု
+Write the operation at the heart of image AI: a 2D convolution. ⇒ ပုံ AI ၏ အဓိကလုပ်ဆောင်ချက်ဖြစ်သော 2D convolution ကို ရေးပါ။
+Slide the kernel over every place where it fits completely. At each place, multiply the numbers that lie on top of each other and add them up. ⇒ Kernel ကို အပြည့်ဆံ့သော နေရာတိုင်းပေါ် ရွှေ့ပါ။ နေရာတိုင်းတွင် ထပ်နေသော ဂဏန်းများကို မြှောက်ပြီး ပေါင်းပါ။
+The image and the kernel are lists of rows. The result has `rows - kernel rows + 1` rows, and the columns work the same way. ⇒ ပုံနှင့် kernel သည် row များ၏ list ဖြစ်သည်။ ရလဒ်တွင် `rows - kernel rows + 1` row ရှိပြီး column များလည်း ထိုနည်းတူ ဖြစ်သည်။
+Write `convolve(image, kernel)` without NumPy. ⇒ `convolve(image, kernel)` ကို NumPy မသုံးဘဲ ရေးပါ။
+Use two loops for the place (`r`, `c`) and two inside the sum for the kernel (`i`, `j`). ⇒ နေရာအတွက် loop နှစ်ခု (`r`, `c`) နှင့် kernel အတွက် ပေါင်းလဒ်အတွင်း loop နှစ်ခု (`i`, `j`) သုံးပါ။
+vertical edge ⇒ ဒေါင်လိုက် အနားစွန်း
+same size ⇒ အရွယ်တူ
+1 x 1 kernel ⇒ 1 x 1 kernel
+wide image ⇒ ပုံကျယ်

@@ -1,0 +1,616 @@
+// Python Course: wording that more than one module uses. Always loaded.
+Data analysis ⇒ Data ခွဲခြမ်းစိတ်ဖြာခြင်း
+Automation ⇒ အလိုအလျောက် လုပ်ဆောင်ခြင်း (automation)
+Printing ⇒ Print လုပ်ခြင်း
+There is no difference ⇒ ကွာခြားချက် မရှိပါ
+Good for ⇒ သင့်တော်သည့်အရာ
+Using ^ for powers ⇒ ထပ်ညွှန်းအတွက် ^ ကို သုံးခြင်း
+Dynamic typing ⇒ Dynamic typing
+The decimal point makes it a float. ⇒ ဒသမ ပါသောကြောင့် float ဖြစ်သည်။
+Standard library ⇒ Standard library
+Indentation ⇒ Indentation
+Match each name to what it is. ⇒ အမည်တစ်ခုစီကို ၎င်း၏ အဓိပ္ပာယ်နှင့် တွဲပါ။
+Mobile apps ⇒ ဖုန်း app များ
+Libraries ⇒ Library များ
+Averages ⇒ ပျမ်းမျှများ
+Websites ⇒ Website များ
+Reports ⇒ အစီရင်ခံစာများ
+Match each name to what it does. ⇒ အမည်တစ်ခုစီကို ၎င်း၏ လုပ်ဆောင်ချက်နှင့် တွဲပါ။
+Installs packages ⇒ Package များ install လုပ်သည်
+Tools ⇒ Tool များ
+Tool ⇒ Tool
+Type ⇒ အမျိုးအစား
+Best for ⇒ အသင့်တော်ဆုံး
+Cost ⇒ ကုန်ကျစရိတ်
+Large projects ⇒ Project ကြီးများ
+Keywords ⇒ Keyword များ
+sep and end ⇒ sep နှင့် end
+Command-line tools ⇒ Command-line tool များ
+Progress messages ⇒ တိုးတက်မှုပြ message များ
+Reports and receipts ⇒ အစီရင်ခံစာနှင့် ပြေစာများ
+Log files ⇒ Log file များ
+Way ⇒ နည်းလမ်း
+Notes ⇒ မှတ်ချက်
+Quotes inside quotes ⇒ Quote ထဲက quote များ
+Starts a new line ⇒ စာကြောင်းအသစ် စသည်
+Ends the program ⇒ Program ကို ဆုံးစေသည်
+New line ⇒ စာကြောင်းအသစ်
+Tab ⇒ Tab
+Scheduled jobs ⇒ အချိန်ဇယားချထားသော အလုပ်များ
+How ⇒ ဘယ်လို
+Fix the first error, then run again. ⇒ ပထမ error ကို ပြင်ပြီး ထပ် run ပါ။
+Dividing by zero ⇒ သုညဖြင့် စားခြင်း
+Order ⇒ အစဉ်
+Don't type #1. ⇒ #1 ကို ကိုယ်တိုင် မရိုက်ပါနှင့်။
+Three lines. ⇒ စာကြောင်း သုံးကြောင်း။
+Spelling, spaces and capital letters in the output must match exactly. ⇒ Output ထဲက စာလုံးပေါင်း၊ space နှင့် စာလုံးကြီးများ အတိအကျ တူရမည်။
+Countdown ⇒ နောက်ပြန်ရေတွက်ခြင်း
+Python is case-sensitive. ⇒ Python သည် စာလုံးအကြီးအသေး ခွဲခြားသည်။
+Two `print()` calls. ⇒ `print()` နှစ်ခု။
+Use `**`. ⇒ `**` ကို သုံးပါ။
+Use `math.pi`; don't type the digits. ⇒ `math.pi` ကို သုံးပါ၊ ဂဏန်းများကို မရိုက်ပါနှင့်။
+Three `type()` calls. ⇒ `type()` သုံးခု။
+Circle area ⇒ စက်ဝိုင်းဧရိယာ
+Use `len()`. ⇒ `len()` ကို သုံးပါ။
+Hot day ⇒ ပူသောနေ့
+Step counter ⇒ ခြေလှမ်းရေတွက်စက်
+At least one comment. ⇒ အနည်းဆုံး comment တစ်ခု။
+A comment starts with #. ⇒ Comment သည် # ဖြင့် စသည်။
+Count the keywords ⇒ Keyword များကို ရေတွက်ပါ
+Use `len(keyword.kwlist)`. ⇒ `len(keyword.kwlist)` ကို သုံးပါ။
+Four lines exactly. ⇒ အတိအကျ လေးကြောင်း။
+Four `print()` calls. ⇒ `print()` လေးခု။
+Comments start with #. ⇒ Comment များသည် # ဖြင့် စသည်။
+Keyword or not? ⇒ Keyword ဟုတ်သလား
+At least three comments. ⇒ အနည်းဆုံး comment သုံးခု။
+Each comment line starts with #. ⇒ Comment စာကြောင်းတိုင်းသည် # ဖြင့် စသည်။
+Docstring ⇒ Docstring
+Put # at the start of the line. ⇒ စာကြောင်းအစတွင် # ထည့်ပါ။
+Fix: unexpected indent ⇒ ပြင်ပါ - မမျှော်လင့်သော indent
+Two lines exactly. ⇒ အတိအကျ နှစ်ကြောင်း။
+Two lines, one print ⇒ နှစ်ကြောင်း၊ print တစ်ခု
+Exactly one `print()`. ⇒ `print()` တစ်ခုတည်း အတိအကျ။
+Windows path ⇒ Windows path
+Banner ⇒ Banner
+Triple quotes keep line breaks. ⇒ Triple quote များသည် စာကြောင်းခွဲများကို ထိန်းထားသည်။
+Progress bar ⇒ တိုးတက်မှုပြဘား
+On our code runner (Python 3.12 on Linux). Your own computer may show different numbers. ⇒ ကျွန်ုပ်တို့၏ code runner ပေါ်တွင် (Linux ပေါ်က Python 3.12)။ သင့်ကွန်ပျူတာတွင် မတူသော ဂဏန်းများ ပြနိုင်သည်။
+Borders made with `*`. ⇒ ဘောင်များကို `*` ဖြင့် လုပ်ပါ။
+Two underscores on each side. ⇒ တစ်ဖက်စီ underscore နှစ်ခု။
+Python runs from top to bottom. ⇒ Python သည် အပေါ်မှ အောက်သို့ run သည်။
+Fix: NameError ⇒ ပြင်ပါ - NameError
+Fix: TypeError ⇒ ပြင်ပါ - TypeError
+Traceback reader ⇒ Traceback ဖတ်သူ
+Fix: missing comma ⇒ ပြင်ပါ - comma ကျန်ခြင်း
+Hints and Pip are switched off during the test. ⇒ စာမေးပွဲအတွင်း အရိပ်အမြွက်များနှင့် Pip ကို ပိတ်ထားသည်။
+Pass mark: all tests pass. ⇒ အောင်မှတ် - test အားလုံး အောင်ရမည်။
+The output a program shows ⇒ Program ပြသော output
+The first print still ends with a new line. ⇒ ပထမ print သည် စာကြောင်းအသစ်ဖြင့် ဆုံးဆဲ ဖြစ်သည်။
+Nothing is printed ⇒ ဘာမှ မ print ပါ
+A syntax error ⇒ Syntax error
+An IndentationError ⇒ IndentationError
+line #1 of your output ⇒ သင့် output ၏ စာကြောင်း #1
+how many lines you print ⇒ သင် print သော စာကြောင်းအရေအတွက်
+line #1 ⇒ စာကြောင်း #1
+number of lines ⇒ စာကြောင်းအရေအတွက်
+has a comment ⇒ comment ပါသည်
+two comments ⇒ comment နှစ်ခု
+three comments ⇒ comment သုံးခု
+Real-world problem ⇒ လက်တွေ့ဘဝ ပြဿနာ
+// Names of automatic checks
+one print ⇒ print တစ်ခု
+two lines ⇒ နှစ်ကြောင်း
+three or more lines ⇒ သုံးကြောင်း သို့မဟုတ် ပို
+two constants ⇒ constant နှစ်ခု
+three constants ⇒ constant သုံးခု
+imports typing ⇒ typing ကို import လုပ်သည်
+uses + ⇒ + ကို သုံးသည်
+uses str() ⇒ str() ကို သုံးသည်
+uses len() ⇒ len() ကို သုံးသည်
+uses divmod ⇒ divmod ကို သုံးသည်
+snake_case names ⇒ snake_case အမည်များ
+starts with a docstring ⇒ docstring ဖြင့် စသည်
+multiple assignment ⇒ multiple assignment
+one line of code ⇒ code တစ်ကြောင်းတည်း
+Value ⇒ တန်ဖိုး
+Science and engineering ⇒ သိပ္ပံနှင့် အင်ဂျင်နီယာ
+Form ⇒ ပုံစံ
+Result ⇒ ရလဒ်
+Use it when ⇒ ဘယ်အခါ သုံးမလဲ
+print() gives back None ⇒ print() က None ကို ပြန်ပေးသည်
+Adding text and a number ⇒ စာသားနှင့် ဂဏန်းကို ပေါင်းခြင်း
+Web forms ⇒ Web form များ
+Use double quotes around text with an apostrophe. ⇒ Apostrophe ပါသော စာသားကို double quote ခတ်ပါ။
+Two constants. ⇒ Constant နှစ်ခု။
+Unit converter ⇒ ယူနစ်ပြောင်းစက်
+Use `+` and `str()`. ⇒ `+` နှင့် `str()` ကို သုံးပါ။
+The border has len(name) + 2 dashes. ⇒ ဘောင်တွင် dash len(name) + 2 ခု ရှိသည်။
+What the screen shows when someone types the input above. Each typed answer appears after its prompt. ⇒ တစ်ယောက်ယောက်က အပေါ်က input ကို ရိုက်လျှင် screen တွင် ပြသည့်အရာ။ ရိုက်ထားသော အဖြေတစ်ခုစီသည် ၎င်း၏ prompt နောက်တွင် ပေါ်သည်။
+The prompts must match exactly, including the space after the colon. ⇒ Colon နောက်က space အပါအဝင် prompt များ အတိအကျ တူရမည်။
+Your program is tested with other typed answers too, so use the input instead of typing the example values. ⇒ သင့် program ကို အခြားအဖြေများဖြင့်လည်း စမ်းသဖြင့် ဥပမာတန်ဖိုးများကို ရိုက်မည့်အစား input ကို သုံးပါ။
+Convert with `int()`. ⇒ `int()` ဖြင့် ပြောင်းပါ။
+Keep the prompt. ⇒ Prompt ကို ထားပါ။
+input() gives text. ⇒ input() က စာသား ပေးသည်။
+Use `divmod()` with multiple assignment. ⇒ `divmod()` ကို multiple assignment နှင့် သုံးပါ။
+Fix every bug. ⇒ Bug အားလုံးကို ပြင်ပါ။
+Read each error message: fix one bug, run again. ⇒ Error message တစ်ခုစီကို ဖတ်ပါ - bug တစ်ခု ပြင်ပြီး ထပ် run ပါ။
+Starts with a docstring and has at least three comments. ⇒ Docstring ဖြင့် စပြီး comment အနည်းဆုံး သုံးခု ရှိရမည်။
+The output matches the expected output exactly, for any input. ⇒ မည်သည့် input အတွက်မဆို output သည် မျှော်လင့်ထားသော output နှင့် အတိအကျ တူရမည်။
+Submit: sample tests check the first lines and the line count; hidden tests run your program with other answers and check its structure. ⇒ တင်ပါ - နမူနာစစ်ဆေးမှုများက ပထမစာကြောင်းများနှင့် စာကြောင်းအရေအတွက်ကို စစ်သည်။ လျှို့ဝှက်စစ်ဆေးမှုများက သင့် program ကို အခြားအဖြေများဖြင့် run ပြီး ၎င်း၏ တည်ဆောက်ပုံကို စစ်သည်။
+Correct output for the sample input (40%). ⇒ နမူနာ input အတွက် မှန်ကန်သော output (40%)။
+The quotient comes first. ⇒ စားလဒ်က အရင်လာသည်။
+The user types `2`. What does the screen show? ⇒ အသုံးပြုသူက `2` ရိုက်သည်။ Screen တွင် ဘာပြသလဲ။
+Data science ⇒ Data science
+Games ⇒ ဂိမ်းများ
+Changing a doesn't change b. ⇒ a ကို ပြောင်းခြင်းက b ကို မပြောင်းပါ။
+Compare floats with `math.isclose()`. ⇒ Float များကို `math.isclose()` ဖြင့် နှိုင်းယှဉ်ပါ။
+Numbers compare by value. ⇒ ဂဏန်းများကို တန်ဖိုးဖြင့် နှိုင်းယှဉ်သည်။
+Combining conditions ⇒ အခြေအနေများ ပေါင်းစပ်ခြင်း
+Validation ⇒ စစ်ဆေးအတည်ပြုခြင်း (validation)
+True only if both are true ⇒ နှစ်ခုလုံး မှန်မှသာ True
+True if at least one is true ⇒ အနည်းဆုံး တစ်ခု မှန်လျှင် True
+Set both values, then combine them. ⇒ တန်ဖိုးနှစ်ခုလုံးကို သတ်မှတ်ပြီးမှ ပေါင်းစပ်ပါ။
+Data cleaning ⇒ Data သန့်စင်ခြင်း
+A number to test. ⇒ စစ်ရန် ဂဏန်း။
+Swap ⇒ လဲခြင်း (Swap)
+n % 10 is the last digit. ⇒ n % 10 သည် နောက်ဆုံးဂဏန်း ဖြစ်သည်။
+Add three comparisons. ⇒ နှိုင်းယှဉ်ခြင်း သုံးခုကို ပေါင်းပါ။
+Email check ⇒ Email စစ်ဆေးခြင်း
+Body mass index ⇒ ခန္ဓာကိုယ်ထု အညွှန်းကိန်း (BMI)
+Initials ⇒ အမည်အစစာလုံးများ
+Typical use ⇒ သုံးလေ့ရှိသည်
+Works on ⇒ အလုပ်လုပ်သည်
+Money ⇒ ငွေကြေး
+Style ⇒ Style
+Is it a number? ⇒ ၎င်းသည် ဂဏန်းလား။
+Username maker ⇒ Username ဖန်တီးစက်
+Receipt ⇒ ဘောက်ချာ
+Introduce yourself ⇒ ကိုယ့်ကိုယ်ကို မိတ်ဆက်ပါ
+Time formatter ⇒ အချိန်ပုံစံချစက်
+Combine conditions with `and`, `or` and `not`. ⇒ အခြေအနေများကို `and`, `or` နှင့် `not` ဖြင့် ပေါင်းစပ်တတ်ရန်။
+Rewrite conditions with De Morgan's laws. ⇒ De Morgan's laws ဖြင့် အခြေအနေများကို ပြန်ရေးတတ်ရန်။
+De Morgan's laws ⇒ De Morgan's laws
+Access rules ⇒ ဝင်ခွင့်စည်းမျဉ်းများ
+Use brackets when mixing `and` and `or`. ⇒ `and` နှင့် `or` ကို ရောလျှင် ကွင်းများ သုံးပါ။
+Input checks ⇒ Input စစ်ခြင်း
+Even or odd ⇒ စုံလား မလား
+An age. ⇒ အသက်တစ်ခု။
+Safe conversion ⇒ ဘေးကင်းသော ပြောင်းလဲမှု
+Statement ⇒ Statement (ညွှန်ကြားချက်)
+Weekend ⇒ ပိတ်ရက်
+Strong password ⇒ ခိုင်မာသော password
+Combine with and. ⇒ and ဖြင့် ပေါင်းစပ်ပါ။
+Free delivery ⇒ အခမဲ့ ပို့ဆောင်ခြင်း
+Ticket type ⇒ လက်မှတ်အမျိုးအစား
+Lower first. ⇒ အရင် စာလုံးသေး ပြောင်းပါ။
+Docstring, comments, constants and clean layout (15%). ⇒ Docstring၊ comment၊ constant နှင့် သပ်ရပ်သော layout (15%)။
+Running total ⇒ တိုးလာသော စုစုပေါင်း
+Is it a vowel? ⇒ သရလား။
+Read a sentence. ⇒ ဝါကျတစ်ကြောင်း ဖတ်သည်။
+Match each piece to what it does. ⇒ အပိုင်းတစ်ခုစီကို ၎င်း လုပ်သည့်အရာနှင့် တွဲပါ။
+Config files ⇒ Config file များ
+Placeholders ⇒ Placeholder များ
+Why ⇒ ဘာကြောင့်
+No `max()`. ⇒ `max()` မသုံးရပါ။
+Is it there? ⇒ ပါသလား။
+Coordinates ⇒ Coordinate များ
+Username check ⇒ Username စစ်ခြင်း
+Print the title block. ⇒ ခေါင်းစဉ် block ကို print ပါ။
+yes ⇒ ✓
+no ⇒ ✗
+Index past the end ⇒ အဆုံးကျော်သော index
+This is valid. ⇒ ဤ code သည် မှန်ကန်သည်။
+Match each call to its result. ⇒ ခေါ်ဆိုမှုတစ်ခုစီကို ၎င်း၏ ရလဒ်နှင့် တွဲပါ။
+Immutability ⇒ Immutability (မပြောင်းလဲနိုင်ခြင်း)
+Swap with `a, b = b, a`. ⇒ `a, b = b, a` ဖြင့် လဲပါ။
+Read a word. ⇒ စကားလုံးတစ်ခုကို ဖတ်သည်။
+Each word. ⇒ စကားလုံးတစ်ခုစီ။
+Eight letters. ⇒ စာလုံးရှစ်လုံး။
+Where is it? ⇒ ဘယ်နေရာမှာလဲ။
+Assignment replaces; it doesn't add. ⇒ Assignment သည် အစားထိုးသည်၊ မပေါင်းပါ။
+Out of range ⇒ ဘောင်ကျော်လျှင်
+Mixed case. ⇒ အကြီးအသေး ရောထားသည်။
+4 lines ⇒ စာကြောင်း 4 ကြောင်း
+1 line ⇒ စာကြောင်း 1 ကြောင်း
+anything ⇒ ဘာမဆို
+Forgetting the brackets ⇒ ကွင်းများကို မေ့ခြင်း
+Date parts ⇒ ရက်စွဲ၏ အပိုင်းများ
+Distance between points ⇒ အမှတ်နှစ်ခုကြား အကွာအဝေး
+Middle letter ⇒ အလယ်စာလုံး
+Palindrome check ⇒ Palindrome စစ်ခြင်း
+First three ⇒ ပထမသုံးလုံး
+Reverse a word ⇒ စကားလုံးကို ပြောင်းပြန်လှန်ခြင်း
+Every other letter ⇒ တစ်လုံးကျော်စီ
+Start at 1. ⇒ 1 မှ စသည်။
+Rotate ⇒ လှည့်ခြင်း
+Fix: one short ⇒ ပြင်ပါ - တစ်ခု လိုနေသည်
+Row totals ⇒ အတန်းစုစုပေါင်းများ
+Multiplication grid ⇒ မြှောက်ခြင်း grid
+An IndexError ⇒ IndexError တစ်ခု
+Slices never raise IndexError. ⇒ Slice များက IndexError ဘယ်တော့မှ မဖြစ်စေပါ။
+A docstring ⇒ Docstring
+* repeats the string. ⇒ * က string ကို ထပ်သည်။
+Add it. ⇒ ၎င်းကို ထည့်ပေါင်းသည်။
+Call ⇒ ခေါ်ပုံ
+* happens before +. ⇒ * က + မတိုင်မီ ဖြစ်သည်။
+Shadowing a built-in ⇒ Built-in ကို ဖုံးခြင်း
+Start. ⇒ စတင်သည်။
+It multiplies, not adds. ⇒ မပေါင်းဘဲ မြှောက်သည်။
+Say hello ⇒ နှုတ်ဆက်ပါ
+Price label ⇒ စျေးနှုန်း label
+Add two numbers ⇒ ဂဏန်းနှစ်ခုကို ပေါင်းပါ
+Digit sum ⇒ ဂဏန်းလုံးများ ပေါင်းလဒ်
+How many? ⇒ ဘယ်နှခုလဲ။
+Restaurant bill ⇒ စားသောက်ဆိုင် ငွေတောင်းခံလွှာ
+Merge settings ⇒ Setting များ ပေါင်းပါ
+Filter records ⇒ Record များ စစ်ထုတ်ပါ
+Numbers ⇒ ဂဏန်းများ
+After the loop. ⇒ Loop ပြီးနောက်။
+Times table ⇒ အလီဇယား
+Code review ⇒ Code စစ်ဆေးခြင်း
+Found ⇒ တွေ့ရှိမှု
+An int. ⇒ Int တစ်ခု။
+Only digits? ⇒ ဂဏန်းများချည်း လား။
+get never raises KeyError. ⇒ get က KeyError ဘယ်တော့မှ မပေးပါ။
+Debug print ⇒ Debug အတွက် print
+...so this runs. ⇒ ...ထို့ကြောင့် ဤအရာ run သည်။
+Use when ⇒ သုံးသည့်အခါ
+Without brackets it's a SyntaxError. ⇒ ကွင်းများ မပါလျှင် SyntaxError ဖြစ်သည်။
+Only the first match runs. ⇒ ပထမဆုံး ကိုက်ညီမှုသာ run သည်။
+A counter. ⇒ Counter တစ်ခု။
+Match each part to its role. ⇒ အပိုင်းတစ်ခုစီကို ၎င်း၏ အခန်းကဏ္ဍနှင့် တွဲပါ။
+Code after the statement ⇒ Statement နောက်က code
+Two values. ⇒ တန်ဖိုး နှစ်ခု။
+...this runs. ⇒ ...ဤစာကြောင်း run သည်။
+Logging ⇒ Log ရေးခြင်း
+Use for ⇒ သုံးရန်
+...and another. ⇒ ...နှင့် နောက်တစ်ခု။
+built-in ⇒ built-in
+Missing colon ⇒ Colon ကျန်ခြင်း
+Safe division ⇒ ဘေးကင်းသော စားခြင်း
+Division happens before addition. ⇒ စားခြင်းက ပေါင်းခြင်းမတိုင်မီ ဖြစ်သည်။
+Ask until valid ⇒ မှန်ကန်သည်အထိ မေးခြင်း
+Correct output for the sample session (35%). ⇒ နမူနာ session အတွက် output မှန်ကန်ခြင်း (35%)။
+Starts with a docstring and has at least three comments; every function has a docstring. ⇒ Docstring ဖြင့် စပြီး comment အနည်းဆုံး သုံးခု ရှိသည်။ Function တိုင်းတွင် docstring ရှိသည်။
+Run with the sample commands and compare every line with the expected output. ⇒ နမူနာ command များဖြင့် run ပြီး စာကြောင်းတိုင်းကို မျှော်မှန်း output နှင့် နှိုင်းယှဉ်ပါ။
+Submit: sample tests check the first lines and the line count; hidden tests run other sessions, call your functions and check the structure. ⇒ တင်သွင်းပါ - နမူနာ test များက ပထမစာကြောင်းများနှင့် စာကြောင်းအရေအတွက်ကို စစ်သည်။ Hidden test များက အခြား session များကို run ပြီး သင့် function များကို ခေါ်ကာ ဖွဲ့စည်းပုံကို စစ်သည်။
+Correct output for other sessions and correct function results (30%). ⇒ အခြား session များအတွက် output နှင့် function ရလဒ်များ မှန်ကန်ခြင်း (30%)။
+Speed isn't the point. ⇒ မြန်နှုန်းက အဓိက မဟုတ်ပါ။
+Skip it. ⇒ ၎င်းကို ကျော်သည်။
+Count it. ⇒ ၎င်းကို ရေတွက်သည်။
+Report. ⇒ အစီရင်ခံသည်။
+Returns ⇒ ပြန်ပေးသည်
+Only one line is printed. ⇒ စာကြောင်းတစ်ကြောင်းတည်းသာ print သည်။
+end="" keeps them on one line. ⇒ end="" က ၎င်းတို့ကို စာကြောင်းတစ်ကြောင်းတည်းတွင် ထားသည်။
+Show it. ⇒ ၎င်းကို ပြသည်။
+Start empty. ⇒ အလွတ်မှ စသည်။
+finally runs before the function returns. ⇒ Function က return မလုပ်မီ finally run သည်။
+finally still runs. ⇒ finally run ဆဲ ဖြစ်သည်။
+To make it run first ⇒ ၎င်းကို အရင် run စေရန်
+finally always runs. ⇒ finally သည် အမြဲ run သည်။
+Each row... ⇒ Row တစ်ခုစီ...
+Start the total. ⇒ Total ကို စတင်သည်။
+Shape ⇒ ပုံစံ
+never fails ⇒ ဘယ်တော့မှ error မဖြစ်ပါ
+Skip the blanks ⇒ အလွတ်များကို ကျော်ခြင်း
+Return a dictionary. ⇒ Dictionary ကို return လုပ်ပါ။
+return inside try still runs finally. ⇒ try ထဲတွင် return လုပ်လျှင်လည်း finally run သည်။
+Dictionaries keep insertion order. ⇒ Dictionary များက ထည့်ခဲ့သည့် အစဉ်ကို ထိန်းသည်။
+Top three ⇒ ထိပ်ဆုံးသုံးခု
+list() of a dictionary gives its keys. ⇒ Dictionary ကို list() လုပ်လျှင် ၎င်း၏ key များ ရသည်။
+Running total. ⇒ ဆက်တိုက် စုစုပေါင်း။
+Skipped. ⇒ ကျော်သည်။
+Try... ⇒ ကြိုးစားသည်...
+Names are case-sensitive. ⇒ အမည်များသည် စာလုံးအကြီးအသေး ခွဲခြားသည်။
+Match each piece to what it is. ⇒ အပိုင်းတစ်ခုစီကို ၎င်းက ဘာဖြစ်သည်နှင့် တွဲပါ။
+Line ⇒ လိုင်း
+A list of words. ⇒ စကားလုံး list တစ်ခု။
+Use what you know so far, up to this lesson. ⇒ ဤသင်ခန်းစာအထိ သင်သိပြီးသည်များကို သုံးပါ။
+Temperature table ⇒ အပူချိန်ဇယား
+Unpack into two names. ⇒ အမည်နှစ်ခုထဲသို့ unpack လုပ်သည်။
+File name parts ⇒ File အမည် အစိတ်အပိုင်းများ
+Group by first letter ⇒ ပထမအက္ခရာဖြင့် အုပ်စုဖွဲ့ပါ
+Correct output for the sample session (30%). ⇒ နမူနာ session အတွက် output မှန်ကန်ခြင်း (30%)။
+Testing ⇒ စမ်းသပ်ခြင်း
+Nothing is deleted. ⇒ ဘာမှ မဖျက်ပါ။
+/ gives a float. ⇒ / က float ပေးသည်။
+Match each piece of code to what it does. ⇒ Code တစ်ခုစီကို ၎င်း လုပ်သည့်အရာနှင့် တွဲပါ။
+The syntax is valid. ⇒ Syntax မှန်ကန်သည်။
+Use the file names given: the tests read the files your program writes. ⇒ ပေးထားသော file အမည်များကို သုံးပါ - သင့် program ရေးသော file များကို test များက ဖတ်သည်။
+Written ⇒ ရေးပုံ
+Another. ⇒ နောက်တစ်ခု။
+Code ⇒ Code
+The result. ⇒ ရလဒ်။
+the item ⇒ ထို item
+School systems ⇒ ကျောင်းစနစ်များ
+Basket total ⇒ ဈေးခြင်း စုစုပေါင်း
+Keep the loop. ⇒ Loop ကို ထားပါ။
+To-do list ⇒ လုပ်စရာစာရင်း
+Function ⇒ Function
+It starts at 1. ⇒ 1 မှ စသည်။
+Match each piece to its role. ⇒ အပိုင်းတစ်ခုစီကို ၎င်း၏ အခန်းကဏ္ဍနှင့် တွဲပါ။
+Match each line to what it does. ⇒ စာကြောင်းတစ်ကြောင်းစီကို ၎င်းလုပ်သည့်အရာနှင့် တွဲပါ။
+Store it. ⇒ ၎င်းကို သိမ်းသည်။
+The shared list trap ⇒ မျှသုံး list ထောင်ချောက်
+A list as a default ⇒ List ကို default အဖြစ် သုံးခြင်း
+Arrange the lines so the program prints `Hi, Ana`. ⇒ Program က `Hi, Ana` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Shopping ⇒ ဈေးဝယ်ခြင်း
+Rectangle area ⇒ ထောင့်မှန်စတုဂံ ဧရိယာ
+Thermostat ⇒ အပူချိန်ထိန်းကိရိယာ
+It's doubled. ⇒ ၎င်းကို နှစ်ဆလုပ်ထားသည်။
+Error ⇒ Error
+Looks like ⇒ ပုံသဏ္ဌာန်
+Name style ⇒ အမည် style
+Bank account ⇒ ဘဏ်အကောင့်
+Café order ⇒ ကဖေး order
+What type? ⇒ ဘယ် type လဲ
+Complete the code so it prints `True`. ⇒ `True` ကို print စေရန် code ကို ဖြည့်ပါ။
+Duck typing ⇒ Duck typing
+Complete the code so it prints `4`. ⇒ `4` ကို print စေရန် code ကို ဖြည့်ပါ။
+Forms ⇒ Form များ
+one ⇒ တစ်ခု
+Vending machine ⇒ အရောင်းစက်
+An f-string. ⇒ f-string တစ်ခု။
+Traffic lights ⇒ မီးပွိုင့်များ
+Shops ⇒ ဆိုင်များ
+Otherwise... ⇒ မဟုတ်လျှင်...
+Weather words ⇒ ရာသီဥတု စကားလုံးများ
+Ticket machine ⇒ လက်မှတ်စက်
+doesn't run ⇒ မ run ပါ
+twice doubles it. ⇒ twice က နှစ်ဆ လုပ်သည်။
+Some data. ⇒ Data အချို့။
+That's a module. ⇒ ၎င်းသည် module ဖြစ်သည်။
+Unrelated. ⇒ မသက်ဆိုင်ပါ။
+The menu starts only through `if __name__ == "__main__": main()`. ⇒ Menu သည် `if __name__ == "__main__": main()` မှတစ်ဆင့်သာ စသည်။
+Two names, one object ⇒ အမည်နှစ်ခု၊ object တစ်ခု
+Rectangle ⇒ ထောင့်မှန်စတုဂံ
+Score keeper ⇒ ရမှတ် မှတ်သူ
+Shopping basket ⇒ ဈေးဝယ်ခြင်းတောင်း
+Defaults ⇒ Default များ
+Discount rules ⇒ လျှော့စျေး စည်းမျဉ်းများ
+Match each piece to its job. ⇒ အစိတ်အပိုင်းတစ်ခုစီကို ၎င်း၏ တာဝန်နှင့် တွဲပါ။
+Banking ⇒ ဘဏ်လုပ်ငန်း
+Recipe scaler ⇒ ဟင်းချက်နည်း ပမာဏချိန်စက်
+Password rules ⇒ Password စည်းမျဉ်းများ
+Method ⇒ Method
+Check. ⇒ စစ်သည်။
+When the program ends ⇒ Program ပြီးသောအခါ
+Compare in lower case. ⇒ စာလုံးသေးဖြင့် နှိုင်းယှဉ်ပါ။
+Bank statement ⇒ ဘဏ် စာရင်းရှင်းတမ်း
+Visit counter ⇒ လာရောက်မှု ရေတွက်စက်
+True or False ⇒ True သို့မဟုတ် False
+Shout and whisper ⇒ အော်ခြင်းနှင့် တိုးတိုးပြောခြင်း
+Fix: missing brackets ⇒ ပြင်ပါ - ကွင်းများ မပါခြင်း
+Records ⇒ Record များ
+Report it. ⇒ ဖော်ပြသည်။
+That's a list. ⇒ ၎င်းသည် list ဖြစ်သည်။
+a list ⇒ list တစ်ခု
+Loop ⇒ Loop
+Comprehension ⇒ Comprehension
+Running totals ⇒ လက်ရှိ စုစုပေါင်းများ
+Undo stack ⇒ Undo stack
+Word lengths ⇒ စကားလုံး အရှည်များ
+The program carries on. ⇒ Program ဆက်သွားသည်။
+Lines of code ⇒ Code စာကြောင်းရေ
+Where to start. ⇒ ဘယ်မှ စမည်။
+Print it. ⇒ ၎င်းကို print သည်။
+return ends the function. ⇒ return က function ကို အဆုံးသတ်သည်။
+Return it. ⇒ ၎င်းကို return လုပ်သည်။
+Kind ⇒ အမျိုးအစား
+A list. ⇒ List တစ်ခု။
+Collect them. ⇒ ၎င်းတို့ကို စုသည်။
+Write small anonymous functions with `lambda`. ⇒ `lambda` ဖြင့် အမည်မဲ့ function ငယ်များ ရေးရန်။
+map and filter ⇒ map နှင့် filter
+Call it like any function. ⇒ အခြား function များကဲ့သို့ ခေါ်သည်။
+Some prices. ⇒ ဈေးနှုန်းအချို့။
+Calling the function instead of passing it ⇒ Function ကို ပေးပို့မည့်အစား ခေါ်မိခြင်း
+Pass the function itself, without brackets. ⇒ ကွင်းများ မပါဘဲ function ကိုယ်တိုင်ကို ပေးပို့ပါ။
+Use it. ⇒ ၎င်းကို သုံးသည်။
+global ⇒ global ဖြစ်သည်
+Memory ⇒ Memory
+Word stats ⇒ စကားလုံး စာရင်းအင်း
+Don't change the original list. ⇒ မူရင်း list ကို မပြောင်းပါနှင့်။
+Use lambda. ⇒ lambda ကို သုံးပါ။
+Use key=lambda. ⇒ key=lambda ကို သုံးပါ။
+Wrap it in list(). ⇒ ၎င်းကို list() ဖြင့် ထုပ်ပါ။
+Use filter. ⇒ filter ကို သုံးပါ။
+Pass a function ⇒ Function ကို ပေးပို့ပါ
+Bank balance ⇒ ဘဏ်လက်ကျန်
+Game state ⇒ ဂိမ်းအခြေအနေ
+Nested functions ⇒ Function ထဲက function များ
+Running average ⇒ ဆက်တိုက် ပျမ်းမျှ
+Fix: lost result ⇒ ပြင်ပါ - ရလဒ် ပျောက်နေသည်
+Keep the evens, then square them. ⇒ စုံဂဏန်းများကို ထားပြီးနောက် နှစ်ထပ်ကိန်း လုပ်သည်။
+Before and after ⇒ မပြောင်းမီနှင့် ပြောင်းပြီး
+Arrange the lines so the program prints `24`. ⇒ Program က `24` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Python itself ⇒ Python ကိုယ်တိုင်
+The class. ⇒ Class။
+A class. ⇒ Class တစ်ခု။
+One team. ⇒ Team တစ်ခု။
+Nothing is copied. ⇒ ဘာမှ ကူးမယူပါ။
+Constructor. ⇒ Constructor။
+Written as ⇒ ရေးပုံမှာ
+Required. ⇒ မဖြစ်မနေလိုသည်။
+Its job. ⇒ ၎င်း၏ အလုပ်။
+Add one. ⇒ တစ်ခု ထည့်သည်။
+Keep the class. ⇒ Class ကို ထားပါ။
+Use isinstance. ⇒ isinstance ကို သုံးပါ။
+Add a method ⇒ Method တစ်ခု ထည့်ပါ
+Fix: shared list ⇒ ပြင်ပါ - မျှသုံးမိသော list
+A default stops the error. ⇒ Default တစ်ခုက error ကို တားသည်။
+Runs three times. ⇒ သုံးကြိမ် run သည်။
+Some text. ⇒ စာသားတစ်ခု။
+First match ⇒ ပထမဆုံး ကိုက်ညီမှု
+Some words. ⇒ စကားလုံးအချို့။
+...and stop. ⇒ ...ပြီး ရပ်သည်။
+Even numbers ⇒ စုံဂဏန်းများ
+Speed is the same. ⇒ အမြန်နှုန်းက အတူတူပင် ဖြစ်သည်။
+Editors ⇒ Editor များ
+APIs ⇒ API များ
+Always... ⇒ အမြဲ...
+Files ⇒ File များ
+Fine. ⇒ အဆင်ပြေသည်။
+Type check ⇒ Type စစ်ဆေးမှု
+Check the number of parts first. ⇒ အပိုင်းအရေအတွက်ကို အရင်စစ်ပါ။
+Library loans ⇒ စာကြည့်တိုက် စာအုပ်ငှားမှု
+It can. ⇒ သုံးနိုင်သည်။
+Setup... ⇒ ပြင်ဆင်ခြင်း...
+Match each tool to what it does. ⇒ ကိရိယာတစ်ခုစီကို ၎င်းလုပ်ဆောင်သည်နှင့် တွဲပါ။
+Write a line. ⇒ စာကြောင်းတစ်ကြောင်း ရေးသည်။
+The with statement ⇒ with statement
+Open for writing. ⇒ ရေးရန် ဖွင့်သည်။
+Two files at once ⇒ တစ်ပြိုင်နက် file နှစ်ခု
+Data pipelines ⇒ Data pipeline များ
+Clean-up ⇒ ရှင်းလင်းခြင်း
+Write with with ⇒ with ဖြင့် ရေးပါ
+Speed isn't the reason. ⇒ အမြန်နှုန်းက အကြောင်းရင်း မဟုတ်ပါ။
+Tests ⇒ စစ်ဆေးမှုများ
+List ⇒ List
+Operation ⇒ လုပ်ဆောင်ချက်
+Remember it. ⇒ မှတ်ထားသည်။
+Reversed. ⇒ ပြောင်းပြန်။
+Leaderboards ⇒ အဆင့်ဇယားများ
+Three items. ⇒ Item သုံးခု။
+Undo ⇒ Undo
+Removes ⇒ ဖယ်သည်
+In-place methods return None. ⇒ နေရာတွင်ပင် ပြောင်းသော method များက None ကို ပြန်ပေးသည်။
+Where. ⇒ ဘယ်နေရာ။
+No loops. ⇒ Loop မသုံးရ။
+Common friends ⇒ ဘုံ သူငယ်ချင်းများ
+Use &, - and |. ⇒ &, - နှင့် | ကို သုံးပါ။
+Check before adding. ⇒ မထည့်မီ စစ်ပါ။
+Use get with a default. ⇒ Default ပါသော get ကို သုံးပါ။
+Phone book ⇒ ဖုန်းစာအုပ်
+Keep the dictionary. ⇒ Dictionary ကို ထားပါ။
+Moving average ⇒ ရွေ့လျား ပျမ်းမျှ
+Queue ⇒ Queue (တန်းစီစာရင်း)
+Fix: sort returns None ⇒ ပြင်ပါ - sort က None ပြန်ပေးခြင်း
+sort() returns None. ⇒ sort() က None ကို ပြန်ပေးသည်။
+Match each term to its meaning. ⇒ ဝေါဟာရတစ်ခုစီကို ၎င်း၏ အဓိပ္ပာယ်နှင့် တွဲပါ။
+Stop. ⇒ ရပ်သည်။
+Each item. ⇒ Item တစ်ခုစီ။
+File systems ⇒ File system များ
+Keep the function. ⇒ Function ကို ထားပါ။
+return -1 after the loop. ⇒ Loop ပြီးမှ return -1။
+One sorted call with a tuple key. ⇒ Tuple key ပါသော sorted call တစ်ခု။
+Count down and up ⇒ ဆင်းပြီး ပြန်တက် ရေတွက်ခြင်း
+Flatten ⇒ ဖြန့်ချခြင်း (flatten)
+Folder sizes ⇒ Folder အရွယ်အစားများ
+Fix: no base case ⇒ ပြင်ပါ - base case မရှိပါ
+Keep it recursive. ⇒ Recursive အဖြစ် ထားပါ။
+A generator expression ⇒ Generator expression တစ်ခု
+Caching ⇒ Cache လုပ်ခြင်း
+The running total. ⇒ လက်ရှိ စုစုပေါင်း။
+Same total. ⇒ စုစုပေါင်း အတူတူ။
+Found it? ⇒ တွေ့ပြီလား။
+...in order. ⇒ ...အစဉ်အတိုင်း။
+Make one. ⇒ တစ်ခု ဖန်တီးသည်။
+Import it. ⇒ ၎င်းကို import လုပ်သည်။
+Some numbers. ⇒ ဂဏန်းအချို့။
+Use the class, function and file names given: the tests call them directly. ⇒ ပေးထားသော class၊ function နှင့် file အမည်များကို သုံးပါ - test များက ၎င်းတို့ကို တိုက်ရိုက် ခေါ်သည်။
+Match each word to its meaning. ⇒ စကားလုံးတစ်ခုစီကို ၎င်း၏ အဓိပ္ပာယ်နှင့် တွဲပါ။
+How many items. ⇒ ပစ္စည်း အရေအတွက်။
+Counting ⇒ ရေတွက်ခြင်း
+Indexes ⇒ Index များ
+Empty. ⇒ အလွတ်။
+Catch it. ⇒ ၎င်းကို ဖမ်းသည်။
+Its data. ⇒ ၎င်း၏ data။
+Grade boundaries ⇒ Grade သတ်မှတ်ချက်များ
+One loop. ⇒ Loop တစ်ခုတည်း။
+Is this the one? ⇒ ဤအရာလား။
+Search ⇒ ရှာဖွေခြင်း
+The total. ⇒ စုစုပေါင်း။
+Keep the while loop. ⇒ while loop ကို ထားပါ။
+Keep the structure. ⇒ ဖွဲ့စည်းပုံကို ထားပါ။
+Use break. ⇒ break ကို သုံးပါ။
+Budget shopping ⇒ ဘတ်ဂျက်ဖြင့် ဈေးဝယ်ခြင်း
+j starts at i + 1. ⇒ j သည် i + 1 မှ စသည်။
+Keep the nested loops. ⇒ Nested loop များကို ထားပါ။
+break when found. ⇒ တွေ့လျှင် break။
+Match each part to its meaning. ⇒ အပိုင်းတစ်ခုစီကို ၎င်း၏ အဓိပ္ပာယ်နှင့် တွဲပါ။
+An empty list is falsy. ⇒ List အလွတ်သည် falsy ဖြစ်သည်။
+0 is falsy. ⇒ 0 သည် falsy ဖြစ်သည်။
+Gives ⇒ ပေးသည်
+Its value. ⇒ ၎င်း၏ တန်ဖိုး။
+Guess the number ⇒ ဂဏန်းခန့်မှန်းခြင်း
+Start at zero. ⇒ သုညမှ စသည်။
+Anywhere ⇒ ဘယ်နေရာမဆို
+Match each line to its meaning. ⇒ စာကြောင်းတစ်ကြောင်းစီကို ၎င်း၏ အဓိပ္ပာယ်နှင့် တွဲပါ။
+No error is raised. ⇒ Error မဖြစ်ပါ။
+Python raises an error ⇒ Python က error ဖြစ်စေသည်
+Use a dictionary of counts. ⇒ အရေအတွက်များပါသော dictionary ကို သုံးပါ။
+Keep a running total. ⇒ ပေါင်းလက်စ စုစုပေါင်းကို ထိန်းထားပါ။
+Data processing ⇒ Data ကိုင်တွယ်ခြင်း
+Write the base case first. ⇒ Base case ကို အရင်ရေးပါ။
+It adds every number down to 0. ⇒ ၎င်းက 0 အထိ ဂဏန်းတိုင်းကို ပေါင်းသည်။
+Each item... ⇒ Item တစ်ခုစီ...
+JSON ⇒ JSON
+Use enumerate(..., start=1). ⇒ enumerate(..., start=1) ကို သုံးပါ။
+The docstring. ⇒ Docstring။
+Read tracebacks from the bottom up. ⇒ Traceback များကို အောက်မှ အပေါ်သို့ ဖတ်ပါ။
+Checks ⇒ စစ်ဆေးမှုများ
+Created ⇒ ဖန်တီးခြင်း
+Return a string. ⇒ String ကို return လုပ်ပါ။
+Halving ⇒ တစ်ဝက်ချခြင်း
+Collect... ⇒ စုသည်...
+Idea ⇒ အယူအဆ
+Keep the order. ⇒ အစဉ်ကို ထားပါ။
+Starts with a docstring and has at least three comments; every class and function has a docstring. ⇒ Docstring ဖြင့် စပြီး comment အနည်းဆုံး သုံးခု ပါသည်။ Class နှင့် function တိုင်းတွင် docstring ရှိသည်။
+Docstrings, comments and the __main__ check (15%). ⇒ Docstring များ၊ comment များနှင့် __main__ စစ်ဆေးမှု (15%)။
+...stop. ⇒ ...ရပ်သည်။
+They can. ⇒ ပေါင်းနိုင်သည်။
+...clean up. ⇒ ...ရှင်းလင်းသည်။
+The module. ⇒ Module။
+...and the name. ⇒ ...အမည်ကိုလည်း မှတ်သည်။
+Pure functions ⇒ Pure function များ
+Use functools.wraps. ⇒ functools.wraps ကို သုံးပါ။
+Use try/except ValueError. ⇒ try/except ValueError ကို သုံးပါ။
+Errors ⇒ Error များ
+Code reviews ⇒ Code review များ
+Comments that repeat the code ⇒ Code ကို ထပ်ပြောသော comment များ
+Meaningful names ⇒ အဓိပ္ပာယ်ရှိသော အမည်များ
+Web applications ⇒ Web application များ
+A very large number ⇒ အလွန်ကြီးသော ဂဏန်း
+A constant ⇒ Constant တစ်ခု
+Rename for clarity ⇒ ရှင်းလင်းစေရန် အမည်ပြောင်းပါ
+That repeats the code. ⇒ ၎င်းသည် code ကို ထပ်ပြောသည်။
+/ always gives a float. ⇒ / က အမြဲ float ပေးသည်။
+Comparing floats exactly ⇒ Float များကို အတိအကျ နှိုင်းယှဉ်ခြင်း
+Meaning ⇒ အဓိပ္ပာယ်
+Empty strings are falsy. ⇒ String အလွတ်များသည် falsy ဖြစ်သည်။
+Classes use CapWords. ⇒ Class များက CapWords ကို သုံးသည်။
+That's for constants. ⇒ ၎င်းသည် constant များအတွက် ဖြစ်သည်။
+Payments ⇒ ငွေပေးချေမှုများ
+The interface. ⇒ Interface။
+Ask. ⇒ မေးသည်။
+Remember it... ⇒ ၎င်းကို မှတ်ထားသည်...
+Edge cases ⇒ အစွန်းအခြေအနေများ
+Fixtures ⇒ Fixture များ
+No if statements. ⇒ if statement များ မသုံးရပါ။
+Data projects ⇒ Data project များ
+The package folder. ⇒ Package folder။
+Reading requirements.txt ⇒ requirements.txt ကို ဖတ်ခြင်း
+Comparing versions as text ⇒ Version များကို စာသားအဖြစ် နှိုင်းယှဉ်ခြင်း
+Match each command to what it does. ⇒ Command တစ်ခုစီကို ၎င်းလုပ်ဆောင်သည်နှင့် တွဲပါ။
+Each line... ⇒ စာကြောင်းတစ်ကြောင်းစီ...
+Create ⇒ ဖန်တီးသည်
+Job ⇒ အလုပ်
+Build a package ⇒ Package တည်ဆောက်ခြင်း
+Does it satisfy? ⇒ ကိုက်ညီသလား။
+Check an environment ⇒ Environment ကို စစ်ခြင်း
+Names don't matter. ⇒ အမည်က အရေးမကြီးပါ။
+Message ⇒ Message
+Reading the traceback from the top ⇒ Traceback ကို အပေါ်မှ ဖတ်ခြင်း
+str(e) is the message. ⇒ str(e) သည် message ဖြစ်သည်။
+The program continues. ⇒ Program ဆက်သွားသည်။
+Speed isn't the issue. ⇒ အမြန်နှုန်းက ပြဿနာမဟုတ်ပါ။
+Works. ⇒ အလုပ်ဖြစ်သည်။
+Bad input... ⇒ Input မှားလျှင်...
+Too vague. ⇒ မရှင်းလင်းလွန်းပါ။
+range stops before its end value. ⇒ range က ၎င်း၏ အဆုံးတန်ဖိုးမတိုင်မီ ရပ်သည်။
+In the middle ⇒ အလယ်
+The data. ⇒ Data။
+Use json.loads. ⇒ json.loads ကို သုံးပါ။
+None of them ⇒ တစ်ခုမှ မဟုတ်ပါ
+Fix: off by one ⇒ ပြင်ပါ - တစ်ခု လွဲခြင်း
+startswith accepts a tuple. ⇒ startswith က tuple ကို လက်ခံသည်။

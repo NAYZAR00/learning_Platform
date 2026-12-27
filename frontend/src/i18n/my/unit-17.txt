@@ -1,0 +1,128 @@
+// Learning path, lessons of u17.json
+Predict a number with linear regression, and read what the model learned. ⇒ Linear regression ဖြင့် ဂဏန်းတစ်ခုကို ခန့်မှန်းပြီး model က ဘာသင်ယူခဲ့သည်ကို ဖတ်ပါ။
+Linear regression draws the best straight line through your data: `price = w * size + b`. The **weight** w says how much the price changes for each extra square metre, and the **intercept** b is where the line starts. ⇒ Linear regression က သင့် data ကို ဖြတ်သော အကောင်းဆုံး မျဉ်းဖြောင့်ကို ဆွဲသည် - `price = w * size + b`။ **Weight** w က စတုရန်းမီတာ တစ်ခု ပိုတိုင်း စျေးဘယ်လောက် ပြောင်းသည်ကို ပြောပြီး **intercept** b သည် မျဉ်းစသည့်နေရာ ဖြစ်သည်။
+With several columns there's one weight per column. In scikit-learn they're in `model.coef_`, and b is in `model.intercept_`. A large weight doesn't always mean an important column: metres and centimetres give very different weights for the same thing. ⇒ Column များစွာ ရှိလျှင် column တစ်ခုလျှင် weight တစ်ခု ရှိသည်။ scikit-learn တွင် ၎င်းတို့သည် `model.coef_` ထဲတွင် ရှိပြီး b သည် `model.intercept_` ထဲတွင် ရှိသည်။ Weight ကြီးတိုင်း အရေးကြီးသော column ဟု မဆိုလိုပါ - မီတာနှင့် စင်တီမီတာသည် အရာတစ်ခုတည်းအတွက် အလွန်ကွာသော weight များ ပေးသည်။
+Judge it by its errors on test data. The **mean absolute error** (MAE) is in the unit you predict, so "wrong by 12,000 on average" makes sense to everyone. **R²** is 1 for perfect predictions and 0 for always guessing the mean. ⇒ Test data ပေါ်က error များဖြင့် အကဲဖြတ်ပါ။ **Mean absolute error** (MAE) သည် ခန့်မှန်းသည့်အရာနှင့် ယူနစ်တူသဖြင့် "ပျမ်းမျှ 12,000 မှားသည်" ဆိုလျှင် လူတိုင်း နားလည်သည်။ **R²** သည် ပြီးပြည့်စုံသော ခန့်မှန်းချက်အတွက် 1၊ mean ကိုသာ အမြဲ ခန့်မှန်းလျှင် 0 ဖြစ်သည်။
+Weight times size, plus the intercept. ⇒ Weight ကို အရွယ်နှင့် မြှောက်ပြီး intercept ကို ပေါင်းသည်။
+A model predicts salary with `w = 1500` for years of experience. What does it say? ⇒ Model တစ်ခုက လုပ်သက်နှစ်အတွက် `w = 1500` ဖြင့် လစာကို ခန့်မှန်းသည်။ ၎င်းက ဘာကို ပြောသလဲ။
+A weight is the change in the prediction for one more unit. ⇒ Weight သည် တစ်ယူနစ် ပိုတိုင်း ခန့်မှန်းချက် ပြောင်းလဲမှု ဖြစ်သည်။
+Each extra year adds about 1,500 ⇒ တစ်နှစ်ပိုတိုင်း 1,500 ခန့် တိုးသည်
+Everyone earns 1,500 ⇒ လူတိုင်း 1,500 ရသည်
+The first year is worth nothing ⇒ ပထမနှစ်သည် တန်ဖိုးမရှိပါ
+1,500 people were asked ⇒ လူ 1,500 ကို မေးခဲ့သည်
+The errors are 2, 2 and 3. Their mean is 7 / 3. ⇒ Error များသည် 2, 2 နှင့် 3 ဖြစ်သည်။ ပျမ်းမျှသည် 7 / 3 ဖြစ်သည်။
+A model has an R² of 0 on the test data. How good is it? ⇒ Model တစ်ခု၏ R² သည် test data ပေါ်တွင် 0 ဖြစ်သည်။ ဘယ်လောက် ကောင်းသလဲ။
+1 would be perfect. It can even go below 0, when it's worse than the mean. ⇒ 1 ဆိုလျှင် ပြီးပြည့်စုံသည်။ Mean ထက် ပိုဆိုးလျှင် 0 အောက်ပင် ရောက်နိုင်သည်။
+No better than always guessing the mean ⇒ Mean ကိုသာ အမြဲခန့်မှန်းခြင်းထက် မပိုပါ
+Perfect ⇒ ပြီးပြည့်စုံသည်
+Wrong every time ⇒ အကြိမ်တိုင်း မှားသည်
+Half of the answers are right ⇒ အဖြေတစ်ဝက် မှန်သည်
+The model is asked to predict before it has learned anything. `fit` has to come first. ⇒ Model ကို ဘာမှ မသင်ရသေးမီ ခန့်မှန်းခိုင်းထားသည်။ `fit` က အရင်လာရမည်။
+One weight per column ⇒ Column တစ်ခုလျှင် weight တစ်ခု
+The value when every input is 0 ⇒ Input အားလုံး 0 ဖြစ်သည့်အခါ တန်ဖိုး
+Average size of the errors ⇒ Error များ၏ ပျမ်းမျှအရွယ်
+1 is perfect, 0 is like the mean ⇒ 1 သည် ပြီးပြည့်စုံ၊ 0 သည် mean နှင့် အတူတူ
+Without a library, write `line(xs, ys)`: return the best `(w, b)`, both rounded to 2 decimal places. `w` is the sum of `(x - mx) * (y - my)` divided by the sum of `(x - mx) ** 2`, where mx and my are the means, and `b = my - w * mx`. ⇒ Library မသုံးဘဲ `line(xs, ys)` ကို ရေးပါ - အကောင်းဆုံး `(w, b)` ကို နှစ်ခုစလုံး ဒဿမ 2 နေရာအထိ ဖြတ်၍ return လုပ်ပါ။ `w` သည် `(x - mx) * (y - my)` ၏ ပေါင်းလဒ်ကို `(x - mx) ** 2` ၏ ပေါင်းလဒ်ဖြင့် စားခြင်း ဖြစ်ပြီး mx နှင့် my သည် mean များ ဖြစ်သည်။ `b = my - w * mx` ဖြစ်သည်။
+Work out both means first. `zip(xs, ys)` gives the pairs for the sum on top. ⇒ Mean နှစ်ခုစလုံးကို အရင်တွက်ပါ။ `zip(xs, ys)` က အပေါ်က ပေါင်းလဒ်အတွက် အတွဲများကို ပေးသည်။
+y = 2x + 1 ⇒ y = 2x + 1
+house prices ⇒ အိမ်စျေးများ
+falling line ⇒ ကျဆင်းသော မျဉ်း
+Predict a category, with a probability you can act on. ⇒ အမျိုးအစားတစ်ခုကို အသုံးချနိုင်သော ဖြစ်နိုင်ခြေနှင့်တကွ ခန့်မှန်းပါ။
+**Logistic regression** is the first classifier to try, in spite of its name. It adds up weighted columns like a line does, then squeezes the result between 0 and 1 with the sigmoid function. You can read that as a probability. ⇒ **Logistic regression** သည် အမည်က regression ဖြစ်သော်လည်း ပထမဆုံး စမ်းသင့်သော classifier ဖြစ်သည်။ မျဉ်းကဲ့သို့ weight ပါသော column များကို ပေါင်းပြီး sigmoid function ဖြင့် ရလဒ်ကို 0 နှင့် 1 ကြားသို့ ချုံ့သည်။ ၎င်းကို ဖြစ်နိုင်ခြေအဖြစ် ဖတ်နိုင်သည်။
+`model.predict(X)` gives the category and `model.predict_proba(X)` the probabilities. The usual cut is 0.5, but you choose: a cancer check might warn from 0.1, because missing a case is far worse than a second look. ⇒ `model.predict(X)` က အမျိုးအစားကို ပေးပြီး `model.predict_proba(X)` က ဖြစ်နိုင်ခြေများကို ပေးသည်။ ပုံမှန်ဖြတ်မှတ်သည် 0.5 ဖြစ်သော်လည်း သင် ရွေးနိုင်သည် - ကင်ဆာစစ်ဆေးမှုသည် 0.1 မှ စ၍ သတိပေးနိုင်သည်၊ ရောဂါသည်တစ်ဦး လွတ်သွားခြင်းက ထပ်စစ်ခြင်းထက် များစွာ ပိုဆိုးသောကြောင့် ဖြစ်သည်။
+When one category is rare, accuracy misleads. If 1% of payments are fraud, a model that always says "fine" is 99% accurate and useless. Look at **precision** (how many alarms were real) and **recall** (how many real cases were found). ⇒ အမျိုးအစားတစ်ခု ရှားလျှင် accuracy က အထင်မှားစေသည်။ ငွေပေးချေမှု 1% သည် လိမ်လည်မှု ဖြစ်လျှင် "ကောင်းသည်" ဟုသာ အမြဲပြောသော model သည် 99% မှန်သော်လည်း အသုံးမဝင်ပါ။ **Precision** (သတိပေးချက် ဘယ်နှစ်ခု တကယ်မှန်သလဲ) နှင့် **recall** (တကယ့်ဖြစ်ရပ် ဘယ်နှစ်ခု တွေ့သလဲ) ကို ကြည့်ပါ။
+The sigmoid of 0 is exactly in the middle. ⇒ 0 ၏ sigmoid သည် အလယ်တည့်တည့် ဖြစ်သည်။
+`predict_proba` gives `[0.2, 0.8]`. What does the model think? ⇒ `predict_proba` က `[0.2, 0.8]` ပေးသည်။ Model က ဘယ်လို ထင်သလဲ။
+There's one number per category, in order, and they add up to 1. ⇒ အမျိုးအစားတစ်ခုလျှင် ဂဏန်းတစ်ခု အစဉ်လိုက် ရှိပြီး ပေါင်းလဒ် 1 ဖြစ်သည်။
+Category 1, with 80% probability ⇒ အမျိုးအစား 1၊ ဖြစ်နိုင်ခြေ 80%
+Category 0, with 80% probability ⇒ အမျိုးအစား 0၊ ဖြစ်နိုင်ခြေ 80%
+Both are equally likely ⇒ နှစ်ခုလုံး တူညီစွာ ဖြစ်နိုင်သည်
+It's wrong 20% of the time ⇒ 20% အကြိမ် မှားသည်
+A test for a dangerous illness must miss as few cases as possible. What do you change? ⇒ အန္တရာယ်ရှိသော ရောဂါအတွက် စစ်ဆေးမှုသည် လူနာကို တတ်နိုင်သမျှ နည်းနည်းသာ လွတ်ရမည်။ ဘာကို ပြောင်းမလဲ။
+A lower cut finds more real cases, at the price of more false alarms. ⇒ ဖြတ်မှတ် နိမ့်လျှင် တကယ့်ဖြစ်ရပ် ပိုတွေ့ပြီး မှားယွင်းသော သတိပေးချက် ပိုများလာသည်။
+Lower the cut, so it warns sooner ⇒ ဖြတ်မှတ်ကို လျှော့ပြီး ပိုစောစော သတိပေးစေရန်
+Use accuracy instead ⇒ Accuracy ကို အစားထိုး သုံးရန်
+Remove the healthy people ⇒ ကျန်းမာသူများကို ဖယ်ရှားရန်
+Only 1 in 100 emails is spam. A model that never says spam has what accuracy? ⇒ Email 100 တွင် 1 စောင်သာ spam ဖြစ်သည်။ Spam ဟု ဘယ်တော့မှ မပြောသော model ၏ accuracy က ဘယ်လောက်လဲ။
+It's right about the other 99, and still finds no spam at all. ⇒ ကျန် 99 စောင်အတွက် မှန်သော်လည်း spam ကို တစ်စောင်မှ မတွေ့ပါ။
+8 of 10 alarms were real, out of 16 real cases. What are precision and recall? ⇒ သတိပေးချက် 10 ခုတွင် 8 ခု မှန်ပြီး တကယ့်ဖြစ်ရပ် 16 ခု ရှိသည်။ Precision နှင့် recall က ဘာလဲ။
+Precision is 8 of 10 alarms. Recall is 8 of 16 real cases. ⇒ Precision သည် သတိပေးချက် 10 ခုတွင် 8 ခု ဖြစ်သည်။ Recall သည် တကယ့်ဖြစ်ရပ် 16 ခုတွင် 8 ခု ဖြစ်သည်။
+Squeezes a number between 0 and 1 ⇒ ဂဏန်းကို 0 နှင့် 1 ကြားသို့ ချုံ့သည်
+How many alarms were real ⇒ သတိပေးချက် ဘယ်နှစ်ခု တကယ်မှန်သလဲ
+How many real cases were found ⇒ တကယ့်ဖြစ်ရပ် ဘယ်နှစ်ခု တွေ့သလဲ
+The cut between yes and no ⇒ ဟုတ်နှင့် မဟုတ်ကြား ဖြတ်မှတ်
+Write `classify(scores, cut)`: turn each score into a probability with the sigmoid `1 / (1 + e**-score)`, and return a list with 1 where it is at least `cut`, otherwise 0. ⇒ `classify(scores, cut)` ကို ရေးပါ - score တစ်ခုစီကို sigmoid `1 / (1 + e**-score)` ဖြင့် ဖြစ်နိုင်ခြေအဖြစ် ပြောင်းပြီး အနည်းဆုံး `cut` ရှိလျှင် 1၊ မဟုတ်လျှင် 0 ပါသော list ကို return လုပ်ပါ။
+`math.exp(-s)` is e to the power of minus s. ⇒ `math.exp(-s)` သည် e ၏ အနုတ် s ထပ်ကိန်း ဖြစ်သည်။
+careful cut ⇒ သတိထားသော ဖြတ်မှတ်
+strict cut ⇒ တင်းကျပ်သော ဖြတ်မှတ်
+Use decision trees and random forests, and know why many trees beat one. ⇒ Decision tree နှင့် random forest များကို သုံးပြီး tree များစွာက တစ်ပင်တည်းထက် ဘာကြောင့် သာသည်ကို သိပါ။
+A **decision tree** asks one question after another: is the income above 3,000? Is the person under 25? At each point it picks the question that separates the answers best. People can read the result, and you don't have to rescale any columns. ⇒ **Decision tree** သည် မေးခွန်းများကို တစ်ခုပြီးတစ်ခု မေးသည် - ဝင်ငွေ 3,000 ထက် များသလား။ အသက် 25 အောက်လား။ နေရာတိုင်းတွင် အဖြေများကို အကောင်းဆုံး ခွဲနိုင်သော မေးခွန်းကို ရွေးသည်။ လူများက ရလဒ်ကို ဖတ်နိုင်ပြီး column များကို scale လုပ်ရန် မလိုပါ။
+A tree that may grow freely learns every example by heart, mistakes included. That's overfitting. Limit it with `max_depth` or `min_samples_leaf`. ⇒ လွတ်လပ်စွာ ကြီးခွင့်ရသော tree သည် အမှားများအပါအဝင် ဥပမာတိုင်းကို အလွတ်ကျက်သည်။ ၎င်းသည် overfitting ဖြစ်သည်။ `max_depth` သို့မဟုတ် `min_samples_leaf` ဖြင့် ကန့်သတ်ပါ။
+A **random forest** trains hundreds of trees, each on a random part of the rows and columns, and lets them vote. Each tree is wrong in its own way, so the errors cancel out. `feature_importances_` then shows which columns helped most. ⇒ **Random forest** သည် tree ရာပေါင်းများစွာကို row နှင့် column များ၏ ကျပန်းအပိုင်းပေါ်တွင် train ပြီး မဲပေးစေသည်။ Tree တစ်ပင်စီသည် ကိုယ့်နည်းကိုယ့်ဟန် မှားသဖြင့် error များ ချေဖျက်သွားသည်။ ထို့နောက် `feature_importances_` က ဘယ် column များ အကူအညီအများဆုံး ဖြစ်သည်ကို ပြသည်။
+The income isn't above 3,000 and the age isn't under 25. ⇒ ဝင်ငွေသည် 3,000 ထက် မများဘဲ အသက်သည် 25 အောက် မဟုတ်ပါ။
+A tree scores 100% on training data and 65% on test data. What do you try? ⇒ Tree တစ်ပင်သည် training data တွင် 100%၊ test data တွင် 65% ရသည်။ ဘာကို စမ်းမလဲ။
+It has learned the examples by heart. A smaller tree has to find general rules. ⇒ ဥပမာများကို အလွတ်ကျက်ထားသည်။ ပိုသေးသော tree က အထွေထွေစည်းမျဉ်းများကို ရှာရသည်။
+Limit its depth ⇒ အနက်ကို ကန့်သတ်ရန်
+Let it grow deeper ⇒ ပိုနက်အောင် ကြီးစေရန်
+Train on the test data ⇒ Test data ပေါ်တွင် train ရန်
+Remove the test data ⇒ Test data ကို ဖယ်ရှားရန်
+Five trees vote. What does the forest answer? ⇒ Tree ငါးပင် မဲပေးသည်။ Forest က ဘာဖြေသလဲ။
+Three trees say 1, two say 0. ⇒ Tree သုံးပင်က 1၊ နှစ်ပင်က 0 ဟု ပြောသည်။
+Why does each tree of a forest see only a random part of the data? ⇒ Forest ထဲက tree တစ်ပင်စီသည် data ၏ ကျပန်းအပိုင်းကိုသာ ဘာကြောင့် မြင်ရသလဲ။
+If all trees were alike, voting wouldn't help. ⇒ Tree အားလုံး တူနေလျှင် မဲပေးခြင်းက အထောက်အကူ မဖြစ်ပါ။
+So that the trees make different mistakes ⇒ Tree များ မတူသော အမှားများ လုပ်စေရန်
+Because the rest is wrong ⇒ ကျန်သည်များ မှားသောကြောင့်
+So that every tree is the same ⇒ Tree တိုင်း တူစေရန်
+There are 3 rows but only 2 answers. Every row needs a label. ⇒ Row 3 ခု ရှိသော်လည်း အဖြေ 2 ခုသာ ရှိသည်။ Row တိုင်းတွင် label လိုသည်။
+Limits how many questions in a row ⇒ မေးခွန်း ဘယ်နှစ်ဆင့် ဆက်မေးမည်ကို ကန့်သတ်သည်
+Number of trees ⇒ Tree အရေအတွက်
+Which columns helped most ⇒ အကူအညီအများဆုံး column များ
+The end of a branch, with the answer ⇒ အဖြေပါသော အကိုင်းအဆုံး
+A tree picks the cut that makes the fewest mistakes. Write `best_cut(xs, ys)`: for each value c in `xs`, predict 1 when `x >= c` and 0 otherwise. Return the c with the fewest wrong answers, and the smallest c when there's a tie. ⇒ Tree သည် အမှားအနည်းဆုံး ဖြစ်စေသော ဖြတ်မှတ်ကို ရွေးသည်။ `best_cut(xs, ys)` ကို ရေးပါ - `xs` ထဲက တန်ဖိုး c တစ်ခုစီအတွက် `x >= c` ဖြစ်လျှင် 1၊ မဟုတ်လျှင် 0 ဟု ခန့်မှန်းပါ။ အဖြေမှား အနည်းဆုံး c ကို return လုပ်ပါ။ တူနေလျှင် အငယ်ဆုံး c ကို ယူပါ။
+Write a small function that counts the mistakes for one cut. `min(sorted(xs), key=wrong)` returns the first, so the smallest, of the best. ⇒ ဖြတ်မှတ်တစ်ခုအတွက် အမှားများကို ရေတွက်သော function အသေးတစ်ခု ရေးပါ။ `min(sorted(xs), key=wrong)` က အကောင်းဆုံးများထဲမှ ပထမ၊ ထို့ကြောင့် အငယ်ဆုံးကို ပေးသည်။
+clean cut ⇒ ရှင်းသော ဖြတ်မှတ်
+one odd example ⇒ ထူးခြားသော ဥပမာတစ်ခု
+any order ⇒ အစီအစဉ် မရွေး
+Find groups in data that has no labels. ⇒ Label မပါသော data ထဲတွင် အုပ်စုများကို ရှာပါ။
+So far every row had a right answer. In **unsupervised learning** there is none: you ask the computer to find structure by itself. **Clustering** puts similar rows together, for example customers who shop alike. ⇒ ယခုအထိ row တိုင်းတွင် အဖြေမှန် ရှိခဲ့သည်။ **Unsupervised learning** တွင် မရှိပါ - ဖွဲ့စည်းပုံကို ကွန်ပျူတာအား ကိုယ်တိုင် ရှာခိုင်းသည်။ **Clustering** က ဆင်တူသော row များကို စုသည်၊ ဥပမာ ဝယ်ပုံတူသော ဖောက်သည်များ။
+**K-means** needs to know how many groups you want, k. It places k centres, gives each point to the nearest centre, moves each centre to the mean of its points, and repeats until nothing changes. ⇒ **K-means** သည် အုပ်စုအရေအတွက် k ကို သိရန် လိုသည်။ ဗဟို k ခု ချထားပြီး အမှတ်တစ်ခုစီကို အနီးဆုံးဗဟိုသို့ ပေးသည်၊ ဗဟိုတစ်ခုစီကို ၎င်း၏ အမှတ်များ၏ mean သို့ ရွှေ့သည်၊ ဘာမှ မပြောင်းတော့သည်အထိ ထပ်လုပ်သည်။
+Because it measures distances, scale your columns first, or the one with the largest numbers decides everything. To choose k, plot the total distance for several values and look for the bend. The groups have no names: you look inside and decide what they mean. ⇒ အကွာအဝေးများကို တိုင်းသဖြင့် column များကို အရင် scale လုပ်ပါ၊ မဟုတ်လျှင် ဂဏန်းအကြီးဆုံး column က အားလုံးကို ဆုံးဖြတ်သည်။ k ကို ရွေးရန် တန်ဖိုးအချို့အတွက် စုစုပေါင်းအကွာအဝေးကို ပုံဆွဲပြီး ကွေ့သည့်နေရာကို ရှာပါ။ အုပ်စုများတွင် အမည်မရှိပါ - အထဲကို ကြည့်ပြီး ဘာကို ဆိုလိုသည်ကို သင် ဆုံးဖြတ်ရသည်။
+Which task is unsupervised? ⇒ ဘယ်အလုပ်က unsupervised ဖြစ်သလဲ။
+Only the grouping has no right answers to learn from. ⇒ အုပ်စုဖွဲ့ခြင်းတွင်သာ သင်ယူစရာ အဖြေမှန် မရှိပါ။
+Grouping customers by how they shop ⇒ ဖောက်သည်များကို ဝယ်ပုံအလိုက် အုပ်စုဖွဲ့ခြင်း
+Predicting tomorrow's temperature from past days ⇒ ပြီးခဲ့သောနေ့များမှ မနက်ဖြန် အပူချိန်ကို ခန့်မှန်းခြင်း
+Telling spam from normal mail with marked examples ⇒ အမှတ်အသားပါသော ဥပမာများဖြင့် spam ကို ခွဲခြားခြင်း
+Guessing prices from past sales ⇒ ယခင်ရောင်းချမှုများမှ စျေးကို ခန့်မှန်းခြင်း
+Put the steps of k-means in order. ⇒ K-means ၏ အဆင့်များကို အစဉ်လိုက် စီပါ။
+The two middle steps take turns until the groups settle. ⇒ အုပ်စုများ ငြိမ်သည်အထိ အလယ်အဆင့်နှစ်ခုကို တစ်လှည့်စီ လုပ်သည်။
+Each point goes to its nearest centre. What does this print? ⇒ အမှတ်တစ်ခုစီသည် အနီးဆုံးဗဟိုသို့ သွားသည်။ ဤ code က ဘာ print ထုတ်သလဲ။
+7 is 5 away from 2 but only 3 away from 10. ⇒ 7 သည် 2 မှ 5 ကွာသော်လည်း 10 မှ 3 သာ ကွာသည်။
+You cluster people by age (0 to 100) and income (0 to 100,000) without scaling. What happens? ⇒ လူများကို အသက် (0 မှ 100) နှင့် ဝင်ငွေ (0 မှ 100,000) ဖြင့် scale မလုပ်ဘဲ cluster လုပ်သည်။ ဘာဖြစ်မလဲ။
+A difference of 1,000 in income swamps any difference in age. ⇒ ဝင်ငွေ 1,000 ကွာခြားမှုက အသက်ကွာခြားမှုအားလုံးကို လွှမ်းမိုးသည်။
+Income decides almost everything ⇒ ဝင်ငွေက အားလုံးနီးပါးကို ဆုံးဖြတ်သည်
+Age decides almost everything ⇒ အသက်က အားလုံးနီးပါးကို ဆုံးဖြတ်သည်
+Both count the same ⇒ နှစ်ခုလုံး တူညီစွာ အရေးပါသည်
+K-means stops with an error ⇒ K-means က error ဖြင့် ရပ်သည်
+K-means gives you the groups 0, 1 and 2. What does group 2 mean? ⇒ K-means က အုပ်စု 0, 1 နှင့် 2 ကို ပေးသည်။ အုပ်စု 2 က ဘာကို ဆိုလိုသလဲ။
+The numbers are only names, and can change from run to run. ⇒ ဂဏန်းများသည် အမည်များသာ ဖြစ်ပြီး run တိုင်း ပြောင်းနိုင်သည်။
+Nothing yet: you look at its members to find out ⇒ ဘာမှ မဆိုလိုသေးပါ - သိရန် အဖွဲ့ဝင်များကို ကြည့်ရသည်
+It's the best group ⇒ အကောင်းဆုံး အုပ်စု ဖြစ်သည်
+It's the largest group ⇒ အကြီးဆုံး အုပ်စု ဖြစ်သည်
+Its members are twice as similar ⇒ အဖွဲ့ဝင်များ နှစ်ဆ ပိုတူသည်
+Groups points around k centres ⇒ အမှတ်များကို ဗဟို k ခုပတ်လည် စုသည်
+Mean of a group's points ⇒ အုပ်စုတစ်ခု၏ အမှတ်များ၏ mean
+How many groups ⇒ အုပ်စု ဘယ်နှစ်ခု
+Learning without right answers ⇒ အဖြေမှန်မပါဘဲ သင်ယူခြင်း
+Write `inertia(points, centres)`: add up the squared distance from each number in `points` to its nearest centre. This is the total that k-means makes small. ⇒ `inertia(points, centres)` ကို ရေးပါ - `points` ထဲက ဂဏန်းတစ်ခုစီမှ အနီးဆုံးဗဟိုအထိ အကွာအဝေး၏ နှစ်ထပ်ကိန်းများကို ပေါင်းပါ။ K-means က လျှော့ချသော စုစုပေါင်းသည် ဤဟာ ဖြစ်သည်။
+For one point, `min((p - c) ** 2 for c in centres)` is the distance to the nearest centre. Add them all up. ⇒ အမှတ်တစ်ခုအတွက် `min((p - c) ** 2 for c in centres)` သည် အနီးဆုံးဗဟိုသို့ အကွာအဝေး ဖြစ်သည်။ အားလုံးကို ပေါင်းပါ။
+two centres ⇒ ဗဟို နှစ်ခု
+one centre ⇒ ဗဟို တစ်ခု
+exactly on the centres ⇒ ဗဟိုများပေါ် တည့်တည့်
+Write one round of k-means for points on a plane. ⇒ ပြင်ညီပေါ်က အမှတ်များအတွက် k-means တစ်ပတ်ကို ရေးပါ။
+A round has two halves: give each point to its nearest centre, then move each centre to the mean of its points. Points are `(x, y)` tuples. ⇒ တစ်ပတ်တွင် အပိုင်းနှစ်ပိုင်း ရှိသည် - အမှတ်တစ်ခုစီကို အနီးဆုံးဗဟိုသို့ ပေးပါ၊ ထို့နောက် ဗဟိုတစ်ခုစီကို ၎င်း၏ အမှတ်များ၏ mean သို့ ရွှေ့ပါ။ အမှတ်များသည် `(x, y)` tuple များ ဖြစ်သည်။
+Compare squared distances, `(x1 - x2) ** 2 + (y1 - y2) ** 2`, and use the first centre when two are equally near. A centre that got no points stays where it is. ⇒ အကွာအဝေး၏ နှစ်ထပ်ကိန်း `(x1 - x2) ** 2 + (y1 - y2) ** 2` ကို နှိုင်းယှဉ်ပြီး နှစ်ခု တူညီစွာ နီးလျှင် ပထမဗဟိုကို သုံးပါ။ အမှတ်မရသော ဗဟိုသည် နေရာမရွေ့ပါ။
+Write `step(points, centres)`: return the list of new centres as tuples, with every number rounded to 2 decimal places. ⇒ `step(points, centres)` ကို ရေးပါ - ဗဟိုအသစ်များကို tuple များအဖြစ် ဂဏန်းတိုင်းကို ဒဿမ 2 နေရာအထိ ဖြတ်ထားသော list ဖြင့် return လုပ်ပါ။
+Make one empty list per centre and put each point into the list of its nearest centre. Then take the mean of x and of y in each list. ⇒ ဗဟိုတစ်ခုလျှင် list အလွတ်တစ်ခု ဆောက်ပြီး အမှတ်တစ်ခုစီကို အနီးဆုံးဗဟို၏ list ထဲ ထည့်ပါ။ ထို့နောက် list တစ်ခုစီ၏ x နှင့် y ၏ mean ကို ယူပါ။
+two groups ⇒ အုပ်စု နှစ်ခု
+empty group stays ⇒ အုပ်စုအလွတ် မရွေ့
+rounding ⇒ ဒဿမဖြတ်ခြင်း

@@ -1,0 +1,120 @@
+// Learning path, Unit 1: Python Fundamentals (backend/data/lessons/u1.json)
+// ---- Prompts used in every unit ----
+What does this code print? ⇒ ဤ code က ဘာထုတ်ပြမလဲ။
+Tap the line with the mistake. ⇒ အမှားပါသော စာကြောင်းကို နှိပ်ပါ။
+Match each item to its meaning. ⇒ တစ်ခုစီကို အဓိပ္ပာယ်နှင့် ယှဉ်တွဲပါ။
+What error does this raise? ⇒ ၎င်းသည် ဘယ် error ဖြစ်စေသလဲ။
+Raises an error ⇒ Error ဖြစ်စေသည်
+No error ⇒ Error မရှိပါ
+Nothing ⇒ ဘာမှမထုတ်ပါ
+
+// ---- 1. Hello, Python ----
+Run your first line of Python and show text and numbers on the screen. ⇒ ပထမဆုံး Python စာကြောင်းကို run ပြီး စာသားနှင့် ဂဏန်းများကို မျက်နှာပြင်ပေါ် ပြပါ။
+Python runs your code one line at a time, from top to bottom. ⇒ Python သည် သင့် code ကို အပေါ်မှအောက်သို့ တစ်ကြောင်းချင်း run သည်။
+`print()` shows whatever you put between its brackets. Text goes inside quotes, so Python knows it is text and not code: `"Hello"` and `'Hello'` both work. ⇒ `print()` သည် ကွင်းထဲတွင် ထည့်ထားသမျှကို ပြသည်။ စာသားကို quote ထဲ ထည့်ရသည်၊ ထိုအခါ Python က ၎င်းကို code မဟုတ်ဘဲ စာသားဟု သိသည်။ `"Hello"` နှင့် `'Hello'` နှစ်မျိုးလုံး ရသည်။
+Numbers don't need quotes. `print(2 + 3)` works out the sum first and shows `5`, while `print("2 + 3")` shows the text exactly as written. ⇒ ဂဏန်းများ quote မလိုပါ။ `print(2 + 3)` သည် အရင်ပေါင်းပြီး `5` ကို ပြသည်။ `print("2 + 3")` ကမူ ရေးထားသည့်အတိုင်း စာသားကို ပြသည်။
+Each `print()` starts a new line, and lines run from top to bottom. ⇒ `print()` တစ်ခုစီသည် စာကြောင်းအသစ်မှ စပြီး စာကြောင်းများကို အပေါ်မှအောက်သို့ run သည်။
+Which line prints the text Good morning? ⇒ Good morning ဆိုသော စာသားကို ဘယ်စာကြောင်းက ထုတ်ပြသလဲ။
+Text needs quotes, `print` is all lower case, and it uses round brackets. ⇒ စာသားသည် quote လိုသည်၊ `print` ကို စာလုံးသေးဖြင့် ရေးရပြီး ဝိုက်ကွင်း သုံးရသည်။
+Without quotes, `4 + 6` is maths, so Python prints the answer. ⇒ Quote မပါလျှင် `4 + 6` သည် တွက်ချက်မှုဖြစ်၍ Python က အဖြေကို ထုတ်ပြသည်။
+Fill the gap so the program shows Welcome! ⇒ ပရိုဂရမ်က Welcome! ကို ပြစေရန် ကွက်လပ်ဖြည့်ပါ။
+`print` is the built-in function that shows output. Python is case-sensitive, so `Print` doesn't exist. ⇒ `print` သည် output ပြသော ပါပြီးသား function ဖြစ်သည်။ Python သည် စာလုံးကြီး/သေး ခွဲခြားသဖြင့် `Print` ဆိုတာ မရှိပါ။
+The text on line 2 opens a quote but never closes it, so Python can't tell where the text ends. ⇒ စာကြောင်း 2 တွင် quote ဖွင့်ပြီး မပိတ်ထားသဖြင့် စာသား ဘယ်မှာဆုံးသလဲ Python မသိနိုင်ပါ။
+Put the lines in order to print a countdown: 3, 2, 1, Go! ⇒ 3, 2, 1, Go! ဟု နောက်ပြန်ရေတွက်ရန် စာကြောင်းများကို အစီအစဉ်တကျ စီပါ။
+Python runs lines from top to bottom, so the order of the lines is the order of the output. ⇒ Python သည် စာကြောင်းများကို အပေါ်မှအောက်သို့ run သဖြင့် စာကြောင်းအစဉ်သည် output အစဉ် ဖြစ်သည်။
+Shows a value on the screen ⇒ တန်ဖိုးကို မျက်နှာပြင်ပေါ် ပြသည်
+A piece of text ⇒ စာသားတစ်ခု
+A sum Python works out ⇒ Python က တွက်ပေးသော ပေါင်းလဒ်
+A number ⇒ ဂဏန်းတစ်ခု
+Print exactly this line: `Hello, Python!` ⇒ ဤစာကြောင်းကို အတိအကျ ထုတ်ပြပါ - `Hello, Python!`
+Use `print()` with the text inside quotes. Check the comma and the exclamation mark. ⇒ `print()` ကို သုံးပြီး စာသားကို quote ထဲ ထည့်ပါ။ ကော်မာနှင့် အာမေဋိတ်အမှတ်ကို စစ်ပါ။
+prints Hello, Python! ⇒ Hello, Python! ကို ထုတ်ပြသည်
+
+// ---- 2. Comments and print ----
+Leave notes in your code with comments, and control how print() lays out its output. ⇒ Comment ဖြင့် code ထဲ မှတ်စုရေးပြီး print() ၏ output ပုံစံကို ထိန်းချုပ်ပါ။
+A `#` starts a comment. Python skips everything from `#` to the end of the line, so comments are notes for people reading the code. ⇒ `#` သည် comment ကို စတင်သည်။ Python သည် `#` မှ စာကြောင်းဆုံးအထိ ကျော်သွားသဖြင့် comment များသည် code ဖတ်သူများအတွက် မှတ်စုများ ဖြစ်သည်။
+`print()` can show several values at once: separate them with commas and Python puts a space between them. ⇒ `print()` သည် တန်ဖိုးများစွာကို တစ်ပြိုင်တည်း ပြနိုင်သည်။ ကော်မာဖြင့် ခွဲပေးလျှင် Python က ကြားတွင် space ထည့်ပေးသည်။
+Two optional settings change the layout: `sep=` is placed between the values instead of a space, and `end=` is placed after the last value instead of a new line. An empty `print()` prints a blank line. ⇒ ပုံစံပြောင်းရန် ရွေးချယ်နိုင်သော setting နှစ်ခု ရှိသည်။ `sep=` ကို space အစား တန်ဖိုးများကြား ထည့်ပြီး `end=` ကို စာကြောင်းအသစ်အစား နောက်ဆုံးတန်ဖိုးနောက် ထည့်သည်။ ဘာမှမပါသော `print()` သည် စာကြောင်းအလွတ်တစ်ကြောင်း ထုတ်သည်။
+Commas separate the values, and `print()` puts one space between them. ⇒ ကော်မာများက တန်ဖိုးများကို ခွဲပြီး `print()` က ကြားတွင် space တစ်ခု ထည့်သည်။
+What does Python do with a line that starts with `#`? ⇒ `#` ဖြင့် စသော စာကြောင်းကို Python က ဘာလုပ်သလဲ။
+Skips it ⇒ ကျော်သွားသည်
+Prints it ⇒ ထုတ်ပြသည်
+Runs it twice ⇒ နှစ်ကြိမ် run သည်
+A comment is a note for people. Python ignores it completely. ⇒ Comment သည် လူများအတွက် မှတ်စုဖြစ်သည်။ Python က လုံးဝ လျစ်လျူရှုသည်။
+`sep="+"` replaces the usual space between values. ⇒ `sep="+"` သည် တန်ဖိုးများကြားရှိ ပုံမှန် space ကို အစားထိုးသည်။
+Fill the gap so the program prints 10/20/30. ⇒ ပရိုဂရမ်က 10/20/30 ကို ထုတ်ပြစေရန် ကွက်လပ်ဖြည့်ပါ။
+`sep` is what goes between the values. ⇒ `sep` သည် တန်ဖိုးများကြား ထည့်သည့်အရာ ဖြစ်သည်။
+`end="..."` replaces the new line, so the next print carries on the same line. ⇒ `end="..."` သည် စာကြောင်းအသစ်ကို အစားထိုးသဖြင့် နောက် print သည် ထိုစာကြောင်းပေါ်တွင်ပင် ဆက်သည်။
+Line 3 is meant to be a note but has no `#`, so Python tries to run it as code. ⇒ စာကြောင်း 3 သည် မှတ်စုဖြစ်ရမည်၊ သို့သော် `#` မပါသဖြင့် Python က code အဖြစ် run ရန် ကြိုးစားသည်။
+Starts a comment ⇒ Comment ကို စတင်သည်
+Goes between the values ⇒ တန်ဖိုးများကြား ထည့်သည်
+Goes after the last value ⇒ နောက်ဆုံးတန်ဖိုးနောက် ထည့်သည်
+Prints an empty line ⇒ စာကြောင်းအလွတ် ထုတ်သည်
+Use **one** `print()` call with `sep` to print the date `2026-12-16` from the three numbers 2026, 12 and 16. ⇒ `sep` ပါသော `print()` **တစ်ခုတည်း** သုံး၍ 2026, 12, 16 ဂဏန်းသုံးခုမှ `2026-12-16` ဟူသော ရက်စွဲကို ထုတ်ပြပါ။
+Give `print()` the numbers separated by commas, then add `sep="-"` at the end. ⇒ `print()` ထဲသို့ ဂဏန်းများကို ကော်မာခြား၍ ထည့်ပြီး အဆုံးတွင် `sep="-"` ထည့်ပါ။
+prints 2026-12-16 ⇒ 2026-12-16 ကို ထုတ်ပြသည်
+uses sep ⇒ sep ကို သုံးထားသည်
+
+// ---- 3. Running scripts ----
+Save Python code in a script file and run it from start to finish. ⇒ Python code ကို script ဖိုင်တွင် သိမ်းပြီး အစမှအဆုံး run ပါ။
+A script is a text file of Python code whose name ends in `.py`, such as `hello.py`. ⇒ Script ဆိုသည်မှာ အမည်နောက်တွင် `.py` ပါသော Python code စာသားဖိုင် ဖြစ်သည်၊ ဥပမာ `hello.py`။
+You run it from a terminal with `python hello.py` (on some computers `python3 hello.py`). Python reads the file and runs every line in order, top to bottom. ⇒ Terminal မှ `python hello.py` ဖြင့် run သည် (ကွန်ပျူတာအချို့တွင် `python3 hello.py`)။ Python က ဖိုင်ကို ဖတ်ပြီး စာကြောင်းတိုင်းကို အပေါ်မှအောက်သို့ အစဉ်လိုက် run သည်။
+The interactive shell (its prompt is `>>>`) shows the value of each line you type. A script only shows what you `print()`, so a line like `5 + 5` in a script works out 10 and then throws it away. ⇒ Interactive shell (`>>>` ပေါ်နေသောနေရာ) သည် ရိုက်လိုက်သော စာကြောင်းတိုင်း၏ တန်ဖိုးကို ပြသည်။ Script ကမူ `print()` လုပ်ထားသည်ကိုသာ ပြသဖြင့် script ထဲရှိ `5 + 5` ကဲ့သို့ စာကြောင်းသည် 10 ကို တွက်ပြီး လွှင့်ပစ်လိုက်သည်။
+Which of these is a Python script's file name? ⇒ မည်သည်က Python script ၏ ဖိုင်အမည် ဖြစ်သလဲ။
+Python files end in `.py`. ⇒ Python ဖိုင်များသည် `.py` ဖြင့် ဆုံးသည်။
+You saved your code as `hello.py`. Which terminal command runs it? ⇒ သင့် code ကို `hello.py` အဖြစ် သိမ်းထားသည်။ မည်သည့် terminal command က ၎င်းကို run သလဲ။
+Type `python`, a space, then the file name. ⇒ `python`၊ space၊ ပြီးလျှင် ဖိုင်အမည်ကို ရိုက်ပါ။
+This is a script file. What appears when you run it? ⇒ ၎င်းသည် script ဖိုင် ဖြစ်သည်။ Run လျှင် ဘာပေါ်မလဲ။
+A script only shows what you print. `5 + 5` is worked out, but nothing shows it. ⇒ Script သည် print လုပ်ထားသည်ကိုသာ ပြသည်။ `5 + 5` ကို တွက်သော်လည်း ပြပေးသည့်အရာ မရှိပါ။
+Put the steps in order so the script prints the recipe from first step to last. ⇒ Script က ချက်နည်းကို ပထမအဆင့်မှ နောက်ဆုံးအဆင့်အထိ ထုတ်ပြစေရန် အဆင့်များကို စီပါ။
+Lines run top to bottom, so step 1 must come first. ⇒ စာကြောင်းများကို အပေါ်မှအောက်သို့ run သဖြင့် အဆင့် 1 သည် ပထမ ဖြစ်ရမည်။
+A Python script file ⇒ Python script ဖိုင်
+Runs the script from a terminal ⇒ Terminal မှ script ကို run သည်
+The interactive shell's prompt ⇒ Interactive shell ၏ prompt
+Top to bottom ⇒ အပေါ်မှ အောက်သို့
+The order Python runs lines ⇒ Python က စာကြောင်းများ run သည့် အစဉ်
+Complete the terminal command that runs greet.py. ⇒ greet.py ကို run သည့် terminal command ကို ဖြည့်ပါ။
+`python` followed by the file name runs the script. ⇒ `python` နောက်တွင် ဖိုင်အမည်ထည့်လျှင် script ကို run သည်။
+Line 2 opens a bracket and never closes it. One error like this stops the whole script from running. ⇒ စာကြောင်း 2 တွင် ကွင်းဖွင့်ပြီး မပိတ်ထားပါ။ ဤသို့ error တစ်ခုတည်းက script တစ်ခုလုံးကို run မရအောင် တားဆီးသည်။
+Write a script that prints three lines: `Ready`, `Set` and `Go!` ⇒ စာကြောင်းသုံးကြောင်း ထုတ်ပြသော script ရေးပါ - `Ready`၊ `Set` နှင့် `Go!`
+Use three `print()` lines, one for each word, in order. ⇒ စကားလုံးတစ်လုံးလျှင် `print()` တစ်ကြောင်းစီ အစဉ်လိုက် သုံးကြောင်း သုံးပါ။
+three lines ⇒ စာကြောင်း သုံးကြောင်း
+
+// ---- 4. Reading errors ----
+Read Python's error messages and use them to fix your code. ⇒ Python ၏ error စာများကို ဖတ်ပြီး code ပြင်ရာတွင် အသုံးပြုပါ။
+When something goes wrong Python prints a traceback. Read its **last line** first: it names the kind of error and describes it. The line just above tells you which line of your code caused it. ⇒ တစ်ခုခု မှားလျှင် Python က traceback ကို ထုတ်ပြသည်။ **နောက်ဆုံးစာကြောင်း** ကို အရင်ဖတ်ပါ - error အမျိုးအစားနှင့် ရှင်းလင်းချက် ပါသည်။ အပေါ်ကပ်လျက်စာကြောင်းက သင့် code ၏ ဘယ်စာကြောင်းကြောင့် ဖြစ်သည်ကို ပြောပြသည်။
+Three errors you will meet often: `SyntaxError` means Python couldn't read the code (a missing bracket, quote or colon). `NameError` means a name Python doesn't know, often a typo like `prnt`. `TypeError` means mixing types that don't go together, like `"Age: " + 5`. ⇒ မကြာခဏ တွေ့ရမည့် error သုံးမျိုး - `SyntaxError` သည် Python က code ကို မဖတ်နိုင်ခြင်း (ကွင်း၊ quote သို့မဟုတ် colon ကျန်နေခြင်း)။ `NameError` သည် Python မသိသော အမည် သုံးထားခြင်း၊ များသောအားဖြင့် `prnt` ကဲ့သို့ စာလုံးပေါင်းမှားခြင်း။ `TypeError` သည် `"Age: " + 5` ကဲ့သို့ မတွဲနိုင်သော type များကို ရောသုံးခြင်း ဖြစ်သည်။
+Lines before the error still run. Python stops at the line with the problem, so the output so far is a clue to where it broke. ⇒ Error မတိုင်မီ စာကြောင်းများသည် run ပြီးသားဖြစ်သည်။ Python သည် ပြဿနာရှိသော စာကြောင်းတွင် ရပ်သဖြင့် ထိုအချိန်ထိ ထွက်ထားသော output က ဘယ်မှာမှားသလဲ သဲလွန်စပေးသည်။
+Where should you look first in a traceback? ⇒ Traceback တွင် ဘယ်နေရာကို အရင်ကြည့်သင့်သလဲ။
+The last line ⇒ နောက်ဆုံးစာကြောင်း
+The first line ⇒ ပထမစာကြောင်း
+The middle ⇒ အလယ်
+Nowhere, just run it again ⇒ ဘာမှမကြည့်ဘဲ ထပ် run မည်
+The last line names the error and says what went wrong. ⇒ နောက်ဆုံးစာကြောင်းက error အမည်နှင့် ဘာမှားသွားသည်ကို ပြောပြသည်။
+Python can't read the code ⇒ Python က code ကို မဖတ်နိုင်
+A name Python doesn't know ⇒ Python မသိသော အမည်
+Mixing types, like text + number ⇒ စာသား + ဂဏန်း ကဲ့သို့ type များ ရောသုံးခြင်း
+Line number ⇒ စာကြောင်းနံပါတ်
+Where the problem was found ⇒ ပြဿနာ တွေ့ရသည့်နေရာ
+`prnt` isn't a name Python knows. The spelling is `print`. ⇒ `prnt` သည် Python သိသော အမည် မဟုတ်ပါ။ စာလုံးပေါင်းအမှန်မှာ `print` ဖြစ်သည်။
+What is printed before the error stops the program? ⇒ Error ကြောင့် ပရိုဂရမ် မရပ်မီ ဘာထုတ်ပြသလဲ။
+Line 1 runs, line 2 raises a TypeError, and Python stops there, so `C` never prints. ⇒ စာကြောင်း 1 ကို run ပြီး စာကြောင်း 2 တွင် TypeError ဖြစ်ကာ Python ရပ်သွားသဖြင့် `C` ကို မထုတ်တော့ပါ။
+Line 2 adds a number to text, which raises a TypeError. ⇒ စာကြောင်း 2 သည် ဂဏန်းနှင့် စာသားကို ပေါင်းသဖြင့် TypeError ဖြစ်သည်။
+Fill the gap so the code prints Age: 30 without an error. ⇒ Error မဖြစ်ဘဲ Age: 30 ကို ထုတ်ပြစေရန် ကွက်လပ်ဖြည့်ပါ။
+`str(30)` turns the number into the text `"30"`, and text can be joined to text. ⇒ `str(30)` သည် ဂဏန်းကို `"30"` ဟူသော စာသားအဖြစ် ပြောင်းပေးပြီး စာသားနှင့် စာသားကို ဆက်နိုင်သည်။
+Which line fixes `print("Score: " + 7)`? ⇒ `print("Score: " + 7)` ကို ဘယ်စာကြောင်းက ပြင်ပေးသလဲ။
+Putting quotes around 7 makes it text, so the two pieces of text can be joined. ⇒ 7 ကို quote ထဲ ထည့်လျှင် စာသားဖြစ်သွားသဖြင့် စာသားနှစ်ခုကို ဆက်နိုင်သည်။
+This code has **two** mistakes. Fix it so it prints `Python is fun` ⇒ ဤ code တွင် အမှား **နှစ်ခု** ပါသည်။ `Python is fun` ကို ထုတ်ပြစေရန် ပြင်ပါ။
+Check the spelling of the function name, then count the brackets. ⇒ Function အမည်၏ စာလုံးပေါင်းကို စစ်ပြီး ကွင်းများကို ရေတွက်ပါ။
+prints Python is fun ⇒ Python is fun ကို ထုတ်ပြသည်
+
+// ---- Challenge: Print a receipt ----
+Use print() to lay out a small receipt. ⇒ print() ဖြင့် ဘောက်ချာငယ်တစ်ခု ထုတ်ပါ။
+A café needs its receipt printer to show each item with its price, then the total. ⇒ ကော်ဖီဆိုင်တစ်ဆိုင်သည် ပစ္စည်းတစ်ခုစီကို ဈေးနှုန်းနှင့်တကွ ပြပြီး နောက်ဆုံးတွင် စုစုပေါင်းကို ပြသော ဘောက်ချာ လိုချင်သည်။
+Let Python add up the total for you: `print("Total", 3 + 2)` shows `Total 5`. ⇒ စုစုပေါင်းကို Python ကို တွက်ခိုင်းပါ - `print("Total", 3 + 2)` သည် `Total 5` ကို ပြသည်။
+Print this receipt exactly, with Python working out the total:\n\n```\nCoffee 3\nMuffin 2\nTotal 5\n``` ⇒ စုစုပေါင်းကို Python ကို တွက်ခိုင်းပြီး ဤဘောက်ချာကို အတိအကျ ထုတ်ပြပါ -\n\n```\nCoffee 3\nMuffin 2\nTotal 5\n```
+Three `print()` calls. For the last, write `print("Total", 3 + 2)` so Python does the sum. ⇒ `print()` သုံးခု သုံးပါ။ နောက်ဆုံးတစ်ခုတွင် Python က ပေါင်းပေးရန် `print("Total", 3 + 2)` ဟု ရေးပါ။
+line #1 ⇒ စာကြောင်း #1
+Python adds the total ⇒ စုစုပေါင်းကို Python က တွက်သည်
+exactly three lines ⇒ စာကြောင်း သုံးကြောင်း အတိအကျ
+run hello ⇒ run hello

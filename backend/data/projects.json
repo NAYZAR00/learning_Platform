@@ -1,0 +1,622 @@
+[
+ {
+  "id": "pj-automation",
+  "title": "Folder tidier",
+  "difficulty": "easy",
+  "xp": 40,
+  "kind": "project",
+  "category": "project",
+  "description": "Your downloads folder is full of photos, reports and songs, all mixed up. Write the program that puts each file into the right subfolder. The tests build real folders with real files, so a mistake would lose something: that's why the rule about names matters.",
+  "requirements": [
+   "`folder_for(name)` returns the subfolder for a file name, or `\"Other\"` when the ending is unknown or missing. Capitals don't matter.",
+   "`free_name(name, taken)` returns `name` if it isn't in `taken`. Otherwise it returns the first free one of `name (1)`, `name (2)`…, with the number before the ending: `a (1).txt`.",
+   "`tidy(folder)` moves every file directly inside `folder` into its subfolder, and leaves folders alone.",
+   "`tidy` returns a dictionary with the number of files moved into each subfolder."
+  ],
+  "examples": [
+   {
+    "input": "folder_for(\"trip.JPG\")",
+    "output": "'Pictures'",
+    "explain": "Capitals in the ending don't matter."
+   },
+   {
+    "input": "free_name(\"a.txt\", {\"a.txt\", \"a (1).txt\"})",
+    "output": "'a (2).txt'",
+    "explain": "The first two names are taken."
+   }
+  ],
+  "constraints": [
+   "Only the standard library."
+  ],
+  "starter": "from pathlib import Path\n\nFOLDERS = {\n    \".jpg\": \"Pictures\", \".png\": \"Pictures\",\n    \".pdf\": \"Documents\", \".txt\": \"Documents\",\n    \".mp3\": \"Music\",\n}\n\ndef folder_for(name):\n    pass\n\ndef free_name(name, taken):\n    pass\n\ndef tidy(folder):\n    pass\n",
+  "hints": [
+   "`Path(\"a.txt\")` has a `.stem` (`a`) and a `.suffix` (`.txt`).",
+   "In `free_name`, count up in a `while new in taken:` loop.",
+   "In `tidy`, make a list of the files first. Then `target.mkdir(exist_ok=True)` and `file.rename(target / name)`."
+  ],
+  "setup": "",
+  "sampleTests": [
+   {
+    "name": "picture",
+    "call": "folder_for(\"trip.JPG\")",
+    "expected": "'Pictures'",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "unknown ending",
+    "call": "folder_for(\"data.xyz\")",
+    "expected": "'Other'",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "free already",
+    "call": "free_name(\"a.txt\", {\"b.txt\"})",
+    "expected": "'a.txt'",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "two are taken",
+    "call": "free_name(\"a.txt\", {\"a.txt\", \"a (1).txt\"})",
+    "expected": "'a (2).txt'",
+    "raises": null,
+    "maxMs": null
+   }
+  ],
+  "hiddenCount": 6,
+  "timeLimit": 5,
+  "project": {
+   "text": "A script that sorts a messy downloads folder by file type, and never overwrites a file.",
+   "area": "Python Automation",
+   "hours": 2,
+   "needs": [
+    "u5",
+    "u6"
+   ],
+   "objectives": [
+    "Turn a boring job into a script.",
+    "Work with real files through `pathlib`.",
+    "Handle the awkward cases before they lose someone's data."
+   ],
+   "features": [
+    "Sorts files by their ending.",
+    "Keeps both files when two have the same name.",
+    "Reports what it did."
+   ],
+   "steps": [
+    "Write `folder_for(name)`: look up the ending in `FOLDERS`, whatever its capitals.",
+    "Write `free_name(name, taken)`: add ` (1)`, ` (2)` and so on before the ending until the name is free.",
+    "Write `tidy(folder)`: go through the files, make the subfolder when it's missing, and move each file.",
+    "Count the moved files per subfolder and return the counts."
+   ],
+   "expected": "tidy(\"Downloads\")\n{\"Pictures\": 2, \"Documents\": 1, \"Other\": 1}",
+   "testing": [
+    "Try a file without an ending.",
+    "Try `photo.JPG` and `photo.jpg`.",
+    "Run it twice: the second run should move nothing."
+   ],
+   "assessment": [
+    "All sample and hidden tests pass.",
+    "No file is ever overwritten."
+   ]
+  },
+  "solution": "from pathlib import Path\n\nFOLDERS = {\n    \".jpg\": \"Pictures\", \".png\": \"Pictures\",\n    \".pdf\": \"Documents\", \".txt\": \"Documents\",\n    \".mp3\": \"Music\",\n}\n\ndef folder_for(name):\n    return FOLDERS.get(Path(name).suffix.lower(), \"Other\")\n\ndef free_name(name, taken):\n    path, new, n = Path(name), name, 0\n    while new in taken:\n        n += 1\n        new = f\"{path.stem} ({n}){path.suffix}\"\n    return new\n\ndef tidy(folder):\n    moved = {}\n    files = sorted(p for p in Path(folder).iterdir() if p.is_file())\n    for file in files:\n        kind = folder_for(file.name)\n        target = Path(folder) / kind\n        target.mkdir(exist_ok=True)\n        name = free_name(file.name, {p.name for p in target.iterdir()})\n        file.rename(target / name)\n        moved[kind] = moved.get(kind, 0) + 1\n    return moved\n",
+  "testsCode": "\nimport tempfile as _tf\nfrom pathlib import Path as _P\ndef _make(names, subs=()):\n    d = _P(_tf.mkdtemp())\n    for s in subs:\n        f = d / s\n        f.parent.mkdir(exist_ok=True)\n        f.write_text(\"old\")\n    for n in names:\n        (d / n).write_text(\"new \" + n)\n    return d\ndef _tree(d):\n    return sorted(str(p.relative_to(d)) for p in d.rglob(\"*\") if p.is_file())\ndef _tidied(names, subs=()):\n    d = _make(names, subs)\n    counts = tidy(d)\n    return counts, _tree(d)\ndef _twice(names):\n    d = _make(names)\n    tidy(d)\n    return tidy(d), len(_tree(d))\ndef _keeps_old():\n    d = _make([\"a.txt\"], [\"Documents/a.txt\"])\n    tidy(d)\n    return sorted(p.read_text() for p in (d / \"Documents\").iterdir())\n\ncheck('picture', lambda: folder_for(\"trip.JPG\"), 'Pictures', hidden=False, max_ms=None)\ncheck('unknown ending', lambda: folder_for(\"data.xyz\"), 'Other', hidden=False, max_ms=None)\ncheck('free already', lambda: free_name(\"a.txt\", {\"b.txt\"}), 'a.txt', hidden=False, max_ms=None)\ncheck('two are taken', lambda: free_name(\"a.txt\", {\"a.txt\", \"a (1).txt\"}), 'a (2).txt', hidden=False, max_ms=None)\ncheck('no ending', lambda: folder_for(\"README\"), 'Other', hidden=True, max_ms=None)\ncheck('name without an ending', lambda: free_name(\"notes\", {\"notes\"}), 'notes (1)', hidden=True, max_ms=None)\ncheck('sorts a real folder', lambda: _tidied([\"a.jpg\", \"b.PNG\", \"c.pdf\", \"d\"]), ({'Pictures': 2, 'Documents': 1, 'Other': 1}, ['Documents/c.pdf', 'Other/d', 'Pictures/a.jpg', 'Pictures/b.PNG']), hidden=True, max_ms=None)\ncheck('keeps both files', lambda: _keeps_old(), ['new a.txt', 'old'], hidden=True, max_ms=None)\ncheck('a second run moves nothing', lambda: _twice([\"a.jpg\", \"b.txt\"]), ({}, 2), hidden=True, max_ms=None)\ncheck('empty folder', lambda: _tidied([]), ({}, []), hidden=True, max_ms=None)\n"
+ },
+ {
+  "id": "pj-sales",
+  "title": "Shop sales report",
+  "difficulty": "medium",
+  "xp": 60,
+  "kind": "project",
+  "category": "project",
+  "description": "A shop owner sends you the export of the till. Product names are typed in five different ways, some rows appear twice and some prices are missing. They want to know what sells, which month was best, and how much each customer brings in.",
+  "requirements": [
+   "`clean(df)` returns a new table: rows without a `price` removed, `product` in small letters without spaces around it, then double rows removed, and a new column `income` = `price * units`.",
+   "`top_products(df, n)` returns the n products with the highest total income, as a list of `(product, income)` with income rounded to 2 decimal places. Products with the same income are in alphabetical order.",
+   "`monthly(df)` returns a dictionary such as `{\"2026-01\": 12.5}`, in order of month.",
+   "`best_month(df)` returns the month with the highest income, or `None` when no row is left after cleaning.",
+   "The three questions take the messy table and clean it themselves."
+  ],
+  "examples": [
+   {
+    "input": "best_month(df)",
+    "output": "'2026-02'",
+    "explain": "`df` is the small table in the setup below."
+   }
+  ],
+  "constraints": [
+   "Use pandas. Don't change the table you receive."
+  ],
+  "starter": "import pandas as pd\n\ndef clean(df):\n    pass\n\ndef top_products(df, n):\n    pass\n\ndef monthly(df):\n    pass\n\ndef best_month(df):\n    pass\n",
+  "hints": [
+   "`df.dropna(subset=[\"price\"]).copy()` gives you a table of your own to work on.",
+   "Tidy the names **before** `drop_duplicates()`, or \" Tea\" and \"tea\" count as different rows.",
+   "Sort with `key=lambda p: (-p[1], p[0])`: highest income first, then the name."
+  ],
+  "setup": "import pandas as pd\ndf = pd.DataFrame({\n    \"date\": [\"2026-01-05\", \"2026-01-05\", \"2026-02-10\", \"2026-02-11\", \"2026-02-12\"],\n    \"product\": [\"Tea\", \" tea \", \"TEA\", \"cake\", \"Pen\"],\n    \"price\": [2.5, 2.5, 3.0, 4.5, None],\n    \"units\": [2, 2, 12, 4, 1],\n})\n",
+  "sampleTests": [
+   {
+    "name": "rows left after cleaning",
+    "call": "len(clean(df))",
+    "expected": "3",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "income column",
+    "call": "clean(df)[\"income\"].tolist()",
+    "expected": "[5.0, 36.0, 18.0]",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "top two",
+    "call": "top_products(df, 2)",
+    "expected": "[('tea', 41.0), ('cake', 18.0)]",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "per month",
+    "call": "monthly(df)",
+    "expected": "{'2026-01': 5.0, '2026-02': 54.0}",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "best month",
+    "call": "best_month(df)",
+    "expected": "'2026-02'",
+    "raises": null,
+    "maxMs": null
+   }
+  ],
+  "hiddenCount": 5,
+  "timeLimit": 5,
+  "project": {
+   "text": "Clean a messy export from a shop, and answer the owner's questions with pandas.",
+   "area": "Data Analysis",
+   "hours": 3,
+   "needs": [
+    "u10",
+    "u16"
+   ],
+   "objectives": [
+    "Turn a messy table into one you can trust.",
+    "Answer business questions with `groupby`.",
+    "Return results that another program can use."
+   ],
+   "features": [
+    "A cleaning step used by every question.",
+    "Best products and income per month.",
+    "One table that is ready to share."
+   ],
+   "steps": [
+    "Write `clean(df)` and look at the result before you go on.",
+    "Write `top_products(df, n)` on top of `clean`.",
+    "Write `monthly(df)`: the month is the first 7 characters of the date.",
+    "Write `best_month(df)` using `monthly`."
+   ],
+   "expected": "top_products(df, 2)\n[('tea', 41.0), ('cake', 18.0)]\nbest_month(df)\n'2026-02'",
+   "testing": [
+    "Compare the number of rows before and after cleaning.",
+    "Check one product by hand."
+   ],
+   "assessment": [
+    "All sample and hidden tests pass.",
+    "The table you were given is never changed."
+   ]
+  },
+  "solution": "import pandas as pd\n\ndef clean(df):\n    out = df.dropna(subset=[\"price\"]).copy()\n    out[\"product\"] = out[\"product\"].str.strip().str.lower()\n    out = out.drop_duplicates()\n    out[\"income\"] = out[\"price\"] * out[\"units\"]\n    return out\n\ndef top_products(df, n):\n    totals = clean(df).groupby(\"product\")[\"income\"].sum()\n    pairs = sorted(totals.items(), key=lambda p: (-p[1], p[0]))\n    return [(name, round(float(income), 2)) for name, income in pairs[:n]]\n\ndef monthly(df):\n    rows = clean(df)\n    totals = rows.groupby(rows[\"date\"].str[:7])[\"income\"].sum()\n    return {month: round(float(income), 2) for month, income in totals.items()}\n\ndef best_month(df):\n    months = monthly(df)\n    return max(months, key=months.get) if months else None\n",
+  "testsCode": "import pandas as pd\ndf = pd.DataFrame({\n    \"date\": [\"2026-01-05\", \"2026-01-05\", \"2026-02-10\", \"2026-02-11\", \"2026-02-12\"],\n    \"product\": [\"Tea\", \" tea \", \"TEA\", \"cake\", \"Pen\"],\n    \"price\": [2.5, 2.5, 3.0, 4.5, None],\n    \"units\": [2, 2, 12, 4, 1],\n})\n\n_empty = pd.DataFrame({\"date\": [\"2026-01-01\"], \"product\": [\"x\"], \"price\": [None], \"units\": [1]})\n_tie = pd.DataFrame({\"date\": [\"2025-12-31\", \"2026-01-01\", \"2026-01-02\"], \"product\": [\"b\", \"a\", \"c\"], \"price\": [1.0, 2.0, 0.25], \"units\": [2, 1, 3]})\ndef _unchanged():\n    before = df.copy()\n    clean(df); top_products(df, 1); monthly(df)\n    return bool(df.equals(before)), len(clean(df))\n\ncheck('rows left after cleaning', lambda: len(clean(df)), 3, hidden=False, max_ms=None)\ncheck('income column', lambda: clean(df)[\"income\"].tolist(), [5.0, 36.0, 18.0], hidden=False, max_ms=None)\ncheck('top two', lambda: top_products(df, 2), [('tea', 41.0), ('cake', 18.0)], hidden=False, max_ms=None)\ncheck('per month', lambda: monthly(df), {'2026-01': 5.0, '2026-02': 54.0}, hidden=False, max_ms=None)\ncheck('best month', lambda: best_month(df), '2026-02', hidden=False, max_ms=None)\ncheck('equal income is alphabetical', lambda: top_products(_tie, 3), [('a', 2.0), ('b', 2.0), ('c', 0.75)], hidden=True, max_ms=None)\ncheck('n larger than the list', lambda: len(top_products(df, 99)), 2, hidden=True, max_ms=None)\ncheck('your table is unchanged', lambda: _unchanged(), (True, 3), hidden=True, max_ms=None)\ncheck('nothing left', lambda: (best_month(_empty), monthly(_empty), top_products(_empty, 3)), (None, {}, []), hidden=True, max_ms=None)\ncheck('order of months', lambda: list(monthly(_tie)), ['2025-12', '2026-01'], hidden=True, max_ms=None)\n"
+ },
+ {
+  "id": "pj-prices",
+  "title": "House price predictor",
+  "difficulty": "medium",
+  "xp": 60,
+  "kind": "project",
+  "category": "project",
+  "description": "An estate agent wants a first price for new flats. Build the whole path in NumPy: split the data, scale it, train a linear model with gradient descent, and measure it on flats it has never seen. A model is only worth something if it beats the simplest guess, so you'll compare it with that.",
+  "requirements": [
+   "`split(X, y, share, seed)` returns `X_train, X_test, y_train, y_test`. The test part has `int(len(X) * share)` rows, no row is lost and none is in both parts.",
+   "`train(X, y)` returns a dictionary with at least `w`, `b`, `mean` and `std`. Scaling uses the mean and standard deviation of the columns of `X`.",
+   "`predict(model, X)` returns one price per row.",
+   "`report(X, y)` splits with a share of 0.25 and seed 0, and returns the mean absolute errors on the test part as `model` and `baseline` (rounded to 1 decimal place) and `better` (True or False)."
+  ],
+  "examples": [
+   {
+    "input": "predict(train(X, y), X[:1])",
+    "output": "array([…])",
+    "explain": "One row in, one price out."
+   }
+  ],
+  "constraints": [
+   "NumPy only: no scikit-learn.",
+   "`X` is an array of shape (rows, columns). No column has the same value everywhere."
+  ],
+  "starter": "import numpy as np\n\ndef split(X, y, share=0.25, seed=0):\n    pass\n\ndef train(X, y):\n    pass\n\ndef predict(model, X):\n    pass\n\ndef report(X, y):\n    pass\n",
+  "hints": [
+   "Scale first: `Z = (X - X.mean(axis=0)) / X.std(axis=0)`. Without it, gradient descent on sizes of 100 or more runs away.",
+   "The slope for the weights is `2 * Z.T @ error / len(y)`, and for the intercept `2 * error.mean()`. A rate of 0.1 and 2,000 steps are plenty.",
+   "`predict` has to use the mean and std saved in the model, never those of the new data."
+  ],
+  "setup": "import numpy as np\n_g = np.random.default_rng(3)\nX = np.column_stack([_g.uniform(30, 150, 200), _g.integers(1, 6, 200)])   # size, rooms\ny = 3 * X[:, 0] + 12 * X[:, 1] + 40 + _g.normal(0, 5, 200)                 # price in thousands\n",
+  "sampleTests": [
+   {
+    "name": "sizes of the split",
+    "call": "[len(p) for p in split(X, y, 0.25, 0)]",
+    "expected": "[150, 50, 150, 50]",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "straight line",
+    "call": "predict(train(_L, _t), np.array([[10.0]])).round(2).tolist()",
+    "expected": "[40.0]",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "beats the baseline",
+    "call": "report(X, y)[\"better\"]",
+    "expected": "True",
+    "raises": null,
+    "maxMs": null
+   }
+  ],
+  "hiddenCount": 5,
+  "timeLimit": 5,
+  "project": {
+   "text": "Train a regression model from scratch and prove that it beats a simple guess.",
+   "area": "Machine Learning",
+   "hours": 4,
+   "needs": [
+    "u11",
+    "u17"
+   ],
+   "objectives": [
+    "Build a training pipeline without a ready-made model.",
+    "Keep test data out of training.",
+    "Compare a model with a baseline."
+   ],
+   "features": [
+    "The same split every time, thanks to a seed.",
+    "Scaling learned from the training data only.",
+    "An honest report."
+   ],
+   "steps": [
+    "Write `split`: shuffle the row numbers with `np.random.default_rng(seed).permutation(len(X))`, and use the first part for testing.",
+    "Write `train`: scale the columns, then run gradient descent on the weights and the intercept.",
+    "Write `predict` with the scaling that `train` saved.",
+    "Write `report`: compare the error of your model with always guessing the mean price of the training data."
+   ],
+   "expected": "report(X, y)\n{\"model\": 4.1, \"baseline\": 52.8, \"better\": True}",
+   "testing": [
+    "Try data where the price is exactly `3 * size + 10`: the error should be close to 0.",
+    "Change the seed and see how much the result moves."
+   ],
+   "assessment": [
+    "All sample and hidden tests pass.",
+    "The model's error is far below the baseline's."
+   ]
+  },
+  "solution": "import numpy as np\n\ndef split(X, y, share=0.25, seed=0):\n    order = np.random.default_rng(seed).permutation(len(X))\n    n = int(len(X) * share)\n    test, rest = order[:n], order[n:]\n    return X[rest], X[test], y[rest], y[test]\n\ndef train(X, y):\n    mean, std = X.mean(axis=0), X.std(axis=0)\n    Z = (X - mean) / std\n    w, b = np.zeros(X.shape[1]), 0.0\n    for _ in range(2000):\n        error = Z @ w + b - y\n        w = w - 0.1 * 2 * (Z.T @ error) / len(y)\n        b = b - 0.1 * 2 * error.mean()\n    return {\"w\": w, \"b\": b, \"mean\": mean, \"std\": std}\n\ndef predict(model, X):\n    return (X - model[\"mean\"]) / model[\"std\"] @ model[\"w\"] + model[\"b\"]\n\ndef report(X, y):\n    X_train, X_test, y_train, y_test = split(X, y, 0.25, 0)\n    model = train(X_train, y_train)\n    mine = np.abs(predict(model, X_test) - y_test).mean()\n    simple = np.abs(y_train.mean() - y_test).mean()\n    return {\"model\": round(float(mine), 1), \"baseline\": round(float(simple), 1), \"better\": bool(mine < simple)}\n",
+  "testsCode": "import numpy as np\n_g = np.random.default_rng(3)\nX = np.column_stack([_g.uniform(30, 150, 200), _g.integers(1, 6, 200)])   # size, rooms\ny = 3 * X[:, 0] + 12 * X[:, 1] + 40 + _g.normal(0, 5, 200)                 # price in thousands\n\ndef _split_ok():\n    a, b, c, d = split(X, y, 0.25, 1)\n    back = sorted(np.concatenate([a[:, 0], b[:, 0]]).tolist()) == sorted(X[:, 0].tolist())\n    pairs = all(y[np.where(X[:, 0] == r[0])[0][0]] == v for r, v in zip(b, d))\n    return len(a), len(b), back, bool(pairs)\n_L = np.array([[1.0], [2.0], [3.0], [4.0]])\n_t = np.array([13.0, 16.0, 19.0, 22.0])\ndef _uses_saved():\n    m = train(X, y)\n    both = predict(m, X[:5])\n    return bool(np.allclose(both[0], predict(m, X[:1])[0]))\n\ncheck('sizes of the split', lambda: [len(p) for p in split(X, y, 0.25, 0)], [150, 50, 150, 50], hidden=False, max_ms=None)\ncheck('straight line', lambda: predict(train(_L, _t), np.array([[10.0]])).round(2).tolist(), [40.0], hidden=False, max_ms=None)\ncheck('beats the baseline', lambda: report(X, y)[\"better\"], True, hidden=False, max_ms=None)\ncheck('nothing lost in the split', lambda: _split_ok(), (150, 50, True, True), hidden=True, max_ms=None)\ncheck('error under 6', lambda: report(X, y)[\"model\"] < 6, True, hidden=True, max_ms=None)\ncheck('honest baseline', lambda: 80 < report(X, y)[\"baseline\"] < 110, True, hidden=True, max_ms=None)\ncheck('same seed, same split', lambda: bool((split(X, y, 0.25, 5)[1] == split(X, y, 0.25, 5)[1]).all()), True, hidden=True, max_ms=None)\ncheck('uses the saved scaling', lambda: _uses_saved(), True, hidden=True, max_ms=None)\n"
+ },
+ {
+  "id": "pj-chatbot",
+  "title": "Help desk chatbot",
+  "difficulty": "medium",
+  "xp": 60,
+  "kind": "project",
+  "category": "project",
+  "description": "A small company gets the same questions every day. Build the bot that answers them from a list of prepared answers. It works without any AI service, yet it has the parts of a real assistant: understanding, memory, search, and a safe way out when nothing fits. Swap the search for a language model later and the rest stays.",
+  "requirements": [
+   "`ChatBot(faq)` takes a dictionary of questions and answers.",
+   "`reply(\"My name is ana\")` returns `\"Nice to meet you, Ana!\"` and remembers the name with a capital first letter. Capitals in the message don't matter.",
+   "For other messages, score each question of the FAQ: shared words divided by the number of words in the FAQ question. Use the answer with the best score, if it's at least 0.5. The first one wins a tie.",
+   "When the name is known, the answer starts with it: `\"Ana, \"` and then the answer with a small first letter.",
+   "When nothing fits, return `\"I'm not sure. Can you say it differently?\"`. After two misses in a row, return `\"Let me connect you to a person.\"` from then on, until an answer is found.",
+   "`history` is a list of `(message, answer)` pairs."
+  ],
+  "examples": [
+   {
+    "input": "bot.reply(\"Tell me a joke\")",
+    "output": "\"I'm not sure. Can you say it differently?\"",
+    "explain": "No question in the FAQ shares half of its words."
+   }
+  ],
+  "constraints": [
+   "Only the standard library."
+  ],
+  "starter": "import re\n\nSTOP = {\"a\", \"the\", \"i\", \"my\", \"do\", \"is\", \"to\", \"how\", \"what\", \"can\", \"you\", \"me\", \"your\", \"are\"}\n\ndef words(text):\n    pass\n\nclass ChatBot:\n    def __init__(self, faq):\n        pass\n\n    def find(self, question):\n        pass\n\n    def reply(self, text):\n        pass\n",
+  "hints": [
+   "`re.search(r\"my name is (\\w+)\", text, re.I)` finds the name whatever the capitals; the name is in group 1.",
+   "Keep `best` and `top` while you go through the FAQ, and replace them only when a score is higher.",
+   "Count misses in `self.misses`. Set it back to 0 when an answer is found. The third miss in a row is the first one that connects to a person."
+  ],
+  "setup": "faq = {\n    \"How do I reset my password?\": \"Open Settings and choose Reset password.\",\n    \"What are your opening hours?\": \"We are open from 9 to 17.\",\n    \"How long does shipping take?\": \"Shipping takes three days.\",\n}\n",
+  "sampleTests": [
+   {
+    "name": "finds an answer",
+    "call": "ChatBot(faq).reply(\"reset the password please\")",
+    "expected": "'Open Settings and choose Reset password.'",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "learns the name",
+    "call": "ChatBot(faq).reply(\"MY NAME IS ana\")",
+    "expected": "'Nice to meet you, Ana!'",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "words",
+    "call": "sorted(words(\"How do I reset the Password?\"))",
+    "expected": "['password', 'reset']",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "doesn't know",
+    "call": "ChatBot(faq).reply(\"Tell me a joke\")",
+    "expected": "\"I'm not sure. Can you say it differently?\"",
+    "raises": null,
+    "maxMs": null
+   }
+  ],
+  "hiddenCount": 6,
+  "timeLimit": 5,
+  "project": {
+   "text": "A chatbot that answers from your own documents, remembers names, and admits when it doesn't know.",
+   "area": "AI Chatbot",
+   "hours": 4,
+   "needs": [
+    "u7",
+    "u13"
+   ],
+   "objectives": [
+    "Design a class with a memory.",
+    "Find the best answer by comparing words.",
+    "Fail politely instead of guessing."
+   ],
+   "features": [
+    "Remembers the user's name.",
+    "Finds an answer even when the question is worded differently.",
+    "Hands over to a person after two misses in a row."
+   ],
+   "steps": [
+    "Write `words(text)`: small letters, no punctuation, without the words in `STOP`.",
+    "Write `find(question)`: the entry that shares the largest share of its words with the question.",
+    "Write `reply(text)`: first check for a name, then search, then fall back.",
+    "Keep the conversation in `history`."
+   ],
+   "expected": "bot.reply(\"My name is Ana\")\n\"Nice to meet you, Ana!\"\nbot.reply(\"how can I reset a password?\")\n\"Ana, open Settings and choose Reset password.\"",
+   "testing": [
+    "Ask the same thing in three ways.",
+    "Ask something that has nothing to do with the company."
+   ],
+   "assessment": [
+    "All sample and hidden tests pass.",
+    "Two bots never share a memory."
+   ]
+  },
+  "solution": "import re\n\nSTOP = {\"a\", \"the\", \"i\", \"my\", \"do\", \"is\", \"to\", \"how\", \"what\", \"can\", \"you\", \"me\", \"your\", \"are\"}\n\ndef words(text):\n    return set(re.findall(r\"[a-z0-9]+\", text.lower())) - STOP\n\nclass ChatBot:\n    def __init__(self, faq):\n        self.faq = faq\n        self.name = None\n        self.misses = 0\n        self.history = []\n\n    def find(self, question):\n        asked = words(question)\n        best, top = None, 0\n        for q, answer in self.faq.items():\n            need = words(q)\n            score = len(asked & need) / len(need) if need else 0\n            if score >= 0.5 and score > top:\n                best, top = answer, score\n        return best\n\n    def reply(self, text):\n        answer = self._answer(text)\n        self.history.append((text, answer))\n        return answer\n\n    def _answer(self, text):\n        met = re.search(r\"my name is (\\w+)\", text, re.I)\n        if met:\n            self.name = met[1].capitalize()\n            return f\"Nice to meet you, {self.name}!\"\n        found = self.find(text)\n        if found is None:\n            self.misses += 1\n            if self.misses > 2:\n                return \"Let me connect you to a person.\"\n            return \"I'm not sure. Can you say it differently?\"\n        self.misses = 0\n        if self.name:\n            return f\"{self.name}, {found[0].lower()}{found[1:]}\"\n        return found\n",
+  "testsCode": "faq = {\n    \"How do I reset my password?\": \"Open Settings and choose Reset password.\",\n    \"What are your opening hours?\": \"We are open from 9 to 17.\",\n    \"How long does shipping take?\": \"Shipping takes three days.\",\n}\n\ndef _talk(*lines):\n    bot = ChatBot(faq)\n    return [bot.reply(l) for l in lines]\ndef _apart():\n    a, b = ChatBot(faq), ChatBot(faq)\n    a.reply(\"my name is Bo\"); b.reply(\"opening hours\")\n    return a.name, b.name, len(a.history), b.history\n\ncheck('finds an answer', lambda: ChatBot(faq).reply(\"reset the password please\"), 'Open Settings and choose Reset password.', hidden=False, max_ms=None)\ncheck('learns the name', lambda: ChatBot(faq).reply(\"MY NAME IS ana\"), 'Nice to meet you, Ana!', hidden=False, max_ms=None)\ncheck('words', lambda: sorted(words(\"How do I reset the Password?\")), ['password', 'reset'], hidden=False, max_ms=None)\ncheck(\"doesn't know\", lambda: ChatBot(faq).reply(\"Tell me a joke\"), \"I'm not sure. Can you say it differently?\", hidden=False, max_ms=None)\ncheck('uses the name', lambda: _talk(\"my name is bo\", \"shipping take long?\")[1], 'Bo, shipping takes three days.', hidden=True, max_ms=None)\ncheck('hands over', lambda: _talk(\"x\", \"y\", \"z\", \"w\")[1:], [\"I'm not sure. Can you say it differently?\", \"Let me connect you to a person.\", \"Let me connect you to a person.\"], hidden=True, max_ms=None)\ncheck('an answer starts the count again', lambda: _talk(\"x\", \"y\", \"opening hours\", \"z\")[3], \"I'm not sure. Can you say it differently?\", hidden=True, max_ms=None)\ncheck('half of the words is enough', lambda: ChatBot(faq).reply(\"hours?\"), 'We are open from 9 to 17.', hidden=True, max_ms=None)\ncheck('memories are apart', lambda: _apart(), ('Bo', None, 1, [('opening hours', 'We are open from 9 to 17.')]), hidden=True, max_ms=None)\ncheck('empty message', lambda: _talk(\"\"), [\"I'm not sure. Can you say it differently?\"], hidden=True, max_ms=None)\n"
+ },
+ {
+  "id": "pj-digits",
+  "title": "Handwritten digit reader",
+  "difficulty": "hard",
+  "xp": 100,
+  "kind": "project",
+  "category": "project",
+  "description": "1,797 small pictures of handwritten digits, 8 × 8 pixels each, come with the sandbox. Write a classifier in plain NumPy: one layer with a weight for every pixel and digit, softmax, and gradient descent. The tests train it on part of the pictures and check it on the rest.",
+  "requirements": [
+   "`softmax(scores)` works on each row, and very large scores don't give `nan`.",
+   "`one_hot(y, classes)` returns an array of shape (rows, classes).",
+   "`train(X, y)` returns a model. Pixels are numbers from 0 to 16 and `y` holds the digits 0 to 9.",
+   "`predict(model, X)` returns the most likely digit of each row.",
+   "`confusion(real, guess)` returns a 10 × 10 table of counts: rows are the real digits, columns the guesses.",
+   "Training on 1,300 pictures must reach at least 90% on the others, within the time limit."
+  ],
+  "examples": [
+   {
+    "input": "one_hot(np.array([1, 0]), 3)",
+    "output": "array([[0., 1., 0.], [1., 0., 0.]])",
+    "explain": "One row per answer."
+   }
+  ],
+  "constraints": [
+   "NumPy only: no scikit-learn models.",
+   "10 seconds for everything together."
+  ],
+  "starter": "import numpy as np\n\ndef softmax(scores):\n    pass\n\ndef one_hot(y, classes):\n    pass\n\ndef train(X, y):\n    pass\n\ndef predict(model, X):\n    pass\n\ndef confusion(real, guess):\n    pass\n",
+  "hints": [
+   "`np.eye(classes)[y]` picks one row of the identity matrix for each answer.",
+   "Divide the pixels by 16, in `train` and in `predict`. Then a rate of 0.5 and 400 steps are enough.",
+   "Inside the loop: `error = softmax(X @ W + b) - one_hot(y, 10)`, then `W -= rate * X.T @ error / len(X)`."
+  ],
+  "setup": "import numpy as np\nfrom sklearn.datasets import load_digits\n_d = load_digits()\nX_train, y_train, X_new, y_new = _d.data[:1300], _d.target[:1300], _d.data[1300:], _d.target[1300:]\n",
+  "sampleTests": [
+   {
+    "name": "softmax adds up to 1",
+    "call": "softmax(np.array([[1., 2.], [0., 0.]])).sum(axis=1).round(6).tolist()",
+    "expected": "[1.0, 1.0]",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "one row per answer",
+    "call": "one_hot(np.array([1, 0]), 3).tolist()",
+    "expected": "[[0.0, 1.0, 0.0], [1.0, 0.0, 0.0]]",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "knows its training pictures",
+    "call": "bool((predict(train(X_train, y_train), X_train) == y_train).mean() > 0.9)",
+    "expected": "True",
+    "raises": null,
+    "maxMs": null
+   }
+  ],
+  "hiddenCount": 4,
+  "timeLimit": 10,
+  "project": {
+   "text": "Train a network in NumPy that reads handwritten digits it has never seen, with over 90% right.",
+   "area": "Image Classification",
+   "hours": 5,
+   "needs": [
+    "u12",
+    "u18"
+   ],
+   "objectives": [
+    "Train a classifier for ten classes.",
+    "Write softmax and its slope yourself.",
+    "Find out which digits get mixed up."
+   ],
+   "features": [
+    "Learns from pictures in a few seconds.",
+    "Gives a probability for each digit.",
+    "Shows its mistakes in a confusion matrix."
+   ],
+   "steps": [
+    "Write `softmax`: subtract the largest score of each row before `np.exp`.",
+    "Write `one_hot`: a row of zeros with a single 1 at the right digit.",
+    "Write `train`: the slope of the weights is `X.T @ (probabilities - one_hot) / rows`.",
+    "Write `predict` and `confusion`."
+   ],
+   "expected": "accuracy on new pictures: 0.95",
+   "testing": [
+    "Check that each row of `softmax` adds up to 1.",
+    "Look at the confusion matrix: which digits look alike?"
+   ],
+   "assessment": [
+    "All sample and hidden tests pass.",
+    "At least 90% of the new pictures are read correctly."
+   ]
+  },
+  "solution": "import numpy as np\n\ndef softmax(scores):\n    e = np.exp(scores - scores.max(axis=1, keepdims=True))\n    return e / e.sum(axis=1, keepdims=True)\n\ndef one_hot(y, classes):\n    return np.eye(classes)[y]\n\ndef train(X, y):\n    X = X / 16\n    W, b = np.zeros((X.shape[1], 10)), np.zeros(10)\n    T = one_hot(y, 10)\n    for _ in range(400):\n        error = softmax(X @ W + b) - T\n        W -= 0.5 * X.T @ error / len(X)\n        b -= 0.5 * error.mean(axis=0)\n    return W, b\n\ndef predict(model, X):\n    W, b = model\n    return (X / 16 @ W + b).argmax(axis=1)\n\ndef confusion(real, guess):\n    table = np.zeros((10, 10), dtype=int)\n    np.add.at(table, (real, guess), 1)\n    return table\n",
+  "testsCode": "import numpy as np\nfrom sklearn.datasets import load_digits\n_d = load_digits()\nX_train, y_train, X_new, y_new = _d.data[:1300], _d.target[:1300], _d.data[1300:], _d.target[1300:]\n\n_m = []\ndef _model():\n    if not _m:\n        _m.append(train(X_train.copy(), y_train.copy()))\n    return _m[0]\n\ncheck('softmax adds up to 1', lambda: softmax(np.array([[1., 2.], [0., 0.]])).sum(axis=1).round(6).tolist(), [1.0, 1.0], hidden=False, max_ms=None)\ncheck('one row per answer', lambda: one_hot(np.array([1, 0]), 3).tolist(), [[0.0, 1.0, 0.0], [1.0, 0.0, 0.0]], hidden=False, max_ms=None)\ncheck('knows its training pictures', lambda: bool((predict(train(X_train, y_train), X_train) == y_train).mean() > 0.9), True, hidden=False, max_ms=None)\ncheck('huge scores', lambda: softmax(np.array([[1000., 0.]])).round(3).tolist(), [[1.0, 0.0]], hidden=True, max_ms=None)\ncheck('90% of new pictures', lambda: bool((predict(_model(), X_new) == y_new).mean() >= 0.9), True, hidden=True, max_ms=None)\ncheck('whole numbers from 0 to 9', lambda: sorted(set(np.asarray(predict(_model(), X_new)).tolist())) == list(range(10)), True, hidden=True, max_ms=None)\ncheck('confusion matrix', lambda: (lambda c: (np.asarray(c).shape, int(np.asarray(c)[3][5]), int(np.asarray(c).sum())))(confusion(np.array([3, 3, 3, 1]), np.array([5, 5, 3, 1]))), ((10, 10), 2, 4), hidden=True, max_ms=None)\n"
+ },
+ {
+  "id": "pj-capstone",
+  "title": "Support ticket assistant",
+  "difficulty": "hard",
+  "xp": 100,
+  "kind": "project",
+  "category": "project",
+  "description": "Build the engine behind a support team. Tickets arrive as JSON. Your program cleans them, stores them in a database, learns from old tickets which team each one belongs to, sends new ones the right way, and reports how well it does. It needs files of data, SQL, statistics, machine learning and good design, just like the real thing.",
+  "requirements": [
+   "`tokens(text)` returns the list of words in small letters: runs of a to z.",
+   "`load(text)` returns a list of tickets (dictionaries) from text with one JSON object per line. Skip lines that aren't valid JSON objects, and those without `id` or `text`.",
+   "`Store()` opens a database in memory. `add(ticket)` saves the `id`, `text` and `team` (`None` when missing) and replaces a ticket with the same id. `count()` returns a dictionary with the number of tickets per team.",
+   "`Router().fit(tickets)` learns from tickets with a `team`, and returns the router. `predict(text)` returns `(team, confidence)` with the confidence between 0 and 1. Use add-one smoothing: (count of the word in the team + 1) / (words in the team + size of the vocabulary). Ignore words that no training ticket has.",
+   "`evaluate(router, tickets)` returns the share of tickets sent to the right team, rounded to 2 decimal places, or `None` for an empty list.",
+   "`handle(store, router, text, sure=0.6)` loads new tickets, gives each the predicted team, or `\"person\"` when the confidence is below `sure`, saves them, and returns the number of tickets per team in this batch."
+  ],
+  "examples": [
+   {
+    "input": "load('{\"id\": 1, \"text\": \"Hi\"}\\noops')",
+    "output": "[{'id': 1, 'text': 'Hi'}]",
+    "explain": "The second line isn't JSON."
+   }
+  ],
+  "constraints": [
+   "Only the standard library."
+  ],
+  "starter": "import json\nimport math\nimport re\nimport sqlite3\nfrom collections import Counter\n\ndef tokens(text):\n    pass\n\ndef load(text):\n    pass\n\nclass Store:\n    def __init__(self):\n        pass\n\n    def add(self, ticket):\n        pass\n\n    def count(self):\n        pass\n\nclass Router:\n    def fit(self, tickets):\n        pass\n\n    def predict(self, text):\n        pass\n\ndef evaluate(router, tickets):\n    pass\n\ndef handle(store, router, text, sure=0.6):\n    pass\n",
+  "hints": [
+   "Work from top to bottom and run the sample tests after each part. `json.JSONDecodeError` is what a broken line raises.",
+   "For each team: start with `math.log(tickets of the team / all tickets)`, then add `math.log((count + 1) / (words in the team + vocabulary))` for each known word.",
+   "Turn the scores into a confidence with `1 / sum(math.exp(s - best) for s in scores)`, where `best` is the highest score."
+  ],
+  "setup": "old = [\n    {\"id\": 1, \"text\": \"My card was charged twice\", \"team\": \"billing\"},\n    {\"id\": 2, \"text\": \"Please send the invoice again, the charge is wrong\", \"team\": \"billing\"},\n    {\"id\": 3, \"text\": \"I want my money back\", \"team\": \"billing\"},\n    {\"id\": 4, \"text\": \"The app crashes when I log in\", \"team\": \"tech\"},\n    {\"id\": 5, \"text\": \"Login button does nothing, the app is frozen\", \"team\": \"tech\"},\n    {\"id\": 6, \"text\": \"Error message after the update\", \"team\": \"tech\"},\n]\n",
+  "sampleTests": [
+   {
+    "name": "words of a text",
+    "call": "tokens(\"Hi, I'm Bo!\")",
+    "expected": "['hi', 'i', 'm', 'bo']",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "skips a broken line",
+    "call": "load('{\"id\": 1, \"text\": \"Hi\"}\\noops')",
+    "expected": "[{'id': 1, 'text': 'Hi'}]",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "no doubles",
+    "call": "_store({\"id\": 1, \"text\": \"a\", \"team\": \"tech\"}, {\"id\": 1, \"text\": \"b\", \"team\": \"billing\"}).count()",
+    "expected": "{'billing': 1}",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "right team",
+    "call": "Router().fit(old).predict(\"I was charged twice\")[0]",
+    "expected": "'billing'",
+    "raises": null,
+    "maxMs": null
+   },
+   {
+    "name": "sends a new ticket",
+    "call": "_batch('{\"id\": 9, \"text\": \"I want my money back\"}')",
+    "expected": "({'billing': 1}, {'billing': 1})",
+    "raises": null,
+    "maxMs": null
+   }
+  ],
+  "hiddenCount": 8,
+  "timeLimit": 5,
+  "project": {
+   "text": "Everything together: read data, store it, train a model, test it, and answer customers.",
+   "area": "Final Capstone Project",
+   "hours": 8,
+   "needs": [
+    "u14",
+    "u17",
+    "u19"
+   ],
+   "objectives": [
+    "Connect data, database and model in one program.",
+    "Train a text classifier (naive Bayes) from scratch.",
+    "Send unsure cases to a person."
+   ],
+   "features": [
+    "Survives broken input.",
+    "Stores tickets without doubles.",
+    "Explains its performance with numbers."
+   ],
+   "steps": [
+    "`load`: read one JSON object per line and skip lines that are broken or incomplete.",
+    "`Store`: a table with the primary key `id`. `INSERT OR REPLACE` avoids doubles.",
+    "`Router.fit`: count the tickets per team, and each word per team.",
+    "`Router.predict`: add up the logarithms of the probabilities, and turn them into a share with softmax.",
+    "`evaluate`: train on one part, test on the other, and count.",
+    "`handle`: put it all together for new tickets."
+   ],
+   "expected": "handle(store, router, '{\"id\": 9, \"text\": \"I want my money back\"}')\n{\"billing\": 1}",
+   "testing": [
+    "Send a line that isn't JSON.",
+    "Send the same ticket twice.",
+    "Send a ticket with words the model has never seen."
+   ],
+   "assessment": [
+    "All sample and hidden tests pass.",
+    "New words, empty texts and broken lines don't stop it.",
+    "You can explain every part to someone else."
+   ]
+  },
+  "solution": "import json\nimport math\nimport re\nimport sqlite3\nfrom collections import Counter\n\ndef tokens(text):\n    return re.findall(r\"[a-z]+\", text.lower())\n\ndef load(text):\n    out = []\n    for line in text.splitlines():\n        try:\n            ticket = json.loads(line)\n        except json.JSONDecodeError:\n            continue\n        if isinstance(ticket, dict) and \"id\" in ticket and \"text\" in ticket:\n            out.append(ticket)\n    return out\n\nclass Store:\n    def __init__(self):\n        self.db = sqlite3.connect(\":memory:\")\n        self.db.execute(\"CREATE TABLE tickets (id INTEGER PRIMARY KEY, text TEXT, team TEXT)\")\n\n    def add(self, ticket):\n        with self.db:\n            self.db.execute(\"INSERT OR REPLACE INTO tickets VALUES (?, ?, ?)\",\n                            (ticket[\"id\"], ticket[\"text\"], ticket.get(\"team\")))\n\n    def count(self):\n        return dict(self.db.execute(\"SELECT team, COUNT(*) FROM tickets GROUP BY team\"))\n\nclass Router:\n    def fit(self, tickets):\n        known = [t for t in tickets if t.get(\"team\")]\n        self.teams = Counter(t[\"team\"] for t in known)\n        self.words = {team: Counter() for team in self.teams}\n        for t in known:\n            self.words[t[\"team\"]].update(tokens(t[\"text\"]))\n        self.vocabulary = set().union(*self.words.values())\n        return self\n\n    def predict(self, text):\n        total = sum(self.teams.values())\n        scores = {}\n        for team, n in self.teams.items():\n            size = sum(self.words[team].values()) + len(self.vocabulary)\n            score = math.log(n / total)\n            for w in tokens(text):\n                if w in self.vocabulary:\n                    score += math.log((self.words[team][w] + 1) / size)\n            scores[team] = score\n        best = max(scores, key=scores.get)\n        share = 1 / sum(math.exp(s - scores[best]) for s in scores.values())\n        return best, share\n\ndef evaluate(router, tickets):\n    if not tickets:\n        return None\n    right = sum(router.predict(t[\"text\"])[0] == t[\"team\"] for t in tickets)\n    return round(right / len(tickets), 2)\n\ndef handle(store, router, text, sure=0.6):\n    sent = Counter()\n    for ticket in load(text):\n        team, confidence = router.predict(ticket[\"text\"])\n        ticket[\"team\"] = team if confidence >= sure else \"person\"\n        store.add(ticket)\n        sent[ticket[\"team\"]] += 1\n    return dict(sent)\n",
+  "testsCode": "old = [\n    {\"id\": 1, \"text\": \"My card was charged twice\", \"team\": \"billing\"},\n    {\"id\": 2, \"text\": \"Please send the invoice again, the charge is wrong\", \"team\": \"billing\"},\n    {\"id\": 3, \"text\": \"I want my money back\", \"team\": \"billing\"},\n    {\"id\": 4, \"text\": \"The app crashes when I log in\", \"team\": \"tech\"},\n    {\"id\": 5, \"text\": \"Login button does nothing, the app is frozen\", \"team\": \"tech\"},\n    {\"id\": 6, \"text\": \"Error message after the update\", \"team\": \"tech\"},\n]\n\ndef _store(*tickets):\n    s = Store()\n    for t in tickets:\n        s.add(t)\n    return s\ndef _batch(text, **kw):\n    s = Store()\n    return handle(s, Router().fit(old), text, **kw), s.count()\n_new = [{\"text\": \"charged for the wrong invoice\", \"team\": \"billing\"}, {\"text\": \"the app shows an error\", \"team\": \"tech\"}, {\"text\": \"crashes after login\", \"team\": \"tech\"}, {\"text\": \"money\", \"team\": \"tech\"}]\n\ncheck('words of a text', lambda: tokens(\"Hi, I'm Bo!\"), ['hi', 'i', 'm', 'bo'], hidden=False, max_ms=None)\ncheck('skips a broken line', lambda: load('{\"id\": 1, \"text\": \"Hi\"}\\noops'), [{'id': 1, 'text': 'Hi'}], hidden=False, max_ms=None)\ncheck('no doubles', lambda: _store({\"id\": 1, \"text\": \"a\", \"team\": \"tech\"}, {\"id\": 1, \"text\": \"b\", \"team\": \"billing\"}).count(), {'billing': 1}, hidden=False, max_ms=None)\ncheck('right team', lambda: Router().fit(old).predict(\"I was charged twice\")[0], 'billing', hidden=False, max_ms=None)\ncheck('sends a new ticket', lambda: _batch('{\"id\": 9, \"text\": \"I want my money back\"}'), ({'billing': 1}, {'billing': 1}), hidden=False, max_ms=None)\ncheck('skips incomplete tickets', lambda: load('{\"id\": 1}\\n[1, 2]\\n\\n5\\n{\"id\": 2, \"text\": \"\"}'), [{'id': 2, 'text': ''}], hidden=True, max_ms=None)\ncheck('a ticket without a team', lambda: _store({\"id\": 1, \"text\": \"a\"}).count(), {None: 1}, hidden=True, max_ms=None)\ncheck('exact confidence', lambda: round(Router().fit(old).predict(\"app\")[1], 3), 0.746, hidden=True, max_ms=None)\ncheck('unknown words change nothing', lambda: round(Router().fit(old).predict(\"zebra\")[1], 3), 0.5, hidden=True, max_ms=None)\ncheck('learns only from marked tickets', lambda: Router().fit(old + [{\"id\": 7, \"text\": \"x\"}]).predict(\"app error\")[0], 'tech', hidden=True, max_ms=None)\ncheck('score', lambda: (evaluate(Router().fit(old), _new), evaluate(Router().fit(old), [])), (0.75, None), hidden=True, max_ms=None)\ncheck('unsure goes to a person', lambda: _batch('{\"id\": 1, \"text\": \"zebra\"}\\n{\"id\": 2, \"text\": \"app error\"}'), ({'person': 1, 'tech': 1}, {'person': 1, 'tech': 1}), hidden=True, max_ms=None)\ncheck('stricter limit', lambda: _batch('{\"id\": 1, \"text\": \"app\"}', sure=0.99)[0], {'person': 1}, hidden=True, max_ms=None)\n"
+ }
+]

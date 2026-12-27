@@ -1,0 +1,108 @@
+/* Practice Missions, and the course cards. Colours come from academy.css; .night, .hero-scene and .hero-ghost from station.css. */
+
+/* ---------- The top ---------- */
+.quests-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 430px; padding: 32px; isolation: isolate; }
+.quests .hero-scene::after { background: linear-gradient(90deg, rgb(10 14 36 / .82) 0%, rgb(10 14 36 / .5) 26%, transparent 44%), linear-gradient(0deg, rgb(12 14 40 / .7) 0%, transparent 22%); }
+.quests-text { width: min(380px, 36%); pointer-events: none; }
+.quests-text > * { pointer-events: auto; }
+.quests-text h1 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.06; letter-spacing: -.01em; }
+.quests-text p { margin-top: 14px; font-size: 18px; color: #C9D0E8; }
+.overview { flex: none; width: 302px; padding: 18px 20px; border: 1px solid rgb(160 150 255 / .28); border-radius: 18px; background: rgb(15 19 46 / .72); backdrop-filter: blur(12px); box-shadow: 0 18px 50px -20px rgb(0 0 0 / .8), inset 0 1px 0 rgb(255 255 255 / .08); }
+.overview-body { display: flex; align-items: center; gap: 18px; margin-top: 12px; }
+.overview [role=img] { filter: drop-shadow(0 0 10px rgb(110 120 255 / .45)); }
+.hud { position: relative; display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; border-top: 1px solid rgb(150 165 230 / .18); background: rgb(10 13 34 / .62); }
+.hud > li { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 14px 22px; line-height: 1.35; }
+.hud > li + li { border-left: 1px solid rgb(150 165 230 / .14); }
+.hud > li > svg { flex: none; filter: drop-shadow(0 0 8px currentColor); }
+
+/* ---------- Filters ---------- */
+.quest-tabs { display: flex; gap: 4px; padding: 5px; border: 1px solid var(--edge); border-radius: 15px; background: var(--glass); max-width: 100%; }
+.quest-tabs button { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 6px 15px; border-radius: 11px; color: var(--color-mute); font-weight: 500; white-space: nowrap; transition: color .15s; }
+.quest-tabs button:hover { color: var(--color-ink); }
+.quest-tabs button > span { position: relative; }
+.quest-tabs [aria-pressed=true], .quest-tabs [aria-pressed=true]:hover { color: #fff; }
+.quest-tab-on { position: absolute; inset: 0; border-radius: 11px; background: linear-gradient(100deg, #7A4BF0, #5560F2); box-shadow: 0 6px 22px -8px rgb(122 75 240 / .9); }
+.quest-n { min-width: 24px; padding: 0 6px; border-radius: 8px; background: var(--color-locked); color: var(--color-ink); font-size: 14px; line-height: 22px; text-align: center; }
+[aria-pressed=true] > .quest-n { background: rgb(10 14 36 / .4); color: #fff; }
+
+/* ---------- Mission cards ---------- */
+.quest-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.quest { position: relative; min-width: 0; overflow: hidden; border: 1px solid var(--edge); border-radius: 22px; background: var(--glass); box-shadow: inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / .05)), var(--shadow-card); transition: border-color .2s, box-shadow .2s; }
+.quest:not(.is-locked):hover { border-color: color-mix(in srgb, var(--tint) 65%, transparent); box-shadow: 0 20px 46px -26px var(--tint); }
+.quest.is-done { border-color: color-mix(in srgb, var(--color-green) 55%, transparent); }
+.quest-art { position: relative; height: 176px; margin-bottom: 16px; overflow: hidden; background: radial-gradient(60% 80% at 50% 48%, color-mix(in srgb, var(--tint) 34%, #1A1748) 0%, transparent 100%), linear-gradient(180deg, #0D1233, #1B164C); }
+.quest-art::before { content: ""; position: absolute; inset: 0; opacity: .7; background: radial-gradient(1.2px 1.2px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 28% 12%, #fff, transparent), radial-gradient(1.4px 1.4px at 82% 18%, #fff, transparent), radial-gradient(1px 1px at 68% 9%, #fff, transparent), radial-gradient(1px 1px at 92% 52%, #fff, transparent), radial-gradient(1.3px 1.3px at 6% 62%, #fff, transparent), radial-gradient(1px 1px at 40% 30%, #fff, transparent); }
+.quest-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: page-in .4s ease-out; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.quest:not(.is-locked):hover .quest-art > img { transform: scale(1.05) translateY(-3px); }
+.quest.is-locked .quest-art { background: linear-gradient(180deg, #11152E, #1B1F3E); }
+.quest.is-locked .quest-art > img { opacity: .75; }
+.quest-icon, .quest-count { position: absolute; z-index: 1; display: grid; place-items: center; border: 1px solid rgb(200 210 255 / .22); background: rgb(12 16 40 / .78); }
+.quest-icon { top: 14px; left: 14px; width: 42px; height: 42px; border-radius: 13px; color: var(--tint); box-shadow: 0 0 18px -5px var(--tint); }
+.quest.is-locked .quest-icon { color: #C0C8DE; box-shadow: none; }
+.quest-count { top: 14px; right: 14px; min-width: 50px; height: 34px; padding: 0 11px; border-radius: 11px; color: #F5F6FF; font-weight: 600; }
+.quest.is-done .quest-count { background: var(--color-green); border-color: transparent; color: var(--color-on-color); }
+.quest-row { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 7px 10px; border: 1px solid transparent; border-radius: 13px; transition: background .15s, border-color .15s; }
+a.quest-row:hover { border-color: color-mix(in srgb, var(--tint) 45%, transparent); background: light-dark(#F1F0FD, rgb(144 101 255 / .12)); }
+.quest-row.is-solved { background: light-dark(#EEF9F3, rgb(66 217 154 / .08)); }
+.quest-row.is-solved > span:first-child { box-shadow: 0 0 14px -2px var(--color-green); }
+.quest-need { margin-top: 14px; padding: 12px 14px; border: 1px dashed var(--color-locked-dark); border-radius: 13px; background: light-dark(#F4F4FC, rgb(8 13 27 / .4)); }
+
+.chest { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 78px; margin-top: 12px; padding: 2px 14px 2px 4px; border: 1px solid transparent; border-radius: 15px; line-height: 1.35; }
+.chest-art { position: relative; flex: none; display: grid; place-items: center; color: var(--color-yellow); }
+.chest-art > img { max-width: none; }
+.chest-art.is-locked { color: var(--color-mute); }
+.chest-art.is-ready > img, .chest-art.is-open > img { filter: drop-shadow(0 0 9px rgb(255 200 87 / .5)); }
+.chest.is-ready { border-color: var(--color-yellow); background: linear-gradient(100deg, light-dark(#FFF4D6, rgb(255 200 87 / .2)), light-dark(#F3ECFF, rgb(144 101 255 / .2))); color: light-dark(#5E4204, #FFE6B0); box-shadow: 0 0 26px -8px var(--color-yellow); transition: box-shadow .2s; }
+.chest.is-ready:hover { box-shadow: 0 0 34px -4px var(--color-yellow); }
+/* A full chest rattles a few times to be noticed, then rests. */
+.chest.is-ready .chest-art { animation: rattle 1.1s ease-in-out .6s 3; }
+@keyframes rattle { 0%, 60%, 100% { transform: none } 10%, 30%, 50% { transform: rotate(-4deg) translateY(-2px) } 20%, 40% { transform: rotate(4deg) translateY(-2px) } }
+
+/* ---------- The reward notice ---------- */
+.academy.reward-layer { position: fixed; inset: auto 0 24px; z-index: 70; display: grid; place-items: center; min-height: 0; padding: 0 16px; background: none; pointer-events: none; }
+.reward { display: flex; align-items: center; gap: 18px; width: min(460px, 100%); padding: 18px 20px; border-color: rgb(170 140 255 / .6); box-shadow: 0 0 60px -10px rgb(130 90 255 / .75), 0 24px 60px -16px rgb(0 0 0 / .7); pointer-events: auto; animation: reward-in .5s cubic-bezier(.2, 1.3, .4, 1) both; }
+@keyframes reward-in { from { opacity: 0; transform: translateY(40px) scale(.94) } }
+.reward-bolt { flex: none; display: grid; place-items: center; width: 74px; height: 74px; margin: 0 9px; border-radius: 24px; color: #FFD25E; background: rgb(255 200 87 / .16); box-shadow: 0 0 34px -4px rgb(255 200 87 / .7), inset 0 0 0 1px rgb(255 200 87 / .5); animation: page-in .2s, reward-pop .6s cubic-bezier(.2, 1.6, .4, 1) .1s both; }
+.reward .chest-art { animation: reward-pop .6s cubic-bezier(.2, 1.6, .4, 1) .1s both; }
+@keyframes reward-pop { from { transform: scale(.3) rotate(-14deg) } }
+.reward-rays { position: absolute; left: 66px; top: 50%; z-index: -1; }
+.reward-rays > i { position: absolute; width: 7px; height: 7px; margin: -3px; border-radius: 2px; background: var(--c); opacity: 0; transform: rotate(var(--a)); animation: ray .9s ease-out .2s; }
+@keyframes ray { 0% { opacity: 1; transform: rotate(var(--a)) translateX(24px) scale(1.2) } 100% { opacity: 0; transform: rotate(var(--a)) translateX(110px) scale(.3) } }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1199px) { .quest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hud > li { padding: 14px 16px; } }
+@media (max-width: 1023px) {
+  .quests-top { flex-wrap: wrap; align-items: flex-start; min-height: 0; padding: 28px; }
+  .quests .hero-scene { inset: 0 0 auto 38%; height: 370px; }
+  .quests .hero-scene::after { background: linear-gradient(90deg, #11143A 0%, transparent 22%); }
+  .quests-text { width: 44%; min-height: 316px; }
+  .overview { width: 100%; }
+  .overview-body { gap: 28px; }
+  .hud { grid-template-columns: 1fr 1fr; }
+  .hud > li:nth-child(3) { border-left: 0; }
+  .hud > li:nth-child(n + 3) { border-top: 1px solid rgb(150 165 230 / .14); }
+}
+@media (max-width: 767px) {
+  .quests-top { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
+  .quests .hero-scene { position: relative; inset: auto; height: 230px; z-index: 0; }
+  .quests .hero-scene::after { background: linear-gradient(0deg, #13133E 0%, transparent 26%); }
+  .quests-text { width: auto; min-height: 0; padding: 4px 20px 20px; }
+  .quests-text .btn { flex: 1 1 auto; }
+  .overview { width: auto; margin: 0 16px 16px; }
+  .overview-body { gap: 18px; }
+  .hud > li { padding: 12px 14px; gap: 10px; }
+  .quest-grid { grid-template-columns: minmax(0, 1fr); }
+  .quest-tabs { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .quest-tabs button { justify-content: space-between; padding-inline: 12px; }
+  .academy.reward-layer { bottom: 84px; }
+  .reward { gap: 12px; padding: 16px; }
+  .reward-bolt { width: 60px; height: 60px; margin: 0 4px; }
+}
+
+/* ---------- Course cards (courses/CourseCard.tsx) ---------- */
+.course { display: flex; flex-direction: column; }
+.course .quest-art { flex: none; margin-bottom: 0; }
+.course-body { display: flex; flex: 1; flex-direction: column; padding: 18px 20px 20px; }
+.course-facts { display: grid; grid-template-columns: 1.25fr .8fr 1.15fr; gap: 10px; margin-top: 14px; }
+.course-facts dt { font-size: 14px; color: var(--color-mute); }
+.course-facts dd { line-height: 1.35; font-weight: 500; }

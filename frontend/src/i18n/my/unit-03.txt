@@ -1,0 +1,123 @@
+// Learning path, Unit 3: decisions with if, elif and else (backend/data/lessons/u3.json)
+// ---- 1. Comparisons ----
+Compare values and get True or False answers. ⇒ တန်ဖိုးများကို နှိုင်းယှဉ်ပြီး True သို့မဟုတ် False အဖြေ ရယူပါ။
+Comparisons ask a yes-or-no question and give a `bool`: either `True` or `False`. ⇒ နှိုင်းယှဉ်ခြင်းသည် ဟုတ်/မဟုတ် မေးခွန်းတစ်ခု မေးပြီး `bool` တစ်ခု ပေးသည်။ ၎င်းသည် `True` သို့မဟုတ် `False` ဖြစ်သည်။
+The operators are `==` (equal), `!=` (not equal), `<`, `>`, `<=` and `>=`. Don't mix up `==`, which compares, with `=`, which stores. ⇒ Operator များမှာ `==` (ညီသည်)၊ `!=` (မညီပါ)၊ `<`၊ `>`၊ `<=` နှင့် `>=` ဖြစ်သည်။ နှိုင်းယှဉ်သော `==` နှင့် တန်ဖိုးသိမ်းသော `=` ကို မမှားပါနှင့်။
+Strings can be compared too, but exactly: `"cat" == "Cat"` is `False` because capitals count. ⇒ String များကိုလည်း နှိုင်းယှဉ်နိုင်သည်။ သို့သော် အတိအကျ တူရသည်။ စာလုံးကြီး/သေး ခွဲခြားသဖြင့် `"cat" == "Cat"` သည် `False` ဖြစ်သည်။
+3 is not greater than 7. ⇒ 3 သည် 7 ထက် မကြီးပါ။
+`!=` asks "are they different?" They're not. ⇒ `!=` သည် "၎င်းတို့ မတူဘူးလား" ဟု မေးသည်။ ဤနေရာတွင် တူနေသည်။
+Equal to ⇒ ညီသည်
+Not equal to ⇒ မညီပါ
+Greater than or equal to ⇒ ပိုကြီးသည် သို့မဟုတ် ညီသည်
+Stores a value ⇒ တန်ဖိုး သိမ်းသည်
+Capital and small letters are different characters. ⇒ စာလုံးကြီးနှင့် စာလုံးသေးသည် မတူသော စာလုံးများ ဖြစ်သည်။
+Fill the gap so `is_adult` is True for anyone aged 18 or over. ⇒ အသက် 18 နှစ်နှင့်အထက် ဖြစ်သူတိုင်းအတွက် `is_adult` သည် True ဖြစ်စေရန် ကွက်လပ်ဖြည့်ပါ။
+`>=` includes 18 itself. Python writes it `>=`, never `=>`. ⇒ `>=` တွင် 18 ကိုယ်တိုင်လည်း ပါသည်။ Python တွင် `>=` ဟု ရေးရပြီး `=>` ဟု ဘယ်တော့မှ မရေးရပါ။
+Python compares with two equals signs, `==`. There is no `===`. ⇒ Python သည် ညီမျှခြင်းသင်္ကေတ နှစ်ခု `==` ဖြင့် နှိုင်းယှဉ်သည်။ `===` ဆိုတာ မရှိပါ။
+What type is the result of `4 < 9`? ⇒ `4 < 9` ၏ ရလဒ်သည် ဘယ် type လဲ။
+Every comparison gives `True` or `False`, which are bools. ⇒ နှိုင်းယှဉ်မှုတိုင်းသည် `True` သို့မဟုတ် `False` ကို ပေးပြီး ၎င်းတို့သည် bool များ ဖြစ်သည်။
+bool ⇒ bool
+int ⇒ int
+str ⇒ str
+float ⇒ float
+Set `passed` to a comparison that is `True` when `score` is at least `pass_mark`. ⇒ `score` သည် အနည်းဆုံး `pass_mark` ရှိလျှင် `True` ဖြစ်သော နှိုင်းယှဉ်မှုကို `passed` ထဲ ထည့်ပါ။
+"At least" means greater than or equal: `score >= pass_mark`. ⇒ "အနည်းဆုံး" ဆိုသည်မှာ ပိုကြီးသည် သို့မဟုတ် ညီသည်ဟု ဆိုလိုသည် - `score >= pass_mark`။
+is a bool ⇒ bool ဖြစ်သည်
+exactly the pass mark passes ⇒ အောင်မှတ်နှင့် အတိအကျညီလျှင် အောင်သည်
+below fails ⇒ အောင်မှတ်အောက် ဖြစ်လျှင် ကျသည်
+
+// ---- 2. if and else ----
+Run code only when a condition is true, with if and else. ⇒ if နှင့် else ဖြင့် အခြေအနေ မှန်မှသာ code ကို run ပါ။
+`if` runs a block of code only when its condition is `True`. The line ends with a colon `:`, and the lines that belong to it are indented, usually by 4 spaces. ⇒ `if` သည် ၎င်း၏ အခြေအနေ (condition) `True` ဖြစ်မှသာ code အပိုင်း (block) တစ်ခုကို run သည်။ ထိုစာကြောင်းကို colon `:` ဖြင့် ဆုံးရပြီး ၎င်းနှင့်ဆိုင်သော စာကြောင်းများကို များသောအားဖြင့် space 4 ခု အတွင်းသို့ ရွှေ့ရေးရသည် (indent)။
+`else:` gives a block that runs when the condition is `False`. Exactly one of the two blocks runs. ⇒ `else:` သည် အခြေအနေ `False` ဖြစ်သောအခါ run မည့် block ကို ပေးသည်။ Block နှစ်ခုအနက် တစ်ခုတည်းသာ run သည်။
+Code that is not indented runs afterwards either way. Indentation is how Python knows where a block ends, so it has to be consistent. ⇒ Indent မလုပ်ထားသော code သည် ဘယ်လိုပဲဖြစ်ဖြစ် နောက်မှ run သည်။ Block ဘယ်မှာဆုံးသည်ကို Python က indent ကြည့်ပြီး သိသဖြင့် တစ်ညီတည်း ရေးရမည်။
+3 > 5 is False, so the else block runs. ⇒ 3 > 5 သည် False ဖြစ်သဖြင့် else block က run သည်။
+`print("B")` isn't indented, so it runs whatever the condition. ⇒ `print("B")` ကို indent မလုပ်ထားသဖြင့် အခြေအနေ ဘာပဲဖြစ်ဖြစ် run သည်။
+Order the lines so the program prints Teen or older. ⇒ ပရိုဂရမ်က Teen or older ဟု ထုတ်ပြစေရန် စာကြောင်းများကို စီပါ။
+The value comes first, then the `if`, its block, the `else`, and its block. ⇒ တန်ဖိုးက အရင်လာပြီး ထို့နောက် `if`၊ ၎င်း၏ block၊ `else`၊ ၎င်း၏ block ဖြစ်သည်။
+An `if` line must end with a colon. ⇒ `if` စာကြောင်းကို colon (:) ဖြင့် ဆုံးရမည်။
+Fill the gaps so it prints Top up when the balance is under 50, and All good otherwise. ⇒ လက်ကျန် 50 အောက် ဖြစ်လျှင် Top up၊ မဟုတ်လျှင် All good ဟု ထုတ်ပြစေရန် ကွက်လပ်များကို ဖြည့်ပါ။
+`balance < 50` checks for under 50, and `else:` covers everything else. ⇒ `balance < 50` သည် 50 အောက် ဟုတ်မဟုတ် စစ်ပြီး `else:` သည် ကျန်အားလုံးကို တာဝန်ယူသည်။
+The line inside the `if` must be indented. ⇒ `if` ထဲက စာကြောင်းကို indent လုပ်ရမည်။
+Ends the if line ⇒ if စာကြောင်းကို အဆုံးသတ်သည်
+Marks the lines inside the if ⇒ if ထဲက စာကြောင်းများကို ပြသည်
+Runs when the condition is False ⇒ အခြေအနေ False ဖြစ်လျှင် run သည်
+The usual indent ⇒ ပုံမှန် indent အကွာအဝေး
+Print `even` if `number` is even, otherwise print `odd`. Hint: an even number has remainder 0 when divided by 2. ⇒ `number` သည် စုံကိန်းဖြစ်လျှင် `even`၊ မဟုတ်လျှင် `odd` ဟု ထုတ်ပြပါ။ အရိပ်အမြွက် - စုံကိန်းကို 2 ဖြင့် စားလျှင် အကြွင်း 0 ဖြစ်သည်။
+Check `number % 2 == 0`, then use `else:` for the odd case. ⇒ `number % 2 == 0` ကို စစ်ပြီး မကိန်းအတွက် `else:` ကို သုံးပါ။
+7 is odd ⇒ 7 သည် မကိန်း (odd)
+10 is even ⇒ 10 သည် စုံကိန်း (even)
+0 is even ⇒ 0 သည် စုံကိန်း (even)
+
+// ---- 3. elif ----
+Choose between several options with elif. ⇒ elif ဖြင့် ရွေးချယ်စရာများစွာထဲမှ ရွေးပါ။
+`elif` (short for "else if") adds another condition to check when the ones above were `False`. You can have as many as you need, and an optional `else` at the end. ⇒ `elif` ("else if" ၏ အတိုကောက်) သည် အပေါ်က အခြေအနေများ `False` ဖြစ်ခဲ့လျှင် စစ်ရန် နောက်ထပ် အခြေအနေတစ်ခု ထည့်ပေးသည်။ လိုသလောက် ထည့်နိုင်ပြီး အဆုံးတွင် `else` ကို ထည့်လိုလျှင် ထည့်နိုင်သည်။
+Python checks from the top and runs only the **first** block whose condition is `True`, then skips the rest of the chain. ⇒ Python သည် အပေါ်မှ စစစ်ပြီး အခြေအနေ `True` ဖြစ်သော **ပထမဆုံး** block ကိုသာ run ကာ ကျန်သည်များကို ကျော်သည်။
+So order matters: put the most specific or highest test first. If `score >= 50` came before `score >= 90`, a score of 95 would never reach the second test. ⇒ ထို့ကြောင့် အစဉ်က အရေးကြီးသည်။ အတိကျဆုံး သို့မဟုတ် အမြင့်ဆုံး စစ်ဆေးမှုကို အရင်ထားပါ။ `score >= 50` ကို `score >= 90` ထက် အရင်ထားလျှင် ရမှတ် 95 သည် ဒုတိယစစ်ဆေးမှုသို့ ဘယ်တော့မှ မရောက်ပါ။
+15 > 30 is False, 15 > 10 is True, so `mild` prints and the rest is skipped. ⇒ 15 > 30 သည် False၊ 15 > 10 သည် True ဖြစ်သဖြင့် `mild` ကို ထုတ်ပြပြီး ကျန်သည်ကို ကျော်သည်။
+The first true test wins. 95 >= 50 is already True, so the `elif` is never checked. ⇒ ပထမဆုံး မှန်သော စစ်ဆေးမှုကို ယူသည်။ 95 >= 50 သည် True ဖြစ်ပြီးသားမို့ `elif` ကို လုံးဝ မစစ်တော့ပါ။
+How many blocks in one if / elif / else chain can run? ⇒ if / elif / else အတွဲတစ်ခုတွင် block ဘယ်နှစ်ခု run နိုင်သလဲ။
+Python stops at the first true condition. ⇒ Python သည် ပထမဆုံး မှန်သော အခြေအနေတွင် ရပ်သည်။
+At most one ⇒ အများဆုံး တစ်ခု
+All the ones that are True ⇒ True ဖြစ်သမျှ အားလုံး
+Exactly two ⇒ နှစ်ခု အတိအကျ
+Always all of them ⇒ အမြဲ အားလုံး
+Fill the gap so it prints Fine. ⇒ Fine ဟု ထုတ်ပြစေရန် ကွက်လပ်ဖြည့်ပါ။
+Python spells it `elif`. ⇒ Python တွင် `elif` ဟု စာလုံးပေါင်းသည်။
+Order the lines so the program prints Medium. ⇒ ပရိုဂရမ်က Medium ဟု ထုတ်ပြစေရန် စာကြောင်းများကို စီပါ။
+`if` first, then `elif`, then `else`, each followed by its indented line. ⇒ `if` က အရင်၊ ထို့နောက် `elif`၊ ထို့နောက် `else` ဖြစ်ပြီး တစ်ခုစီ၏ နောက်တွင် indent လုပ်ထားသော ၎င်း၏ စာကြောင်း လိုက်သည်။
+`else` takes no condition. To test another condition, use `elif`. ⇒ `else` တွင် အခြေအနေ မထည့်ရပါ။ နောက်ထပ် အခြေအနေကို စစ်ရန် `elif` ကို သုံးပါ။
+Checks the first condition ⇒ ပထမအခြေအနေကို စစ်သည်
+Checks another if the ones above were False ⇒ အပေါ်ကအရာများ False ဖြစ်လျှင် နောက်တစ်ခုကို စစ်သည်
+Runs if nothing above was True ⇒ အပေါ်တွင် True တစ်ခုမှ မရှိလျှင် run သည်
+Decides which true test wins ⇒ မှန်သော စစ်ဆေးမှုများထဲမှ ဘယ်ဟာကို ယူမည်ကို ဆုံးဖြတ်သည်
+Print `Calm` if `wind` is below 20, `Breezy` if it is below 50, and `Stormy` otherwise. ⇒ `wind` သည် 20 အောက်ဖြစ်လျှင် `Calm`၊ 50 အောက်ဖြစ်လျှင် `Breezy`၊ မဟုတ်လျှင် `Stormy` ဟု ထုတ်ပြပါ။
+Start with `if wind < 20:`, then `elif wind < 50:`, then `else:`. ⇒ `if wind < 20:` ဖြင့် စပါ၊ ထို့နောက် `elif wind < 50:`၊ ထို့နောက် `else:` ကို ရေးပါ။
+45 is Breezy ⇒ 45 သည် Breezy
+10 is Calm ⇒ 10 သည် Calm
+80 is Stormy ⇒ 80 သည် Stormy
+20 is Breezy ⇒ 20 သည် Breezy
+50 is Stormy ⇒ 50 သည် Stormy
+
+// ---- 4. and, or, not ----
+Combine conditions with and, or and not. ⇒ and၊ or နှင့် not ဖြင့် အခြေအနေများကို ပေါင်းစပ်ပါ။
+`a and b` is `True` only when both are `True`. `a or b` is `True` when at least one is. `not a` flips `True` to `False` and back. ⇒ `a and b` သည် နှစ်ခုလုံး `True` ဖြစ်မှသာ `True` ဖြစ်သည်။ `a or b` သည် အနည်းဆုံး တစ်ခု မှန်လျှင် `True` ဖြစ်သည်။ `not a` သည် `True` နှင့် `False` ကို အပြန်အလှန် ပြောင်းပေးသည်။
+Use them to ask bigger questions in one `if`: `if age >= 18 and has_ticket:`. ⇒ `if` တစ်ခုတည်းတွင် ပိုရှုပ်ထွေးသော မေးခွန်းများ မေးရန် ၎င်းတို့ကို သုံးပါ - `if age >= 18 and has_ticket:`။
+`not` is applied first, then `and`, then `or`. When it's not obvious, add brackets: `(a or b) and c`. ⇒ `not` ကို အရင်တွက်ပြီး ထို့နောက် `and`၊ ထို့နောက် `or` ဖြစ်သည်။ မရှင်းလင်းလျှင် ကွင်းထည့်ပါ - `(a or b) and c`။
+`and` needs both sides to be True. ⇒ `and` သည် နှစ်ဖက်လုံး True ဖြစ်ရန် လိုသည်။
+`or` needs just one side to be True. ⇒ `or` သည် တစ်ဖက်သာ True ဖြစ်လျှင် ရသည်။
+3 > 2 is True, and `not` flips it. ⇒ 3 > 2 သည် True ဖြစ်ပြီး `not` က ၎င်းကို ပြောင်းပြန်လှန်သည်။
+True only if both are True ⇒ နှစ်ခုလုံး True ဖြစ်မှသာ True
+True if at least one is True ⇒ အနည်းဆုံး တစ်ခု True ဖြစ်လျှင် True
+Flips True and False ⇒ True နှင့် False ကို ပြောင်းပြန်လှန်သည်
+Groups what to work out first ⇒ အရင်တွက်ရမည့်အပိုင်းကို စုပေးသည်
+We picnic only if it is warm **and** sunny. Fill the gap. ⇒ နွေးထွေးခြင်း **နှင့်** နေသာခြင်း နှစ်ခုလုံး ဖြစ်မှသာ ပျော်ပွဲစား ထွက်မည်။ ကွက်လပ်ဖြည့်ပါ။
+Both things must be true, so use `and`. Python doesn't use `&&`. ⇒ နှစ်ခုလုံး မှန်ရမည်ဖြစ်၍ `and` ကို သုံးပါ။ Python သည် `&&` ကို မသုံးပါ။
+Which condition is True when `x` is from 1 to 10, including both? ⇒ `x` သည် 1 မှ 10 အထိ (1 နှင့် 10 အပါအဝင်) ဖြစ်လျှင် ဘယ်အခြေအနေက True ဖြစ်သလဲ။
+Both limits must hold, so `and`. With `or`, every number would pass. ⇒ ကန့်သတ်ချက်နှစ်ခုလုံး မှန်ရမည်ဖြစ်၍ `and` ကို သုံးသည်။ `or` ဖြစ်လျှင် ဂဏန်းတိုင်း မှန်နေလိမ့်မည်။
+x >= 1 and x <= 10 ⇒ x >= 1 and x <= 10
+x >= 1 or x <= 10 ⇒ x >= 1 or x <= 10
+not x >= 1 ⇒ not x >= 1
+x >= 1 and x >= 10 ⇒ x >= 1 and x >= 10
+Python writes `and`, not `&&`. ⇒ Python တွင် `&&` ဟု မရေးဘဲ `and` ဟု ရေးသည်။
+Set `leap` to `True` if `year` is a leap year: divisible by 4 and not by 100, or divisible by 400. ⇒ `year` သည် ရက်ထပ်နှစ် ဖြစ်လျှင် `leap` ကို `True` ထားပါ။ ရက်ထပ်နှစ်သည် 4 ဖြင့် စား၍ပြတ်ပြီး 100 ဖြင့် မပြတ်သောနှစ်၊ သို့မဟုတ် 400 ဖြင့် စား၍ပြတ်သောနှစ် ဖြစ်သည်။
+`year % 4 == 0 and year % 100 != 0`, then `or year % 400 == 0`. Brackets help. ⇒ `year % 4 == 0 and year % 100 != 0`၊ ထို့နောက် `or year % 400 == 0`။ ကွင်းထည့်လျှင် ပိုရှင်းသည်။
+2024 ⇒ 2024
+1900 is not ⇒ 1900 သည် မဟုတ်ပါ
+2000 is ⇒ 2000 သည် ဟုတ်သည်
+2023 is not ⇒ 2023 သည် မဟုတ်ပါ
+
+// ---- Challenge ----
+Turn a score into a letter grade with an if / elif chain. ⇒ if / elif အတွဲဖြင့် ရမှတ်ကို အဆင့်အက္ခရာသို့ ပြောင်းပါ။
+Grades: 90 and above is `A`, 80 and above `B`, 70 and above `C`, 60 and above `D`, anything lower `F`. ⇒ အဆင့်များ - 90 နှင့်အထက် `A`၊ 80 နှင့်အထက် `B`၊ 70 နှင့်အထက် `C`၊ 60 နှင့်အထက် `D`၊ ထို့ထက်နည်းလျှင် `F` ဖြစ်သည်။
+The tests change `score`, so make sure every boundary works. ⇒ စစ်ဆေးမှုများက `score` ကို ပြောင်းစမ်းသဖြင့် အဆင့်အကူးအပြောင်း မှတ်တိုင်း မှန်အောင် လုပ်ပါ။
+Print the letter grade for `score`. ⇒ `score` အတွက် အဆင့်အက္ခရာကို ထုတ်ပြပါ။
+Start with the highest grade: `if score >= 90:`, then an `elif` for each lower grade, and `else:` for F. ⇒ အမြင့်ဆုံးအဆင့်မှ စပါ - `if score >= 90:`၊ ထို့နောက် နိမ့်သောအဆင့်တစ်ခုစီအတွက် `elif`၊ F အတွက် `else:` ကို ရေးပါ။
+83 is B ⇒ 83 သည် B
+95 is A ⇒ 95 သည် A
+42 is F ⇒ 42 သည် F
+90 is A ⇒ 90 သည် A
+70 is C ⇒ 70 သည် C
+69 is D ⇒ 69 သည် D
+60 is D ⇒ 60 သည် D
+59 is F ⇒ 59 သည် F

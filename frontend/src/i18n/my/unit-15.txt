@@ -1,0 +1,114 @@
+// Learning path, lessons of u15.json
+Describe a list of numbers with its mean, median and standard deviation. ⇒ ဂဏန်း list တစ်ခုကို mean, median နှင့် standard deviation ဖြင့် ဖော်ပြပါ။
+The **mean** is the total divided by the count. The **median** is the middle value once they're sorted. One huge value pulls the mean a long way but hardly moves the median, so incomes and house prices are usually given as medians. ⇒ **Mean** သည် စုစုပေါင်းကို အရေအတွက်ဖြင့် စားခြင်း ဖြစ်သည်။ **Median** သည် စီပြီးနောက် အလယ်တန်ဖိုး ဖြစ်သည်။ အလွန်ကြီးသော တန်ဖိုးတစ်ခုက mean ကို အများကြီး ဆွဲသော်လည်း median ကို မလှုပ်သလောက် ဖြစ်သဖြင့် ဝင်ငွေနှင့် အိမ်စျေးများကို များသောအားဖြင့် median ဖြင့် ဖော်ပြသည်။
+Two classes can both average 70 while one has marks from 68 to 72 and the other from 40 to 100. The **variance** measures that spread: the mean of the squared distances from the mean. Its square root, the **standard deviation**, is in the same unit as the data. ⇒ အတန်းနှစ်တန်းစလုံး ပျမ်းမျှ 70 ရနိုင်သော်လည်း တစ်တန်းတွင် အမှတ်က 68 မှ 72၊ အခြားတစ်တန်းတွင် 40 မှ 100 ဖြစ်နိုင်သည်။ **Variance** က ထိုပြန့်နှံ့မှုကို တိုင်းသည် - mean မှ အကွာအဝေးများ၏ နှစ်ထပ်ကိန်း ပျမ်းမျှ။ ၎င်း၏ square root ဖြစ်သော **standard deviation** သည် data နှင့် ယူနစ်တူသည်။
+A **z-score**, `(x - mean) / std`, says how many standard deviations a value is from the mean. Models often learn faster when every column is turned into z-scores first. ⇒ **Z-score** `(x - mean) / std` က တန်ဖိုးတစ်ခုသည် mean မှ standard deviation ဘယ်နှစ်ခု ကွာသည်ကို ပြောသည်။ Column တိုင်းကို z-score အဖြစ် အရင်ပြောင်းလျှင် model များ မကြာခဏ ပိုမြန်မြန် သင်ယူသည်။
+The total is 15 and there are 3 values. 4 is the median. ⇒ စုစုပေါင်း 15 ဖြစ်ပြီး တန်ဖိုး 3 ခု ရှိသည်။ 4 သည် median ဖြစ်သည်။
+The middle value is 3, however large the last one is. ⇒ နောက်ဆုံးတန်ဖိုး ဘယ်လောက်ကြီးကြီး အလယ်တန်ဖိုးသည် 3 ဖြစ်သည်။
+Nine people earn 2,000 a month and one earns 100,000. Which number describes a typical person? ⇒ လူကိုးယောက်က တစ်လ 2,000 ရပြီး တစ်ယောက်က 100,000 ရသည်။ သာမန်လူတစ်ယောက်ကို ဘယ်ဂဏန်းက ဖော်ပြသလဲ။
+The mean is 11,800, which nobody earns. The median is 2,000. ⇒ Mean သည် 11,800 ဖြစ်ပြီး ထိုလောက် ဘယ်သူမှ မရပါ။ Median သည် 2,000 ဖြစ်သည်။
+The median ⇒ Median
+The mean ⇒ Mean
+The largest value ⇒ အကြီးဆုံးတန်ဖိုး
+The sum ⇒ ပေါင်းလဒ်
+The distances are -2, 0 and 2. Their squares add up to 8, and 8 / 3 is 2.67. ⇒ အကွာအဝေးများသည် -2, 0 နှင့် 2 ဖြစ်သည်။ နှစ်ထပ်ကိန်းများ ပေါင်းလျှင် 8 ရပြီး 8 / 3 သည် 2.67 ဖြစ်သည်။
+Total divided by count ⇒ စုစုပေါင်းကို အရေအတွက်ဖြင့် စားခြင်း
+Middle value ⇒ အလယ်တန်ဖိုး
+Typical distance from the mean ⇒ Mean မှ ပုံမှန်အကွာအဝေး
+Distance from the mean in standard deviations ⇒ Standard deviation ဖြင့် တိုင်းသော mean မှ အကွာအဝေး
+Every value in a list is 7. What is the standard deviation? ⇒ List ထဲက တန်ဖိုးတိုင်းသည် 7 ဖြစ်သည်။ Standard deviation က ဘယ်လောက်လဲ။
+Nothing is any distance from the mean. ⇒ ဘာမှ mean မှ မကွာပါ။
+Write `z_scores(values)`: a list with the z-score of each value, rounded to 2 decimal places. Don't use a library. The values are never all equal. ⇒ `z_scores(values)` ကို ရေးပါ - တန်ဖိုးတစ်ခုစီ၏ z-score ကို ဒဿမ 2 နေရာအထိ ဖြတ်ထားသော list။ Library မသုံးပါနှင့်။ တန်ဖိုးအားလုံး တူနေသည်ဟူ၍ မရှိပါ။
+First the mean `m`, then `std = (sum((x - m) ** 2 for x in values) / len(values)) ** 0.5`, then one division per value. ⇒ အရင် mean `m`၊ ထို့နောက် `std = (sum((x - m) ** 2 for x in values) / len(values)) ** 0.5`၊ ထို့နောက် တန်ဖိုးတစ်ခုလျှင် စားခြင်းတစ်ကြိမ်။
+two values ⇒ တန်ဖိုး နှစ်ခု
+Multiply matrices, and see what makes an eigenvector special. ⇒ Matrix များကို မြှောက်ပြီး eigenvector က ဘာကြောင့် ထူးခြားသည်ကို ကြည့်ပါ။
+`A @ B` multiplies matrices in NumPy: each cell is the dot product of a row of A and a column of B. The inner sizes must match, so (2, 3) @ (3, 4) gives (2, 4). `A * B` is different: it multiplies cell by cell. ⇒ NumPy တွင် `A @ B` က matrix များကို မြှောက်သည် - cell တစ်ခုစီသည် A ၏ row တစ်ခုနှင့် B ၏ column တစ်ခုတို့၏ dot product ဖြစ်သည်။ အတွင်းဘက် အရွယ်အစားများ တူရမည်ဖြစ်သဖြင့် (2, 3) @ (3, 4) က (2, 4) ပေးသည်။ `A * B` က မတူပါ - cell တစ်ခုချင်း မြှောက်သည်။
+`A.T` swaps rows and columns. The **inverse** undoes a matrix: `np.linalg.inv(A) @ A` is the identity matrix, with ones on the diagonal and zeros elsewhere. ⇒ `A.T` က row နှင့် column ကို လဲသည်။ **Inverse** က matrix တစ်ခု၏ လုပ်ဆောင်ချက်ကို ပြန်ဖျက်သည် - `np.linalg.inv(A) @ A` သည် identity matrix ဖြစ်ပြီး diagonal တွင် 1 များ၊ ကျန်နေရာတွင် 0 များ ရှိသည်။
+Multiplying by a matrix usually turns a vector. An **eigenvector** is one that keeps its direction and is only stretched, and its **eigenvalue** says by how much: `A @ v == value * v`. The eigenvectors of a dataset point along its main directions of spread. That is how PCA squeezes many columns into a few. ⇒ Matrix ဖြင့် မြှောက်လျှင် vector က များသောအားဖြင့် လှည့်သွားသည်။ **Eigenvector** သည် ဦးတည်ရာ မပြောင်းဘဲ ဆွဲဆန့်ရုံသာ ခံရသော vector ဖြစ်ပြီး ၎င်း၏ **eigenvalue** က ဘယ်လောက် ဆွဲဆန့်သည်ကို ပြောသည် - `A @ v == value * v`။ Dataset တစ်ခု၏ eigenvector များသည် ၎င်း အဓိက ပြန့်နှံ့သည့် ဘက်များကို ညွှန်သည်။ PCA က column များစွာကို အနည်းငယ်အဖြစ် ချုံ့သည်မှာ ဤနည်း ဖြစ်သည်။
+Each row is added up: 1 + 2 and 3 + 4. ⇒ Row တစ်ခုစီကို ပေါင်းသည် - 1 + 2 နှင့် 3 + 4။
+A has shape (2, 3) and B has shape (3, 5). What is the shape of `A @ B`? ⇒ A ၏ shape သည် (2, 3)၊ B ၏ shape သည် (3, 5) ဖြစ်သည်။ `A @ B` ၏ shape က ဘာလဲ။
+The inner 3s match and disappear. The outer sizes stay. ⇒ အတွင်းဘက် 3 များ ကိုက်ညီပြီး ပျောက်သွားသည်။ အပြင်ဘက် အရွယ်အစားများ ကျန်သည်။
+They can't be multiplied ⇒ မြှောက်၍ မရပါ
+`T` swaps rows and columns. ⇒ `T` က row နှင့် column ကို လဲသည်။
+The inner sizes are 3 and 2, so they don't match. `A @ B.T` would work. ⇒ အတွင်းဘက် အရွယ်အစားများသည် 3 နှင့် 2 ဖြစ်သဖြင့် မကိုက်ညီပါ။ `A @ B.T` ဆိုလျှင် ရမည်။
+`A @ v` gives `[6, 3]` for `v = [2, 1]`. Is v an eigenvector of A? ⇒ `v = [2, 1]` အတွက် `A @ v` က `[6, 3]` ပေးသည်။ v သည် A ၏ eigenvector လား။
+`[6, 3]` is 3 times `[2, 1]`: same direction, three times as long. ⇒ `[6, 3]` သည် `[2, 1]` ၏ 3 ဆ ဖြစ်သည် - ဦးတည်ရာ တူပြီး သုံးဆ ရှည်သည်။
+Yes, with eigenvalue 3 ⇒ ဟုတ်သည်၊ eigenvalue 3
+Yes, with eigenvalue 2 ⇒ ဟုတ်သည်၊ eigenvalue 2
+No, the result is different from v ⇒ မဟုတ်ပါ၊ ရလဒ်က v နှင့် မတူပါ
+Multiplies cell by cell ⇒ Cell တစ်ခုချင်း မြှောက်သည်
+Rows and columns swapped ⇒ Row နှင့် column လဲထားသည်
+The matrix that undoes A ⇒ A ကို ပြန်ဖျက်သော matrix
+Only stretched, not turned ⇒ ဆွဲဆန့်ရုံသာ၊ မလှည့်ပါ
+Write `eigenvalue(A, v)`: if `A @ v` is a multiple of `v`, return that number as a float. Otherwise return `None`. No value in `v` is 0. ⇒ `eigenvalue(A, v)` ကို ရေးပါ - `A @ v` သည် `v` ၏ ဆတိုးကိန်း ဖြစ်လျှင် ထိုဂဏန်းကို float အဖြစ် return လုပ်ပါ။ မဟုတ်လျှင် `None` ကို return လုပ်ပါ။ `v` ထဲတွင် 0 မပါပါ။
+Divide: `ratio = (A @ v) / v`. When every number in `ratio` is the same (`np.allclose(ratio, ratio[0])`), that number is the eigenvalue. ⇒ စားပါ - `ratio = (A @ v) / v`။ `ratio` ထဲက ဂဏန်းတိုင်း တူလျှင် (`np.allclose(ratio, ratio[0])`) ထိုဂဏန်းသည် eigenvalue ဖြစ်သည်။
+stretched 3 times ⇒ 3 ဆ ဆွဲဆန့်ထားသည်
+turned ⇒ လှည့်သွားသည်
+other direction ⇒ အခြား ဦးတည်ရာ
+Use partial derivatives and the chain rule to see how a change travels through a calculation. ⇒ တွက်ချက်မှုတစ်ခုအတွင်း ပြောင်းလဲမှု ဘယ်လိုသွားသည်ကို partial derivative နှင့် chain rule ဖြင့် ကြည့်ပါ။
+With several inputs, take one at a time. The **partial derivative** of f by x says how fast f changes when only x moves. For `f = x**2 + 3*y` it is `2*x` by x, and `3` by y. All of them together are the **gradient**, which points in the direction where f grows fastest. ⇒ Input များစွာ ရှိလျှင် တစ်ကြိမ်လျှင် တစ်ခု ယူပါ။ f ၏ x အလိုက် **partial derivative** က x တစ်ခုတည်း ရွေ့သည့်အခါ f ဘယ်လောက်မြန်မြန် ပြောင်းသည်ကို ပြောသည်။ `f = x**2 + 3*y` အတွက် x အလိုက် `2*x`၊ y အလိုက် `3` ဖြစ်သည်။ အားလုံးပေါင်းလျှင် **gradient** ဖြစ်ပြီး f အမြန်ဆုံး ကြီးသည့်ဘက်ကို ညွှန်သည်။
+When one calculation feeds the next, multiply the rates. If y changes 3 times as fast as x, and z changes 2 times as fast as y, then z changes 6 times as fast as x. This is the **chain rule**. ⇒ တွက်ချက်မှုတစ်ခုက နောက်တစ်ခုသို့ ဆက်သွားလျှင် နှုန်းများကို မြှောက်ပါ။ y က x ထက် 3 ဆ မြန်ပြီး z က y ထက် 2 ဆ မြန်လျှင် z သည် x ထက် 6 ဆ မြန်သည်။ ဤသည်မှာ **chain rule** ဖြစ်သည်။
+For `z = (3*x + 1)**2`, call the inside y. Then z changes by `2*y` per y and y changes by `3` per x, so the derivative is `2*y*3`. Neural networks learn by doing exactly this, layer after layer. ⇒ `z = (3*x + 1)**2` အတွက် အတွင်းပိုင်းကို y ဟု ခေါ်ပါ။ z က y တစ်ယူနစ်လျှင် `2*y` ပြောင်းပြီး y က x တစ်ယူနစ်လျှင် `3` ပြောင်းသဖြင့် derivative သည် `2*y*3` ဖြစ်သည်။ Neural network များသည် ဤအတိုင်း layer တစ်ခုပြီးတစ်ခု လုပ်ပြီး သင်ယူသည်။
+f = 5*x + y**2. What is the partial derivative by x? ⇒ f = 5*x + y**2။ x အလိုက် partial derivative က ဘာလဲ။
+y is held still, so `y**2` doesn't change. Only `5*x` does, 5 for every 1. ⇒ y ကို ငြိမ်ထားသဖြင့် `y**2` မပြောင်းပါ။ `5*x` ကသာ 1 လျှင် 5 ပြောင်းသည်။
+5*x ⇒ 5*x
+2*y ⇒ 2*y
+5 + 2*y ⇒ 5 + 2*y
+y changes 4 times as fast as x, and z changes 5 times as fast as y. How fast does z change with x? ⇒ y က x ထက် 4 ဆ မြန်ပြီး z က y ထက် 5 ဆ မြန်သည်။ z က x နှင့်အတူ ဘယ်လောက်မြန်မြန် ပြောင်းသလဲ။
+Rates along a chain are multiplied: 4 * 5. ⇒ ကွင်းဆက်တစ်လျှောက် နှုန်းများကို မြှောက်သည် - 4 * 5။
+20 times ⇒ 20 ဆ
+9 times ⇒ 9 ဆ
+5 times ⇒ 5 ဆ
+This works out the derivative of (2*x + 3)**2. What does it print? ⇒ ဤ code က (2*x + 3)**2 ၏ derivative ကို တွက်သည်။ ဘာ print ထုတ်မလဲ။
+y is 5. The outside gives `2*y` = 10, times the inside rate 2. ⇒ y သည် 5 ဖြစ်သည်။ အပြင်ပိုင်းက `2*y` = 10 ပေးပြီး အတွင်းပိုင်း၏ နှုန်း 2 ဖြင့် မြှောက်သည်။
+Fill the gaps: the derivative of (4*x)**2 by the chain rule. ⇒ ကွက်လပ်များ ဖြည့်ပါ - chain rule ဖြင့် (4*x)**2 ၏ derivative။
+`y**2` changes by `2*y`, and `4*x` changes by 4. ⇒ `y**2` က `2*y` ပြောင်းပြီး `4*x` က 4 ပြောင်းသည်။
+Only x moves. `x * 5` changes by 5 for every 1. ⇒ x တစ်ခုတည်း ရွေ့သည်။ `x * 5` က 1 လျှင် 5 ပြောင်းသည်။
+Only one input moves ⇒ Input တစ်ခုတည်း ရွေ့သည်
+All the partial derivatives ⇒ Partial derivative အားလုံး
+Multiply the rates ⇒ နှုန်းများကို မြှောက်ပါ
+Flat: no change here ⇒ ပြားသည် - ဤနေရာတွင် မပြောင်းပါ
+Write `gradient(f, x, y)`: measure both partial derivatives of `f` at that point with a step of `h = 1e-5` in both directions, and return them as a tuple rounded to 3 decimal places. ⇒ `gradient(f, x, y)` ကို ရေးပါ - ထိုအမှတ်တွင် `f` ၏ partial derivative နှစ်ခုစလုံးကို `h = 1e-5` ခြေလှမ်းဖြင့် ဘက်နှစ်ဘက်စလုံး တိုင်းပြီး ဒဿမ 3 နေရာအထိ ဖြတ်ထားသော tuple အဖြစ် return လုပ်ပါ။
+For x: `(f(x + h, y) - f(x - h, y)) / (2 * h)`. Do the same for y, keeping x still. ⇒ x အတွက် - `(f(x + h, y) - f(x - h, y)) / (2 * h)`။ x ကို ငြိမ်ထားပြီး y အတွက်လည်း ထိုအတိုင်း လုပ်ပါ။
+x**2 + 3*y ⇒ x**2 + 3*y
+x * y ⇒ x * y
+another point ⇒ အခြားအမှတ်
+Find the lowest point of a function by walking downhill, the way models are trained. ⇒ Model များကို train သည့်နည်းအတိုင်း တောင်အောက်သို့ ဆင်းရင်း function တစ်ခု၏ အနိမ့်ဆုံးအမှတ်ကို ရှာပါ။
+Training a model means finding the numbers that make its error as small as possible. Picture the error as a landscape: you stand somewhere in fog and can only feel the slope under your feet. So you step downhill, again and again. That is **gradient descent**. ⇒ Model တစ်ခုကို train ခြင်းသည် ၎င်း၏ error ကို အနည်းဆုံး ဖြစ်စေသော ဂဏန်းများကို ရှာခြင်း ဖြစ်သည်။ Error ကို မြေပြင်အဖြစ် မြင်ကြည့်ပါ - သင်က မြူထဲတွင် ရပ်နေပြီး ခြေထောက်အောက်က ဆင်ခြေလျှောကိုသာ ခံစားရသည်။ ထို့ကြောင့် အောက်ဘက်သို့ ထပ်ခါထပ်ခါ လှမ်းဆင်းသည်။ ၎င်းသည် **gradient descent** ဖြစ်သည်။
+One step is `x = x - rate * slope`. A positive slope means uphill to the right, so you go left, and the minus sign takes care of it. Near the bottom the slope is almost 0, so the steps get smaller by themselves. ⇒ ခြေတစ်လှမ်းသည် `x = x - rate * slope` ဖြစ်သည်။ Slope အပေါင်းဆိုလျှင် ညာဘက်က အတက်ဖြစ်သဖြင့် ဘယ်ဘက်သို့ သွားရပြီး အနုတ်လက္ခဏာက ၎င်းကို လုပ်ပေးသည်။ အောက်ခြေအနီးတွင် slope သည် 0 နီးပါး ဖြစ်သဖြင့် ခြေလှမ်းများ အလိုလို သေးလာသည်။
+The **learning rate** sets the step size. Too small, and it takes for ever. Too large, and you jump over the valley and end up higher than before. It's the first setting to change when training goes wrong. ⇒ **Learning rate** က ခြေလှမ်းအရွယ်ကို သတ်မှတ်သည်။ သေးလွန်းလျှင် အလွန်ကြာသည်။ ကြီးလွန်းလျှင် ချိုင့်ကို ကျော်ပြီး အရင်ထက် ပိုမြင့်သည့်နေရာ ရောက်သွားသည်။ Training မှားယွင်းလျှင် ပထမဆုံး ပြောင်းသင့်သည့် setting ဖြစ်သည်။
+The slope of `x**2` at 5 is 10. One step of 0.1 * 10 goes from 5 to 4. ⇒ 5 တွင် `x**2` ၏ slope သည် 10 ဖြစ်သည်။ 0.1 * 10 ခြေတစ်လှမ်းက 5 မှ 4 သို့ သွားသည်။
+The slope at your position is -4. Which way does gradient descent move x? ⇒ သင့်နေရာ၏ slope သည် -4 ဖြစ်သည်။ Gradient descent က x ကို ဘယ်ဘက်သို့ ရွှေ့သလဲ။
+Minus a negative number is plus. The ground falls to the right, so you go right. ⇒ အနုတ်ဂဏန်းကို နုတ်လျှင် အပေါင်း ဖြစ်သည်။ မြေပြင်သည် ညာဘက်သို့ နိမ့်ဆင်းသဖြင့် ညာဘက်သို့ သွားသည်။
+Up: x gets larger ⇒ အပေါ်သို့ - x ကြီးလာသည်
+Down: x gets smaller ⇒ အောက်သို့ - x ငယ်လာသည်
+It stays where it is ⇒ နေရာမရွေ့ပါ
+Straight to 0 ⇒ 0 သို့ တိုက်ရိုက်
+The error jumps up and down and keeps growing. What do you try first? ⇒ Error က အတက်အကျဖြစ်ပြီး ဆက်ကြီးနေသည်။ ဘာကို အရင် စမ်းမလဲ။
+The steps are so large that they jump over the valley. ⇒ ခြေလှမ်းများ ကြီးလွန်းသဖြင့် ချိုင့်ကို ကျော်သွားသည်။
+A smaller learning rate ⇒ ပိုသေးသော learning rate
+A larger learning rate ⇒ ပိုကြီးသော learning rate
+More steps ⇒ ခြေလှမ်း ပိုများများ
+Fewer data ⇒ Data ပိုနည်းနည်း
+With a rate of 1.0 each step lands on the other side, equally far away. It never gets to 0. ⇒ Rate 1.0 ဖြင့် ခြေလှမ်းတိုင်းသည် အခြားတစ်ဖက်တွင် အကွာအဝေးတူ နေရာသို့ ရောက်သည်။ 0 သို့ ဘယ်တော့မှ မရောက်ပါ။
+Put the training loop in order. ⇒ Training loop ကို အစဉ်လိုက် စီပါ။
+Start somewhere, then repeat: find the slope, take a step. ⇒ တစ်နေရာမှ စပြီး ထပ်ခါထပ်ခါ လုပ်ပါ - slope ကို ရှာ၊ ခြေတစ်လှမ်း လှမ်း။
+Which way is uphill, and how steep ⇒ ဘယ်ဘက်က အတက်ဖြစ်ပြီး ဘယ်လောက် မတ်သည်
+Size of the steps ⇒ ခြေလှမ်းများ၏ အရွယ်
+Lowest point, slope 0 ⇒ အနိမ့်ဆုံးအမှတ်၊ slope 0
+The error to make small ⇒ လျှော့ချရမည့် error
+Write `descend(slope, x, rate, steps)`: take that many steps of gradient descent from `x`, where `slope` is a function, and return the last `x` rounded to 3 decimal places. ⇒ `descend(slope, x, rate, steps)` ကို ရေးပါ - `slope` သည် function ဖြစ်သည်။ `x` မှ စ၍ gradient descent ခြေလှမ်း ထိုအရေအတွက် လှမ်းပြီး နောက်ဆုံး `x` ကို ဒဿမ 3 နေရာအထိ ဖြတ်၍ return လုပ်ပါ။
+Inside `for _ in range(steps):` write `x = x - rate * slope(x)`. ⇒ `for _ in range(steps):` အတွင်း `x = x - rate * slope(x)` ဟု ရေးပါ။
+finds 3 ⇒ 3 ကို ရှာတွေ့သည်
+one step ⇒ ခြေတစ်လှမ်း
+no steps ⇒ ခြေလှမ်းမရှိ
+from the left ⇒ ဘယ်ဘက်မှ
+Teach a line to fit points with gradient descent: your first model trained by hand. ⇒ Gradient descent ဖြင့် မျဉ်းတစ်ကြောင်းကို အမှတ်များနှင့် ကိုက်အောင် သင်ပေးပါ - ကိုယ်တိုင် train သော ပထမဆုံး model ဖြစ်သည်။
+The model is `guess = w * x`. The error is the mean of `(w * x - y) ** 2` over all points. By the chain rule its slope is the mean of `2 * (w * x - y) * x`. ⇒ Model သည် `guess = w * x` ဖြစ်သည်။ Error သည် အမှတ်အားလုံးအပေါ် `(w * x - y) ** 2` ၏ ပျမ်းမျှ ဖြစ်သည်။ Chain rule အရ ၎င်း၏ slope သည် `2 * (w * x - y) * x` ၏ ပျမ်းမျှ ဖြစ်သည်။
+Start at `w = 0`, take 200 steps with a learning rate of 0.05, and return `w` rounded to 2 decimal places. ⇒ `w = 0` မှ စပါ၊ learning rate 0.05 ဖြင့် ခြေလှမ်း 200 လှမ်းပြီး `w` ကို ဒဿမ 2 နေရာအထိ ဖြတ်၍ return လုပ်ပါ။
+Write `fit(xs, ys)`. ⇒ `fit(xs, ys)` ကို ရေးပါ။
+Copy the two lines from the example into a loop of 200 steps. ⇒ ဥပမာထဲက စာကြောင်းနှစ်ကြောင်းကို ခြေလှမ်း 200 ရှိသော loop ထဲ ကူးထည့်ပါ။
+y = 2x ⇒ y = 2x
+y = -x ⇒ y = -x
+points not on a line ⇒ မျဉ်းပေါ်မှာ မရှိသော အမှတ်များ
+flat ⇒ ပြားနေသည်

@@ -1,0 +1,424 @@
+{
+ "u17-l1": {
+  "objective": "Predict a number with linear regression, and read what the model learned.",
+  "explain": [
+   "Linear regression draws the best straight line through your data: `price = w * size + b`. The **weight** w says how much the price changes for each extra square metre, and the **intercept** b is where the line starts.",
+   "With several columns there's one weight per column. In scikit-learn they're in `model.coef_`, and b is in `model.intercept_`. A large weight doesn't always mean an important column: metres and centimetres give very different weights for the same thing.",
+   "Judge it by its errors on test data. The **mean absolute error** (MAE) is in the unit you predict, so \"wrong by 12,000 on average\" makes sense to everyone. **R²** is 1 for perfect predictions and 0 for always guessing the mean."
+  ],
+  "example": "from sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\nX = [[50], [70], [90], [110]]      # square metres\ny = [150, 200, 260, 310]           # price in thousands\nmodel = LinearRegression().fit(X, y)\nprint(round(model.coef_[0], 2), round(model.intercept_, 1))\nprint(round(mean_absolute_error(y, model.predict(X)), 2))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "w, b = 3, 20\nsize = 10\nprint(w * size + b)",
+    "options": [
+     "50",
+     "33",
+     "230"
+    ],
+    "answer": 0,
+    "explain": "Weight times size, plus the intercept."
+   },
+   {
+    "type": "choice",
+    "prompt": "A model predicts salary with `w = 1500` for years of experience. What does it say?",
+    "options": [
+     "Each extra year adds about 1,500",
+     "Everyone earns 1,500",
+     "The first year is worth nothing",
+     "1,500 people were asked"
+    ],
+    "answer": 0,
+    "explain": "A weight is the change in the prediction for one more unit."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "real = [10, 20, 30]\nguess = [12, 18, 33]\nprint(round(sum(abs(r - g) for r, g in zip(real, guess)) / 3, 2))",
+    "options": [
+     "2.33",
+     "7",
+     "1.0"
+    ],
+    "answer": 0,
+    "explain": "The errors are 2, 2 and 3. Their mean is 7 / 3."
+   },
+   {
+    "type": "choice",
+    "prompt": "A model has an R² of 0 on the test data. How good is it?",
+    "options": [
+     "No better than always guessing the mean",
+     "Perfect",
+     "Wrong every time",
+     "Half of the answers are right"
+    ],
+    "answer": 0,
+    "explain": "1 would be perfect. It can even go below 0, when it's worse than the mean."
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "from sklearn.linear_model import LinearRegression\nmodel = LinearRegression()\nprint(model.predict([[5]]))\nmodel.fit([[1], [2]], [10, 20])",
+    "answer": 2,
+    "explain": "The model is asked to predict before it has learned anything. `fit` has to come first.",
+    "raises": "NotFittedError"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "coef_",
+      "One weight per column"
+     ],
+     [
+      "intercept_",
+      "The value when every input is 0"
+     ],
+     [
+      "MAE",
+      "Average size of the errors"
+     ],
+     [
+      "R²",
+      "1 is perfect, 0 is like the mean"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "Without a library, write `line(xs, ys)`: return the best `(w, b)`, both rounded to 2 decimal places. `w` is the sum of `(x - mx) * (y - my)` divided by the sum of `(x - mx) ** 2`, where mx and my are the means, and `b = my - w * mx`.",
+    "starter": "def line(xs, ys):\n    pass\n",
+    "tests": "check(\"y = 2x + 1\", lambda: line([1, 2, 3], [3, 5, 7]), (2.0, 1.0))\ncheck(\"house prices\", lambda: line([50, 70, 90, 110], [150, 200, 260, 310]), (2.7, 14.0))\ncheck(\"falling line\", lambda: line([0, 1, 2], [4, 3, 2]), (-1.0, 4.0), hidden=True)\n",
+    "solution": "def line(xs, ys):\n    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)\n    w = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)\n    return round(w, 2), round(my - w * mx, 2)\n",
+    "hint": "Work out both means first. `zip(xs, ys)` gives the pairs for the sum on top.",
+    "explain": ""
+   }
+  ]
+ },
+ "u17-l2": {
+  "objective": "Predict a category, with a probability you can act on.",
+  "explain": [
+   "**Logistic regression** is the first classifier to try, in spite of its name. It adds up weighted columns like a line does, then squeezes the result between 0 and 1 with the sigmoid function. You can read that as a probability.",
+   "`model.predict(X)` gives the category and `model.predict_proba(X)` the probabilities. The usual cut is 0.5, but you choose: a cancer check might warn from 0.1, because missing a case is far worse than a second look.",
+   "When one category is rare, accuracy misleads. If 1% of payments are fraud, a model that always says \"fine\" is 99% accurate and useless. Look at **precision** (how many alarms were real) and **recall** (how many real cases were found)."
+  ],
+  "example": "from sklearn.linear_model import LogisticRegression\n\nX = [[1], [2], [3], [4], [5], [6]]   # hours studied\ny = [0, 0, 0, 1, 1, 1]               # passed?\nmodel = LogisticRegression().fit(X, y)\nprint(model.predict([[2], [5]]).tolist())\nprint(model.predict_proba([[3.5]])[0].round(2).tolist())",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import math\nprint(1 / (1 + math.exp(0)))",
+    "options": [
+     "0.5",
+     "1.0",
+     "0.0"
+    ],
+    "answer": 0,
+    "explain": "The sigmoid of 0 is exactly in the middle."
+   },
+   {
+    "type": "choice",
+    "prompt": "`predict_proba` gives `[0.2, 0.8]`. What does the model think?",
+    "options": [
+     "Category 1, with 80% probability",
+     "Category 0, with 80% probability",
+     "Both are equally likely",
+     "It's wrong 20% of the time"
+    ],
+    "answer": 0,
+    "explain": "There's one number per category, in order, and they add up to 1."
+   },
+   {
+    "type": "choice",
+    "prompt": "A test for a dangerous illness must miss as few cases as possible. What do you change?",
+    "options": [
+     "Lower the cut, so it warns sooner",
+     "Raise the cut to 0.9",
+     "Use accuracy instead",
+     "Remove the healthy people"
+    ],
+    "answer": 0,
+    "explain": "A lower cut finds more real cases, at the price of more false alarms."
+   },
+   {
+    "type": "choice",
+    "prompt": "Only 1 in 100 emails is spam. A model that never says spam has what accuracy?",
+    "options": [
+     "99%",
+     "1%",
+     "50%",
+     "0%"
+    ],
+    "answer": 0,
+    "explain": "It's right about the other 99, and still finds no spam at all."
+   },
+   {
+    "type": "output",
+    "prompt": "8 of 10 alarms were real, out of 16 real cases. What are precision and recall?",
+    "code": "found, alarms, real = 8, 10, 16\nprint(found / alarms, found / real)",
+    "options": [
+     "0.8 0.5",
+     "0.5 0.8",
+     "0.8 0.8"
+    ],
+    "answer": 0,
+    "explain": "Precision is 8 of 10 alarms. Recall is 8 of 16 real cases."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Sigmoid",
+      "Squeezes a number between 0 and 1"
+     ],
+     [
+      "Precision",
+      "How many alarms were real"
+     ],
+     [
+      "Recall",
+      "How many real cases were found"
+     ],
+     [
+      "Threshold",
+      "The cut between yes and no"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "Write `classify(scores, cut)`: turn each score into a probability with the sigmoid `1 / (1 + e**-score)`, and return a list with 1 where it is at least `cut`, otherwise 0.",
+    "starter": "import math\n\ndef classify(scores, cut):\n    pass\n",
+    "tests": "check(\"cut 0.5\", lambda: classify([-2, 0, 3], 0.5), [0, 1, 1])\ncheck(\"careful cut\", lambda: classify([-2, 0, 3], 0.1), [1, 1, 1])\ncheck(\"strict cut\", lambda: classify([-2, 0, 3], 0.99), [0, 0, 0], hidden=True)\n",
+    "solution": "import math\n\ndef classify(scores, cut):\n    return [1 if 1 / (1 + math.exp(-s)) >= cut else 0 for s in scores]\n",
+    "hint": "`math.exp(-s)` is e to the power of minus s.",
+    "explain": ""
+   }
+  ]
+ },
+ "u17-l3": {
+  "objective": "Use decision trees and random forests, and know why many trees beat one.",
+  "explain": [
+   "A **decision tree** asks one question after another: is the income above 3,000? Is the person under 25? At each point it picks the question that separates the answers best. People can read the result, and you don't have to rescale any columns.",
+   "A tree that may grow freely learns every example by heart, mistakes included. That's overfitting. Limit it with `max_depth` or `min_samples_leaf`.",
+   "A **random forest** trains hundreds of trees, each on a random part of the rows and columns, and lets them vote. Each tree is wrong in its own way, so the errors cancel out. `feature_importances_` then shows which columns helped most."
+  ],
+  "example": "from sklearn.ensemble import RandomForestClassifier\nfrom sklearn.tree import DecisionTreeClassifier, export_text\n\nX = [[25, 1], [30, 0], [45, 1], [50, 0], [22, 0], [60, 1]]  # age, has a car\ny = [0, 0, 1, 1, 0, 1]\ntree = DecisionTreeClassifier(max_depth=2, random_state=0).fit(X, y)\nprint(export_text(tree, feature_names=[\"age\", \"car\"]))\nforest = RandomForestClassifier(n_estimators=50, random_state=0).fit(X, y)\nprint(forest.predict([[55, 0]]).tolist())",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "def tree(age, income):\n    if income > 3000:\n        return \"yes\"\n    if age < 25:\n        return \"no\"\n    return \"maybe\"\n\nprint(tree(30, 2000))",
+    "options": [
+     "maybe",
+     "yes",
+     "no"
+    ],
+    "answer": 0,
+    "explain": "The income isn't above 3,000 and the age isn't under 25."
+   },
+   {
+    "type": "choice",
+    "prompt": "A tree scores 100% on training data and 65% on test data. What do you try?",
+    "options": [
+     "Limit its depth",
+     "Let it grow deeper",
+     "Train on the test data",
+     "Remove the test data"
+    ],
+    "answer": 0,
+    "explain": "It has learned the examples by heart. A smaller tree has to find general rules."
+   },
+   {
+    "type": "output",
+    "prompt": "Five trees vote. What does the forest answer?",
+    "code": "votes = [1, 0, 1, 1, 0]\nprint(max(set(votes), key=votes.count))",
+    "options": [
+     "1",
+     "0",
+     "3"
+    ],
+    "answer": 0,
+    "explain": "Three trees say 1, two say 0."
+   },
+   {
+    "type": "choice",
+    "prompt": "Why does each tree of a forest see only a random part of the data?",
+    "options": [
+     "So that the trees make different mistakes",
+     "To use less memory",
+     "Because the rest is wrong",
+     "So that every tree is the same"
+    ],
+    "answer": 0,
+    "explain": "If all trees were alike, voting wouldn't help."
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "from sklearn.tree import DecisionTreeClassifier\nX = [[1], [2], [3]]\ny = [0, 1]\nDecisionTreeClassifier().fit(X, y)",
+    "answer": 3,
+    "explain": "There are 3 rows but only 2 answers. Every row needs a label.",
+    "raises": "ValueError"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "max_depth",
+      "Limits how many questions in a row"
+     ],
+     [
+      "n_estimators",
+      "Number of trees"
+     ],
+     [
+      "feature_importances_",
+      "Which columns helped most"
+     ],
+     [
+      "Leaf",
+      "The end of a branch, with the answer"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "A tree picks the cut that makes the fewest mistakes. Write `best_cut(xs, ys)`: for each value c in `xs`, predict 1 when `x >= c` and 0 otherwise. Return the c with the fewest wrong answers, and the smallest c when there's a tie.",
+    "starter": "def best_cut(xs, ys):\n    pass\n",
+    "tests": "check(\"clean cut\", lambda: best_cut([1, 2, 8, 9], [0, 0, 1, 1]), 8)\ncheck(\"one odd example\", lambda: best_cut([1, 2, 3, 4, 5], [0, 1, 0, 1, 1]), 2)\ncheck(\"any order\", lambda: best_cut([9, 1, 7, 3], [1, 0, 1, 0]), 7, hidden=True)\n",
+    "solution": "def best_cut(xs, ys):\n    def wrong(c):\n        return sum((x >= c) != (y == 1) for x, y in zip(xs, ys))\n    return min(sorted(xs), key=wrong)\n",
+    "hint": "Write a small function that counts the mistakes for one cut. `min(sorted(xs), key=wrong)` returns the first, so the smallest, of the best.",
+    "explain": ""
+   }
+  ]
+ },
+ "u17-l4": {
+  "objective": "Find groups in data that has no labels.",
+  "explain": [
+   "So far every row had a right answer. In **unsupervised learning** there is none: you ask the computer to find structure by itself. **Clustering** puts similar rows together, for example customers who shop alike.",
+   "**K-means** needs to know how many groups you want, k. It places k centres, gives each point to the nearest centre, moves each centre to the mean of its points, and repeats until nothing changes.",
+   "Because it measures distances, scale your columns first, or the one with the largest numbers decides everything. To choose k, plot the total distance for several values and look for the bend. The groups have no names: you look inside and decide what they mean."
+  ],
+  "example": "from sklearn.cluster import KMeans\n\nX = [[1, 1], [1, 2], [2, 1], [8, 8], [9, 8], [8, 9]]\nmodel = KMeans(n_clusters=2, n_init=10, random_state=0).fit(X)\nprint(model.labels_.tolist())\nprint(model.cluster_centers_.round(2).tolist())",
+  "exercises": [
+   {
+    "type": "choice",
+    "prompt": "Which task is unsupervised?",
+    "options": [
+     "Grouping customers by how they shop",
+     "Predicting tomorrow's temperature from past days",
+     "Telling spam from normal mail with marked examples",
+     "Guessing prices from past sales"
+    ],
+    "answer": 0,
+    "explain": "Only the grouping has no right answers to learn from."
+   },
+   {
+    "type": "arrange",
+    "prompt": "Put the steps of k-means in order.",
+    "lines": [
+     "Place k centres",
+     "Give each point to the nearest centre",
+     "Move each centre to the mean of its points",
+     "Repeat until nothing changes"
+    ],
+    "explain": "The two middle steps take turns until the groups settle."
+   },
+   {
+    "type": "output",
+    "prompt": "Each point goes to its nearest centre. What does this print?",
+    "code": "centres = [2, 10]\npoints = [1, 4, 7, 12]\nprint([min(range(2), key=lambda i: abs(p - centres[i])) for p in points])",
+    "options": [
+     "[0, 0, 1, 1]",
+     "[0, 1, 1, 1]",
+     "[1, 1, 0, 0]"
+    ],
+    "answer": 0,
+    "explain": "7 is 5 away from 2 but only 3 away from 10."
+   },
+   {
+    "type": "choice",
+    "prompt": "You cluster people by age (0 to 100) and income (0 to 100,000) without scaling. What happens?",
+    "options": [
+     "Income decides almost everything",
+     "Age decides almost everything",
+     "Both count the same",
+     "K-means stops with an error"
+    ],
+    "answer": 0,
+    "explain": "A difference of 1,000 in income swamps any difference in age."
+   },
+   {
+    "type": "choice",
+    "prompt": "K-means gives you the groups 0, 1 and 2. What does group 2 mean?",
+    "options": [
+     "Nothing yet: you look at its members to find out",
+     "It's the best group",
+     "It's the largest group",
+     "Its members are twice as similar"
+    ],
+    "answer": 0,
+    "explain": "The numbers are only names, and can change from run to run."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "K-means",
+      "Groups points around k centres"
+     ],
+     [
+      "Centre",
+      "Mean of a group's points"
+     ],
+     [
+      "k",
+      "How many groups"
+     ],
+     [
+      "Unsupervised",
+      "Learning without right answers"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "Write `inertia(points, centres)`: add up the squared distance from each number in `points` to its nearest centre. This is the total that k-means makes small.",
+    "starter": "def inertia(points, centres):\n    pass\n",
+    "tests": "check(\"two centres\", lambda: inertia([1, 3, 9], [2, 10]), 3)\ncheck(\"one centre\", lambda: inertia([1, 3], [2]), 2)\ncheck(\"exactly on the centres\", lambda: inertia([5, 7], [7, 5]), 0, hidden=True)\n",
+    "solution": "def inertia(points, centres):\n    return sum(min((p - c) ** 2 for c in centres) for p in points)\n",
+    "hint": "For one point, `min((p - c) ** 2 for c in centres)` is the distance to the nearest centre. Add them all up.",
+    "explain": ""
+   }
+  ]
+ },
+ "u17-c": {
+  "objective": "Write one round of k-means for points on a plane.",
+  "explain": [
+   "A round has two halves: give each point to its nearest centre, then move each centre to the mean of its points. Points are `(x, y)` tuples.",
+   "Compare squared distances, `(x1 - x2) ** 2 + (y1 - y2) ** 2`, and use the first centre when two are equally near. A centre that got no points stays where it is."
+  ],
+  "example": "points = [(0, 0), (2, 0)]\nprint(sum(p[0] for p in points) / 2, sum(p[1] for p in points) / 2)",
+  "exercises": [
+   {
+    "type": "write",
+    "prompt": "Write `step(points, centres)`: return the list of new centres as tuples, with every number rounded to 2 decimal places.",
+    "starter": "def step(points, centres):\n    pass\n",
+    "tests": "check(\"two groups\", lambda: step([(0, 0), (2, 0), (10, 10)], [(1, 1), (9, 9)]), [(1.0, 0.0), (10.0, 10.0)])\ncheck(\"one centre\", lambda: step([(1, 2), (3, 4)], [(0, 0)]), [(2.0, 3.0)])\ncheck(\"empty group stays\", lambda: step([(1, 1)], [(0, 0), (50, 50)]), [(1.0, 1.0), (50, 50)], hidden=True)\ncheck(\"rounding\", lambda: step([(0, 0), (0, 1), (1, 1)], [(0, 0)]), [(0.33, 0.67)], hidden=True)\n",
+    "solution": "def step(points, centres):\n    groups = [[] for _ in centres]\n    for p in points:\n        near = min(range(len(centres)), key=lambda i: (p[0] - centres[i][0]) ** 2 + (p[1] - centres[i][1]) ** 2)\n        groups[near].append(p)\n    out = []\n    for g, c in zip(groups, centres):\n        if g:\n            c = (round(sum(p[0] for p in g) / len(g), 2), round(sum(p[1] for p in g) / len(g), 2))\n        out.append(c)\n    return out\n",
+    "hint": "Make one empty list per centre and put each point into the list of its nearest centre. Then take the mean of x and of y in each list.",
+    "explain": ""
+   }
+  ]
+ }
+}

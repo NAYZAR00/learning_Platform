@@ -1,0 +1,114 @@
+// Learning path, Unit 4: loops (backend/data/lessons/u4.json)
+// ---- 1. for loops ----
+Repeat code once for every item in a sequence with a for loop. ⇒ for loop ဖြင့် အစဉ်လိုက်ထဲက item တစ်ခုစီအတွက် code ကို တစ်ကြိမ်စီ ထပ်ခါ run ပါ။
+A `for` loop runs its indented block once for every item. In `for letter in "abc":` the variable `letter` is `"a"`, then `"b"`, then `"c"`. ⇒ `for` loop သည် indent လုပ်ထားသော ၎င်း၏ block ကို item တစ်ခုစီအတွက် တစ်ကြိမ်စီ run သည်။ `for letter in "abc":` တွင် variable `letter` သည် `"a"`၊ ထို့နောက် `"b"`၊ ထို့နောက် `"c"` ဖြစ်သည်။
+The variable after `for` is an ordinary variable that holds the current item. Name it after what the items are: `for price in prices:`. ⇒ `for` နောက်က variable သည် လက်ရှိ item ကို သိမ်းထားသော သာမန် variable ဖြစ်သည်။ Item များ ဘာဖြစ်သည်ကို ကြည့်ပြီး အမည်ပေးပါ - `for price in prices:`။
+A common pattern is the running total: set `total = 0` before the loop, add to it inside the loop, and use it after the loop, on a line that isn't indented. ⇒ အသုံးများသော ပုံစံမှာ တဖြည်းဖြည်း ပေါင်းသွားသော စုစုပေါင်း ဖြစ်သည်။ Loop မတိုင်မီ `total = 0` ထားပါ၊ loop ထဲတွင် ပေါင်းထည့်ပါ၊ loop ပြီးမှ indent မလုပ်ထားသော စာကြောင်းတွင် ၎င်းကို သုံးပါ။
+The block runs once per character, in order, and each `print` starts a new line. ⇒ Block သည် စာလုံးတစ်လုံးလျှင် တစ်ကြိမ် အစဉ်လိုက် run ပြီး `print` တစ်ခုစီသည် စာကြောင်းအသစ်မှ စသည်။
+The `print` isn't indented, so it runs once, after the loop has added 1, 2 and 3. ⇒ `print` ကို indent မလုပ်ထားသဖြင့် loop က 1၊ 2၊ 3 ကို ပေါင်းပြီးမှ တစ်ကြိမ်တည်း run သည်။
+Only the indented line repeats. `print("done")` runs once at the end. ⇒ Indent လုပ်ထားသော စာကြောင်းသာ ထပ်ခါ run သည်။ `print("done")` သည် အဆုံးတွင် တစ်ကြိမ် run သည်။
+Fill the gap so the loop prints each fruit. ⇒ Loop က သစ်သီးတစ်ခုစီကို ထုတ်ပြစေရန် ကွက်လပ်ဖြည့်ပါ။
+A for loop is written `for item in items:`. ⇒ for loop ကို `for item in items:` ဟု ရေးသည်။
+The `for` line must end with a colon. ⇒ `for` စာကြောင်းကို colon (:) ဖြင့် ဆုံးရမည်။
+Order the lines so the program counts the words and prints 3. ⇒ ပရိုဂရမ်က စကားလုံးများကို ရေတွက်ပြီး 3 ဟု ထုတ်ပြစေရန် စာကြောင်းများကို စီပါ။
+Start the count before the loop, add one inside it, print after it. ⇒ Loop မတိုင်မီ အရေအတွက်ကို စထားပါ၊ loop ထဲတွင် တစ်ပေါင်းပါ၊ loop ပြီးမှ ထုတ်ပြပါ။
+Repeats for each item ⇒ Item တစ်ခုစီအတွက် ထပ်လုပ်သည်
+Holds the current item ⇒ လက်ရှိ item ကို သိမ်းထားသည်
+Runs once per item ⇒ Item တစ်ခုလျှင် တစ်ကြိမ် run သည်
+Runs once, at the end ⇒ အဆုံးတွင် တစ်ကြိမ်သာ run သည်
+Use a `for` loop to set `total` to the sum of `prices`, then print it. ⇒ `for` loop ကို သုံးပြီး `prices` ၏ ပေါင်းလဒ်ကို `total` ထဲ ထည့်ပါ၊ ထို့နောက် ထုတ်ပြပါ။
+Start with `total = 0`, then `for p in prices:` and add `p` to `total` inside the loop. ⇒ `total = 0` ဖြင့် စပါ၊ ထို့နောက် `for p in prices:` ကို ရေးပြီး loop ထဲတွင် `p` ကို `total` ထဲ ပေါင်းထည့်ပါ။
+prints 16 ⇒ 16 ကို ထုတ်ပြသည်
+uses a for loop ⇒ for loop ကို သုံးထားသည်
+works for other prices ⇒ အခြားဈေးနှုန်းများအတွက်လည်း မှန်သည်
+works for an empty list ⇒ List အလွတ်အတွက်လည်း မှန်သည်
+
+// ---- 2. range() ----
+Count with range() to repeat something a set number of times. ⇒ range() ဖြင့် ရေတွက်ပြီး တစ်ခုခုကို သတ်မှတ်ထားသော အကြိမ်အရေအတွက် ထပ်လုပ်ပါ။
+`range(5)` gives the numbers 0, 1, 2, 3, 4: it starts at 0 and stops **before** 5. So `for i in range(5):` runs 5 times. ⇒ `range(5)` သည် 0, 1, 2, 3, 4 ကို ပေးသည်။ 0 မှ စပြီး 5 **မတိုင်မီ** ရပ်သည်။ ထို့ကြောင့် `for i in range(5):` သည် 5 ကြိမ် run သည်။
+With two numbers you choose the start: `range(2, 6)` is 2, 3, 4, 5. A third number is the step: `range(0, 10, 3)` is 0, 3, 6, 9, and a negative step counts down. ⇒ ဂဏန်းနှစ်ခုဖြင့် အစကို ရွေးနိုင်သည်။ `range(2, 6)` သည် 2, 3, 4, 5 ဖြစ်သည်။ တတိယဂဏန်းသည် တစ်ခါတိုးသော ပမာဏ (step) ဖြစ်သည်။ `range(0, 10, 3)` သည် 0, 3, 6, 9 ဖြစ်ပြီး step သည် အနုတ်ကိန်းဖြစ်လျှင် နောက်ပြန် ရေတွက်သည်။
+`range` doesn't build a list by itself. Wrap it in `list()` to see the numbers: `list(range(3))` is `[0, 1, 2]`. ⇒ `range` သည် သူ့ဘာသာ list တစ်ခု မဆောက်ပါ။ ဂဏန်းများကို မြင်ရရန် `list()` ထဲ ထည့်ပါ။ `list(range(3))` သည် `[0, 1, 2]` ဖြစ်သည်။
+It starts at 0 and stops before 4. ⇒ 0 မှ စပြီး 4 မတိုင်မီ ရပ်သည်။
+It starts at 2 and stops before 5. ⇒ 2 မှ စပြီး 5 မတိုင်မီ ရပ်သည်။
+It counts in steps of 4 and stops before 10. ⇒ တစ်ခါလျှင် 4 တိုးပြီး ရေတွက်ကာ 10 မတိုင်မီ ရပ်သည်။
+How many times does `for i in range(5):` run its block? ⇒ `for i in range(5):` သည် ၎င်း၏ block ကို ဘယ်နှစ်ကြိမ် run သလဲ။
+`range(5)` has five numbers: 0 to 4. ⇒ `range(5)` တွင် 0 မှ 4 အထိ ဂဏန်းငါးခု ရှိသည်။
+It depends on i ⇒ i ပေါ် မူတည်သည်
+Fill the gap so it prints the numbers 1 to 5. ⇒ 1 မှ 5 အထိ ဂဏန်းများကို ထုတ်ပြစေရန် ကွက်လပ်ဖြည့်ပါ။
+The stop number isn't included, so to reach 5 you stop at 6. ⇒ ရပ်မည့်ဂဏန်း မပါဝင်သဖြင့် 5 အထိ ရောက်ရန် 6 တွင် ရပ်ရမည်။
+`i` is a number, and text can't be joined to a number with `+`. Use `str(i)` or a comma. ⇒ `i` သည် ဂဏန်းဖြစ်ပြီး စာသားနှင့် ဂဏန်းကို `+` ဖြင့် ဆက်၍ မရပါ။ `str(i)` သို့မဟုတ် ကော်မာကို သုံးပါ။
+Use `range()` to set `squares` to the sum of the squares of 1 to `n`. For n = 5 that is 1 + 4 + 9 + 16 + 25 = 55. ⇒ `range()` ကို သုံးပြီး 1 မှ `n` အထိ ဂဏန်းများ၏ နှစ်ထပ်ကိန်းများ ပေါင်းလဒ်ကို `squares` ထဲ ထည့်ပါ။ n = 5 အတွက် 1 + 4 + 9 + 16 + 25 = 55 ဖြစ်သည်။
+Loop `for i in range(1, n + 1):` so `n` itself is included, and add `i * i` each time. ⇒ `n` ကိုယ်တိုင်လည်း ပါစေရန် `for i in range(1, n + 1):` ဖြင့် loop လုပ်ပြီး အကြိမ်တိုင်း `i * i` ကို ပေါင်းပါ။
+n = 5 ⇒ n = 5
+uses range ⇒ range ကို သုံးထားသည်
+n = 3 ⇒ n = 3
+n = 1 ⇒ n = 1
+
+// ---- 3. while loops ----
+Repeat code for as long as a condition stays true with a while loop. ⇒ while loop ဖြင့် အခြေအနေ မှန်နေသမျှ code ကို ထပ်ခါ run ပါ။
+A `while` loop checks its condition, runs its block if it is `True`, then checks again. It stops as soon as the condition is `False`. ⇒ `while` loop သည် အခြေအနေကို စစ်သည်၊ `True` ဖြစ်လျှင် block ကို run ပြီး ထပ်စစ်သည်။ အခြေအနေ `False` ဖြစ်သည်နှင့် ရပ်သည်။
+Something inside the loop must move it towards stopping, usually by changing a variable. If nothing changes, the condition stays `True` and the loop never ends. ⇒ Loop ထဲတွင် ရပ်သွားစေမည့် တစ်ခုခု ပါရမည်၊ များသောအားဖြင့် variable တစ်ခုကို ပြောင်းခြင်း ဖြစ်သည်။ ဘာမှမပြောင်းလျှင် အခြေအနေသည် `True` ဖြစ်နေပြီး loop ဘယ်တော့မှ မဆုံးပါ။
+Use `while` when you don't know in advance how many times to repeat, like doubling money until it reaches 100. When you loop over items or a known count, `for` is simpler. ⇒ ဘယ်နှစ်ကြိမ် ထပ်လုပ်ရမည်ကို ကြိုမသိလျှင် `while` ကို သုံးပါ၊ ဥပမာ ငွေကို 100 ရောက်သည်အထိ နှစ်ဆတိုးခြင်း။ Item များ သို့မဟုတ် သိပြီးသား အရေအတွက်ဖြင့် loop လုပ်လျှင် `for` က ပိုလွယ်သည်။
+n becomes 3, 9, then 27. At 27 the condition is False and the loop stops. ⇒ n သည် 3၊ 9၊ ထို့နောက် 27 ဖြစ်လာသည်။ 27 တွင် အခြေအနေ False ဖြစ်ပြီး loop ရပ်သည်။
+When x reaches 0, `x > 0` is False, so 0 is never printed. ⇒ x သည် 0 ရောက်လျှင် `x > 0` သည် False ဖြစ်သဖြင့် 0 ကို ဘယ်တော့မှ မထုတ်ပြပါ။
+What is wrong with this loop? ⇒ ဤ loop တွင် ဘာမှားနေသလဲ။
+Nothing inside the loop changes `n`, so `n > 0` stays True for ever. ⇒ Loop ထဲတွင် `n` ကို ပြောင်းသည့်အရာ မရှိသဖြင့် `n > 0` သည် အမြဲ True ဖြစ်နေသည်။
+It never stops: n never changes ⇒ ဘယ်တော့မှ မရပ်ပါ၊ n ဘယ်တော့မှ မပြောင်းပါ
+It never runs ⇒ ဘယ်တော့မှ မ run ပါ
+It runs only once ⇒ တစ်ကြိမ်သာ run သည်
+When is a while loop a better fit than a for loop? ⇒ ဘယ်အချိန်တွင် while loop သည် for loop ထက် ပိုသင့်တော်သလဲ။
+`while` repeats until a condition changes. For a known list or count, `for` is clearer. ⇒ `while` သည် အခြေအနေ ပြောင်းသည်အထိ ထပ်လုပ်သည်။ သိပြီးသား list သို့မဟုတ် အရေအတွက်အတွက် `for` က ပိုရှင်းသည်။
+When you don't know how many times it must repeat ⇒ ဘယ်နှစ်ကြိမ် ထပ်လုပ်ရမည်ကို မသိသောအခါ
+When you loop over a list ⇒ List တစ်ခုကို loop လုပ်သောအခါ
+When you need range() ⇒ range() လိုသောအခါ
+Never ⇒ ဘယ်တော့မှ
+Fill the gap so it keeps adding until the total reaches 10. ⇒ စုစုပေါင်း 10 ရောက်သည်အထိ ဆက်ပေါင်းစေရန် ကွက်လပ်ဖြည့်ပါ။
+It must repeat while the total is under 10: 1, 3, 6, 10. ⇒ စုစုပေါင်း 10 အောက် ဖြစ်နေသမျှ ထပ်လုပ်ရမည် - 1, 3, 6, 10။
+Order the lines so the program prints 10, 6 and 2. ⇒ ပရိုဂရမ်က 10၊ 6 နှင့် 2 ကို ထုတ်ပြစေရန် စာကြောင်းများကို စီပါ။
+Print first, then subtract 4, so the values printed are 10, 6, 2. ⇒ အရင်ထုတ်ပြပြီးမှ 4 နုတ်သဖြင့် ထုတ်ပြသော တန်ဖိုးများမှာ 10, 6, 2 ဖြစ်သည်။
+`"1"` is text, so it can't be added to the number `count`. ⇒ `"1"` သည် စာသားဖြစ်သဖြင့် ဂဏန်းဖြစ်သော `count` နှင့် ပေါင်း၍ မရပါ။
+The balance grows by 10% each year. Use a `while` loop to set `years` to the number of years until `balance` is at least 200. ⇒ လက်ကျန်ငွေသည် နှစ်စဉ် 10% တိုးသည်။ `while` loop ကို သုံးပြီး `balance` အနည်းဆုံး 200 ဖြစ်ရန် ကြာမည့် နှစ်အရေအတွက်ကို `years` ထဲ ထည့်ပါ။
+Start `years = 0`. While `balance < 200`, multiply the balance by 1.1 and add 1 to `years`. ⇒ `years = 0` ဖြင့် စပါ။ `balance < 200` ဖြစ်နေသမျှ လက်ကျန်ငွေကို 1.1 ဖြင့် မြှောက်ပြီး `years` ကို 1 ပေါင်းပါ။
+from 100 ⇒ 100 မှ စလျှင်
+uses while ⇒ while ကို သုံးထားသည်
+from 150 ⇒ 150 မှ စလျှင်
+already 200 ⇒ 200 ရှိပြီးသား ဖြစ်လျှင်
+
+// ---- 4. break and continue ----
+Stop a loop early with break, or skip ahead with continue. ⇒ break ဖြင့် loop ကို စောစီးစွာ ရပ်ပါ၊ သို့မဟုတ် continue ဖြင့် ကျော်သွားပါ။
+`break` leaves the loop straight away, even if there are items left. It's handy when searching: stop as soon as you find what you want. ⇒ `break` သည် item များ ကျန်နေသေးလျှင်ပင် loop မှ ချက်ချင်း ထွက်သည်။ ရှာဖွေရာတွင် အသုံးဝင်သည်၊ လိုချင်သည်ကို တွေ့သည်နှင့် ရပ်နိုင်သည်။
+`continue` skips the rest of the block for this item and goes on to the next one. ⇒ `continue` သည် ဤ item အတွက် block ၏ ကျန်သည်ကို ကျော်ပြီး နောက် item သို့ ဆက်သွားသည်။
+`while True:` loops for ever on its own, so it is always paired with a `break` inside an `if`. ⇒ `while True:` သည် သူ့ချည်းဆိုလျှင် အမြဲ loop လုပ်နေမည်ဖြစ်၍ `if` ထဲက `break` နှင့် အမြဲ တွဲသုံးသည်။
+At 3 the loop stops completely, before printing. ⇒ 3 တွင် ထုတ်မပြမီ loop လုံးဝ ရပ်သည်။
+At 3 the print is skipped, then the loop carries on with 4. ⇒ 3 တွင် print ကို ကျော်ပြီး loop က 4 ဖြင့် ဆက်သွားသည်။
+Leaves the loop now ⇒ Loop မှ ယခု ချက်ချင်း ထွက်သည်
+Skips to the next item ⇒ နောက် item သို့ ကျော်သွားသည်
+Loops until a break ⇒ break မတွေ့မချင်း loop လုပ်သည်
+A good use for break ⇒ break ကို သုံးသင့်သော နေရာ
+Fill the gap so the loop stops at the first word longer than 3 letters. ⇒ စာလုံး 3 လုံးထက် ရှည်သော ပထမဆုံးစကားလုံးတွင် loop ရပ်စေရန် ကွက်လပ်ဖြည့်ပါ။
+`break` ends the loop once the first long word is found. ⇒ ပထမဆုံး စကားလုံးရှည်ကို တွေ့သည်နှင့် `break` က loop ကို အဆုံးသတ်သည်။
+n goes 5, 10, 15. 15 is the first value over 12, so the loop breaks there. ⇒ n သည် 5၊ 10၊ 15 ဖြစ်သွားသည်။ 15 သည် 12 ထက်ကြီးသော ပထမဆုံးတန်ဖိုးဖြစ်သဖြင့် loop ထိုနေရာတွင် ရပ်သည်။
+The line inside the `if` must be indented further than the `if`. ⇒ `if` ထဲက စာကြောင်းကို `if` ထက် ပိုပြီး indent လုပ်ရမည်။
+What does `continue` do inside a loop? ⇒ Loop ထဲတွင် `continue` က ဘာလုပ်သလဲ။
+`continue` moves on to the next item. `break` is the one that ends the loop. ⇒ `continue` သည် နောက် item သို့ ဆက်သွားသည်။ Loop ကို အဆုံးသတ်သည်မှာ `break` ဖြစ်သည်။
+Skips the rest of this round and starts the next ⇒ ဤအကြိမ်၏ ကျန်သည်ကို ကျော်ပြီး နောက်တစ်ကြိမ် စသည်
+Ends the loop ⇒ Loop ကို အဆုံးသတ်သည်
+Restarts from the first item ⇒ ပထမ item မှ ပြန်စသည်
+Pauses the program ⇒ ပရိုဂရမ်ကို ခဏရပ်သည်
+Set `first_big` to the first number in `numbers` greater than 10. Use a loop with `break`. If there is none, leave it as `None`. ⇒ `numbers` ထဲက 10 ထက်ကြီးသော ပထမဆုံးဂဏန်းကို `first_big` ထဲ ထည့်ပါ။ `break` ပါသော loop ကို သုံးပါ။ မရှိလျှင် `None` အတိုင်း ထားပါ။
+Loop over `numbers`. When `n > 10`, store it in `first_big` and `break`. ⇒ `numbers` ကို loop လုပ်ပါ။ `n > 10` ဖြစ်လျှင် ၎င်းကို `first_big` ထဲ သိမ်းပြီး `break` လုပ်ပါ။
+finds 12 ⇒ 12 ကို တွေ့သည်
+uses break ⇒ break ကို သုံးထားသည်
+none found ⇒ မတွေ့သောအခါ
+first item ⇒ ပထမ item ဖြစ်သောအခါ
+
+// ---- Challenge ----
+Combine a loop and an if / elif chain in the classic FizzBuzz puzzle. ⇒ နာမည်ကြီး FizzBuzz ပုစ္ဆာတွင် loop နှင့် if / elif အတွဲကို ပေါင်းစပ်ပါ။
+Go through the numbers 1 to `n`. For multiples of 3 print `Fizz`, for multiples of 5 print `Buzz`, for multiples of both print `FizzBuzz`, and otherwise print the number. ⇒ 1 မှ `n` အထိ ဂဏန်းများကို တစ်ခုချင်း ကြည့်ပါ။ 3 ၏ ဆတိုးကိန်းအတွက် `Fizz`၊ 5 ၏ ဆတိုးကိန်းအတွက် `Buzz`၊ နှစ်ခုလုံး၏ ဆတိုးကိန်းအတွက် `FizzBuzz`၊ မဟုတ်လျှင် ဂဏန်းကို ထုတ်ပြပါ။
+Order matters: check "both" first, or 15 will stop at `Fizz`. The tests change `n`. ⇒ အစဉ်က အရေးကြီးသည်။ "နှစ်ခုလုံး" ကို အရင်စစ်ပါ၊ မဟုတ်လျှင် 15 သည် `Fizz` တွင် ရပ်သွားမည်။ စစ်ဆေးမှုများက `n` ကို ပြောင်းစမ်းသည်။
+Print FizzBuzz from 1 to `n`, one value per line. ⇒ 1 မှ `n` အထိ FizzBuzz ကို တစ်ကြောင်းလျှင် တန်ဖိုးတစ်ခု ထုတ်ပြပါ။
+Loop with `range(1, n + 1)`. Check `i % 15 == 0` first, then 3, then 5, and `else:` prints `i`. ⇒ `range(1, n + 1)` ဖြင့် loop လုပ်ပါ။ `i % 15 == 0` ကို အရင်စစ်ပါ၊ ထို့နောက် 3၊ ထို့နောက် 5 ကို စစ်ပြီး `else:` တွင် `i` ကို ထုတ်ပြပါ။
+1 to 15 ⇒ 1 မှ 15 အထိ
+1 to 5 ⇒ 1 မှ 5 အထိ
+30 ends with FizzBuzz ⇒ 30 သည် FizzBuzz ဖြင့် ဆုံးသည်
+n = 0 prints nothing ⇒ n = 0 ဖြစ်လျှင် ဘာမှမထုတ်ပြပါ

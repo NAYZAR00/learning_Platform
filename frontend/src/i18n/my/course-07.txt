@@ -1,0 +1,1621 @@
+// Python Course, Module 07 (backend/data/course/python.json, module py-m07)
+
+// == Lesson 1: while loops
+Repeat a block with `while` as long as a condition is true. ⇒ အခြေအနေတစ်ခု မှန်နေသမျှ `while` ဖြင့် block တစ်ခုကို ထပ်ခါထပ်ခါ run ရန်။
+Change a variable inside the loop so the loop ends. ⇒ Loop ဆုံးစေရန် loop ထဲတွင် variable တစ်ခုကို ပြောင်းရန်။
+Recognise and avoid infinite loops. ⇒ အဆုံးမရှိ loop (infinite loop) များကို မှတ်မိပြီး ရှောင်ရန်။
+Keep asking for input until it is valid. ⇒ မှန်ကန်သည်အထိ input ကို ဆက်တောင်းရန်။
+Build counts and totals with a loop. ⇒ Loop ဖြင့် အရေအတွက်များနှင့် စုစုပေါင်းများ တွက်ရန်။
+So far every line of your programs ran at most once. Real programs repeat: a game keeps asking for guesses, a cash machine keeps asking for the PIN, a timer counts down.\n\nA **loop** repeats a block of code. Python has two kinds. This lesson covers the `while` loop, which repeats **while a condition stays true**. ⇒ ယခုအထိ သင့် program များ၏ စာကြောင်းတိုင်းသည် အများဆုံး တစ်ကြိမ်သာ run ခဲ့သည်။ တကယ့် program များက ထပ်ခါထပ်ခါ လုပ်သည် - ဂိမ်းက ခန့်မှန်းချက်များကို ဆက်မေးသည်၊ ငွေထုတ်စက်က PIN ကို ဆက်မေးသည်၊ timer က နောက်ပြန် ရေတွက်သည်။\n\n**Loop** ဆိုသည်မှာ code block တစ်ခုကို ထပ်ခါထပ်ခါ run ခြင်း ဖြစ်သည်။ Python တွင် နှစ်မျိုး ရှိသည်။ ဤသင်ခန်းစာတွင် **အခြေအနေတစ်ခု မှန်နေသမျှ** ထပ်လုပ်သော `while` loop ကို လေ့လာမည်။
+A **while loop** checks a condition; if it's true, it runs the indented block (the **body**), then checks again, and so on. When the condition becomes false, the program carries on after the loop.\n\n```\nwhile condition:\n    body\nafter the loop\n```\n\nEach run of the body is called an **iteration**. ⇒ **while loop** က အခြေအနေတစ်ခုကို စစ်သည်။ မှန်လျှင် ရွှေ့ထားသော block (**body**) ကို run ပြီး ထပ်စစ်သည်၊ ဤသို့ ဆက်သွားသည်။ အခြေအနေ မှားသွားသောအခါ program က loop ၏ နောက်မှ ဆက်သွားသည်။\n\n```\nwhile condition:\n    body\nafter the loop\n```\n\nBody ကို run သည့် တစ်ကြိမ်စီကို **iteration** ဟု ခေါ်သည်။
+- **Unknown number of repeats**: keep going until the user gets it right or types `done`.\n- **Validation**: ask again until the input makes sense.\n- **Simulations**: keep adding interest until the savings reach a goal.\n- **Less repetition**: one loop replaces dozens of copied lines. ⇒ - **ထပ်လုပ်ရမည့် အကြိမ်ရေ မသိခြင်း** - အသုံးပြုသူ မှန်သည်အထိ သို့မဟုတ် `done` ရိုက်သည်အထိ ဆက်လုပ်ပါ။\n- **Input စစ်ခြင်း** - အဓိပ္ပာယ်ရှိသော input ရသည်အထိ ထပ်မေးပါ။\n- **Simulation များ** - စုငွေ ပန်းတိုင်ရောက်သည်အထိ အတိုးကို ဆက်ပေါင်းပါ။\n- **ထပ်နေသော code နည်းသည်** - loop တစ်ခုက ကူးထားသော စာကြောင်း ဒါဇင်ပေါင်းများစွာကို အစားထိုးသည်။
+Python evaluates the condition **before every iteration**, including the first. If it's false at the start, the body never runs.\n\nSomething inside the body must eventually make the condition false, usually by changing a variable. Otherwise the loop runs forever: an **infinite loop**. (In the sandbox it is stopped by the time limit; in a terminal press Ctrl+C.)\n\nA typical counting loop has three parts: **start** a variable, **test** it in the condition, **update** it in the body:\n\n```\ncount = 1            # start\nwhile count <= 3:    # test\n    print(count)\n    count += 1       # update\n``` ⇒ Python က ပထမအကြိမ် အပါအဝင် **iteration တိုင်း မတိုင်မီ** အခြေအနေကို စစ်သည်။ အစကတည်းက မှားလျှင် body ဘယ်တော့မှ မ run ပါ။\n\nBody ထဲရှိ တစ်ခုခုက နောက်ဆုံးတွင် အခြေအနေကို မှားသွားစေရမည်၊ များသောအားဖြင့် variable တစ်ခုကို ပြောင်းခြင်းဖြင့် ဖြစ်သည်။ မဟုတ်လျှင် loop သည် အမြဲ run နေမည် - ၎င်းသည် **infinite loop** (အဆုံးမရှိ loop) ဖြစ်သည်။ (Sandbox တွင် အချိန်ကန့်သတ်ချက်က ရပ်ပေးသည်။ Terminal တွင် Ctrl+C နှိပ်ပါ။)\n\nပုံမှန် ရေတွက်သော loop တွင် အပိုင်းသုံးပိုင်း ရှိသည် - variable ကို **စတင်ပါ**၊ အခြေအနေတွင် **စစ်ပါ**၊ body ထဲတွင် **ပြောင်းပါ** -\n\n```\ncount = 1            # start\nwhile count <= 3:    # test\n    print(count)\n    count += 1       # update\n```
+`while`, a condition, then a colon. ⇒ `while`၊ အခြေအနေ၊ ထို့နောက် colon။
+The body is indented. ⇒ Body ကို ရွှေ့ထားသည်။
+The update (`count += 1`) makes the loop end. ⇒ ပြောင်းလဲမှု (`count += 1`) က loop ကို ဆုံးစေသည်။
+The first un-indented line runs after the loop. ⇒ မရွှေ့ထားသော ပထမစာကြောင်းသည် loop ပြီးမှ run သည်။
+Condition and body ⇒ အခြေအနေနှင့် body
+Trace the syntax example: count is 1, `1 <= 3` is true, print "Round 1", count becomes 2. Check again: true, "Round 2". Then "Round 3", count becomes 4, `4 <= 3` is false, so the loop ends and "Finished" prints.\n\n| count before | condition | prints |\n|---|---|---|\n| 1 | True | Round 1 |\n| 2 | True | Round 2 |\n| 3 | True | Round 3 |\n| 4 | False | (loop ends) | ⇒ Syntax ဥပမာကို လိုက်ကြည့်ပါ - count သည် 1၊ `1 <= 3` မှန်သဖြင့် "Round 1" ကို print သည်၊ count သည် 2 ဖြစ်လာသည်။ ထပ်စစ်သည် - မှန်သည်၊ "Round 2"။ ထို့နောက် "Round 3"၊ count သည် 4 ဖြစ်လာပြီး `4 <= 3` မှားသဖြင့် loop ဆုံးကာ "Finished" ကို print သည်။\n\n| စစ်ချိန်ရှိ count | အခြေအနေ | print သည် |\n|---|---|---|\n| 1 | True | Round 1 |\n| 2 | True | Round 2 |\n| 3 | True | Round 3 |\n| 4 | False | (loop ဆုံးသည်) |
+Changing the loop variable ⇒ Loop variable ကို ပြောင်းခြင်း
+The update can be anything that moves towards the end: `count += 1`, `n -= 1`, `balance = balance * 1.05`, `n = n // 10`. Make sure it moves in the **right direction**: counting down with `n += 1` never reaches 0. ⇒ ပြောင်းလဲမှုသည် အဆုံးဆီသို့ ဦးတည်သော မည်သည့်အရာမဆို ဖြစ်နိုင်သည် - `count += 1`, `n -= 1`, `balance = balance * 1.05`, `n = n // 10`။ **မှန်ကန်သော ဦးတည်ချက်** ဖြင့် သွားပါစေ - `n += 1` ဖြင့် နောက်ပြန် ရေတွက်လျှင် 0 ကို ဘယ်တော့မှ မရောက်ပါ။
+Infinite loops ⇒ အဆုံးမရှိ loop များ
+```\nn = 1\nwhile n <= 3:\n    print(n)     # forgot n += 1: prints 1 forever\n```\n\nCommon causes: no update, an update outside the loop (wrong indentation), or a condition that can never become false, like `while n != 10:` while adding 3 each time. ⇒ ```\nn = 1\nwhile n <= 3:\n    print(n)     # forgot n += 1: prints 1 forever\n```\n\nအဖြစ်များသော အကြောင်းရင်းများ - ပြောင်းလဲမှု မရှိခြင်း၊ ပြောင်းလဲမှုက loop ၏ အပြင်တွင် ရှိခြင်း (indentation မှားခြင်း)၊ သို့မဟုတ် ဘယ်တော့မှ မမှားနိုင်သော အခြေအနေ၊ ဥပမာ တစ်ကြိမ်လျှင် 3 ပေါင်းနေစဉ် `while n != 10:`။
+Input loops ⇒ Input loop များ
+A loop can keep asking until the answer is acceptable. Ask once before the loop, then ask again at the end of the body:\n\n```\nanswer = input("Yes or no? ")\nwhile answer != "yes" and answer != "no":\n    print("Please type yes or no")\n    answer = input("Yes or no? ")\n```\n\nA **sentinel** value such as `0` or `done` can also mean "stop": `while text != "done":`. ⇒ လက်ခံနိုင်သော အဖြေ ရသည်အထိ loop က ဆက်မေးနိုင်သည်။ Loop မတိုင်မီ တစ်ကြိမ် မေးပြီး body ၏ အဆုံးတွင် ထပ်မေးပါ -\n\n```\nanswer = input("Yes or no? ")\nwhile answer != "yes" and answer != "no":\n    print("Please type yes or no")\n    answer = input("Yes or no? ")\n```\n\n`0` သို့မဟုတ် `done` ကဲ့သို့ **sentinel** တန်ဖိုးကိုလည်း "ရပ်" ဟု အဓိပ္ပာယ်ပေးနိုင်သည် - `while text != "done":`။
+Counting and totals ⇒ ရေတွက်ခြင်းနှင့် စုစုပေါင်းများ
+Set a counter or total **before** the loop, update it **inside**, and use it **after**:\n\n```\ntotal = 0\nn = 1\nwhile n <= 5:\n    total += n\n    n += 1\nprint(total)    # 15\n``` ⇒ Counter သို့မဟုတ် total ကို loop **မတိုင်မီ** သတ်မှတ်၊ **အတွင်း** တွင် ပြောင်း၊ **ပြီးမှ** သုံးပါ -\n\n```\ntotal = 0\nn = 1\nwhile n <= 5:\n    total += n\n    n += 1\nprint(total)    # 15\n```
+Counting up ⇒ တက်၍ ရေတွက်ခြင်း
+Checked before every round. ⇒ အကျော့တိုင်း မတိုင်မီ စစ်သည်။
+The body. ⇒ Body။
+Move towards the end. ⇒ အဆုံးဆီသို့ သွားသည်။
+Runs once the condition is False. ⇒ အခြေအနေ False ဖြစ်သည်နှင့် run သည်။
+Start high. ⇒ ဂဏန်းကြီးမှ စသည်။
+Stop when n reaches 0. ⇒ n သည် 0 ရောက်လျှင် ရပ်သည်။
+Show the number. ⇒ ဂဏန်းကို ပြသည်။
+Count down. ⇒ နောက်ပြန် ရေတွက်သည်။
+Ask once before the loop. ⇒ Loop မတိုင်မီ တစ်ကြိမ် မေးသည်။
+Repeat while the answer is unacceptable. ⇒ အဖြေကို လက်မခံနိုင်သမျှ ထပ်လုပ်သည်။
+Explain the problem. ⇒ ပြဿနာကို ရှင်းပြသည်။
+Ask again: this is the update. ⇒ ထပ်မေးသည် - ဤသည်မှာ ပြောင်းလဲမှု ဖြစ်သည်။
+Only reached with a valid answer. ⇒ အဖြေ မှန်ကန်မှသာ ရောက်သည်။
+Total until a sentinel ⇒ Sentinel မတွေ့မချင်း ပေါင်းခြင်း
+The total starts at 0. ⇒ Total ကို 0 မှ စသည်။
+First answer. ⇒ ပထမ အဖြေ။
+0 means stop. ⇒ 0 သည် ရပ်ရန် ဖြစ်သည်။
+Add the number. ⇒ ဂဏန်းကို ပေါင်းသည်။
+Next answer. ⇒ နောက် အဖြေ။
+Use the total after the loop. ⇒ Loop ပြီးမှ total ကို သုံးသည်။
+Doubling until a limit ⇒ ကန့်သတ်ချက်အထိ နှစ်ဆတိုးခြင်း
+Start with 1. ⇒ 1 ဖြင့် စသည်။
+Count the iterations. ⇒ Iteration များကို ရေတွက်သည်။
+Keep going while under 100. ⇒ 100 အောက် ဖြစ်နေသမျှ ဆက်လုပ်သည်။
+Double it. ⇒ နှစ်ဆတိုးသည်။
+Count a day. ⇒ တစ်ရက် ရေတွက်သည်။
+1, 2, 4, ... 128 after 7 doublings. ⇒ 1, 2, 4, ... နှစ်ဆတိုးခြင်း 7 ကြိမ်ပြီးနောက် 128။
+Keep playing while the player has lives left. ⇒ ကစားသူတွင် အသက်ကျန်နေသမျှ ဆက်ကစားပါ။
+Ask again until the email or age is valid. ⇒ Email သို့မဟုတ် အသက် မှန်ကန်သည်အထိ ထပ်မေးပါ။
+Finance ⇒ ဘဏ္ဍာရေး
+Add interest until a savings target is reached. ⇒ စုငွေ ပန်းတိုင်ရောက်သည်အထိ အတိုးကို ပေါင်းပါ။
+Menus ⇒ Menu များ
+Show the menu until the user chooses Quit. ⇒ အသုံးပြုသူက Quit ရွေးသည်အထိ menu ကို ပြပါ။
+if or while? ⇒ if လား while လား။
+Both test a condition; one does it again and again. ⇒ နှစ်ခုလုံးက အခြေအနေကို စစ်သည်။ တစ်ခုက ၎င်းကို ထပ်ခါထပ်ခါ လုပ်သည်။
+Runs the block ⇒ Block ကို run သည်
+at most once ⇒ အများဆုံး တစ်ကြိမ်
+as long as the condition holds ⇒ အခြေအနေ မှန်နေသမျှ
+Condition checked ⇒ အခြေအနေကို စစ်သည်
+once ⇒ တစ်ကြိမ်
+before every iteration ⇒ iteration တိုင်း မတိုင်မီ
+Needs an update ⇒ ပြောင်းလဲမှု လိုသည်
+yes, or it never ends ⇒ လိုသည်၊ မဟုတ်လျှင် ဘယ်တော့မှ မဆုံးပါ
+a decision ⇒ ဆုံးဖြတ်ချက်
+repetition ⇒ ထပ်ခါလုပ်ခြင်း
+No update ⇒ ပြောင်းလဲမှု မရှိခြင်း
+Without changing n, the condition stays True forever. ⇒ n ကို မပြောင်းလျှင် အခြေအနေသည် အမြဲ True ဖြစ်နေမည်။
+Update outside the loop ⇒ Loop ၏ အပြင်တွင် ပြောင်းခြင်း
+Indentation decides what is in the body. ⇒ Body ထဲတွင် ဘာပါသည်ကို indentation က ဆုံးဖြတ်သည်။
+Forgetting to ask again ⇒ ထပ်မေးရန် မေ့ခြင်း
+The answer must be read again inside the loop. ⇒ အဖြေကို loop ထဲတွင် ထပ်ဖတ်ရမည်။
+Off by one ⇒ တစ်ခု လွဲခြင်း
+Check the first and last values: `<` versus `<=`. ⇒ ပထမနှင့် နောက်ဆုံး တန်ဖိုးများကို စစ်ပါ - `<` လား `<=` လား။
+Start, test, update: check all three are there. ⇒ စတင်၊ စစ်၊ ပြောင်း - သုံးခုလုံး ပါမပါ စစ်ပါ။
+Trace the first and last iterations to catch off-by-one errors. ⇒ တစ်ခုလွဲသော အမှားများကို ဖမ်းရန် ပထမနှင့် နောက်ဆုံး iteration ကို လိုက်ကြည့်ပါ။
+Use a clear sentinel (`0`, `done`) and say it in the prompt. ⇒ ရှင်းလင်းသော sentinel (`0`, `done`) ကို သုံးပြီး prompt တွင် ဖော်ပြပါ။
+Set totals and counters before the loop. ⇒ Total နှင့် counter များကို loop မတိုင်မီ သတ်မှတ်ပါ။
+Prefer `for` when you know what to loop over (next lesson). ⇒ ဘာကို loop လုပ်မည် သိလျှင် `for` ကို ဦးစားပေးပါ (နောက်သင်ခန်းစာ)။
+`while condition:` repeats its body while the condition is true. ⇒ `while condition:` သည် အခြေအနေ မှန်နေသမျှ ၎င်း၏ body ကို ထပ်လုပ်သည်။
+The condition is checked before every iteration. ⇒ အခြေအနေကို iteration တိုင်း မတိုင်မီ စစ်သည်။
+The body must change something so the loop can end. ⇒ Loop ဆုံးနိုင်ရန် body က တစ်ခုခုကို ပြောင်းရမည်။
+Input loops ask before the loop and again at the end of the body. ⇒ Input loop များက loop မတိုင်မီ မေးပြီး body ၏ အဆုံးတွင် ထပ်မေးသည်။
+Totals and counters start before the loop. ⇒ Total နှင့် counter များကို loop မတိုင်မီ စတင်သည်။
+4 < 4 is False, so 4 isn't printed. ⇒ 4 < 4 သည် False ဖြစ်သဖြင့် 4 ကို မ print ပါ။
+The loop stops before printing 4. ⇒ 4 ကို မ print မီ loop ရပ်သည်။
+n starts at 1 and is printed before the update. ⇒ n သည် 1 မှ စပြီး မပြောင်းမီ print သည်။
+The condition is False at the start, so the body never runs. ⇒ အခြေအနေသည် အစကတည်းက False ဖြစ်သဖြင့် body ဘယ်တော့မှ မ run ပါ။
+10 > 10 is False. ⇒ 10 > 10 သည် False ဖြစ်သည်။
+done is outside the loop. ⇒ done သည် loop ၏ အပြင်တွင် ရှိသည်။
+4 is included because of <=. ⇒ <= ကြောင့် 4 ပါသည်။
+5 isn't added. ⇒ 5 ကို မပေါင်းပါ။
+20, 10, 5, 2, 1: four halvings. ⇒ 20, 10, 5, 2, 1 - ထက်ဝက်ခွဲခြင်း လေးကြိမ်။
+The loop stops once n is 1. ⇒ n သည် 1 ဖြစ်သည်နှင့် loop ရပ်သည်။
+n is halved, not reduced by 1. ⇒ n ကို ထက်ဝက်ခွဲသည်၊ 1 လျှော့ခြင်း မဟုတ်ပါ။
+Which loop never ends? ⇒ မည်သည့် loop သည် ဘယ်တော့မှ မဆုံးသနည်း။
+n goes 0, 3, 6, 9, 12... and is never exactly 10. ⇒ n သည် 0, 3, 6, 9, 12... ဖြစ်သွားပြီး 10 အတိအကျ ဘယ်တော့မှ မဖြစ်ပါ။
+n reaches 12, which isn't < 10. ⇒ n သည် 12 ရောက်ပြီး ၎င်းသည် < 10 မဟုတ်ပါ။
+n reaches 0. ⇒ n သည် 0 ရောက်သည်။
+n reaches 128. ⇒ n သည် 128 ရောက်သည်။
+The while line needs a colon. ⇒ while စာကြောင်းတွင် colon လိုသည်။
+Complete the countdown so it prints 3, 2, 1. ⇒ 3, 2, 1 ကို print စေရန် နောက်ပြန်ရေတွက်မှုကို ဖြည့်ပါ။
+Repeat while n > 0, counting down. ⇒ n > 0 ဖြစ်နေသမျှ ထပ်လုပ်ပြီး နောက်ပြန် ရေတွက်သည်။
+Repeats while a condition is True ⇒ အခြေအနေ True ဖြစ်နေသမျှ ထပ်လုပ်သည်
+Iteration ⇒ Iteration
+One run of the body ⇒ Body ကို run သည့် တစ်ကြိမ်
+Sentinel ⇒ Sentinel
+A value that means stop ⇒ ရပ်ရန် အဓိပ္ပာယ်ရသော တန်ဖိုး
+Infinite loop ⇒ Infinite loop
+A loop whose condition never becomes False ⇒ အခြေအနေ ဘယ်တော့မှ False မဖြစ်သော loop
+Arrange the lines so the program prints 1, 2, 3 and then `end`. ⇒ Program က 1, 2, 3 ပြီးလျှင် `end` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Start, test, body, update, then the line after the loop. ⇒ စတင်၊ စစ်၊ body၊ ပြောင်း၊ ထို့နောက် loop နောက်က စာကြောင်း။
+Use a while loop to print the numbers 5, 10, 15, 20 on separate lines. ⇒ 5, 10, 15, 20 ကို စာကြောင်းတစ်ကြောင်းစီတွင် print ရန် while loop ကို သုံးပါ။
+
+// == Lesson 2: for loops
+Repeat a block once for each item in a string or list with `for`. ⇒ `for` ဖြင့် string သို့မဟုတ် list ထဲက အရာတစ်ခုစီအတွက် block ကို တစ်ကြိမ်စီ run ရန်။
+Use the loop variable inside the body. ⇒ Body ထဲတွင် loop variable ကို သုံးရန်။
+Build totals, counts and new strings in a loop. ⇒ Loop ထဲတွင် စုစုပေါင်း၊ အရေအတွက်နှင့် string အသစ်များ တည်ဆောက်ရန်။
+Combine `for` with `if` to filter items. ⇒ အရာများကို စစ်ထုတ်ရန် `for` ကို `if` နှင့် ပေါင်းစပ်ရန်။
+Choose between `for` and `while`. ⇒ `for` နှင့် `while` ကြား ရွေးရန်။
+Often you know exactly what to repeat over: each letter of a word, each price in a basket, each name in a list. A `while` loop with an index would work, but Python has a neater tool.\n\nThe `for` loop goes through a sequence **one item at a time** and stops by itself at the end. ⇒ ဘာကို ထပ်လုပ်ရမည်ကို မကြာခဏ အတိအကျ သိသည် - စကားလုံးတစ်ခု၏ အက္ခရာတစ်လုံးစီ၊ ဈေးခြင်းထဲက ဈေးတစ်ခုစီ၊ စာရင်းထဲက အမည်တစ်ခုစီ။ Index ပါသော `while` loop ဖြင့် ရသော်လည်း Python တွင် ပိုသပ်ရပ်သော ကိရိယာ ရှိသည်။\n\n`for` loop က အစဉ်တစ်ခုကို **တစ်ကြိမ်လျှင် အရာတစ်ခု** သွားပြီး အဆုံးတွင် သူ့ဘာသာ ရပ်သည်။
+A **for loop** runs its body once for every item in a sequence (an **iterable**), putting the current item in the **loop variable**:\n\n```\nfor item in sequence:\n    body uses item\n```\n\nStrings give their characters; lists give their items, in order. ⇒ **for loop** က အစဉ်တစ်ခု (**iterable**) ထဲက အရာတိုင်းအတွက် ၎င်း၏ body ကို တစ်ကြိမ်စီ run ပြီး လက်ရှိအရာကို **loop variable** ထဲ ထည့်သည် -\n\n```\nfor item in sequence:\n    body uses item\n```\n\nString များက ၎င်းတို့၏ စာလုံးများကို၊ list များက ၎င်းတို့၏ အရာများကို အစဉ်အတိုင်း ပေးသည်။
+- **No counter to manage**: the loop can't run forever or skip an item.\n- **Reads like English**: `for price in prices:`.\n- **Everywhere in Python**: strings, lists, ranges, files and more all work with `for`. ⇒ - **စီမံရမည့် counter မရှိ** - loop သည် အဆုံးမရှိ မ run နိုင်၊ အရာတစ်ခုကိုလည်း မကျော်နိုင်ပါ။\n- **အင်္ဂလိပ်စာကဲ့သို့ ဖတ်ရသည်** - `for price in prices:`။\n- **Python တစ်ခုလုံးတွင် သုံးသည်** - string, list, range, file စသည်အားလုံး `for` ဖြင့် အလုပ်လုပ်သည်။
+Python takes the first item, assigns it to the loop variable and runs the body; then the second item, and so on. After the last item, the loop ends and the program continues.\n\nThe loop variable is an ordinary variable. After the loop it still holds the last item. Changing it inside the body doesn't change the sequence. ⇒ Python က ပထမအရာကို ယူပြီး loop variable ထဲ ထည့်ကာ body ကို run သည်။ ထို့နောက် ဒုတိယအရာ၊ ဤသို့ ဆက်သွားသည်။ နောက်ဆုံးအရာ ပြီးလျှင် loop ဆုံးပြီး program ဆက်သွားသည်။\n\nLoop variable သည် သာမန် variable ဖြစ်သည်။ Loop ပြီးနောက် ၎င်းတွင် နောက်ဆုံးအရာ ကျန်နေဆဲ ဖြစ်သည်။ Body ထဲတွင် ၎င်းကို ပြောင်းလျှင် အစဉ်ကို မပြောင်းပါ။
+`for`, a variable name, `in`, the sequence, a colon. ⇒ `for`၊ variable အမည်၊ `in`၊ အစဉ်၊ colon။
+The body runs once per item. ⇒ Body သည် အရာတစ်ခုလျှင် တစ်ကြိမ် run သည်။
+Name the variable after one item: `price` for `prices`. ⇒ Variable ကို အရာတစ်ခုကို ရည်ညွှန်းသည့်အမည် ပေးပါ - `prices` အတွက် `price`။
+Totals start before the loop. ⇒ Total များကို loop မတိုင်မီ စတင်သည်။
+Looping over a sequence ⇒ အစဉ်တစ်ခုကို loop လုပ်ခြင်း
+```\nfor name in ["Ana", "Ben", "Cy"]:\n    print("Hello,", name)\n```\n\n| iteration | name | prints |\n|---|---|---|\n| 1 | "Ana" | Hello, Ana |\n| 2 | "Ben" | Hello, Ben |\n| 3 | "Cy" | Hello, Cy | ⇒ ```\nfor name in ["Ana", "Ben", "Cy"]:\n    print("Hello,", name)\n```\n\n| iteration | name | print သည် |\n|---|---|---|\n| 1 | "Ana" | Hello, Ana |\n| 2 | "Ben" | Hello, Ben |\n| 3 | "Cy" | Hello, Cy |
+The loop variable ⇒ Loop variable
+Pick a meaningful singular name: `for word in words`, `for score in scores`, `for ch in text`. It gets a new value at the start of each iteration, so you don't update it yourself. ⇒ အဓိပ္ပာယ်ရှိသော ဧကဝုစ်အမည်ကို ရွေးပါ - `for word in words`, `for score in scores`, `for ch in text`။ Iteration တိုင်း၏ အစတွင် ၎င်းက တန်ဖိုးအသစ် ရသဖြင့် သင်ကိုယ်တိုင် ပြောင်းရန် မလိုပါ။
+Accumulating results ⇒ ရလဒ်များကို စုဆောင်းခြင်း
+The accumulator pattern works with any type:\n\n```\ntotal = 0              # number\nfor n in numbers:\n    total += n\n\nresult = ""            # string\nfor ch in word:\n    result = ch + result     # builds the word backwards\n``` ⇒ Accumulator ပုံစံသည် မည်သည့် type နှင့်မဆို အလုပ်လုပ်သည် -\n\n```\ntotal = 0              # number\nfor n in numbers:\n    total += n\n\nresult = ""            # string\nfor ch in word:\n    result = ch + result     # builds the word backwards\n```
+Looping over strings ⇒ String များကို loop လုပ်ခြင်း
+A string is a sequence of characters, so `for ch in text:` visits every character, spaces and punctuation included. Combine it with `if` to count or filter:\n\n```\nvowels = 0\nfor ch in text.lower():\n    if ch in "aeiou":\n        vowels += 1\n```\n\nUse `.split()` first to loop over **words** instead of characters. ⇒ String သည် စာလုံးများ၏ အစဉ်ဖြစ်သဖြင့် `for ch in text:` က space နှင့် ပုဒ်ဖြတ်များ အပါအဝင် စာလုံးတိုင်းသို့ သွားသည်။ ရေတွက်ရန် သို့မဟုတ် စစ်ထုတ်ရန် `if` နှင့် ပေါင်းစပ်ပါ -\n\n```\nvowels = 0\nfor ch in text.lower():\n    if ch in "aeiou":\n        vowels += 1\n```\n\nစာလုံးများအစား **စကားလုံးများ** ကို loop လုပ်ရန် `.split()` ကို အရင် သုံးပါ။
+for or while? ⇒ for လား while လား။
+| Use `for` when... | Use `while` when... |\n|---|---|\n| you have a sequence to go through | you repeat until something happens |\n| the number of repeats is known | the number of repeats is unknown |\n| e.g. each letter, each item | e.g. until the password is right | ⇒ | `for` ကို သုံးရန်... | `while` ကို သုံးရန်... |\n|---|---|\n| သွားရမည့် အစဉ်တစ်ခု ရှိသည် | တစ်ခုခု ဖြစ်သည်အထိ ထပ်လုပ်သည် |\n| အကြိမ်ရေကို သိသည် | အကြိမ်ရေကို မသိပါ |\n| ဥပမာ အက္ခရာတစ်လုံးစီ၊ အရာတစ်ခုစီ | ဥပမာ password မှန်သည်အထိ |
+Each item ⇒ အရာတစ်ခုစီ
+name takes each item in turn. ⇒ name က အရာတစ်ခုစီကို အလှည့်ကျ ယူသည်။
+Each character ⇒ စာလုံးတစ်လုံးစီ
+A string gives its characters. ⇒ String က ၎င်း၏ စာလုံးများကို ပေးသည်။
+One line per character. ⇒ စာလုံးတစ်လုံးလျှင် စာကြောင်းတစ်ကြောင်း။
+A list of prices. ⇒ ဈေးနှုန်းများ၏ list။
+Visit each price. ⇒ ဈေးတစ်ခုစီသို့ သွားသည်။
+Print once, after the loop. ⇒ Loop ပြီးမှ တစ်ကြိမ် print သည်။
+Counting with if ⇒ if ဖြင့် ရေတွက်ခြင်း
+Lower-case so capitals count too. ⇒ စာလုံးကြီးများပါ ရေတွက်နိုင်ရန် စာလုံးသေး ပြောင်းသည်။
+o, a and i. ⇒ o, a နှင့် i။
+Words from input ⇒ Input မှ စကားလုံးများ
+split() gives a list of words. ⇒ split() က စကားလုံးများ၏ list ကို ပေးသည်။
+Each word and its length. ⇒ စကားလုံးတစ်ခုစီနှင့် ၎င်း၏ အရှည်။
+Shopping baskets ⇒ ဈေးခြင်းများ
+Add up every price. ⇒ ဈေးတိုင်းကို ပေါင်းပါ။
+Text tools ⇒ စာသားကိရိယာများ
+Count words, vowels or a particular letter. ⇒ စကားလုံး၊ သရ သို့မဟုတ် သတ်မှတ်ထားသော အက္ခရာတစ်လုံးကို ရေတွက်ပါ။
+Print one line per student or product. ⇒ ကျောင်းသား သို့မဟုတ် ကုန်ပစ္စည်း တစ်ခုလျှင် စာကြောင်းတစ်ကြောင်း print ပါ။
+Check every character of a password. ⇒ Password ၏ စာလုံးတိုင်းကို စစ်ပါ။
+The same loop, two ways ⇒ Loop တစ်ခုတည်း၊ နည်းနှစ်နည်း
+Printing each letter of a word. ⇒ စကားလုံးတစ်ခု၏ အက္ခရာတစ်လုံးစီကို print ခြင်း။
+Lines ⇒ စာကြောင်းများ
+Can forget the update ⇒ ပြောင်းလဲမှုကို မေ့နိုင်သည်
+unknown repeats ⇒ အကြိမ်ရေ မသိခြင်း
+going through a sequence ⇒ အစဉ်တစ်ခုကို သွားခြင်း
+Resetting the total inside ⇒ Loop ထဲတွင် total ကို ပြန်စခြင်း
+Anything set inside the body is set again every iteration. ⇒ Body ထဲတွင် သတ်မှတ်သမျှကို iteration တိုင်း ပြန်သတ်မှတ်သည်။
+Using the list instead of the item ⇒ အရာအစား list ကို သုံးခြင်း
+Inside the body, use the loop variable. ⇒ Body ထဲတွင် loop variable ကို သုံးပါ။
+Printing inside instead of after ⇒ Loop ပြီးမှအစား အတွင်းတွင် print ခြင်း
+Un-indent lines that should run once, after the loop. ⇒ Loop ပြီးမှ တစ်ကြိမ် run ရမည့် စာကြောင်းများကို ရွှေ့ထားခြင်းမှ ပြန်ထုတ်ပါ။
+Looping over characters by accident ⇒ မတော်တဆ စာလုံးများကို loop လုပ်မိခြင်း
+Split a sentence to get words. ⇒ စကားလုံးများ ရရန် ဝါကျကို ခွဲပါ။
+Use `for` whenever there's a sequence to go through. ⇒ သွားရမည့် အစဉ်တစ်ခု ရှိတိုင်း `for` ကို သုံးပါ။
+Name the loop variable as the singular of the sequence. ⇒ Loop variable ကို အစဉ်၏ ဧကဝုစ်အမည် ပေးပါ။
+Start accumulators before the loop, use them after. ⇒ Accumulator များကို loop မတိုင်မီ စတင်ပြီး ပြီးမှ သုံးပါ။
+Use `.split()` for words, plain strings for characters. ⇒ စကားလုံးများအတွက် `.split()`၊ စာလုံးများအတွက် သာမန် string ကို သုံးပါ။
+Keep the body short and focused. ⇒ Body ကို တိုတိုနှင့် အဓိကကျအောင် ထားပါ။
+`for item in sequence:` runs the body once per item. ⇒ `for item in sequence:` က အရာတစ်ခုလျှင် body ကို တစ်ကြိမ် run သည်။
+Strings give characters; lists give items. ⇒ String များက စာလုံးများကို၊ list များက အရာများကို ပေးသည်။
+The loop ends by itself after the last item. ⇒ နောက်ဆုံးအရာ ပြီးလျှင် loop သည် သူ့ဘာသာ ဆုံးသည်။
+Accumulators (totals, counts, new strings) start before the loop. ⇒ Accumulator များ (စုစုပေါင်း၊ အရေအတွက်၊ string အသစ်) ကို loop မတိုင်မီ စတင်သည်။
+Use `while` for unknown repeats, `for` for sequences. ⇒ အကြိမ်ရေ မသိလျှင် `while`၊ အစဉ်များအတွက် `for` ကို သုံးပါ။
+Each character is doubled on its own line. ⇒ စာလုံးတစ်လုံးစီကို စာကြောင်းတစ်ကြောင်းစီတွင် နှစ်ဆ ပြသည်။
+The body runs once per character. ⇒ Body သည် စာလုံးတစ်လုံးလျှင် တစ်ကြိမ် run သည်။
+Each is multiplied by 2. ⇒ တစ်ခုစီကို 2 ဖြင့် မြှောက်သည်။
+Every item is added. ⇒ အရာတိုင်းကို ပေါင်းသည်။
+print is after the loop. ⇒ print သည် loop ၏ နောက်တွင် ရှိသည်။
+bb and ccc are longer than 1. ⇒ bb နှင့် ccc သည် 1 ထက် ရှည်သည်။
+a has length 1. ⇒ a ၏ အရှည်သည် 1 ဖြစ်သည်။
+split() gives words, not characters. ⇒ split() က စာလုံးများ မဟုတ်ဘဲ စကားလုံးများကို ပေးသည်။
+Each character goes in front, reversing the word. ⇒ စာလုံးတစ်လုံးစီကို ရှေ့တွင် ထည့်သဖြင့် စကားလုံး ပြောင်းပြန် ဖြစ်သွားသည်။
+ch is added at the front. ⇒ ch ကို ရှေ့တွင် ထည့်သည်။
+result keeps growing. ⇒ result သည် ဆက်ရှည်လာသည်။
+Which is the best fit for a for loop? ⇒ for loop နှင့် အသင့်တော်ဆုံးမှာ မည်သည်နည်း။
+Printing every name in a list ⇒ List ထဲက အမည်တိုင်းကို print ခြင်း
+Asking until the password is right ⇒ Password မှန်သည်အထိ မေးခြင်း
+Doubling until over 1000 ⇒ 1000 ကျော်သည်အထိ နှစ်ဆတိုးခြင်း
+Reading numbers until 0 ⇒ 0 မတွေ့မချင်း ဂဏန်းများ ဖတ်ခြင်း
+A known sequence to go through. ⇒ သွားရမည့် အစဉ်ကို သိထားသည်။
+Unknown number of tries: while. ⇒ ကြိုးစားမည့် အကြိမ်ရေ မသိပါ - while။
+Repeat until a condition: while. ⇒ အခြေအနေတစ်ခုအထိ ထပ်လုပ်ခြင်း - while။
+A sentinel loop: while. ⇒ Sentinel loop - while။
+The for line needs a colon. ⇒ for စာကြောင်းတွင် colon လိုသည်။
+Complete the loop so it prints each fruit. ⇒ သစ်သီးတစ်ခုစီကို print စေရန် loop ကို ဖြည့်ပါ။
+for variable in sequence. ⇒ for variable in sequence။
+Match each piece of code to what it means. ⇒ Code တစ်ပိုင်းစီကို ၎င်း၏ အဓိပ္ပာယ်နှင့် တွဲပါ။
+ch is h, then i ⇒ ch သည် h၊ ထို့နောက် i
+w is each word ⇒ w သည် စကားလုံးတစ်ခုစီ
+total = 0 before the loop ⇒ loop မတိုင်မီ total = 0
+An accumulator ⇒ Accumulator တစ်ခု
+n is 5, then 6 ⇒ n သည် 5၊ ထို့နောက် 6
+Arrange the lines so the program prints `Total: 6`. ⇒ Program က `Total: 6` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Start the total, loop, then print after. ⇒ Total ကို စတင်၊ loop လုပ်၊ ပြီးမှ print ပါ။
+Print each letter of `"code"` on its own line using a for loop. ⇒ for loop ဖြင့် `"code"` ၏ အက္ခရာတစ်လုံးစီကို စာကြောင်းတစ်ကြောင်းစီတွင် print ပါ။
+
+// == Lesson 3: range()
+Generate number sequences with `range(stop)`, `range(start, stop)` and `range(start, stop, step)`. ⇒ `range(stop)`, `range(start, stop)` နှင့် `range(start, stop, step)` ဖြင့် ဂဏန်းအစဉ်များ ထုတ်ရန်။
+Remember that the stop value is never included. ⇒ Stop တန်ဖိုး ဘယ်တော့မှ မပါကြောင်း မှတ်ထားရန်။
+Repeat something a fixed number of times with `for i in range(n)`. ⇒ `for i in range(n)` ဖြင့် တစ်ခုခုကို သတ်မှတ်ထားသော အကြိမ်ရေ ထပ်လုပ်ရန်။
+Count down with a negative step. ⇒ အနုတ် step ဖြင့် နောက်ပြန် ရေတွက်ရန်။
+Loop over positions of a string with `range(len(text))`. ⇒ `range(len(text))` ဖြင့် string ၏ နေရာများကို loop လုပ်ရန်။
+A `for` loop needs something to go through. When what you need is simply **numbers** (1 to 10, every fifth year, a countdown), `range()` produces them for you.\n\n`for i in range(5):` is the standard way to say "do this 5 times". ⇒ `for` loop တွင် သွားရမည့် အရာတစ်ခု လိုသည်။ သင်လိုသည်မှာ **ဂဏန်းများ** သာ ဖြစ်လျှင် (1 မှ 10၊ ငါးနှစ်တစ်ကြိမ်၊ နောက်ပြန်ရေတွက်ခြင်း) `range()` က ထုတ်ပေးသည်။\n\n`for i in range(5):` သည် "ဤအရာကို 5 ကြိမ် လုပ်ပါ" ဟု ဆိုသည့် ပုံမှန်နည်း ဖြစ်သည်။
+`range()` creates a sequence of whole numbers:\n\n| Call | Numbers |\n|---|---|\n| `range(5)` | 0, 1, 2, 3, 4 |\n| `range(2, 6)` | 2, 3, 4, 5 |\n| `range(0, 10, 3)` | 0, 3, 6, 9 |\n| `range(5, 0, -1)` | 5, 4, 3, 2, 1 |\n\nIt starts at `start` (default 0), goes up (or down) by `step` (default 1), and **stops before** `stop`. ⇒ `range()` က ကိန်းပြည့်များ၏ အစဉ်တစ်ခုကို ဖန်တီးသည် -\n\n| ခေါ်ဆိုမှု | ဂဏန်းများ |\n|---|---|\n| `range(5)` | 0, 1, 2, 3, 4 |\n| `range(2, 6)` | 2, 3, 4, 5 |\n| `range(0, 10, 3)` | 0, 3, 6, 9 |\n| `range(5, 0, -1)` | 5, 4, 3, 2, 1 |\n\n၎င်းသည် `start` (မူလ 0) မှ စ၍ `step` (မူလ 1) စီ တက် (သို့မဟုတ် ဆင်း) ပြီး `stop` **မတိုင်မီ ရပ်သည်**။
+- **Fixed repeats**: print 3 lines, roll 10 dice, ask 5 questions.\n- **Number patterns**: times tables, even numbers, countdowns.\n- **Positions**: visit every index of a string.\n- **Efficient**: a range doesn't store all its numbers; `range(1000000)` costs almost nothing. ⇒ - **သတ်မှတ်ထားသော အကြိမ်ရေ** - စာကြောင်း 3 ကြောင်း print ပါ၊ အန်စာတုံး 10 တုံး ပစ်ပါ၊ မေးခွန်း 5 ခု မေးပါ။\n- **ဂဏန်းပုံစံများ** - အလီဇယားများ၊ စုံဂဏန်းများ၊ နောက်ပြန်ရေတွက်ခြင်းများ။\n- **နေရာများ** - string ၏ index တိုင်းသို့ သွားပါ။\n- **ထိရောက်သည်** - range က ၎င်း၏ ဂဏန်းအားလုံးကို မသိမ်းပါ။ `range(1000000)` သည် ကုန်ကျစရိတ် မရှိသလောက် ဖြစ်သည်။
+`range()` returns a range object that a `for` loop asks for one number at a time. To see the numbers at once, convert it: `list(range(5))` is `[0, 1, 2, 3, 4]`.\n\nThe stop value is excluded so that `range(n)` gives exactly **n** numbers, and `range(len(text))` gives exactly the valid indexes of `text`.\n\nThe arguments must be whole numbers (`int`); `range(2.5)` raises a `TypeError`. A step of 0 raises a `ValueError`. ⇒ `range()` က range object တစ်ခုကို ပြန်ပေးပြီး `for` loop က ၎င်းထံမှ တစ်ကြိမ်လျှင် ဂဏန်းတစ်ခု တောင်းသည်။ ဂဏန်းများကို တစ်ခါတည်း ကြည့်ရန် ပြောင်းပါ - `list(range(5))` သည် `[0, 1, 2, 3, 4]` ဖြစ်သည်။\n\nStop တန်ဖိုးကို ဖယ်ထားသဖြင့် `range(n)` က ဂဏန်း **n** ခု အတိအကျ ပေးပြီး `range(len(text))` က `text` ၏ မှန်ကန်သော index များကို အတိအကျ ပေးသည်။\n\nArgument များသည် ကိန်းပြည့် (`int`) ဖြစ်ရမည်။ `range(2.5)` က `TypeError` ပေးသည်။ Step 0 က `ValueError` ပေးသည်။
+`range(stop)`: 0 up to stop - 1. ⇒ `range(stop)` - 0 မှ stop - 1 အထိ။
+`range(start, stop)`: start up to stop - 1. ⇒ `range(start, stop)` - start မှ stop - 1 အထိ။
+`range(start, stop, step)`: jumps of step. ⇒ `range(start, stop, step)` - step စီ ခုန်သည်။
+A negative step counts down; stop must be smaller than start. ⇒ အနုတ် step က နောက်ပြန် ရေတွက်သည်။ stop သည် start ထက် ငယ်ရမည်။
+One, two or three arguments ⇒ Argument တစ်ခု၊ နှစ်ခု သို့မဟုတ် သုံးခု
+- `range(4)`: 0, 1, 2, 3\n- `range(1, 4)`: 1, 2, 3\n- `range(1, 10, 4)`: 1, 5, 9\n\nTo include the end value, add one: `range(1, 11)` gives 1 to 10. ⇒ - `range(4)` - 0, 1, 2, 3\n- `range(1, 4)` - 1, 2, 3\n- `range(1, 10, 4)` - 1, 5, 9\n\nအဆုံးတန်ဖိုး ပါစေရန် တစ်ပေါင်းပါ - `range(1, 11)` က 1 မှ 10 ပေးသည်။
+Repeating n times ⇒ n ကြိမ် ထပ်လုပ်ခြင်း
+When the number itself doesn't matter, the convention is to call the variable `_`:\n\n```\nfor _ in range(3):\n    print("Hip hip hooray!")\n```\n\nWhen it does matter, use it: `for i in range(1, 4): print("Question", i)`. ⇒ ဂဏန်းကိုယ်တိုင် အရေးမကြီးလျှင် variable ကို `_` ဟု ခေါ်လေ့ရှိသည် -\n\n```\nfor _ in range(3):\n    print("Hip hip hooray!")\n```\n\nအရေးကြီးလျှင် ၎င်းကို သုံးပါ - `for i in range(1, 4): print("Question", i)`။
+Counting down ⇒ နောက်ပြန် ရေတွက်ခြင်း
+```\nfor n in range(5, 0, -1):\n    print(n)        # 5 4 3 2 1\n```\n\nStop is still excluded, so to reach 0 use `range(5, -1, -1)`. With a negative step and start < stop, the range is empty. ⇒ ```\nfor n in range(5, 0, -1):\n    print(n)        # 5 4 3 2 1\n```\n\nStop ကို ဖယ်ထားဆဲဖြစ်သဖြင့် 0 ရောက်ရန် `range(5, -1, -1)` ကို သုံးပါ။ အနုတ် step နှင့် start < stop ဖြစ်လျှင် range သည် အလွတ် ဖြစ်သည်။
+Indexes with range(len()) ⇒ range(len()) ဖြင့် index များ
+`range(len(text))` gives every position of a string, so you can use both the position and the character:\n\n```\nword = "cat"\nfor i in range(len(word)):\n    print(i, word[i])    # 0 c, 1 a, 2 t\n```\n\nIf you only need the characters, `for ch in word:` is simpler. ⇒ `range(len(text))` က string ၏ နေရာတိုင်းကို ပေးသဖြင့် နေရာနှင့် စာလုံး နှစ်ခုလုံးကို သုံးနိုင်သည် -\n\n```\nword = "cat"\nfor i in range(len(word)):\n    print(i, word[i])    # 0 c, 1 a, 2 t\n```\n\nစာလုံးများသာ လိုလျှင် `for ch in word:` က ပိုရိုးရှင်းသည်။
+Empty ranges ⇒ Range အလွတ်များ
+If the start is already past the stop, the range is empty and the loop body never runs: `range(5, 2)` and `range(0)` contain no numbers. No error, just nothing. ⇒ Start က stop ကို ကျော်နေပြီးသား ဖြစ်လျှင် range သည် အလွတ်ဖြစ်ပြီး loop body ဘယ်တော့မှ မ run ပါ - `range(5, 2)` နှင့် `range(0)` တွင် ဂဏန်း မပါပါ။ Error မရှိပါ၊ ဘာမှ မဖြစ်ရုံသာ။
+Repeat three times ⇒ သုံးကြိမ် ထပ်လုပ်ခြင်း
+0, 1, 2: three iterations; the number isn't needed. ⇒ 0, 1, 2 - iteration သုံးကြိမ်။ ဂဏန်းကို မလိုပါ။
+Which table. ⇒ မည်သည့် အလီ။
+1 to 5: stop is 6. ⇒ 1 မှ 5 - stop သည် 6။
+Use i in the calculation. ⇒ တွက်ချက်မှုတွင် i ကို သုံးသည်။
+Steps of 5 ⇒ 5 စီ ခုန်ခြင်း
+Start 2025, stop before 2041, step 5. ⇒ 2025 မှ စ၊ 2041 မတိုင်မီ ရပ်၊ step 5။
+2040 is included because 2041 is the stop. ⇒ stop သည် 2041 ဖြစ်သဖြင့် 2040 ပါသည်။
+Count down; 0 is excluded. ⇒ နောက်ပြန် ရေတွက်သည်။ 0 မပါပါ။
+Positions in a word ⇒ စကားလုံးတစ်ခုထဲက နေရာများ
+Every valid index. ⇒ မှန်ကန်သော index တိုင်း။
+The position and the character. ⇒ နေရာနှင့် စာလုံး။
+Fixed repeats ⇒ သတ်မှတ်ထားသော အကြိမ်ရေ
+Ask 10 quiz questions, deal 5 cards. ⇒ ပဟေဠိမေးခွန်း 10 ခု မေးပါ၊ ဖဲ 5 ချပ် ဝေပါ။
+Schedules ⇒ အချိန်ဇယားများ
+Every 5 years, every 15 minutes. ⇒ 5 နှစ်တစ်ကြိမ်၊ 15 မိနစ်တစ်ကြိမ်။
+Tables ⇒ ဇယားများ
+Times tables and conversion tables. ⇒ အလီဇယားများနှင့် ယူနစ်ပြောင်းဇယားများ။
+Text positions ⇒ စာသားထဲက နေရာများ
+Compare a character with its neighbour. ⇒ စာလုံးတစ်လုံးကို ၎င်း၏ ဘေးကစာလုံးနှင့် နှိုင်းယှဉ်ပါ။
+Counting with while or range ⇒ while သို့မဟုတ် range ဖြင့် ရေတွက်ခြင်း
+Printing 1 to 5. ⇒ 1 မှ 5 ကို print ခြင်း။
+Update ⇒ ပြောင်းလဲမှု
+you write it ⇒ သင် ရေးရသည်
+automatic ⇒ အလိုအလျောက်
+Risk of infinite loop ⇒ အဆုံးမရှိ loop ဖြစ်နိုင်ခြေ
+known counts ⇒ အကြိမ်ရေ သိခြင်း
+Expecting the stop to be included ⇒ Stop ပါမည်ဟု ထင်ခြင်း
+Stop is always excluded. ⇒ Stop သည် အမြဲ မပါပါ။
+Counting down without a negative step ⇒ အနုတ် step မပါဘဲ နောက်ပြန် ရေတွက်ခြင်း
+Without a negative step the range is empty. ⇒ အနုတ် step မပါလျှင် range သည် အလွတ် ဖြစ်သည်။
+A float argument ⇒ Float argument
+range() needs ints: TypeError. ⇒ range() က int များ လိုသည် - TypeError။
+range(len()) when you only need items ⇒ အရာများသာ လိုသည့်အခါ range(len()) သုံးခြင်း
+Loop over the items directly unless you need the index. ⇒ Index မလိုလျှင် အရာများကို တိုက်ရိုက် loop လုပ်ပါ။
+Use `for _ in range(n)` to repeat n times. ⇒ n ကြိမ် ထပ်လုပ်ရန် `for _ in range(n)` ကို သုံးပါ။
+Write `range(1, n + 1)` to include n. ⇒ n ပါစေရန် `range(1, n + 1)` ဟု ရေးပါ။
+Use a negative step for countdowns. ⇒ နောက်ပြန်ရေတွက်ရန် အနုတ် step ကို သုံးပါ။
+Use `range(len(x))` only when you need the position. ⇒ နေရာကို လိုမှသာ `range(len(x))` ကို သုံးပါ။
+Prefer `for` + `range` to a counting `while`. ⇒ ရေတွက်သော `while` ထက် `for` + `range` ကို ဦးစားပေးပါ။
+`range(stop)`, `range(start, stop)`, `range(start, stop, step)`. ⇒ `range(stop)`, `range(start, stop)`, `range(start, stop, step)`။
+Start defaults to 0, step to 1; stop is excluded. ⇒ Start ၏ မူလတန်ဖိုးသည် 0၊ step သည် 1 ဖြစ်သည်။ stop မပါပါ။
+A negative step counts down. ⇒ အနုတ် step က နောက်ပြန် ရေတွက်သည်။
+`range(n)` gives exactly n numbers. ⇒ `range(n)` က ဂဏန်း n ခု အတိအကျ ပေးသည်။
+Empty ranges simply skip the loop. ⇒ Range အလွတ်များက loop ကို ကျော်ရုံသာ ဖြစ်သည်။
+range(3) is 0, 1, 2. ⇒ range(3) သည် 0, 1, 2 ဖြစ်သည်။
+Start defaults to 0. ⇒ Start ၏ မူလတန်ဖိုးသည် 0 ဖြစ်သည်။
+3 is the stop, so it's excluded. ⇒ 3 သည် stop ဖြစ်သဖြင့် မပါပါ။
+5 is excluded. ⇒ 5 မပါပါ။
+4 is included. ⇒ 4 ပါသည်။
+10, 7, 4, 1; the next would be -2. ⇒ 10, 7, 4, 1။ နောက်တစ်ခုသည် -2 ဖြစ်မည်။
+1 is still above the stop 0. ⇒ 1 သည် stop ဖြစ်သော 0 ထက် ကြီးနေဆဲ ဖြစ်သည်။
+The range starts at 10. ⇒ Range သည် 10 မှ စသည်။
+The range is empty, so the body never runs. ⇒ Range သည် အလွတ်ဖြစ်သဖြင့် body ဘယ်တော့မှ မ run ပါ။
+Counting down needs a negative step. ⇒ နောက်ပြန် ရေတွက်ရန် အနုတ် step လိုသည်။
+Empty ranges aren't errors. ⇒ Range အလွတ်များသည် error မဟုတ်ပါ။
+Which range gives 1, 2, 3, 4, 5? ⇒ မည်သည့် range က 1, 2, 3, 4, 5 ပေးသနည်း။
+Start at 1 and stop before 6. ⇒ 1 မှ စပြီး 6 မတိုင်မီ ရပ်သည်။
+That stops at 4. ⇒ ၎င်းသည် 4 တွင် ရပ်သည်။
+That is 0 to 4. ⇒ ၎င်းသည် 0 မှ 4 အထိ ဖြစ်သည်။
+half is a float (3.5); range() needs an int. ⇒ half သည် float (3.5) ဖြစ်သည်။ range() က int လိုသည်။
+Complete the code so it prints 5, 4, 3, 2, 1. ⇒ 5, 4, 3, 2, 1 ကို print စေရန် code ကို ဖြည့်ပါ။
+Stop before 0, counting down. ⇒ 0 မတိုင်မီ ရပ်ပြီး နောက်ပြန် ရေတွက်သည်။
+Match each range to its numbers. ⇒ Range တစ်ခုစီကို ၎င်း၏ ဂဏန်းများနှင့် တွဲပါ။
+Arrange the lines so the program prints each position and letter of `hi`. ⇒ Program က `hi` ၏ နေရာနှင့် အက္ခရာတစ်ခုစီကို print စေရန် စာကြောင်းများကို စီပါ။
+Set the word, loop over positions, print. ⇒ စကားလုံးကို သတ်မှတ်၊ နေရာများကို loop လုပ်၊ print ပါ။
+Use range to print the multiples of 3 from 3 to 15, one per line. ⇒ 3 မှ 15 အထိ 3 ၏ ဆတိုးကိန်းများကို စာကြောင်းတစ်ကြောင်းစီတွင် print ရန် range ကို သုံးပါ။
+
+// == Lesson 4: break
+End a loop early with `break`. ⇒ `break` ဖြင့် loop ကို စောစီးစွာ အဆုံးသတ်ရန်။
+Use `break` to stop a search once the answer is found. ⇒ အဖြေတွေ့သည်နှင့် ရှာဖွေမှုကို ရပ်ရန် `break` ကို သုံးရန်။
+Write `while True:` loops that end with `break`. ⇒ `break` ဖြင့် ဆုံးသော `while True:` loop များ ရေးရန်။
+Know that `break` leaves only the innermost loop. ⇒ `break` က အတွင်းဆုံး loop မှသာ ထွက်ကြောင်း သိရန်။
+Decide when a condition is clearer than a `break`. ⇒ အခြေအနေတစ်ခုက `break` ထက် ပိုရှင်းသည့်အချိန်ကို ဆုံးဖြတ်ရန်။
+Sometimes you know partway through a loop that there's no point continuing: the item you were searching for has been found, the user typed `quit`, the money has run out.\n\n`break` stops the loop **immediately**, and the program carries on after it. ⇒ တစ်ခါတစ်ရံ loop တစ်ဝက်တွင် ဆက်လုပ်ရန် မလိုတော့ကြောင်း သိရသည် - ရှာနေသောအရာကို တွေ့ပြီ၊ အသုံးပြုသူက `quit` ရိုက်လိုက်ပြီ၊ ငွေကုန်သွားပြီ။\n\n`break` က loop ကို **ချက်ချင်း** ရပ်ပြီး program က ၎င်း၏နောက်မှ ဆက်သွားသည်။
+**`break`** is a statement that ends the loop it is in, straight away. The rest of the body is skipped, no further iterations run, and execution continues with the first line after the loop.\n\n```\nfor item in items:\n    if found_it:\n        break\n    ...\n# continues here\n``` ⇒ **`break`** သည် ၎င်းရှိနေသော loop ကို ချက်ချင်း အဆုံးသတ်သော statement ဖြစ်သည်။ Body ၏ ကျန်အပိုင်းကို ကျော်သည်၊ နောက်ထပ် iteration မ run တော့ပါ၊ loop ၏ နောက်က ပထမစာကြောင်းမှ ဆက်သွားသည်။\n\n```\nfor item in items:\n    if found_it:\n        break\n    ...\n# continues here\n```
+- **Searching**: stop at the first match instead of checking everything.\n- **Menus and games**: `while True:` with a `break` when the user quits.\n- **Input loops**: ask, check, break when it's valid, so the input is read in one place.\n- **Safety limits**: stop when a maximum is reached. ⇒ - **ရှာဖွေခြင်း** - အားလုံးကို စစ်မည့်အစား ပထမဆုံး ကိုက်ညီမှုတွင် ရပ်ပါ။\n- **Menu များနှင့် ဂိမ်းများ** - အသုံးပြုသူ ထွက်သည့်အခါ `break` ပါသော `while True:`။\n- **Input loop များ** - မေး၊ စစ်၊ မှန်ကန်လျှင် break လုပ်သဖြင့် input ကို တစ်နေရာတည်းတွင် ဖတ်သည်။\n- **ဘေးကင်းရေး ကန့်သတ်ချက်များ** - အများဆုံးပမာဏ ရောက်လျှင် ရပ်ပါ။
+`break` is almost always inside an `if`: on its own it would end the loop on the first iteration.\n\nIn a **`while True:`** loop the condition is always true, so a `break` is the only way out. This pattern avoids asking for input twice:\n\n```\nwhile True:\n    text = input("Command: ")\n    if text == "quit":\n        break\n    print("You typed", text)\n```\n\n`break` only leaves the **innermost** loop it's in (nested loops come in lesson 7). It's a `SyntaxError` outside a loop. ⇒ `break` သည် `if` ထဲတွင် အမြဲလိုလို ရှိသည် - တစ်ခုတည်းဆိုလျှင် ပထမ iteration တွင်ပင် loop ကို အဆုံးသတ်မည်။\n\n**`while True:`** loop တွင် အခြေအနေ အမြဲ မှန်သဖြင့် `break` သည် တစ်ခုတည်းသော ထွက်ပေါက် ဖြစ်သည်။ ဤပုံစံက input ကို နှစ်ခါ မေးရခြင်းကို ရှောင်ပေးသည် -\n\n```\nwhile True:\n    text = input("Command: ")\n    if text == "quit":\n        break\n    print("You typed", text)\n```\n\n`break` က ၎င်းရှိနေသော **အတွင်းဆုံး** loop မှသာ ထွက်သည် (အထပ်ထပ် loop များကို သင်ခန်းစာ 7 တွင် လေ့လာမည်)။ Loop ၏ အပြင်တွင် ၎င်းသည် `SyntaxError` ဖြစ်သည်။
+`break` sits inside an `if`. ⇒ `break` သည် `if` ထဲတွင် ရှိသည်။
+It ends the loop at once; 7 is never checked. ⇒ ၎င်းက loop ကို ချက်ချင်း အဆုံးသတ်သည်။ 7 ကို ဘယ်တော့မှ မစစ်ပါ။
+The program continues after the loop. ⇒ Program သည် loop ၏ နောက်မှ ဆက်သွားသည်။
+It is a statement on its own line. ⇒ ၎င်းသည် ကိုယ်ပိုင်စာကြောင်းရှိသော statement ဖြစ်သည်။
+Stopping a search ⇒ ရှာဖွေမှုကို ရပ်ခြင်း
+```\nfor n in [4, 9, 15, 7]:\n    print("checking", n)\n    if n > 10:\n        break\n```\n\nprints checking 4, checking 9, checking 15, then stops. Without `break` it would also check 7. ⇒ ```\nfor n in [4, 9, 15, 7]:\n    print("checking", n)\n    if n > 10:\n        break\n```\n\nဤ code က checking 4, checking 9, checking 15 ကို print ပြီး ရပ်သည်။ `break` မပါလျှင် 7 ကိုပါ စစ်မည်။
+while True with break ⇒ break ပါသော while True
+`while True:` reads as "repeat forever", and the `break` decides when "forever" ends. It's ideal when the exit test belongs in the middle of the body, after reading input:\n\n```\nwhile True:\n    age = input("Age: ")\n    if age.isdigit():\n        break\n    print("Digits only, please")\n``` ⇒ `while True:` ကို "အမြဲ ထပ်လုပ်ပါ" ဟု ဖတ်ရပြီး "အမြဲ" ဘယ်အချိန် ဆုံးမည်ကို `break` က ဆုံးဖြတ်သည်။ Input ဖတ်ပြီးနောက် body ၏ အလယ်တွင် ထွက်ရန် စစ်ရမည့်အခါ အကောင်းဆုံး ဖြစ်သည် -\n\n```\nwhile True:\n    age = input("Age: ")\n    if age.isdigit():\n        break\n    print("Digits only, please")\n```
+Remembering what was found ⇒ တွေ့ခဲ့သည်ကို မှတ်ထားခြင်း
+After a search, you usually need to know **whether** something was found. Set a variable before the loop and change it before breaking:\n\n```\nfound = None\nfor word in words:\n    if word.startswith("p"):\n        found = word\n        break\n```\n\nLesson 8 shows another way: the loop's `else`. ⇒ ရှာဖွေပြီးနောက် တစ်ခုခု တွေ့ခဲ့၊ **မတွေ့ခဲ့** ကို များသောအားဖြင့် သိရန် လိုသည်။ Loop မတိုင်မီ variable တစ်ခု သတ်မှတ်ပြီး break မလုပ်မီ ၎င်းကို ပြောင်းပါ -\n\n```\nfound = None\nfor word in words:\n    if word.startswith("p"):\n        found = word\n        break\n```\n\nသင်ခန်းစာ 8 တွင် အခြားနည်းတစ်ခုကို ပြသည် - loop ၏ `else`။
+break in for and while ⇒ for နှင့် while ထဲက break
+`break` works the same in both. In a `for` loop it stops before the sequence ends; in a `while` loop it stops even though the condition is still true. Either way, the lines after `break` in the body don't run. ⇒ `break` သည် နှစ်ခုလုံးတွင် အတူတူ အလုပ်လုပ်သည်။ `for` loop တွင် အစဉ်မဆုံးမီ ရပ်သည်။ `while` loop တွင် အခြေအနေ မှန်နေဆဲဖြစ်သော်လည်း ရပ်သည်။ နှစ်ခုလုံးတွင် body ထဲရှိ `break` နောက်က စာကြောင်းများ မ run ပါ။
+Condition or break? ⇒ အခြေအနေလား break လား။
+If the stop test is naturally at the **top** and simple, put it in the `while` condition. Use `break` when the test comes in the middle, or when a search should stop early. Several `break`s in one loop can make it hard to follow. ⇒ ရပ်ရန်စစ်ဆေးမှုသည် သဘာဝကျစွာ **ထိပ်ဆုံး** တွင် ရှိပြီး ရိုးရှင်းလျှင် `while` အခြေအနေတွင် ထည့်ပါ။ စစ်ဆေးမှုက အလယ်တွင် ရှိလျှင် သို့မဟုတ် ရှာဖွေမှုကို စောစီးစွာ ရပ်သင့်လျှင် `break` ကို သုံးပါ။ Loop တစ်ခုတွင် `break` များစွာ ပါလျှင် လိုက်ဖတ်ရ ခက်နိုင်သည်။
+Go through the numbers. ⇒ ဂဏန်းများကို တစ်ခုချင်း သွားသည်။
+Show progress. ⇒ တိုးတက်မှုကို ပြသည်။
+Stop now: 7 is never checked. ⇒ ယခု ရပ်သည် - 7 ကို ဘယ်တော့မှ မစစ်ပါ။
+Continues here. ⇒ ဤနေရာမှ ဆက်သွားသည်။
+Menu loop ⇒ Menu loop
+Repeat until a break. ⇒ break မတွေ့မချင်း ထပ်လုပ်သည်။
+Read in one place. ⇒ တစ်နေရာတည်းတွင် ဖတ်သည်။
+The way out. ⇒ ထွက်ပေါက်။
+Skipped on the quit round. ⇒ quit ရိုက်သည့်အကျော့တွင် ကျော်သည်။
+Valid input ⇒ မှန်ကန်သော input
+Repeat forever... ⇒ အမြဲ ထပ်လုပ်သည်...
+Good answer? ⇒ အဖြေကောင်းလား။
+...until it is. ⇒ ...မှန်သည်အထိ။
+Only for bad answers. ⇒ အဖြေမမှန်မှသာ။
+text is valid here. ⇒ ဤနေရာတွင် text သည် မှန်ကန်ပြီ။
+Remember the result ⇒ ရလဒ်ကို မှတ်ထားခြင်း
+Nothing found yet. ⇒ ဘာမှ မတွေ့သေးပါ။
+Search. ⇒ ရှာသည်။
+Match? ⇒ ကိုက်ညီသလား။
+plum is never checked. ⇒ plum ကို ဘယ်တော့မှ မစစ်ပါ။
+Running out ⇒ ကုန်သွားခြင်း
+Money available. ⇒ ရှိသော ငွေ။
+Items in order. ⇒ အစဉ်လိုက် ပစ္စည်းများ။
+Too expensive? ⇒ ဈေးကြီးလွန်းသလား။
+Say so... ⇒ ထိုသို့ ပြောသည်...
+...and stop shopping. ⇒ ...ပြီး ဈေးဝယ်ခြင်းကို ရပ်သည်။
+Pay. ⇒ ငွေပေးသည်။
+Find the first matching record and stop. ⇒ ကိုက်ညီသော ပထမဆုံး မှတ်တမ်းကို ရှာပြီး ရပ်ပါ။
+Loop until the user picks Quit. ⇒ အသုံးပြုသူက Quit ရွေးသည်အထိ loop လုပ်ပါ။
+End the round when the player wins. ⇒ ကစားသူ နိုင်လျှင် အကျော့ကို အဆုံးသတ်ပါ။
+Limits ⇒ ကန့်သတ်ချက်များ
+Stop when the budget or time runs out. ⇒ ဘတ်ဂျက် သို့မဟုတ် အချိန် ကုန်လျှင် ရပ်ပါ။
+Two ways to end an input loop ⇒ Input loop ကို အဆုံးသတ်သည့် နည်းနှစ်နည်း
+Both keep asking until the user types quit. ⇒ နှစ်ခုလုံးက အသုံးပြုသူ quit ရိုက်သည်အထိ ဆက်မေးသည်။
+Condition ⇒ အခြေအနေ
+input() calls ⇒ input() ခေါ်ဆိုမှုများ
+two (before and inside) ⇒ နှစ်ခု (မတိုင်မီနှင့် အတွင်း)
+Exit test ⇒ ထွက်ရန် စစ်ဆေးမှု
+at the top ⇒ ထိပ်ဆုံးတွင်
+wherever it fits ⇒ သင့်တော်သည့် နေရာတိုင်းတွင်
+Risk ⇒ အန္တရာယ်
+forgetting to ask again ⇒ ထပ်မေးရန် မေ့ခြင်း
+forgetting the break ⇒ break ကို မေ့ခြင်း
+simple tests ⇒ ရိုးရှင်းသော စစ်ဆေးမှုများ
+tests after reading input ⇒ input ဖတ်ပြီးမှ စစ်ဆေးမှုများ
+break without an if ⇒ if မပါသော break
+An unconditional break ends the first iteration. ⇒ အခြေအနေမဲ့ break က ပထမ iteration တွင်ပင် အဆုံးသတ်သည်။
+while True with no break ⇒ break မပါသော while True
+Without a break, while True never ends. ⇒ break မပါလျှင် while True ဘယ်တော့မှ မဆုံးပါ။
+Code after break ⇒ break နောက်က code
+Lines after break in the same block are skipped. ⇒ Block တစ်ခုတည်းရှိ break နောက်က စာကြောင်းများကို ကျော်သည်။
+break outside a loop ⇒ Loop ၏ အပြင်က break
+break only works inside a loop: SyntaxError. ⇒ break သည် loop ထဲတွင်သာ အလုပ်လုပ်သည် - SyntaxError။
+Put `break` inside an `if`. ⇒ `break` ကို `if` ထဲတွင် ထည့်ပါ။
+Use `while True:` + `break` when the test comes after reading input. ⇒ Input ဖတ်ပြီးမှ စစ်ရမည်ဆိုလျှင် `while True:` + `break` ကို သုံးပါ။
+Record what you found before breaking. ⇒ break မလုပ်မီ တွေ့ခဲ့သည်ကို သိမ်းထားပါ။
+Keep to one or two breaks per loop. ⇒ Loop တစ်ခုတွင် break တစ်ခု သို့မဟုတ် နှစ်ခုသာ ထားပါ။
+Use the loop condition when the test is simple and at the top. ⇒ စစ်ဆေးမှုသည် ရိုးရှင်းပြီး ထိပ်ဆုံးတွင် ရှိလျှင် loop အခြေအနေကို သုံးပါ။
+`break` ends the loop immediately. ⇒ `break` က loop ကို ချက်ချင်း အဆုံးသတ်သည်။
+The rest of the body and the remaining iterations are skipped. ⇒ Body ၏ ကျန်အပိုင်းနှင့် ကျန် iteration များကို ကျော်သည်။
+It works in both `for` and `while` loops. ⇒ `for` နှင့် `while` loop နှစ်ခုလုံးတွင် အလုပ်လုပ်သည်။
+`while True:` loops end with `break`. ⇒ `while True:` loop များသည် `break` ဖြင့် ဆုံးသည်။
+`break` leaves only the innermost loop. ⇒ `break` က အတွင်းဆုံး loop မှသာ ထွက်သည်။
+The loop stops before printing 3. ⇒ 3 ကို မ print မီ loop ရပ်သည်။
+break comes before the print. ⇒ break သည် print ၏ ရှေ့တွင် ရှိသည်။
+break ends the loop; 4 isn't reached. ⇒ break က loop ကို အဆုံးသတ်သည်။ 4 သို့ မရောက်ပါ။
+4, 8, 12; 12 is the first over 10. ⇒ 4, 8, 12။ 12 သည် 10 ကျော်သော ပထမဆုံး ဖြစ်သည်။
+10 isn't a multiple of 4. ⇒ 10 သည် 4 ၏ ဆတိုးကိန်း မဟုတ်ပါ။
+8 isn't over 10. ⇒ 8 သည် 10 မကျော်ပါ။
+The loop variable keeps the value it had at the break. ⇒ Loop variable က break ချိန်တွင် ရှိခဲ့သော တန်ဖိုးကို ဆက်ထားသည်။
+The loop stopped at h. ⇒ Loop သည် h တွင် ရပ်ခဲ့သည်။
+h comes after t. ⇒ h သည် t ၏ နောက်တွင် လာသည်။
+n = 0, 1, 2, 3, 4: five iterations. ⇒ n = 0, 1, 2, 3, 4 - iteration ငါးကြိမ်။
+n starts at 0. ⇒ n သည် 0 မှ စသည်။
+break stops it early. ⇒ break က ၎င်းကို စောစီးစွာ ရပ်သည်။
+What does `break` do? ⇒ `break` က ဘာလုပ်သနည်း။
+Ends the innermost loop immediately ⇒ အတွင်းဆုံး loop ကို ချက်ချင်း အဆုံးသတ်သည်
+Skips to the next iteration ⇒ နောက် iteration သို့ ကျော်သွားသည်
+Ends the whole program ⇒ Program တစ်ခုလုံးကို အဆုံးသတ်သည်
+Ends every loop it is inside ⇒ ၎င်းရှိနေသော loop တိုင်းကို အဆုံးသတ်သည်
+It leaves the loop it's directly in. ⇒ ၎င်းတိုက်ရိုက်ရှိနေသော loop မှ ထွက်သည်။
+That's continue. ⇒ ၎င်းသည် continue ဖြစ်သည်။
+Only the loop ends. ⇒ Loop သာ ဆုံးသည်။
+Only the innermost one. ⇒ အတွင်းဆုံးတစ်ခုသာ။
+break must be inside a loop. ⇒ break သည် loop ထဲတွင် ရှိရမည်။
+Complete the loop so it doubles n until it is over 50. ⇒ n ကို 50 ကျော်သည်အထိ နှစ်ဆတိုးစေရန် loop ကို ဖြည့်ပါ။
+while True with a break. ⇒ break ပါသော while True။
+Repeats until a break ⇒ break မတွေ့မချင်း ထပ်လုပ်သည်
+Records that nothing was found yet ⇒ ဘာမှ မတွေ့သေးကြောင်း မှတ်ထားသည်
+Lines after break ⇒ break နောက်က စာကြောင်းများ
+Never run in that iteration ⇒ ထို iteration တွင် ဘယ်တော့မှ မ run ပါ
+Arrange the lines so the program prints `first even: 8`. ⇒ Program က `first even: 8` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Loop, test, print, then break. ⇒ Loop၊ စစ်၊ print၊ ထို့နောက် break။
+Loop over `[5, 12, 3, 20]` and print only the first number greater than 10, then stop. ⇒ `[5, 12, 3, 20]` ကို loop လုပ်ပြီး 10 ထက်ကြီးသော ပထမဂဏန်းကိုသာ print ပြီး ရပ်ပါ။
+
+// == Lesson 5: continue
+Skip the rest of one iteration with `continue`. ⇒ `continue` ဖြင့် iteration တစ်ခု၏ ကျန်အပိုင်းကို ကျော်ရန်။
+Filter out unwanted items at the top of a loop body. ⇒ Loop body ၏ ထိပ်တွင် မလိုချင်သောအရာများကို စစ်ထုတ်ရန်။
+Use `continue` safely in `while` loops. ⇒ `while` loop များတွင် `continue` ကို ဘေးကင်းစွာ သုံးရန်။
+Tell `continue` and `break` apart. ⇒ `continue` နှင့် `break` ကို ခွဲခြားရန်။
+Choose between `continue` and an `if-else`. ⇒ `continue` နှင့် `if-else` ကြား ရွေးရန်။
+`break` abandons the whole loop. Often you only want to skip **one** item: a blank line in a file, an invalid score, a word that's too short. The loop should carry on with the next one.\n\nThat's what `continue` does. ⇒ `break` က loop တစ်ခုလုံးကို စွန့်လိုက်သည်။ မကြာခဏ အရာ **တစ်ခုတည်း** ကိုသာ ကျော်ချင်တတ်သည် - ဖိုင်ထဲက စာကြောင်းအလွတ်၊ မမှန်ကန်သော ရမှတ်၊ တိုလွန်းသော စကားလုံး။ Loop က နောက်တစ်ခုဖြင့် ဆက်သွားသင့်သည်။\n\n၎င်းသည် `continue` ၏ အလုပ် ဖြစ်သည်။
+**`continue`** ends the **current iteration** straight away and jumps back to the top of the loop for the next one. In a `for` loop that means the next item; in a `while` loop the condition is checked again.\n\n```\nfor item in items:\n    if unwanted:\n        continue\n    handle item     # skipped for unwanted items\n``` ⇒ **`continue`** က **လက်ရှိ iteration** ကို ချက်ချင်း အဆုံးသတ်ပြီး နောက်တစ်ခုအတွက် loop ၏ ထိပ်သို့ ပြန်သွားသည်။ `for` loop တွင် နောက်အရာသို့ သွားသည်။ `while` loop တွင် အခြေအနေကို ထပ်စစ်သည်။\n\n```\nfor item in items:\n    if unwanted:\n        continue\n    handle item     # skipped for unwanted items\n```
+- **Filtering**: ignore blanks, invalid values or items that don't match.\n- **Flatter code**: deal with the special case first, then write the main work without extra indentation.\n- **Input loops**: say "try again" and go round once more. ⇒ - **စစ်ထုတ်ခြင်း** - အလွတ်များ၊ မမှန်ကန်သော တန်ဖိုးများ သို့မဟုတ် မကိုက်ညီသော အရာများကို လျစ်လျူရှုပါ။\n- **ပိုပြားသော code** - အထူးအခြေအနေကို အရင် ကိုင်တွယ်ပြီး အဓိကအလုပ်ကို ထပ်ရွှေ့စရာမလိုဘဲ ရေးပါ။\n- **Input loop များ** - "ထပ်ကြိုးစားပါ" ဟု ပြောပြီး နောက်တစ်ကျော့ သွားပါ။
+When Python meets `continue`, it skips every remaining line of the body for this iteration. Nothing after the loop is affected and the loop doesn't end.\n\nIn a **`while` loop**, make sure the variable that moves the loop on is updated **before** `continue`, or the same iteration repeats forever:\n\n```\nn = 0\nwhile n < 5:\n    n += 1          # update first\n    if n == 3:\n        continue\n    print(n)        # 1 2 4 5\n``` ⇒ Python က `continue` ကို တွေ့လျှင် ဤ iteration အတွက် body ၏ ကျန်စာကြောင်းအားလုံးကို ကျော်သည်။ Loop ၏ နောက်က အရာများ မပြောင်းလဲပါ၊ loop လည်း မဆုံးပါ။\n\n**`while` loop** တွင် loop ကို ရှေ့ဆက်စေသော variable ကို `continue` **မတိုင်မီ** ပြောင်းထားပါစေ။ မဟုတ်လျှင် iteration တစ်ခုတည်း အမြဲ ထပ်နေမည် -\n\n```\nn = 0\nwhile n < 5:\n    n += 1          # update first\n    if n == 3:\n        continue\n    print(n)        # 1 2 4 5\n```
+`continue` sits inside an `if`. ⇒ `continue` သည် `if` ထဲတွင် ရှိသည်။
+It skips the print for negative numbers. ⇒ အနုတ်ဂဏန်းများအတွက် print ကို ကျော်သည်။
+The loop goes on to the next item. ⇒ Loop သည် နောက်အရာသို့ ဆက်သွားသည်။
+Prints 4, 7 and 1. ⇒ 4, 7 နှင့် 1 ကို print သည်။
+Skipping an iteration ⇒ Iteration တစ်ခုကို ကျော်ခြင်း
+| n | n < 0? | what happens |\n|---|---|---|\n| 4 | no | printed |\n| -2 | yes | continue: skip |\n| 7 | no | printed |\n| -5 | yes | continue: skip |\n| 1 | no | printed | ⇒ | n | n < 0? | ဘာဖြစ်သနည်း |\n|---|---|---|\n| 4 | မဟုတ် | print သည် |\n| -2 | ဟုတ် | continue - ကျော်သည် |\n| 7 | မဟုတ် | print သည် |\n| -5 | ဟုတ် | continue - ကျော်သည် |\n| 1 | မဟုတ် | print သည် |
+Filtering ⇒ စစ်ထုတ်ခြင်း
+Put the "ignore this" tests at the top of the body, each with `continue`. Everything below them only sees good items:\n\n```\nfor line in lines:\n    if line == "":\n        continue\n    if line.startswith("#"):\n        continue\n    print(line)\n``` ⇒ "ဤအရာကို လျစ်လျူရှုပါ" စစ်ဆေးမှုများကို body ၏ ထိပ်တွင် ထားပြီး တစ်ခုစီတွင် `continue` ထည့်ပါ။ ၎င်းတို့၏ အောက်က အရာအားလုံးသည် ကောင်းသောအရာများကိုသာ မြင်ရသည် -\n\n```\nfor line in lines:\n    if line == "":\n        continue\n    if line.startswith("#"):\n        continue\n    print(line)\n```
+continue in while loops ⇒ while loop များထဲက continue
+Because `continue` jumps straight to the condition, any update written **after** it is skipped. Update first, or you'll create an infinite loop:\n\n```\ni = 0\nwhile i < 5:\n    if i == 2:\n        continue    # i stays 2 forever!\n    i += 1\n``` ⇒ `continue` က အခြေအနေသို့ တိုက်ရိုက် ခုန်သွားသဖြင့် ၎င်း၏ **နောက်** တွင် ရေးထားသော ပြောင်းလဲမှုကို ကျော်သွားသည်။ အရင် ပြောင်းပါ၊ မဟုတ်လျှင် အဆုံးမရှိ loop ဖြစ်မည် -\n\n```\ni = 0\nwhile i < 5:\n    if i == 2:\n        continue    # i stays 2 forever!\n    i += 1\n```
+continue versus if-else ⇒ continue နှင့် if-else
+These do the same thing:\n\n```\nfor n in numbers:          for n in numbers:\n    if n < 0:                  if n >= 0:\n        continue                   print(n)\n    print(n)\n```\n\nFor one short action, the `if` version is simpler. `continue` pays off when the main work is several lines long or there are several things to skip. ⇒ ဤနှစ်ခုသည် အတူတူ လုပ်သည် -\n\n```\nfor n in numbers:          for n in numbers:\n    if n < 0:                  if n >= 0:\n        continue                   print(n)\n    print(n)\n```\n\nတိုတောင်းသော လုပ်ဆောင်ချက်တစ်ခုအတွက် `if` ပုံစံက ပိုရိုးရှင်းသည်။ အဓိကအလုပ်သည် စာကြောင်းများစွာ ရှည်လျှင် သို့မဟုတ် ကျော်စရာများစွာ ရှိလျှင် `continue` က အကျိုးရှိသည်။
+continue or break? ⇒ continue လား break လား။
+| | `continue` | `break` |\n|---|---|---|\n| Ends | this iteration | the whole loop |\n| Next | the next item / condition check | the line after the loop |\n| Typical use | skip bad items | stop once found | ⇒ | | `continue` | `break` |\n|---|---|---|\n| အဆုံးသတ်သည် | ဤ iteration | loop တစ်ခုလုံး |\n| ဆက်သွားသည် | နောက်အရာ / အခြေအနေ စစ်ခြင်း | loop နောက်က စာကြောင်း |\n| ပုံမှန် အသုံးပြုပုံ | မကောင်းသောအရာများကို ကျော်ရန် | တွေ့သည်နှင့် ရပ်ရန် |
+Skip negatives ⇒ အနုတ်ဂဏန်းများကို ကျော်ခြင်း
+Each number. ⇒ ဂဏန်းတစ်ခုစီ။
+Unwanted? ⇒ မလိုချင်သလား။
+Skip to the next number. ⇒ နောက်ဂဏန်းသို့ ကျော်သည်။
+Only for non-negative numbers. ⇒ အနုတ်မဟုတ်သော ဂဏန်းများအတွက်သာ။
+Skip vowels ⇒ သရများကို ကျော်ခြင်း
+Build a new string. ⇒ String အသစ် တည်ဆောက်သည်။
+Each letter. ⇒ အက္ခရာတစ်လုံးစီ။
+A vowel? ⇒ သရလား။
+Keep consonants. ⇒ ဗျည်းများကို ထားသည်။
+Updating before continue ⇒ continue မတိုင်မီ ပြောင်းခြင်း
+Condition. ⇒ အခြေအနေ။
+Update first... ⇒ အရင် ပြောင်းသည်...
+...so skipping 3 is safe. ⇒ ...ထို့ကြောင့် 3 ကို ကျော်ခြင်း ဘေးကင်းသည်။
+3 is never printed. ⇒ 3 ကို ဘယ်တော့မှ မ print ပါ။
+Total of valid entries ⇒ မှန်ကန်သော အချက်အလက်များ၏ စုစုပေါင်း
+Each typed word. ⇒ ရိုက်ထားသော စကားလုံးတစ်ခုစီ။
+Not a number? ⇒ ဂဏန်း မဟုတ်ဘူးလား။
+Report it... ⇒ ၎င်းကို အသိပေးသည်...
+...and skip it. ⇒ ...ပြီး ကျော်သည်။
+Only digits reach here. ⇒ ဂဏန်းများသာ ဤနေရာသို့ ရောက်သည်။
+continue versus break ⇒ continue နှင့် break
+1 to 7. ⇒ 1 မှ 7။
+3 is skipped... ⇒ 3 ကို ကျော်သည်...
+...but at 6 the loop ends. ⇒ ...သို့သော် 6 တွင် loop ဆုံးသည်။
+Skip blank or broken rows. ⇒ အလွတ် သို့မဟုတ် ပျက်နေသော အတန်းများကို ကျော်ပါ။
+Ignore comment lines starting with #. ⇒ # ဖြင့်စသော comment စာကြောင်းများကို လျစ်လျူရှုပါ။
+Marking ⇒ အမှတ်ပေးခြင်း
+Leave out absent students from an average. ⇒ ပျမ်းမျှမှ ပျက်ကွက်သော ကျောင်းသားများကို ဖယ်ထားပါ။
+Search filters ⇒ ရှာဖွေမှု filter များ
+Skip products that are out of stock. ⇒ ပစ္စည်းပြတ်နေသော ကုန်ပစ္စည်းများကို ကျော်ပါ။
+Loop control at a glance ⇒ Loop ထိန်းချုပ်မှု တစ်ချက်ကြည့်
+What happens to the rest of the loop. ⇒ Loop ၏ ကျန်အပိုင်း ဘာဖြစ်သနည်း။
+Rest of this iteration ⇒ ဤ iteration ၏ ကျန်အပိုင်း
+Later iterations ⇒ နောက် iteration များ
+(nothing) ⇒ (ဘာမှ မပါ)
+runs ⇒ run သည်
+run ⇒ run သည်
+skipped ⇒ ကျော်သည်
+Update after continue in a while loop ⇒ while loop တွင် continue နောက်မှ ပြောင်းခြင်း
+The update is skipped, so the loop repeats forever. ⇒ ပြောင်းလဲမှုကို ကျော်သွားသဖြင့် loop သည် အမြဲ ထပ်နေသည်။
+Using break when you meant continue ⇒ continue သုံးရမည့်နေရာတွင် break သုံးခြင်း
+break ends the loop; continue skips one item. ⇒ break က loop ကို အဆုံးသတ်သည်။ continue က အရာတစ်ခုကို ကျော်သည်။
+continue at the end of the body ⇒ Body ၏ အဆုံးက continue
+A continue at the end does nothing; remove it. ⇒ အဆုံးက continue သည် ဘာမှ မလုပ်ပါ။ ၎င်းကို ဖယ်ပါ။
+continue outside a loop ⇒ Loop ၏ အပြင်က continue
+continue only works inside a loop: SyntaxError. ⇒ continue သည် loop ထဲတွင်သာ အလုပ်လုပ်သည် - SyntaxError။
+Put skip tests at the top of the body. ⇒ ကျော်ရန် စစ်ဆေးမှုများကို body ၏ ထိပ်တွင် ထားပါ။
+Update while-loop variables before any continue. ⇒ continue မတိုင်မီ while loop variable များကို ပြောင်းပါ။
+Use a simple if for one short action. ⇒ တိုတောင်းသော လုပ်ဆောင်ချက်တစ်ခုအတွက် ရိုးရှင်းသော if ကို သုံးပါ။
+Use continue to avoid deep nesting. ⇒ အထပ်ထပ် နက်လွန်းခြင်းကို ရှောင်ရန် continue ကို သုံးပါ။
+Name what you skip in a comment if it isn't obvious. ⇒ ဘာကို ကျော်သည် မရှင်းလျှင် comment တွင် ဖော်ပြပါ။
+`continue` skips the rest of the current iteration. ⇒ `continue` က လက်ရှိ iteration ၏ ကျန်အပိုင်းကို ကျော်သည်။
+The loop carries on with the next item or condition check. ⇒ Loop သည် နောက်အရာ သို့မဟုတ် အခြေအနေ စစ်ခြင်းဖြင့် ဆက်သွားသည်။
+It's mostly used to filter out unwanted items. ⇒ များသောအားဖြင့် မလိုချင်သောအရာများကို စစ်ထုတ်ရန် သုံးသည်။
+In while loops, update before continue. ⇒ while loop များတွင် continue မတိုင်မီ ပြောင်းပါ။
+`break` ends the loop; `continue` skips one round. ⇒ `break` က loop ကို အဆုံးသတ်သည်။ `continue` က တစ်ကျော့ကို ကျော်သည်။
+Even numbers are skipped. ⇒ စုံဂဏန်းများကို ကျော်သည်။
+Even numbers are the ones skipped. ⇒ ကျော်သည်မှာ စုံဂဏန်းများ ဖြစ်သည်။
+continue doesn't end the loop. ⇒ continue က loop ကို အဆုံးမသတ်ပါ။
+The two spaces are skipped. ⇒ Space နှစ်ခုကို ကျော်သည်။
+Spaces aren't counted. ⇒ Space များကို မရေတွက်ပါ။
+There are three letters. ⇒ အက္ခရာ သုံးလုံး ရှိသည်။
+1 + 3 + 4; 2 is skipped. ⇒ 1 + 3 + 4။ 2 ကို ကျော်သည်။
+2 isn't added. ⇒ 2 ကို မပေါင်းပါ။
+4 is added. ⇒ 4 ကို ပေါင်းသည်။
+The empty string is falsy and skipped. ⇒ String အလွတ်သည် falsy ဖြစ်သဖြင့် ကျော်သည်။
+continue doesn't stop the loop. ⇒ continue က loop ကို မရပ်ပါ။
+The empty string is never printed. ⇒ String အလွတ်ကို ဘယ်တော့မှ မ print ပါ။
+What's the difference between `continue` and `break`? ⇒ `continue` နှင့် `break` ဘာကွာသနည်း။
+continue skips one iteration; break ends the loop ⇒ continue က iteration တစ်ခုကို ကျော်သည်။ break က loop ကို အဆုံးသတ်သည်
+break skips one iteration; continue ends the loop ⇒ break က iteration တစ်ခုကို ကျော်သည်။ continue က loop ကို အဆုံးသတ်သည်
+They are the same ⇒ ၎င်းတို့ အတူတူ ဖြစ်သည်
+continue restarts the loop from the first item ⇒ continue က loop ကို ပထမအရာမှ ပြန်စသည်
+continue moves on; break leaves. ⇒ continue က ဆက်သွားသည်။ break က ထွက်သည်။
+That's the wrong way round. ⇒ ၎င်းသည် ပြောင်းပြန် ဖြစ်နေသည်။
+They behave differently. ⇒ ၎င်းတို့ မတူညီစွာ အလုပ်လုပ်သည်။
+It goes to the next item, not the first. ⇒ ၎င်းသည် ပထမအရာ မဟုတ်ဘဲ နောက်အရာသို့ သွားသည်။
+continue must be inside a loop. ⇒ continue သည် loop ထဲတွင် ရှိရမည်။
+Complete the loop so it prints only words longer than 2 letters. ⇒ 2 လုံးထက် ရှည်သော စကားလုံးများကိုသာ print စေရန် loop ကို ဖြည့်ပါ။
+Skip short words and keep going. ⇒ စကားလုံးတိုများကို ကျော်ပြီး ဆက်သွားပါ။
+Match each idea to its effect. ⇒ အယူအဆတစ်ခုစီကို ၎င်း၏ အကျိုးသက်ရောက်မှုနှင့် တွဲပါ။
+Update before continue ⇒ continue မတိုင်မီ ပြောင်းခြင်း
+Avoids an infinite while loop ⇒ အဆုံးမရှိ while loop ကို ရှောင်ပေးသည်
+Skip tests at the top ⇒ ထိပ်တွင် ကျော်ရန် စစ်ခြင်း
+Keeps the main work unindented ⇒ အဓိကအလုပ်ကို ထပ်ရွှေ့ရန် မလိုစေပါ
+Arrange the lines so the program prints 1, 2, 4. ⇒ Program က 1, 2, 4 ကို print စေရန် စာကြောင်းများကို စီပါ။
+Loop, test, skip, print. ⇒ Loop၊ စစ်၊ ကျော်၊ print။
+Loop over 1 to 10 and print only the numbers that are not multiples of 3, using continue. ⇒ 1 မှ 10 ကို loop လုပ်ပြီး continue ဖြင့် 3 ၏ ဆတိုးကိန်း မဟုတ်သော ဂဏန်းများကိုသာ print ပါ။
+
+// == Lesson 6: pass
+Use `pass` where Python needs a statement but nothing should happen. ⇒ Python က statement တစ်ခု လိုသော်လည်း ဘာမှ မလုပ်သင့်သည့်နေရာတွင် `pass` ကို သုံးရန်။
+Write placeholders while planning a program. ⇒ Program စီစဉ်နေစဉ် နေရာယူထားသော code များ ရေးရန်။
+Fix `IndentationError: expected an indented block` with `pass`. ⇒ `IndentationError: expected an indented block` ကို `pass` ဖြင့် ပြင်ရန်။
+Tell `pass`, `continue` and `break` apart. ⇒ `pass`, `continue` နှင့် `break` ကို ခွဲခြားရန်။
+Know when to remove a `pass`. ⇒ `pass` ကို ဘယ်အချိန် ဖယ်ရမည်ကို သိရန်။
+Python needs every block (after `if`, `else`, `for`, `while`, `match`...) to contain at least one statement. A comment alone doesn't count.\n\nSometimes you genuinely want an empty block: a branch where nothing should happen, or a part of the program you'll write later. `pass` is the statement that does nothing. ⇒ Python တွင် block တိုင်း (`if`, `else`, `for`, `while`, `match`... နောက်က) statement အနည်းဆုံး တစ်ခု ပါရမည်။ Comment တစ်ခုတည်းဖြင့် မလုံလောက်ပါ။\n\nတစ်ခါတစ်ရံ block အလွတ်ကို တကယ် လိုချင်သည် - ဘာမှ မလုပ်သင့်သော branch၊ သို့မဟုတ် နောက်မှ ရေးမည့် program အပိုင်း။ `pass` သည် ဘာမှ မလုပ်သော statement ဖြစ်သည်။
+**`pass`** is a statement with no effect. It fills a place where Python's syntax requires a statement:\n\n```\nif score > 100:\n    pass        # TODO: handle bonus scores later\n```\n\nWhen Python runs it, nothing happens and the program moves on to the next line. ⇒ **`pass`** သည် အကျိုးသက်ရောက်မှု မရှိသော statement ဖြစ်သည်။ Python ၏ syntax က statement လိုသည့်နေရာကို ဖြည့်ပေးသည် -\n\n```\nif score > 100:\n    pass        # TODO: handle bonus scores later\n```\n\nPython က ၎င်းကို run သောအခါ ဘာမှ မဖြစ်ဘဲ program သည် နောက်စာကြောင်းသို့ ဆက်သွားသည်။
+- **Planning**: sketch the structure first, fill in the blocks later.\n- **Doing nothing on purpose**: an explicit "no action" branch makes the intent clear.\n- **Avoiding errors**: an empty block is an `IndentationError`.\n- **Later modules**: empty functions and classes use `pass` too. ⇒ - **စီစဉ်ခြင်း** - ဖွဲ့စည်းပုံကို အရင် ရေးဆွဲပြီး block များကို နောက်မှ ဖြည့်ပါ။\n- **ရည်ရွယ်ချက်ရှိရှိ ဘာမှ မလုပ်ခြင်း** - "ဘာမှ မလုပ်" ဟု ထင်ရှားစွာ ပြသော branch က ရည်ရွယ်ချက်ကို ရှင်းစေသည်။\n- **Error များကို ရှောင်ခြင်း** - block အလွတ်သည် `IndentationError` ဖြစ်သည်။\n- **နောက် module များ** - function နှင့် class အလွတ်များကလည်း `pass` ကို သုံးသည်။
+`pass` is not a loop-control statement. Inside a loop, it does **not** skip anything: the lines after it in the same block still run.\n\n```\nfor n in [1, 2, 3]:\n    if n == 2:\n        pass        # nothing happens...\n    print(n)        # ...so 2 is still printed\n```\n\nCompare `continue`, which would skip the print. ⇒ `pass` သည် loop ထိန်းချုပ်သော statement မဟုတ်ပါ။ Loop ထဲတွင် ၎င်းက ဘာကိုမှ **မကျော်ပါ** - block တစ်ခုတည်းရှိ ၎င်း၏နောက်က စာကြောင်းများ ဆက် run သည်။\n\n```\nfor n in [1, 2, 3]:\n    if n == 2:\n        pass        # nothing happens...\n    print(n)        # ...so 2 is still printed\n```\n\n`continue` နှင့် နှိုင်းယှဉ်ပါ၊ ၎င်းကမူ print ကို ကျော်မည်။
+`pass` fills the block so it isn't empty. ⇒ Block အလွတ်မဖြစ်စေရန် `pass` က ဖြည့်ပေးသည်။
+A comment explains why nothing happens. ⇒ ဘာကြောင့် ဘာမှ မဖြစ်ကြောင်း comment က ရှင်းပြသည်။
+Lines after the if-else still run as usual. ⇒ if-else နောက်က စာကြောင်းများသည် ပုံမှန်အတိုင်း run သည်။
+Prints 3 and 2. ⇒ 3 နှင့် 2 ကို print သည်။
+An empty block ⇒ Block အလွတ်
+```\nif ready:\nprint("Go")\n```\n\nraises `IndentationError: expected an indented block`. Even a comment doesn't fix it:\n\n```\nif ready:\n    # later\nprint("Go")       # still an error\n```\n\nAdding `pass` (with the comment if you like) makes it valid. ⇒ ```\nif ready:\nprint("Go")\n```\n\nဤ code က `IndentationError: expected an indented block` ပေးသည်။ Comment ထည့်လျှင်ပင် မပြေလည်ပါ -\n\n```\nif ready:\n    # later\nprint("Go")       # still an error\n```\n\n`pass` ထည့်လျှင် (လိုချင်လျှင် comment နှင့်အတူ) မှန်ကန်သွားသည်။
+While planning, write the structure with `pass` and run it to check the syntax:\n\n```\nchoice = input("1) Play 2) Quit: ")\nif choice == "1":\n    pass   # TODO: the game\nelif choice == "2":\n    print("Bye")\n```\n\nSearch for `pass` before you finish so no placeholder is left behind. ⇒ စီစဉ်နေစဉ် ဖွဲ့စည်းပုံကို `pass` ဖြင့် ရေးပြီး syntax စစ်ရန် run ပါ -\n\n```\nchoice = input("1) Play 2) Quit: ")\nif choice == "1":\n    pass   # TODO: the game\nelif choice == "2":\n    print("Bye")\n```\n\nနေရာယူထားသော code မကျန်စေရန် မပြီးမီ `pass` ကို ရှာပါ။
+Doing nothing on purpose ⇒ ရည်ရွယ်ချက်ရှိရှိ ဘာမှ မလုပ်ခြင်း
+Sometimes "do nothing" is the correct behaviour for one case. A visible `pass` with a comment tells readers you didn't forget that case:\n\n```\nmatch key:\n    case "up":\n        y -= 1\n    case "down":\n        y += 1\n    case _:\n        pass    # other keys are ignored\n``` ⇒ တစ်ခါတစ်ရံ အခြေအနေတစ်ခုအတွက် "ဘာမှ မလုပ်" သည် မှန်ကန်သော အပြုအမူ ဖြစ်သည်။ Comment ပါသော `pass` က ထိုအခြေအနေကို သင် မမေ့ခဲ့ကြောင်း ဖတ်သူကို ပြသည် -\n\n```\nmatch key:\n    case "up":\n        y -= 1\n    case "down":\n        y += 1\n    case _:\n        pass    # other keys are ignored\n```
+pass, continue and break ⇒ pass, continue နှင့် break
+| Statement | Effect in a loop |\n|---|---|\n| `pass` | nothing; the next line runs |\n| `continue` | skips the rest of this iteration |\n| `break` | ends the loop | ⇒ | Statement | Loop ထဲတွင် အကျိုးသက်ရောက်မှု |\n|---|---|\n| `pass` | ဘာမှ မဖြစ်၊ နောက်စာကြောင်း run သည် |\n| `continue` | ဤ iteration ၏ ကျန်အပိုင်းကို ကျော်သည် |\n| `break` | loop ကို အဆုံးသတ်သည် |
+When to remove pass ⇒ pass ကို ဖယ်ရမည့်အချိန်
+`pass` is only needed when the block would otherwise be empty. Once a block has real code, delete the `pass`. And an `if` whose only content is `pass` with no `else` can usually be removed, or its condition inverted:\n\n```\nif n > 0:              if n <= 0:\n    pass        =>         print("Not positive")\nelse:\n    print("Not positive")\n``` ⇒ Block အလွတ် ဖြစ်နေမည်ဆိုမှသာ `pass` လိုသည်။ Block တွင် တကယ့် code ရှိသည်နှင့် `pass` ကို ဖျက်ပါ။ `pass` တစ်ခုတည်းသာ ပါပြီး `else` မပါသော `if` ကို များသောအားဖြင့် ဖယ်နိုင်သည်၊ သို့မဟုတ် ၎င်း၏ အခြေအနေကို ပြောင်းပြန်လှန်နိုင်သည် -\n\n```\nif n > 0:              if n <= 0:\n    pass        =>         print("Not positive")\nelse:\n    print("Not positive")\n```
+Nothing for zero ⇒ သုညအတွက် ဘာမှ မလုပ်ခြင်း
+Zero? ⇒ သုညလား။
+Do nothing. ⇒ ဘာမှ မလုပ်ပါ။
+Safe to divide. ⇒ စားရန် ဘေးကင်းသည်။
+pass doesn't skip ⇒ pass က မကျော်ပါ
+When n is 2... ⇒ n သည် 2 ဖြစ်သောအခါ...
+...nothing happens... ⇒ ...ဘာမှ မဖြစ်ပါ...
+...and 2 is still printed. ⇒ ...ပြီး 2 ကို print ဆဲ ဖြစ်သည်။
+A planned menu ⇒ စီစဉ်ထားသော menu
+Read a choice. ⇒ ရွေးချယ်မှုကို ဖတ်သည်။
+Option 1... ⇒ ရွေးစရာ 1...
+...isn't written yet. ⇒ ...မရေးရသေးပါ။
+Option 2. ⇒ ရွေးစရာ 2။
+Runs either way. ⇒ မည်သို့ဖြစ်စေ run သည်။
+Ignoring other keys ⇒ အခြား key များကို လျစ်လျူရှုခြင်း
+A position. ⇒ နေရာတစ်ခု။
+Some key presses. ⇒ နှိပ်ထားသော key အချို့။
+Check each key. ⇒ Key တစ်ခုစီကို စစ်သည်။
+Up moves up. ⇒ up က အပေါ်သို့ ရွှေ့သည်။
+Down moves down. ⇒ down က အောက်သို့ ရွှေ့သည်။
+Any other key... ⇒ အခြား key ဖြစ်လျှင်...
+...is ignored on purpose. ⇒ ...ရည်ရွယ်ချက်ရှိရှိ လျစ်လျူရှုသည်။
+pass versus continue ⇒ pass နှင့် continue
+Two letters? ⇒ အက္ခရာ နှစ်လုံးလား။
+continue skips the print; pass wouldn't. ⇒ continue က print ကို ကျော်သည်။ pass ကမူ မကျော်ပါ။
+a and ccc. ⇒ a နှင့် ccc။
+Planning ⇒ စီစဉ်ခြင်း
+Write the program's skeleton first and fill it in later. ⇒ Program ၏ အရိုးစုကို အရင် ရေးပြီး နောက်မှ ဖြည့်ပါ။
+Key handling ⇒ Key ကိုင်တွယ်ခြင်း
+Ignore keys a game doesn't use. ⇒ ဂိမ်းက မသုံးသော key များကို လျစ်လျူရှုပါ။
+Show deliberately that one case needs no action. ⇒ အခြေအနေတစ်ခုတွင် ဘာမှ လုပ်ရန် မလိုကြောင်း တမင် ပြပါ။
+Later in the course ⇒ သင်တန်း၏ နောက်ပိုင်း
+Empty functions and classes while designing. ⇒ ဒီဇိုင်းဆွဲနေစဉ် function နှင့် class အလွတ်များ။
+Three statements that look similar ⇒ ဆင်တူသော statement သုံးခု
+Inside `for n in [1, 2, 3]:` with `if n == 2:` followed by `print(n)`. ⇒ `for n in [1, 2, 3]:` ထဲတွင် `if n == 2:` ၏ နောက်၌ `print(n)` ပါသည်။
+In the if ⇒ if ထဲတွင်
+nothing happens ⇒ ဘာမှ မဖြစ်ပါ
+skips the print for 2 ⇒ 2 အတွက် print ကို ကျော်သည်
+ends the loop at 2 ⇒ 2 တွင် loop ကို အဆုံးသတ်သည်
+A comment as the only content ⇒ Comment တစ်ခုတည်းသာ ပါခြင်း
+Comments aren't statements: IndentationError. ⇒ Comment များသည် statement မဟုတ်ပါ - IndentationError။
+Expecting pass to skip ⇒ pass က ကျော်မည်ဟု ထင်ခြင်း
+pass does nothing; use continue to skip. ⇒ pass က ဘာမှ မလုပ်ပါ။ ကျော်ရန် continue ကို သုံးပါ။
+Leaving placeholders behind ⇒ နေရာယူထားသော code များ ကျန်ရစ်ခြင်း
+Finished programs shouldn't contain TODO passes. ⇒ ပြီးစီးသော program များတွင် TODO pass များ မပါသင့်ပါ။
+pass next to real code ⇒ တကယ့် code ဘေးက pass
+pass is only needed in an otherwise empty block. ⇒ pass သည် အလွတ်ဖြစ်နေမည့် block တွင်သာ လိုသည်။
+Use `pass` only where a block would be empty. ⇒ Block အလွတ်ဖြစ်နေမည့်နေရာတွင်သာ `pass` ကို သုံးပါ။
+Add a comment saying why nothing happens. ⇒ ဘာကြောင့် ဘာမှ မဖြစ်ကြောင်း comment ထည့်ပါ။
+Replace every TODO pass before you finish. ⇒ မပြီးမီ TODO pass တိုင်းကို အစားထိုးပါ။
+Use `continue`, not `pass`, to skip loop work. ⇒ Loop အလုပ်ကို ကျော်ရန် `pass` မဟုတ်ဘဲ `continue` ကို သုံးပါ။
+Invert a condition instead of an `if ...: pass` with an else. ⇒ else ပါသော `if ...: pass` အစား အခြေအနေကို ပြောင်းပြန်လှန်ပါ။
+`pass` is a statement that does nothing. ⇒ `pass` သည် ဘာမှ မလုပ်သော statement ဖြစ်သည်။
+It fills blocks that must not be empty. ⇒ ၎င်းက အလွတ်မဖြစ်ရသော block များကို ဖြည့်ပေးသည်။
+A comment alone is not enough. ⇒ Comment တစ်ခုတည်းဖြင့် မလုံလောက်ပါ။
+In a loop, `pass` doesn't skip anything. ⇒ Loop ထဲတွင် `pass` က ဘာကိုမှ မကျော်ပါ။
+Use it for placeholders and deliberate no-ops. ⇒ ၎င်းကို နေရာယူထားရန်နှင့် တမင် ဘာမှ မလုပ်ရန် သုံးပါ။
+pass does nothing, so every number prints. ⇒ pass က ဘာမှ မလုပ်သဖြင့် ဂဏန်းတိုင်းကို print သည်။
+That would need continue. ⇒ ၎င်းအတွက် continue လိုမည်။
+That would need break. ⇒ ၎င်းအတွက် break လိုမည်။
+The if branch runs and does nothing; x stays 5. ⇒ if branch run ပြီး ဘာမှ မလုပ်ပါ။ x သည် 5 အတိုင်း ရှိသည်။
+The else doesn't run. ⇒ else မ run ပါ။
+print is outside the if. ⇒ print သည် if ၏ အပြင်တွင် ရှိသည်။
+pass doesn't skip, so -1 is added too. ⇒ pass က မကျော်သဖြင့် -1 ကိုလည်း ပေါင်းသည်။
+-1 is still added. ⇒ -1 ကို ပေါင်းဆဲ ဖြစ်သည်။
+4 and 3 are added as well. ⇒ 4 နှင့် 3 ကိုလည်း ပေါင်းသည်။
+The loop runs twice doing nothing; ch ends as the last character. ⇒ Loop က ဘာမှ မလုပ်ဘဲ နှစ်ကြိမ် run သည်။ ch သည် နောက်ဆုံးစာလုံး ဖြစ်ကျန်သည်။
+ch takes both values. ⇒ ch က တန်ဖိုးနှစ်ခုလုံးကို ယူသည်။
+A loop body of pass is valid. ⇒ pass သာ ပါသော loop body သည် မှန်ကန်သည်။
+Why does an empty `if` block need `pass`? ⇒ `if` block အလွတ်တွင် `pass` ဘာကြောင့် လိုသနည်း။
+Every block must contain at least one statement ⇒ Block တိုင်းတွင် statement အနည်းဆုံး တစ်ခု ပါရမည်
+pass makes the if run faster ⇒ pass က if ကို ပိုမြန်စေသည်
+pass stops the program ⇒ pass က program ကို ရပ်သည်
+Comments are not allowed in blocks ⇒ Block များတွင် comment ခွင့်မပြုပါ
+Python's syntax requires a statement in every block. ⇒ Python ၏ syntax က block တိုင်းတွင် statement တစ်ခု လိုသည်။
+It has no effect on speed. ⇒ ၎င်းက အမြန်နှုန်းကို မသက်ရောက်ပါ။
+It does nothing. ⇒ ၎င်းက ဘာမှ မလုပ်ပါ။
+Comments are allowed, but don't count as statements. ⇒ Comment များကို ခွင့်ပြုသော်လည်း statement အဖြစ် မရေတွက်ပါ။
+The if block has only a comment, so Python finds no indented statement. ⇒ if block တွင် comment သာ ပါသဖြင့် Python က ရွှေ့ထားသော statement ကို မတွေ့ပါ။
+Fill the empty branch so the program runs and prints `checked`. ⇒ Program run ပြီး `checked` ကို print စေရန် branch အလွတ်ကို ဖြည့်ပါ။
+Outside a loop, only pass can fill the block. ⇒ Loop ၏ အပြင်တွင် block ကို pass ဖြင့်သာ ဖြည့်နိုင်သည်။
+Does nothing ⇒ ဘာမှ မလုပ်ပါ
+Ignored, not a statement ⇒ လျစ်လျူရှုသည်၊ statement မဟုတ်ပါ
+Arrange the lines so the program runs and prints `end`. ⇒ Program run ပြီး `end` ကို print စေရန် စာကြောင်းများကို စီပါ။
+The if holds pass; the print runs after. ⇒ if ထဲတွင် pass ရှိသည်။ print က နောက်မှ run သည်။
+Write a for loop over `range(3)` whose body is just `pass`, then print `loop done`. ⇒ Body တွင် `pass` သာ ပါသော `range(3)` အတွက် for loop ကို ရေးပြီး `loop done` ကို print ပါ။
+
+// == Lesson 7: Nested loops
+Put a loop inside another loop. ⇒ Loop တစ်ခုကို အခြား loop ထဲတွင် ထည့်ရန်။
+Trace how many times the inner body runs. ⇒ အတွင်း body ဘယ်နှစ်ကြိမ် run သည်ကို လိုက်ကြည့်ရန်။
+Print grids, tables and patterns. ⇒ Grid၊ ဇယားနှင့် ပုံစံများကို print ရန်။
+Compare every item with every other item. ⇒ အရာတိုင်းကို အခြားအရာတိုင်းနှင့် နှိုင်းယှဉ်ရန်။
+Know that `break` only leaves the inner loop. ⇒ `break` က အတွင်း loop မှသာ ထွက်ကြောင်း သိရန်။
+A times table has rows **and** columns. A seating plan has rows **and** seats. Comparing every pair of players needs each player **and** each opponent.\n\nThese are two-dimensional jobs, and they need a loop inside a loop: a **nested loop**. ⇒ အလီဇယားတွင် အတန်းများ **နှင့်** ကော်လံများ ရှိသည်။ ထိုင်ခုံအစီအစဉ်တွင် အတန်းများ **နှင့်** ထိုင်ခုံများ ရှိသည်။ ကစားသူ အတွဲတိုင်းကို နှိုင်းယှဉ်ရန် ကစားသူတစ်ဦးစီ **နှင့်** ပြိုင်ဘက်တစ်ဦးစီ လိုသည်။\n\nဤအရာများသည် နှစ်ဘက်မြင် အလုပ်များဖြစ်ပြီး loop ထဲတွင် loop တစ်ခု လိုသည် - **nested loop** (အထပ်ထပ် loop)။
+A **nested loop** is a loop in the body of another loop. For every iteration of the **outer** loop, the **inner** loop runs completely:\n\n```\nfor row in range(3):\n    for col in range(4):\n        body          # runs 3 × 4 = 12 times\n``` ⇒ **Nested loop** ဆိုသည်မှာ အခြား loop ၏ body ထဲရှိ loop ဖြစ်သည်။ **အပြင်** loop ၏ iteration တိုင်းအတွက် **အတွင်း** loop သည် အပြည့်အစုံ run သည် -\n\n```\nfor row in range(3):\n    for col in range(4):\n        body          # runs 3 × 4 = 12 times\n```
+- **Grids and tables**: rows × columns.\n- **Patterns**: triangles and boxes of characters.\n- **Pairs**: compare or combine every item with every other.\n- **Repeated sessions**: several rounds, each with several turns. ⇒ - **Grid နှင့် ဇယားများ** - အတန်း × ကော်လံ။\n- **ပုံစံများ** - စာလုံးများဖြင့် တြိဂံနှင့် လေးထောင့်ကွက်များ။\n- **အတွဲများ** - အရာတိုင်းကို အခြားအရာတိုင်းနှင့် နှိုင်းယှဉ်ပါ သို့မဟုတ် ပေါင်းစပ်ပါ။\n- **ထပ်ခါလုပ်သော အစီအစဉ်များ** - အကျော့များစွာ၊ တစ်ကျော့စီတွင် အလှည့်များစွာ။
+Python starts the outer loop's first iteration and reaches the inner loop, which runs through all of its iterations. Then the outer loop moves to its second iteration and the inner loop starts again **from the beginning**.\n\nThe inner body runs (outer count) × (inner count) times, so nested loops get slow quickly: 1000 × 1000 is a million iterations.\n\n`print(..., end="")` keeps output on one line inside the inner loop; a plain `print()` after it ends the row. ⇒ Python က အပြင် loop ၏ ပထမ iteration ကို စပြီး အတွင်း loop သို့ ရောက်ကာ ၎င်း၏ iteration အားလုံးကို run သည်။ ထို့နောက် အပြင် loop က ဒုတိယ iteration သို့ သွားပြီး အတွင်း loop က **အစမှ** ပြန်စသည်။\n\nအတွင်း body သည် (အပြင် အကြိမ်ရေ) × (အတွင်း အကြိမ်ရေ) ကြိမ် run သဖြင့် nested loop များ မြန်မြန် နှေးလာသည် - 1000 × 1000 သည် iteration တစ်သန်း ဖြစ်သည်။\n\nအတွင်း loop ထဲတွင် `print(..., end="")` က output ကို စာကြောင်းတစ်ကြောင်းတည်းတွင် ထားပေးသည်။ ၎င်းနောက်က သာမန် `print()` က အတန်းကို အဆုံးသတ်သည်။
+The outer loop picks the row. ⇒ အပြင် loop က အတန်းကို ရွေးသည်။
+The inner loop runs fully for each row. ⇒ အတွင်း loop သည် အတန်းတစ်ခုစီအတွက် အပြည့်အစုံ run သည်။
+`end=" "` keeps a row on one line. ⇒ `end=" "` က အတန်းတစ်ခုကို စာကြောင်းတစ်ကြောင်းတည်းတွင် ထားသည်။
+`print()` after the inner loop starts a new line. ⇒ အတွင်း loop နောက်က `print()` က စာကြောင်းအသစ် စသည်။
+Tracing nested loops ⇒ Nested loop များကို လိုက်ကြည့်ခြင်း
+```\nfor a in "xy":\n    for b in "12":\n        print(a + b)\n```\n\n| a | b | prints |\n|---|---|---|\n| x | 1 | x1 |\n| x | 2 | x2 |\n| y | 1 | y1 |\n| y | 2 | y2 |\n\nThe inner variable changes fastest, like the seconds on a clock. ⇒ ```\nfor a in "xy":\n    for b in "12":\n        print(a + b)\n```\n\n| a | b | print သည် |\n|---|---|---|\n| x | 1 | x1 |\n| x | 2 | x2 |\n| y | 1 | y1 |\n| y | 2 | y2 |\n\nအတွင်း variable က အမြန်ဆုံး ပြောင်းသည်၊ နာရီပေါ်က စက္ကန့်များကဲ့သို့ပင်။
+Rows and columns ⇒ အတန်းများနှင့် ကော်လံများ
+Use the outer loop for rows and the inner loop for the items in a row. Print the items with `end=""` or `end=" "`, then `print()` once the row is complete:\n\n```\nfor row in range(2):\n    for col in range(5):\n        print("#", end="")\n    print()\n``` ⇒ အတန်းများအတွက် အပြင် loop ကို၊ အတန်းတစ်ခုထဲက အရာများအတွက် အတွင်း loop ကို သုံးပါ။ အရာများကို `end=""` သို့မဟုတ် `end=" "` ဖြင့် print ပြီး အတန်းပြည့်လျှင် `print()` လုပ်ပါ -\n\n```\nfor row in range(2):\n    for col in range(5):\n        print("#", end="")\n    print()\n```
+Inner ranges that depend on the outer ⇒ အပြင်ပေါ် မူတည်သော အတွင်း range များ
+The inner loop can use the outer variable. This makes triangles:\n\n```\nfor row in range(1, 4):\n    for col in range(row):\n        print("*", end="")\n    print()\n```\n\nRow 1 has one star, row 2 two, row 3 three. Starting the inner loop at `i + 1` visits every **pair** once: `for i in range(n): for j in range(i + 1, n):`. ⇒ အတွင်း loop က အပြင် variable ကို သုံးနိုင်သည်။ ၎င်းက တြိဂံများကို ဖန်တီးသည် -\n\n```\nfor row in range(1, 4):\n    for col in range(row):\n        print("*", end="")\n    print()\n```\n\nအတန်း 1 တွင် ကြယ်တစ်ပွင့်၊ အတန်း 2 တွင် နှစ်ပွင့်၊ အတန်း 3 တွင် သုံးပွင့် ရှိသည်။ အတွင်း loop ကို `i + 1` မှ စလျှင် **အတွဲ** တိုင်းသို့ တစ်ကြိမ်စီ ရောက်သည် - `for i in range(n): for j in range(i + 1, n):`။
+break in nested loops ⇒ nested loop များထဲက break
+`break` leaves only the loop it is directly in. In the inner loop, it ends that row; the outer loop continues with the next row. To stop everything, set a variable and check it in the outer loop too:\n\n```\nfound = False\nfor row in grid_rows:\n    for item in row:\n        if item == target:\n            found = True\n            break\n    if found:\n        break\n``` ⇒ `break` က ၎င်းတိုက်ရိုက်ရှိနေသော loop မှသာ ထွက်သည်။ အတွင်း loop တွင်ဆိုလျှင် ထိုအတန်းကို အဆုံးသတ်ပြီး အပြင် loop က နောက်အတန်းဖြင့် ဆက်သွားသည်။ အားလုံးကို ရပ်ရန် variable တစ်ခု သတ်မှတ်ပြီး အပြင် loop တွင်လည်း စစ်ပါ -\n\n```\nfound = False\nfor row in grid_rows:\n    for item in row:\n        if item == target:\n            found = True\n            break\n    if found:\n        break\n```
+Keeping nesting readable ⇒ အထပ်ထပ်ကို ဖတ်ရလွယ်အောင် ထားခြင်း
+- Give both loop variables meaningful names (`row`/`col`, `player`/`opponent`), not `i`/`j` everywhere.\n- Reset per-row values (like a row total) **inside** the outer loop, before the inner loop.\n- More than two or three levels is a sign to rethink the design (functions in Module 9 help). ⇒ - Loop variable နှစ်ခုလုံးကို အဓိပ္ပာယ်ရှိသော အမည်များ (`row`/`col`, `player`/`opponent`) ပေးပါ၊ နေရာတိုင်းတွင် `i`/`j` မသုံးပါနှင့်။\n- အတန်းတစ်ခုချင်း၏ တန်ဖိုးများ (အတန်းစုစုပေါင်းကဲ့သို့) ကို အပြင် loop ၏ **အတွင်း**၊ အတွင်း loop မတိုင်မီ ပြန်စပါ။\n- နှစ်ထပ် သို့မဟုတ် သုံးထပ်ထက် ပိုလျှင် ဒီဇိုင်းကို ပြန်စဉ်းစားသင့်သည့် လက္ခဏာ ဖြစ်သည် (Module 9 က function များ ကူညီမည်)။
+Every combination ⇒ ပေါင်းစပ်မှုတိုင်း
+Outer: each size. ⇒ အပြင် - အရွယ်အစားတစ်ခုစီ။
+Inner: every colour for that size. ⇒ အတွင်း - ထိုအရွယ်အစားအတွက် အရောင်တိုင်း။
+2 × 2 = 4 lines. ⇒ 2 × 2 = စာကြောင်း 4 ကြောင်း။
+Rows 1 to 3. ⇒ အတန်း 1 မှ 3။
+Columns 1 to 3. ⇒ ကော်လံ 1 မှ 3။
+One row on one line. ⇒ အတန်းတစ်ခုကို စာကြောင်းတစ်ကြောင်းတွင်။
+End the row. ⇒ အတန်းကို အဆုံးသတ်သည်။
+Triangle ⇒ တြိဂံ
+Four rows. ⇒ အတန်း လေးခု။
+The inner loop runs row times. ⇒ အတွင်း loop သည် row ကြိမ် run သည်။
+Stars on one line. ⇒ ကြယ်များကို စာကြောင်းတစ်ကြောင်းတွင်။
+New line after each row. ⇒ အတန်းတစ်ခုစီပြီးတိုင်း စာကြောင်းအသစ်။
+Each player. ⇒ ကစားသူတစ်ဦးစီ။
+Reset for each player. ⇒ ကစားသူတစ်ဦးစီအတွက် ပြန်စသည်။
+Each of their scores. ⇒ ၎င်း၏ ရမှတ်တစ်ခုစီ။
+After the inner loop. ⇒ အတွင်း loop ပြီးနောက်။
+Each pair once ⇒ အတွဲတစ်ခုစီ တစ်ကြိမ်
+Three players. ⇒ ကစားသူ သုံးဦး။
+Each player... ⇒ ကစားသူတစ်ဦးစီ...
+...against everyone after them. ⇒ ...၎င်းနောက်က လူတိုင်းနှင့်။
+3 matches, no repeats. ⇒ ပွဲ 3 ပွဲ၊ မထပ်ပါ။
+Times tables, timetables, price grids. ⇒ အလီဇယား၊ အချိန်ဇယား၊ ဈေးနှုန်း grid များ။
+Boards of rows and columns. ⇒ အတန်းနှင့် ကော်လံများပါ ဘုတ်များ။
+Every team plays every other team. ⇒ အသင်းတိုင်းက အခြားအသင်းတိုင်းနှင့် ကစားသည်။
+For each class, for each student. ⇒ အတန်းတစ်တန်းစီအတွက်၊ ကျောင်းသားတစ်ဦးစီအတွက်။
+How often does the body run? ⇒ Body ဘယ်နှစ်ကြိမ် run သနည်း။
+Outer loop of n iterations, inner of m. ⇒ အပြင် loop iteration n ကြိမ်၊ အတွင်း m ကြိမ်။
+Inner loop ⇒ အတွင်း loop
+Body runs ⇒ Body run သည့် အကြိမ်
+a 3 × 4 grid: 12 ⇒ 3 × 4 grid - 12
+`range(row)` for row 1..n ⇒ အတန်း 1..n အတွက် `range(row)`
+a triangle of 4 rows: 10 ⇒ အတန်း 4 ခုပါ တြိဂံ - 10
+pairs: n × (n - 1) / 2 ⇒ အတွဲများ - n × (n - 1) / 2
+4 players: 6 matches ⇒ ကစားသူ 4 ဦး - ပွဲ 6 ပွဲ
+Resetting in the wrong place ⇒ နေရာမှားတွင် ပြန်စခြင်း
+A per-row value must be reset inside the outer loop. ⇒ အတန်းတစ်ခုချင်း၏ တန်ဖိုးကို အပြင် loop ထဲတွင် ပြန်စရမည်။
+print() inside the inner loop ⇒ အတွင်း loop ထဲက print()
+The newline belongs after the inner loop, at the outer level. ⇒ စာကြောင်းအသစ်သည် အတွင်း loop ၏ နောက်၊ အပြင်အဆင့်တွင် ရှိရမည်။
+Using the same variable name ⇒ Variable အမည် တူသုံးခြင်း
+The inner loop overwrites the outer variable. ⇒ အတွင်း loop က အပြင် variable ကို ထပ်ရေးသည်။
+Expecting break to stop both loops ⇒ break က loop နှစ်ခုလုံးကို ရပ်မည်ဟု ထင်ခြင်း
+break leaves only the innermost loop. ⇒ break က အတွင်းဆုံး loop မှသာ ထွက်သည်။
+Name loop variables after what they are. ⇒ Loop variable များကို ၎င်းတို့ကိုယ်စားပြုသည့်အရာအတိုင်း အမည်ပေးပါ။
+Reset per-row values inside the outer loop. ⇒ အတန်းတစ်ခုချင်း၏ တန်ဖိုးများကို အပြင် loop ထဲတွင် ပြန်စပါ။
+Use `end=` in the inner loop and `print()` after it. ⇒ အတွင်း loop တွင် `end=` ကို သုံးပြီး ၎င်းနောက်တွင် `print()` ကို သုံးပါ။
+Use a flag to stop both loops. ⇒ Loop နှစ်ခုလုံးကို ရပ်ရန် flag တစ်ခု သုံးပါ။
+Keep nesting to two levels where possible. ⇒ ဖြစ်နိုင်လျှင် နှစ်ထပ်ထက် မပိုပါစေနှင့်။
+A nested loop is a loop inside another loop. ⇒ Nested loop သည် အခြား loop ထဲက loop ဖြစ်သည်။
+The inner loop runs completely for each outer iteration. ⇒ အတွင်း loop သည် အပြင် iteration တစ်ခုစီအတွက် အပြည့်အစုံ run သည်။
+The body runs outer × inner times. ⇒ Body သည် အပြင် × အတွင်း ကြိမ် run သည်။
+Inner ranges can depend on the outer variable. ⇒ အတွင်း range များသည် အပြင် variable ပေါ် မူတည်နိုင်သည်။
+The inner loop runs fully for each outer letter. ⇒ အတွင်း loop သည် အပြင်အက္ခရာတစ်လုံးစီအတွက် အပြည့်အစုံ run သည်။
+The inner variable changes fastest. ⇒ အတွင်း variable က အမြန်ဆုံး ပြောင်းသည်။
+Each combination is printed. ⇒ ပေါင်းစပ်မှုတစ်ခုစီကို print သည်။
+Counts multiply, they don't add. ⇒ အကြိမ်ရေများကို မြှောက်ရသည်၊ ပေါင်းခြင်း မဟုတ်ပါ။
+The outer loop runs 3 times. ⇒ အပြင် loop သည် 3 ကြိမ် run သည်။
+Not nested at all: string repetition does the inner work. ⇒ Nested လုံးဝ မဟုတ်ပါ - string ထပ်ခြင်းက အတွင်းအလုပ်ကို လုပ်ပေးသည်။
+row goes up from 1. ⇒ row သည် 1 မှ တက်သွားသည်။
+Each row has row characters. ⇒ အတန်းတစ်ခုစီတွင် စာလုံး row လုံး ရှိသည်။
+break ends each inner loop at j = 1; the outer loop continues. ⇒ break က အတွင်း loop တစ်ခုစီကို j = 1 တွင် အဆုံးသတ်သည်။ အပြင် loop ဆက်သွားသည်။
+break only leaves the inner loop. ⇒ break က အတွင်း loop မှသာ ထွက်သည်။
+The loop breaks at j = 1. ⇒ Loop သည် j = 1 တွင် break ဖြစ်သည်။
+How many times does the inner body run in `for i in range(5): for j in range(i + 1, 5):`? ⇒ `for i in range(5): for j in range(i + 1, 5):` တွင် အတွင်း body ဘယ်နှစ်ကြိမ် run သနည်း။
+4 + 3 + 2 + 1 + 0: every pair once. ⇒ 4 + 3 + 2 + 1 + 0 - အတွဲတိုင်း တစ်ကြိမ်စီ။
+That would be range(5) inside range(5). ⇒ ၎င်းသည် range(5) ထဲက range(5) ဖြစ်မည်။
+That counts each pair twice. ⇒ ၎င်းသည် အတွဲတစ်ခုစီကို နှစ်ခါ ရေတွက်သည်။
+That's the outer loop only. ⇒ ၎င်းသည် အပြင် loop သာ ဖြစ်သည်။
+The inner loop must be indented inside the outer loop. ⇒ အတွင်း loop ကို အပြင် loop ထဲတွင် ရွှေ့ထားရမည်။
+Complete the code so it prints a 2 × 3 box of `#`. ⇒ `#` ဖြင့် 2 × 3 လေးထောင့်ကွက်ကို print စေရန် code ကို ဖြည့်ပါ။
+No newline inside the row; one after it. ⇒ အတန်းထဲတွင် စာကြောင်းအသစ် မပါ၊ ၎င်းနောက်တွင် တစ်ခု ပါသည်။
+Outer loop ⇒ အပြင် loop
+Runs once per row ⇒ အတန်းတစ်ခုလျှင် တစ်ကြိမ် run သည်
+Runs fully for each row ⇒ အတန်းတစ်ခုစီအတွက် အပြည့်အစုံ run သည်
+Stays on the same line ⇒ စာကြောင်းတစ်ကြောင်းတည်းတွင် ဆက်ရှိသည်
+Visits each pair once ⇒ အတွဲတစ်ခုစီသို့ တစ်ကြိမ်စီ ရောက်သည်
+Arrange the lines so the program prints `1 1`, `1 2`, `2 1`, `2 2`. ⇒ Program က `1 1`, `1 2`, `2 1`, `2 2` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Outer loop, inner loop, body. ⇒ အပြင် loop၊ အတွင်း loop၊ body။
+Use nested loops to print a 3-row triangle of numbers: `1`, then `12`, then `123`. ⇒ Nested loop ဖြင့် အတန်း 3 ခုပါ ဂဏန်းတြိဂံကို print ပါ - `1`၊ ထို့နောက် `12`၊ ထို့နောက် `123`။
+
+// == Lesson 8: Loop else
+Add an `else` block to a `for` or `while` loop. ⇒ `for` သို့မဟုတ် `while` loop တွင် `else` block ထည့်ရန်။
+Know that the loop's `else` runs only when the loop wasn't ended by `break`. ⇒ Loop ကို `break` ဖြင့် အဆုံးမသတ်မှသာ loop ၏ `else` run ကြောင်း သိရန်။
+Write searches that report "not found" without a flag variable. ⇒ Flag variable မလိုဘဲ "မတွေ့ပါ" ဟု ပြသော ရှာဖွေမှုများ ရေးရန်။
+Use `while ... else` for limited attempts. ⇒ ကန့်သတ်ထားသော ကြိုးစားမှုများအတွက် `while ... else` ကို သုံးရန်။
+Decide when a flag is clearer than a loop `else`. ⇒ Flag တစ်ခုက loop `else` ထက် ပိုရှင်းသည့်အချိန်ကို ဆုံးဖြတ်ရန်။
+In lesson 4 a search needed a variable like `found = False` to know, after the loop, whether anything was found.\n\nPython has a built-in alternative: loops can have an `else` block that runs only if the loop finished **without** a `break`. It's unusual (most languages don't have it), but perfect for searches. ⇒ သင်ခန်းစာ 4 တွင် တစ်ခုခု တွေ့ခဲ့၊ မတွေ့ခဲ့ကို loop ပြီးနောက် သိရန် `found = False` ကဲ့သို့ variable တစ်ခု လိုခဲ့သည်။\n\nPython တွင် အသင့်ပါသော အခြားနည်း ရှိသည် - loop များတွင် `break` **မပါဘဲ** ပြီးဆုံးမှသာ run သော `else` block ပါနိုင်သည်။ ထူးခြားသော်လည်း (ဘာသာစကား အများစုတွင် မပါပါ) ရှာဖွေမှုများအတွက် အကောင်းဆုံး ဖြစ်သည်။
+A **loop else** is an `else:` block written after a `for` or `while` loop, at the same indentation:\n\n```\nfor item in items:\n    if item matches:\n        print("Found")\n        break\nelse:\n    print("Not found")    # only if no break happened\n```\n\nRead the `else` as **"no break"**. ⇒ **Loop else** ဆိုသည်မှာ `for` သို့မဟုတ် `while` loop ၏ နောက်တွင် တူညီသော indentation ဖြင့် ရေးသော `else:` block ဖြစ်သည် -\n\n```\nfor item in items:\n    if item matches:\n        print("Found")\n        break\nelse:\n    print("Not found")    # only if no break happened\n```\n\n`else` ကို **"no break"** (break မဖြစ်ခဲ့) ဟု ဖတ်ပါ။
+- **Searches**: "not found" handling without a flag.\n- **Limited attempts**: "out of tries" after a `while` loop that never succeeded.\n- **Validation**: "all items passed" when no item caused a break. ⇒ - **ရှာဖွေမှုများ** - flag မလိုဘဲ "မတွေ့ပါ" ကို ကိုင်တွယ်ခြင်း။\n- **ကန့်သတ်ထားသော ကြိုးစားမှုများ** - မအောင်မြင်ခဲ့သော `while` loop ပြီးနောက် "အကြိမ်ရေ ကုန်ပြီ"။\n- **စစ်ဆေးခြင်း** - မည်သည့်အရာကမှ break မဖြစ်စေလျှင် "အားလုံး အောင်သည်"။
+- If the loop ends **normally** (the `for` runs out of items or the `while` condition becomes false), the `else` block runs.\n- If the loop ends with **`break`**, the `else` is skipped.\n- If the loop runs **zero times**, it still ended normally, so the `else` runs.\n\n`continue` doesn't affect it: only `break` skips the `else`. ⇒ - Loop သည် **ပုံမှန်** ဆုံးလျှင် (`for` တွင် အရာများ ကုန်လျှင် သို့မဟုတ် `while` အခြေအနေ မှားသွားလျှင်) `else` block run သည်။\n- Loop သည် **`break`** ဖြင့် ဆုံးလျှင် `else` ကို ကျော်သည်။\n- Loop သည် **သုညကြိမ်** run လျှင်လည်း ပုံမှန် ဆုံးသည်ဖြစ်၍ `else` run သည်။\n\n`continue` က ၎င်းကို မသက်ရောက်ပါ - `break` ကသာ `else` ကို ကျော်စေသည်။
+`else` lines up with `for`, not with `if`. ⇒ `else` သည် `if` နှင့် မဟုတ်ဘဲ `for` နှင့် တန်းနေသည်။
+It runs because the loop never hit `break`. ⇒ Loop သည် `break` သို့ ဘယ်တော့မှ မရောက်သဖြင့် ၎င်း run သည်။
+With an even number in the list, it would be skipped. ⇒ List ထဲတွင် စုံဂဏန်း ပါလျှင် ၎င်းကို ကျော်မည်။
+It works the same after a `while` loop. ⇒ `while` loop ၏ နောက်တွင်လည်း အတူတူ အလုပ်လုပ်သည်။
+else means no break ⇒ else သည် break မဖြစ်ခဲ့ဟု ဆိုလိုသည်
+| How the loop ended | else runs? |\n|---|---|\n| ran out of items / condition False | yes |\n| `break` | no |\n| never started (empty sequence) | yes | ⇒ | Loop မည်သို့ ဆုံးခဲ့သနည်း | else run သလား |\n|---|---|\n| အရာများ ကုန်သွား / အခြေအနေ False | run သည် |\n| `break` | မ run ပါ |\n| ဘယ်တော့မှ မစခဲ့ (အစဉ်အလွတ်) | run သည် |
+Searching without a flag ⇒ Flag မပါဘဲ ရှာဖွေခြင်း
+```\n# with a flag                    # with loop else\nfound = False                    for name in guests:\nfor name in guests:                  if name == wanted:\n    if name == wanted:                   print("Found")\n        found = True                     break\n        break                    else:\nif not found:                        print("Not found")\n    print("Not found")\n```\n\nThe `else` version needs no extra variable. ⇒ ```\n# with a flag                    # with loop else\nfound = False                    for name in guests:\nfor name in guests:                  if name == wanted:\n    if name == wanted:                   print("Found")\n        found = True                     break\n        break                    else:\nif not found:                        print("Not found")\n    print("Not found")\n```\n\n`else` ပုံစံတွင် variable အပို မလိုပါ။
+```\ntries = 3\nwhile tries > 0:\n    if input("PIN: ") == "1234":\n        print("Welcome")\n        break\n    tries -= 1\nelse:\n    print("Card blocked")\n```\n\nThe `else` runs when the tries run out, but not after a successful break. ⇒ ```\ntries = 3\nwhile tries > 0:\n    if input("PIN: ") == "1234":\n        print("Welcome")\n        break\n    tries -= 1\nelse:\n    print("Card blocked")\n```\n\nအကြိမ်ရေ ကုန်လျှင် `else` run သည်၊ သို့သော် အောင်မြင်သော break နောက်တွင် မ run ပါ။
+Lining it up correctly ⇒ မှန်ကန်စွာ တန်းညှိခြင်း
+The loop's `else` must be at the same indentation as `for`/`while`. Indented one level further, it becomes the `else` of the `if` inside the loop, with a completely different meaning:\n\n```\nfor n in numbers:\n    if n == target:\n        break\n    else:              # if-else: runs for every non-matching n!\n        print("no")\n``` ⇒ Loop ၏ `else` သည် `for`/`while` နှင့် indentation တူရမည်။ တစ်ဆင့် ပိုရွှေ့လိုက်လျှင် loop ထဲက `if` ၏ `else` ဖြစ်သွားပြီး အဓိပ္ပာယ် လုံးဝ ကွဲသွားသည် -\n\n```\nfor n in numbers:\n    if n == target:\n        break\n    else:              # if-else: runs for every non-matching n!\n        print("no")\n```
+Flag or loop else? ⇒ Flag လား loop else လား။
+Use a loop `else` for short searches where "not found" is handled right after the loop. Use a flag when you need the result later in the program, or when readers might not know this feature. A comment like `# no break` helps. ⇒ Loop ပြီးသည်နှင့် "မတွေ့ပါ" ကို ကိုင်တွယ်မည့် ရှာဖွေမှုတိုများအတွက် loop `else` ကို သုံးပါ။ ရလဒ်ကို program ၏ နောက်ပိုင်းတွင် လိုလျှင် သို့မဟုတ် ဖတ်သူများက ဤ feature ကို မသိနိုင်လျှင် flag ကို သုံးပါ။ `# no break` ကဲ့သို့ comment က အကူအညီဖြစ်သည်။
+Search the numbers. ⇒ ဂဏန်းများကို ရှာသည်။
+Even? ⇒ စုံဂဏန်းလား။
+Stop if found. ⇒ တွေ့လျှင် ရပ်သည်။
+The loop's else: no break happened... ⇒ Loop ၏ else - break မဖြစ်ခဲ့ပါ...
+This time there is an even number. ⇒ ဤတစ်ကြိမ်တွင် စုံဂဏန်း ရှိသည်။
+8 matches. ⇒ 8 ကိုက်ညီသည်။
+break... ⇒ break...
+...so the else is skipped. ⇒ ...ထို့ကြောင့် else ကို ကျော်သည်။
+Limited attempts ⇒ ကန့်သတ်ထားသော ကြိုးစားမှုများ
+Three attempts. ⇒ ကြိုးစားခွင့် သုံးကြိမ်။
+Repeat while some are left. ⇒ ကျန်နေသမျှ ထပ်လုပ်သည်။
+Right PIN? ⇒ PIN မှန်သလား။
+Success ends the loop with break. ⇒ အောင်မြင်လျှင် break ဖြင့် loop ကို အဆုံးသတ်သည်။
+One fewer try. ⇒ ကြိုးစားခွင့် တစ်ကြိမ် လျော့သည်။
+Runs when tries reach 0 without a break. ⇒ break မဖြစ်ဘဲ tries သည် 0 ရောက်လျှင် run သည်။
+All checks passed ⇒ စစ်ဆေးမှုအားလုံး အောင်ခြင်း
+A password. ⇒ Password တစ်ခု။
+Check each character. ⇒ စာလုံးတစ်လုံးစီကို စစ်သည်။
+A space? ⇒ Space လား။
+Reject. ⇒ ပယ်ချသည်။
+No break: every character passed. ⇒ break မဖြစ်ပါ - စာလုံးတိုင်း အောင်သည်။
+Empty sequence ⇒ အစဉ်အလွတ်
+Nothing to loop over. ⇒ Loop လုပ်ရန် ဘာမှ မရှိပါ။
+Never runs. ⇒ ဘယ်တော့မှ မ run ပါ။
+Never reached. ⇒ ဘယ်တော့မှ မရောက်ပါ။
+The loop still ended without a break... ⇒ Loop သည် break မပါဘဲ ဆုံးခဲ့ဆဲ ဖြစ်သည်...
+...so the else runs. ⇒ ...ထို့ကြောင့် else run သည်။
+Print "not found" when no item matched. ⇒ မည်သည့်အရာမှ မကိုက်ညီလျှင် "not found" ကို print ပါ။
+Login ⇒ Login
+Block the account after the last failed attempt. ⇒ နောက်ဆုံး ကြိုးစားမှု မအောင်မြင်လျှင် အကောင့်ကို ပိတ်ပါ။
+Accept data when no item failed the check. ⇒ မည်သည့်အရာမှ စစ်ဆေးမှု မကျလျှင် data ကို လက်ခံပါ။
+Prime testing ⇒ Prime စစ်ခြင်း
+A number is prime if no divisor caused a break. ⇒ မည်သည့် စားကိန်းကမှ break မဖြစ်စေလျှင် ဂဏန်းသည် prime (သုဒ္ဓကိန်း) ဖြစ်သည်။
+if-else versus loop else ⇒ if-else နှင့် loop else
+Same keyword, different meanings. ⇒ Keyword တူ၊ အဓိပ္ပာယ် ကွဲ။
+else runs when ⇒ else run သည့်အခါ
+the condition is False ⇒ အခြေအနေ False ဖြစ်လျှင်
+the loop ended without break ⇒ loop သည် break မပါဘဲ ဆုံးလျှင်
+Lines up with ⇒ တန်းနေသည်မှာ
+Runs ⇒ Run သည်
+instead of the if block ⇒ if block အစား
+after the loop has finished ⇒ loop ပြီးဆုံးပြီးနောက်
+Indenting the else under the if ⇒ else ကို if အောက်သို့ ရွှေ့ခြင်း
+The loop's else lines up with the for. ⇒ Loop ၏ else သည် for နှင့် တန်းသည်။
+Loop else without a break ⇒ break မပါသော loop else
+Without any break, the else always runs; just write the line after the loop. ⇒ break လုံးဝ မပါလျှင် else အမြဲ run သည်။ စာကြောင်းကို loop ၏ နောက်တွင်သာ ရေးပါ။
+Thinking else runs when the loop never starts... doesn't ⇒ Loop မစခဲ့လျှင် else မ run ဟု ထင်ခြင်း
+An empty loop ends normally, so the else runs. ⇒ Loop အလွတ်သည် ပုံမှန် ဆုံးသဖြင့် else run သည်။
+Expecting continue to skip the else ⇒ continue က else ကို ကျော်မည်ဟု ထင်ခြင်း
+Only break skips a loop's else. ⇒ break ကသာ loop ၏ else ကို ကျော်စေသည်။
+Read loop else as "no break". ⇒ Loop else ကို "no break" ဟု ဖတ်ပါ။
+Use it for searches and limited attempts. ⇒ ရှာဖွေမှုများနှင့် ကန့်သတ်ထားသော ကြိုးစားမှုများအတွက် သုံးပါ။
+Line it up with `for`/`while`. ⇒ `for`/`while` နှင့် တန်းညှိပါ။
+Add a `# no break` comment for readers. ⇒ ဖတ်သူများအတွက် `# no break` comment ထည့်ပါ။
+Use a flag when the result is needed later. ⇒ ရလဒ်ကို နောက်ပိုင်းတွင် လိုလျှင် flag ကို သုံးပါ။
+Loops can have an `else` block. ⇒ Loop များတွင် `else` block ပါနိုင်သည်။
+It runs when the loop ends without `break`. ⇒ Loop သည် `break` မပါဘဲ ဆုံးလျှင် run သည်။
+It also runs when the loop body never ran. ⇒ Loop body လုံးဝ မ run ခဲ့လျှင်လည်း run သည်။
+It's ideal for "not found" and "out of tries". ⇒ "မတွေ့ပါ" နှင့် "အကြိမ်ရေ ကုန်ပြီ" အတွက် အကောင်းဆုံး ဖြစ်သည်။
+It lines up with the loop, not with an inner `if`. ⇒ အတွင်း `if` နှင့် မဟုတ်ဘဲ loop နှင့် တန်းသည်။
+No break happened, so the else runs once. ⇒ break မဖြစ်သဖြင့် else တစ်ကြိမ် run သည်။
+The else runs because there was no break. ⇒ break မရှိခဲ့သဖြင့် else run သည်။
+The loop's else runs once, after the loop. ⇒ Loop ၏ else သည် loop ပြီးနောက် တစ်ကြိမ် run သည်။
+break skips the loop's else. ⇒ break က loop ၏ else ကို ကျော်သည်။
+The else is skipped after break. ⇒ break ပြီးနောက် else ကို ကျော်သည်။
+5 is in the list. ⇒ 5 သည် list ထဲတွင် ရှိသည်။
+The condition became False, so the else runs. ⇒ အခြေအနေ False ဖြစ်သွားသဖြင့် else run သည်။
+The loop runs until n is 0. ⇒ Loop သည် n မှာ 0 ဖြစ်သည်အထိ run သည်။
+No break, so the else runs. ⇒ break မရှိသဖြင့် else run သည်။
+The loop runs zero times and ends normally. ⇒ Loop သည် သုညကြိမ် run ပြီး ပုံမှန် ဆုံးသည်။
+The else still runs. ⇒ else run ဆဲ ဖြစ်သည်။
+Looping over an empty string is fine. ⇒ String အလွတ်ကို loop လုပ်ခြင်း အဆင်ပြေသည်။
+When does a loop's `else` block run? ⇒ Loop ၏ `else` block ဘယ်အချိန် run သနည်း။
+When the loop ends without break ⇒ Loop သည် break မပါဘဲ ဆုံးသည့်အခါ
+When the loop condition is False at the start only ⇒ Loop အခြေအနေသည် အစတွင် False ဖြစ်သည့်အခါသာ
+When break is used ⇒ break ကို သုံးသည့်အခါ
+After every iteration ⇒ iteration တိုင်း ပြီးနောက်
+Think of it as "no break". ⇒ ၎င်းကို "no break" ဟု မှတ်ပါ။
+It runs whenever the loop ends normally. ⇒ Loop ပုံမှန် ဆုံးတိုင်း ၎င်း run သည်။
+break skips it. ⇒ break က ၎င်းကို ကျော်သည်။
+It runs once, after the loop. ⇒ ၎င်းသည် loop ပြီးနောက် တစ်ကြိမ် run သည်။
+The else isn't lined up with the for. ⇒ else သည် for နှင့် မတန်းပါ။
+Complete the search so it prints `not found` when 9 isn't in the list. ⇒ 9 သည် list ထဲတွင် မရှိလျှင် `not found` ကို print စေရန် ရှာဖွေမှုကို ဖြည့်ပါ။
+break when found; the loop's else otherwise. ⇒ တွေ့လျှင် break၊ မတွေ့လျှင် loop ၏ else။
+Match each situation to what happens to the loop's else. ⇒ အခြေအနေတစ်ခုစီကို loop ၏ else ဘာဖြစ်သည်နှင့် တွဲပါ။
+Loop runs out of items ⇒ Loop တွင် အရာများ ကုန်သွားသည်
+else runs after the last item ⇒ နောက်ဆုံးအရာပြီးနောက် else run သည်
+Loop ends with break ⇒ Loop သည် break ဖြင့် ဆုံးသည်
+else is skipped ⇒ else ကို ကျော်သည်
+else runs straight away ⇒ else ချက်ချင်း run သည်
+continue used ⇒ continue ကို သုံးသည်
+else is not affected ⇒ else ကို မသက်ရောက်ပါ
+Arrange the lines so the program prints `prime`. ⇒ Program က `prime` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Loop, test, break, then the loop's else. ⇒ Loop၊ စစ်၊ break၊ ထို့နောက် loop ၏ else။
+Search `["red", "green"]` for `"blue"`: print `found` and break if it's there, otherwise use the loop's else to print `missing`. ⇒ `["red", "green"]` ထဲတွင် `"blue"` ကို ရှာပါ - ရှိလျှင် `found` ကို print ပြီး break လုပ်ပါ၊ မဟုတ်လျှင် loop ၏ else ဖြင့် `missing` ကို print ပါ။
+
+// == Coding tasks: while loops
+Count to five ⇒ ငါးအထိ ရေတွက်ခြင်း
+Use a while loop to print the numbers 1 to 5:\n\n```\n1\n2\n3\n4\n5\n``` ⇒ 1 မှ 5 အထိ ဂဏန်းများကို print ရန် while loop ကို သုံးပါ -\n\n```\n1\n2\n3\n4\n5\n```
+Use while, not five prints. ⇒ print ငါးခု မဟုတ်ဘဲ while ကို သုံးပါ။
+Use what you know so far plus `while` loops (no `for` yet). ⇒ ယခုထိ သိထားသည်များနှင့် `while` loop များကို သုံးပါ (`for` မသုံးရသေး)။
+Start n at 1. ⇒ n ကို 1 မှ စပါ။
+Liftoff ⇒ ပျံတက်ခြင်း
+Count down from 5 to 1 with a while loop, then print `Liftoff!`:\n\n```\n5\n4\n3\n2\n1\nLiftoff!\n``` ⇒ while loop ဖြင့် 5 မှ 1 အထိ နောက်ပြန် ရေတွက်ပြီး `Liftoff!` ကို print ပါ -\n\n```\n5\n4\n3\n2\n1\nLiftoff!\n```
+Use while. ⇒ while ကို သုံးပါ။
+Liftoff is after the loop. ⇒ Liftoff သည် loop ၏ နောက်တွင် ရှိသည်။
+Print the even numbers from 2 to 10 with a while loop:\n\n```\n2\n4\n6\n8\n10\n``` ⇒ while loop ဖြင့် 2 မှ 10 အထိ စုံဂဏန်းများကို print ပါ -\n\n```\n2\n4\n6\n8\n10\n```
+Step by 2. ⇒ 2 စီ တိုးပါ။
+Start at 2. ⇒ 2 မှ စပါ။
+Sum to 100 ⇒ 100 အထိ ပေါင်းခြင်း
+Add up the numbers 1 to 100 with a while loop:\n\n```\nSum: 5050\n``` ⇒ while loop ဖြင့် 1 မှ 100 အထိ ဂဏန်းများကို ပေါင်းပါ -\n\n```\nSum: 5050\n```
+No `sum()`. ⇒ `sum()` မသုံးရ။
+total = 0 before the loop. ⇒ loop မတိုင်မီ total = 0။
+total += n inside. ⇒ အတွင်းတွင် total += n။
+Doubling ⇒ နှစ်ဆတိုးခြင်း
+Start at 1 and keep doubling, printing each value while it is under 100:\n\n```\n1\n2\n4\n8\n16\n32\n64\n``` ⇒ 1 မှ စပြီး ဆက်တိုက် နှစ်ဆတိုးကာ 100 အောက် ဖြစ်နေသမျှ တန်ဖိုးတစ်ခုစီကို print ပါ -\n\n```\n1\n2\n4\n8\n16\n32\n64\n```
+Password retry ⇒ Password ထပ်ကြိုးစားခြင်း
+Keep asking for the password until it is `open sesame`, then print `Access granted`:\n\n```\nPassword: abc\nPassword: open sesame\nAccess granted\n``` ⇒ `open sesame` ဖြစ်သည်အထိ password ကို ဆက်မေးပြီး `Access granted` ကို print ပါ -\n\n```\nPassword: abc\nPassword: open sesame\nAccess granted\n```
+Ask before the loop and again inside it. ⇒ Loop မတိုင်မီ မေးပြီး အတွင်းတွင် ထပ်မေးပါ။
+Read it again inside. ⇒ အတွင်းတွင် ထပ်ဖတ်ပါ။
+Keep reading numbers until the user types 0, then print the total:\n\n```\nNumber (0 to stop): 5\nNumber (0 to stop): 7\nNumber (0 to stop): 0\nTotal: 12\n``` ⇒ အသုံးပြုသူ 0 ရိုက်သည်အထိ ဂဏန်းများကို ဆက်ဖတ်ပြီး စုစုပေါင်းကို print ပါ -\n\n```\nNumber (0 to stop): 5\nNumber (0 to stop): 7\nNumber (0 to stop): 0\nTotal: 12\n```
+0 is the sentinel. ⇒ 0 သည် sentinel ဖြစ်သည်။
+total = 0 first. ⇒ အရင်ဆုံး total = 0။
+Valid age ⇒ မှန်ကန်သော အသက်
+Keep asking for an age until it is a whole number from 0 to 120, then thank the user:\n\n```\nAge (0-120): abc\nAge (0-120): 150\nAge (0-120): 42\nThanks, 42\n``` ⇒ 0 မှ 120 အထိ ကိန်းပြည့် ဖြစ်သည်အထိ အသက်ကို ဆက်မေးပြီး အသုံးပြုသူကို ကျေးဇူးတင်ပါ -\n\n```\nAge (0-120): abc\nAge (0-120): 150\nAge (0-120): 42\nThanks, 42\n```
+Check digits before converting. ⇒ မပြောင်းမီ ဂဏန်းဟုတ်မဟုတ် စစ်ပါ။
+or stops before int() for bad text. ⇒ စာသား မမှန်လျှင် or က int() မတိုင်မီ ရပ်သည်။
+Digit count ⇒ ဂဏန်းလုံးရေ
+Count the digits of a whole number using `// 10` in a while loop (no `len()`):\n\n```\nNumber: 12345\nDigits: 5\n``` ⇒ while loop ထဲတွင် `// 10` ဖြင့် ကိန်းပြည့်တစ်ခု၏ ဂဏန်းလုံးရေကို ရေတွက်ပါ (`len()` မသုံးရ) -\n\n```\nNumber: 12345\nDigits: 5\n```
+No `len()` or `str()`. ⇒ `len()` သို့မဟုတ် `str()` မသုံးရ။
+Every // 10 removes a digit. ⇒ // 10 တစ်ကြိမ်လျှင် ဂဏန်းတစ်လုံး ဖယ်သည်။
+Start digits at 1. ⇒ digits ကို 1 မှ စပါ။
+Savings goal ⇒ စုငွေ ပန်းတိုင်
+Add 5% interest each year until the balance reaches the target. Print the years and the final balance:\n\n```\nBalance (£): 1000\nTarget (£): 1500\nYears: 9\nFinal balance: £1551.33\n``` ⇒ လက်ကျန်ငွေ ပန်းတိုင်ရောက်သည်အထိ နှစ်စဉ် အတိုး 5% ပေါင်းပါ။ နှစ်အရေအတွက်နှင့် နောက်ဆုံး လက်ကျန်ငွေကို print ပါ -\n\n```\nBalance (£): 1000\nTarget (£): 1500\nYears: 9\nFinal balance: £1551.33\n```
+Start from a positive number. If it's even, halve it; if odd, multiply by 3 and add 1. Count the steps to reach 1:\n\n```\nStart: 6\nSteps: 8\n``` ⇒ အပေါင်းကိန်းတစ်ခုမှ စပါ။ စုံဂဏန်းဖြစ်လျှင် ထက်ဝက်ခွဲ၊ မဂဏန်းဖြစ်လျှင် 3 ဖြင့် မြှောက်ပြီး 1 ပေါင်းပါ။ 1 ရောက်ရန် အဆင့်အရေအတွက်ကို ရေတွက်ပါ -\n\n```\nStart: 6\nSteps: 8\n```
+Use while and an if-else. ⇒ while နှင့် if-else ကို သုံးပါ။
+Count each change. ⇒ ပြောင်းလဲမှုတစ်ခုစီကို ရေတွက်ပါ။
+Reverse digits ⇒ ဂဏန်းများကို ပြောင်းပြန်လှန်ခြင်း
+Reverse the digits of a whole number with arithmetic (`% 10` and `// 10`), not strings. Leading zeros disappear:\n\n```\nNumber: 1204\nReversed: 4021\n``` ⇒ ကိန်းပြည့်တစ်ခု၏ ဂဏန်းများကို string မဟုတ်ဘဲ သင်္ချာ (`% 10` နှင့် `// 10`) ဖြင့် ပြောင်းပြန်လှန်ပါ။ ရှေ့က သုညများ ပျောက်သွားသည် -\n\n```\nNumber: 1204\nReversed: 4021\n```
+No `str()` or slicing. ⇒ `str()` သို့မဟုတ် slicing မသုံးရ။
+Score summary ⇒ ရမှတ် အကျဉ်းချုပ်
+Read scores until the user types `done`. Print how many, the highest and the average (1 decimal), or `No scores` if there were none:\n\n```\nScore (or done): 70\nScore (or done): 91\nScore (or done): 70\nScore (or done): done\nScores: 3\nHighest: 91\nAverage: 77.0\n``` ⇒ အသုံးပြုသူ `done` ရိုက်သည်အထိ ရမှတ်များကို ဖတ်ပါ။ အရေအတွက်၊ အမြင့်ဆုံးနှင့် ပျမ်းမျှ (ဒသမ 1 နေရာ) ကို print ပါ၊ တစ်ခုမှ မရှိလျှင် `No scores` ကို print ပါ -\n\n```\nScore (or done): 70\nScore (or done): 91\nScore (or done): 70\nScore (or done): done\nScores: 3\nHighest: 91\nAverage: 77.0\n```
+No lists or `max()`. ⇒ List သို့မဟုတ် `max()` မသုံးရ။
+Keep count, total and highest. ⇒ count, total နှင့် highest ကို ထားပါ။
+The first score is always the highest so far. ⇒ ပထမရမှတ်သည် ယခုထိ အမြင့်ဆုံး အမြဲ ဖြစ်သည်။
+Fix: the loop that never ends ⇒ ပြင်ပါ - ဘယ်တော့မှ မဆုံးသော loop
+This loop never stops. Fix it so it prints 1, 2, 3:\n\n```\n1\n2\n3\n``` ⇒ ဤ loop သည် ဘယ်တော့မှ မရပ်ပါ။ 1, 2, 3 ကို print စေရန် ပြင်ပါ -\n\n```\n1\n2\n3\n```
+What changes count? ⇒ count ကို ဘာက ပြောင်းသနည်း။
+Add count += 1 inside. ⇒ အတွင်းတွင် count += 1 ထည့်ပါ။
+This should add 1 to 10 but prints 45. Fix it:\n\n```\nTotal: 55\n``` ⇒ ဤ code သည် 1 မှ 10 ကို ပေါင်းရမည်ဖြစ်သော်လည်း 45 ကို print သည်။ ပြင်ပါ -\n\n```\nTotal: 55\n```
+Is 10 added? ⇒ 10 ကို ပေါင်းသလား။
+< or <=? ⇒ < လား <= လား။
+A drink costs 120p. Keep asking for coins until enough is paid. Accept only 10, 20, 50 and 100 (print `Coin rejected` otherwise), show the amount paid after each good coin, then the change:\n\n```\nInsert coin (p): 50\nPaid: 50p\nInsert coin (p): 3\nCoin rejected\nInsert coin (p): 50\nPaid: 100p\nInsert coin (p): 50\nPaid: 150p\nChange: 30p\n``` ⇒ အချိုရည်တစ်ဘူး 120p ကျသည်။ လုံလောက်သည်အထိ အကြွေစေ့များကို ဆက်တောင်းပါ။ 10, 20, 50 နှင့် 100 ကိုသာ လက်ခံပါ (မဟုတ်လျှင် `Coin rejected` ကို print ပါ)၊ အကြွေစေ့ကောင်းတစ်ခုစီပြီးတိုင်း ပေးပြီးသောပမာဏကို ပြပါ၊ ထို့နောက် ပြန်အမ်းငွေကို ပြပါ -\n\n```\nInsert coin (p): 50\nPaid: 50p\nInsert coin (p): 3\nCoin rejected\nInsert coin (p): 50\nPaid: 100p\nInsert coin (p): 50\nPaid: 150p\nChange: 30p\n```
+Use while with an if-else inside. ⇒ အတွင်းတွင် if-else ပါသော while ကို သုံးပါ။
+Check the coin with or. ⇒ အကြွေစေ့ကို or ဖြင့် စစ်ပါ။
+Prime check ⇒ Prime စစ်ဆေးမှု
+Ask for a whole number and test whether it's prime by trying divisors from 2 upwards with a while loop (while divisor * divisor <= n). 0 and 1 are not prime:\n\n```\nNumber: 91\n91 is not prime\n``` ⇒ ကိန်းပြည့်တစ်ခု တောင်းပြီး while loop ဖြင့် 2 မှ အထက် စားကိန်းများကို စမ်းကာ (while divisor * divisor <= n) prime (သုဒ္ဓကိန်း) ဟုတ်မဟုတ် စစ်ပါ။ 0 နှင့် 1 သည် prime မဟုတ်ပါ -\n\n```\nNumber: 91\n91 is not prime\n```
+Use while and a True/False variable. ⇒ while နှင့် True/False variable တစ်ခုကို သုံးပါ။
+Stop when d * d > n. ⇒ d * d > n ဖြစ်လျှင် ရပ်ပါ။
+
+// == Coding tasks: for loops
+Each letter ⇒ အက္ခရာတစ်လုံးစီ
+With `word = "loop"`, print each letter on its own line with a for loop:\n\n```\nl\no\no\np\n``` ⇒ `word = "loop"` ဖြင့် အက္ခရာတစ်လုံးစီကို စာကြောင်းတစ်ကြောင်းစီတွင် for loop သုံးပြီး print ပါ -\n\n```\nl\no\no\np\n```
+Use for. ⇒ for ကို သုံးပါ။
+Use what you know so far plus `for` loops over strings and lists (no `range()` yet). ⇒ ယခုထိ သိထားသည်များနှင့် string၊ list များအတွက် `for` loop ကို သုံးပါ (`range()` မသုံးရသေး)။
+Print each item with a dash in front:\n\n```\n- milk\n- eggs\n- bread\n``` ⇒ အရာတစ်ခုစီကို ရှေ့တွင် dash ဖြင့် print ပါ -\n\n```\n- milk\n- eggs\n- bread\n```
+Add up the prices with a for loop (no `sum()`):\n\n```\nTotal: £7.00\n``` ⇒ for loop ဖြင့် ဈေးများကို ပေါင်းပါ (`sum()` မသုံးရ) -\n\n```\nTotal: £7.00\n```
+Count vowels ⇒ သရများကို ရေတွက်ခြင်း
+Count the vowels in `text = "Programming"` with a for loop (no `.count()`):\n\n```\nVowels: 3\n``` ⇒ for loop ဖြင့် `text = "Programming"` ထဲက သရများကို ရေတွက်ပါ (`.count()` မသုံးရ) -\n\n```\nVowels: 3\n```
+No `.count()`. ⇒ `.count()` မသုံးရ။
+Lower the text. ⇒ စာသားကို စာလုံးသေး ပြောင်းပါ။
+Greet everyone ⇒ လူတိုင်းကို နှုတ်ဆက်ခြင်း
+Greet each name:\n\n```\nHello, Ana!\nHello, Ben!\nHello, Cy!\n``` ⇒ အမည်တစ်ခုစီကို နှုတ်ဆက်ပါ -\n\n```\nHello, Ana!\nHello, Ben!\nHello, Cy!\n```
+Longest word ⇒ အရှည်ဆုံး စကားလုံး
+Ask for a sentence and print its longest word (the first one if there's a tie), without `max()`:\n\n```\nSentence: the elephant is big\nLongest: elephant\n``` ⇒ ဝါကျတစ်ခု တောင်းပြီး `max()` မသုံးဘဲ ၎င်း၏ အရှည်ဆုံး စကားလုံးကို (တူနေလျှင် ပထမတစ်ခုကို) print ပါ -\n\n```\nSentence: the elephant is big\nLongest: elephant\n```
+longest = "" to start. ⇒ longest = "" ဖြင့် စပါ။
+Use > so ties keep the first. ⇒ တူနေလျှင် ပထမကို ထားရန် > ကို သုံးပါ။
+Reverse a word with a for loop, without slicing:\n\n```\nWord: stressed\nReversed: desserts\n``` ⇒ Slicing မသုံးဘဲ for loop ဖြင့် စကားလုံးတစ်ခုကို ပြောင်းပြန်လှန်ပါ -\n\n```\nWord: stressed\nReversed: desserts\n```
+No slicing and no `reversed()`. ⇒ Slicing နှင့် `reversed()` မသုံးရ။
+Count a letter ⇒ အက္ခရာတစ်လုံးကို ရေတွက်ခြင်း
+Ask for text and a letter, and count that letter ignoring case, without `.count()`:\n\n```\nText: Banana Bread\nLetter: b\nb appears 2 times\n``` ⇒ စာသားနှင့် အက္ခရာတစ်လုံးကို တောင်းပြီး `.count()` မသုံးဘဲ အကြီးအသေး မခွဲခြားဘဲ ထိုအက္ခရာကို ရေတွက်ပါ -\n\n```\nText: Banana Bread\nLetter: b\nb appears 2 times\n```
+Lower both. ⇒ နှစ်ခုလုံးကို စာလုံးသေး ပြောင်းပါ။
+count += 1 when equal. ⇒ တူညီလျှင် count += 1။
+Largest number ⇒ အကြီးဆုံး ဂဏန်း
+Ask for numbers separated by spaces and print the largest, without `max()`:\n\n```\nNumbers: 4 19 7 3\nLargest: 19\n``` ⇒ Space ဖြင့် ခြားထားသော ဂဏန်းများကို တောင်းပြီး `max()` မသုံးဘဲ အကြီးဆုံးကို print ပါ -\n\n```\nNumbers: 4 19 7 3\nLargest: 19\n```
+No `max()` or `sorted()`. ⇒ `max()` သို့မဟုတ် `sorted()` မသုံးရ။
+Start with the first number, not 0. ⇒ 0 မဟုတ်ဘဲ ပထမဂဏန်းဖြင့် စပါ။
+Convert each part. ⇒ အပိုင်းတစ်ခုစီကို ပြောင်းပါ။
+Capitalise words ⇒ စကားလုံးများ၏ ရှေ့ဆုံးကို စာလုံးကြီးပြောင်းခြင်း
+Capitalise the first letter of every word, without `.title()` or `.capitalize()`:\n\n```\nSentence: the quick fox\nThe Quick Fox\n``` ⇒ `.title()` သို့မဟုတ် `.capitalize()` မသုံးဘဲ စကားလုံးတိုင်း၏ ပထမအက္ခရာကို စာလုံးကြီး ပြောင်းပါ -\n\n```\nSentence: the quick fox\nThe Quick Fox\n```
+Build the result in a loop. ⇒ ရလဒ်ကို loop ထဲတွင် တည်ဆောက်ပါ။
+Strip the extra space at the end. ⇒ အဆုံးက space အပိုကို ဖယ်ပါ။
+Count the upper-case letters, lower-case letters, digits and other characters in a password. It is `Strong` if it has at least 8 characters and at least one of each kind, otherwise `Weak`:\n\n```\nPassword: Pa55word!\nUpper: 1, lower: 5, digits: 2, other: 1\nStrong\n``` ⇒ Password ထဲက စာလုံးကြီး၊ စာလုံးသေး၊ ဂဏန်းနှင့် အခြားစာလုံးများကို ရေတွက်ပါ။ အနည်းဆုံး စာလုံး 8 လုံးရှိပြီး အမျိုးအစားတစ်ခုစီ အနည်းဆုံး တစ်လုံး ပါလျှင် `Strong`၊ မဟုတ်လျှင် `Weak` ဖြစ်သည် -\n\n```\nPassword: Pa55word!\nUpper: 1, lower: 5, digits: 2, other: 1\nStrong\n```
+One for loop with an elif chain. ⇒ elif chain ပါသော for loop တစ်ခု။
+Counts of 0 are falsy. ⇒ အရေအတွက် 0 သည် falsy ဖြစ်သည်။
+Run-length code ⇒ Run-length code
+Compress a word by writing each letter followed by how many times it repeats in a row:\n\n```\nText: aaabccdd\na3b1c2d2\n``` ⇒ အက္ခရာတစ်လုံးစီနှင့် ၎င်း ဆက်တိုက် ထပ်သည့် အကြိမ်ရေကို ရေးခြင်းဖြင့် စကားလုံးတစ်ခုကို ချုံ့ပါ -\n\n```\nText: aaabccdd\na3b1c2d2\n```
+One for loop; remember the previous letter. ⇒ for loop တစ်ခု။ ယခင်အက္ခရာကို မှတ်ထားပါ။
+Track prev and count. ⇒ prev နှင့် count ကို မှတ်ထားပါ။
+Add the last group after the loop. ⇒ Loop ပြီးနောက် နောက်ဆုံးအုပ်စုကို ထည့်ပါ။
+Caesar shift ⇒ Caesar shift
+Shift every lower-case letter 3 places along the alphabet (wrapping z to c). Other characters stay the same. Use `ALPHABET.index()`:\n\n```\nMessage: hello, zoe\nkhoor, crh\n``` ⇒ စာလုံးသေးတိုင်းကို အက္ခရာစဉ်တွင် 3 နေရာ ရွှေ့ပါ (z ပြီးလျှင် ပြန်စသဖြင့် z သည် c ဖြစ်သည်)။ အခြားစာလုံးများ မပြောင်းပါ။ `ALPHABET.index()` ကို သုံးပါ -\n\n```\nMessage: hello, zoe\nkhoor, crh\n```
+Use a for loop over the message. ⇒ Message ကို for loop ဖြင့် သွားပါ။
+(index + 3) % 26 wraps around. ⇒ (index + 3) % 26 က အစသို့ ပြန်လှည့်သည်။
+Keep non-letters as they are. ⇒ အက္ခရာမဟုတ်သည်များကို မပြောင်းပါနှင့်။
+Fix: the total keeps resetting ⇒ ပြင်ပါ - total ပြန်စနေသည်
+This prints `Total: 30` instead of 60. Fix it:\n\n```\nTotal: 60\n``` ⇒ ဤ code သည် 60 အစား `Total: 30` ကို print သည်။ ပြင်ပါ -\n\n```\nTotal: 60\n```
+total = 0 runs every iteration. ⇒ total = 0 သည် iteration တိုင်း run သည်။
+Move it above the loop. ⇒ ၎င်းကို loop ၏ အပေါ်သို့ ရွှေ့ပါ။
+Fix: wrong variable ⇒ ပြင်ပါ - variable မှားနေသည်
+This should count the words longer than 3 letters but prints 4. Fix it:\n\n```\nLong words: 2\n``` ⇒ ဤ code သည် 3 လုံးထက် ရှည်သော စကားလုံးများကို ရေတွက်ရမည်ဖြစ်သော်လည်း 4 ကို print သည်။ ပြင်ပါ -\n\n```\nLong words: 2\n```
+len(words) is the list's length. ⇒ len(words) သည် list ၏ အရှည် ဖြစ်သည်။
+Use word. ⇒ word ကို သုံးပါ။
+Till receipt ⇒ ကောင်တာ ဘောက်ချာ
+Ask for prices separated by commas. Print each item's line, then the number of items and the total:\n\n```\nPrices: 2.50, 1.20, 4\nItem 1: £2.50\nItem 2: £1.20\nItem 3: £4.00\nItems: 3\nTotal: £7.70\n``` ⇒ ကော်မာဖြင့် ခြားထားသော ဈေးများကို တောင်းပါ။ ပစ္စည်းတစ်ခုစီ၏ စာကြောင်း၊ ထို့နောက် ပစ္စည်းအရေအတွက်နှင့် စုစုပေါင်းကို print ပါ -\n\n```\nPrices: 2.50, 1.20, 4\nItem 1: £2.50\nItem 2: £1.20\nItem 3: £4.00\nItems: 3\nTotal: £7.70\n```
+One for loop with a counter and a total. ⇒ Counter နှင့် total ပါသော for loop တစ်ခု။
+float() ignores the spaces. ⇒ float() က space များကို လျစ်လျူရှုသည်။
+Ask for a sentence and print the number of words, the average word length (1 decimal) and the shortest word (the first if there's a tie), without `min()` or `max()`:\n\n```\nSentence: loops make code shorter\nWords: 4\nAverage length: 5.0\nShortest: make\n``` ⇒ ဝါကျတစ်ခု တောင်းပြီး `min()` သို့မဟုတ် `max()` မသုံးဘဲ စကားလုံးအရေအတွက်၊ ပျမ်းမျှ စကားလုံးအရှည် (ဒသမ 1 နေရာ) နှင့် အတိုဆုံး စကားလုံးကို (တူနေလျှင် ပထမတစ်ခုကို) print ပါ -\n\n```\nSentence: loops make code shorter\nWords: 4\nAverage length: 5.0\nShortest: make\n```
+One for loop. ⇒ for loop တစ်ခု။
+Count words and letters. ⇒ စကားလုံးများနှင့် အက္ခရာများကို ရေတွက်ပါ။
+Use < so ties keep the first. ⇒ တူနေလျှင် ပထမကို ထားရန် < ကို သုံးပါ။
+
+// == Coding tasks: range()
+Repeat a cheer ⇒ အားပေးစာ ထပ်ပြခြင်း
+Print `Go team!` 4 times using `range()`:\n\n```\nGo team!\nGo team!\nGo team!\nGo team!\n``` ⇒ `range()` ဖြင့် `Go team!` ကို 4 ကြိမ် print ပါ -\n\n```\nGo team!\nGo team!\nGo team!\nGo team!\n```
+One print inside a for loop. ⇒ for loop ထဲတွင် print တစ်ခု။
+Use what you know so far plus `range()`. ⇒ ယခုထိ သိထားသည်များနှင့် `range()` ကို သုံးပါ။
+One to ten ⇒ တစ်မှ တစ်ဆယ်
+Print 1 to 10 using range:\n\n```\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n``` ⇒ range ဖြင့် 1 မှ 10 ကို print ပါ -\n\n```\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n```
+Use range. ⇒ range ကို သုံးပါ။
+Stop is excluded. ⇒ Stop မပါပါ။
+Odd numbers ⇒ မဂဏန်းများ
+Print the odd numbers from 1 to 9 using a step:\n\n```\n1\n3\n5\n7\n9\n``` ⇒ Step ဖြင့် 1 မှ 9 အထိ မဂဏန်းများကို print ပါ -\n\n```\n1\n3\n5\n7\n9\n```
+Use a step, not an if. ⇒ if မဟုတ်ဘဲ step ကို သုံးပါ။
+Step 2. ⇒ Step 2။
+Count down from 10 to 1 using range, then print `Happy New Year!`:\n\n```\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nHappy New Year!\n``` ⇒ range ဖြင့် 10 မှ 1 အထိ နောက်ပြန် ရေတွက်ပြီး `Happy New Year!` ကို print ပါ -\n\n```\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nHappy New Year!\n```
+Negative step. ⇒ အနုတ် step။
+The message is after the loop. ⇒ Message သည် loop ၏ နောက်တွင် ရှိသည်။
+Square numbers ⇒ နှစ်ထပ်ကိန်းများ
+Print the squares of 1 to 5:\n\n```\n1 squared is 1\n2 squared is 4\n3 squared is 9\n4 squared is 16\n5 squared is 25\n``` ⇒ 1 မှ 5 ၏ နှစ်ထပ်ကိန်းများကို print ပါ -\n\n```\n1 squared is 1\n2 squared is 4\n3 squared is 9\n4 squared is 16\n5 squared is 25\n```
+Ask for a number and print its times table from 1 to 10:\n\n```\nTable: 6\n6 x 1 = 6\n6 x 2 = 12\n6 x 3 = 18\n6 x 4 = 24\n6 x 5 = 30\n6 x 6 = 36\n6 x 7 = 42\n6 x 8 = 48\n6 x 9 = 54\n6 x 10 = 60\n``` ⇒ ဂဏန်းတစ်ခု တောင်းပြီး ၎င်း၏ အလီကို 1 မှ 10 အထိ print ပါ -\n\n```\nTable: 6\n6 x 1 = 6\n6 x 2 = 12\n6 x 3 = 18\n6 x 4 = 24\n6 x 5 = 30\n6 x 6 = 36\n6 x 7 = 42\n6 x 8 = 48\n6 x 9 = 54\n6 x 10 = 60\n```
+Sum of a range ⇒ Range ၏ ပေါင်းလဒ်
+Ask for a start and an end and add up every whole number between them, both included:\n\n```\nStart: 3\nEnd: 7\nSum: 25\n``` ⇒ အစနှင့် အဆုံးကို တောင်းပြီး နှစ်ခုလုံး အပါအဝင် ကြားရှိ ကိန်းပြည့်တိုင်းကို ပေါင်းပါ -\n\n```\nStart: 3\nEnd: 7\nSum: 25\n```
+end + 1 includes the end. ⇒ end + 1 က အဆုံးကို ပါစေသည်။
+Factorial ⇒ Factorial
+Ask for n and print n! (1 × 2 × ... × n). 0! is 1:\n\n```\nn: 5\n5! = 120\n``` ⇒ n ကို တောင်းပြီး n! (1 × 2 × ... × n) ကို print ပါ။ 0! သည် 1 ဖြစ်သည် -\n\n```\nn: 5\n5! = 120\n```
+Start result at 1. ⇒ result ကို 1 မှ စပါ။
+Letter positions ⇒ အက္ခရာများ၏ နေရာ
+Ask for a word and print each position (starting at 1) with its letter:\n\n```\nWord: code\n1: c\n2: o\n3: d\n4: e\n``` ⇒ စကားလုံးတစ်ခု တောင်းပြီး နေရာတစ်ခုစီကို (1 မှ စ၍) ၎င်း၏ အက္ခရာနှင့်အတူ print ပါ -\n\n```\nWord: code\n1: c\n2: o\n3: d\n4: e\n```
+Use range(len()). ⇒ range(len()) ကို သုံးပါ။
+Print i + 1. ⇒ i + 1 ကို print ပါ။
+Celsius table ⇒ Celsius ဇယား
+Print a conversion table from 0°C to 100°C in steps of 20:\n\n```\n0C = 32.0F\n20C = 68.0F\n40C = 104.0F\n60C = 140.0F\n80C = 176.0F\n100C = 212.0F\n``` ⇒ 0°C မှ 100°C အထိ 20 စီ ခုန်သော ယူနစ်ပြောင်းဇယားကို print ပါ -\n\n```\n0C = 32.0F\n20C = 68.0F\n40C = 104.0F\n60C = 140.0F\n80C = 176.0F\n100C = 212.0F\n```
+Use a step of 20. ⇒ Step 20 ကို သုံးပါ။
+Doubled letters ⇒ ထပ်နေသော အက္ခရာများ
+Find letters that appear twice in a row by comparing each character with the next one:\n\n```\nWord: bookkeeper\nDoubles: o k e\n```\n\nIf there are none, print `Doubles: none`. ⇒ စာလုံးတစ်လုံးစီကို နောက်တစ်လုံးနှင့် နှိုင်းယှဉ်၍ နှစ်လုံးဆက်တိုက် ပါသော အက္ခရာများကို ရှာပါ -\n\n```\nWord: bookkeeper\nDoubles: o k e\n```\n\nတစ်ခုမှ မရှိလျှင် `Doubles: none` ကို print ပါ။
+Use range(len(word) - 1). ⇒ range(len(word) - 1) ကို သုံးပါ။
+Stop one early so i + 1 is valid. ⇒ i + 1 မှန်ကန်စေရန် တစ်ခု စောရပ်ပါ။
+Collect in a string. ⇒ String တစ်ခုထဲ စုပါ။
+Fizz Buzz ⇒ Fizz Buzz
+Print 1 to the number given, but `Fizz` for multiples of 3, `Buzz` for multiples of 5 and `FizzBuzz` for both:\n\n```\nUp to: 15\n1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n``` ⇒ 1 မှ ပေးထားသော ဂဏန်းအထိ print ပါ၊ သို့သော် 3 ၏ ဆတိုးကိန်းများအတွက် `Fizz`၊ 5 ၏ ဆတိုးကိန်းများအတွက် `Buzz`၊ နှစ်ခုလုံးအတွက် `FizzBuzz` ကို print ပါ -\n\n```\nUp to: 15\n1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n```
+Use range and an elif chain. ⇒ range နှင့် elif chain ကို သုံးပါ။
+Check 15 first. ⇒ 15 ကို အရင် စစ်ပါ။
+Compound growth table ⇒ အတိုးပေါင်း တိုးပွားမှု ဇယား
+Show the balance at the end of each year for a number of years at 4% interest:\n\n```\nStart (£): 1000\nYears: 3\nYear 1: £1040.00\nYear 2: £1081.60\nYear 3: £1124.86\n``` ⇒ အတိုး 4% ဖြင့် နှစ်အရေအတွက်တစ်ခုအတွက် နှစ်ကုန်တိုင်း လက်ကျန်ငွေကို ပြပါ -\n\n```\nStart (£): 1000\nYears: 3\nYear 1: £1040.00\nYear 2: £1081.60\nYear 3: £1124.86\n```
+Use range for the years. ⇒ နှစ်များအတွက် range ကို သုံးပါ။
+Fix: one missing ⇒ ပြင်ပါ - တစ်ခု လျော့နေသည်
+This should print 1 to 5 but stops at 4. Fix the range:\n\n```\n1\n2\n3\n4\n5\n``` ⇒ ဤ code သည် 1 မှ 5 ကို print ရမည်ဖြစ်သော်လည်း 4 တွင် ရပ်သည်။ Range ကို ပြင်ပါ -\n\n```\n1\n2\n3\n4\n5\n```
+Keep the for loop. ⇒ for loop ကို ထားပါ။
+Fix: the silent countdown ⇒ ပြင်ပါ - တိတ်ဆိတ်နေသော နောက်ပြန်ရေတွက်မှု
+This countdown prints nothing. Fix it:\n\n```\n5\n4\n3\n2\n1\n``` ⇒ ဤ နောက်ပြန်ရေတွက်မှုက ဘာမှ မ print ပါ။ ပြင်ပါ -\n\n```\n5\n4\n3\n2\n1\n```
+Counting down needs a step. ⇒ နောက်ပြန် ရေတွက်ရန် step လိုသည်။
+Loan repayments ⇒ ချေးငွေ ပြန်ဆပ်ခြင်း
+A loan is repaid in equal monthly amounts with no interest. Show the balance after each month:\n\n```\nLoan (£): 600\nMonths: 4\nMonthly payment: £150.00\nMonth 1: £450.00 left\nMonth 2: £300.00 left\nMonth 3: £150.00 left\nMonth 4: £0.00 left\n``` ⇒ ချေးငွေတစ်ခုကို အတိုးမပါဘဲ လစဉ် တူညီသောပမာဏဖြင့် ပြန်ဆပ်သည်။ လတစ်လစီပြီးနောက် လက်ကျန်ကို ပြပါ -\n\n```\nLoan (£): 600\nMonths: 4\nMonthly payment: £150.00\nMonth 1: £450.00 left\nMonth 2: £300.00 left\nMonth 3: £150.00 left\nMonth 4: £0.00 left\n```
+Use range for the months. ⇒ လများအတွက် range ကို သုံးပါ။
+Triangle of stars ⇒ ကြယ်တြိဂံ
+Ask for a height and print a right-angled triangle of `*` with one loop and string repetition:\n\n```\nHeight: 4\n*\n**\n***\n****\n``` ⇒ အမြင့်ကို တောင်းပြီး loop တစ်ခုနှင့် string ထပ်ခြင်းဖြင့် `*` ထောင့်မှန်တြိဂံကို print ပါ -\n\n```\nHeight: 4\n*\n**\n***\n****\n```
+One for loop with range. ⇒ range ပါသော for loop တစ်ခု။
+
+// == Coding tasks: break
+First negative ⇒ ပထမဆုံး အနုတ်ဂဏန်း
+Print the first negative number in the list and stop:\n\n```\nFirst negative: -2\n``` ⇒ List ထဲက ပထမဆုံး အနုတ်ဂဏန်းကို print ပြီး ရပ်ပါ -\n\n```\nFirst negative: -2\n```
+Use what you know so far plus `break`. ⇒ ယခုထိ သိထားသည်များနှင့် `break` ကို သုံးပါ။
+break after printing. ⇒ print ပြီးနောက် break။
+Stop at stop ⇒ stop တွင် ရပ်ခြင်း
+Print each word until the word `stop` (which isn't printed):\n\n```\nred\ngreen\n``` ⇒ `stop` ဟူသော စကားလုံး မတွေ့မချင်း စကားလုံးတစ်ခုစီကို print ပါ (ထိုစကားလုံးကို မ print ရ) -\n\n```\nred\ngreen\n```
+Check before printing. ⇒ မ print မီ စစ်ပါ။
+break when it's stop. ⇒ stop ဖြစ်လျှင် break။
+First multiple of 7 ⇒ 7 ၏ ပထမဆုံး ဆတိုးကိန်း
+Use `range(50, 100)` and break to find the first multiple of 7 from 50:\n\n```\n56\n``` ⇒ `range(50, 100)` နှင့် break ဖြင့် 50 မှစ၍ 7 ၏ ပထမဆုံး ဆတိုးကိန်းကို ရှာပါ -\n\n```\n56\n```
+Use range and break. ⇒ range နှင့် break ကို သုံးပါ။
+Quit command ⇒ Quit command
+Repeat what the user types in capitals until they type `quit`:\n\n```\n> hello\nHELLO\n> quit\n``` ⇒ အသုံးပြုသူ `quit` ရိုက်သည်အထိ ၎င်းရိုက်သည်ကို စာလုံးကြီးဖြင့် ပြန်ပြပါ -\n\n```\n> hello\nHELLO\n> quit\n```
+Use while True and break. ⇒ while True နှင့် break ကို သုံးပါ။
+break on quit. ⇒ quit တွင် break။
+Find the letter ⇒ အက္ခရာကို ရှာခြင်း
+Find the position of the first `e` in the word with range and break (no `.find()` or `.index()`):\n\n```\nFirst e at 7\n``` ⇒ range နှင့် break ဖြင့် စကားလုံးထဲက ပထမဆုံး `e` ၏ နေရာကို ရှာပါ (`.find()` သို့မဟုတ် `.index()` မသုံးရ) -\n\n```\nFirst e at 7\n```
+No `.find()` or `.index()`. ⇒ `.find()` သို့မဟုတ် `.index()` မသုံးရ။
+break at the first e. ⇒ ပထမဆုံး e တွင် break။
+Valid number ⇒ မှန်ကန်သော ဂဏန်း
+Keep asking until the user types a whole number, using while True and break, then print it doubled:\n\n```\nNumber: five\nNot a number\nNumber: 5\nDoubled: 10\n``` ⇒ while True နှင့် break ဖြင့် အသုံးပြုသူ ကိန်းပြည့်တစ်ခု ရိုက်သည်အထိ ဆက်မေးပြီး ၎င်းကို နှစ်ဆတိုးကာ print ပါ -\n\n```\nNumber: five\nNot a number\nNumber: 5\nDoubled: 10\n```
+One input() call. ⇒ input() ခေါ်ဆိုမှု တစ်ခု။
+break when isdigit(). ⇒ isdigit() မှန်လျှင် break။
+Ask for a name and search the guest list with break. Print `Found at position N` (from 1) or `Not on the list`:\n\n```\nName: Cy\nFound at position 3\n``` ⇒ အမည်တစ်ခု တောင်းပြီး break ဖြင့် ဧည့်သည်စာရင်းကို ရှာပါ။ `Found at position N` (1 မှ စ၍) သို့မဟုတ် `Not on the list` ကို print ပါ -\n\n```\nName: Cy\nFound at position 3\n```
+No `in` test on the list and no `.index()`. ⇒ List တွင် `in` စစ်ခြင်းနှင့် `.index()` မသုံးရ။
+position = 0 means not found. ⇒ position = 0 သည် မတွေ့ဟု ဆိုလိုသည်။
+Record i + 1, then break. ⇒ i + 1 ကို သိမ်းပြီး break လုပ်ပါ။
+Buy items in order until one is too expensive:\n\n```\nBudget (£): 10\nBought apples, £7.00 left\nBought bread, £5.50 left\nCan't afford cheese\n``` ⇒ ပစ္စည်းတစ်ခု ဈေးကြီးလွန်းသည်အထိ အစဉ်လိုက် ဝယ်ပါ -\n\n```\nBudget (£): 10\nBought apples, £7.00 left\nBought bread, £5.50 left\nCan't afford cheese\n```
+Check before paying. ⇒ ငွေမပေးမီ စစ်ပါ။
+Use the index for both lists. ⇒ List နှစ်ခုလုံးအတွက် index ကို သုံးပါ။
+Three tries ⇒ သုံးကြိမ် ကြိုးစားခွင့်
+The PIN is 4321. Allow at most 3 tries with a for loop; break on success. Print `Welcome` or, after three wrong tries, `Card blocked`:\n\n```\nPIN: 1111\nPIN: 4321\nWelcome\n``` ⇒ PIN သည် 4321 ဖြစ်သည်။ for loop ဖြင့် အများဆုံး 3 ကြိမ် ကြိုးစားခွင့် ပေးပါ။ အောင်မြင်လျှင် break လုပ်ပါ။ `Welcome` သို့မဟုတ် သုံးကြိမ် မှားပြီးနောက် `Card blocked` ကို print ပါ -\n\n```\nPIN: 1111\nPIN: 4321\nWelcome\n```
+Use for, range and break. ⇒ for, range နှင့် break ကို သုံးပါ။
+ok = True before break. ⇒ break မတိုင်မီ ok = True။
+Total until negative ⇒ အနုတ်ဂဏန်း မတွေ့မချင်း ပေါင်းခြင်း
+Add up numbers with while True until a negative number is typed (it isn't added). Then print the count and total:\n\n```\nNumber: 4\nNumber: 10\nNumber: -1\n2 numbers, total 14\n``` ⇒ while True ဖြင့် အနုတ်ဂဏန်း ရိုက်သည်အထိ ဂဏန်းများကို ပေါင်းပါ (အနုတ်ဂဏန်းကို မပေါင်းရ)။ ထို့နောက် အရေအတွက်နှင့် စုစုပေါင်းကို print ပါ -\n\n```\nNumber: 4\nNumber: 10\nNumber: -1\n2 numbers, total 14\n```
+break when n < 0. ⇒ n < 0 ဖြစ်လျှင် break။
+Count after the check. ⇒ စစ်ပြီးမှ ရေတွက်ပါ။
+Smallest divisor ⇒ အငယ်ဆုံး စားကိန်း
+Find the smallest divisor of a number greater than 1 (so primes give themselves):\n\n```\nNumber: 91\nSmallest divisor: 7\n``` ⇒ 1 ထက်ကြီးသော ဂဏန်းတစ်ခု၏ အငယ်ဆုံး စားကိန်းကို ရှာပါ (prime များက ၎င်းတို့ကိုယ်တိုင် ရသည်) -\n\n```\nNumber: 91\nSmallest divisor: 7\n```
+The first divisor found is the smallest. ⇒ ပထမဆုံး တွေ့သော စားကိန်းသည် အငယ်ဆုံး ဖြစ်သည်။
+Running total limit ⇒ စုစုပေါင်း ကန့်သတ်ချက်
+Read numbers with while True. Stop when the user types `end` or when the total would go over 100 (that number is not added; print `Limit reached`). Then print the total:\n\n```\nNumber: 40\nNumber: 50\nNumber: 30\nLimit reached\nTotal: 90\n``` ⇒ while True ဖြင့် ဂဏန်းများကို ဖတ်ပါ။ အသုံးပြုသူ `end` ရိုက်လျှင် သို့မဟုတ် စုစုပေါင်း 100 ကျော်မည်ဆိုလျှင် ရပ်ပါ (ထိုဂဏန်းကို မပေါင်းရ၊ `Limit reached` ကို print ပါ)။ ထို့နောက် စုစုပေါင်းကို print ပါ -\n\n```\nNumber: 40\nNumber: 50\nNumber: 30\nLimit reached\nTotal: 90\n```
+Two breaks are allowed. ⇒ break နှစ်ခု ခွင့်ပြုသည်။
+Check end first. ⇒ end ကို အရင် စစ်ပါ။
+Test total + n before adding. ⇒ မပေါင်းမီ total + n ကို စစ်ပါ။
+First repeated letter ⇒ ပထမဆုံး ထပ်သော အက္ခရာ
+Find the first letter that has already appeared earlier in the word:\n\n```\nWord: programming\nFirst repeat: r\n```\n\nPrint `No repeats` if every letter is different. ⇒ စကားလုံးထဲတွင် ရှေ့၌ ပါခဲ့ပြီးသော ပထမဆုံး အက္ခရာကို ရှာပါ -\n\n```\nWord: programming\nFirst repeat: r\n```\n\nအက္ခရာတိုင်း မတူလျှင် `No repeats` ကို print ပါ။
+Build a string of seen letters; use break. ⇒ တွေ့ပြီးသော အက္ခရာများ၏ string ကို တည်ဆောက်ပါ။ break ကို သုံးပါ။
+Fix: stops too soon ⇒ ပြင်ပါ - စောရပ်လွန်းသည်
+This should print every number until the first 0, but prints only one. Fix it:\n\n```\n5\n3\n8\n``` ⇒ ဤ code သည် ပထမဆုံး 0 အထိ ဂဏန်းတိုင်းကို print ရမည်ဖြစ်သော်လည်း တစ်ခုသာ print သည်။ ပြင်ပါ -\n\n```\n5\n3\n8\n```
+Keep the break. ⇒ break ကို ထားပါ။
+break needs an if. ⇒ break တွင် if လိုသည်။
+Test before printing. ⇒ မ print မီ စစ်ပါ။
+Fix: the endless menu ⇒ ပြင်ပါ - အဆုံးမရှိ menu
+This menu never ends when the user types `q`. Fix it:\n\n```\nChoice: a\nYou picked a\nChoice: q\nGoodbye\n``` ⇒ အသုံးပြုသူ `q` ရိုက်သော်လည်း ဤ menu မဆုံးပါ။ ပြင်ပါ -\n\n```\nChoice: a\nYou picked a\nChoice: q\nGoodbye\n```
+Keep while True. ⇒ while True ကို ထားပါ။
+Nothing leaves the loop. ⇒ Loop မှ ထွက်သည့်အရာ မရှိပါ။
+Add break after Goodbye. ⇒ Goodbye နောက်တွင် break ထည့်ပါ။
+Parking barrier ⇒ ကားပါကင် တားတံ
+A car park has 3 free spaces. Read number plates until `close` or the car park is full. Print `Welcome, PLATE (N left)` for each car, and `Car park full` when the last space is taken:\n\n```\nPlate: AB12\nWelcome, AB12 (2 left)\nPlate: CD34\nWelcome, CD34 (1 left)\nPlate: EF56\nWelcome, EF56 (0 left)\nCar park full\n``` ⇒ ကားပါကင်တွင် နေရာလွတ် 3 ခု ရှိသည်။ `close` ရိုက်သည်အထိ သို့မဟုတ် ပါကင်ပြည့်သည်အထိ ကားနံပါတ်များကို ဖတ်ပါ။ ကားတစ်စီးစီအတွက် `Welcome, PLATE (N left)` ကို print ပြီး နောက်ဆုံးနေရာ ပြည့်သွားလျှင် `Car park full` ကို print ပါ -\n\n```\nPlate: AB12\nWelcome, AB12 (2 left)\nPlate: CD34\nWelcome, CD34 (1 left)\nPlate: EF56\nWelcome, EF56 (0 left)\nCar park full\n```
+Upper-case the plate. ⇒ ကားနံပါတ်ကို စာလုံးကြီး ပြောင်းပါ။
+Break when free reaches 0. ⇒ free သည် 0 ရောက်လျှင် break။
+Number guessing ⇒ ဂဏန်း ခန့်မှန်းခြင်း
+The secret is 17. Keep asking for guesses with while True, saying `Too low` or `Too high`, until it's right. Then print how many guesses it took:\n\n```\nGuess: 10\nToo low\nGuess: 20\nToo high\nGuess: 17\nCorrect in 3 guesses!\n``` ⇒ လျှို့ဝှက်ဂဏန်းသည် 17 ဖြစ်သည်။ while True ဖြင့် မှန်သည်အထိ ခန့်မှန်းချက်များကို ဆက်မေးပြီး `Too low` သို့မဟုတ် `Too high` ဟု ပြောပါ။ ထို့နောက် ခန့်မှန်းရသည့် အကြိမ်ရေကို print ပါ -\n\n```\nGuess: 10\nToo low\nGuess: 20\nToo high\nGuess: 17\nCorrect in 3 guesses!\n```
+Count every guess. ⇒ ခန့်မှန်းချက်တိုင်းကို ရေတွက်ပါ။
+break when it's right. ⇒ မှန်လျှင် break။
+
+// == Coding tasks: continue
+Print every name, skipping empty strings, using continue:\n\n```\nAna\nBen\nCy\n``` ⇒ continue ဖြင့် string အလွတ်များကို ကျော်ပြီး အမည်တိုင်းကို print ပါ -\n\n```\nAna\nBen\nCy\n```
+Use continue. ⇒ continue ကို သုံးပါ။
+Use what you know so far plus `continue`. ⇒ ယခုထိ သိထားသည်များနှင့် `continue` ကို သုံးပါ။
+Odd only ⇒ မဂဏန်းများသာ
+Print the odd numbers from 1 to 10 by skipping the even ones with continue:\n\n```\n1\n3\n5\n7\n9\n``` ⇒ continue ဖြင့် စုံဂဏန်းများကို ကျော်၍ 1 မှ 10 အထိ မဂဏန်းများကို print ပါ -\n\n```\n1\n3\n5\n7\n9\n```
+Use range(1, 11) and continue. ⇒ range(1, 11) နှင့် continue ကို သုံးပါ။
+n % 2 == 0 is even. ⇒ n % 2 == 0 သည် စုံဂဏန်း ဖြစ်သည်။
+continue skips it. ⇒ continue က ၎င်းကို ကျော်သည်။
+No vowels ⇒ သရ မပါ
+Print `word` without its vowels, using continue:\n\n```\nprgrmmng\n``` ⇒ continue ဖြင့် `word` ကို သရများ မပါဘဲ print ပါ -\n\n```\nprgrmmng\n```
+Build result. ⇒ result ကို တည်ဆောက်ပါ။
+Skip vowels. ⇒ သရများကို ကျော်ပါ။
+Positive total ⇒ အပေါင်းကိန်း စုစုပေါင်း
+Add up only the positive numbers, using continue:\n\n```\nTotal: 15\n``` ⇒ continue ဖြင့် အပေါင်းကိန်းများကိုသာ ပေါင်းပါ -\n\n```\nTotal: 15\n```
+Skip negatives. ⇒ အနုတ်ဂဏန်းများကို ကျော်ပါ။
+Skip number 13 ⇒ နံပါတ် 13 ကို ကျော်ခြင်း
+Print room numbers 10 to 15, skipping 13:\n\n```\nRoom 10\nRoom 11\nRoom 12\nRoom 14\nRoom 15\n``` ⇒ 13 ကို ကျော်ပြီး အခန်းနံပါတ် 10 မှ 15 ကို print ပါ -\n\n```\nRoom 10\nRoom 11\nRoom 12\nRoom 14\nRoom 15\n```
+Skip 13. ⇒ 13 ကို ကျော်ပါ။
+Valid scores ⇒ မှန်ကန်သော ရမှတ်များ
+Ask for scores separated by spaces. Skip anything that isn't a whole number from 0 to 100 (say `Skipping X`), then print the average of the rest with 1 decimal:\n\n```\nScores: 80 abc 120 60\nSkipping abc\nSkipping 120\nAverage: 70.0\n``` ⇒ Space ဖြင့် ခြားထားသော ရမှတ်များကို တောင်းပါ။ 0 မှ 100 အထိ ကိန်းပြည့် မဟုတ်သည်များကို ကျော်ပြီး (`Skipping X` ဟု ပြောပါ) ကျန်သည်များ၏ ပျမ်းမျှကို ဒသမ 1 နေရာဖြင့် print ပါ -\n\n```\nScores: 80 abc 120 60\nSkipping abc\nSkipping 120\nAverage: 70.0\n```
+Use continue. Assume at least one valid score. ⇒ continue ကို သုံးပါ။ မှန်ကန်သော ရမှတ် အနည်းဆုံး တစ်ခု ရှိသည်ဟု ယူဆပါ။
+Check digits, then range. ⇒ ဂဏန်းဟုတ်မဟုတ် စစ်ပြီးမှ အပိုင်းအခြားကို စစ်ပါ။
+Count only valid ones. ⇒ မှန်ကန်သည်များကိုသာ ရေတွက်ပါ။
+Ignore comments ⇒ Comment များကို လျစ်လျူရှုခြင်း
+Process lines of a settings text. Skip blank lines and lines starting with `#`; print the others with their line number (from 1):\n\n```\n2: volume=7\n4: theme=dark\n``` ⇒ Setting စာသားတစ်ခု၏ စာကြောင်းများကို ကိုင်တွယ်ပါ။ စာကြောင်းအလွတ်များနှင့် `#` ဖြင့်စသော စာကြောင်းများကို ကျော်ပါ။ ကျန်သည်များကို စာကြောင်းနံပါတ် (1 မှ စ၍) နှင့်အတူ print ပါ -\n\n```\n2: volume=7\n4: theme=dark\n```
+Use range(len()) and continue. ⇒ range(len()) နှင့် continue ကို သုံးပါ။
+Test blank or #. ⇒ အလွတ် သို့မဟုတ် # ကို စစ်ပါ။
+Line numbers are i + 1. ⇒ စာကြောင်းနံပါတ်များသည် i + 1 ဖြစ်သည်။
+Long words ⇒ စကားလုံးရှည်များ
+Ask for a sentence and print the words with at least 4 letters in capitals, counting them:\n\n```\nSentence: the cat ate a large fish\nLARGE\nFISH\n2 long words\n``` ⇒ ဝါကျတစ်ခု တောင်းပြီး အနည်းဆုံး အက္ခရာ 4 လုံးပါ စကားလုံးများကို စာလုံးကြီးဖြင့် print ကာ ရေတွက်ပါ -\n\n```\nSentence: the cat ate a large fish\nLARGE\nFISH\n2 long words\n```
+Skip words under 4 letters. ⇒ အက္ခရာ 4 လုံးအောက် စကားလုံးများကို ကျော်ပါ။
+Count after printing. ⇒ print ပြီးမှ ရေတွက်ပါ။
+while with continue ⇒ continue ပါသော while
+Use a while loop from 1 to 12 that prints numbers but skips multiples of 4 with continue (update first!):\n\n```\n1\n2\n3\n5\n6\n7\n9\n10\n11\n``` ⇒ 1 မှ 12 အထိ while loop ဖြင့် ဂဏန်းများကို print ပါ၊ သို့သော် 4 ၏ ဆတိုးကိန်းများကို continue ဖြင့် ကျော်ပါ (အရင် ပြောင်းပါ!) -\n\n```\n1\n2\n3\n5\n6\n7\n9\n10\n11\n```
+Use while and continue. ⇒ while နှင့် continue ကို သုံးပါ။
+Update n before the test. ⇒ မစစ်မီ n ကို ပြောင်းပါ။
+In-stock products ⇒ ပစ္စည်းရှိသော ကုန်ပစ္စည်းများ
+Print each product that is in stock with its price, skipping out-of-stock items, then the number shown:\n\n```\nPen: £1.20\nRuler: £0.80\nShown: 2\n``` ⇒ ပစ္စည်းရှိသော ကုန်ပစ္စည်းတစ်ခုစီကို ဈေးနှင့်အတူ print ပါ၊ ပြတ်နေသည်များကို ကျော်ပါ၊ ထို့နောက် ပြခဲ့သည့် အရေအတွက်ကို print ပါ -\n\n```\nPen: £1.20\nRuler: £0.80\nShown: 2\n```
+Loop over indexes. ⇒ Index များကို loop လုပ်ပါ။
+Skip STOCK[i] == 0. ⇒ STOCK[i] == 0 ကို ကျော်ပါ။
+Clean the phone number ⇒ ဖုန်းနံပါတ်ကို ရှင်းလင်းခြင်း
+Ask for a phone number and keep only its digits (skip spaces, dashes and brackets). Print it, and `Valid` if it has 11 digits, else `Invalid`:\n\n```\nPhone: (0161) 496-0000\n01614960000\nValid\n``` ⇒ ဖုန်းနံပါတ် တောင်းပြီး ဂဏန်းများကိုသာ ထားပါ (space၊ dash နှင့် ကွင်းများကို ကျော်ပါ)။ ၎င်းကို print ပြီး ဂဏန်း 11 လုံး ရှိလျှင် `Valid`၊ မဟုတ်လျှင် `Invalid` ကို print ပါ -\n\n```\nPhone: (0161) 496-0000\n01614960000\nValid\n```
+Skip non-digits. ⇒ ဂဏန်းမဟုတ်သည်များကို ကျော်ပါ။
+Expense report ⇒ အသုံးစရိတ် အစီရင်ခံစာ
+Read expenses as `category:amount` until `done`. Skip lines without a colon (`Bad line`), and skip the `personal` category silently. Print the business total:\n\n```\nExpense: travel:30\nExpense: personal:12\nExpense: oops\nBad line\nExpense: food:8.50\nExpense: done\nBusiness total: £38.50\n``` ⇒ `done` ရိုက်သည်အထိ အသုံးစရိတ်များကို `category:amount` ပုံစံဖြင့် ဖတ်ပါ။ Colon မပါသော စာကြောင်းများကို ကျော်ပါ (`Bad line`)၊ `personal` category ကို ဘာမှ မပြောဘဲ ကျော်ပါ။ လုပ်ငန်းသုံး စုစုပေါင်းကို print ပါ -\n\n```\nExpense: travel:30\nExpense: personal:12\nExpense: oops\nBad line\nExpense: food:8.50\nExpense: done\nBusiness total: £38.50\n```
+Use while True, break and continue. ⇒ while True, break နှင့် continue ကို သုံးပါ။
+break on done first. ⇒ done တွင် အရင် break။
+Primes in a range ⇒ အပိုင်းအခြားတစ်ခုထဲက prime များ
+Print the prime numbers from 2 up to the number given. Skip even numbers above 2 straight away with continue:\n\n```\nUp to: 20\n2 3 5 7 11 13 17 19\n``` ⇒ 2 မှ ပေးထားသော ဂဏန်းအထိ prime ဂဏန်းများကို print ပါ။ 2 ထက်ကြီးသော စုံဂဏန်းများကို continue ဖြင့် ချက်ချင်း ကျော်ပါ -\n\n```\nUp to: 20\n2 3 5 7 11 13 17 19\n```
+Use continue; collect the primes in a string. ⇒ continue ကို သုံးပါ။ prime များကို string တစ်ခုထဲ စုပါ။
+Skip even numbers above 2. ⇒ 2 ထက်ကြီးသော စုံဂဏန်းများကို ကျော်ပါ။
+Try odd divisors with a while. ⇒ while ဖြင့် မဂဏန်း စားကိန်းများကို စမ်းပါ။
+Fix: break instead of continue ⇒ ပြင်ပါ - continue အစား break
+This should print every word except `skip`, but stops early. Fix it:\n\n```\nred\ngreen\nblue\n``` ⇒ ဤ code သည် `skip` မှလွဲ၍ စကားလုံးတိုင်းကို print ရမည်ဖြစ်သော်လည်း စောစီးစွာ ရပ်သည်။ ပြင်ပါ -\n\n```\nred\ngreen\nblue\n```
+Keep the if. ⇒ if ကို ထားပါ။
+break ends the loop. ⇒ break က loop ကို အဆုံးသတ်သည်။
+Fix: the frozen loop ⇒ ပြင်ပါ - ရပ်တန့်နေသော loop
+This loop never ends. Fix it so it prints 1, 2, 4, 5:\n\n```\n1\n2\n4\n5\n``` ⇒ ဤ loop သည် ဘယ်တော့မှ မဆုံးပါ။ 1, 2, 4, 5 ကို print စေရန် ပြင်ပါ -\n\n```\n1\n2\n4\n5\n```
+Keep while and continue. ⇒ while နှင့် continue ကို ထားပါ။
+n never gets past 3. ⇒ n သည် 3 ကို ဘယ်တော့မှ မကျော်ပါ။
+Update before continue. ⇒ continue မတိုင်မီ ပြောင်းပါ။
+Attendance average ⇒ တက်ရောက်သူ ပျမ်းမျှ
+Each mark is a number or `A` for absent. Skip absences and print how many were present and their average (1 decimal):\n\n```\nMarks: 72 A 85 A 64\nPresent: 3\nAverage: 73.7\n```\n\nIf everyone was absent, print `Present: 0` and `No marks`. ⇒ အမှတ်တစ်ခုစီသည် ဂဏန်း သို့မဟုတ် ပျက်ကွက်သူအတွက် `A` ဖြစ်သည်။ ပျက်ကွက်သည်များကို ကျော်ပြီး တက်ရောက်သူအရေအတွက်နှင့် ၎င်းတို့၏ ပျမ်းမျှ (ဒသမ 1 နေရာ) ကို print ပါ -\n\n```\nMarks: 72 A 85 A 64\nPresent: 3\nAverage: 73.7\n```\n\nအားလုံး ပျက်ကွက်လျှင် `Present: 0` နှင့် `No marks` ကို print ပါ။
+Skip A (any case). ⇒ A ကို ကျော်ပါ (အကြီးအသေး မရွေး)။
+Guard the division. ⇒ စားခြင်းကို ကာကွယ်ပါ။
+Hidden message ⇒ ဝှက်ထားသော message
+Ask for text and print only the capital letters, which spell a hidden message. Skip everything else with continue:\n\n```\nText: Please Yell Today, Have Our Note\nPYTHON\n``` ⇒ စာသားတစ်ခု တောင်းပြီး ဝှက်ထားသော message ဖြစ်သည့် စာလုံးကြီးများကိုသာ print ပါ။ ကျန်အားလုံးကို continue ဖြင့် ကျော်ပါ -\n\n```\nText: Please Yell Today, Have Our Note\nPYTHON\n```
+Skip the rest. ⇒ ကျန်သည်များကို ကျော်ပါ။
+
+// == Coding tasks: pass
+Fill the gap ⇒ ကွက်လပ်ကို ဖြည့်ခြင်း
+This program has an empty `if` block and won't run. Make it run using `pass` (keep the comment):\n\n```\nChecked\n``` ⇒ ဤ program တွင် `if` block အလွတ် ပါသဖြင့် မ run ပါ။ `pass` ဖြင့် run အောင် လုပ်ပါ (comment ကို ထားပါ) -\n\n```\nChecked\n```
+Use pass. ⇒ pass ကို သုံးပါ။
+Use what you know so far plus `pass`. ⇒ ယခုထိ သိထားသည်များနှင့် `pass` ကို သုံးပါ။
+A comment isn't a statement. ⇒ Comment သည် statement မဟုတ်ပါ။
+Add pass. ⇒ pass ထည့်ပါ။
+Empty loop ⇒ Loop အလွတ်
+Write a loop over `range(5)` whose body is `pass`, then print the loop variable's final value:\n\n```\nLast i: 4\n``` ⇒ Body တွင် `pass` ပါသော `range(5)` အတွက် loop ကို ရေးပြီး loop variable ၏ နောက်ဆုံးတန်ဖိုးကို print ပါ -\n\n```\nLast i: 4\n```
+The loop body is only pass. ⇒ Loop body တွင် pass သာ ပါရမည်။
+i keeps its last value. ⇒ i က ၎င်း၏ နောက်ဆုံးတန်ဖိုးကို ဆက်ထားသည်။
+Ignore zero ⇒ သုညကို လျစ်လျူရှုခြင်း
+Print 100 divided by each number with `//`, doing nothing for 0 (use `pass` in that branch):\n\n```\n25\n10\n50\n``` ⇒ 100 ကို ဂဏန်းတစ်ခုစီဖြင့် `//` သုံး၍ စားပြီး print ပါ၊ 0 အတွက် ဘာမှ မလုပ်ပါနှင့် (ထို branch တွင် `pass` ကို သုံးပါ) -\n\n```\n25\n10\n50\n```
+Use if-else with pass. ⇒ pass ပါသော if-else ကို သုံးပါ။
+Placeholder menu ⇒ နေရာယူထားသော menu
+Write a menu: choice `1` prints `Starting`, `2` is a placeholder (`pass`), anything else prints `Unknown`. Then always print `Menu closed`. The choice is `"2"`:\n\n```\nMenu closed\n``` ⇒ Menu တစ်ခု ရေးပါ - `1` ရွေးလျှင် `Starting` ကို print သည်၊ `2` သည် နေရာယူထားခြင်း (`pass`) ဖြစ်သည်၊ အခြားအရာဆိုလျှင် `Unknown` ကို print သည်။ ထို့နောက် `Menu closed` ကို အမြဲ print ပါ။ ရွေးချယ်မှုသည် `"2"` ဖြစ်သည် -\n\n```\nMenu closed\n```
+Use pass for option 2. ⇒ ရွေးစရာ 2 အတွက် pass ကို သုံးပါ။
+Menu closed is outside. ⇒ Menu closed သည် အပြင်တွင် ရှိသည်။
+Remove the pass ⇒ pass ကို ဖယ်ခြင်း
+This block has real code, so the `pass` is pointless. Remove it without changing the output:\n\n```\nPositive\n``` ⇒ ဤ block တွင် တကယ့် code ပါသဖြင့် `pass` သည် အသုံးမဝင်ပါ။ Output ကို မပြောင်းဘဲ ၎င်းကို ဖယ်ပါ -\n\n```\nPositive\n```
+No pass. ⇒ pass မပါရ။
+pass is only for empty blocks. ⇒ pass သည် block အလွတ်များအတွက်သာ ဖြစ်သည်။
+Delete it. ⇒ ၎င်းကို ဖျက်ပါ။
+Arrow keys ⇒ မြှား key များ
+Move a position with key presses: `up` subtracts 1 from y, `down` adds 1, `left` subtracts 1 from x, `right` adds 1. Ignore any other key with `case _: pass`:\n\n```\nKeys: up up left jump down\nx = -1, y = -1\n``` ⇒ Key နှိပ်ခြင်းများဖြင့် နေရာတစ်ခုကို ရွှေ့ပါ - `up` က y မှ 1 နုတ်သည်၊ `down` က 1 ပေါင်းသည်၊ `left` က x မှ 1 နုတ်သည်၊ `right` က 1 ပေါင်းသည်။ အခြား key များကို `case _: pass` ဖြင့် လျစ်လျူရှုပါ -\n\n```\nKeys: up up left jump down\nx = -1, y = -1\n```
+Use match with a pass case. ⇒ pass case ပါသော match ကို သုံးပါ။
+One case per direction. ⇒ ဦးတည်ရာတစ်ခုလျှင် case တစ်ခု။
+pass or continue? ⇒ pass လား continue လား။
+This should add up only the even numbers, but `pass` doesn't skip anything. Replace it so the total is right:\n\n```\nEven total: 12\n``` ⇒ ဤ code သည် စုံဂဏန်းများကိုသာ ပေါင်းရမည်ဖြစ်သော်လည်း `pass` က ဘာကိုမှ မကျော်ပါ။ စုစုပေါင်း မှန်စေရန် ၎င်းကို အစားထိုးပါ -\n\n```\nEven total: 12\n```
+pass does nothing. ⇒ pass က ဘာမှ မလုပ်ပါ။
+continue skips the add. ⇒ continue က ပေါင်းခြင်းကို ကျော်သည်။
+Invert the condition ⇒ အခြေအနေကို ပြောင်းပြန်လှန်ခြင်း
+Rewrite this so it has no `pass` and no `else`, by inverting the condition:\n\n```\nAge: 15\nToo young\n``` ⇒ အခြေအနေကို ပြောင်းပြန်လှန်ပြီး `pass` နှင့် `else` မပါအောင် ပြန်ရေးပါ -\n\n```\nAge: 15\nToo young\n```
+No pass, no else. ⇒ pass မပါ၊ else မပါရ။
+The opposite of >= is <. ⇒ >= ၏ ဆန့်ကျင်ဘက်သည် < ဖြစ်သည်။
+Keep one if. ⇒ if တစ်ခုသာ ထားပါ။
+Skeleton program ⇒ Program အရိုးစု
+Write the structure of a quiz program: loop over the three questions with `for`, and inside it an if-else that checks `question == "Q2"`. Both branches are placeholders (`pass`). After the loop print `Quiz skeleton runs`:\n\n```\nQuiz skeleton runs\n``` ⇒ ပဟေဠိ program ၏ ဖွဲ့စည်းပုံကို ရေးပါ - `for` ဖြင့် မေးခွန်းသုံးခုကို loop လုပ်ပြီး ၎င်းထဲတွင် `question == "Q2"` ကို စစ်သော if-else ထည့်ပါ။ Branch နှစ်ခုလုံးသည် နေရာယူထားခြင်း (`pass`) ဖြစ်သည်။ Loop ပြီးနောက် `Quiz skeleton runs` ကို print ပါ -\n\n```\nQuiz skeleton runs\n```
+A for loop containing an if-else, both branches pass. ⇒ if-else ပါသော for loop၊ branch နှစ်ခုလုံးတွင် pass။
+pass in both branches. ⇒ Branch နှစ်ခုလုံးတွင် pass။
+Silent validation ⇒ တိတ်တဆိတ် စစ်ဆေးခြင်း
+Read words until `end`. Words made only of letters are kept (printed in capitals); anything else is ignored with `pass`:\n\n```\nWord: cat\nCAT\nWord: 42\nWord: dog\nDOG\nWord: end\n``` ⇒ `end` ရိုက်သည်အထိ စကားလုံးများကို ဖတ်ပါ။ အက္ခရာများသာ ပါသော စကားလုံးများကို ထားပြီး (စာလုံးကြီးဖြင့် print သည်) အခြားအရာများကို `pass` ဖြင့် လျစ်လျူရှုပါ -\n\n```\nWord: cat\nCAT\nWord: 42\nWord: dog\nDOG\nWord: end\n```
+Use while True, break and an if-else with pass. ⇒ while True, break နှင့် pass ပါသော if-else ကို သုံးပါ။
+Process a sequence of light colours. Count each `red` and `green`; `amber` needs no action (`pass`); anything else is an error that stops the loop with `Unknown light: X`. Print the counts at the end:\n\n```\nLights: red amber green red\nRed: 2, green: 1\n``` ⇒ မီးအရောင် အစဉ်တစ်ခုကို ကိုင်တွယ်ပါ။ `red` နှင့် `green` တစ်ခုစီကို ရေတွက်ပါ။ `amber` တွင် ဘာမှ လုပ်ရန် မလိုပါ (`pass`)။ အခြားအရာဆိုလျှင် `Unknown light: X` ဖြင့် loop ကို ရပ်စေသော error ဖြစ်သည်။ အဆုံးတွင် အရေအတွက်များကို print ပါ -\n\n```\nLights: red amber green red\nRed: 2, green: 1\n```
+Use match with a pass case and a break. ⇒ pass case နှင့် break ပါသော match ကို သုံးပါ။
+Grade bands ⇒ အဆင့် အပိုင်းအခြားများ
+Print a grade for each score: 70+ `A`, 50+ `B`, below 50 `C`. Scores over 100 are bonus entries that are skipped silently. Use `pass` for them inside an elif chain so nothing is printed, and count only real scores:\n\n```\nScores: 72 150 45 55\nA\nC\nB\nGraded: 3\n``` ⇒ ရမှတ်တစ်ခုစီအတွက် အဆင့်ကို print ပါ - 70+ `A`၊ 50+ `B`၊ 50 အောက် `C`။ 100 ကျော်သော ရမှတ်များသည် ဘာမှ မပြောဘဲ ကျော်ရမည့် bonus များ ဖြစ်သည်။ ဘာမှ မ print စေရန် elif chain ထဲတွင် ၎င်းတို့အတွက် `pass` ကို သုံးပြီး တကယ့်ရမှတ်များကိုသာ ရေတွက်ပါ -\n\n```\nScores: 72 150 45 55\nA\nC\nB\nGraded: 3\n```
+Use pass in the over-100 branch; no continue. ⇒ 100 ကျော် branch တွင် pass ကို သုံးပါ။ continue မသုံးရ။
+Put the over-100 test first. ⇒ 100 ကျော် စစ်ဆေးမှုကို အရင် ထားပါ။
+Count in each real branch. ⇒ တကယ့် branch တစ်ခုစီတွင် ရေတွက်ပါ။
+Fill in the planner ⇒ Planner ကို ဖြည့်ခြင်း
+Replace every placeholder `pass` with real code: `add` increases the count, `remove` decreases it (never below 0), `show` prints `Items: N`. Other commands do nothing:\n\n```\nCommands: add add remove show remove remove show\nItems: 1\nItems: 0\n``` ⇒ နေရာယူထားသော `pass` တိုင်းကို တကယ့် code ဖြင့် အစားထိုးပါ - `add` က အရေအတွက်ကို တိုးသည်၊ `remove` က လျှော့သည် (0 အောက် ဘယ်တော့မှ မရောက်ရ)၊ `show` က `Items: N` ကို print သည်။ အခြား command များက ဘာမှ မလုပ်ပါ -\n\n```\nCommands: add add remove show remove remove show\nItems: 1\nItems: 0\n```
+No pass left except for other commands. ⇒ အခြား command များအတွက်မှလွဲ၍ pass မကျန်ရ။
+Keep only the else's pass. ⇒ else ၏ pass ကိုသာ ထားပါ။
+Check count > 0 before removing. ⇒ မဖယ်မီ count > 0 ကို စစ်ပါ။
+Fix: a comment isn't enough ⇒ ပြင်ပါ - comment တစ်ခုဖြင့် မလုံလောက်ပါ
+This raises an IndentationError. Fix it without deleting the comment:\n\n```\nDone\n``` ⇒ ဤ code သည် IndentationError ပေးသည်။ Comment ကို မဖျက်ဘဲ ပြင်ပါ -\n\n```\nDone\n```
+Keep the loop and the comment. ⇒ Loop နှင့် comment ကို ထားပါ။
+The loop body is empty. ⇒ Loop body သည် အလွတ် ဖြစ်နေသည်။
+Fix: pass where continue was meant ⇒ ပြင်ပါ - continue သုံးရမည့်နေရာက pass
+Blank names should be skipped, but this prints `Hello, !` for them. Fix it:\n\n```\nHello, Ana!\nHello, Bo!\n``` ⇒ အမည်အလွတ်များကို ကျော်ရမည်ဖြစ်သော်လည်း ဤ code က ၎င်းတို့အတွက် `Hello, !` ကို print သည်။ ပြင်ပါ -\n\n```\nHello, Ana!\nHello, Bo!\n```
+pass doesn't skip. ⇒ pass က မကျော်ပါ။
+continue does. ⇒ continue က ကျော်သည်။
+Thermostat log ⇒ အပူချိန်ထိန်းကိရိယာ မှတ်တမ်း
+Read temperatures separated by spaces. Below 18 print `T: heating on`, above 24 `T: cooling on`; between 18 and 24 the thermostat does nothing (`pass`). Finally print how many readings needed action:\n\n```\nReadings: 16 20 26 19\n16: heating on\n26: cooling on\nActions: 2\n``` ⇒ Space ဖြင့် ခြားထားသော အပူချိန်များကို ဖတ်ပါ။ 18 အောက်ဆိုလျှင် `T: heating on`၊ 24 အထက်ဆိုလျှင် `T: cooling on` ကို print ပါ။ 18 နှင့် 24 ကြားတွင် ကိရိယာက ဘာမှ မလုပ်ပါ (`pass`)။ နောက်ဆုံးတွင် လုပ်ဆောင်ရသည့် အကြိမ်ရေကို print ပါ -\n\n```\nReadings: 16 20 26 19\n16: heating on\n26: cooling on\nActions: 2\n```
+Use pass for the comfortable range. ⇒ သက်တောင့်သက်သာ အပိုင်းအခြားအတွက် pass ကို သုံးပါ။
+Count actions in the other branches. ⇒ လုပ်ဆောင်ချက်များကို အခြား branch များတွင် ရေတွက်ပါ။
+Command interpreter ⇒ Command ဘာသာပြန်စက်
+Read commands until `quit`. `hello` prints `Hi!`, `count` prints how many commands have been typed so far (including this one), `help` is not written yet (a `pass` placeholder), and anything else prints `Unknown command`:\n\n```\n> hello\nHi!\n> help\n> count\nCommands so far: 3\n> quit\n``` ⇒ `quit` ရိုက်သည်အထိ command များကို ဖတ်ပါ။ `hello` က `Hi!` ကို print သည်၊ `count` က ယခုထိ ရိုက်ခဲ့သော command အရေအတွက် (ဤတစ်ခု အပါအဝင်) ကို print သည်၊ `help` ကို မရေးရသေးပါ (နေရာယူထားသော `pass`)၊ အခြားအရာဆိုလျှင် `Unknown command` ကို print သည် -\n\n```\n> hello\nHi!\n> help\n> count\nCommands so far: 3\n> quit\n```
+Use while True, break and pass. ⇒ while True, break နှင့် pass ကို သုံးပါ။
+Count before checking the command. ⇒ Command ကို မစစ်မီ ရေတွက်ပါ။
+
+// == Coding tasks: nested loops
+All combinations ⇒ ပေါင်းစပ်မှု အားလုံး
+Print every combination of drink and size:\n\n```\ntea small\ntea large\ncoffee small\ncoffee large\n``` ⇒ သောက်စရာနှင့် အရွယ်အစား ပေါင်းစပ်မှုတိုင်းကို print ပါ -\n\n```\ntea small\ntea large\ncoffee small\ncoffee large\n```
+Nested for loops. ⇒ Nested for loop များ။
+Use what you know so far, including loops inside loops. ⇒ Loop ထဲက loop များ အပါအဝင် ယခုထိ သိထားသည်များကို သုံးပါ။
+Outer: drinks. ⇒ အပြင် - သောက်စရာများ။
+Inner: sizes. ⇒ အတွင်း - အရွယ်အစားများ။
+Box of stars ⇒ ကြယ်လေးထောင့်ကွက်
+Print a box 3 rows high and 5 stars wide using nested loops (no string repetition):\n\n```\n*****\n*****\n*****\n``` ⇒ Nested loop များဖြင့် အမြင့် 3 တန်း၊ အကျယ် ကြယ် 5 ပွင့်ရှိသော လေးထောင့်ကွက်ကို print ပါ (string ထပ်ခြင်း မသုံးရ) -\n\n```\n*****\n*****\n*****\n```
+Nested loops; no `*` on strings. ⇒ Nested loop များ။ String များတွင် `*` မသုံးရ။
+print() after the inner loop. ⇒ အတွင်း loop နောက်တွင် print()။
+Print every grid coordinate for x 0-2 and y 0-1, x changing slowest:\n\n```\n(0, 0)\n(0, 1)\n(1, 0)\n(1, 1)\n(2, 0)\n(2, 1)\n``` ⇒ x 0-2 နှင့် y 0-1 အတွက် grid ကိုဩဒိနိတ်တိုင်းကို print ပါ၊ x က အနှေးဆုံး ပြောင်းရမည် -\n\n```\n(0, 0)\n(0, 1)\n(1, 0)\n(1, 1)\n(2, 0)\n(2, 1)\n```
+Nested loops. ⇒ Nested loop များ။
+Outer: x. ⇒ အပြင် - x။
+Inner: y. ⇒ အတွင်း - y။
+Star triangle ⇒ ကြယ်တြိဂံ
+Print a 4-row triangle with nested loops:\n\n```\n*\n**\n***\n****\n``` ⇒ Nested loop များဖြင့် အတန်း 4 ခုပါ တြိဂံကို print ပါ -\n\n```\n*\n**\n***\n****\n```
+The inner range depends on the row. ⇒ အတွင်း range သည် အတန်းပေါ် မူတည်သည်။
+Count the pairs ⇒ အတွဲများကို ရေတွက်ခြင်း
+Count how many times the inner body runs for an outer `range(4)` and inner `range(6)`:\n\n```\nRuns: 24\n``` ⇒ အပြင် `range(4)` နှင့် အတွင်း `range(6)` အတွက် အတွင်း body run သည့် အကြိမ်ရေကို ရေတွက်ပါ -\n\n```\nRuns: 24\n```
+Count with nested loops, don't multiply. ⇒ မမြှောက်ဘဲ nested loop များဖြင့် ရေတွက်ပါ။
+runs += 1 in the inner body. ⇒ အတွင်း body တွင် runs += 1။
+Print after both loops. ⇒ Loop နှစ်ခုလုံး ပြီးမှ print ပါ။
+Times table grid ⇒ အလီဇယား grid
+Ask for a size and print the multiplication grid, each number right-aligned in 4 characters:\n\n```\nSize: 4\n   1   2   3   4\n   2   4   6   8\n   3   6   9  12\n   4   8  12  16\n``` ⇒ အရွယ်အစားကို တောင်းပြီး မြှောက်ခြင်း grid ကို print ပါ၊ ဂဏန်းတစ်ခုစီကို စာလုံး 4 လုံးစာ ညာကပ်ပါ -\n\n```\nSize: 4\n   1   2   3   4\n   2   4   6   8\n   3   6   9  12\n   4   8  12  16\n```
+Nested loops; use `:4` formatting. ⇒ Nested loop များ။ `:4` format ကို သုံးပါ။
+Player totals ⇒ ကစားသူ စုစုပေါင်းများ
+For each of the three players, read their scores and print their total:\n\n```\nAna's scores: 3 4 5\nAna: 12\nBen's scores: 10\nBen: 10\nCy's scores: 1 1\nCy: 2\n``` ⇒ ကစားသူသုံးဦး တစ်ဦးစီအတွက် ရမှတ်များကို ဖတ်ပြီး စုစုပေါင်းကို print ပါ -\n\n```\nAna's scores: 3 4 5\nAna: 12\nBen's scores: 10\nBen: 10\nCy's scores: 1 1\nCy: 2\n```
+Reset the total for each player. ⇒ ကစားသူတစ်ဦးစီအတွက် total ကို ပြန်စပါ။
+total = 0 inside the outer loop. ⇒ အပြင် loop ထဲတွင် total = 0။
+Print after the inner loop. ⇒ အတွင်း loop ပြီးမှ print ပါ။
+Print every match once for the teams given (each team against every team after it), then the number of matches:\n\n```\nTeams: Reds Blues Greens\nReds v Blues\nReds v Greens\nBlues v Greens\nMatches: 3\n``` ⇒ ပေးထားသော အသင်းများအတွက် ပွဲတိုင်းကို တစ်ကြိမ်စီ print ပါ (အသင်းတစ်သင်းစီက ၎င်းနောက်က အသင်းတိုင်းနှင့်)၊ ထို့နောက် ပွဲအရေအတွက်ကို print ပါ -\n\n```\nTeams: Reds Blues Greens\nReds v Blues\nReds v Greens\nBlues v Greens\nMatches: 3\n```
+Use range(i + 1, ...). ⇒ range(i + 1, ...) ကို သုံးပါ။
+Count each match. ⇒ ပွဲတစ်ပွဲစီကို ရေတွက်ပါ။
+Number pyramid ⇒ ဂဏန်းပိရမစ်
+Ask for a height and print rows of increasing numbers:\n\n```\nHeight: 4\n1\n1 2\n1 2 3\n1 2 3 4\n``` ⇒ အမြင့်ကို တောင်းပြီး တိုးသွားသော ဂဏန်းများပါ အတန်းများကို print ပါ -\n\n```\nHeight: 4\n1\n1 2\n1 2 3\n1 2 3 4\n```
+Nested loops; no trailing spaces. ⇒ Nested loop များ။ အဆုံးတွင် space မကျန်ရ။
+Build each row in a string. ⇒ အတန်းတစ်ခုစီကို string တစ်ခုထဲ တည်ဆောက်ပါ။
+strip() the end. ⇒ အဆုံးကို strip() လုပ်ပါ။
+Hollow square ⇒ အခေါင်းပေါက် စတုရန်း
+Ask for a size and print a hollow square: `#` on the edges, spaces inside:\n\n```\nSize: 4\n####\n#  #\n#  #\n####\n``` ⇒ အရွယ်အစားကို တောင်းပြီး အခေါင်းပေါက် စတုရန်းကို print ပါ - အစွန်းများတွင် `#`၊ အတွင်းတွင် space -\n\n```\nSize: 4\n####\n#  #\n#  #\n####\n```
+Nested loops with an if. ⇒ if ပါသော nested loop များ။
+Edge: first/last row or column. ⇒ အစွန်း - ပထမ/နောက်ဆုံး အတန်း သို့မဟုတ် ကော်လံ။
+Spaces otherwise. ⇒ မဟုတ်လျှင် space။
+Pair that sums ⇒ ပေါင်းလဒ်ကိုက်သော အတွဲ
+Ask for numbers and a target. Find the first pair (in order) that adds up to the target, stopping both loops with a flag:\n\n```\nNumbers: 3 8 5 2 7\nTarget: 10\n3 + 7 = 10\n```\n\nPrint `No pair` if there is none. ⇒ ဂဏန်းများနှင့် ပစ်မှတ်ကို တောင်းပါ။ ပေါင်းလျှင် ပစ်မှတ်ရသော ပထမဆုံး အတွဲကို (အစဉ်အတိုင်း) ရှာပြီး flag ဖြင့် loop နှစ်ခုလုံးကို ရပ်ပါ -\n\n```\nNumbers: 3 8 5 2 7\nTarget: 10\n3 + 7 = 10\n```\n\nမရှိလျှင် `No pair` ကို print ပါ။
+Nested loops, break and a flag. ⇒ Nested loop များ၊ break နှင့် flag တစ်ခု။
+j from i + 1. ⇒ j ကို i + 1 မှ။
+Check the flag in the outer loop. ⇒ အပြင် loop တွင် flag ကို စစ်ပါ။
+Diamond ⇒ စိန်ပုံ
+Ask for a size and print a diamond of stars (size rows growing, then shrinking):\n\n```\nSize: 3\n  *\n ***\n*****\n ***\n  *\n``` ⇒ အရွယ်အစားကို တောင်းပြီး ကြယ်များဖြင့် စိန်ပုံကို print ပါ (အတန်းများ အရွယ်အစားအထိ ကြီးလာပြီးမှ ပြန်သေးသွားသည်) -\n\n```\nSize: 3\n  *\n ***\n*****\n ***\n  *\n```
+Use loops; string repetition is allowed. ⇒ Loop များကို သုံးပါ။ String ထပ်ခြင်းကို ခွင့်ပြုသည်။
+Row r: n - r spaces, 2r - 1 stars. ⇒ အတန်း r - space n - r ခု၊ ကြယ် 2r - 1 ပွင့်။
+Count back down for the bottom. ⇒ အောက်ပိုင်းအတွက် နောက်ပြန် ရေတွက်ပါ။
+Seat finder ⇒ ထိုင်ခုံရှာစက်
+A cinema has rows A-C with 4 seats each. Taken seats are listed. Print the plan (`X` taken, `O` free), then the first free seat:\n\n```\n  1234\nA XXOX\nB OOOO\nC XOOO\nFirst free: A3\n``` ⇒ ရုပ်ရှင်ရုံတစ်ရုံတွင် အတန်း A-C ရှိပြီး တစ်တန်းလျှင် ထိုင်ခုံ 4 ခုံ ရှိသည်။ ယူပြီးသား ထိုင်ခုံများကို စာရင်းပေးထားသည်။ အစီအစဉ်ကို print ပါ (`X` ယူပြီး၊ `O` လွတ်)၊ ထို့နောက် ပထမဆုံး လွတ်နေသော ထိုင်ခုံကို print ပါ -\n\n```\n  1234\nA XXOX\nB OOOO\nC XOOO\nFirst free: A3\n```
+Nested loops over ROWS and range(1, 5). ⇒ ROWS နှင့် range(1, 5) အတွက် nested loop များ။
+Remember the first free code. ⇒ ပထမဆုံး လွတ်နေသော code ကို မှတ်ထားပါ။
+Fix: the growing total ⇒ ပြင်ပါ - တိုးနေသော total
+Each student's total should be separate, but they keep adding up. Fix it:\n\n```\nAna: 15\nBen: 9\n``` ⇒ ကျောင်းသားတစ်ဦးစီ၏ စုစုပေါင်းသည် သီးခြားစီ ဖြစ်ရမည်ဖြစ်သော်လည်း ဆက်ပေါင်းနေသည်။ ပြင်ပါ -\n\n```\nAna: 15\nBen: 9\n```
+Where is total reset? ⇒ total ကို ဘယ်နေရာတွင် ပြန်စသနည်း။
+Inside the outer loop. ⇒ အပြင် loop ထဲတွင်။
+Fix: one star per line ⇒ ပြင်ပါ - စာကြောင်းတစ်ကြောင်းလျှင် ကြယ်တစ်ပွင့်
+This should print a 2 × 4 box but puts every star on its own line. Fix it:\n\n```\n****\n****\n``` ⇒ ဤ code သည် 2 × 4 လေးထောင့်ကွက်ကို print ရမည်ဖြစ်သော်လည်း ကြယ်တိုင်းကို သီးခြားစာကြောင်းတွင် ထားသည်။ ပြင်ပါ -\n\n```\n****\n****\n```
+The newline is inside the inner loop. ⇒ စာကြောင်းအသစ်သည် အတွင်း loop ထဲတွင် ရှိနေသည်။
+Dedent print(). ⇒ print() ကို ရွှေ့ထားခြင်းမှ ပြန်ထုတ်ပါ။
+Weekly timetable ⇒ အပတ်စဉ် အချိန်ဇယား
+Print a timetable: for each day, list the periods with the subject, then a blank line between days (not after the last):\n\n```\nMon\n  P1 Maths\n  P2 English\n\nTue\n  P1 Science\n  P2 Art\n``` ⇒ အချိန်ဇယားကို print ပါ - နေ့တစ်နေ့စီအတွက် အချိန်ပိုင်းများကို ဘာသာရပ်နှင့်အတူ ပြပြီး နေ့များကြားတွင် စာကြောင်းအလွတ်တစ်ကြောင်း ထားပါ (နောက်ဆုံးနေ့ ပြီးလျှင် မထားရ) -\n\n```\nMon\n  P1 Maths\n  P2 English\n\nTue\n  P1 Science\n  P2 Art\n```
+Nested loops with range(len()). ⇒ range(len()) ပါသော nested loop များ။
+Print a blank line before every day except the first. ⇒ ပထမနေ့မှလွဲ၍ နေ့တိုင်း မတိုင်မီ စာကြောင်းအလွတ် print ပါ။
+Periods are p + 1. ⇒ အချိန်ပိုင်းများသည် p + 1 ဖြစ်သည်။
+Chessboard ⇒ စစ်တုရင်ဘုတ်
+Ask for a size and print a checkerboard of `#` and `.`, starting with `#` in the top-left:\n\n```\nSize: 4\n#.#.\n.#.#\n#.#.\n.#.#\n``` ⇒ အရွယ်အစားကို တောင်းပြီး ဘယ်ဘက်အပေါ်ထောင့်တွင် `#` ဖြင့်စသော `#` နှင့် `.` စစ်တုရင်ကွက်ကို print ပါ -\n\n```\nSize: 4\n#.#.\n.#.#\n#.#.\n.#.#\n```
+Nested loops; use (row + col) % 2. ⇒ Nested loop များ။ (row + col) % 2 ကို သုံးပါ။
+(row + col) % 2 == 0 is #. ⇒ (row + col) % 2 == 0 သည် # ဖြစ်သည်။
+print() after each row. ⇒ အတန်းတစ်ခုစီ ပြီးတိုင်း print()။
+
+// == Coding tasks: loop else
+Find a vowel ⇒ သရတစ်လုံးကို ရှာခြင်း
+Search the word for the first vowel. Print it, or `No vowels` with a loop else:\n\n```\nFirst vowel: y\n```\n\nFor this task, count `y` as a vowel. ⇒ စကားလုံးထဲတွင် ပထမဆုံး သရကို ရှာပါ။ ၎င်းကို print ပါ၊ သို့မဟုတ် loop else ဖြင့် `No vowels` ကို print ပါ -\n\n```\nFirst vowel: y\n```\n\nဤ task အတွက် `y` ကို သရအဖြစ် သတ်မှတ်ပါ။
+Use break and a loop else. ⇒ break နှင့် loop else ကို သုံးပါ။
+Use what you know so far plus `else` on loops. ⇒ ယခုထိ သိထားသည်များနှင့် loop များရှိ `else` ကို သုံးပါ။
+else lines up with for. ⇒ else သည် for နှင့် တန်းသည်။
+Not on the list ⇒ စာရင်းထဲတွင် မရှိပါ
+Search for `Eve` in the guests. Print `Eve is coming` or, with a loop else, `Eve is not on the list`:\n\n```\nEve is not on the list\n``` ⇒ ဧည့်သည်များထဲတွင် `Eve` ကို ရှာပါ။ `Eve is coming` သို့မဟုတ် loop else ဖြင့် `Eve is not on the list` ကို print ပါ -\n\n```\nEve is not on the list\n```
+No `in` test on the list; use a loop. ⇒ List တွင် `in` မစစ်ရ။ Loop ကို သုံးပါ။
+The loop's else for not found. ⇒ မတွေ့လျှင် loop ၏ else။
+No negatives ⇒ အနုတ်ဂဏန်း မပါ
+Check that every number is non-negative. Print `Negative found: N` at the first negative, or `All non-negative` with a loop else:\n\n```\nAll non-negative\n``` ⇒ ဂဏန်းတိုင်း အနုတ် မဟုတ်ကြောင်း စစ်ပါ။ ပထမဆုံး အနုတ်ဂဏန်းတွင် `Negative found: N` ကို print ပါ၊ သို့မဟုတ် loop else ဖြင့် `All non-negative` ကို print ပါ -\n\n```\nAll non-negative\n```
+Use a loop else. ⇒ Loop else ကို သုံးပါ။
+break at a negative. ⇒ အနုတ်ဂဏန်းတွင် break။
+else: all passed. ⇒ else - အားလုံး အောင်သည်။
+Countdown complete ⇒ နောက်ပြန်ရေတွက်မှု ပြီးဆုံးခြင်း
+Count down from 3 with a while loop, then use the loop's else to print `Liftoff!`:\n\n```\n3\n2\n1\nLiftoff!\n``` ⇒ while loop ဖြင့် 3 မှ နောက်ပြန် ရေတွက်ပြီး loop ၏ else ဖြင့် `Liftoff!` ကို print ပါ -\n\n```\n3\n2\n1\nLiftoff!\n```
+while with else. ⇒ else ပါသော while။
+else lines up with while. ⇒ else သည် while နှင့် တန်းသည်။
+Find a multiple ⇒ ဆတိုးကိန်းတစ်ခုကို ရှာခြင်း
+Look for a multiple of 11 between 100 and 110 (inclusive). Print it or `None found`:\n\n```\nFound 110\n``` ⇒ 100 နှင့် 110 ကြားတွင် (နှစ်ခုလုံး အပါအဝင်) 11 ၏ ဆတိုးကိန်းကို ရှာပါ။ ၎င်းကို သို့မဟုတ် `None found` ကို print ပါ -\n\n```\nFound 110\n```
+Use range, break and a loop else. ⇒ range, break နှင့် loop else ကို သုံးပါ။
+Prime test ⇒ Prime စစ်ခြင်း
+Test whether a number is prime using a for loop over possible divisors, break and a loop else:\n\n```\nNumber: 29\n29 is prime\n```\n\nNumbers below 2 are not prime; for others, print `N is not prime (divisible by D)` at the first divisor. ⇒ ဖြစ်နိုင်သော စားကိန်းများအတွက် for loop၊ break နှင့် loop else ဖြင့် ဂဏန်းတစ်ခု prime (သုဒ္ဓကိန်း) ဟုတ်မဟုတ် စစ်ပါ -\n\n```\nNumber: 29\n29 is prime\n```\n\n2 အောက် ဂဏန်းများသည် prime မဟုတ်ပါ။ အခြားဂဏန်းများအတွက် ပထမဆုံး စားကိန်းတွင် `N is not prime (divisible by D)` ကို print ပါ။
+The loop's else means no divisor. ⇒ Loop ၏ else သည် စားကိန်း မရှိဟု ဆိုလိုသည်။
+The password is `swordfish`. Allow 3 tries with a while loop; print `Access granted` on success, or `Locked out` from the loop's else:\n\n```\nPassword: fish\nPassword: swordfish\nAccess granted\n``` ⇒ Password သည် `swordfish` ဖြစ်သည်။ while loop ဖြင့် 3 ကြိမ် ကြိုးစားခွင့် ပေးပါ။ အောင်မြင်လျှင် `Access granted` ကို၊ မဟုတ်လျှင် loop ၏ else မှ `Locked out` ကို print ပါ -\n\n```\nPassword: fish\nPassword: swordfish\nAccess granted\n```
+while with break and else. ⇒ break နှင့် else ပါသော while။
+tries -= 1 after a wrong try. ⇒ မှားသော ကြိုးစားမှု ပြီးတိုင်း tries -= 1။
+The else runs when tries reach 0. ⇒ tries သည် 0 ရောက်လျှင် else run သည်။
+A username is valid if every character is a letter, digit or underscore. Print the first bad character, or `Valid username` from a loop else:\n\n```\nUsername: sam_99!\nBad character: !\n``` ⇒ စာလုံးတိုင်းသည် အက္ခရာ၊ ဂဏန်း သို့မဟုတ် underscore ဖြစ်လျှင် username မှန်ကန်သည်။ ပထမဆုံး မမှန်သော စာလုံးကို print ပါ၊ သို့မဟုတ် loop else မှ `Valid username` ကို print ပါ -\n\n```\nUsername: sam_99!\nBad character: !\n```
+isalnum() or underscore. ⇒ isalnum() သို့မဟုတ် underscore။
+else: valid. ⇒ else - မှန်ကန်သည်။
+Stock lookup ⇒ ပစ္စည်းလက်ကျန် ရှာခြင်း
+Ask for a product and search the lists. Print its stock or `Unknown product` from a loop else:\n\n```\nProduct: pens\npens: 40 in stock\n``` ⇒ ကုန်ပစ္စည်းတစ်ခု တောင်းပြီး list များတွင် ရှာပါ။ ၎င်း၏ လက်ကျန်ကို သို့မဟုတ် loop else မှ `Unknown product` ကို print ပါ -\n\n```\nProduct: pens\npens: 40 in stock\n```
+Use range(len()), break and a loop else. ⇒ range(len()), break နှင့် loop else ကို သုံးပါ။
+Lower the input. ⇒ Input ကို စာလုံးသေး ပြောင်းပါ။
+The loop's else for unknown. ⇒ မသိသောအရာအတွက် loop ၏ else။
+Ascending order ⇒ ငယ်စဉ်ကြီးလိုက်
+Check whether the numbers typed are in ascending order. Print the first place it fails, or `In order`:\n\n```\nNumbers: 2 5 9 7 12\nOut of order at 7\n``` ⇒ ရိုက်ထားသော ဂဏန်းများ ငယ်စဉ်ကြီးလိုက် ဟုတ်မဟုတ် စစ်ပါ။ ပထမဆုံး မှားသည့်နေရာကို သို့မဟုတ် `In order` ကို print ပါ -\n\n```\nNumbers: 2 5 9 7 12\nOut of order at 7\n```
+Compare neighbours; use a loop else. ⇒ ဘေးချင်းကပ် ဂဏန်းများကို နှိုင်းယှဉ်ပါ။ Loop else ကို သုံးပါ။
+Start at index 1. ⇒ Index 1 မှ စပါ။
+Compare with i - 1. ⇒ i - 1 နှင့် နှိုင်းယှဉ်ပါ။
+Primes up to N ⇒ N အထိ prime များ
+Print all primes up to N using nested loops: the inner loop tries divisors and its else adds the number to the result:\n\n```\nUp to: 30\n2 3 5 7 11 13 17 19 23 29\n``` ⇒ Nested loop များဖြင့် N အထိ prime အားလုံးကို print ပါ - အတွင်း loop က စားကိန်းများကို စမ်းပြီး ၎င်း၏ else က ဂဏန်းကို ရလဒ်ထဲ ထည့်သည် -\n\n```\nUp to: 30\n2 3 5 7 11 13 17 19 23 29\n```
+Inner for with break and else. ⇒ break နှင့် else ပါသော အတွင်း for။
+For 2, range(2, 2) is empty: the else runs. ⇒ 2 အတွက် range(2, 2) သည် အလွတ်ဖြစ်သဖြင့် else run သည်။
+Grid search ⇒ Grid ထဲ ရှာဖွေခြင်း
+Find the first cell equal to the target in a grid of rows. Print its row and column (from 1), or `Not in grid`. Use a loop else on the inner loop and break out of both:\n\n```\nTarget: 8\nFound at row 2, column 3\n``` ⇒ အတန်းများပါ grid တစ်ခုထဲတွင် ပစ်မှတ်နှင့် တူသော ပထမဆုံး အကွက်ကို ရှာပါ။ ၎င်း၏ အတန်းနှင့် ကော်လံကို (1 မှ စ၍) သို့မဟုတ် `Not in grid` ကို print ပါ။ အတွင်း loop တွင် loop else ကို သုံးပြီး loop နှစ်ခုလုံးမှ break လုပ်ပါ -\n\n```\nTarget: 8\nFound at row 2, column 3\n```
+Nested loops with loop else. ⇒ Loop else ပါသော nested loop များ။
+Inner else: continue (nothing found in this row). ⇒ အတွင်း else - continue (ဤအတန်းတွင် ဘာမှ မတွေ့ပါ)။
+A break after it leaves the outer loop. ⇒ ၎င်းနောက်က break သည် အပြင် loop မှ ထွက်သည်။
+Guess with a limit ⇒ ကန့်သတ်ချက်ဖြင့် ခန့်မှန်းခြင်း
+The secret is 42. Allow at most 5 guesses with a for loop, saying `Higher` or `Lower`. On success print `Got it in N`; if all guesses are used, the loop's else prints `Out of guesses! It was 42`:\n\n```\nGuess 1: 50\nLower\nGuess 2: 40\nHigher\nGuess 3: 42\nGot it in 3\n``` ⇒ လျှို့ဝှက်ဂဏန်းသည် 42 ဖြစ်သည်။ for loop ဖြင့် အများဆုံး 5 ကြိမ် ခန့်မှန်းခွင့် ပေးပြီး `Higher` သို့မဟုတ် `Lower` ဟု ပြောပါ။ အောင်မြင်လျှင် `Got it in N` ကို print ပါ။ ခန့်မှန်းခွင့် အားလုံးကုန်လျှင် loop ၏ else က `Out of guesses! It was 42` ကို print သည် -\n\n```\nGuess 1: 50\nLower\nGuess 2: 40\nHigher\nGuess 3: 42\nGot it in 3\n```
+for with break and else. ⇒ break နှင့် else ပါသော for။
+range(1, 6) numbers the guesses. ⇒ range(1, 6) က ခန့်မှန်းချက်များကို နံပါတ်တပ်သည်။
+The loop's else for running out. ⇒ အကြိမ်ရေ ကုန်လျှင် loop ၏ else။
+Fix: the else in the wrong place ⇒ ပြင်ပါ - နေရာမှားနေသော else
+This prints `not found` for every number that isn't 7. Fix it so it prints `not found` once, only if 7 is missing:\n\n```\nnot found\n``` ⇒ ဤ code သည် 7 မဟုတ်သော ဂဏန်းတိုင်းအတွက် `not found` ကို print သည်။ 7 မပါမှသာ `not found` ကို တစ်ကြိမ် print စေရန် ပြင်ပါ -\n\n```\nnot found\n```
+Keep the loop else idea. ⇒ Loop else နည်းလမ်းကို ထားပါ။
+That else belongs to the if. ⇒ ထို else သည် if ၏ else ဖြစ်သည်။
+Dedent it to line up with for. ⇒ for နှင့် တန်းစေရန် ရွှေ့ထားခြင်းမှ ပြန်ထုတ်ပါ။
+Fix: success also says failure ⇒ ပြင်ပါ - အောင်မြင်သော်လည်း မအောင်မြင်ဟုပါ ပြောနေသည်
+After a correct PIN this prints both `Welcome` and `Blocked`. Fix it:\n\n```\nPIN: 1234\nWelcome\n``` ⇒ PIN မှန်ပြီးနောက် ဤ code သည် `Welcome` နှင့် `Blocked` နှစ်ခုလုံးကို print သည်။ ပြင်ပါ -\n\n```\nPIN: 1234\nWelcome\n```
+Keep the while loop and its else. ⇒ while loop နှင့် ၎င်း၏ else ကို ထားပါ။
+Ending by the condition runs the else. ⇒ အခြေအနေဖြင့် ဆုံးလျှင် else run သည်။
+Use break instead. ⇒ ၎င်းအစား break ကို သုံးပါ။
+Booking a slot ⇒ အချိန်ပိုင်း ကြိုတင်မှာယူခြင်း
+Find the first free appointment slot from the time asked for onwards. Slots are hours 9-16; booked hours are listed. Print `Booked for H:00` or, from a loop else, `Fully booked from H:00`:\n\n```\nFrom hour: 11\nBooked for 13:00\n``` ⇒ တောင်းဆိုသည့် အချိန်မှစ၍ ပထမဆုံး လွတ်နေသော ချိန်းဆိုချိန်ကို ရှာပါ။ အချိန်ပိုင်းများသည် 9-16 နာရီ ဖြစ်သည်။ မှာပြီးသား နာရီများကို စာရင်းပေးထားသည်။ `Booked for H:00` ကို သို့မဟုတ် loop else မှ `Fully booked from H:00` ကို print ပါ -\n\n```\nFrom hour: 11\nBooked for 13:00\n```
+Perfect numbers ⇒ Perfect number များ
+A perfect number equals the sum of its divisors below itself (6 = 1 + 2 + 3). Search from a start number up to start + 1000 for the first perfect number, or print `None found` from a loop else:\n\n```\nStart: 10\nFirst perfect number: 28\n``` ⇒ Perfect number သည် ၎င်းထက်ငယ်သော ၎င်း၏ စားကိန်းများ ပေါင်းလဒ်နှင့် ညီသည် (6 = 1 + 2 + 3)။ စတင်ဂဏန်းမှ စတင်ဂဏန်း + 1000 အထိ ပထမဆုံး perfect number ကို ရှာပါ၊ သို့မဟုတ် loop else မှ `None found` ကို print ပါ -\n\n```\nStart: 10\nFirst perfect number: 28\n```
+Nested loops; the outer loop has an else. ⇒ Nested loop များ။ အပြင် loop တွင် else ပါသည်။
+Sum the divisors with an inner loop. ⇒ အတွင်း loop ဖြင့် စားကိန်းများကို ပေါင်းပါ။
+Break the outer loop when found. ⇒ တွေ့လျှင် အပြင် loop ကို break လုပ်ပါ။
+
+// == Practical tests and project
+Read lines like `bread 1.20` until `done`. Skip lines that don't have exactly two parts (print `Skipped: LINE`). Then print the number of items, the total and the most expensive item:\n\n```\nItem: bread 1.20\nItem: cheese\nSkipped: cheese\nItem: milk 0.95\nItem: jam 2.40\nItem: done\nItems: 3\nTotal: £4.55\nMost expensive: jam\n```\n\nIf nothing was added, print `Items: 0` and `Empty list`. ⇒ `done` ရိုက်သည်အထိ `bread 1.20` ကဲ့သို့ စာကြောင်းများကို ဖတ်ပါ။ အပိုင်းနှစ်ပိုင်း အတိအကျ မပါသော စာကြောင်းများကို ကျော်ပါ (`Skipped: LINE` ကို print ပါ)။ ထို့နောက် ပစ္စည်းအရေအတွက်၊ စုစုပေါင်းနှင့် ဈေးအကြီးဆုံး ပစ္စည်းကို print ပါ -\n\n```\nItem: bread 1.20\nItem: cheese\nSkipped: cheese\nItem: milk 0.95\nItem: jam 2.40\nItem: done\nItems: 3\nTotal: £4.55\nMost expensive: jam\n```\n\nဘာမှ မထည့်ခဲ့လျှင် `Items: 0` နှင့် `Empty list` ကို print ပါ။
+Use while True, break and continue; no lists of your own, no `max()`. ⇒ while True, break နှင့် continue ကို သုံးပါ။ ကိုယ်ပိုင် list မသုံးရ၊ `max()` မသုံးရ။
+Use only what Modules 1 to 7 taught: everything up to conditionals, plus `while`, `for`, `range()`, `break`, `continue`, `pass`, nested loops and loop `else`. ⇒ Module 1 မှ 7 အထိ သင်ခဲ့သည်များကိုသာ သုံးပါ - conditional များအထိ အားလုံး၊ ထို့အပြင် `while`, `for`, `range()`, `break`, `continue`, `pass`၊ nested loop များနှင့် loop `else`။
+break on done, continue on bad lines. ⇒ done တွင် break၊ စာကြောင်းမမှန်လျှင် continue။
+The first item is always the most expensive so far. ⇒ ပထမပစ္စည်းသည် ယခုထိ ဈေးအကြီးဆုံး အမြဲ ဖြစ်သည်။
+Ask for a height and print a right-aligned staircase of numbers using nested loops:\n\n```\nHeight: 4\n   1\n  12\n 123\n1234\n``` ⇒ အမြင့်ကို တောင်းပြီး nested loop များဖြင့် ညာကပ် ဂဏန်းလှေကားကို print ပါ -\n\n```\nHeight: 4\n   1\n  12\n 123\n1234\n```
+Nested loops; spaces then digits on each row. ⇒ Nested loop များ။ အတန်းတစ်ခုစီတွင် space များ၊ ထို့နောက် ဂဏန်းများ။
+Row r: h - r spaces. ⇒ အတန်း r - space h - r ခု။
+Then the digits 1 to r. ⇒ ထို့နောက် 1 မှ r အထိ ဂဏန်းများ။
+This program should list the primes up to a limit and count them. It has three bugs: the limit itself is never checked, the inner loop uses `continue` where it should stop, and the `else` is attached to the wrong statement. Fix it so it prints:\n\n```\nUp to: 11\n2\n3\n5\n7\n11\nPrimes: 5\n``` ⇒ ဤ program သည် ကန့်သတ်ချက်တစ်ခုအထိ prime (သုဒ္ဓကိန်း) များကို စာရင်းပြုစုပြီး ရေတွက်ရမည်။ Bug သုံးခု ရှိသည် - ကန့်သတ်ဂဏန်းကိုယ်တိုင်ကို ဘယ်တော့မှ မစစ်ပါ၊ အတွင်း loop က ရပ်ရမည့်နေရာတွင် `continue` ကို သုံးထားသည်၊ `else` သည် မှားယွင်းသော statement တွင် တွဲနေသည်။ ဤသို့ print စေရန် ပြင်ပါ -\n\n```\nUp to: 11\n2\n3\n5\n7\n11\nPrimes: 5\n```
+Fix every bug; keep the nested loops and the loop else. ⇒ Bug တိုင်းကို ပြင်ပါ။ Nested loop များနှင့် loop else ကို ထားပါ။
+break, and line the else up with the inner for. ⇒ break၊ ပြီးလျှင် else ကို အတွင်း for နှင့် တန်းညှိပါ။
+Build a two-player guessing game. Player 1 types a secret number (checked until it's valid); player 2 has seven guesses. After each guess the game says whether it was too low or too high and shows the range that is still possible. It brings Module 7 together: while loops, for loops with range(), break, continue and the loop else. ⇒ နှစ်ယောက်ကစား ခန့်မှန်းဂိမ်းတစ်ခု တည်ဆောက်ပါ။ ကစားသူ 1 က လျှို့ဝှက်ဂဏန်းကို ရိုက်သည် (မှန်ကန်သည်အထိ စစ်သည်)။ ကစားသူ 2 တွင် ခန့်မှန်းခွင့် ခုနစ်ကြိမ် ရှိသည်။ ခန့်မှန်းပြီးတိုင်း ဂိမ်းက နည်းလွန်းသည်၊ များလွန်းသည်ကို ပြောပြီး ဖြစ်နိုင်သေးသော အပိုင်းအခြားကို ပြသည်။ ၎င်းက Module 7 ကို ပေါင်းစည်းပေးသည် - while loop များ၊ range() ပါသော for loop များ၊ break၊ continue နှင့် loop else။
+Constants `LOW = 1`, `HIGH = 100`, `MAX_GUESSES = 7` and `WIDTH = 30`. ⇒ Constant များ - `LOW = 1`, `HIGH = 100`, `MAX_GUESSES = 7` နှင့် `WIDTH = 30`။
+Prints the title ` NUMBER GUESSING GAME ` centred in `WIDTH` with `=` fill, between `=` borders, and a closing border at the end. ⇒ ခေါင်းစဉ် ` NUMBER GUESSING GAME ` ကို `WIDTH` အတွင်း `=` ဖြင့် ဖြည့်ကာ အလယ်တွင် ထား၍ `=` ဘောင်များကြားတွင် print ပြီး အဆုံးတွင် ပိတ်ဘောင်တစ်ခု print သည်။
+Asks `Player 1, secret (1-100): ` until the answer is a whole number from LOW to HIGH, printing `Choose a whole number from 1 to 100` after each bad answer (use `while True` and `break`). ⇒ LOW မှ HIGH အထိ ကိန်းပြည့် ရသည်အထိ `Player 1, secret (1-100): ` ကို မေးပြီး အဖြေမမှန်တိုင်း `Choose a whole number from 1 to 100` ကို print သည် (`while True` နှင့် `break` ကို သုံးပါ)။
+Asks `Guess N of 7: ` at most 7 times with a `for` loop over `range()`. ⇒ `range()` ပါသော `for` loop ဖြင့် `Guess N of 7: ` ကို အများဆုံး 7 ကြိမ် မေးသည်။
+A guess that isn't a whole number prints `Not a number, that guess is lost` and uses up the turn (`continue`). ⇒ ကိန်းပြည့် မဟုတ်သော ခန့်မှန်းချက်က `Not a number, that guess is lost` ကို print ပြီး အလှည့်ကို ကုန်စေသည် (`continue`)။
+A wrong guess prints `Too low, try L-H` or `Too high, try L-H`, where L-H is the range still possible (it only ever shrinks). ⇒ ခန့်မှန်းချက် မှားလျှင် `Too low, try L-H` သို့မဟုတ် `Too high, try L-H` ကို print သည်။ L-H သည် ဖြစ်နိုင်သေးသော အပိုင်းအခြား ဖြစ်သည် (အမြဲ ကျဉ်းသွားရုံသာ)။
+A right guess prints `Correct! You needed N guesses.` (`guess` for 1) and ends the loop with `break`. ⇒ ခန့်မှန်းချက် မှန်လျှင် `Correct! You needed N guesses.` (1 အတွက် `guess`) ကို print ပြီး `break` ဖြင့် loop ကို အဆုံးသတ်သည်။
+If all guesses are used, the loop's `else` prints `Out of guesses! The number was S.` ⇒ ခန့်မှန်းခွင့် အားလုံးကုန်လျှင် loop ၏ `else` က `Out of guesses! The number was S.` ကို print သည်။
+Use only what Modules 1 to 7 taught. ⇒ Module 1 မှ 7 အထိ သင်ခဲ့သည်များကိုသာ သုံးပါ။
+while True: ask, break when valid. ⇒ while True - မေး၊ မှန်ကန်လျှင် break။
+else: lined up with the for. ⇒ else - for နှင့် တန်းသည်။
+Validate input with a `while True` loop and `break`. ⇒ `while True` loop နှင့် `break` ဖြင့် input ကို စစ်ရန်။
+Limit the guesses with `for` and `range()`. ⇒ `for` နှင့် `range()` ဖြင့် ခန့်မှန်းခွင့်ကို ကန့်သတ်ရန်။
+Skip a wasted guess with `continue`. ⇒ အလဟဿဖြစ်သော ခန့်မှန်းချက်ကို `continue` ဖြင့် ကျော်ရန်။
+Report running out of guesses with a loop `else`. ⇒ Loop `else` ဖြင့် ခန့်မှန်းခွင့် ကုန်ကြောင်း အသိပေးရန်။
+Secret validation. ⇒ လျှို့ဝှက်ဂဏန်း စစ်ဆေးခြင်း။
+Seven numbered guesses. ⇒ နံပါတ်တပ်ထားသော ခန့်မှန်းခွင့် ခုနစ်ကြိမ်။
+Shrinking hint range. ⇒ ကျဉ်းသွားသော အရိပ်အမြွက် အပိုင်းအခြား။
+Win and lose messages. ⇒ အနိုင်နှင့် အရှုံး message များ။
+Create `guess.py`: a docstring and the constants. ⇒ `guess.py` ကို ဖန်တီးပါ - docstring နှင့် constant များ။
+Write the secret loop: `while True`, ask, `break` when valid, otherwise the message. ⇒ လျှို့ဝှက်ဂဏန်း loop ကို ရေးပါ - `while True`၊ မေး၊ မှန်ကန်လျှင် `break`၊ မဟုတ်လျှင် message။
+Set `low` and `high` to the limits. ⇒ `low` နှင့် `high` ကို ကန့်သတ်ချက်များအဖြစ် သတ်မှတ်ပါ။
+Write `for attempt in range(1, MAX_GUESSES + 1):` and ask for the guess. ⇒ `for attempt in range(1, MAX_GUESSES + 1):` ကို ရေးပြီး ခန့်မှန်းချက်ကို မေးပါ။
+Skip non-numbers with `continue`, then handle correct, too low and too high; update `low` or `high` only when the guess narrows the range. ⇒ ဂဏန်းမဟုတ်သည်များကို `continue` ဖြင့် ကျော်ပါ။ ထို့နောက် မှန်၊ နည်းလွန်း၊ များလွန်းကို ကိုင်တွယ်ပါ။ ခန့်မှန်းချက်က အပိုင်းအခြားကို ကျဉ်းစေမှသာ `low` သို့မဟုတ် `high` ကို ပြောင်းပါ။
+Add the loop's `else` for running out, and the closing border. ⇒ ခန့်မှန်းခွင့် ကုန်သည့်အခါအတွက် loop ၏ `else` နှင့် ပိတ်ဘောင်ကို ထည့်ပါ။
+Test a win on the first guess, a win on the last guess, a loss, bad secrets and non-number guesses. ⇒ ပထမအကြိမ် နိုင်ခြင်း၊ နောက်ဆုံးအကြိမ် နိုင်ခြင်း၊ ရှုံးခြင်း၊ မမှန်သော လျှို့ဝှက်ဂဏန်းများနှင့် ဂဏန်းမဟုတ်သော ခန့်မှန်းချက်များကို စမ်းပါ။
+Run with `abc`, `37`, `50`, `25`, `37` and compare every line with the expected output. ⇒ `abc`, `37`, `50`, `25`, `37` ဖြင့် run ပြီး စာကြောင်းတိုင်းကို မျှော်မှန်း output နှင့် နှိုင်းယှဉ်ပါ။
+Secret 37, guess 37: `Correct! You needed 1 guess.` ⇒ လျှို့ဝှက် 37၊ ခန့်မှန်း 37 - `Correct! You needed 1 guess.`
+Use all seven guesses without finding it: the loop's else prints the secret. ⇒ မတွေ့ဘဲ ခုနစ်ကြိမ်လုံး သုံးပါ - loop ၏ else က လျှို့ဝှက်ဂဏန်းကို print သည်။
+Type `x` as a guess: the turn is used up. ⇒ ခန့်မှန်းချက်အဖြစ် `x` ကို ရိုက်ပါ - အလှည့် ကုန်သွားသည်။
+Guess outside the hint range (for example 90 after `Too high, try 1-49`): the range must not grow. ⇒ အရိပ်အမြွက် အပိုင်းအခြား၏ အပြင်ကို ခန့်မှန်းပါ (ဥပမာ `Too high, try 1-49` ပြီးနောက် 90) - အပိုင်းအခြား မကျယ်လာရပါ။
+Submit: sample tests check the first lines and the line count; hidden tests play other games and check the structure. ⇒ တင်ပါ - နမူနာ စစ်ဆေးမှုများက ပထမစာကြောင်းများနှင့် စာကြောင်းအရေအတွက်ကို စစ်သည်။ ဝှက်ထားသော စစ်ဆေးမှုများက အခြားဂိမ်းများ ကစားပြီး ဖွဲ့စည်းပုံကို စစ်သည်။
+Correct output for the sample game (40%). ⇒ နမူနာဂိမ်းအတွက် output မှန်ခြင်း (40%)။
+Correct output for other games, including bad input (25%). ⇒ Input မမှန်ခြင်း အပါအဝင် အခြားဂိမ်းများအတွက် output မှန်ခြင်း (25%)။
+while True/break, for/range, continue and the loop else used as required (20%). ⇒ while True/break, for/range, continue နှင့် loop else ကို လိုအပ်သည့်အတိုင်း သုံးခြင်း (20%)။
+
+// == Module exam
+1, 2, 4, 8, 16, 32: 32 is the first value over 16. ⇒ 1, 2, 4, 8, 16, 32 - 32 သည် 16 ကျော်သော ပထမဆုံးတန်ဖိုး ဖြစ်သည်။
+16 <= 16 is still True, so it doubles once more. ⇒ 16 <= 16 သည် True ဖြစ်နေဆဲဖြစ်သဖြင့် နောက်တစ်ကြိမ် နှစ်ဆတိုးသည်။
+The loop stops at 32. ⇒ Loop သည် 32 တွင် ရပ်သည်။
+The body never runs. ⇒ Body ဘယ်တော့မှ မ run ပါ။
+5 > 5 is False. ⇒ 5 > 5 သည် False ဖြစ်သည်။
+n goes 1, 3, 5, 7, 9... and is never exactly 8. ⇒ n သည် 1, 3, 5, 7, 9... ဖြစ်သွားပြီး 8 အတိအကျ ဘယ်တော့မှ မဖြစ်ပါ။
+n reaches 9, which isn't < 8. ⇒ n သည် 9 ရောက်ပြီး ၎င်းသည် < 8 မဟုတ်ပါ။
+n reaches -2. ⇒ n သည် -2 ရောက်သည်။
+n reaches 81. ⇒ n သည် 81 ရောက်သည်။
+Every value down to 1 is added. ⇒ 1 အထိ တန်ဖိုးတိုင်းကို ပေါင်းသည်။
+1 is added too. ⇒ 1 ကိုလည်း ပေါင်းသည်။
+The loop body must be indented. ⇒ Loop body ကို ရွှေ့ထားရမည်။
+banana has three a's. ⇒ banana တွင် a သုံးလုံး ရှိသည်။
+Only the a's are counted. ⇒ a များကိုသာ ရေတွက်သည်။
+There are three. ⇒ သုံးလုံး ရှိသည်။
+The first letter of each word. ⇒ စကားလုံးတစ်ခုစီ၏ ပထမအက္ခရာ။
+The loop visits every word. ⇒ Loop သည် စကားလုံးတိုင်းသို့ သွားသည်။
+Only word[0] is added. ⇒ word[0] ကိုသာ ထည့်သည်။
+total is reset every iteration, so only the last value remains. ⇒ total ကို iteration တိုင်း ပြန်စသဖြင့် နောက်ဆုံးတန်ဖိုးသာ ကျန်သည်။
+total = 0 runs each time. ⇒ total = 0 သည် အကြိမ်တိုင်း run သည်။
+6 is added after the last reset. ⇒ နောက်ဆုံး ပြန်စပြီးနောက် 6 ကို ပေါင်းသည်။
+Which task suits a for loop best? ⇒ မည်သည့်အလုပ်သည် for loop နှင့် အသင့်တော်ဆုံးနည်း။
+Adding up every price in a list ⇒ List ထဲက ဈေးတိုင်းကို ပေါင်းခြင်း
+Asking until the user types quit ⇒ အသုံးပြုသူ quit ရိုက်သည်အထိ မေးခြင်း
+Halving a number until it is below 1 ⇒ ဂဏန်းတစ်ခုကို 1 အောက်ရောက်သည်အထိ ထက်ဝက်ခွဲခြင်း
+Retrying until a download succeeds ⇒ Download အောင်မြင်သည်အထိ ထပ်ကြိုးစားခြင်း
+A sequence to go through. ⇒ သွားရမည့် အစဉ်တစ်ခု။
+Unknown number of repeats: while. ⇒ အကြိမ်ရေ မသိပါ - while။
+Repeat until success: while. ⇒ အောင်မြင်သည်အထိ ထပ်လုပ်ခြင်း - while။
+Complete the loop so it prints each word in capitals. ⇒ စကားလုံးတစ်ခုစီကို စာလုံးကြီးဖြင့် print စေရန် loop ကို ဖြည့်ပါ။
+for ... in, and split() for words. ⇒ for ... in နှင့် စကားလုံးများအတွက် split()။
+2, 6, 10; 14 would be past the stop. ⇒ 2, 6, 10။ 14 သည် stop ကို ကျော်သွားမည်။
+10 is below the stop 11. ⇒ 10 သည် stop ဖြစ်သော 11 ထက် ငယ်သည်။
+The range starts at 2. ⇒ Range သည် 2 မှ စသည်။
+10 to 19: ten numbers. ⇒ 10 မှ 19 - ဂဏန်း ဆယ်ခု။
+20 is excluded. ⇒ 20 မပါပါ။
+len counts the numbers, not the stop. ⇒ len က stop ကို မဟုတ်ဘဲ ဂဏန်းအရေအတွက်ကို ရေတွက်သည်။
+Counting down needs step -1. ⇒ နောက်ပြန် ရေတွက်ရန် step -1 လိုသည်။
+n / 3 is a float; range() needs an int. ⇒ n / 3 သည် float ဖြစ်သည်။ range() က int လိုသည်။
+The loop ends at 12, before printing it. ⇒ Loop သည် 12 ကို မ print မီ ဆုံးသည်။
+3 is never reached. ⇒ 3 သို့ ဘယ်တော့မှ မရောက်ပါ။
+3, 9, 27: 27 is the first over 20. ⇒ 3, 9, 27 - 27 သည် 20 ကျော်သော ပထမဆုံး ဖြစ်သည်။
+9 isn't over 20. ⇒ 9 သည် 20 မကျော်ပါ။
+n is always a power of 3. ⇒ n သည် အမြဲ 3 ၏ ထပ်ကိန်း ဖြစ်သည်။
+ch keeps the value it had at the break. ⇒ ch က break ချိန်တွင် ရှိခဲ့သော တန်ဖိုးကို ဆက်ထားသည်။
+The loop stopped at p. ⇒ Loop သည် p တွင် ရပ်ခဲ့သည်။
+ch changes each iteration. ⇒ ch သည် iteration တိုင်း ပြောင်းသည်။
+What does `break` do inside an inner loop? ⇒ အတွင်း loop ထဲတွင် `break` က ဘာလုပ်သနည်း။
+Ends only the inner loop ⇒ အတွင်း loop ကိုသာ အဆုံးသတ်သည်
+Ends both loops ⇒ Loop နှစ်ခုလုံးကို အဆုံးသတ်သည်
+Skips one inner iteration ⇒ အတွင်း iteration တစ်ခုကို ကျော်သည်
+Only the loop it is directly in. ⇒ ၎င်းတိုက်ရိုက်ရှိနေသော loop သာ။
+Only a loop ends. ⇒ Loop တစ်ခုသာ ဆုံးသည်။
+Arrange the lines so the program prints `found 15`. ⇒ Program က `found 15` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Loop, test, print, break. ⇒ Loop၊ စစ်၊ print၊ break။
+Multiples of 3 are skipped. ⇒ 3 ၏ ဆတိုးကိန်းများကို ကျော်သည်။
+Those are the skipped ones. ⇒ ၎င်းတို့သည် ကျော်ခဲ့သည်များ ဖြစ်သည်။
+5 + 4; the negatives are skipped. ⇒ 5 + 4။ အနုတ်ဂဏန်းများကို ကျော်သည်။
+Negatives aren't added. ⇒ အနုတ်ဂဏန်းများကို မပေါင်းပါ။
+-2 and -1 are skipped, not subtracted. ⇒ -2 နှင့် -1 ကို ကျော်သည်၊ နုတ်ခြင်း မဟုတ်ပါ။
+Why does this loop never end? `i = 0` / `while i < 5:` / `if i == 2: continue` / `i += 1` ⇒ ဤ loop သည် ဘာကြောင့် ဘယ်တော့မှ မဆုံးသနည်း။ `i = 0` / `while i < 5:` / `if i == 2: continue` / `i += 1`
+When i is 2, continue skips the update ⇒ i သည် 2 ဖြစ်သောအခါ continue က ပြောင်းလဲမှုကို ကျော်သွားသည်
+continue ends the loop ⇒ continue က loop ကို အဆုံးသတ်သည်
+i starts at 0 ⇒ i သည် 0 မှ စသည်
+while loops can't use continue ⇒ while loop များတွင် continue မသုံးနိုင်ပါ
+The update comes after continue, so i stays 2. ⇒ ပြောင်းလဲမှုသည် continue ၏ နောက်တွင် ရှိသဖြင့် i သည် 2 အတိုင်း ရှိနေသည်။
+Starting at 0 is fine. ⇒ 0 မှ စခြင်း အဆင်ပြေသည်။
+They can, if the update comes first. ⇒ အရင် ပြောင်းလျှင် သုံးနိုင်သည်။
+2 is skipped and the loop ends at 5. ⇒ 2 ကို ကျော်ပြီး loop သည် 5 တွင် ဆုံးသည်။
+break ends the loop at 5. ⇒ break က loop ကို 5 တွင် အဆုံးသတ်သည်။
+2 is skipped. ⇒ 2 ကို ကျော်သည်။
+Complete the loop so it prints only the non-empty words. ⇒ အလွတ်မဟုတ်သော စကားလုံးများကိုသာ print စေရန် loop ကို ဖြည့်ပါ။
+Skip the empty string and carry on. ⇒ String အလွတ်ကို ကျော်ပြီး ဆက်သွားပါ။
+pass does nothing, so every number is printed. ⇒ pass က ဘာမှ မလုပ်သဖြင့် ဂဏန်းတိုင်းကို print သည်။
+Which statement can fill an empty `if` block outside any loop? ⇒ Loop အားလုံး၏ အပြင်တွင် `if` block အလွတ်ကို မည်သည့် statement က ဖြည့်နိုင်သနည်း။
+A comment ⇒ Comment
+pass is a statement that does nothing. ⇒ pass သည် ဘာမှ မလုပ်သော statement ဖြစ်သည်။
+continue needs a loop. ⇒ continue တွင် loop လိုသည်။
+break needs a loop. ⇒ break တွင် loop လိုသည်။
+Comments aren't statements. ⇒ Comment များသည် statement မဟုတ်ပါ။
+pass doesn't skip, so -1 is added. ⇒ pass က မကျော်သဖြင့် -1 ကို ပေါင်းသည်။
+-1 lowers the total. ⇒ -1 က စုစုပေါင်းကို လျှော့သည်။
+Skips the rest of this iteration ⇒ ဤ iteration ၏ ကျန်အပိုင်းကို ကျော်သည်
+Leaves the loop ⇒ Loop မှ ထွက်သည်
+A comment, not a statement ⇒ Comment ဖြစ်သည်၊ statement မဟုတ်ပါ
+The inner loop runs completely for each outer value. ⇒ အတွင်း loop သည် အပြင်တန်ဖိုးတစ်ခုစီအတွက် အပြည့်အစုံ run သည်။
+Every combination is printed. ⇒ ပေါင်းစပ်မှုတိုင်းကို print သည်။
+The inner range depends on i. ⇒ အတွင်း range သည် i ပေါ် မူတည်သည်။
+That counts the outer loop only. ⇒ ၎င်းသည် အပြင် loop ကိုသာ ရေတွက်သည်။
+Each inner loop breaks at j = 2; the outer loop carries on. ⇒ အတွင်း loop တစ်ခုစီသည် j = 2 တွင် break ဖြစ်သည်။ အပြင် loop ဆက်သွားသည်။
+break only ends the inner loop. ⇒ break က အတွင်း loop ကိုသာ အဆုံးသတ်သည်။
+The print is in the outer loop. ⇒ print သည် အပြင် loop ထဲတွင် ရှိသည်။
+Where should a per-row total be set to 0? ⇒ အတန်းတစ်ခုချင်း၏ total ကို ဘယ်နေရာတွင် 0 ဟု သတ်မှတ်သင့်သနည်း။
+Inside the outer loop, before the inner loop ⇒ အပြင် loop ထဲ၊ အတွင်း loop မတိုင်မီ
+Before both loops ⇒ Loop နှစ်ခုလုံး မတိုင်မီ
+Inside the inner loop ⇒ အတွင်း loop ထဲတွင်
+After both loops ⇒ Loop နှစ်ခုလုံး ပြီးနောက်
+It must restart for every row. ⇒ အတန်းတိုင်းအတွက် ပြန်စရမည်။
+Then it would keep growing across rows. ⇒ ထိုသို့ဆိုလျှင် အတန်းများတစ်လျှောက် ဆက်တိုးနေမည်။
+Then it would reset for every item. ⇒ ထိုသို့ဆိုလျှင် အရာတိုင်းအတွက် ပြန်စနေမည်။
+Too late. ⇒ နောက်ကျလွန်းသည်။
+Arrange the lines so the program prints a 2 × 3 box of `#`. ⇒ Program က `#` ဖြင့် 2 × 3 လေးထောင့်ကွက်ကို print စေရန် စာကြောင်းများကို စီပါ။
+Outer, inner, the item, then the newline after the inner loop. ⇒ အပြင်၊ အတွင်း၊ အရာ၊ ထို့နောက် အတွင်း loop နောက်တွင် စာကြောင်းအသစ်။
+No break happened, so the loop's else runs. ⇒ break မဖြစ်သဖြင့် loop ၏ else run သည်။
+There is no odd number. ⇒ မဂဏန်း မရှိပါ။
+The else runs. ⇒ else run သည်။
+3 is odd. ⇒ 3 သည် မဂဏန်း ဖြစ်သည်။
+The condition became False without a break. ⇒ အခြေအနေသည် break မပါဘဲ False ဖြစ်သွားသည်။
+The else runs when the condition fails. ⇒ အခြေအနေ မှားသွားလျှင် else run သည်။
+The else runs once. ⇒ else သည် တစ်ကြိမ် run သည်။
+In `for x in []: ... else: print("done")`, what happens? ⇒ `for x in []: ... else: print("done")` တွင် ဘာဖြစ်သနည်း။
+done is printed ⇒ done ကို print သည်
+done is printed for every item ⇒ အရာတိုင်းအတွက် done ကို print သည်
+There was no break. ⇒ break မရှိခဲ့ပါ။
+Empty loops are fine. ⇒ Loop အလွတ်များ အဆင်ပြေသည်။
+There are no items. ⇒ အရာများ မရှိပါ။
+The else must line up with the for. ⇒ else သည် for နှင့် တန်းရမည်။
+
+// Hints with code
+case _: print, then break ⇒ case _: print၊ ထို့နောက် break
+n = 5\nwhile n <= 20:\n    print(n)\n    n += 5 ⇒ n = 5\nwhile n <= 20:\n    print(n)\n    n += 5
+for letter in "code":\n    print(letter) ⇒ for letter in "code":\n    print(letter)
+for n in range(3, 16, 3):\n    print(n) ⇒ for n in range(3, 16, 3):\n    print(n)
+for n in [5, 12, 3, 20]:\n    if n > 10:\n        print(n)\n        break ⇒ for n in [5, 12, 3, 20]:\n    if n > 10:\n        print(n)\n        break
+for n in range(1, 11):\n    if n % 3 == 0:\n        continue\n    print(n) ⇒ for n in range(1, 11):\n    if n % 3 == 0:\n        continue\n    print(n)
+for i in range(3):\n    pass\nprint("loop done") ⇒ for i in range(3):\n    pass\nprint("loop done")
+for row in range(1, 4):\n    for n in range(1, row + 1):\n        print(n, end="")\n    print() ⇒ for row in range(1, 4):\n    for n in range(1, row + 1):\n        print(n, end="")\n    print()
+for colour in ["red", "green"]:\n    if colour == "blue":\n        print("found")\n        break\nelse:\n    print("missing") ⇒ for colour in ["red", "green"]:\n    if colour == "blue":\n        print("found")\n        break\nelse:\n    print("missing")
+
+// Code and terms: the same in both languages
+for ch in "hi": ⇒ for ch in "hi":
+while balance < target: ⇒ while balance < target:
+rev = rev * 10 + digit ⇒ rev = rev * 10 + digit
+for letter in word: ⇒ for letter in word:
+for item in items: ⇒ for item in items:
+if ch in "aeiou": ⇒ if ch in "aeiou":
+for name in names: ⇒ for name in names:
+result = ch + result ⇒ result = ch + result
+payment = loan / months ⇒ payment = loan / months
+if ch in seen: break ⇒ if ch in seen: break
+elif choice == "2": pass ⇒ elif choice == "2": pass
+for question in QUESTIONS: ⇒ for question in QUESTIONS:
+elif command == "help": pass ⇒ elif command == "help": pass
+if ch in "aeiouy": ⇒ if ch in "aeiouy":
+hour not in BOOKED ⇒ hour not in BOOKED
+for attempt in range(1, MAX_GUESSES + 1): ⇒ for attempt in range(1, MAX_GUESSES + 1):

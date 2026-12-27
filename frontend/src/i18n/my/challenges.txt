@@ -1,0 +1,124 @@
+// The 18 classic challenges: instructions and test names. Titles are in titles.txt.
+
+// == trimmed-mean
+Write `trimmed_mean(nums)` that removes one smallest and one largest value, then returns the average of the rest. ⇒ အငယ်ဆုံးတစ်ခုနှင့် အကြီးဆုံးတစ်ခုကို ဖယ်ပြီး ကျန်သည်များ၏ ပျမ်းမျှကို return လုပ်သော `trimmed_mean(nums)` ကို ရေးပါ။
+If there are fewer than 3 numbers, return `None`. ⇒ ဂဏန်း 3 ခုထက် နည်းလျှင် `None` ကို return လုပ်ပါ။
+too short ⇒ တိုလွန်းသောအခါ
+duplicates ⇒ ထပ်နေသော တန်ဖိုးများ
+negatives ⇒ အနုတ်ဂဏန်းများ
+
+// == word-counts
+Write `word_counts(text)` that returns a dictionary mapping each word to how many times it appears. ⇒ စကားလုံးတစ်လုံးစီကို ၎င်း ပေါ်သည့်အကြိမ်အရေအတွက်နှင့် တွဲထားသော dictionary ကို return လုပ်သည့် `word_counts(text)` ကို ရေးပါ။
+Ignore case, and strip the punctuation marks `. , ! ?` from the ends of words. ⇒ စာလုံးကြီးသေးကို လျစ်လျူရှုပြီး စကားလုံးများ၏ အစွန်းများမှ ပုဒ်ဖြတ်ပုဒ်ရပ် `. , ! ?` ကို ဖယ်ပါ။
+simple ⇒ ရိုးရှင်းသော စာသား
+case and punctuation ⇒ စာလုံးကြီးသေးနှင့် ပုဒ်ဖြတ်ပုဒ်ရပ်
+question ⇒ မေးခွန်း
+
+// == min-max-scale
+Write `min_max_scale(X)` for a 2D NumPy array: scale each column so its smallest value becomes 0 and its largest becomes 1. ⇒ 2D NumPy array အတွက် `min_max_scale(X)` ကို ရေးပါ: column တစ်ခုစီကို အငယ်ဆုံးတန်ဖိုး 0၊ အကြီးဆုံးတန်ဖိုး 1 ဖြစ်အောင် ချိန်ညှိပါ။
+A column where every value is the same should become all zeros. Return a new float array. ⇒ တန်ဖိုးအားလုံး တူသော column သည် သုညများသာ ဖြစ်ရမည်။ Float array အသစ်ကို return လုပ်ပါ။
+two columns ⇒ column နှစ်ခု
+constant column ⇒ တန်ဖိုးတူ column
+returns floats ⇒ float များကို return လုပ်သည်
+
+// == dot-product
+Write `dot(a, b)` for two lists of numbers, without NumPy: multiply matching elements and add them up. ⇒ NumPy မသုံးဘဲ ဂဏန်း list နှစ်ခုအတွက် `dot(a, b)` ကို ရေးပါ: နေရာတူ element များကို မြှောက်ပြီး ပေါင်းပါ။
+If the lists have different lengths, raise a `ValueError`. ⇒ List များ အရှည်မတူလျှင် `ValueError` ကို raise လုပ်ပါ။
+different lengths ⇒ အရှည်မတူသောအခါ
+floats ⇒ float များ
+
+// == matmul
+Write `matmul(A, B)` for matrices given as lists of rows, without NumPy. Return a list of rows. ⇒ NumPy မသုံးဘဲ row များ၏ list အဖြစ် ပေးထားသော matrix များအတွက် `matmul(A, B)` ကို ရေးပါ။ Row များ၏ list ကို return လုပ်ပါ။
+If the inner sizes do not match, raise a `ValueError`. ⇒ အတွင်းဘက် အရွယ်အစားများ မကိုက်ညီလျှင် `ValueError` ကို raise လုပ်ပါ။
+2x2 by 2x2 ⇒ 2x2 နှင့် 2x2
+row by column ⇒ row နှင့် column
+wrong sizes ⇒ အရွယ်အစား မှားသောအခါ
+2x3 by 3x2 ⇒ 2x3 နှင့် 3x2
+
+// == derivative
+Numerical derivative ⇒ ဂဏန်းနည်းဖြင့် derivative ရှာခြင်း
+Write `derivative(f, x, h=1e-5)` that estimates the slope of function `f` at `x` using the central difference `(f(x + h) - f(x - h)) / (2h)`. ⇒ ဗဟိုခြားနားချက် `(f(x + h) - f(x - h)) / (2h)` ကို သုံးပြီး `x` နေရာတွင် function `f` ၏ slope ကို ခန့်မှန်းသော `derivative(f, x, h=1e-5)` ကို ရေးပါ။
+x squared at 3 ⇒ x နှစ်ထပ်၊ 3 နေရာတွင်
+constant ⇒ ကိန်းသေ
+cube at -2 ⇒ x သုံးထပ်၊ -2 နေရာတွင်
+chain rule ⇒ chain rule
+
+// == one-hot
+One-hot encoding ⇒ One-hot encoding
+Write `one_hot(labels)` that returns a pair: the sorted list of distinct labels, and a list of rows with a 1 in the column of each label and 0 elsewhere. ⇒ အတွဲတစ်ခုကို return လုပ်သော `one_hot(labels)` ကို ရေးပါ: မတူညီသော label များ၏ စီထားသော list နှင့် label တစ်ခုစီ၏ column တွင် 1၊ ကျန်နေရာများတွင် 0 ပါသော row များ၏ list။
+colours ⇒ အရောင်များ
+one class ⇒ class တစ်ခုတည်း
+numbers ⇒ ဂဏန်းများ
+
+// == precision-recall
+Write `scores(actual, predicted)` for two lists of 0s and 1s. Return the tuple `(accuracy, precision, recall)`. ⇒ 0 နှင့် 1 များပါသော list နှစ်ခုအတွက် `scores(actual, predicted)` ကို ရေးပါ။ Tuple `(accuracy, precision, recall)` ကို return လုပ်ပါ။
+If nothing was predicted positive, precision is 0. If there are no real positives, recall is 0. ⇒ ဘာကိုမှ positive ဟု မခန့်မှန်းခဲ့လျှင် precision သည် 0 ဖြစ်သည်။ တကယ့် positive မရှိလျှင် recall သည် 0 ဖြစ်သည်။
+never predicts 1 ⇒ 1 ဟု ဘယ်တော့မှ မခန့်မှန်းသောအခါ
+no positives ⇒ positive မရှိသောအခါ
+
+// == knn
+Write `knn_predict(train_X, train_y, x, k)`: find the `k` training points closest to `x` (straight-line distance) and return the most common label among them. ⇒ `knn_predict(train_X, train_y, x, k)` ကို ရေးပါ: `x` နှင့် အနီးဆုံး training အမှတ် `k` ခုကို (မျဉ်းဖြောင့် အကွာအဝေးဖြင့်) ရှာပြီး ၎င်းတို့တွင် အများဆုံးတွေ့ရသော label ကို return လုပ်ပါ။
+If labels tie, return the smallest label. Points are lists of numbers. ⇒ Label များ တူနေလျှင် အငယ်ဆုံး label ကို return လုပ်ပါ။ အမှတ်များသည် ဂဏန်းများ၏ list ဖြစ်သည်။
+near the a's ⇒ a များအနီး
+near the b's ⇒ b များအနီး
+tie goes to smallest ⇒ တူလျှင် အငယ်ဆုံးကို ယူသည်
+k covers all ⇒ k က အားလုံးကို လွှမ်းခြုံသည်
+
+// == dense-relu
+Write `dense_relu(x, W, b)` with NumPy: compute `x @ W + b`, then set every negative value to 0. ⇒ NumPy ဖြင့် `dense_relu(x, W, b)` ကို ရေးပါ: `x @ W + b` ကို တွက်ပြီး အနုတ်တန်ဖိုးအားလုံးကို 0 ထားပါ။
+one input ⇒ input တစ်ခု
+bias ⇒ bias
+batch of 2 ⇒ 2 ခုပါ batch
+
+// == softmax
+Stable softmax ⇒ တည်ငြိမ်သော softmax
+Write `softmax(z)` for a 1D NumPy array: return probabilities that are all positive and add up to 1. ⇒ 1D NumPy array အတွက် `softmax(z)` ကို ရေးပါ: အားလုံး အပေါင်းဖြစ်ပြီး ပေါင်းလဒ် 1 ရသော ဖြစ်နိုင်ခြေများကို return လုပ်ပါ။
+It must not overflow for large inputs such as `[1000, 1001]`. Hint: subtract the maximum first. ⇒ `[1000, 1001]` ကဲ့သို့ input ကြီးများတွင် overflow မဖြစ်ရ။ အရိပ်အမြွက်: အကြီးဆုံးတန်ဖိုးကို အရင်နုတ်ပါ။
+sums to 1 ⇒ ပေါင်းလျှင် 1 ရသည်
+large values ⇒ တန်ဖိုးကြီးများ
+known values ⇒ သိပြီးသား တန်ဖိုးများ
+
+// == cross-entropy
+Cross-entropy loss ⇒ Cross-entropy loss
+Write `cross_entropy(probs, labels)`. `probs` is a 2D NumPy array with one row of class probabilities per example; `labels` holds the right class index for each row. ⇒ `cross_entropy(probs, labels)` ကို ရေးပါ။ `probs` သည် ဥပမာတစ်ခုလျှင် class ဖြစ်နိုင်ခြေများ row တစ်ခုစီပါသော 2D NumPy array ဖြစ်သည်; `labels` တွင် row တစ်ခုစီအတွက် မှန်ကန်သော class index ပါသည်။
+Return the mean of `-log(probability of the right class)` as a float. ⇒ `-log(probability of the right class)` ၏ ပျမ်းမျှကို float အဖြစ် return လုပ်ပါ။
+certain and right ⇒ သေချာပြီး မှန်သောအခါ
+batch ⇒ batch
+
+// == cosine
+Write `cosine(a, b)` for two lists of numbers: the dot product divided by the product of their lengths. ⇒ ဂဏန်း list နှစ်ခုအတွက် `cosine(a, b)` ကို ရေးပါ: dot product ကို ၎င်းတို့၏ အရှည်များ မြှောက်လဒ်ဖြင့် စားထားခြင်း ဖြစ်သည်။
+If either vector is all zeros, return `0.0`. ⇒ Vector တစ်ခုခုသည် သုညချည်းဖြစ်လျှင် `0.0` ကို return လုပ်ပါ။
+zero vector ⇒ သုည vector
+
+// == bpe-pair
+One step of byte-pair encoding: write `most_common_pair(tokens)` that returns the adjacent pair `(a, b)` that appears most often in the list. ⇒ Byte-pair encoding ၏ အဆင့်တစ်ဆင့်: list ထဲတွင် အများဆုံးပေါ်သော ကပ်လျက်အတွဲ `(a, b)` ကို return လုပ်သည့် `most_common_pair(tokens)` ကို ရေးပါ။
+If pairs tie, return the one that appears first. If there are fewer than 2 tokens, return `None`. ⇒ အတွဲများ တူနေလျှင် အရင်ပေါ်သည့်အတွဲကို return လုပ်ပါ။ Token 2 ခုထက် နည်းလျှင် `None` ကို return လုပ်ပါ။
+l-o wins ⇒ l-o အနိုင်ရသည်
+tie: first seen ⇒ တူလျှင် အရင်တွေ့သည်
+overlapping ⇒ ထပ်နေသော အတွဲများ
+
+// == attention
+Write `attention(Q, K, V)` with NumPy. `Q`, `K` and `V` are 2D arrays with one row per token. ⇒ NumPy ဖြင့် `attention(Q, K, V)` ကို ရေးပါ။ `Q`, `K` နှင့် `V` သည် token တစ်ခုလျှင် row တစ်ခုစီပါသော 2D array များ ဖြစ်သည်။
+Compute `Q @ K.T / sqrt(d)` where `d` is the number of columns of `K`, apply softmax to each row, then multiply by `V`. ⇒ `Q @ K.T / sqrt(d)` ကို တွက်ပါ၊ `d` သည် `K` ၏ column အရေအတွက် ဖြစ်သည်။ ထို့နောက် row တစ်ခုစီတွင် softmax သုံးပြီး `V` ဖြင့် မြှောက်ပါ။
+identical keys share evenly ⇒ တူညီသော key များက ညီတူညီမျှ ခွဲယူသည်
+output shape ⇒ output ပုံစံ (shape)
+large scores stay stable ⇒ score ကြီးများတွင် တည်ငြိမ်သည်
+
+// == build-prompt
+Write `build_prompt(passages, question)` that returns exactly this text, with one line per passage starting with `- `: ⇒ `- ` ဖြင့်စသော စာကြောင်းကို စာပိုဒ်တစ်ခုလျှင် တစ်ကြောင်းစီ ထည့်ပြီး အောက်ပါစာသားအတိအကျကို return လုပ်သော `build_prompt(passages, question)` ကို ရေးပါ:
+`Answer only from these passages:` on the first line, then the passage lines, then an empty line, then `Question: ` followed by the question. ⇒ ပထမစာကြောင်းတွင် `Answer only from these passages:`၊ ထို့နောက် စာပိုဒ်စာကြောင်းများ၊ ထို့နောက် စာကြောင်းအလွတ်တစ်ကြောင်း၊ ပြီးလျှင် `Question: ` နှင့် ၎င်းနောက်တွင် မေးခွန်း။
+two passages ⇒ စာပိုဒ် နှစ်ခု
+one passage ⇒ စာပိုဒ် တစ်ခု
+
+// == top-k
+Write `top_k(question, docs, k)` that returns the `k` documents sharing the most words with the question. ⇒ မေးခွန်းနှင့် တူညီသောစကားလုံး အများဆုံးပါသည့် စာရွက်စာတမ်း `k` ခုကို return လုပ်သော `top_k(question, docs, k)` ကို ရေးပါ။
+Compare lower-case words with the punctuation `. , ? !` stripped from their ends. When scores tie, keep the documents' original order. ⇒ အစွန်းများမှ ပုဒ်ဖြတ်ပုဒ်ရပ် `. , ? !` ကို ဖယ်ထားသော စာလုံးသေး စကားလုံးများကို နှိုင်းယှဉ်ပါ။ ရမှတ်တူလျှင် စာရွက်စာတမ်းများ၏ မူလအစဉ်ကို ထားပါ။
+express shipping ⇒ အမြန်ပို့ဆောင်ခြင်း
+k = 2 ⇒ k = 2
+ties keep order ⇒ တူလျှင် အစဉ်ကို ထားသည်
+case insensitive ⇒ စာလုံးကြီးသေး မခွဲပါ
+
+// == pass-rate
+Write `pass_rate(answers, must_include)`. Both are lists of the same length: `must_include[i]` is a list of keywords that answer `i` must all contain (ignoring case). ⇒ `pass_rate(answers, must_include)` ကို ရေးပါ။ နှစ်ခုလုံးသည် အရှည်တူ list များ ဖြစ်သည်: `must_include[i]` သည် အဖြေ `i` တွင် အားလုံးပါရမည့် အဓိကစကားလုံးများ၏ list ဖြစ်သည် (စာလုံးကြီးသေး မခွဲပါ)။
+Return the fraction of answers that pass, as a float. An empty list scores 0.0. ⇒ အောင်သော အဖြေများ၏ အချိုးကို float အဖြစ် return လုပ်ပါ။ List အလွတ်၏ ရမှတ်သည် 0.0 ဖြစ်သည်။
+needs every keyword ⇒ အဓိကစကားလုံးတိုင်း လိုအပ်သည်

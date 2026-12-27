@@ -1,0 +1,444 @@
+{
+ "u18-l1": {
+  "objective": "Slide a small filter over an image and see what it finds.",
+  "explain": [
+   "To a computer, a grey image is a table of numbers: 0 is black, 255 is white. A colour image has three such tables, for red, green and blue.",
+   "A **convolution** slides a small table, the **kernel**, over the image. At each place it multiplies the numbers that lie on top of each other and adds them up. The results form a new image, the **feature map**. The kernel `[-1, 1]` gives 0 on flat areas and a large number at an edge.",
+   "A 3 × 3 kernel on a 5 × 5 image fits in 3 × 3 places, so the result is smaller: size - kernel + 1. **Padding** adds a border to keep the size, and a **stride** of 2 moves two pixels at a time."
+  ],
+  "example": "import numpy as np\n\nrow = np.array([0, 0, 0, 9, 9, 9])   # dark, then bright\nkernel = np.array([-1, 1])\nprint([int(row[i:i + 2] @ kernel) for i in range(5)])",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "row = [2, 2, 7, 7]\nprint([row[i + 1] - row[i] for i in range(3)])",
+    "options": [
+     "[0, 5, 0]",
+     "[2, 7, 7]",
+     "[0, 0, 5]"
+    ],
+    "answer": 0,
+    "explain": "The only change is between the second and third number. That's the edge."
+   },
+   {
+    "type": "choice",
+    "prompt": "An image is 28 × 28 and the kernel is 5 × 5, without padding. How large is the feature map?",
+    "options": [
+     "24 × 24",
+     "28 × 28",
+     "23 × 23",
+     "5 × 5"
+    ],
+    "answer": 0,
+    "explain": "28 - 5 + 1 = 24."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import numpy as np\nimage = np.array([[1, 2], [3, 4]])\nkernel = np.array([[1, 0], [0, 1]])\nprint((image * kernel).sum())",
+    "options": [
+     "5",
+     "10",
+     "[[1 0]\n [0 4]]"
+    ],
+    "answer": 0,
+    "explain": "Only the diagonal counts: 1 + 4."
+   },
+   {
+    "type": "choice",
+    "prompt": "Why use one small kernel over the whole image, instead of a weight for every pixel?",
+    "options": [
+     "It finds the same pattern anywhere, with few weights",
+     "It makes images brighter",
+     "It removes the colours",
+     "It needs more data"
+    ],
+    "answer": 0,
+    "explain": "An edge is an edge, whether it's at the top or at the bottom."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Kernel",
+      "Small table that slides over the image"
+     ],
+     [
+      "Feature map",
+      "Where a pattern was found"
+     ],
+     [
+      "Padding",
+      "A border that keeps the size"
+     ],
+     [
+      "Stride",
+      "How far the kernel moves"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap: the number of places a kernel fits.",
+    "code": "size, kernel = 10, 3\nprint(size - kernel ___ 1)",
+    "bank": [
+     "+",
+     "-",
+     "*"
+    ],
+    "answers": [
+     "+"
+    ],
+    "explain": "It starts at 0 and the last start is size - kernel, so there's one more.",
+    "expect": "8"
+   },
+   {
+    "type": "write",
+    "prompt": "Write `slide(row, kernel)`: the convolution of two lists. At each place where the kernel fits, multiply matching numbers and add them up.",
+    "starter": "def slide(row, kernel):\n    pass\n",
+    "tests": "check(\"edge\", lambda: slide([0, 0, 9, 9], [-1, 1]), [0, 9, 0])\ncheck(\"three wide\", lambda: slide([1, 2, 3, 4], [1, 1, 1]), [6, 9])\ncheck(\"same length\", lambda: slide([2, 3], [4, 5]), [23], hidden=True)\n",
+    "solution": "def slide(row, kernel):\n    k = len(kernel)\n    return [sum(a * b for a, b in zip(row[i:i + k], kernel)) for i in range(len(row) - k + 1)]\n",
+    "hint": "The starts are `range(len(row) - len(kernel) + 1)`. At each one, `zip` the slice of the row with the kernel.",
+    "explain": ""
+   }
+  ]
+ },
+ "u18-l2": {
+  "objective": "Follow an image through the layers of a convolutional network.",
+  "explain": [
+   "A **CNN** (convolutional neural network) stacks convolutions. Nobody designs the kernels: they start random and training finds them. The first layers find edges, the next ones corners and textures, and the last ones wheels or faces.",
+   "Between them, **max pooling** keeps only the largest number of each 2 × 2 block. The image shrinks to half its width and height, the work becomes less, and a small shift of the object matters less.",
+   "At the end the numbers are laid out in one line (**flatten**), and an ordinary layer with softmax gives a probability for each class. With few images, start from a network that has already learned from millions and train only the end. This is **transfer learning**."
+  ],
+  "example": "import numpy as np\n\nmap_ = np.array([[1, 3, 0, 2],\n                 [5, 2, 1, 1],\n                 [0, 0, 8, 4],\n                 [1, 2, 3, 7]])\npooled = map_.reshape(2, 2, 2, 2).max(axis=(1, 3))\nprint(pooled)\nprint(pooled.flatten().tolist())",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "block = [[1, 6], [3, 2]]\nprint(max(max(row) for row in block))",
+    "options": [
+     "6",
+     "12",
+     "[3, 6]"
+    ],
+    "answer": 0,
+    "explain": "Max pooling keeps the single largest number of the block."
+   },
+   {
+    "type": "choice",
+    "prompt": "A 32 × 32 feature map goes through 2 × 2 max pooling. What size comes out?",
+    "options": [
+     "16 × 16",
+     "30 × 30",
+     "64 × 64",
+     "32 × 32"
+    ],
+    "answer": 0,
+    "explain": "Each 2 × 2 block becomes one number."
+   },
+   {
+    "type": "arrange",
+    "prompt": "Put the parts of a simple CNN in order.",
+    "lines": [
+     "Convolution: find patterns",
+     "ReLU: keep the positive numbers",
+     "Max pooling: shrink the map",
+     "Flatten: one long line of numbers",
+     "Softmax: a probability per class"
+    ],
+    "explain": "Find, filter, shrink, then decide."
+   },
+   {
+    "type": "choice",
+    "prompt": "You have only 200 photos of plants. What works best?",
+    "options": [
+     "Start from a trained network and train the last layer",
+     "Train a very deep network from zero",
+     "Use a single pixel",
+     "Leave out the test data"
+    ],
+    "answer": 0,
+    "explain": "Edges and textures look the same everywhere, so what was learned from millions of photos still helps."
+   },
+   {
+    "type": "output",
+    "prompt": "Eight feature maps of 12 × 12 are flattened. How many numbers is that?",
+    "code": "filters, size = 8, 12\nprint(filters * size * size)",
+    "options": [
+     "1152",
+     "96",
+     "20"
+    ],
+    "answer": 0,
+    "explain": "8 maps with 144 numbers each."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Max pooling",
+      "Keeps the largest of each block"
+     ],
+     [
+      "Flatten",
+      "Turns maps into one line"
+     ],
+     [
+      "Transfer learning",
+      "Starts from a trained network"
+     ],
+     [
+      "First layers",
+      "Find edges"
+     ],
+     [
+      "Last layers",
+      "Find whole objects"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "Write `max_pool(grid)`: take a list of rows with an even number of rows and columns, and return the largest number of each 2 × 2 block, as a smaller list of rows.",
+    "starter": "def max_pool(grid):\n    pass\n",
+    "tests": "check(\"4 x 4\", lambda: max_pool([[1, 3, 0, 2], [5, 2, 1, 1], [0, 0, 8, 4], [1, 2, 3, 7]]), [[5, 2], [2, 8]])\ncheck(\"2 x 2\", lambda: max_pool([[1, 2], [3, 4]]), [[4]])\ncheck(\"negative numbers\", lambda: max_pool([[-1, -2, -5, -9], [-3, -4, -7, -6]]), [[-1, -5]], hidden=True)\n",
+    "solution": "def max_pool(grid):\n    return [[max(grid[r][c], grid[r][c + 1], grid[r + 1][c], grid[r + 1][c + 1])\n             for c in range(0, len(grid[0]), 2)] for r in range(0, len(grid), 2)]\n",
+    "hint": "Go through rows and columns in steps of 2, and take the `max` of the four numbers that start there.",
+    "explain": ""
+   }
+  ]
+ },
+ "u18-l3": {
+  "objective": "See how a network can read a sequence one item at a time and remember.",
+  "explain": [
+   "In a sentence, order matters: \"dog bites man\" is not \"man bites dog\". A **recurrent network** (RNN) reads one item at a time and keeps a **hidden state**, a short memory of everything so far. At each step: `h = tanh(w * x + u * h)`.",
+   "The same weights are used at every step, so it can read a sequence of any length. Uses include speech, sensor data, and text before transformers came along.",
+   "Its weakness is a short memory. During training the signal is multiplied by u at every step backwards. When u is below 1 it fades to nothing (the **vanishing gradient**). **LSTM** and **GRU** networks add gates that decide what to keep and what to forget, which helps a lot."
+  ],
+  "example": "import math\n\nh = 0.0\nfor x in [1, 0, 0, 0]:\n    h = math.tanh(1.0 * x + 0.5 * h)\n    print(round(h, 3))   # the 1 is slowly forgotten",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "h = 0\nfor x in [1, 2, 3]:\n    h = x + 0.5 * h\nprint(h)",
+    "options": [
+     "4.25",
+     "6",
+     "3"
+    ],
+    "answer": 0,
+    "explain": "1, then 2 + 0.5 = 2.5, then 3 + 1.25 = 4.25. Older items count less."
+   },
+   {
+    "type": "choice",
+    "prompt": "What does the hidden state hold?",
+    "options": [
+     "A summary of the items read so far",
+     "The whole sequence, word for word",
+     "The right answers",
+     "The learning rate"
+    ],
+    "answer": 0,
+    "explain": "It has a fixed size, so it can't keep everything."
+   },
+   {
+    "type": "output",
+    "prompt": "A signal is halved at each of 10 steps. What is left?",
+    "code": "print(round(0.5 ** 10, 4))",
+    "options": [
+     "0.001",
+     "5.0",
+     "0.5"
+    ],
+    "answer": 0,
+    "explain": "Less than a thousandth is left. This is the vanishing gradient."
+   },
+   {
+    "type": "choice",
+    "prompt": "Why do LSTM networks have gates?",
+    "options": [
+     "To decide what to remember and what to forget",
+     "To run on phones",
+     "To read images",
+     "To remove the need for training"
+    ],
+    "answer": 0,
+    "explain": "A gate that stays open carries information over many steps."
+   },
+   {
+    "type": "choice",
+    "prompt": "Which of these is a sequence problem?",
+    "options": [
+     "Predicting the next word of a sentence",
+     "Finding the largest of ten numbers",
+     "Sorting names",
+     "Counting the pixels of an image"
+    ],
+    "answer": 0,
+    "explain": "The next word depends on the words before it, and on their order."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Hidden state",
+      "The memory of an RNN"
+     ],
+     [
+      "Vanishing gradient",
+      "The signal fades over many steps"
+     ],
+     [
+      "LSTM",
+      "An RNN with gates"
+     ],
+     [
+      "Sequence",
+      "Data where the order matters"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "Write `run_rnn(xs, w, u)`: start with `h = 0`, apply `h = tanh(w * x + u * h)` for each x, and return the list of every h, rounded to 3 decimal places.",
+    "starter": "import math\n\ndef run_rnn(xs, w, u):\n    pass\n",
+    "tests": "check(\"fading\", lambda: run_rnn([1, 0, 0], 1.0, 0.5), [0.762, 0.363, 0.18])\ncheck(\"no memory\", lambda: run_rnn([1, 0], 1.0, 0.0), [0.762, 0.0])\ncheck(\"empty\", lambda: run_rnn([], 1.0, 0.5), [], hidden=True)\ncheck(\"order matters\", lambda: run_rnn([0, 1], 1.0, 0.5) != run_rnn([1, 0], 1.0, 0.5), True, hidden=True)\n",
+    "solution": "import math\n\ndef run_rnn(xs, w, u):\n    h, out = 0.0, []\n    for x in xs:\n        h = math.tanh(w * x + u * h)\n        out.append(round(h, 3))\n    return out\n",
+    "hint": "Keep the exact `h` for the next step, and round only the copy that goes into the list.",
+    "explain": ""
+   }
+  ]
+ },
+ "u18-l4": {
+  "objective": "Put attention, positions and layers together into a transformer.",
+  "explain": [
+   "A **transformer** doesn't read word by word. Every token looks at every other token at once, using attention. That makes it fast on modern chips, and the first word is as easy to reach as the last one.",
+   "But looking at everything at once loses the order, so each token also gets a **position**: numbers that say where it stands. Several attention **heads** work side by side. One may follow grammar, another what \"it\" refers to.",
+   "One **block** is attention, then a small ordinary network, each with a shortcut around it that keeps the signal strong. Stack dozens of blocks and you have a large language model. A model that writes text uses a **mask**, so that no token can see the ones that come after it."
+  ],
+  "example": "import numpy as np\n\nn = 4\nmask = np.tril(np.ones((n, n), dtype=int))\nprint(mask)      # row 1 sees one token, row 4 sees four",
+  "exercises": [
+   {
+    "type": "choice",
+    "prompt": "Why does a transformer need positions?",
+    "options": [
+     "Attention alone doesn't know the order of the tokens",
+     "To count the tokens",
+     "To choose the learning rate",
+     "To make the text shorter"
+    ],
+    "answer": 0,
+    "explain": "Without them, \"dog bites man\" and \"man bites dog\" would look the same."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import numpy as np\nprint(np.tril(np.ones((3, 3), dtype=int))[1].tolist())",
+    "options": [
+     "[1, 1, 0]",
+     "[1, 0, 0]",
+     "[1, 1, 1]"
+    ],
+    "answer": 0,
+    "explain": "The second token sees the first and itself, but not the third."
+   },
+   {
+    "type": "choice",
+    "prompt": "A model is learning to predict the next word. Why must later words be masked?",
+    "options": [
+     "Otherwise it could just read the answer",
+     "They are too long",
+     "They use too much memory",
+     "They are always wrong"
+    ],
+    "answer": 0,
+    "explain": "At the time of writing, the later words don't exist yet."
+   },
+   {
+    "type": "output",
+    "prompt": "Each token looks at every token. How many pairs are there for 1,000 tokens?",
+    "code": "tokens = 1000\nprint(tokens * tokens)",
+    "options": [
+     "1000000",
+     "2000",
+     "1000"
+    ],
+    "answer": 0,
+    "explain": "Twice the text means four times the pairs. That's why long texts cost more."
+   },
+   {
+    "type": "arrange",
+    "prompt": "Put the way of a sentence through a language model in order.",
+    "lines": [
+     "Split the text into tokens",
+     "Turn tokens into vectors and add positions",
+     "Pass through many blocks of attention",
+     "Give a probability to each possible next token",
+     "Pick one and start again"
+    ],
+    "explain": "Then the new token is added to the text and the whole thing repeats."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Attention head",
+      "One way of looking at the tokens"
+     ],
+     [
+      "Position",
+      "Says where a token stands"
+     ],
+     [
+      "Mask",
+      "Hides the tokens that come later"
+     ],
+     [
+      "Block",
+      "Attention plus a small network"
+     ],
+     [
+      "Shortcut",
+      "Keeps the signal strong"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "Write `causal_mask(scores)`: take a square NumPy array of attention scores and return a copy where every place above the diagonal is `-np.inf`, so later tokens get no attention.",
+    "starter": "import numpy as np\n\ndef causal_mask(scores):\n    pass\n",
+    "tests": "check(\"2 x 2\", lambda: causal_mask(np.array([[1.0, 2.0], [3.0, 4.0]])).tolist(), [[1.0, float(\"-inf\")], [3.0, 4.0]])\ncheck(\"one token\", lambda: causal_mask(np.array([[5.0]])).tolist(), [[5.0]])\ncheck(\"three tokens\", lambda: int(np.isinf(causal_mask(np.zeros((3, 3)))).sum()), 3, hidden=True)\n",
+    "solution": "import numpy as np\n\ndef causal_mask(scores):\n    keep = np.tril(np.ones(scores.shape, dtype=bool))\n    return np.where(keep, scores, -np.inf)\n",
+    "hint": "`np.tril(np.ones(scores.shape, dtype=bool))` marks the places to keep. Then `np.where(keep, scores, -np.inf)`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u18-c": {
+  "objective": "Write the operation at the heart of image AI: a 2D convolution.",
+  "explain": [
+   "Slide the kernel over every place where it fits completely. At each place, multiply the numbers that lie on top of each other and add them up.",
+   "The image and the kernel are lists of rows. The result has `rows - kernel rows + 1` rows, and the columns work the same way."
+  ],
+  "example": "image = [[0, 9], [0, 9]]\nkernel = [[-1, 1], [-1, 1]]\nprint(sum(image[r][c] * kernel[r][c] for r in range(2) for c in range(2)))",
+  "exercises": [
+   {
+    "type": "write",
+    "prompt": "Write `convolve(image, kernel)` without NumPy.",
+    "starter": "def convolve(image, kernel):\n    pass\n",
+    "tests": "check(\"vertical edge\", lambda: convolve([[0, 0, 9], [0, 0, 9], [0, 0, 9]], [[-1, 1], [-1, 1]]), [[0, 18], [0, 18]])\ncheck(\"same size\", lambda: convolve([[1, 2], [3, 4]], [[1, 0], [0, 1]]), [[5]])\ncheck(\"1 x 1 kernel\", lambda: convolve([[1, 2], [3, 4]], [[2]]), [[2, 4], [6, 8]], hidden=True)\ncheck(\"wide image\", lambda: convolve([[1, 2, 3, 4]], [[1, 1]]), [[3, 5, 7]], hidden=True)\n",
+    "solution": "def convolve(image, kernel):\n    kr, kc = len(kernel), len(kernel[0])\n    return [[sum(image[r + i][c + j] * kernel[i][j] for i in range(kr) for j in range(kc))\n             for c in range(len(image[0]) - kc + 1)]\n            for r in range(len(image) - kr + 1)]\n",
+    "hint": "Use two loops for the place (`r`, `c`) and two inside the sum for the kernel (`i`, `j`).",
+    "explain": ""
+   }
+  ]
+ }
+}

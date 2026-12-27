@@ -1,0 +1,123 @@
+// Learning path, Unit 9: maths for AI (backend/data/lessons/u9.json)
+// ---- 1. Vectors ----
+Work with vectors: lists of numbers that describe a point or a direction. ⇒ Vector များကို သုံးပါ - အမှတ်တစ်ခု သို့မဟုတ် ဦးတည်ရာတစ်ခုကို ဖော်ပြသော ဂဏန်း list များ ဖြစ်သည်။
+In AI, almost everything becomes a vector: a list of numbers. A house might be `[3, 120, 1998]` for rooms, square metres and year built. ⇒ AI တွင် အရာအားလုံးနီးပါးသည် vector ဖြစ်လာသည်။ Vector ဆိုသည်မှာ ဂဏန်း list ဖြစ်သည်။ အိမ်တစ်လုံးကို အခန်းအရေအတွက်၊ စတုရန်းမီတာနှင့် ဆောက်သည့်နှစ်ဖြင့် `[3, 120, 1998]` ဟု ဖော်ပြနိုင်သည်။
+Vectors of the same length are added item by item: `[1, 2] + [3, 4]` gives `[4, 6]`. Multiplying by a number (a scalar) scales every item. ⇒ Item အရေအတွက်တူသော vector များကို item တစ်ခုချင်း ပေါင်းသည်။ `[1, 2] + [3, 4]` သည် `[4, 6]` ဖြစ်သည်။ ဂဏန်းတစ်ခု (scalar) ဖြင့် မြှောက်လျှင် item တိုင်းကို မြှောက်သည်။
+The length (or norm) of `[3, 4]` is √(3² + 4²) = 5. In Python, `zip(a, b)` walks two lists side by side, which makes item-by-item maths easy. ⇒ `[3, 4]` ၏ အလျား (norm) သည် √(3² + 4²) = 5 ဖြစ်သည်။ Python တွင် `zip(a, b)` သည် list နှစ်ခုကို ဘေးချင်းယှဉ် ဖတ်သွားသဖြင့် item တစ်ခုချင်း တွက်ချက်ရန် လွယ်ကူစေသည်။
+Item by item: 1 + 10, 2 + 20. ⇒ Item တစ်ခုချင်း - 1 + 10, 2 + 20။
+Careful: `+` on Python lists joins them. Vector addition needs `zip` (or a library like NumPy). ⇒ သတိပြုပါ - Python list များတွင် `+` သည် ၎င်းတို့ကို ဆက်ပေးသည်။ Vector ပေါင်းရန် `zip` (သို့မဟုတ် NumPy ကဲ့သို့ library) လိုသည်။
+Each item is scaled by 3. ⇒ Item တစ်ခုစီကို 3 ဖြင့် မြှောက်သည်။
+√(36 + 64) = √100 = 10. `sqrt` always gives a float. ⇒ √(36 + 64) = √100 = 10။ `sqrt` သည် အမြဲ float ကို ပေးသည်။
+Fill the gap so the two vectors are walked side by side. ⇒ Vector နှစ်ခုကို ဘေးချင်းယှဉ် ဖတ်သွားစေရန် ကွက်လပ်ဖြည့်ပါ။
+`zip` pairs up the items. ⇒ `zip` သည် item များကို အတွဲလိုက် တွဲပေးသည်။
+A list of numbers ⇒ ဂဏန်း list တစ်ခု
+A single number ⇒ ဂဏန်းတစ်ခုတည်း
+The vector's length ⇒ Vector ၏ အလျား
+Pairs items side by side ⇒ Item များကို ဘေးချင်းယှဉ် တွဲပေးသည်
+Why do machine learning models use vectors? ⇒ Machine learning model များက vector ကို ဘာကြောင့် သုံးသလဲ။
+Text, images and sound are turned into numbers so models can compute with them. ⇒ Model များက တွက်ချက်နိုင်ရန် စာသား၊ ပုံနှင့် အသံတို့ကို ဂဏန်းများအဖြစ် ပြောင်းသည်။
+Models can only do maths on numbers ⇒ Model များသည် ဂဏန်းများဖြင့်သာ တွက်ချက်နိုင်သည်
+Vectors take less memory than text ⇒ Vector သည် စာသားထက် memory နည်းသည်
+Python needs them ⇒ Python က ၎င်းတို့ကို လိုအပ်သည်
+They sort faster ⇒ ပိုမြန်မြန် စီနိုင်သည်
+Write `distance(a, b)` that returns the straight-line distance between two points of any dimension: the square root of the sum of squared differences. ⇒ Dimension မည်မျှရှိစေ အမှတ်နှစ်ခုကြား မျဉ်းဖြောင့်အကွာအဝေးကို return လုပ်သော `distance(a, b)` ကို ရေးပါ။ ၎င်းသည် ခြားနားချက်များ၏ နှစ်ထပ်ကိန်းများ ပေါင်းလဒ်၏ square root ဖြစ်သည်။
+`zip(a, b)` gives pairs; square each difference, `sum` them, then `math.sqrt`. ⇒ `zip(a, b)` သည် အတွဲများ ပေးသည်။ ခြားနားချက်တစ်ခုစီကို နှစ်ထပ်ကိန်းတင်ပါ၊ `sum` ဖြင့် ပေါင်းပါ၊ ထို့နောက် `math.sqrt` ကို သုံးပါ။
+(0,0) to (3,4) ⇒ (0,0) မှ (3,4) သို့
+3D ⇒ 3D
+(1,1) to (4,5) ⇒ (1,1) မှ (4,5) သို့
+1D ⇒ 1D
+
+// ---- 2. Matrices ----
+Store tables of numbers as matrices and multiply them. ⇒ ဂဏန်းဇယားများကို matrix အဖြစ် သိမ်းပြီး မြှောက်ပါ။
+A matrix is a grid of numbers. In Python, a list of rows: `m = [[1, 2], [3, 4]]`. `m[0][1]` is row 0, column 1, which is 2. A 2×3 matrix has 2 rows and 3 columns. ⇒ Matrix ဆိုသည်မှာ ဂဏန်းဇယားကွက် ဖြစ်သည်။ Python တွင် row (အတန်း) များ၏ list ဖြစ်သည် - `m = [[1, 2], [3, 4]]`။ `m[0][1]` သည် row 0, column (ကော်လံ) 1 ဖြစ်ပြီး တန်ဖိုး 2 ဖြစ်သည်။ 2×3 matrix တွင် row 2 ခုနှင့် column 3 ခု ရှိသည်။
+Transposing swaps rows and columns: row 0 becomes column 0. `[list(col) for col in zip(*m)]` does it in one line. ⇒ Transpose လုပ်ခြင်းသည် row နှင့် column ကို လဲသည်။ Row 0 သည် column 0 ဖြစ်လာသည်။ `[list(col) for col in zip(*m)]` က စာကြောင်းတစ်ကြောင်းတည်းဖြင့် လုပ်ပေးသည်။
+Multiplying a matrix by a vector gives one number per row: the dot product of that row with the vector. A neural network layer is exactly this: inputs times a matrix of weights. ⇒ Matrix ကို vector ဖြင့် မြှောက်လျှင် row တစ်ခုစီအတွက် ဂဏန်းတစ်ခု ရသည်။ ၎င်းသည် ထို row နှင့် vector ၏ dot product ဖြစ်သည်။ Neural network layer သည် ဤအတိုင်းပင် ဖြစ်သည် - input များကို weight matrix ဖြင့် မြှောက်ခြင်း။
+Row 1 is `[4, 5, 6]`; column 2 of it is 6. ⇒ Row 1 သည် `[4, 5, 6]` ဖြစ်ပြီး ၎င်း၏ column 2 သည် 6 ဖြစ်သည်။
+2 rows, each with 3 columns: a 2×3 matrix. ⇒ Row 2 ခု၊ တစ်ခုစီတွင် column 3 ခု - 2×3 matrix ဖြစ်သည်။
+Transposing turns columns into rows. ⇒ Transpose လုပ်ခြင်းသည် column များကို row များ ဖြစ်စေသည်။
+Fill the gap to read the bottom-right number. ⇒ ညာဘက်အောက်ထောင့်က ဂဏန်းကို ဖတ်ရန် ကွက်လပ်ဖြည့်ပါ။
+Row 1, column 1. ⇒ Row 1, column 1။
+Row i, column j ⇒ Row i, column j
+Swaps rows and columns ⇒ Row နှင့် column ကို လဲသည်
+2 rows, 3 columns ⇒ Row 2 ခု၊ column 3 ခု
+One dot product per row ⇒ Row တစ်ခုစီအတွက် dot product တစ်ခု
+There are only rows 0 and 1, so row 2 doesn't exist. ⇒ Row 0 နှင့် 1 သာ ရှိသဖြင့် row 2 မရှိပါ။
+Write `mat_vec(m, v)` that multiplies matrix `m` by vector `v` and returns the resulting list. ⇒ Matrix `m` ကို vector `v` ဖြင့် မြှောက်ပြီး ရလဒ် list ကို return လုပ်သော `mat_vec(m, v)` ကို ရေးပါ။
+For each row, compute `sum(a * b for a, b in zip(row, v))`. ⇒ Row တစ်ခုစီအတွက် `sum(a * b for a, b in zip(row, v))` ကို တွက်ပါ။
+identity ⇒ Identity matrix ဖြစ်သောအခါ
+
+// ---- 3. Derivatives ----
+Understand derivatives as slopes, and use them to find a minimum. ⇒ Derivative ကို slope (စောင်းနှုန်း) အဖြစ် နားလည်ပြီး အနိမ့်ဆုံးအမှတ်ကို ရှာရန် သုံးပါ။
+The derivative of a function tells you its slope: how fast the output changes when the input changes a little. For `f(x) = x²` the derivative is `2x`, so at x = 3 the slope is 6. ⇒ Function ၏ derivative သည် ၎င်း၏ slope ကို ပြောပြသည်။ Input အနည်းငယ် ပြောင်းလျှင် output ဘယ်လောက်မြန်မြန် ပြောင်းသည်ကို ဆိုလိုသည်။ `f(x) = x²` ၏ derivative သည် `2x` ဖြစ်သဖြင့် x = 3 တွင် slope သည် 6 ဖြစ်သည်။
+You can estimate it in code: `(f(x + h) - f(x)) / h` with a tiny `h`, like 0.0001. ⇒ Code ဖြင့် ခန့်မှန်းနိုင်သည် - 0.0001 ကဲ့သို့ အလွန်သေးသော `h` ဖြင့် `(f(x + h) - f(x)) / h` ကို တွက်ပါ။
+Machine learning trains by **gradient descent**: take a small step against the slope, `x = x - rate * slope`, again and again, and you slide down to the lowest point of the error. ⇒ Machine learning သည် **gradient descent** ဖြင့် train လုပ်သည်။ Slope ၏ ဆန့်ကျင်ဘက်သို့ ခြေလှမ်းငယ်တစ်လှမ်း `x = x - rate * slope` ကို ထပ်ခါထပ်ခါ လှမ်းလျှင် error အနိမ့်ဆုံးအမှတ်သို့ ဆင်းသွားသည်။
+The derivative of a function at a point tells you… ⇒ အမှတ်တစ်ခုတွင် function ၏ derivative က ပြောပြသည်မှာ…
+It measures how steeply the output changes. ⇒ Output ဘယ်လောက်မတ်မတ် ပြောင်းသည်ကို တိုင်းသည်။
+its slope there ⇒ ထိုနေရာရှိ slope
+its highest value ⇒ ၎င်း၏ အမြင့်ဆုံးတန်ဖိုး
+where it crosses zero ⇒ သုညကို ဖြတ်သောနေရာ
+its average ⇒ ၎င်း၏ ပျမ်းမျှ
+A straight line `3x + 1` has the same slope, 3, everywhere. ⇒ မျဉ်းဖြောင့် `3x + 1` သည် နေရာတိုင်းတွင် slope တူသည် - 3။
+For f(x) = x², what is the slope at x = 0? ⇒ f(x) = x² အတွက် x = 0 တွင် slope က ဘာလဲ။
+The derivative is 2x, which is 0 at the bottom of the curve. ⇒ Derivative သည် 2x ဖြစ်ပြီး မျဉ်းကွေး၏ အောက်ဆုံးတွင် 0 ဖြစ်သည်။
+It has none ⇒ Slope မရှိပါ
+One gradient descent step: 4 − 0.25 × 8 = 2. It moved towards the minimum at 0. ⇒ Gradient descent တစ်လှမ်း - 4 − 0.25 × 8 = 2။ 0 တွင်ရှိသော အနိမ့်ဆုံးအမှတ်ဆီသို့ ရွှေ့သွားသည်။
+Fill the gap so each step moves downhill. ⇒ ခြေလှမ်းတိုင်း အောက်သို့ ဆင်းစေရန် ကွက်လပ်ဖြည့်ပါ။
+Going against the slope moves towards the minimum. ⇒ Slope ၏ ဆန့်ကျင်ဘက်သို့ သွားလျှင် အနိမ့်ဆုံးအမှတ်ဆီသို့ ရောက်သည်။
+The slope of a function ⇒ Function တစ်ခု၏ slope
+A tiny change in x ⇒ x ၏ အလွန်သေးသော ပြောင်းလဲမှု
+Steps downhill repeatedly ⇒ အောက်သို့ ထပ်ခါထပ်ခါ ဆင်းသည်
+How big each step is ⇒ ခြေလှမ်းတစ်လှမ်း၏ အရွယ်အစား
+What happens if the learning rate is far too big? ⇒ Learning rate အလွန်ကြီးလွန်းလျှင် ဘာဖြစ်မလဲ။
+Huge steps jump over the valley, sometimes further each time. ⇒ ခြေလှမ်းကြီးများသည် ချိုင့်ကို ကျော်သွားပြီး တစ်ခါတစ်ရံ လှမ်းတိုင်း ပိုဝေးသွားသည်။
+The steps overshoot and can jump away from the minimum ⇒ ခြေလှမ်းများ လွန်သွားပြီး အနိမ့်ဆုံးအမှတ်မှ ဝေးသွားနိုင်သည်
+Training gets more accurate ⇒ Training ပိုတိကျလာသည်
+Nothing changes ⇒ ဘာမှ မပြောင်းပါ
+It always stops at once ⇒ အမြဲ ချက်ချင်း ရပ်သွားသည်
+Find the minimum of `f(x) = (x - 3)²` with gradient descent: start at `x = 0`, use the slope `2 * (x - 3)`, a learning rate of 0.1, and 100 steps. Store the result in `x`. ⇒ Gradient descent ဖြင့် `f(x) = (x - 3)²` ၏ အနိမ့်ဆုံးအမှတ်ကို ရှာပါ။ `x = 0` မှ စပါ၊ slope `2 * (x - 3)`၊ learning rate 0.1 နှင့် ခြေလှမ်း 100 ကို သုံးပါ။ ရလဒ်ကို `x` ထဲ သိမ်းပါ။
+Loop 100 times: `slope = 2 * (x - 3)`, then `x = x - 0.1 * slope`. ⇒ အကြိမ် 100 loop လုပ်ပါ - `slope = 2 * (x - 3)`၊ ထို့နောက် `x = x - 0.1 * slope`။
+near 3 ⇒ 3 နှင့် နီးသည်
+uses a loop ⇒ Loop ကို သုံးထားသည်
+doesn't just set x = 3 ⇒ x = 3 ဟု တိုက်ရိုက် မထည့်ထားပါ
+from another start ⇒ အခြားနေရာမှ စသောအခါ
+
+// ---- 4. Probability ----
+Reason about chance with probability, and simulate it in code. ⇒ Probability (ဖြစ်နိုင်ခြေ) ဖြင့် ဖြစ်နိုင်စွမ်းကို စဉ်းစားပြီး code ဖြင့် စမ်းသပ်တုပ (simulate) ပါ။
+A probability is a number from 0 (never) to 1 (certain). For equally likely outcomes it's favourable ÷ total: a die rolls a 6 with probability 1/6. ⇒ Probability သည် 0 (ဘယ်တော့မှ မဖြစ်) မှ 1 (သေချာပေါက်) အထိ ဂဏန်းဖြစ်သည်။ ဖြစ်နိုင်ခြေတူသော ရလဒ်များအတွက် လိုချင်သောရလဒ် ÷ စုစုပေါင်းရလဒ် ဖြစ်သည်။ အန်စာတုံးတွင် 6 ကျရန် probability သည် 1/6 ဖြစ်သည်။
+For two independent events, multiply: two heads in a row is 0.5 × 0.5 = 0.25. The chance something does **not** happen is 1 minus the chance it does. ⇒ သီးခြားလွတ်လပ်သော (independent) ဖြစ်ရပ်နှစ်ခုအတွက် မြှောက်ပါ။ ခေါင်း နှစ်ကြိမ်ဆက်တိုက် ကျရန် 0.5 × 0.5 = 0.25 ဖြစ်သည်။ တစ်ခုခု **မဖြစ်ရန်** ဖြစ်နိုင်ခြေသည် 1 ထဲမှ ဖြစ်ရန် ဖြစ်နိုင်ခြေကို နုတ်ခြင်း ဖြစ်သည်။
+You can estimate a probability by simulation with `random`: try it many times and count. Classifiers in AI output probabilities, like "spam: 0.92". ⇒ `random` ဖြင့် simulate လုပ်ပြီး probability ကို ခန့်မှန်းနိုင်သည် - အကြိမ်များစွာ စမ်းပြီး ရေတွက်ပါ။ AI ရှိ classifier များသည် "spam: 0.92" ကဲ့သို့ probability များကို ထုတ်ပေးသည်။
+Three independent coin flips all landing heads: ½ × ½ × ½. ⇒ သီးခြားလွတ်လပ်သော ဒင်္ဂါးပစ်ခြင်း သုံးကြိမ်လုံး ခေါင်းကျခြင်း - ½ × ½ × ½။
+A bag has 3 red and 7 blue marbles. What is the chance of drawing red? ⇒ အိတ်တစ်လုံးတွင် ဂေါ်လီ အနီ 3 လုံးနှင့် အပြာ 7 လုံး ရှိသည်။ အနီ နှိုက်မိရန် ဖြစ်နိုင်ခြေက ဘယ်လောက်လဲ။
+3 favourable out of 10. ⇒ 10 ခုတွင် လိုချင်သောရလဒ် 3 ခု။
+The chance of rain is 0.2. What is the chance it stays dry? ⇒ မိုးရွာရန် ဖြစ်နိုင်ခြေသည် 0.2 ဖြစ်သည်။ မိုးမရွာရန် ဖြစ်နိုင်ခြေက ဘယ်လောက်လဲ။
+3 even faces out of 6. ⇒ မျက်နှာ 6 ဖက်တွင် စုံကိန်း 3 ဖက်။
+Fill the gap to pick a random whole number from 1 to 6. ⇒ 1 မှ 6 အထိ ကိန်းပြည့်တစ်ခုကို ကျပန်းရွေးရန် ကွက်လပ်ဖြည့်ပါ။
+`randint(a, b)` includes both ends. ⇒ `randint(a, b)` တွင် အစွန်းနှစ်ဖက်လုံး ပါဝင်သည်။
+Impossible ⇒ မဖြစ်နိုင်ပါ
+Certain ⇒ သေချာပေါက် ဖြစ်သည်
+Multiply, if independent ⇒ သီးခြားလွတ်လပ်လျှင် မြှောက်ပါ
+1 − P(A) ⇒ 1 − P(A)
+A spam filter says a message is spam with probability 0.92. What does that mean? ⇒ Spam filter က message တစ်ခုသည် probability 0.92 ဖြင့် spam ဖြစ်သည်ဟု ဆိုသည်။ ဘာကို ဆိုလိုသလဲ။
+Models give a confidence; you choose the threshold for acting on it. ⇒ Model များက ယုံကြည်မှုအဆင့်ကို ပေးသည်။ ဘယ်အဆင့်မှစ၍ အရေးယူမည်ကို သင်က ရွေးရသည်။
+It's very likely, but not certain, to be spam ⇒ Spam ဖြစ်ရန် အလွန်များသော်လည်း သေချာပေါက် မဟုတ်ပါ
+92% of the message is spam ⇒ Message ၏ 92% သည် spam ဖြစ်သည်
+It is definitely spam ⇒ သေချာပေါက် spam ဖြစ်သည်
+92 people marked it ⇒ လူ 92 ယောက်က အမှတ်အသားပေးထားသည်
+Estimate the chance that two dice add up to 7: simulate `trials` rolls of two dice with `random.randint`, and set `estimate` to the fraction that sum to 7. (The true answer is 1/6.) ⇒ အန်စာတုံးနှစ်တုံး ပေါင်းလဒ် 7 ဖြစ်ရန် ဖြစ်နိုင်ခြေကို ခန့်မှန်းပါ။ `random.randint` ဖြင့် အန်စာတုံးနှစ်တုံးကို `trials` အကြိမ် ပစ်သည်ကို simulate လုပ်ပြီး ပေါင်းလဒ် 7 ဖြစ်သည့် အချိုးကို `estimate` ထဲ ထည့်ပါ။ (အဖြေမှန်သည် 1/6 ဖြစ်သည်။)
+Count `hits` in a loop of `trials`, then `estimate = hits / trials`. ⇒ `trials` အကြိမ် loop လုပ်ပြီး `hits` ကို ရေတွက်ပါ၊ ထို့နောက် `estimate = hits / trials` ကို တွက်ပါ။
+close to 1/6 ⇒ 1/6 နှင့် နီးသည်
+uses random ⇒ random ကို သုံးထားသည်
+is a fraction ⇒ 0 နှင့် 1 ကြား အချိုး ဖြစ်သည်
+
+// ---- Challenge ----
+Compute a dot product and cosine similarity by hand. ⇒ Dot product နှင့် cosine similarity ကို ကိုယ်တိုင် တွက်ပါ။
+The dot product multiplies two vectors item by item and adds the results: `[1, 2, 3] · [4, 5, 6]` = 4 + 10 + 18 = 32. ⇒ Dot product သည် vector နှစ်ခုကို item တစ်ခုချင်း မြှောက်ပြီး ရလဒ်များကို ပေါင်းသည် - `[1, 2, 3] · [4, 5, 6]` = 4 + 10 + 18 = 32။
+Cosine similarity, `dot(a, b) / (|a| × |b|)`, says how alike two vectors' directions are: 1 means the same direction, 0 unrelated. Search engines and chatbots use it to find similar text. Don't use any libraries other than `math`. ⇒ Cosine similarity `dot(a, b) / (|a| × |b|)` သည် vector နှစ်ခု၏ ဦးတည်ရာ ဘယ်လောက်တူသည်ကို ပြောသည်။ 1 သည် ဦးတည်ရာတူသည်၊ 0 သည် မသက်ဆိုင်ပါ ဟု ဆိုလိုသည်။ Search engine နှင့် chatbot များက ဆင်တူသော စာသားကို ရှာရန် သုံးသည်။ `math` မှလွဲ၍ အခြား library များ မသုံးပါနှင့်။
+Write `dot(a, b)` and `cosine(a, b)`. Round the cosine to 3 decimal places. ⇒ `dot(a, b)` နှင့် `cosine(a, b)` ကို ရေးပါ။ Cosine ကို ဒသမ 3 နေရာအထိ အနီးစပ်ဆုံးယူပါ။
+`dot` is `sum(x * y for x, y in zip(a, b))`. The length of `a` is `math.sqrt(dot(a, a))`. ⇒ `dot` သည် `sum(x * y for x, y in zip(a, b))` ဖြစ်သည်။ `a` ၏ အလျားသည် `math.sqrt(dot(a, a))` ဖြစ်သည်။
+dot ⇒ dot
+dot of zeros ⇒ သုညများ၏ dot
+same direction ⇒ ဦးတည်ရာ တူသောအခါ
+at right angles ⇒ ထောင့်မှန်ကျသောအခါ
+in between ⇒ ကြားတွင် ရှိသောအခါ
+opposite ⇒ ဆန့်ကျင်ဘက် ဖြစ်သောအခါ

@@ -1,0 +1,496 @@
+{
+ "u12-l1": {
+  "objective": "See how an artificial neuron and a layer of neurons turn inputs into outputs.",
+  "explain": [
+   "An artificial neuron multiplies each input by a **weight**, adds them up, adds a **bias**, and passes the result through an activation function. The weights say how much each input matters.",
+   "A **layer** is several neurons looking at the same inputs, each with its own weights. A layer with 3 inputs and 2 neurons has a 2×3 grid of weights, which is the matrix-times-vector from unit 9.",
+   "A neural network stacks layers: the outputs of one become the inputs of the next. \"Deep\" learning just means many layers. Training is finding good weights."
+  ],
+  "example": "def neuron(inputs, weights, bias):\n    return sum(x * w for x, w in zip(inputs, weights)) + bias\n\ninputs = [1.0, 2.0, 3.0]\nprint(neuron(inputs, [0.5, -1.0, 2.0], 1.0))\n\nlayer = [([0.5, -1.0, 2.0], 1.0), ([1.0, 1.0, 1.0], 0.0)]\nprint([neuron(inputs, w, b) for w, b in layer])",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "inputs = [2, 3]\nweights = [4, 1]\nbias = 5\nprint(sum(x * w for x, w in zip(inputs, weights)) + bias)",
+    "options": [
+     "16",
+     "14",
+     "11"
+    ],
+    "answer": 0,
+    "explain": "2×4 + 3×1 + 5 = 16."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "x = [1, 1]\nlayer = [[1, 2], [3, 4], [0, 1]]\nprint([sum(a * b for a, b in zip(w, x)) for w in layer])",
+    "options": [
+     "[3, 7, 1]",
+     "[4, 6]",
+     "11"
+    ],
+    "answer": 0,
+    "explain": "One output per neuron: three neurons, three numbers."
+   },
+   {
+    "type": "choice",
+    "prompt": "What does a weight control?",
+    "options": [
+     "How much an input affects the neuron",
+     "How many layers there are",
+     "The learning rate",
+     "The number of inputs"
+    ],
+    "answer": 0,
+    "explain": "A big weight means that input matters a lot; negative means it pushes the other way."
+   },
+   {
+    "type": "choice",
+    "prompt": "A layer has 4 inputs and 3 neurons. How many weights does it have (not counting biases)?",
+    "options": [
+     "12",
+     "7",
+     "4",
+     "3"
+    ],
+    "answer": 0,
+    "explain": "Each of the 3 neurons has one weight per input: 3 × 4."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Weight",
+      "Importance of an input"
+     ],
+     [
+      "Bias",
+      "A constant added to the sum"
+     ],
+     [
+      "Layer",
+      "Neurons that share inputs"
+     ],
+     [
+      "Deep network",
+      "Many stacked layers"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so the neuron adds its bias.",
+    "code": "def neuron(xs, ws, b):\n    return sum(x * w for x, w in zip(xs, ws)) ___ b\n\nprint(neuron([1, 2], [3, 4], 10))",
+    "bank": [
+     "+",
+     "*",
+     "-"
+    ],
+    "answers": [
+     "+"
+    ],
+    "explain": "The bias is added after the weighted sum.",
+    "expect": "21"
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "def layer(x, weights, biases):\n    return [sum(a * b for a, b in zip(w, x)) + bias for w, bias in zip(weights, biases)]\n\nh = layer([1, 2], [[1, 0], [0, 1]], [0, 0])\nprint(layer(h, [[1, 1]], [1]))",
+    "options": [
+     "[4]",
+     "[3]",
+     "[1, 2]"
+    ],
+    "answer": 0,
+    "explain": "The first layer passes [1, 2] through; the second adds them and its bias: 1 + 2 + 1."
+   },
+   {
+    "type": "write",
+    "prompt": "Write `dense(x, weights, biases)` that returns one output per neuron: each neuron's weighted sum of `x` plus its bias.",
+    "starter": "def dense(x, weights, biases):\n    pass\n",
+    "tests": "check(\"two neurons\", lambda: dense([1, 2], [[1, 1], [2, -1]], [0, 5]), [3, 5])\ncheck(\"one neuron\", lambda: dense([3], [[2]], [1]), [7])\ncheck(\"three inputs\", lambda: dense([1, 0, 2], [[1, 1, 1]], [-3]), [0], hidden=True)\n",
+    "solution": "def dense(x, weights, biases):\n    return [sum(a * w for a, w in zip(x, row)) + b for row, b in zip(weights, biases)]\n",
+    "hint": "Loop over `zip(weights, biases)`; for each, `sum(a * w for a, w in zip(x, row)) + b`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u12-l2": {
+  "objective": "Understand activation functions and why networks need them.",
+  "explain": [
+   "Without activation functions, stacking layers would be pointless: layers of weighted sums still add up to one big weighted sum, a straight line. Activations bend the line, so networks can learn curves.",
+   "**ReLU** is the most common: `max(0, x)`. Negative values become 0, positive ones pass through. **Sigmoid**, `1 / (1 + e^-x)`, squashes any number into 0 to 1, handy for probabilities.",
+   "**tanh** squashes into −1 to 1. Output layers often use sigmoid (yes/no) or softmax (choose one of many), which is this unit's challenge."
+  ],
+  "example": "import math\n\ndef relu(x):\n    return max(0, x)\n\ndef sigmoid(x):\n    return 1 / (1 + math.exp(-x))\n\nfor x in [-2, 0, 2]:\n    print(x, relu(x), round(sigmoid(x), 3), round(math.tanh(x), 3))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "def relu(x):\n    return max(0, x)\n\nprint([relu(x) for x in [-3, 0, 5]])",
+    "options": [
+     "[0, 0, 5]",
+     "[-3, 0, 5]",
+     "[3, 0, 5]"
+    ],
+    "answer": 0,
+    "explain": "Negatives become 0; positives pass through."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import math\nprint(1 / (1 + math.exp(0)))",
+    "options": [
+     "0.5",
+     "1.0",
+     "0.0"
+    ],
+    "answer": 0,
+    "explain": "Sigmoid of 0 is exactly halfway: 1 / (1 + 1)."
+   },
+   {
+    "type": "choice",
+    "prompt": "What range does sigmoid output?",
+    "options": [
+     "Between 0 and 1",
+     "Between −1 and 1",
+     "0 or positive",
+     "Any number"
+    ],
+    "answer": 0,
+    "explain": "That's why it's used for probabilities."
+   },
+   {
+    "type": "choice",
+    "prompt": "Why do neural networks need activation functions?",
+    "options": [
+     "Without them, all the layers collapse into one straight-line model",
+     "They make training slower but safer",
+     "They store the weights",
+     "They count the layers"
+    ],
+    "answer": 0,
+    "explain": "Non-linear activations let networks learn curved patterns."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "ReLU",
+      "max(0, x)"
+     ],
+     [
+      "Sigmoid",
+      "Squashes to 0…1"
+     ],
+     [
+      "tanh",
+      "Squashes to −1…1"
+     ],
+     [
+      "Softmax",
+      "Turns scores into probabilities"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so this is ReLU.",
+    "code": "def relu(x):\n    return ___(0, x)\n\nprint(relu(-4), relu(4))",
+    "bank": [
+     "max",
+     "min",
+     "abs"
+    ],
+    "answers": [
+     "max"
+    ],
+    "explain": "ReLU keeps the bigger of 0 and x.",
+    "expect": "0 4"
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import math\nbig = 1 / (1 + math.exp(-10))\nprint(big > 0.99)",
+    "options": [
+     "True",
+     "False",
+     "1"
+    ],
+    "answer": 0,
+    "explain": "Large inputs push sigmoid very close to 1."
+   },
+   {
+    "type": "write",
+    "prompt": "Write `leaky_relu(x, slope=0.01)`: like ReLU, but negative inputs are multiplied by `slope` instead of becoming 0.",
+    "starter": "def leaky_relu(x, slope=0.01):\n    pass\n",
+    "tests": "check(\"positive\", lambda: leaky_relu(5), 5)\ncheck(\"negative\", lambda: leaky_relu(-100), -1.0)\ncheck(\"custom slope\", lambda: leaky_relu(-2, 0.5), -1.0)\ncheck(\"zero\", lambda: leaky_relu(0), 0, hidden=True)\n",
+    "solution": "def leaky_relu(x, slope=0.01):\n    return x if x > 0 else x * slope\n",
+    "hint": "Return `x` when it's positive, otherwise `x * slope`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u12-l3": {
+  "objective": "See how backpropagation works out which way to nudge each weight.",
+  "explain": [
+   "A **loss** measures how wrong the network is, for example the squared error `(prediction - target)²`. Training means making the loss smaller.",
+   "**Backpropagation** uses the chain rule to find the gradient of the loss with respect to every weight: how much the loss would change if that weight changed a little. It works backwards from the output, layer by layer.",
+   "For one neuron `pred = w * x`, the loss `(w*x - t)²` has gradient `2 * (w*x - t) * x`. Then gradient descent updates `w = w - rate * gradient`, as in unit 9."
+  ],
+  "example": "x, target = 2.0, 10.0\nw = 1.0\npred = w * x\nloss = (pred - target) ** 2\ngrad = 2 * (pred - target) * x\nprint(pred, loss, grad)\nw = w - 0.05 * grad\nprint(w, (w * x - target) ** 2)",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "pred, target = 7, 10\nprint((pred - target) ** 2)",
+    "options": [
+     "9",
+     "-3",
+     "3"
+    ],
+    "answer": 0,
+    "explain": "The error is −3, and squaring makes it 9."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "w, x, t = 1.0, 3.0, 9.0\ngrad = 2 * (w * x - t) * x\nprint(grad)",
+    "options": [
+     "-36.0",
+     "36.0",
+     "-6.0"
+    ],
+    "answer": 0,
+    "explain": "2 × (3 − 9) × 3 = −36. Negative means increasing w lowers the loss."
+   },
+   {
+    "type": "choice",
+    "prompt": "The gradient for a weight is negative. To reduce the loss, the weight should…",
+    "options": [
+     "Increase",
+     "Decrease",
+     "Stay the same",
+     "Become zero"
+    ],
+    "answer": 0,
+    "explain": "We step against the gradient: w − rate × (negative) makes w bigger."
+   },
+   {
+    "type": "choice",
+    "prompt": "What does backpropagation calculate?",
+    "options": [
+     "The gradient of the loss for every weight",
+     "The network's predictions",
+     "The training data",
+     "The best number of layers"
+    ],
+    "answer": 0,
+    "explain": "Forward pass makes predictions; backward pass finds the gradients."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Loss",
+      "How wrong the prediction is"
+     ],
+     [
+      "Gradient",
+      "Direction and size of change"
+     ],
+     [
+      "Chain rule",
+      "Multiplies slopes through layers"
+     ],
+     [
+      "Forward pass",
+      "Inputs to prediction"
+     ],
+     [
+      "Backward pass",
+      "Loss back to every weight"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "w, x, t = 1.0, 2.0, 6.0\nfor step in range(3):\n    grad = 2 * (w * x - t) * x\n    w = w - 0.1 * grad\nprint(round(w, 3))",
+    "options": [
+     "2.984",
+     "3.0",
+     "1.0"
+    ],
+    "answer": 0,
+    "explain": "Each step moves w towards 3, where 3 × 2 = 6, getting closer every time."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so the weight moves against the gradient.",
+    "code": "w, grad = 2.0, 4.0\nw = w ___ 0.5 * grad\nprint(w)",
+    "bank": [
+     "-",
+     "+",
+     "*"
+    ],
+    "answers": [
+     "-"
+    ],
+    "explain": "Gradient descent subtracts.",
+    "expect": "0.0"
+   },
+   {
+    "type": "write",
+    "prompt": "Write `train_weight(x, target, w, rate, steps)` that repeats `steps` gradient descent updates on the loss `(w*x - target)²` and returns the final `w`, rounded to 3 places.",
+    "starter": "def train_weight(x, target, w, rate, steps):\n    pass\n",
+    "tests": "check(\"learns 3\", lambda: train_weight(2.0, 6.0, 0.0, 0.1, 50), 3.0)\ncheck(\"learns -2\", lambda: train_weight(1.0, -2.0, 5.0, 0.2, 100), -2.0)\ncheck(\"zero steps\", lambda: train_weight(1.0, 4.0, 1.5, 0.1, 0), 1.5, hidden=True)\n",
+    "solution": "def train_weight(x, target, w, rate, steps):\n    for _ in range(steps):\n        grad = 2 * (w * x - target) * x\n        w = w - rate * grad\n    return round(w, 3)\n",
+    "hint": "Loop `steps` times: `grad = 2 * (w * x - target) * x`, then `w = w - rate * grad`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u12-l4": {
+  "objective": "Put it together: a training loop that learns from data, epoch after epoch.",
+  "explain": [
+   "A training loop repeats: predict, measure the loss, compute gradients, update the weights. One pass over all the training data is an **epoch**.",
+   "Watch the loss: it should go down. If it goes up or jumps around, the learning rate is probably too big; if it falls painfully slowly, too small.",
+   "Libraries like PyTorch run exactly this loop for millions of weights, working out the gradients automatically. Here we train a neuron with a weight and a bias to learn y = 2x + 1."
+  ],
+  "example": "data = [(0, 1), (1, 3), (2, 5), (3, 7)]\nw, b, rate = 0.0, 0.0, 0.05\nfor epoch in range(201):\n    loss = 0\n    for x, y in data:\n        err = (w * x + b) - y\n        loss += err ** 2\n        w -= rate * 2 * err * x\n        b -= rate * 2 * err\n    if epoch % 50 == 0:\n        print(epoch, round(loss, 4))\nprint(round(w, 2), round(b, 2))",
+  "exercises": [
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Epoch",
+      "One pass over all the data"
+     ],
+     [
+      "Learning rate",
+      "Size of each update"
+     ],
+     [
+      "Loss going down",
+      "The model is learning"
+     ],
+     [
+      "Loss exploding",
+      "Learning rate too big"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "choice",
+    "prompt": "The loss gets bigger every epoch. What should you try first?",
+    "options": [
+     "Lower the learning rate",
+     "Train for more epochs",
+     "Add more layers",
+     "Remove the bias"
+    ],
+    "answer": 0,
+    "explain": "Steps that are too big overshoot the minimum and grow."
+   },
+   {
+    "type": "arrange",
+    "prompt": "Order the steps inside one training step.",
+    "lines": [
+     "pred = w * x + b",
+     "err = pred - y",
+     "w -= rate * 2 * err * x",
+     "b -= rate * 2 * err"
+    ],
+    "explain": "Predict, measure the error, then update the weights using it."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "losses = [9.0, 4.1, 2.2, 1.1]\nprint(all(a > b for a, b in zip(losses, losses[1:])))",
+    "options": [
+     "True",
+     "False",
+     "4"
+    ],
+    "answer": 0,
+    "explain": "Each loss is smaller than the one before, so training is working."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "w, rate = 0.0, 0.1\nfor epoch in range(2):\n    err = w * 1 - 1\n    w -= rate * 2 * err\nprint(round(w, 2))",
+    "options": [
+     "0.36",
+     "0.2",
+     "1.0"
+    ],
+    "answer": 0,
+    "explain": "First update: 0 + 0.2 = 0.2. Second: 0.2 − 0.1 × 2 × (−0.8) = 0.36."
+   },
+   {
+    "type": "choice",
+    "prompt": "What does a framework like PyTorch do for you?",
+    "options": [
+     "Computes the gradients automatically",
+     "Chooses your data",
+     "Guarantees the model is accurate",
+     "Removes the need for a loss"
+    ],
+    "answer": 0,
+    "explain": "Automatic differentiation is the big time-saver."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so the loop runs 100 epochs.",
+    "code": "w = 0.0\nfor epoch in ___(100):\n    w = w - 0.1 * 2 * (w - 5)\nprint(round(w, 2))",
+    "bank": [
+     "range",
+     "len",
+     "list"
+    ],
+    "answers": [
+     "range"
+    ],
+    "explain": "`range(100)` repeats 100 times.",
+    "expect": "5.0"
+   },
+   {
+    "type": "write",
+    "prompt": "Train `w` and `b` on `data` (it follows y = 3x − 2) with the loop shown in the example: `rate` 0.02 and 500 epochs. Then set `w` and `b` to their final values rounded to 1 decimal place.",
+    "starter": "data = [(0, -2), (1, 1), (2, 4), (3, 7)]\nw, b = 0.0, 0.0\n",
+    "tests": "check(\"w\", lambda: w, 3.0)\ncheck(\"b\", lambda: b, -2.0)\ncheck(\"uses a loop\", lambda: \"for \" in _CODE, True)\ncheck(\"other data\", lambda: (rerun(data=[(0, 1), (1, 2), (2, 3)])[\"w\"], rerun(data=[(0, 1), (1, 2), (2, 3)])[\"b\"]), (1.0, 1.0), hidden=True)\n",
+    "solution": "data = [(0, -2), (1, 1), (2, 4), (3, 7)]\nw, b = 0.0, 0.0\nfor epoch in range(500):\n    for x, y in data:\n        err = (w * x + b) - y\n        w -= 0.02 * 2 * err * x\n        b -= 0.02 * 2 * err\nw, b = round(w, 1), round(b, 1)\n",
+    "hint": "For each epoch and each (x, y): `err = (w * x + b) - y`, then update w and b. Round them at the end.",
+    "explain": ""
+   }
+  ]
+ },
+ "u12-c": {
+  "objective": "Implement softmax, the output layer of every classifier and language model.",
+  "explain": [
+   "Softmax turns a list of scores into probabilities that add up to 1: `exp(score) / sum of exp(all scores)`. Bigger scores get bigger shares.",
+   "Big scores like 1000 overflow `math.exp`. The standard trick is to subtract the largest score from every score first, which doesn't change the result. Round each value to 3 places."
+  ],
+  "example": "import math\nprint(math.exp(0), round(math.exp(1), 3))",
+  "exercises": [
+   {
+    "type": "write",
+    "prompt": "Write `softmax(scores)`.",
+    "starter": "import math\n\ndef softmax(scores):\n    pass\n",
+    "tests": "check(\"equal scores\", lambda: softmax([1, 1]), [0.5, 0.5])\ncheck(\"three scores\", lambda: softmax([2, 1, 0.1]), [0.659, 0.242, 0.099])\ncheck(\"adds to 1\", lambda: round(sum(softmax([5, 3, 9, 1])), 2), 1.0)\ncheck(\"huge scores\", lambda: softmax([1000, 1000]), [0.5, 0.5], hidden=True)\ncheck(\"one score\", lambda: softmax([7]), [1.0], hidden=True)\n",
+    "solution": "import math\n\ndef softmax(scores):\n    top = max(scores)\n    exps = [math.exp(s - top) for s in scores]\n    total = sum(exps)\n    return [round(e / total, 3) for e in exps]\n",
+    "hint": "Subtract `max(scores)` from each score, `math.exp` each, divide by their sum, and round.",
+    "explain": ""
+   }
+  ]
+ }
+}

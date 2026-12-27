@@ -1,0 +1,215 @@
+[
+  {
+    "id": "trimmed-mean",
+    "stage": "found",
+    "title": "Average without the extremes",
+    "level": 1,
+    "description": [
+      "Write `trimmed_mean(nums)` that removes one smallest and one largest value, then returns the average of the rest.",
+      "If there are fewer than 3 numbers, return `None`."
+    ],
+    "starter": "def trimmed_mean(nums):\n    \"\"\"Average of nums without its single min and max.\"\"\"\n    pass\n",
+    "tests": "check(\"[1, 2, 3, 4, 100]\", lambda: trimmed_mean([1, 2, 3, 4, 100]), 3.0)\ncheck(\"too short\", lambda: trimmed_mean([5, 6]), None)\ncheck(\"duplicates\", lambda: trimmed_mean([2, 2, 2, 2]), 2.0, hidden=True)\ncheck(\"negatives\", lambda: trimmed_mean([-10, 0, 5, 7, 50]), 4.0, hidden=True)\ncheck(\"input unchanged\", lambda: (lambda a: (trimmed_mean(a), a)[1])([3, 1, 2]), [3, 1, 2], hidden=True)\n"
+  },
+  {
+    "id": "word-counts",
+    "stage": "found",
+    "title": "Count the words",
+    "level": 1,
+    "description": [
+      "Write `word_counts(text)` that returns a dictionary mapping each word to how many times it appears.",
+      "Ignore case, and strip the punctuation marks `. , ! ?` from the ends of words."
+    ],
+    "starter": "def word_counts(text):\n    pass\n",
+    "tests": "check(\"simple\", lambda: word_counts(\"the cat and the hat\"), {\"the\": 2, \"cat\": 1, \"and\": 1, \"hat\": 1})\ncheck(\"case and punctuation\", lambda: word_counts(\"Hi! hi, HI.\"), {\"hi\": 3})\ncheck(\"empty\", lambda: word_counts(\"\"), {}, hidden=True)\ncheck(\"question\", lambda: word_counts(\"Is it? It is.\"), {\"is\": 2, \"it\": 2}, hidden=True)\n"
+  },
+  {
+    "id": "min-max-scale",
+    "stage": "found",
+    "title": "Scale every column to 0 to 1",
+    "level": 2,
+    "description": [
+      "Write `min_max_scale(X)` for a 2D NumPy array: scale each column so its smallest value becomes 0 and its largest becomes 1.",
+      "A column where every value is the same should become all zeros. Return a new float array."
+    ],
+    "starter": "import numpy as np\n\ndef min_max_scale(X):\n    pass\n",
+    "tests": "import numpy as np\ncheck(\"two columns\", lambda: min_max_scale(np.array([[1, 10], [2, 20], [3, 30]])), [[0, 0], [0.5, 0.5], [1, 1]])\ncheck(\"constant column\", lambda: min_max_scale(np.array([[5, 1], [5, 3]])), [[0, 0], [0, 1]])\ncheck(\"negative values\", lambda: min_max_scale(np.array([[-2.0], [0.0], [2.0]])), [[0], [0.5], [1]], hidden=True)\ncheck(\"returns floats\", lambda: min_max_scale(np.array([[1], [3]])).dtype.kind, \"f\", hidden=True)\n"
+  },
+  {
+    "id": "dot-product",
+    "stage": "math",
+    "title": "Dot product by hand",
+    "level": 1,
+    "description": [
+      "Write `dot(a, b)` for two lists of numbers, without NumPy: multiply matching elements and add them up.",
+      "If the lists have different lengths, raise a `ValueError`."
+    ],
+    "starter": "def dot(a, b):\n    pass\n",
+    "tests": "check(\"[1, 2, 3] . [4, 5, 6]\", lambda: dot([1, 2, 3], [4, 5, 6]), 32)\ncheck_raises(\"different lengths\", lambda: dot([1, 2], [1]), ValueError)\ncheck(\"empty\", lambda: dot([], []), 0, hidden=True)\ncheck(\"floats\", lambda: dot([0.5, -1.5], [2, 2]), -2.0, hidden=True)\n"
+  },
+  {
+    "id": "matmul",
+    "stage": "math",
+    "title": "Matrix multiplication",
+    "level": 2,
+    "description": [
+      "Write `matmul(A, B)` for matrices given as lists of rows, without NumPy. Return a list of rows.",
+      "If the inner sizes do not match, raise a `ValueError`."
+    ],
+    "starter": "def matmul(A, B):\n    pass\n",
+    "tests": "check(\"2x2 by 2x2\", lambda: matmul([[1, 2], [3, 4]], [[5, 6], [7, 8]]), [[19, 22], [43, 50]])\ncheck(\"row by column\", lambda: matmul([[1, 2, 3]], [[1], [1], [1]]), [[6]])\ncheck_raises(\"wrong sizes\", lambda: matmul([[1, 2]], [[1, 2]]), ValueError, hidden=True)\ncheck(\"2x3 by 3x2\", lambda: matmul([[1, 0, 2], [0, 1, 0]], [[1, 2], [3, 4], [5, 6]]), [[11, 14], [3, 4]], hidden=True)\n"
+  },
+  {
+    "id": "derivative",
+    "stage": "math",
+    "title": "Numerical derivative",
+    "level": 2,
+    "description": [
+      "Write `derivative(f, x, h=1e-5)` that estimates the slope of function `f` at `x` using the central difference `(f(x + h) - f(x - h)) / (2h)`."
+    ],
+    "starter": "def derivative(f, x, h=1e-5):\n    pass\n",
+    "tests": "check(\"x squared at 3\", lambda: round(derivative(lambda x: x * x, 3), 4), 6.0)\ncheck(\"constant\", lambda: round(derivative(lambda x: 7, 1), 4), 0.0)\ncheck(\"cube at -2\", lambda: round(derivative(lambda x: x ** 3, -2), 3), 12.0, hidden=True)\ncheck(\"chain rule\", lambda: round(derivative(lambda x: (3 * x + 1) ** 2, 2), 3), 42.0, hidden=True)\n"
+  },
+  {
+    "id": "one-hot",
+    "stage": "ml",
+    "title": "One-hot encoding",
+    "level": 1,
+    "description": [
+      "Write `one_hot(labels)` that returns a pair: the sorted list of distinct labels, and a list of rows with a 1 in the column of each label and 0 elsewhere."
+    ],
+    "starter": "def one_hot(labels):\n    pass\n",
+    "tests": "check(\"colours\", lambda: one_hot([\"red\", \"blue\", \"red\"]), ([\"blue\", \"red\"], [[0, 1], [1, 0], [0, 1]]))\ncheck(\"one class\", lambda: one_hot([\"a\", \"a\"]), ([\"a\"], [[1], [1]]))\ncheck(\"numbers\", lambda: one_hot([3, 1, 2]), ([1, 2, 3], [[0, 0, 1], [1, 0, 0], [0, 1, 0]]), hidden=True)\ncheck(\"empty\", lambda: one_hot([]), ([], []), hidden=True)\n"
+  },
+  {
+    "id": "precision-recall",
+    "stage": "ml",
+    "title": "Accuracy, precision and recall",
+    "level": 2,
+    "description": [
+      "Write `scores(actual, predicted)` for two lists of 0s and 1s. Return the tuple `(accuracy, precision, recall)`.",
+      "If nothing was predicted positive, precision is 0. If there are no real positives, recall is 0."
+    ],
+    "starter": "def scores(actual, predicted):\n    pass\n",
+    "tests": "check(\"mixed\", lambda: scores([1, 0, 1, 1, 0], [1, 0, 0, 1, 1]), (0.6, 2 / 3, 2 / 3))\ncheck(\"perfect\", lambda: scores([1, 0], [1, 0]), (1.0, 1.0, 1.0))\ncheck(\"never predicts 1\", lambda: scores([1, 0, 0], [0, 0, 0]), (2 / 3, 0, 0), hidden=True)\ncheck(\"no positives\", lambda: scores([0, 0], [1, 0]), (0.5, 0, 0), hidden=True)\n"
+  },
+  {
+    "id": "knn",
+    "stage": "ml",
+    "title": "k-nearest neighbours",
+    "level": 3,
+    "description": [
+      "Write `knn_predict(train_X, train_y, x, k)`: find the `k` training points closest to `x` (straight-line distance) and return the most common label among them.",
+      "If labels tie, return the smallest label. Points are lists of numbers."
+    ],
+    "starter": "def knn_predict(train_X, train_y, x, k):\n    pass\n",
+    "tests": "X = [[0, 0], [0, 1], [5, 5], [6, 5], [5, 6]]\ny = [\"a\", \"a\", \"b\", \"b\", \"b\"]\ncheck(\"near the a's\", lambda: knn_predict(X, y, [0, 0.4], 1), \"a\")\ncheck(\"near the b's\", lambda: knn_predict(X, y, [5, 5.2], 3), \"b\")\ncheck(\"tie goes to smallest\", lambda: knn_predict([[0], [2]], [1, 0], [1], 2), 0, hidden=True)\ncheck(\"k covers all\", lambda: knn_predict(X, y, [0, 0], 5), \"b\", hidden=True)\n"
+  },
+  {
+    "id": "dense-relu",
+    "stage": "dl",
+    "title": "A dense layer with ReLU",
+    "level": 1,
+    "description": [
+      "Write `dense_relu(x, W, b)` with NumPy: compute `x @ W + b`, then set every negative value to 0."
+    ],
+    "starter": "import numpy as np\n\ndef dense_relu(x, W, b):\n    pass\n",
+    "tests": "import numpy as np\ncheck(\"one input\", lambda: dense_relu(np.array([1.0, 2.0]), np.array([[1.0, -1.0], [1.0, -1.0]]), np.array([0.0, 0.0])), [3.0, 0.0])\ncheck(\"bias\", lambda: dense_relu(np.array([0.0]), np.array([[5.0, 5.0]]), np.array([-1.0, 2.0])), [0.0, 2.0])\ncheck(\"batch of 2\", lambda: dense_relu(np.array([[1.0], [-1.0]]), np.array([[2.0]]), np.array([0.5])), [[2.5], [0.0]], hidden=True)\n"
+  },
+  {
+    "id": "softmax",
+    "stage": "dl",
+    "title": "Stable softmax",
+    "level": 2,
+    "description": [
+      "Write `softmax(z)` for a 1D NumPy array: return probabilities that are all positive and add up to 1.",
+      "It must not overflow for large inputs such as `[1000, 1001]`. Hint: subtract the maximum first."
+    ],
+    "starter": "import numpy as np\n\ndef softmax(z):\n    pass\n",
+    "tests": "import numpy as np\ncheck(\"[0, 0]\", lambda: softmax(np.array([0.0, 0.0])), [0.5, 0.5])\ncheck(\"sums to 1\", lambda: round(float(softmax(np.array([1.0, 2.0, 3.0])).sum()), 6), 1.0)\ncheck(\"large values\", lambda: softmax(np.array([1000.0, 1001.0])), [0.26894142, 0.73105858], hidden=True)\ncheck(\"known values\", lambda: softmax(np.array([1.0, 2.0, 3.0])), [0.09003057, 0.24472847, 0.66524096], hidden=True)\n"
+  },
+  {
+    "id": "cross-entropy",
+    "stage": "dl",
+    "title": "Cross-entropy loss",
+    "level": 3,
+    "description": [
+      "Write `cross_entropy(probs, labels)`. `probs` is a 2D NumPy array with one row of class probabilities per example; `labels` holds the right class index for each row.",
+      "Return the mean of `-log(probability of the right class)` as a float."
+    ],
+    "starter": "import numpy as np\n\ndef cross_entropy(probs, labels):\n    pass\n",
+    "tests": "import numpy as np\ncheck(\"certain and right\", lambda: cross_entropy(np.array([[1.0, 0.0]]), [0]), 0.0)\ncheck(\"50/50\", lambda: cross_entropy(np.array([[0.5, 0.5]]), [1]), 0.69314718)\ncheck(\"batch\", lambda: cross_entropy(np.array([[0.9, 0.1], [0.2, 0.8]]), [0, 1]), 0.16425203, hidden=True)\ncheck(\"returns a float\", lambda: type(cross_entropy(np.array([[0.5, 0.5]]), [0])).__name__ in (\"float\", \"float64\"), True, hidden=True)\n"
+  },
+  {
+    "id": "cosine",
+    "stage": "llm",
+    "title": "Cosine similarity",
+    "level": 1,
+    "description": [
+      "Write `cosine(a, b)` for two lists of numbers: the dot product divided by the product of their lengths.",
+      "If either vector is all zeros, return `0.0`."
+    ],
+    "starter": "import math\n\ndef cosine(a, b):\n    pass\n",
+    "tests": "check(\"same direction\", lambda: cosine([1, 2], [2, 4]), 1.0)\ncheck(\"at right angles\", lambda: cosine([1, 0], [0, 3]), 0.0)\ncheck(\"opposite\", lambda: cosine([1, 1], [-2, -2]), -1.0, hidden=True)\ncheck(\"zero vector\", lambda: cosine([0, 0], [1, 2]), 0.0, hidden=True)\n"
+  },
+  {
+    "id": "bpe-pair",
+    "stage": "llm",
+    "title": "Most common pair",
+    "level": 3,
+    "description": [
+      "One step of byte-pair encoding: write `most_common_pair(tokens)` that returns the adjacent pair `(a, b)` that appears most often in the list.",
+      "If pairs tie, return the one that appears first. If there are fewer than 2 tokens, return `None`."
+    ],
+    "starter": "def most_common_pair(tokens):\n    pass\n",
+    "tests": "check(\"l-o wins\", lambda: most_common_pair(list(\"lowlow\")), (\"l\", \"o\"))\ncheck(\"too short\", lambda: most_common_pair([\"a\"]), None)\ncheck(\"tie: first seen\", lambda: most_common_pair(list(\"abcd\")), (\"a\", \"b\"), hidden=True)\ncheck(\"overlapping\", lambda: most_common_pair(list(\"aaab\")), (\"a\", \"a\"), hidden=True)\n"
+  },
+  {
+    "id": "attention",
+    "stage": "llm",
+    "title": "Scaled dot-product attention",
+    "level": 4,
+    "description": [
+      "Write `attention(Q, K, V)` with NumPy. `Q`, `K` and `V` are 2D arrays with one row per token.",
+      "Compute `Q @ K.T / sqrt(d)` where `d` is the number of columns of `K`, apply softmax to each row, then multiply by `V`."
+    ],
+    "starter": "import numpy as np\n\ndef attention(Q, K, V):\n    pass\n",
+    "tests": "import numpy as np\nI = np.eye(2)\ncheck(\"identical keys share evenly\", lambda: attention(np.ones((1, 2)), np.ones((2, 2)), np.array([[0.0], [2.0]])), [[1.0]])\ncheck(\"output shape\", lambda: attention(np.zeros((3, 4)), np.zeros((5, 4)), np.zeros((5, 2))).shape, (3, 2))\ncheck(\"known values\", lambda: attention(I * 2, I * 2, np.array([[1.0, 0.0], [0.0, 1.0]])), [[0.94419278, 0.05580722], [0.05580722, 0.94419278]], hidden=True)\ncheck(\"large scores stay stable\", lambda: np.isfinite(attention(np.full((1, 2), 500.0), np.full((2, 2), 500.0), np.ones((2, 1)))).all(), True, hidden=True)\n"
+  },
+  {
+    "id": "build-prompt",
+    "stage": "apps",
+    "title": "Build a RAG prompt",
+    "level": 1,
+    "description": [
+      "Write `build_prompt(passages, question)` that returns exactly this text, with one line per passage starting with `- `:",
+      "`Answer only from these passages:` on the first line, then the passage lines, then an empty line, then `Question: ` followed by the question."
+    ],
+    "starter": "def build_prompt(passages, question):\n    pass\n",
+    "tests": "check(\"two passages\", lambda: build_prompt([\"A is 1.\", \"B is 2.\"], \"What is A?\"), \"Answer only from these passages:\\n- A is 1.\\n- B is 2.\\n\\nQuestion: What is A?\")\ncheck(\"one passage\", lambda: build_prompt([\"Only one.\"], \"Why?\"), \"Answer only from these passages:\\n- Only one.\\n\\nQuestion: Why?\", hidden=True)\n"
+  },
+  {
+    "id": "top-k",
+    "stage": "apps",
+    "title": "Keyword retrieval",
+    "level": 2,
+    "description": [
+      "Write `top_k(question, docs, k)` that returns the `k` documents sharing the most words with the question.",
+      "Compare lower-case words with the punctuation `. , ? !` stripped from their ends. When scores tie, keep the documents' original order."
+    ],
+    "starter": "def top_k(question, docs, k):\n    pass\n",
+    "tests": "docs = [\"Refunds take 30 days.\", \"Shipping takes 3 days.\", \"Express shipping is next day.\"]\ncheck(\"express shipping\", lambda: top_k(\"How fast is express shipping?\", docs, 1), [\"Express shipping is next day.\"])\ncheck(\"k = 2\", lambda: top_k(\"express shipping days\", docs, 2), [\"Shipping takes 3 days.\", \"Express shipping is next day.\"])\ncheck(\"ties keep order\", lambda: top_k(\"nothing matches\", docs, 2), [\"Refunds take 30 days.\", \"Shipping takes 3 days.\"], hidden=True)\ncheck(\"case insensitive\", lambda: top_k(\"REFUNDS?\", docs, 1), [\"Refunds take 30 days.\"], hidden=True)\n"
+  },
+  {
+    "id": "pass-rate",
+    "stage": "apps",
+    "title": "Grade the answers",
+    "level": 2,
+    "description": [
+      "Write `pass_rate(answers, must_include)`. Both are lists of the same length: `must_include[i]` is a list of keywords that answer `i` must all contain (ignoring case).",
+      "Return the fraction of answers that pass, as a float. An empty list scores 0.0."
+    ],
+    "starter": "def pass_rate(answers, must_include):\n    pass\n",
+    "tests": "check(\"two of three\", lambda: pass_rate([\"30 days\", \"Monday\", \"no idea\"], [[\"30 days\"], [\"monday\"], [\"don't know\"]]), 2 / 3)\ncheck(\"needs every keyword\", lambda: pass_rate([\"Monday to Friday\"], [[\"monday\", \"sunday\"]]), 0.0)\ncheck(\"empty\", lambda: pass_rate([], []), 0.0, hidden=True)\ncheck(\"ignores case\", lambda: pass_rate([\"I DON'T KNOW\"], [[\"don't know\"]]), 1.0, hidden=True)\n"
+  }
+]

@@ -1,0 +1,438 @@
+{
+ "u14-l1": {
+  "objective": "Ask a database questions with SELECT, WHERE and ORDER BY.",
+  "explain": [
+   "A database keeps data in tables, like sheets in a spreadsheet: each **column** has a name and a type, each **row** is one record. Unlike a list, the data stays when your program ends, and many programs can use it at once.",
+   "You talk to it in SQL. `SELECT title, price FROM books` reads two columns, and `SELECT *` reads all of them. `WHERE price < 8` keeps matching rows, and `ORDER BY price DESC` sorts from high to low.",
+   "SQL can also count and add up: `SELECT COUNT(*) FROM books` or `SELECT AVG(price) FROM books`. In SQL, one `=` compares, and text goes in single quotes."
+  ],
+  "example": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE books (title TEXT, price REAL, year INTEGER)\")\ndb.executemany(\"INSERT INTO books VALUES (?, ?, ?)\",\n    [(\"Dune\", 9.5, 1965), (\"Emma\", 7.0, 1815), (\"Holes\", 6.5, 1998)])\nfor row in db.execute(\"SELECT title, price FROM books WHERE price < 8 ORDER BY price\"):\n    print(row)",
+  "exercises": [
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "SELECT",
+      "Which columns to read"
+     ],
+     [
+      "FROM",
+      "Which table"
+     ],
+     [
+      "WHERE",
+      "Which rows to keep"
+     ],
+     [
+      "ORDER BY",
+      "How to sort"
+     ],
+     [
+      "COUNT(*)",
+      "How many rows"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "choice",
+    "prompt": "Which query finds books that cost more than 8?",
+    "options": [
+     "SELECT * FROM books WHERE price > 8",
+     "SELECT books WHERE price > 8",
+     "FROM books SELECT price > 8",
+     "SELECT * FROM books IF price > 8"
+    ],
+    "answer": 0,
+    "explain": "The order is always SELECT, FROM, WHERE."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE books (title TEXT, price REAL, year INTEGER)\")\ndb.executemany(\"INSERT INTO books VALUES (?, ?, ?)\",\n    [(\"Dune\", 9.5, 1965), (\"Emma\", 7.0, 1815), (\"Holes\", 6.5, 1998)])\nprint(db.execute(\"SELECT title FROM books ORDER BY year\").fetchall()[0])",
+    "options": [
+     "('Emma',)",
+     "('Dune',)",
+     "Emma"
+    ],
+    "answer": 0,
+    "explain": "Sorted by year, 1815 comes first. Each row is a tuple, even with one column."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE books (title TEXT, price REAL, year INTEGER)\")\ndb.executemany(\"INSERT INTO books VALUES (?, ?, ?)\",\n    [(\"Dune\", 9.5, 1965), (\"Emma\", 7.0, 1815), (\"Holes\", 6.5, 1998)])\nprint(db.execute(\"SELECT COUNT(*) FROM books WHERE price < 8\").fetchone()[0])",
+    "options": [
+     "2",
+     "3",
+     "7.0"
+    ],
+    "answer": 0,
+    "explain": "Emma (7.0) and Holes (6.5) cost less than 8."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gaps to list the newest books first.",
+    "code": "SELECT title ___ books ORDER BY year ___",
+    "bank": [
+     "FROM",
+     "IN",
+     "DESC",
+     "ASC"
+    ],
+    "answers": [
+     "FROM",
+     "DESC"
+    ],
+    "explain": "`DESC` sorts from the largest value to the smallest. The default is `ASC`, the other way round."
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE pets (name TEXT)\")\nprint(db.execute(\"SELECT age FROM pets\").fetchall())",
+    "answer": 3,
+    "explain": "The table has no column called `age`, only `name`.",
+    "raises": "OperationalError"
+   },
+   {
+    "type": "write",
+    "prompt": "Set `query` to SQL that reads the `title` of every book from after 1900, cheapest first.",
+    "starter": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE books (title TEXT, price REAL, year INTEGER)\")\ndb.executemany(\"INSERT INTO books VALUES (?, ?, ?)\",\n    [(\"Dune\", 9.5, 1965), (\"Emma\", 7.0, 1815), (\"Holes\", 6.5, 1998)])\n\nquery = \"\"\n",
+    "tests": "check(\"titles\", lambda: [r[0] for r in db.execute(query)], [\"Holes\", \"Dune\"])\ncheck(\"uses WHERE\", lambda: \"WHERE\" in query.upper(), True)\n",
+    "solution": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE books (title TEXT, price REAL, year INTEGER)\")\ndb.executemany(\"INSERT INTO books VALUES (?, ?, ?)\",\n    [(\"Dune\", 9.5, 1965), (\"Emma\", 7.0, 1815), (\"Holes\", 6.5, 1998)])\n\nquery = \"SELECT title FROM books WHERE year > 1900 ORDER BY price\"\n",
+    "hint": "Start with `SELECT title FROM books`, then add `WHERE year > 1900` and `ORDER BY price`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u14-l2": {
+  "objective": "Create tables and add, change and delete rows from Python with sqlite3.",
+  "explain": [
+   "SQLite is a small database that lives in one file, and Python's `sqlite3` module comes built in. `sqlite3.connect(\"shop.db\")` opens the file, or makes it. The name `\":memory:\"` gives a temporary database, handy for practice and tests.",
+   "`db.execute(...)` runs one statement. `CREATE TABLE` makes a table, `INSERT INTO` adds a row, `UPDATE` changes rows and `DELETE` removes them. Without a `WHERE`, UPDATE and DELETE touch **every** row.",
+   "Changes are saved only when you call `db.commit()`. Writing `with db:` commits for you when the block succeeds, and undoes everything if an error happens inside it."
+  ],
+  "example": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\nwith db:\n    db.execute(\"CREATE TABLE tasks (name TEXT, done INTEGER)\")\n    db.execute(\"INSERT INTO tasks VALUES ('Water plants', 0)\")\n    db.execute(\"INSERT INTO tasks VALUES ('Buy milk', 0)\")\n    db.execute(\"UPDATE tasks SET done = 1 WHERE name = 'Buy milk'\")\nprint(db.execute(\"SELECT * FROM tasks\").fetchall())",
+  "exercises": [
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "CREATE TABLE",
+      "Makes a new table"
+     ],
+     [
+      "INSERT INTO",
+      "Adds a row"
+     ],
+     [
+      "UPDATE",
+      "Changes rows"
+     ],
+     [
+      "DELETE FROM",
+      "Removes rows"
+     ],
+     [
+      "commit()",
+      "Saves the changes"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "choice",
+    "prompt": "What does `DELETE FROM tasks` do?",
+    "options": [
+     "Removes every row of the table",
+     "Removes the first row",
+     "Removes the table itself",
+     "Nothing: it needs a WHERE"
+    ],
+    "answer": 0,
+    "explain": "Without a WHERE, every row goes. The empty table stays."
+   },
+   {
+    "type": "arrange",
+    "prompt": "Put the lines in order to save a row and read it back.",
+    "lines": [
+     "import sqlite3",
+     "db = sqlite3.connect(\":memory:\")",
+     "db.execute(\"CREATE TABLE t (n INTEGER)\")",
+     "db.execute(\"INSERT INTO t VALUES (5)\")",
+     "print(db.execute(\"SELECT n FROM t\").fetchone())"
+    ],
+    "explain": "Connect, make the table, add the row, then read it.",
+    "expect": "(5,)"
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (n INTEGER)\")\nfor i in range(4):\n    db.execute(\"INSERT INTO t VALUES (?)\", (i,))\ndb.execute(\"DELETE FROM t WHERE n > 1\")\nprint(db.execute(\"SELECT COUNT(*) FROM t\").fetchone()[0])",
+    "options": [
+     "2",
+     "4",
+     "0"
+    ],
+    "answer": 0,
+    "explain": "The rows 2 and 3 are removed, so 0 and 1 are left."
+   },
+   {
+    "type": "choice",
+    "prompt": "Your program adds rows, but they're gone the next time it runs. What did you probably forget?",
+    "options": [
+     "To commit the changes",
+     "To sort the rows",
+     "To name the columns",
+     "To close the editor"
+    ],
+    "answer": 0,
+    "explain": "Without `commit()` or `with db:`, the changes are thrown away when the connection closes."
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE t (a TEXT, b TEXT)\")\ndb.execute(\"INSERT INTO t VALUES ('x')\")",
+    "answer": 3,
+    "explain": "The table has two columns, but only one value is given.",
+    "raises": "OperationalError"
+   },
+   {
+    "type": "write",
+    "prompt": "Write `add_score(db, name, points)`: add a row to the `scores` table (columns `name` and `points`), and return how many rows the table has now.",
+    "starter": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE scores (name TEXT, points INTEGER)\")\n\ndef add_score(db, name, points):\n    pass\n",
+    "tests": "check(\"first row\", lambda: add_score(db, \"Ana\", 10), 1)\ncheck(\"second row\", lambda: add_score(db, \"Bo\", 7), 2)\ncheck(\"saved values\", lambda: db.execute(\"SELECT * FROM scores\").fetchall(), [(\"Ana\", 10), (\"Bo\", 7)])\n",
+    "solution": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE scores (name TEXT, points INTEGER)\")\n\ndef add_score(db, name, points):\n    with db:\n        db.execute(\"INSERT INTO scores VALUES (?, ?)\", (name, points))\n    return db.execute(\"SELECT COUNT(*) FROM scores\").fetchone()[0]\n",
+    "hint": "`db.execute(\"INSERT INTO scores VALUES (?, ?)\", (name, points))` adds the row. Then read `SELECT COUNT(*) FROM scores`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u14-l3": {
+  "objective": "Put values into SQL safely, and combine two tables with a JOIN.",
+  "explain": [
+   "Never build SQL with f-strings from what someone typed. A name like `x' OR '1'='1` can turn your question into a different one. This attack is called **SQL injection**.",
+   "Put a `?` where each value goes and pass the values separately: `db.execute(\"SELECT * FROM users WHERE name = ?\", (name,))`. The database then treats them as plain values, whatever they contain. One value still needs a tuple, so keep the comma.",
+   "Tables point at each other with ids. `JOIN` puts matching rows side by side: `SELECT orders.item, users.name FROM orders JOIN users ON orders.user_id = users.id`. `GROUP BY` then lets you count or add up per person."
+  ],
+  "example": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.executescript(\"\"\"\nCREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE orders (user_id INTEGER, item TEXT);\nINSERT INTO users VALUES (1, 'Ana'), (2, 'Bo');\nINSERT INTO orders VALUES (1, 'Pen'), (1, 'Cup'), (2, 'Hat');\n\"\"\")\nsql = \"\"\"SELECT users.name, COUNT(*) FROM orders\nJOIN users ON orders.user_id = users.id\nGROUP BY users.name\"\"\"\nfor row in db.execute(sql):\n    print(row)",
+  "exercises": [
+   {
+    "type": "choice",
+    "prompt": "Which line is safe when `name` comes from a user?",
+    "options": [
+     "db.execute(\"SELECT * FROM users WHERE name = ?\", (name,))",
+     "db.execute(f\"SELECT * FROM users WHERE name = '{name}'\")",
+     "db.execute(\"SELECT * FROM users WHERE name = \" + name)",
+     "db.execute(\"SELECT * FROM users WHERE name = %s\" % name)"
+    ],
+    "answer": 0,
+    "explain": "Only the `?` keeps the value apart from the SQL."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "name = \"x' OR '1'='1\"\nprint(f\"SELECT * FROM users WHERE name = '{name}'\")",
+    "options": [
+     "SELECT * FROM users WHERE name = 'x' OR '1'='1'",
+     "SELECT * FROM users WHERE name = 'x'",
+     "SELECT * FROM users WHERE name = '?'"
+    ],
+    "answer": 0,
+    "explain": "The typed text has become part of the query. `'1'='1'` is always true, so every user would be returned."
+   },
+   {
+    "type": "choice",
+    "prompt": "What does `JOIN users ON orders.user_id = users.id` do?",
+    "options": [
+     "Pairs each order with the user it belongs to",
+     "Adds the orders to the users table",
+     "Deletes orders without a user",
+     "Sorts orders by user"
+    ],
+    "answer": 0,
+    "explain": "Rows are matched where the ids are equal. Neither table is changed."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gaps to insert a value safely.",
+    "code": "db.execute(\"INSERT INTO users (name) VALUES (___)\", (name___))",
+    "bank": [
+     "?",
+     ",",
+     "name",
+     ")"
+    ],
+    "answers": [
+     "?",
+     ","
+    ],
+    "explain": "`?` marks the place, and `(name,)` is a tuple with one value."
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE users (name TEXT)\")\ndb.execute(\"INSERT INTO users VALUES (?)\", (\"Ana\"))",
+    "answer": 3,
+    "explain": "`(\"Ana\")` is only text in brackets, so its 3 letters count as 3 values. Write `(\"Ana\",)`.",
+    "raises": "ProgrammingError"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "?",
+      "Place for a value"
+     ],
+     [
+      "JOIN … ON",
+      "Pairs rows of two tables"
+     ],
+     [
+      "GROUP BY",
+      "One result per group"
+     ],
+     [
+      "PRIMARY KEY",
+      "Unique id of a row"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "Write `total_for(db, name)`: the sum of `amount` in `orders` for the user with that name. Use `?`, and return 0 when there are no orders.",
+    "starter": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.executescript(\"\"\"\nCREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE orders (user_id INTEGER, amount INTEGER);\nINSERT INTO users VALUES (1, 'Ana'), (2, 'Bo');\nINSERT INTO orders VALUES (1, 30), (1, 12), (2, 5);\n\"\"\")\n\ndef total_for(db, name):\n    pass\n",
+    "tests": "check(\"Ana\", lambda: total_for(db, \"Ana\"), 42)\ncheck(\"nobody\", lambda: total_for(db, \"Zed\"), 0)\ncheck(\"safe from injection\", lambda: total_for(db, \"x' OR '1'='1\"), 0, hidden=True)\n",
+    "solution": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.executescript(\"\"\"\nCREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE orders (user_id INTEGER, amount INTEGER);\nINSERT INTO users VALUES (1, 'Ana'), (2, 'Bo');\nINSERT INTO orders VALUES (1, 30), (1, 12), (2, 5);\n\"\"\")\n\ndef total_for(db, name):\n    row = db.execute(\"\"\"SELECT SUM(amount) FROM orders\n        JOIN users ON orders.user_id = users.id WHERE users.name = ?\"\"\", (name,)).fetchone()\n    return row[0] or 0\n",
+    "hint": "Join the two tables, add `WHERE users.name = ?`, and read `SUM(amount)`. With no rows the sum is `None`, so return `row[0] or 0`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u14-l4": {
+  "objective": "Read the answers of web APIs and handle the ways a request can fail.",
+  "explain": [
+   "An **API** lets your program ask another one for data over the web. You send a request to an address, such as `https://api.example.com/weather?city=Oslo`, and usually get **JSON** back: text that looks like Python dictionaries and lists.",
+   "`json.loads(text)` turns JSON into Python data, and `json.dumps(data)` turns data into JSON. JSON writes `true`, `false` and `null` where Python has `True`, `False` and `None`.",
+   "Every answer has a **status code**: 200 means OK, 404 not found, 401 not signed in, 429 too many requests, and 500 or above a problem on the server. Check it before using the data, and set a timeout so your program never waits for ever."
+  ],
+  "example": "import json\n\ntext = '{\"city\": \"Oslo\", \"temp\": -3, \"snow\": true, \"wind\": null}'\ndata = json.loads(text)\nprint(data[\"city\"], data[\"temp\"])\nprint(data[\"snow\"], data[\"wind\"])\nprint(json.dumps({\"ok\": True, \"items\": [1, 2]}))",
+  "exercises": [
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "200",
+      "OK"
+     ],
+     [
+      "404",
+      "Not found"
+     ],
+     [
+      "429",
+      "Too many requests"
+     ],
+     [
+      "500",
+      "Problem on the server"
+     ],
+     [
+      "401",
+      "Not signed in"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import json\ndata = json.loads('{\"tags\": [\"a\", \"b\"], \"ok\": true}')\nprint(data[\"tags\"][1], data[\"ok\"])",
+    "options": [
+     "b True",
+     "a true",
+     "b true"
+    ],
+    "answer": 0,
+    "explain": "JSON's `true` becomes Python's `True`, and lists count from 0."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import json\nprint(json.dumps({\"n\": None, \"x\": 1.5}))",
+    "options": [
+     "{\"n\": null, \"x\": 1.5}",
+     "{'n': None, 'x': 1.5}",
+     "{\"n\": \"None\", \"x\": \"1.5\"}"
+    ],
+    "answer": 0,
+    "explain": "`None` is written as `null`, and JSON always uses double quotes."
+   },
+   {
+    "type": "choice",
+    "prompt": "An API answers with 429. What should your program do?",
+    "options": [
+     "Wait a little, then try again",
+     "Try again at once, many times",
+     "Read the data as usual",
+     "Delete the address"
+    ],
+    "answer": 0,
+    "explain": "You sent too many requests. Trying again straight away makes it worse."
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "import json\ntext = \"{'name': 'Ana'}\"\ndata = json.loads(text)\nprint(data[\"name\"])",
+    "answer": 2,
+    "explain": "JSON needs double quotes around text, so this can't be read.",
+    "raises": "JSONDecodeError"
+   },
+   {
+    "type": "choice",
+    "prompt": "Where should a secret API key live?",
+    "options": [
+     "In an environment variable, outside the code",
+     "At the top of the script",
+     "In the address you share",
+     "In a comment"
+    ],
+    "answer": 0,
+    "explain": "Code gets shared and copied. `os.environ[\"API_KEY\"]` keeps the key out of it."
+   },
+   {
+    "type": "write",
+    "prompt": "Write `temperature(status, body)`: return the number under `\"temp\"` in the JSON text `body` when `status` is 200. Return `None` for any other status or when `\"temp\"` is missing.",
+    "starter": "import json\n\ndef temperature(status, body):\n    pass\n",
+    "tests": "check(\"OK\", lambda: temperature(200, '{\"temp\": 21}'), 21)\ncheck(\"not found\", lambda: temperature(404, \"Not found\"), None)\ncheck(\"no temp\", lambda: temperature(200, \"{}\"), None, hidden=True)\ncheck(\"zero degrees\", lambda: temperature(200, '{\"temp\": 0}'), 0, hidden=True)\n",
+    "solution": "import json\n\ndef temperature(status, body):\n    if status != 200:\n        return None\n    return json.loads(body).get(\"temp\")\n",
+    "hint": "Check `status != 200` first: an error page may not be JSON at all. `.get(\"temp\")` gives `None` when the key is missing.",
+    "explain": ""
+   }
+  ]
+ },
+ "u14-c": {
+  "objective": "Take the JSON answer of an API and save it in a database, without doubles.",
+  "explain": [
+   "This is what many real programs do all day: fetch, check, store. `INSERT OR REPLACE` updates the row when the primary key already exists, so running the program twice doesn't store anything twice.",
+   "The table `cities` has the columns `name` (the primary key) and `temp`. Skip every item without a `\"temp\"`."
+  ],
+  "example": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE cities (name TEXT PRIMARY KEY, temp REAL)\")\ndb.execute(\"INSERT OR REPLACE INTO cities VALUES (?, ?)\", (\"Oslo\", -3))\ndb.execute(\"INSERT OR REPLACE INTO cities VALUES (?, ?)\", (\"Oslo\", 1))\nprint(db.execute(\"SELECT * FROM cities\").fetchall())",
+  "exercises": [
+   {
+    "type": "write",
+    "prompt": "Write `save(db, body)`: `body` is JSON such as `[{\"name\": \"Oslo\", \"temp\": 1}]`. Store each item in `cities` and return how many items were stored.",
+    "starter": "import json\nimport sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE cities (name TEXT PRIMARY KEY, temp REAL)\")\n\ndef save(db, body):\n    pass\n",
+    "tests": "check(\"two cities\", lambda: save(db, '[{\"name\": \"Oslo\", \"temp\": 1}, {\"name\": \"Rome\", \"temp\": 15}]'), 2)\ncheck(\"skips a missing temp\", lambda: save(db, '[{\"name\": \"Bern\"}, {\"name\": \"Oslo\", \"temp\": 4}]'), 1)\ncheck(\"no doubles\", lambda: db.execute(\"SELECT name, temp FROM cities ORDER BY name\").fetchall(), [(\"Oslo\", 4.0), (\"Rome\", 15.0)])\ncheck(\"empty list\", lambda: save(db, \"[]\"), 0, hidden=True)\ncheck(\"zero is a temperature\", lambda: save(db, '[{\"name\": \"Kyiv\", \"temp\": 0}]'), 1, hidden=True)\n",
+    "solution": "import json\nimport sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE cities (name TEXT PRIMARY KEY, temp REAL)\")\n\ndef save(db, body):\n    rows = [(c[\"name\"], c[\"temp\"]) for c in json.loads(body) if \"temp\" in c]\n    with db:\n        db.executemany(\"INSERT OR REPLACE INTO cities VALUES (?, ?)\", rows)\n    return len(rows)\n",
+    "hint": "Build a list of `(name, temp)` tuples for the items that have `\"temp\"`, then use `executemany` with two `?`.",
+    "explain": ""
+   }
+  ]
+ }
+}

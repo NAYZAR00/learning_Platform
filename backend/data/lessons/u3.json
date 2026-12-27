@@ -1,0 +1,478 @@
+{
+ "u3-l1": {
+  "objective": "Compare values and get True or False answers.",
+  "explain": [
+   "Comparisons ask a yes-or-no question and give a `bool`: either `True` or `False`.",
+   "The operators are `==` (equal), `!=` (not equal), `<`, `>`, `<=` and `>=`. Don't mix up `==`, which compares, with `=`, which stores.",
+   "Strings can be compared too, but exactly: `\"cat\" == \"Cat\"` is `False` because capitals count."
+  ],
+  "example": "print(5 > 3)\nprint(5 == 5.0)\nprint(\"cat\" == \"Cat\")\nage = 17\nprint(age >= 18)",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(3 > 7)",
+    "options": [
+     "False",
+     "True",
+     "3 > 7"
+    ],
+    "answer": 0,
+    "explain": "3 is not greater than 7."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(10 != 10)",
+    "options": [
+     "False",
+     "True",
+     "10"
+    ],
+    "answer": 0,
+    "explain": "`!=` asks \"are they different?\" They're not."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "==",
+      "Equal to"
+     ],
+     [
+      "!=",
+      "Not equal to"
+     ],
+     [
+      ">=",
+      "Greater than or equal to"
+     ],
+     [
+      "=",
+      "Stores a value"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(\"apple\" == \"Apple\")",
+    "options": [
+     "False",
+     "True"
+    ],
+    "answer": 0,
+    "explain": "Capital and small letters are different characters."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so `is_adult` is True for anyone aged 18 or over.",
+    "code": "age = 20\nis_adult = age ___ 18\nprint(is_adult)",
+    "bank": [
+     ">=",
+     "=",
+     "=>",
+     ">"
+    ],
+    "answers": [
+     ">="
+    ],
+    "explain": "`>=` includes 18 itself. Python writes it `>=`, never `=>`.",
+    "expect": "True"
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "x = 4\ny = 4\nsame = x === y\nprint(same)",
+    "answer": 2,
+    "explain": "Python compares with two equals signs, `==`. There is no `===`.",
+    "raises": "SyntaxError"
+   },
+   {
+    "type": "choice",
+    "prompt": "What type is the result of `4 < 9`?",
+    "options": [
+     "bool",
+     "int",
+     "str",
+     "float"
+    ],
+    "answer": 0,
+    "explain": "Every comparison gives `True` or `False`, which are bools."
+   },
+   {
+    "type": "write",
+    "prompt": "Set `passed` to a comparison that is `True` when `score` is at least `pass_mark`.",
+    "starter": "score = 72\npass_mark = 50\n",
+    "tests": "check(\"passed\", lambda: passed, True)\ncheck(\"is a bool\", lambda: type(passed).__name__, \"bool\")\ncheck(\"exactly the pass mark passes\", lambda: rerun(score=50)[\"passed\"], True, hidden=True)\ncheck(\"below fails\", lambda: rerun(score=49)[\"passed\"], False, hidden=True)\n",
+    "solution": "score = 72\npass_mark = 50\npassed = score >= pass_mark\n",
+    "hint": "\"At least\" means greater than or equal: `score >= pass_mark`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u3-l2": {
+  "objective": "Run code only when a condition is true, with if and else.",
+  "explain": [
+   "`if` runs a block of code only when its condition is `True`. The line ends with a colon `:`, and the lines that belong to it are indented, usually by 4 spaces.",
+   "`else:` gives a block that runs when the condition is `False`. Exactly one of the two blocks runs.",
+   "Code that is not indented runs afterwards either way. Indentation is how Python knows where a block ends, so it has to be consistent."
+  ],
+  "example": "temp = 31\nif temp > 25:\n    print(\"Wear shorts\")\nelse:\n    print(\"Bring a jacket\")\nprint(\"Have a nice day\")",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "x = 3\nif x > 5:\n    print(\"big\")\nelse:\n    print(\"small\")",
+    "options": [
+     "small",
+     "big",
+     "big\nsmall"
+    ],
+    "answer": 0,
+    "explain": "3 > 5 is False, so the else block runs."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "n = 10\nif n > 5:\n    print(\"A\")\nprint(\"B\")",
+    "options": [
+     "A\nB",
+     "A",
+     "B"
+    ],
+    "answer": 0,
+    "explain": "`print(\"B\")` isn't indented, so it runs whatever the condition."
+   },
+   {
+    "type": "arrange",
+    "prompt": "Order the lines so the program prints Teen or older.",
+    "lines": [
+     "age = 15",
+     "if age >= 13:",
+     "    print(\"Teen or older\")",
+     "else:",
+     "    print(\"Child\")"
+    ],
+    "explain": "The value comes first, then the `if`, its block, the `else`, and its block.",
+    "expect": "Teen or older"
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "rain = True\nif rain\n    print(\"Take an umbrella\")",
+    "answer": 1,
+    "explain": "An `if` line must end with a colon.",
+    "raises": "SyntaxError"
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gaps so it prints Top up when the balance is under 50, and All good otherwise.",
+    "code": "balance = 40\nif balance ___ 50:\n    print(\"Top up\")\n___:\n    print(\"All good\")",
+    "bank": [
+     "<",
+     "else",
+     "elif",
+     ">"
+    ],
+    "answers": [
+     "<",
+     "else"
+    ],
+    "explain": "`balance < 50` checks for under 50, and `else:` covers everything else.",
+    "expect": "Top up"
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "if 5 > 2:\nprint(\"yes\")",
+    "answer": 1,
+    "explain": "The line inside the `if` must be indented.",
+    "raises": "IndentationError"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      ":",
+      "Ends the if line"
+     ],
+     [
+      "Indentation",
+      "Marks the lines inside the if"
+     ],
+     [
+      "else",
+      "Runs when the condition is False"
+     ],
+     [
+      "4 spaces",
+      "The usual indent"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "Print `even` if `number` is even, otherwise print `odd`. Hint: an even number has remainder 0 when divided by 2.",
+    "starter": "number = 7\n",
+    "tests": "check(\"7 is odd\", lambda: _OUTPUT.strip(), \"odd\")\ncheck(\"10 is even\", lambda: run_with(number=10), \"even\")\ncheck(\"0 is even\", lambda: run_with(number=0), \"even\", hidden=True)\n",
+    "solution": "number = 7\nif number % 2 == 0:\n    print(\"even\")\nelse:\n    print(\"odd\")\n",
+    "hint": "Check `number % 2 == 0`, then use `else:` for the odd case.",
+    "explain": ""
+   }
+  ]
+ },
+ "u3-l3": {
+  "objective": "Choose between several options with elif.",
+  "explain": [
+   "`elif` (short for \"else if\") adds another condition to check when the ones above were `False`. You can have as many as you need, and an optional `else` at the end.",
+   "Python checks from the top and runs only the **first** block whose condition is `True`, then skips the rest of the chain.",
+   "So order matters: put the most specific or highest test first. If `score >= 50` came before `score >= 90`, a score of 95 would never reach the second test."
+  ],
+  "example": "score = 82\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelif score >= 70:\n    print(\"C\")\nelse:\n    print(\"Keep practising\")",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "t = 15\nif t > 30:\n    print(\"hot\")\nelif t > 10:\n    print(\"mild\")\nelse:\n    print(\"cold\")",
+    "options": [
+     "mild",
+     "cold",
+     "hot"
+    ],
+    "answer": 0,
+    "explain": "15 > 30 is False, 15 > 10 is True, so `mild` prints and the rest is skipped."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "s = 95\nif s >= 50:\n    print(\"pass\")\nelif s >= 90:\n    print(\"excellent\")",
+    "options": [
+     "pass",
+     "excellent",
+     "pass\nexcellent"
+    ],
+    "answer": 0,
+    "explain": "The first true test wins. 95 >= 50 is already True, so the `elif` is never checked."
+   },
+   {
+    "type": "choice",
+    "prompt": "How many blocks in one if / elif / else chain can run?",
+    "options": [
+     "At most one",
+     "All the ones that are True",
+     "Exactly two",
+     "Always all of them"
+    ],
+    "answer": 0,
+    "explain": "Python stops at the first true condition."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so it prints Fine.",
+    "code": "speed = 45\nif speed > 60:\n    print(\"Too fast\")\n___ speed > 30:\n    print(\"Fine\")\nelse:\n    print(\"Too slow\")",
+    "bank": [
+     "elif",
+     "else if",
+     "if",
+     "elseif"
+    ],
+    "answers": [
+     "elif"
+    ],
+    "explain": "Python spells it `elif`.",
+    "expect": "Fine"
+   },
+   {
+    "type": "arrange",
+    "prompt": "Order the lines so the program prints Medium.",
+    "lines": [
+     "level = 2",
+     "if level == 1:",
+     "    print(\"Easy\")",
+     "elif level == 2:",
+     "    print(\"Medium\")",
+     "else:",
+     "    print(\"Hard\")"
+    ],
+    "explain": "`if` first, then `elif`, then `else`, each followed by its indented line.",
+    "expect": "Medium"
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "x = 5\nif x > 3:\n    print(\"big\")\nelse x > 1:\n    print(\"medium\")",
+    "answer": 3,
+    "explain": "`else` takes no condition. To test another condition, use `elif`.",
+    "raises": "SyntaxError"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "if",
+      "Checks the first condition"
+     ],
+     [
+      "elif",
+      "Checks another if the ones above were False"
+     ],
+     [
+      "else",
+      "Runs if nothing above was True"
+     ],
+     [
+      "Order",
+      "Decides which true test wins"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "Print `Calm` if `wind` is below 20, `Breezy` if it is below 50, and `Stormy` otherwise.",
+    "starter": "wind = 45\n",
+    "tests": "check(\"45 is Breezy\", lambda: _OUTPUT.strip(), \"Breezy\")\ncheck(\"10 is Calm\", lambda: run_with(wind=10), \"Calm\")\ncheck(\"80 is Stormy\", lambda: run_with(wind=80), \"Stormy\", hidden=True)\ncheck(\"20 is Breezy\", lambda: run_with(wind=20), \"Breezy\", hidden=True)\ncheck(\"50 is Stormy\", lambda: run_with(wind=50), \"Stormy\", hidden=True)\n",
+    "solution": "wind = 45\nif wind < 20:\n    print(\"Calm\")\nelif wind < 50:\n    print(\"Breezy\")\nelse:\n    print(\"Stormy\")\n",
+    "hint": "Start with `if wind < 20:`, then `elif wind < 50:`, then `else:`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u3-l4": {
+  "objective": "Combine conditions with and, or and not.",
+  "explain": [
+   "`a and b` is `True` only when both are `True`. `a or b` is `True` when at least one is. `not a` flips `True` to `False` and back.",
+   "Use them to ask bigger questions in one `if`: `if age >= 18 and has_ticket:`.",
+   "`not` is applied first, then `and`, then `or`. When it's not obvious, add brackets: `(a or b) and c`."
+  ],
+  "example": "age = 25\nhas_ticket = True\nif age >= 18 and has_ticket:\n    print(\"Welcome in\")\nis_weekend = False\nif not is_weekend:\n    print(\"Work day\")\nprint(True or False)",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(True and False)",
+    "options": [
+     "False",
+     "True"
+    ],
+    "answer": 0,
+    "explain": "`and` needs both sides to be True."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(False or True)",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "explain": "`or` needs just one side to be True."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(not (3 > 2))",
+    "options": [
+     "False",
+     "True"
+    ],
+    "answer": 0,
+    "explain": "3 > 2 is True, and `not` flips it."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "and",
+      "True only if both are True"
+     ],
+     [
+      "or",
+      "True if at least one is True"
+     ],
+     [
+      "not",
+      "Flips True and False"
+     ],
+     [
+      "( )",
+      "Groups what to work out first"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "blanks",
+    "prompt": "We picnic only if it is warm **and** sunny. Fill the gap.",
+    "code": "temp = 22\nsunny = True\nif temp > 20 ___ sunny:\n    print(\"Picnic!\")",
+    "bank": [
+     "and",
+     "or",
+     "not",
+     "&&"
+    ],
+    "answers": [
+     "and"
+    ],
+    "explain": "Both things must be true, so use `and`. Python doesn't use `&&`.",
+    "expect": "Picnic!"
+   },
+   {
+    "type": "choice",
+    "prompt": "Which condition is True when `x` is from 1 to 10, including both?",
+    "options": [
+     "x >= 1 and x <= 10",
+     "x >= 1 or x <= 10",
+     "not x >= 1",
+     "x >= 1 and x >= 10"
+    ],
+    "answer": 0,
+    "explain": "Both limits must hold, so `and`. With `or`, every number would pass."
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "a = 5\nif a > 1 && a < 10:\n    print(\"ok\")",
+    "answer": 1,
+    "explain": "Python writes `and`, not `&&`.",
+    "raises": "SyntaxError"
+   },
+   {
+    "type": "write",
+    "prompt": "Set `leap` to `True` if `year` is a leap year: divisible by 4 and not by 100, or divisible by 400.",
+    "starter": "year = 2024\n",
+    "tests": "check(\"2024\", lambda: leap, True)\ncheck(\"1900 is not\", lambda: rerun(year=1900)[\"leap\"], False)\ncheck(\"2000 is\", lambda: rerun(year=2000)[\"leap\"], True, hidden=True)\ncheck(\"2023 is not\", lambda: rerun(year=2023)[\"leap\"], False, hidden=True)\n",
+    "solution": "year = 2024\nleap = (year % 4 == 0 and year % 100 != 0) or year % 400 == 0\n",
+    "hint": "`year % 4 == 0 and year % 100 != 0`, then `or year % 400 == 0`. Brackets help.",
+    "explain": ""
+   }
+  ]
+ },
+ "u3-c": {
+  "objective": "Turn a score into a letter grade with an if / elif chain.",
+  "explain": [
+   "Grades: 90 and above is `A`, 80 and above `B`, 70 and above `C`, 60 and above `D`, anything lower `F`.",
+   "The tests change `score`, so make sure every boundary works."
+  ],
+  "example": "score = 75\nprint(score >= 70)",
+  "exercises": [
+   {
+    "type": "write",
+    "prompt": "Print the letter grade for `score`.",
+    "starter": "score = 83\n",
+    "tests": "check(\"83 is B\", lambda: _OUTPUT.strip(), \"B\")\ncheck(\"95 is A\", lambda: run_with(score=95), \"A\")\ncheck(\"42 is F\", lambda: run_with(score=42), \"F\")\ncheck(\"90 is A\", lambda: run_with(score=90), \"A\", hidden=True)\ncheck(\"70 is C\", lambda: run_with(score=70), \"C\", hidden=True)\ncheck(\"69 is D\", lambda: run_with(score=69), \"D\", hidden=True)\ncheck(\"60 is D\", lambda: run_with(score=60), \"D\", hidden=True)\ncheck(\"59 is F\", lambda: run_with(score=59), \"F\", hidden=True)\n",
+    "solution": "score = 83\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelif score >= 70:\n    print(\"C\")\nelif score >= 60:\n    print(\"D\")\nelse:\n    print(\"F\")\n",
+    "hint": "Start with the highest grade: `if score >= 90:`, then an `elif` for each lower grade, and `else:` for F.",
+    "explain": ""
+   }
+  ]
+ }
+}

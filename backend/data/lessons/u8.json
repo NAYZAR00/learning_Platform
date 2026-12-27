@@ -1,0 +1,478 @@
+{
+ "u8-l1": {
+  "objective": "Estimate how the running time of code grows with Big-O.",
+  "explain": [
+   "Big-O describes how the work grows as the input gets bigger, ignoring small details. Looping once over n items is **O(n)**: twice the data, about twice the work.",
+   "Work that doesn't depend on the size, like `items[0]` or a dictionary lookup, is **O(1)**. A loop inside a loop over the same items is **O(n²)**: twice the data, four times the work.",
+   "Halving the problem at each step, as binary search does, is **O(log n)**: a million items need only about 20 steps."
+  ],
+  "example": "def count_steps(n):\n    steps = 0\n    for i in range(n):\n        for j in range(n):\n            steps = steps + 1\n    return steps\n\nprint(count_steps(10), count_steps(20))\n\nn = 1_000_000\nhalvings = 0\nwhile n > 1:\n    n = n // 2\n    halvings = halvings + 1\nprint(halvings)",
+  "exercises": [
+   {
+    "type": "choice",
+    "prompt": "What is the Big-O of summing a list with one for loop?",
+    "options": [
+     "O(n)",
+     "O(1)",
+     "O(n²)",
+     "O(log n)"
+    ],
+    "answer": 0,
+    "explain": "Each item is visited once."
+   },
+   {
+    "type": "choice",
+    "prompt": "What is the Big-O of `scores[\"ana\"]` on a dictionary?",
+    "options": [
+     "O(1)",
+     "O(n)",
+     "O(n²)",
+     "O(log n)"
+    ],
+    "answer": 0,
+    "explain": "A dictionary jumps straight to the key, however big it is."
+   },
+   {
+    "type": "choice",
+    "prompt": "What is the Big-O of this code?",
+    "options": [
+     "O(n²)",
+     "O(n)",
+     "O(2n)",
+     "O(1)"
+    ],
+    "answer": 0,
+    "explain": "For each of n items, the inner loop runs n times.",
+    "code": "for a in items:\n    for b in items:\n        print(a, b)"
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "steps = 0\nfor i in range(4):\n    for j in range(4):\n        steps = steps + 1\nprint(steps)",
+    "options": [
+     "16",
+     "8",
+     "4"
+    ],
+    "answer": 0,
+    "explain": "4 × 4 = 16. Nested loops multiply."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "n = 64\nsteps = 0\nwhile n > 1:\n    n = n // 2\n    steps = steps + 1\nprint(steps)",
+    "options": [
+     "6",
+     "32",
+     "64"
+    ],
+    "answer": 0,
+    "explain": "64, 32, 16, 8, 4, 2, 1: six halvings. That's O(log n)."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "O(1)",
+      "Same time, any size"
+     ],
+     [
+      "O(log n)",
+      "Halves the problem each step"
+     ],
+     [
+      "O(n)",
+      "Looks at each item once"
+     ],
+     [
+      "O(n²)",
+      "A loop inside a loop"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "choice",
+    "prompt": "A list has 1,000 items and an O(n²) function takes 1 second. Roughly how long for 2,000 items?",
+    "options": [
+     "4 seconds",
+     "2 seconds",
+     "1 second",
+     "8 seconds"
+    ],
+    "answer": 0,
+    "explain": "Twice the data, squared: 2² = 4 times the work."
+   },
+   {
+    "type": "write",
+    "prompt": "`has_duplicate(items)` should return True if any value appears twice. The starter compares every pair (O(n²)). Rewrite it in O(n) using a set to remember what you've seen.",
+    "starter": "def has_duplicate(items):\n    for i in range(len(items)):\n        for j in range(len(items)):\n            if i != j and items[i] == items[j]:\n                return True\n    return False\n",
+    "tests": "check(\"[1, 2, 3, 2]\", lambda: has_duplicate([1, 2, 3, 2]), True)\ncheck(\"[1, 2, 3]\", lambda: has_duplicate([1, 2, 3]), False)\ncheck(\"uses a set\", lambda: \"set(\" in _CODE or \"{\" in _CODE, True)\ncheck(\"one loop only\", lambda: _CODE.count(\"for \") <= 1, True)\ncheck(\"big list is fast\", lambda: has_duplicate(list(range(20000)) + [5]), True, hidden=True)\ncheck(\"empty\", lambda: has_duplicate([]), False, hidden=True)\n",
+    "solution": "def has_duplicate(items):\n    seen = set()\n    for x in items:\n        if x in seen:\n            return True\n        seen.add(x)\n    return False\n",
+    "hint": "Start with `seen = set()`. For each item: if it's already `in seen` return True, otherwise `seen.add(x)`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u8-l2": {
+  "objective": "Find items with linear search and with binary search.",
+  "explain": [
+   "Linear search checks items one by one from the start. It works on any list and is O(n).",
+   "Binary search only works on a **sorted** list. Look at the middle: if the target is bigger, throw away the left half; if smaller, the right half. Repeat. That's O(log n).",
+   "Searches usually return the item's index, or -1 when it isn't there. Python's `in` and `.index()` do a linear search for you."
+  ],
+  "example": "def linear_search(items, target):\n    for i in range(len(items)):\n        if items[i] == target:\n            return i\n    return -1\n\nnums = [3, 8, 12, 20, 31, 47]\nprint(linear_search(nums, 20))\nprint(linear_search(nums, 5))\nprint(nums.index(31))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "def find(items, t):\n    for i in range(len(items)):\n        if items[i] == t:\n            return i\n    return -1\n\nprint(find([4, 9, 2, 9], 9))",
+    "options": [
+     "1",
+     "3",
+     "9"
+    ],
+    "answer": 0,
+    "explain": "It returns as soon as it finds the first 9, at index 1."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print([\"a\", \"b\", \"c\"].index(\"c\"))",
+    "options": [
+     "2",
+     "3",
+     "c"
+    ],
+    "answer": 0,
+    "explain": "`index` gives the position, counting from 0."
+   },
+   {
+    "type": "choice",
+    "prompt": "Which list can binary search be used on?",
+    "options": [
+     "[2, 5, 9, 14]",
+     "[9, 2, 14, 5]",
+     "[14, 9, 5, 2, 7]",
+     "Any list"
+    ],
+    "answer": 0,
+    "explain": "Binary search needs the items in order. (A list sorted largest-first needs the comparisons flipped.)"
+   },
+   {
+    "type": "choice",
+    "prompt": "Binary search on 1,000 sorted items needs at most about how many looks?",
+    "options": [
+     "10",
+     "500",
+     "1,000",
+     "100"
+    ],
+    "answer": 0,
+    "explain": "Each look halves what's left: 2¹⁰ = 1,024, so about 10."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "nums = [1, 3, 5, 7, 9, 11, 13]\nlow, high = 0, len(nums) - 1\nmid = (low + high) // 2\nprint(nums[mid])",
+    "options": [
+     "7",
+     "5",
+     "9"
+    ],
+    "answer": 0,
+    "explain": "low 0 and high 6 give mid 3, and `nums[3]` is 7."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Linear search",
+      "Checks items one by one"
+     ],
+     [
+      "Binary search",
+      "Halves a sorted list"
+     ],
+     [
+      "-1",
+      "Means not found"
+     ],
+     [
+      "mid",
+      "The middle index"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "items = [5, 6, 7]\nprint(items.index(8))",
+    "answer": 1,
+    "explain": "8 isn't in the list, so `index` raises an error. Check with `in` first.",
+    "raises": "ValueError"
+   },
+   {
+    "type": "write",
+    "prompt": "Write `count_at_least(items, limit)` that returns how many items are at least `limit`, using a loop (a linear scan).",
+    "starter": "def count_at_least(items, limit):\n    pass\n",
+    "tests": "check(\"[3, 8, 5, 10], 5\", lambda: count_at_least([3, 8, 5, 10], 5), 3)\ncheck(\"none\", lambda: count_at_least([1, 2], 9), 0)\ncheck(\"empty\", lambda: count_at_least([], 1), 0, hidden=True)\n",
+    "solution": "def count_at_least(items, limit):\n    count = 0\n    for x in items:\n        if x >= limit:\n            count = count + 1\n    return count\n",
+    "hint": "Keep a count, add 1 whenever `x >= limit`, and return it.",
+    "explain": ""
+   }
+  ]
+ },
+ "u8-l3": {
+  "objective": "Sort data with Python's built-in tools and understand how a simple sort works.",
+  "explain": [
+   "`sorted(items)` returns a new sorted list; `items.sort()` sorts the list in place and returns `None`. Add `reverse=True` for largest first.",
+   "`key=` says what to sort by: `sorted(words, key=len)` sorts by length. With tuples or dictionaries, `key=lambda p: p[1]` sorts by the second item. A `lambda` is a tiny unnamed function.",
+   "Under the hood, simple sorts like bubble sort swap neighbours that are in the wrong order, again and again (O(n²)). Python's own sort is much faster: O(n log n)."
+  ],
+  "example": "nums = [5, 2, 9, 1]\nprint(sorted(nums))\nprint(sorted(nums, reverse=True))\nprint(nums)\n\nwords = [\"kiwi\", \"fig\", \"banana\"]\nprint(sorted(words, key=len))\n\npeople = [(\"Ana\", 31), (\"Bo\", 25)]\nprint(sorted(people, key=lambda p: p[1]))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(sorted([3, 1, 2]))",
+    "options": [
+     "[1, 2, 3]",
+     "[3, 2, 1]",
+     "[3, 1, 2]"
+    ],
+    "answer": 0,
+    "explain": "Smallest first by default."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "nums = [3, 1, 2]\nresult = nums.sort()\nprint(result)",
+    "options": [
+     "None",
+     "[1, 2, 3]",
+     "[3, 1, 2]"
+    ],
+    "answer": 0,
+    "explain": "`.sort()` changes the list itself and returns None."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(sorted([\"pear\", \"fig\", \"apple\"], key=len))",
+    "options": [
+     "['fig', 'pear', 'apple']",
+     "['apple', 'fig', 'pear']",
+     "['pear', 'fig', 'apple']"
+    ],
+    "answer": 0,
+    "explain": "Sorted by length: 3, 4, 5 letters."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(sorted([\"b\", \"C\", \"a\"]))",
+    "options": [
+     "['C', 'a', 'b']",
+     "['a', 'b', 'C']",
+     "['a', 'C', 'b']"
+    ],
+    "answer": 0,
+    "explain": "Capital letters sort before lower-case ones. Use `key=str.lower` to ignore case."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap to sort from highest to lowest.",
+    "code": "print(sorted([4, 9, 1], ___=True))",
+    "bank": [
+     "reverse",
+     "desc",
+     "backwards"
+    ],
+    "answers": [
+     "reverse"
+    ],
+    "explain": "`reverse=True` flips the order.",
+    "expect": "[9, 4, 1]"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "sorted(x)",
+      "Returns a new sorted list"
+     ],
+     [
+      "x.sort()",
+      "Sorts in place"
+     ],
+     [
+      "key=len",
+      "Sort by length"
+     ],
+     [
+      "reverse=True",
+      "Largest first"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "arrange",
+    "prompt": "Order the lines so one pass of bubble sort runs and prints [2, 5, 1, 9].",
+    "lines": [
+     "nums = [5, 2, 9, 1]",
+     "for i in range(len(nums) - 1):",
+     "    if nums[i] > nums[i + 1]:",
+     "        nums[i], nums[i + 1] = nums[i + 1], nums[i]",
+     "print(nums)"
+    ],
+    "explain": "One pass swaps each out-of-order neighbour pair, carrying the biggest number to the end.",
+    "expect": "[2, 5, 1, 9]"
+   },
+   {
+    "type": "write",
+    "prompt": "Set `ranked` to the names in `scores`, sorted from the highest score to the lowest.",
+    "starter": "scores = {\"Ana\": 72, \"Bo\": 95, \"Cy\": 88}\n",
+    "tests": "check(\"ranked\", lambda: ranked, [\"Bo\", \"Cy\", \"Ana\"])\ncheck(\"other scores\", lambda: rerun(scores={\"x\": 1, \"y\": 3, \"z\": 2})[\"ranked\"], [\"y\", \"z\", \"x\"], hidden=True)\n",
+    "solution": "scores = {\"Ana\": 72, \"Bo\": 95, \"Cy\": 88}\nranked = sorted(scores, key=lambda name: scores[name], reverse=True)\n",
+    "hint": "`sorted(scores, ...)` sorts the keys. Use `key=lambda name: scores[name]` and `reverse=True`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u8-l4": {
+  "objective": "Use stacks (last in, first out) and queues (first in, first out).",
+  "explain": [
+   "A **stack** is like a pile of plates: you add to the top and take from the top. A list does this with `append()` and `pop()`. Undo buttons and checking brackets use stacks.",
+   "A **queue** is like a line at a shop: first in, first out. `collections.deque` does this fast with `append()` and `popleft()`.",
+   "Taking from the front of a plain list with `pop(0)` works but is O(n), because every other item shifts. `deque` makes both ends O(1)."
+  ],
+  "example": "from collections import deque\n\nstack = []\nstack.append(\"a\")\nstack.append(\"b\")\nstack.append(\"c\")\nprint(stack.pop(), stack)\n\nqueue = deque()\nqueue.append(\"Ana\")\nqueue.append(\"Bo\")\nprint(queue.popleft(), list(queue))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "s = []\ns.append(1)\ns.append(2)\ns.append(3)\nprint(s.pop())",
+    "options": [
+     "3",
+     "1",
+     "[1, 2]"
+    ],
+    "answer": 0,
+    "explain": "A stack gives back the last item added."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "from collections import deque\nq = deque([1, 2, 3])\nq.append(4)\nprint(q.popleft())",
+    "options": [
+     "1",
+     "4",
+     "3"
+    ],
+    "answer": 0,
+    "explain": "A queue gives back the first item."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "s = [\"x\"]\ns.append(\"y\")\ns.pop()\ns.append(\"z\")\nprint(s)",
+    "options": [
+     "['x', 'z']",
+     "['x', 'y', 'z']",
+     "['z']"
+    ],
+    "answer": 0,
+    "explain": "y is added, then removed, then z is added."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Stack",
+      "Last in, first out"
+     ],
+     [
+      "Queue",
+      "First in, first out"
+     ],
+     [
+      "list.pop()",
+      "Takes from the end"
+     ],
+     [
+      "deque.popleft()",
+      "Takes from the front"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "choice",
+    "prompt": "Which fits an Undo button best?",
+    "options": [
+     "A stack",
+     "A queue",
+     "A sorted list",
+     "A dictionary"
+    ],
+    "answer": 0,
+    "explain": "Undo reverses the most recent action first: last in, first out."
+   },
+   {
+    "type": "choice",
+    "prompt": "Which fits printing documents in the order they were sent?",
+    "options": [
+     "A queue",
+     "A stack",
+     "A set",
+     "A tuple"
+    ],
+    "answer": 0,
+    "explain": "First sent, first printed."
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "s = []\ns.append(1)\ns.pop()\ns.pop()",
+    "answer": 3,
+    "explain": "The stack is already empty when line 4 tries to pop again.",
+    "raises": "IndexError"
+   },
+   {
+    "type": "write",
+    "prompt": "Write `balanced(text)` that returns True if every `(` has a matching `)` in the right order. Use a list as a stack.",
+    "starter": "def balanced(text):\n    pass\n",
+    "tests": "check(\"(a(b)c)\", lambda: balanced(\"(a(b)c)\"), True)\ncheck(\")(\", lambda: balanced(\")(\"), False)\ncheck(\"((\", lambda: balanced(\"((\"), False)\ncheck(\"no brackets\", lambda: balanced(\"abc\"), True, hidden=True)\ncheck(\"()())\", lambda: balanced(\"()())\"), False, hidden=True)\n",
+    "solution": "def balanced(text):\n    stack = []\n    for c in text:\n        if c == \"(\":\n            stack.append(c)\n        elif c == \")\":\n            if not stack:\n                return False\n            stack.pop()\n    return len(stack) == 0\n",
+    "hint": "Push on `(`. On `)`, if the stack is empty return False, otherwise pop. At the end the stack must be empty.",
+    "explain": ""
+   }
+  ]
+ },
+ "u8-c": {
+  "objective": "Write binary search yourself.",
+  "explain": [
+   "`binary_search(items, target)` gets a sorted list. Return the target's index, or -1 if it isn't there.",
+   "Keep `low` and `high` indexes. While `low <= high`, look at `mid = (low + high) // 2` and move `low` or `high` past it. The tests check you don't simply call `.index()` or loop over every item."
+  ],
+  "example": "low, high = 0, 9\nprint((low + high) // 2)",
+  "exercises": [
+   {
+    "type": "write",
+    "prompt": "Write `binary_search(items, target)`.",
+    "starter": "def binary_search(items, target):\n    return -1\n",
+    "tests": "_nums = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]\ncheck(\"finds 23\", lambda: binary_search(_nums, 23), 5)\ncheck(\"first item\", lambda: binary_search(_nums, 2), 0)\ncheck(\"last item\", lambda: binary_search(_nums, 91), 9)\ncheck(\"missing\", lambda: binary_search(_nums, 7), -1)\ncheck(\"empty list\", lambda: binary_search([], 3), -1, hidden=True)\ncheck(\"no .index()\", lambda: \".index(\" not in _CODE and \" in items\" not in _CODE, True, hidden=True)\ncheck(\"large list\", lambda: binary_search(list(range(0, 2000000, 2)), 1999998), 999999, hidden=True)\n",
+    "solution": "def binary_search(items, target):\n    low, high = 0, len(items) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if items[mid] == target:\n            return mid\n        if items[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\n",
+    "hint": "If `items[mid] < target`, set `low = mid + 1`; if bigger, `high = mid - 1`. Stop when `low > high`.",
+    "explain": ""
+   }
+  ]
+ }
+}

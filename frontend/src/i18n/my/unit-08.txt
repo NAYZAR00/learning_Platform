@@ -1,0 +1,114 @@
+// Learning path, Unit 8: algorithms (backend/data/lessons/u8.json)
+// ---- 1. Big-O ----
+Estimate how the running time of code grows with Big-O. ⇒ Code ၏ run ချိန် ဘယ်လိုတိုးလာသည်ကို Big-O ဖြင့် ခန့်မှန်းပါ။
+Big-O describes how the work grows as the input gets bigger, ignoring small details. Looping once over n items is **O(n)**: twice the data, about twice the work. ⇒ Big-O သည် အသေးစိတ်များကို ချန်ထားပြီး input ကြီးလာသည်နှင့်အမျှ အလုပ်ပမာဏ ဘယ်လိုတိုးလာသည်ကို ဖော်ပြသည်။ Item n ခုကို တစ်ကြိမ် loop လုပ်ခြင်းသည် **O(n)** ဖြစ်သည်။ Data နှစ်ဆဖြစ်လျှင် အလုပ်လည်း နှစ်ဆခန့် ဖြစ်သည်။
+Work that doesn't depend on the size, like `items[0]` or a dictionary lookup, is **O(1)**. A loop inside a loop over the same items is **O(n²)**: twice the data, four times the work. ⇒ `items[0]` သို့မဟုတ် dictionary တွင် ရှာခြင်းကဲ့သို့ အရွယ်အစားပေါ် မမူတည်သော အလုပ်သည် **O(1)** ဖြစ်သည်။ တူညီသော item များပေါ်တွင် loop ထဲ loop ထပ်ပါခြင်းသည် **O(n²)** ဖြစ်သည်။ Data နှစ်ဆဖြစ်လျှင် အလုပ် လေးဆ ဖြစ်သည်။
+Halving the problem at each step, as binary search does, is **O(log n)**: a million items need only about 20 steps. ⇒ Binary search ကဲ့သို့ အဆင့်တိုင်းတွင် ပြဿနာကို တစ်ဝက်လျှော့ခြင်းသည် **O(log n)** ဖြစ်သည်။ Item တစ်သန်းအတွက် အဆင့် 20 ခန့်သာ လိုသည်။
+What is the Big-O of summing a list with one for loop? ⇒ List တစ်ခုကို for loop တစ်ခုဖြင့် ပေါင်းခြင်း၏ Big-O က ဘာလဲ။
+Each item is visited once. ⇒ Item တစ်ခုစီကို တစ်ကြိမ်သာ ကြည့်သည်။
+What is the Big-O of `scores["ana"]` on a dictionary? ⇒ Dictionary တွင် `scores["ana"]` ၏ Big-O က ဘာလဲ။
+A dictionary jumps straight to the key, however big it is. ⇒ Dictionary သည် ဘယ်လောက်ကြီးပါစေ key ဆီသို့ တိုက်ရိုက် သွားသည်။
+What is the Big-O of this code? ⇒ ဤ code ၏ Big-O က ဘာလဲ။
+For each of n items, the inner loop runs n times. ⇒ Item n ခု တစ်ခုစီအတွက် အတွင်း loop သည် n ကြိမ် run သည်။
+4 × 4 = 16. Nested loops multiply. ⇒ 4 × 4 = 16။ Loop ထဲ loop ထပ်ပါလျှင် အကြိမ်ရေများကို မြှောက်ရသည်။
+64, 32, 16, 8, 4, 2, 1: six halvings. That's O(log n). ⇒ 64, 32, 16, 8, 4, 2, 1 - ခြောက်ကြိမ် တစ်ဝက်လျှော့သည်။ ၎င်းသည် O(log n) ဖြစ်သည်။
+Same time, any size ⇒ အရွယ်အစား မည်မျှဖြစ်စေ အချိန်တူသည်
+Halves the problem each step ⇒ အဆင့်တိုင်းတွင် ပြဿနာကို တစ်ဝက်လျှော့သည်
+Looks at each item once ⇒ Item တစ်ခုစီကို တစ်ကြိမ် ကြည့်သည်
+A loop inside a loop ⇒ Loop ထဲက loop
+A list has 1,000 items and an O(n²) function takes 1 second. Roughly how long for 2,000 items? ⇒ List တွင် item 1,000 ရှိပြီး O(n²) function တစ်ခုက 1 စက္ကန့် ကြာသည်။ Item 2,000 အတွက် ခန့်မှန်းခြေ ဘယ်လောက်ကြာမလဲ။
+Twice the data, squared: 2² = 4 times the work. ⇒ Data နှစ်ဆကို နှစ်ထပ်ကိန်းတင်လျှင် 2² = 4 ဖြစ်သဖြင့် အလုပ် လေးဆ ဖြစ်သည်။
+4 seconds ⇒ 4 စက္ကန့်
+2 seconds ⇒ 2 စက္ကန့်
+1 second ⇒ 1 စက္ကန့်
+8 seconds ⇒ 8 စက္ကန့်
+`has_duplicate(items)` should return True if any value appears twice. The starter compares every pair (O(n²)). Rewrite it in O(n) using a set to remember what you've seen. ⇒ `has_duplicate(items)` သည် တန်ဖိုးတစ်ခုခု နှစ်ကြိမ်ပါလျှင် True ကို return လုပ်ရမည်။ ပေးထားသော code သည် အတွဲတိုင်းကို နှိုင်းယှဉ်သည် (O(n²))။ မြင်ပြီးသားတန်ဖိုးများကို မှတ်ထားရန် set ကို သုံးပြီး O(n) ဖြင့် ပြန်ရေးပါ။
+Start with `seen = set()`. For each item: if it's already `in seen` return True, otherwise `seen.add(x)`. ⇒ `seen = set()` ဖြင့် စပါ။ Item တစ်ခုစီအတွက် `in seen` ဖြင့် စစ်၍ ရှိပြီးသားဆိုလျှင် True ကို return လုပ်ပါ၊ မဟုတ်လျှင် `seen.add(x)` ကို လုပ်ပါ။
+uses a set ⇒ set ကို သုံးထားသည်
+one loop only ⇒ Loop တစ်ခုတည်းသာ သုံးထားသည်
+big list is fast ⇒ List ကြီးအတွက် မြန်သည်
+empty ⇒ အလွတ် ဖြစ်သောအခါ
+
+// ---- 2. Searching ----
+Find items with linear search and with binary search. ⇒ Linear search နှင့် binary search ဖြင့် item များကို ရှာပါ။
+Linear search checks items one by one from the start. It works on any list and is O(n). ⇒ Linear search သည် item များကို အစမှ တစ်ခုချင်း စစ်သည်။ မည်သည့် list တွင်မဆို သုံးနိုင်ပြီး O(n) ဖြစ်သည်။
+Binary search only works on a **sorted** list. Look at the middle: if the target is bigger, throw away the left half; if smaller, the right half. Repeat. That's O(log n). ⇒ Binary search ကို **စီထားသော** list တွင်သာ သုံးနိုင်သည်။ အလယ်ကို ကြည့်ပါ။ ရှာနေသည့်တန်ဖိုးက ပိုကြီးလျှင် ဘယ်ဘက်တစ်ဝက်ကို ဖယ်ပါ၊ ပိုငယ်လျှင် ညာဘက်တစ်ဝက်ကို ဖယ်ပါ။ ထပ်လုပ်ပါ။ ၎င်းသည် O(log n) ဖြစ်သည်။
+Searches usually return the item's index, or -1 when it isn't there. Python's `in` and `.index()` do a linear search for you. ⇒ Search များသည် များသောအားဖြင့် item ၏ index ကို return လုပ်ပြီး မရှိလျှင် -1 ကို return လုပ်သည်။ Python ၏ `in` နှင့် `.index()` သည် linear search ကို လုပ်ပေးသည်။
+It returns as soon as it finds the first 9, at index 1. ⇒ ပထမဆုံး 9 ကို index 1 တွင် တွေ့သည်နှင့် ချက်ချင်း return လုပ်သည်။
+`index` gives the position, counting from 0. ⇒ `index` သည် 0 မှ ရေတွက်သော နေရာကို ပေးသည်။
+Which list can binary search be used on? ⇒ Binary search ကို ဘယ် list တွင် သုံးနိုင်သလဲ။
+Binary search needs the items in order. (A list sorted largest-first needs the comparisons flipped.) ⇒ Binary search အတွက် item များသည် အစဉ်လိုက် ဖြစ်ရမည်။ (အကြီးဆုံးမှ စီထားသော list အတွက် နှိုင်းယှဉ်မှုများကို ပြောင်းပြန်လုပ်ရမည်။)
+Any list ⇒ မည်သည့် list မဆို
+Binary search on 1,000 sorted items needs at most about how many looks? ⇒ စီထားသော item 1,000 ပေါ်တွင် binary search သည် အများဆုံး ဘယ်နှစ်ကြိမ်ခန့် ကြည့်ရမလဲ။
+Each look halves what's left: 2¹⁰ = 1,024, so about 10. ⇒ ကြည့်တိုင်း ကျန်သည်ကို တစ်ဝက်လျှော့သည်။ 2¹⁰ = 1,024 ဖြစ်သဖြင့် 10 ကြိမ်ခန့် ဖြစ်သည်။
+low 0 and high 6 give mid 3, and `nums[3]` is 7. ⇒ low 0 နှင့် high 6 ဖြစ်လျှင် mid သည် 3 ဖြစ်ပြီး `nums[3]` သည် 7 ဖြစ်သည်။
+Checks items one by one ⇒ Item များကို တစ်ခုချင်း စစ်သည်
+Halves a sorted list ⇒ စီထားသော list ကို တစ်ဝက်လျှော့သည်
+Means not found ⇒ မတွေ့ပါ ဟု ဆိုလိုသည်
+The middle index ⇒ အလယ် index
+8 isn't in the list, so `index` raises an error. Check with `in` first. ⇒ 8 သည် list ထဲ မရှိသဖြင့် `index` က error ဖြစ်စေသည်။ `in` ဖြင့် အရင်စစ်ပါ။
+Write `count_at_least(items, limit)` that returns how many items are at least `limit`, using a loop (a linear scan). ⇒ `limit` နှင့် ညီသော သို့မဟုတ် ပိုကြီးသော item အရေအတွက်ကို loop ဖြင့် (linear scan) ရေတွက်ပြီး return လုပ်သည့် `count_at_least(items, limit)` ကို ရေးပါ။
+Keep a count, add 1 whenever `x >= limit`, and return it. ⇒ အရေအတွက်ကို မှတ်ထားပါ၊ `x >= limit` ဖြစ်တိုင်း 1 ပေါင်းပါ၊ ပြီးလျှင် ၎င်းကို return လုပ်ပါ။
+none ⇒ တစ်ခုမှ မကိုက်ညီသောအခါ
+
+// ---- 3. Sorting ----
+Sort data with Python's built-in tools and understand how a simple sort works. ⇒ Python ၏ ပါပြီးသား ကိရိယာများဖြင့် data ကို စီပြီး ရိုးရှင်းသော sort တစ်ခု ဘယ်လိုအလုပ်လုပ်သည်ကို နားလည်ပါ။
+`sorted(items)` returns a new sorted list; `items.sort()` sorts the list in place and returns `None`. Add `reverse=True` for largest first. ⇒ `sorted(items)` သည် စီထားသော list အသစ်ကို return လုပ်သည်။ `items.sort()` သည် မူရင်း list ကိုပင် စီပြီး `None` ကို return လုပ်သည်။ အကြီးဆုံးမှ စရန် `reverse=True` ကို ထည့်ပါ။
+`key=` says what to sort by: `sorted(words, key=len)` sorts by length. With tuples or dictionaries, `key=lambda p: p[1]` sorts by the second item. A `lambda` is a tiny unnamed function. ⇒ `key=` သည် ဘာအလိုက် စီရမည်ကို ပြောသည်။ `sorted(words, key=len)` သည် အလျားအလိုက် စီသည်။ Tuple သို့မဟုတ် dictionary များတွင် `key=lambda p: p[1]` သည် ဒုတိယ item အလိုက် စီသည်။ `lambda` ဆိုသည်မှာ အမည်မဲ့ function ငယ်လေး ဖြစ်သည်။
+Under the hood, simple sorts like bubble sort swap neighbours that are in the wrong order, again and again (O(n²)). Python's own sort is much faster: O(n log n). ⇒ အတွင်းပိုင်းတွင် bubble sort ကဲ့သို့ ရိုးရှင်းသော sort များသည် အစဉ်မှားနေသော ဘေးချင်းကပ် item များကို ထပ်ခါထပ်ခါ နေရာလဲသည် (O(n²))။ Python ၏ ကိုယ်ပိုင် sort သည် များစွာ ပိုမြန်သည် - O(n log n)။
+Smallest first by default. ⇒ မူလအားဖြင့် အငယ်ဆုံးမှ စသည်။
+`.sort()` changes the list itself and returns None. ⇒ `.sort()` သည် list ကိုယ်တိုင်ကို ပြောင်းပြီး None ကို return လုပ်သည်။
+Sorted by length: 3, 4, 5 letters. ⇒ အလျားအလိုက် စီထားသည် - စာလုံး 3, 4, 5 လုံး။
+Capital letters sort before lower-case ones. Use `key=str.lower` to ignore case. ⇒ စာလုံးကြီးများသည် စာလုံးသေးများ၏ ရှေ့တွင် စီသည်။ အကြီးအသေး မခွဲလိုလျှင် `key=str.lower` ကို သုံးပါ။
+Fill the gap to sort from highest to lowest. ⇒ အမြင့်ဆုံးမှ အနိမ့်ဆုံးသို့ စီရန် ကွက်လပ်ဖြည့်ပါ။
+`reverse=True` flips the order. ⇒ `reverse=True` သည် အစဉ်ကို ပြောင်းပြန်လှန်သည်။
+Returns a new sorted list ⇒ စီထားသော list အသစ်ကို return လုပ်သည်
+Sorts in place ⇒ မူရင်း list ကိုပင် စီသည်
+Sort by length ⇒ အလျားအလိုက် စီသည်
+Largest first ⇒ အကြီးဆုံးမှ စသည်
+Order the lines so one pass of bubble sort runs and prints [2, 5, 1, 9]. ⇒ Bubble sort တစ်ပတ် run ပြီး [2, 5, 1, 9] ဟု ထုတ်ပြစေရန် စာကြောင်းများကို စီပါ။
+One pass swaps each out-of-order neighbour pair, carrying the biggest number to the end. ⇒ တစ်ပတ်လျှင် အစဉ်မှားနေသော ဘေးချင်းကပ်အတွဲတိုင်းကို နေရာလဲပြီး အကြီးဆုံးဂဏန်းကို အဆုံးသို့ ပို့ပေးသည်။
+Set `ranked` to the names in `scores`, sorted from the highest score to the lowest. ⇒ `scores` ထဲက အမည်များကို ရမှတ်အမြင့်ဆုံးမှ အနိမ့်ဆုံးသို့ စီပြီး `ranked` ထဲ ထည့်ပါ။
+`sorted(scores, ...)` sorts the keys. Use `key=lambda name: scores[name]` and `reverse=True`. ⇒ `sorted(scores, ...)` သည် key များကို စီသည်။ `key=lambda name: scores[name]` နှင့် `reverse=True` ကို သုံးပါ။
+ranked ⇒ ranked
+other scores ⇒ အခြားရမှတ်များ
+
+// ---- 4. Stacks and queues ----
+Use stacks (last in, first out) and queues (first in, first out). ⇒ Stack (နောက်ဆုံးဝင် ပထမထွက်) နှင့် queue (ပထမဝင် ပထမထွက်) တို့ကို သုံးပါ။
+A **stack** is like a pile of plates: you add to the top and take from the top. A list does this with `append()` and `pop()`. Undo buttons and checking brackets use stacks. ⇒ **Stack** သည် ပန်းကန်ပုံကဲ့သို့ ဖြစ်သည်။ အပေါ်ဆုံးတွင် ထည့်ပြီး အပေါ်ဆုံးမှ ယူသည်။ List သည် `append()` နှင့် `pop()` ဖြင့် ဤသို့ လုပ်နိုင်သည်။ Undo ခလုတ်များနှင့် ကွင်းများ စစ်ခြင်းတွင် stack ကို သုံးသည်။
+A **queue** is like a line at a shop: first in, first out. `collections.deque` does this fast with `append()` and `popleft()`. ⇒ **Queue** သည် ဆိုင်တွင် တန်းစီသည်နှင့် တူသည်။ ပထမဝင်သူ ပထမထွက်သည်။ `collections.deque` သည် `append()` နှင့် `popleft()` ဖြင့် ၎င်းကို မြန်မြန် လုပ်ပေးသည်။
+Taking from the front of a plain list with `pop(0)` works but is O(n), because every other item shifts. `deque` makes both ends O(1). ⇒ သာမန် list ၏ ရှေ့ဆုံးမှ `pop(0)` ဖြင့် ယူ၍ ရသော်လည်း ကျန် item အားလုံး ရွေ့ရသဖြင့် O(n) ဖြစ်သည်။ `deque` သည် အစွန်းနှစ်ဖက်လုံးကို O(1) ဖြစ်စေသည်။
+A stack gives back the last item added. ⇒ Stack သည် နောက်ဆုံးထည့်ထားသော item ကို ပြန်ပေးသည်။
+A queue gives back the first item. ⇒ Queue သည် ပထမဆုံး item ကို ပြန်ပေးသည်။
+y is added, then removed, then z is added. ⇒ y ကို ထည့်သည်၊ ထို့နောက် ဖယ်သည်၊ ထို့နောက် z ကို ထည့်သည်။
+Last in, first out ⇒ နောက်ဆုံးဝင် ပထမထွက်
+First in, first out ⇒ ပထမဝင် ပထမထွက်
+Takes from the end ⇒ အဆုံးမှ ယူသည်
+Takes from the front ⇒ ရှေ့ဆုံးမှ ယူသည်
+Which fits an Undo button best? ⇒ Undo ခလုတ်အတွက် ဘယ်ဟာ အသင့်တော်ဆုံးလဲ။
+Undo reverses the most recent action first: last in, first out. ⇒ Undo သည် နောက်ဆုံးလုပ်ခဲ့သည်ကို အရင်ပြန်ဖြေသည် - နောက်ဆုံးဝင် ပထမထွက်။
+A stack ⇒ Stack
+A queue ⇒ Queue
+A sorted list ⇒ စီထားသော list
+A dictionary ⇒ Dictionary
+Which fits printing documents in the order they were sent? ⇒ စာရွက်စာတမ်းများကို ပို့ခဲ့သည့်အစဉ်အတိုင်း print ထုတ်ရန် ဘယ်ဟာ သင့်တော်သလဲ။
+First sent, first printed. ⇒ အရင်ပို့သည်ကို အရင် print ထုတ်သည်။
+A set ⇒ Set
+A tuple ⇒ Tuple
+The stack is already empty when line 4 tries to pop again. ⇒ စာကြောင်း 4 က ထပ်ပြီး pop လုပ်ရန် ကြိုးစားသောအခါ stack သည် အလွတ် ဖြစ်နေပြီ။
+Write `balanced(text)` that returns True if every `(` has a matching `)` in the right order. Use a list as a stack. ⇒ `(` တိုင်းတွင် တွဲဖက် `)` အစဉ်မှန်စွာ ရှိလျှင် True ကို return လုပ်သော `balanced(text)` ကို ရေးပါ။ List ကို stack အဖြစ် သုံးပါ။
+Push on `(`. On `)`, if the stack is empty return False, otherwise pop. At the end the stack must be empty. ⇒ `(` တွေ့လျှင် stack ထဲ ထည့်ပါ။ `)` တွေ့လျှင် stack အလွတ်ဖြစ်နေပါက False ကို return လုပ်ပါ၊ မဟုတ်လျှင် pop လုပ်ပါ။ အဆုံးတွင် stack သည် အလွတ် ဖြစ်ရမည်။
+no brackets ⇒ ကွင်း မပါသောအခါ
+
+// ---- Challenge ----
+Write binary search yourself. ⇒ Binary search ကို ကိုယ်တိုင် ရေးပါ။
+`binary_search(items, target)` gets a sorted list. Return the target's index, or -1 if it isn't there. ⇒ `binary_search(items, target)` သည် စီထားသော list ကို ရသည်။ Target ၏ index ကို return လုပ်ပါ၊ မရှိလျှင် -1 ကို return လုပ်ပါ။
+Keep `low` and `high` indexes. While `low <= high`, look at `mid = (low + high) // 2` and move `low` or `high` past it. The tests check you don't simply call `.index()` or loop over every item. ⇒ `low` နှင့် `high` index များကို မှတ်ထားပါ။ `low <= high` ဖြစ်နေသရွေ့ `mid = (low + high) // 2` ကို ကြည့်ပြီး `low` သို့မဟုတ် `high` ကို ၎င်းကျော်အောင် ရွှေ့ပါ။ `.index()` ကို ခေါ်ရုံ သို့မဟုတ် item တိုင်းကို loop လုပ်ရုံ မဟုတ်ကြောင်း test များက စစ်သည်။
+Write `binary_search(items, target)`. ⇒ `binary_search(items, target)` ကို ရေးပါ။
+If `items[mid] < target`, set `low = mid + 1`; if bigger, `high = mid - 1`. Stop when `low > high`. ⇒ `items[mid] < target` ဖြစ်လျှင် `low = mid + 1` ဟု ထားပါ၊ ပိုကြီးလျှင် `high = mid - 1` ဟု ထားပါ။ `low > high` ဖြစ်သောအခါ ရပ်ပါ။
+finds 23 ⇒ 23 ကို တွေ့သည်
+last item ⇒ နောက်ဆုံး item ကို ရှာသောအခါ
+missing ⇒ မရှိသောအခါ
+empty list ⇒ List အလွတ် ဖြစ်သောအခါ
+no .index() ⇒ .index() မသုံးထားပါ
+large list ⇒ List ကြီး ဖြစ်သောအခါ

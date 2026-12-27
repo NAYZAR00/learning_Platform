@@ -1,0 +1,859 @@
+{
+  "units": [
+    {
+      "id": "u1",
+      "number": 1,
+      "title": "Python Fundamentals",
+      "description": "Run your first programs and learn how Python reads code.",
+      "color": "green",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "kind": "lesson",
+          "title": "Hello, Python",
+          "xp": 10
+        },
+        {
+          "id": "u1-l2",
+          "kind": "lesson",
+          "title": "Comments and print",
+          "xp": 10
+        },
+        {
+          "id": "u1-l3",
+          "kind": "lesson",
+          "title": "Running scripts",
+          "xp": 10
+        },
+        {
+          "id": "u1-l4",
+          "kind": "lesson",
+          "title": "Reading errors",
+          "xp": 10
+        },
+        {
+          "id": "u1-c",
+          "kind": "challenge",
+          "title": "Print a receipt",
+          "xp": 20
+        },
+        {
+          "id": "u1-x",
+          "kind": "checkpoint",
+          "title": "Unit 1 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "number": 2,
+      "title": "Variables and Data Types",
+      "description": "Store values and work with numbers, text and booleans.",
+      "color": "blue",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "kind": "lesson",
+          "title": "Variables",
+          "xp": 10
+        },
+        {
+          "id": "u2-l2",
+          "kind": "lesson",
+          "title": "Numbers and maths",
+          "xp": 10
+        },
+        {
+          "id": "u2-l3",
+          "kind": "lesson",
+          "title": "Strings",
+          "xp": 10
+        },
+        {
+          "id": "u2-l4",
+          "kind": "lesson",
+          "title": "Type conversion",
+          "xp": 10
+        },
+        {
+          "id": "u2-c",
+          "kind": "challenge",
+          "title": "Temperature converter",
+          "xp": 20
+        },
+        {
+          "id": "u2-x",
+          "kind": "checkpoint",
+          "title": "Unit 2 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "number": 3,
+      "title": "Conditional Statements",
+      "description": "Make decisions with if, elif and else.",
+      "color": "orange",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "kind": "lesson",
+          "title": "Comparisons",
+          "xp": 10
+        },
+        {
+          "id": "u3-l2",
+          "kind": "lesson",
+          "title": "if and else",
+          "xp": 10
+        },
+        {
+          "id": "u3-l3",
+          "kind": "lesson",
+          "title": "elif chains",
+          "xp": 10
+        },
+        {
+          "id": "u3-l4",
+          "kind": "lesson",
+          "title": "and, or, not",
+          "xp": 10
+        },
+        {
+          "id": "u3-c",
+          "kind": "challenge",
+          "title": "Grade calculator",
+          "xp": 20
+        },
+        {
+          "id": "u3-x",
+          "kind": "checkpoint",
+          "title": "Unit 3 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "number": 4,
+      "title": "Loops",
+      "description": "Repeat work with for and while loops.",
+      "color": "red",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "kind": "lesson",
+          "title": "for loops",
+          "xp": 10
+        },
+        {
+          "id": "u4-l2",
+          "kind": "lesson",
+          "title": "range()",
+          "xp": 10
+        },
+        {
+          "id": "u4-l3",
+          "kind": "lesson",
+          "title": "while loops",
+          "xp": 10
+        },
+        {
+          "id": "u4-l4",
+          "kind": "lesson",
+          "title": "break and continue",
+          "xp": 10
+        },
+        {
+          "id": "u4-c",
+          "kind": "challenge",
+          "title": "FizzBuzz",
+          "xp": 20
+        },
+        {
+          "id": "u4-x",
+          "kind": "checkpoint",
+          "title": "Unit 4 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "number": 5,
+      "title": "Lists and Dictionaries",
+      "description": "Group data in lists and look it up in dictionaries.",
+      "color": "yellow",
+      "lessons": [
+        {
+          "id": "u5-l1",
+          "kind": "lesson",
+          "title": "Lists",
+          "xp": 10
+        },
+        {
+          "id": "u5-l2",
+          "kind": "lesson",
+          "title": "Slicing",
+          "xp": 10
+        },
+        {
+          "id": "u5-l3",
+          "kind": "lesson",
+          "title": "Dictionaries",
+          "xp": 10
+        },
+        {
+          "id": "u5-l4",
+          "kind": "lesson",
+          "title": "Comprehensions",
+          "xp": 10
+        },
+        {
+          "id": "u5-c",
+          "kind": "challenge",
+          "title": "Word counter",
+          "xp": 20
+        },
+        {
+          "id": "u5-x",
+          "kind": "checkpoint",
+          "title": "Unit 5 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "number": 6,
+      "title": "Functions",
+      "description": "Package code into reusable functions.",
+      "color": "green",
+      "lessons": [
+        {
+          "id": "u6-l1",
+          "kind": "lesson",
+          "title": "Defining functions",
+          "xp": 10
+        },
+        {
+          "id": "u6-l2",
+          "kind": "lesson",
+          "title": "Parameters and returns",
+          "xp": 10
+        },
+        {
+          "id": "u6-l3",
+          "kind": "lesson",
+          "title": "Default arguments",
+          "xp": 10
+        },
+        {
+          "id": "u6-l4",
+          "kind": "lesson",
+          "title": "Scope",
+          "xp": 10
+        },
+        {
+          "id": "u6-c",
+          "kind": "challenge",
+          "title": "Password checker",
+          "xp": 20
+        },
+        {
+          "id": "u6-x",
+          "kind": "checkpoint",
+          "title": "Unit 6 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u7",
+      "number": 7,
+      "title": "Object-Oriented Programming",
+      "description": "Model things with classes, objects and methods.",
+      "color": "blue",
+      "lessons": [
+        {
+          "id": "u7-l1",
+          "kind": "lesson",
+          "title": "Classes and objects",
+          "xp": 10
+        },
+        {
+          "id": "u7-l2",
+          "kind": "lesson",
+          "title": "Methods",
+          "xp": 10
+        },
+        {
+          "id": "u7-l3",
+          "kind": "lesson",
+          "title": "Inheritance",
+          "xp": 10
+        },
+        {
+          "id": "u7-l4",
+          "kind": "lesson",
+          "title": "Special methods",
+          "xp": 10
+        },
+        {
+          "id": "u7-c",
+          "kind": "challenge",
+          "title": "Bank account class",
+          "xp": 20
+        },
+        {
+          "id": "u7-x",
+          "kind": "checkpoint",
+          "title": "Unit 7 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u8",
+      "number": 8,
+      "title": "Algorithms and Data Structures",
+      "description": "Search, sort and measure how fast code runs.",
+      "color": "orange",
+      "lessons": [
+        {
+          "id": "u8-l1",
+          "kind": "lesson",
+          "title": "Big-O thinking",
+          "xp": 10
+        },
+        {
+          "id": "u8-l2",
+          "kind": "lesson",
+          "title": "Searching",
+          "xp": 10
+        },
+        {
+          "id": "u8-l3",
+          "kind": "lesson",
+          "title": "Sorting",
+          "xp": 10
+        },
+        {
+          "id": "u8-l4",
+          "kind": "lesson",
+          "title": "Stacks and queues",
+          "xp": 10
+        },
+        {
+          "id": "u8-c",
+          "kind": "challenge",
+          "title": "Binary search",
+          "xp": 20
+        },
+        {
+          "id": "u8-x",
+          "kind": "checkpoint",
+          "title": "Unit 8 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u14",
+      "number": 9,
+      "title": "Databases and APIs",
+      "description": "Store data in SQL tables and exchange it with web services.",
+      "color": "orange",
+      "lessons": [
+        {
+          "id": "u14-l1",
+          "kind": "lesson",
+          "title": "Tables and SELECT",
+          "xp": 10
+        },
+        {
+          "id": "u14-l2",
+          "kind": "lesson",
+          "title": "SQL from Python",
+          "xp": 10
+        },
+        {
+          "id": "u14-l3",
+          "kind": "lesson",
+          "title": "Safe queries and joins",
+          "xp": 10
+        },
+        {
+          "id": "u14-l4",
+          "kind": "lesson",
+          "title": "JSON and web APIs",
+          "xp": 10
+        },
+        {
+          "id": "u14-c",
+          "kind": "challenge",
+          "title": "Save an API answer",
+          "xp": 20
+        },
+        {
+          "id": "u14-x",
+          "kind": "checkpoint",
+          "title": "Unit 9 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u9",
+      "number": 10,
+      "title": "Mathematics for AI",
+      "description": "Vectors, matrices, derivatives and probability for ML.",
+      "color": "red",
+      "lessons": [
+        {
+          "id": "u9-l1",
+          "kind": "lesson",
+          "title": "Vectors",
+          "xp": 10
+        },
+        {
+          "id": "u9-l2",
+          "kind": "lesson",
+          "title": "Matrices",
+          "xp": 10
+        },
+        {
+          "id": "u9-l3",
+          "kind": "lesson",
+          "title": "Derivatives",
+          "xp": 10
+        },
+        {
+          "id": "u9-l4",
+          "kind": "lesson",
+          "title": "Probability",
+          "xp": 10
+        },
+        {
+          "id": "u9-c",
+          "kind": "challenge",
+          "title": "Dot product by hand",
+          "xp": 20
+        },
+        {
+          "id": "u9-x",
+          "kind": "checkpoint",
+          "title": "Unit 10 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u15",
+      "number": 11,
+      "title": "Statistics and Gradient Descent",
+      "description": "Describe data with numbers, then learn how models improve step by step.",
+      "color": "yellow",
+      "lessons": [
+        {
+          "id": "u15-l1",
+          "kind": "lesson",
+          "title": "Mean and spread",
+          "xp": 10
+        },
+        {
+          "id": "u15-l2",
+          "kind": "lesson",
+          "title": "Matrix operations and eigenvectors",
+          "xp": 10
+        },
+        {
+          "id": "u15-l3",
+          "kind": "lesson",
+          "title": "The chain rule",
+          "xp": 10
+        },
+        {
+          "id": "u15-l4",
+          "kind": "lesson",
+          "title": "Gradient descent",
+          "xp": 10
+        },
+        {
+          "id": "u15-c",
+          "kind": "challenge",
+          "title": "Fit a line",
+          "xp": 20
+        },
+        {
+          "id": "u15-x",
+          "kind": "checkpoint",
+          "title": "Unit 11 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u10",
+      "number": 12,
+      "title": "Data Science",
+      "description": "Explore and clean data with NumPy and pandas.",
+      "color": "yellow",
+      "lessons": [
+        {
+          "id": "u10-l1",
+          "kind": "lesson",
+          "title": "NumPy arrays",
+          "xp": 10
+        },
+        {
+          "id": "u10-l2",
+          "kind": "lesson",
+          "title": "pandas DataFrames",
+          "xp": 10
+        },
+        {
+          "id": "u10-l3",
+          "kind": "lesson",
+          "title": "Cleaning data",
+          "xp": 10
+        },
+        {
+          "id": "u10-l4",
+          "kind": "lesson",
+          "title": "Charts",
+          "xp": 10
+        },
+        {
+          "id": "u10-c",
+          "kind": "challenge",
+          "title": "Min-max scaling",
+          "xp": 20
+        },
+        {
+          "id": "u10-x",
+          "kind": "checkpoint",
+          "title": "Unit 12 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u16",
+      "number": 13,
+      "title": "Exploring Data",
+      "description": "Group, compare and question a dataset until it makes sense.",
+      "color": "blue",
+      "lessons": [
+        {
+          "id": "u16-l1",
+          "kind": "lesson",
+          "title": "Group and summarise",
+          "xp": 10
+        },
+        {
+          "id": "u16-l2",
+          "kind": "lesson",
+          "title": "Distributions and outliers",
+          "xp": 10
+        },
+        {
+          "id": "u16-l3",
+          "kind": "lesson",
+          "title": "Correlation",
+          "xp": 10
+        },
+        {
+          "id": "u16-l4",
+          "kind": "lesson",
+          "title": "Exploring step by step",
+          "xp": 10
+        },
+        {
+          "id": "u16-c",
+          "kind": "challenge",
+          "title": "Column report",
+          "xp": 20
+        },
+        {
+          "id": "u16-x",
+          "kind": "checkpoint",
+          "title": "Unit 13 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u11",
+      "number": 14,
+      "title": "Machine Learning",
+      "description": "Train, evaluate and improve models with scikit-learn.",
+      "color": "green",
+      "lessons": [
+        {
+          "id": "u11-l1",
+          "kind": "lesson",
+          "title": "Supervised learning",
+          "xp": 10
+        },
+        {
+          "id": "u11-l2",
+          "kind": "lesson",
+          "title": "Train and test sets",
+          "xp": 10
+        },
+        {
+          "id": "u11-l3",
+          "kind": "lesson",
+          "title": "Evaluation metrics",
+          "xp": 10
+        },
+        {
+          "id": "u11-l4",
+          "kind": "lesson",
+          "title": "Overfitting",
+          "xp": 10
+        },
+        {
+          "id": "u11-c",
+          "kind": "challenge",
+          "title": "k-nearest neighbours",
+          "xp": 20
+        },
+        {
+          "id": "u11-x",
+          "kind": "checkpoint",
+          "title": "Unit 14 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u17",
+      "number": 15,
+      "title": "Models in Practice",
+      "description": "Regression, classification, trees, forests and clustering.",
+      "color": "red",
+      "lessons": [
+        {
+          "id": "u17-l1",
+          "kind": "lesson",
+          "title": "Linear regression",
+          "xp": 10
+        },
+        {
+          "id": "u17-l2",
+          "kind": "lesson",
+          "title": "Classification",
+          "xp": 10
+        },
+        {
+          "id": "u17-l3",
+          "kind": "lesson",
+          "title": "Trees and forests",
+          "xp": 10
+        },
+        {
+          "id": "u17-l4",
+          "kind": "lesson",
+          "title": "Clustering",
+          "xp": 10
+        },
+        {
+          "id": "u17-c",
+          "kind": "challenge",
+          "title": "One step of k-means",
+          "xp": 20
+        },
+        {
+          "id": "u17-x",
+          "kind": "checkpoint",
+          "title": "Unit 15 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u12",
+      "number": 16,
+      "title": "Deep Learning",
+      "description": "Build neural networks from neurons to training loops.",
+      "color": "blue",
+      "lessons": [
+        {
+          "id": "u12-l1",
+          "kind": "lesson",
+          "title": "Neurons and layers",
+          "xp": 10
+        },
+        {
+          "id": "u12-l2",
+          "kind": "lesson",
+          "title": "Activations",
+          "xp": 10
+        },
+        {
+          "id": "u12-l3",
+          "kind": "lesson",
+          "title": "Backpropagation",
+          "xp": 10
+        },
+        {
+          "id": "u12-l4",
+          "kind": "lesson",
+          "title": "Training loops",
+          "xp": 10
+        },
+        {
+          "id": "u12-c",
+          "kind": "challenge",
+          "title": "Softmax",
+          "xp": 20
+        },
+        {
+          "id": "u12-x",
+          "kind": "checkpoint",
+          "title": "Unit 16 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u18",
+      "number": 17,
+      "title": "Vision, Sequences and Transformers",
+      "description": "The network designs behind image, speech and language AI.",
+      "color": "green",
+      "lessons": [
+        {
+          "id": "u18-l1",
+          "kind": "lesson",
+          "title": "Convolutions",
+          "xp": 10
+        },
+        {
+          "id": "u18-l2",
+          "kind": "lesson",
+          "title": "Image networks (CNN)",
+          "xp": 10
+        },
+        {
+          "id": "u18-l3",
+          "kind": "lesson",
+          "title": "Sequence networks (RNN)",
+          "xp": 10
+        },
+        {
+          "id": "u18-l4",
+          "kind": "lesson",
+          "title": "Transformers",
+          "xp": 10
+        },
+        {
+          "id": "u18-c",
+          "kind": "challenge",
+          "title": "Convolution by hand",
+          "xp": 20
+        },
+        {
+          "id": "u18-x",
+          "kind": "checkpoint",
+          "title": "Unit 17 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u13",
+      "number": 18,
+      "title": "Generative AI",
+      "description": "Tokens, attention, embeddings and building with LLMs.",
+      "color": "orange",
+      "lessons": [
+        {
+          "id": "u13-l1",
+          "kind": "lesson",
+          "title": "Tokens",
+          "xp": 10
+        },
+        {
+          "id": "u13-l2",
+          "kind": "lesson",
+          "title": "Attention",
+          "xp": 10
+        },
+        {
+          "id": "u13-l3",
+          "kind": "lesson",
+          "title": "Embeddings",
+          "xp": 10
+        },
+        {
+          "id": "u13-l4",
+          "kind": "lesson",
+          "title": "Prompting and RAG",
+          "xp": 10
+        },
+        {
+          "id": "u13-c",
+          "kind": "challenge",
+          "title": "Cosine similarity",
+          "xp": 20
+        },
+        {
+          "id": "u13-x",
+          "kind": "checkpoint",
+          "title": "Unit 18 checkpoint",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "u19",
+      "number": 19,
+      "title": "Building AI Apps",
+      "description": "Turn text into data, call a model safely, and test what it says.",
+      "color": "orange",
+      "lessons": [
+        {
+          "id": "u19-l1",
+          "kind": "lesson",
+          "title": "Working with text (NLP)",
+          "xp": 10
+        },
+        {
+          "id": "u19-l2",
+          "kind": "lesson",
+          "title": "Generating text",
+          "xp": 10
+        },
+        {
+          "id": "u19-l3",
+          "kind": "lesson",
+          "title": "Calling an AI model",
+          "xp": 10
+        },
+        {
+          "id": "u19-l4",
+          "kind": "lesson",
+          "title": "Testing and safety",
+          "xp": 10
+        },
+        {
+          "id": "u19-c",
+          "kind": "challenge",
+          "title": "Find the best answer",
+          "xp": 20
+        },
+        {
+          "id": "u19-x",
+          "kind": "checkpoint",
+          "title": "Unit 19 checkpoint",
+          "xp": 20
+        }
+      ]
+    }
+  ]
+}

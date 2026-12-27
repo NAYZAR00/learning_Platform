@@ -1,0 +1,482 @@
+{
+ "u5-l1": {
+  "objective": "Keep several values in order in a list, and read, change and add items.",
+  "explain": [
+   "A list holds items in order inside square brackets: `colors = [\"red\", \"green\"]`. Items can be of any type.",
+   "Each item has an index starting at 0: `colors[0]` is the first item. Negative indexes count from the end, so `colors[-1]` is the last. You can change an item with `colors[0] = \"pink\"`.",
+   "`colors.append(\"blue\")` adds an item at the end, `len(colors)` counts the items, and `\"red\" in colors` checks whether an item is there."
+  ],
+  "example": "colors = [\"red\", \"green\"]\ncolors.append(\"blue\")\nprint(colors)\nprint(colors[0], colors[-1])\nprint(len(colors))\nprint(\"green\" in colors)",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "nums = [10, 20, 30]\nprint(nums[1])",
+    "options": [
+     "20",
+     "10",
+     "30"
+    ],
+    "answer": 0,
+    "explain": "Indexes start at 0, so index 1 is the second item."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "nums = [10, 20, 30]\nprint(nums[-1])",
+    "options": [
+     "30",
+     "10",
+     "Error"
+    ],
+    "answer": 0,
+    "explain": "`-1` means the last item."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "pets = [\"cat\"]\npets.append(\"dog\")\nprint(pets)",
+    "options": [
+     "['cat', 'dog']",
+     "['dog', 'cat']",
+     "['cat']"
+    ],
+    "answer": 0,
+    "explain": "`append` adds to the end."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap to add 5 to the list, so it has 3 items.",
+    "code": "scores = [7, 9]\nscores.___(5)\nprint(len(scores))",
+    "bank": [
+     "append",
+     "add",
+     "push"
+    ],
+    "answers": [
+     "append"
+    ],
+    "explain": "Lists grow with `append`.",
+    "expect": "3"
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "items = [\"a\", \"b\", \"c\"]\nprint(items[3])",
+    "answer": 1,
+    "explain": "A list of 3 items has indexes 0, 1 and 2. Index 3 doesn't exist.",
+    "raises": "IndexError"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "nums[0]",
+      "First item"
+     ],
+     [
+      "nums[-1]",
+      "Last item"
+     ],
+     [
+      "len(nums)",
+      "How many items"
+     ],
+     [
+      "x in nums",
+      "Is x in the list?"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "letters = [\"a\", \"b\", \"c\"]\nletters[1] = \"z\"\nprint(letters)",
+    "options": [
+     "['a', 'z', 'c']",
+     "['z', 'b', 'c']",
+     "['a', 'b', 'z']"
+    ],
+    "answer": 0,
+    "explain": "Index 1 is the second item, and it is replaced."
+   },
+   {
+    "type": "write",
+    "prompt": "Without using `max()`, set `warmest` to the highest value in `temps` (use a loop), and `count` to the number of readings.",
+    "starter": "temps = [12, 18, 9, 21]\n",
+    "tests": "check(\"warmest\", lambda: warmest, 21)\ncheck(\"count\", lambda: count, 4)\ncheck(\"no max()\", lambda: \"max(\" not in _CODE, True)\ncheck(\"all below zero\", lambda: rerun(temps=[-5, -2, -9])[\"warmest\"], -2, hidden=True)\ncheck(\"one reading\", lambda: rerun(temps=[7])[\"warmest\"], 7, hidden=True)\n",
+    "solution": "temps = [12, 18, 9, 21]\nwarmest = temps[0]\nfor t in temps:\n    if t > warmest:\n        warmest = t\ncount = len(temps)\n",
+    "hint": "Start with `warmest = temps[0]` (not 0: temperatures can be negative), then replace it whenever you find a bigger one.",
+    "explain": ""
+   }
+  ]
+ },
+ "u5-l2": {
+  "objective": "Take parts of lists and strings with slices.",
+  "explain": [
+   "A slice `items[start:stop]` gives the items from `start` up to, but not including, `stop`. `nums[1:4]` is items 1, 2 and 3.",
+   "Leave out a number to go from the beginning or to the end: `nums[:2]` is the first two, `nums[3:]` is everything from index 3. Negative numbers count from the end: `nums[-2:]` is the last two.",
+   "A third number is the step: `nums[::2]` takes every second item, and `word[::-1]` reverses. Slices work on strings too, and always give a new list or string."
+  ],
+  "example": "nums = [0, 1, 2, 3, 4, 5]\nprint(nums[1:4])\nprint(nums[:2])\nprint(nums[3:])\nprint(nums[-2:])\nprint(nums[::2])\nprint(\"python\"[::-1])",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "nums = [0, 1, 2, 3, 4, 5]\nprint(nums[2:5])",
+    "options": [
+     "[2, 3, 4]",
+     "[2, 3, 4, 5]",
+     "[3, 4, 5]"
+    ],
+    "answer": 0,
+    "explain": "From index 2 up to, but not including, index 5."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(\"hello\"[:3])",
+    "options": [
+     "hel",
+     "hell",
+     "llo"
+    ],
+    "answer": 0,
+    "explain": "The first three characters: indexes 0, 1 and 2."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "nums = [1, 2, 3, 4, 5]\nprint(nums[-2:])",
+    "options": [
+     "[4, 5]",
+     "[5]",
+     "[1, 2, 3]"
+    ],
+    "answer": 0,
+    "explain": "From the second-to-last item to the end."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(\"abcdef\"[::2])",
+    "options": [
+     "ace",
+     "bdf",
+     "abc"
+    ],
+    "answer": 0,
+    "explain": "Every second character, starting with the first."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so it prints the word backwards: nohtyp",
+    "code": "word = \"python\"\nprint(word[___])",
+    "bank": [
+     "::-1",
+     ":-1",
+     "-1"
+    ],
+    "answers": [
+     "::-1"
+    ],
+    "explain": "A step of -1 walks from the end to the start.",
+    "expect": "nohtyp"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "s[:3]",
+      "First 3 items"
+     ],
+     [
+      "s[-3:]",
+      "Last 3 items"
+     ],
+     [
+      "s[::-1]",
+      "Reversed"
+     ],
+     [
+      "s[1:-1]",
+      "All but the first and last"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "choice",
+    "prompt": "What does `nums[2:2]` give when `nums = [1, 2, 3]`?",
+    "options": [
+     "[]",
+     "[3]",
+     "[2]",
+     "An error"
+    ],
+    "answer": 0,
+    "explain": "It starts and stops at the same place, so it's empty. Slices never raise an error for this."
+   },
+   {
+    "type": "write",
+    "prompt": "Using a slice, set `is_palindrome` to `True` if `word` reads the same backwards.",
+    "starter": "word = \"racecar\"\n",
+    "tests": "check(\"racecar\", lambda: is_palindrome, True)\ncheck(\"python\", lambda: rerun(word=\"python\")[\"is_palindrome\"], False)\ncheck(\"uses a slice\", lambda: \"[::-1]\" in _CODE, True)\ncheck(\"noon\", lambda: rerun(word=\"noon\")[\"is_palindrome\"], True, hidden=True)\n",
+    "solution": "word = \"racecar\"\nis_palindrome = word == word[::-1]\n",
+    "hint": "`word[::-1]` is the word reversed. Compare it with `word` using `==`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u5-l3": {
+  "objective": "Look things up by name with dictionaries.",
+  "explain": [
+   "A dictionary maps keys to values: `stock = {\"apple\": 3, \"pear\": 0}`. You look a value up by its key, `stock[\"apple\"]`, instead of by position.",
+   "`stock[\"kiwi\"] = 5` adds a new key or changes an existing one. Asking for a key that isn't there raises a `KeyError`; `stock.get(\"plum\", 0)` returns 0 instead.",
+   "`for fruit, n in stock.items():` loops over every key and value together. `\"apple\" in stock` checks whether a key exists."
+  ],
+  "example": "stock = {\"apple\": 3, \"pear\": 0}\nprint(stock[\"apple\"])\nstock[\"kiwi\"] = 5\nstock[\"apple\"] = stock[\"apple\"] + 1\nprint(stock)\nprint(stock.get(\"plum\", 0))\nfor fruit, n in stock.items():\n    print(fruit, n)",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "ages = {\"Ana\": 30, \"Bo\": 25}\nprint(ages[\"Bo\"])",
+    "options": [
+     "25",
+     "30",
+     "Bo"
+    ],
+    "answer": 0,
+    "explain": "The key `\"Bo\"` maps to 25."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "d = {\"a\": 1}\nd[\"b\"] = 2\nd[\"a\"] = 5\nprint(d)",
+    "options": [
+     "{'a': 5, 'b': 2}",
+     "{'a': 1, 'b': 2}",
+     "{'b': 2, 'a': 5}"
+    ],
+    "answer": 0,
+    "explain": "`b` is added, and `a` gets a new value. Keys keep the order they were first added in."
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "prices = {\"tea\": 2, \"cake\": 4}\nprint(prices[\"coffee\"])",
+    "answer": 1,
+    "explain": "There's no `\"coffee\"` key. Use `prices.get(\"coffee\")` when a key might be missing.",
+    "raises": "KeyError"
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "d = {\"x\": 1}\nprint(d.get(\"y\", 0))",
+    "options": [
+     "0",
+     "None",
+     "Error"
+    ],
+    "answer": 0,
+    "explain": "`get` returns the default you give when the key is missing."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so the loop prints each name with its score.",
+    "code": "scores = {\"Ana\": 9, \"Bo\": 7}\nfor name, score in scores.___():\n    print(name, score)",
+    "bank": [
+     "items",
+     "keys",
+     "values"
+    ],
+    "answers": [
+     "items"
+    ],
+    "explain": "`.items()` gives each key together with its value.",
+    "expect": "Ana 9\nBo 7"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "d[key]",
+      "Looks up a value"
+     ],
+     [
+      "d[key] = v",
+      "Adds or changes a value"
+     ],
+     [
+      "d.get(key, 0)",
+      "Looks up, with a default"
+     ],
+     [
+      "key in d",
+      "Is the key there?"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "arrange",
+    "prompt": "Order the lines so the program prints {'a': 2}.",
+    "lines": [
+     "counts = {}",
+     "counts[\"a\"] = 1",
+     "counts[\"a\"] = counts[\"a\"] + 1",
+     "print(counts)"
+    ],
+    "explain": "Make the dictionary, add the key, increase it, then print.",
+    "expect": "{'a': 2}"
+   },
+   {
+    "type": "write",
+    "prompt": "Set `total` to the sum of all the values in `stock`, and `out_of_stock` to a list of the keys whose value is 0.",
+    "starter": "stock = {\"apple\": 3, \"pear\": 0, \"kiwi\": 7}\n",
+    "tests": "check(\"total\", lambda: total, 10)\ncheck(\"out_of_stock\", lambda: out_of_stock, [\"pear\"])\ncheck(\"two empty\", lambda: rerun(stock={\"a\": 0, \"b\": 0, \"c\": 1})[\"out_of_stock\"], [\"a\", \"b\"], hidden=True)\ncheck(\"empty stock\", lambda: rerun(stock={})[\"total\"], 0, hidden=True)\n",
+    "solution": "stock = {\"apple\": 3, \"pear\": 0, \"kiwi\": 7}\ntotal = 0\nout_of_stock = []\nfor item, n in stock.items():\n    total = total + n\n    if n == 0:\n        out_of_stock.append(item)\n",
+    "hint": "Loop with `for item, n in stock.items():`. Add `n` to the total, and `append` the item when `n == 0`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u5-l4": {
+  "objective": "Build lists and dictionaries in one line with comprehensions.",
+  "explain": [
+   "A list comprehension makes a new list from another: `[n * n for n in nums]` squares every number. Read it as \"n times n, for each n in nums\".",
+   "Add an `if` at the end to keep only some items: `[n for n in nums if n > 0]` keeps the positive numbers.",
+   "Curly brackets with `key: value` make a dictionary: `{w: len(w) for w in words}`. Comprehensions are best for short, clear rules; for anything longer, a normal loop is easier to read."
+  ],
+  "example": "nums = [1, 2, 3, 4, 5]\nsquares = [n * n for n in nums]\nprint(squares)\nevens = [n for n in nums if n % 2 == 0]\nprint(evens)\nwords = [\"hi\", \"hello\"]\nprint({w: len(w) for w in words})",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print([n * 2 for n in [1, 2, 3]])",
+    "options": [
+     "[2, 4, 6]",
+     "[1, 2, 3, 1, 2, 3]",
+     "[1, 4, 9]"
+    ],
+    "answer": 0,
+    "explain": "Each number is doubled."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print([n for n in range(6) if n % 3 == 0])",
+    "options": [
+     "[0, 3]",
+     "[3]",
+     "[0, 3, 6]"
+    ],
+    "answer": 0,
+    "explain": "From 0 to 5, only 0 and 3 divide by 3. 6 isn't in `range(6)`."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "words = [\"sun\", \"moon\"]\nprint([w.upper() for w in words])",
+    "options": [
+     "['SUN', 'MOON']",
+     "['Sun', 'Moon']",
+     "SUN MOON"
+    ],
+    "answer": 0,
+    "explain": "The result is a new list with every word in capitals."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gaps to keep only the positive numbers.",
+    "code": "nums = [3, -1, 4, -5]\npositive = [n ___ n in nums ___ n > 0]\nprint(positive)",
+    "bank": [
+     "for",
+     "if",
+     "in",
+     "while"
+    ],
+    "answers": [
+     "for",
+     "if"
+    ],
+    "explain": "The shape is `[item for item in items if condition]`.",
+    "expect": "[3, 4]"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "[x * 2 for x in xs]",
+      "Doubles every item"
+     ],
+     [
+      "[x for x in xs if x > 0]",
+      "Keeps the positive items"
+     ],
+     [
+      "{w: len(w) for w in ws}",
+      "Maps words to lengths"
+     ],
+     [
+      "[]",
+      "An empty list"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "arrange",
+    "prompt": "Order the lines so the program prints [5, 6].",
+    "lines": [
+     "words = [\"hi\", \"hello\", \"python\"]",
+     "long = [w for w in words if len(w) > 2]",
+     "print([len(w) for w in long])"
+    ],
+    "explain": "Make the list, filter it, then print the lengths of what's left.",
+    "expect": "[5, 6]"
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "nums = [1, 2, 3]\nbigger = [n + 1 for n in nums]\nprint(bigger + 1)",
+    "answer": 2,
+    "explain": "`bigger` is a list, and you can't add the number 1 to a list.",
+    "raises": "TypeError"
+   },
+   {
+    "type": "write",
+    "prompt": "Use one list comprehension to set `caps` to the names longer than 2 letters, each with a capital first letter. For the starter list that is `['Ana', 'Carmen']`.",
+    "starter": "names = [\"ana\", \"bo\", \"carmen\"]\n",
+    "tests": "check(\"caps\", lambda: caps, [\"Ana\", \"Carmen\"])\ncheck(\"uses a comprehension\", lambda: \"for\" in _CODE and \"[\" in _CODE.split(\"caps\", 1)[-1], True)\ncheck(\"other names\", lambda: rerun(names=[\"al\", \"eve\", \"max\"])[\"caps\"], [\"Eve\", \"Max\"], hidden=True)\n",
+    "solution": "names = [\"ana\", \"bo\", \"carmen\"]\ncaps = [n.capitalize() for n in names if len(n) > 2]\n",
+    "hint": "`name.capitalize()` gives the name with a capital first letter. Shape: `[... for n in names if ...]`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u5-c": {
+  "objective": "Count words with a dictionary.",
+  "explain": [
+   "`text.split()` turns a sentence into a list of words: `\"the cat\".split()` is `[\"the\", \"cat\"]`.",
+   "For each word, add 1 to its count. `counts.get(word, 0)` gives the count so far, or 0 for a new word."
+  ],
+  "example": "words = \"a b a\".split()\nprint(words)",
+  "exercises": [
+   {
+    "type": "write",
+    "prompt": "Set `counts` to a dictionary of how many times each word appears in `text`.",
+    "starter": "text = \"the cat and the hat\"\n",
+    "tests": "check(\"counts\", lambda: counts, {\"the\": 2, \"cat\": 1, \"and\": 1, \"hat\": 1})\ncheck(\"one word repeated\", lambda: rerun(text=\"a a a\")[\"counts\"], {\"a\": 3})\ncheck(\"empty text\", lambda: rerun(text=\"\")[\"counts\"], {}, hidden=True)\ncheck(\"capitals count separately\", lambda: rerun(text=\"Go go\")[\"counts\"], {\"Go\": 1, \"go\": 1}, hidden=True)\n",
+    "solution": "text = \"the cat and the hat\"\ncounts = {}\nfor word in text.split():\n    counts[word] = counts.get(word, 0) + 1\n",
+    "hint": "Start with `counts = {}`. For each word in `text.split()`, set `counts[word] = counts.get(word, 0) + 1`.",
+    "explain": ""
+   }
+  ]
+ }
+}

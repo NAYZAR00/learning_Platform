@@ -1,0 +1,498 @@
+{
+ "u10-l1": {
+  "objective": "Do maths on whole columns of numbers at once with NumPy arrays.",
+  "explain": [
+   "NumPy is the number-crunching library under almost all data science in Python. Its main type is the array: `np.array([1, 2, 3])`.",
+   "Maths on an array applies to every item at once, no loop needed: `a * 2` doubles each item and `a + b` adds two arrays item by item. This is called vectorisation, and it's much faster than a Python loop.",
+   "Arrays have handy methods like `a.sum()`, `a.mean()` and `a.max()`. A condition gives a mask of True/False values, and `a[a > 2]` keeps only the matching items."
+  ],
+  "example": "import numpy as np\n\na = np.array([1, 2, 3, 4])\nb = np.array([10, 20, 30, 40])\nprint(a * 2)\nprint(a + b)\nprint(a.sum(), a.mean())\nprint(a > 2)\nprint(a[a > 2])\nprint(np.arange(5))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import numpy as np\na = np.array([1, 2, 3])\nprint(a * 10)",
+    "options": [
+     "[10 20 30]",
+     "[1, 2, 3, 1, 2, 3, ...]",
+     "[10, 20, 30]"
+    ],
+    "answer": 0,
+    "explain": "Each item is multiplied. NumPy prints arrays without commas."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import numpy as np\na = np.array([1, 2, 3])\nb = np.array([4, 5, 6])\nprint(a + b)",
+    "options": [
+     "[5 7 9]",
+     "[1 2 3 4 5 6]",
+     "21"
+    ],
+    "answer": 0,
+    "explain": "Arrays add item by item, unlike lists, which join."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import numpy as np\nscores = np.array([70, 80, 90])\nprint(scores.mean())",
+    "options": [
+     "80.0",
+     "240",
+     "80"
+    ],
+    "answer": 0,
+    "explain": "The mean is the total divided by the count: 240 / 3."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import numpy as np\na = np.array([5, 12, 3, 20])\nprint(a[a > 4])",
+    "options": [
+     "[ 5 12 20]",
+     "[12 20]",
+     "[True True False True]"
+    ],
+    "answer": 0,
+    "explain": "The mask keeps every item greater than 4. NumPy pads numbers so they line up."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap to get the largest temperature.",
+    "code": "import numpy as np\ntemps = np.array([18, 25, 21])\nprint(temps.___())",
+    "bank": [
+     "max",
+     "top",
+     "biggest"
+    ],
+    "answers": [
+     "max"
+    ],
+    "explain": "`max()` gives the largest item.",
+    "expect": "25"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "np.array([...])",
+      "Makes an array"
+     ],
+     [
+      "a * 2",
+      "Doubles every item"
+     ],
+     [
+      "a.mean()",
+      "Average of the items"
+     ],
+     [
+      "a[a > 0]",
+      "Keeps the positive items"
+     ],
+     [
+      "np.arange(5)",
+      "0 to 4 as an array"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "import numpy as np\na = np.array([1, 2, 3])\nb = np.array([1, 2])\nprint(a + b)",
+    "answer": 3,
+    "explain": "The arrays have different lengths (3 and 2), so NumPy can't add them item by item.",
+    "raises": "ValueError"
+   },
+   {
+    "type": "write",
+    "prompt": "Using NumPy, set `fahrenheit` to an array with every value in `celsius` converted (× 9 / 5 + 32), and `hot` to how many are above 80°F. No loops.",
+    "starter": "import numpy as np\ncelsius = np.array([10, 25, 30, 35])\n",
+    "tests": "check(\"fahrenheit\", lambda: fahrenheit.tolist(), [50.0, 77.0, 86.0, 95.0])\ncheck(\"hot\", lambda: int(hot), 2)\ncheck(\"no loop\", lambda: \"for \" not in _CODE and \"while \" not in _CODE, True)\ncheck(\"computed from celsius\", lambda: bool((fahrenheit == celsius * 9 / 5 + 32).all()), True, hidden=True)\n",
+    "solution": "import numpy as np\ncelsius = np.array([10, 25, 30, 35])\nfahrenheit = celsius * 9 / 5 + 32\nhot = (fahrenheit > 80).sum()\n",
+    "hint": "`celsius * 9 / 5 + 32` converts them all. `(fahrenheit > 80).sum()` counts the Trues.",
+    "explain": ""
+   }
+  ]
+ },
+ "u10-l2": {
+  "objective": "Load and explore a table of data with a pandas DataFrame.",
+  "explain": [
+   "pandas is the spreadsheet of Python. A **DataFrame** is a table with named columns; each column is a **Series**. `pd.DataFrame({\"name\": [...], \"age\": [...]})` builds one from a dictionary, and `pd.read_csv(\"file.csv\")` loads one from a file.",
+   "`df.shape` gives (rows, columns). `df[\"age\"]` picks a column, and column methods like `.mean()` and `.max()` work like NumPy's.",
+   "Filter rows with a condition: `df[df[\"age\"] > 30]`. Sort with `df.sort_values(\"age\")`, and look at the first rows with `df.head()`."
+  ],
+  "example": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"name\": [\"Ana\", \"Bo\", \"Cy\", \"Di\"],\n    \"age\": [34, 25, 41, 29],\n    \"city\": [\"Paris\", \"Oslo\", \"Paris\", \"Rome\"],\n})\nprint(df)\nprint(df.shape)\nprint(df[\"age\"].mean())\nprint(df[df[\"age\"] > 30][\"name\"].tolist())\nprint(df[\"city\"].value_counts()[\"Paris\"])",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"a\": [1, 2, 3], \"b\": [4, 5, 6]})\nprint(df.shape)",
+    "options": [
+     "(3, 2)",
+     "(2, 3)",
+     "6"
+    ],
+    "answer": 0,
+    "explain": "3 rows and 2 columns."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"price\": [10, 20, 30]})\nprint(df[\"price\"].sum())",
+    "options": [
+     "60",
+     "30",
+     "[10, 20, 30]"
+    ],
+    "answer": 0,
+    "explain": "Column methods work on the whole column."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"name\": [\"Ana\", \"Bo\", \"Cy\"], \"age\": [34, 25, 41]})\nprint(df[df[\"age\"] > 30][\"name\"].tolist())",
+    "options": [
+     "['Ana', 'Cy']",
+     "['Bo']",
+     "['Ana', 'Bo', 'Cy']"
+    ],
+    "answer": 0,
+    "explain": "The condition keeps the rows where age is over 30."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"name\": [\"Ana\", \"Bo\", \"Cy\"], \"age\": [34, 25, 41]})\nprint(df.sort_values(\"age\")[\"name\"].tolist())",
+    "options": [
+     "['Bo', 'Ana', 'Cy']",
+     "['Cy', 'Ana', 'Bo']",
+     "['Ana', 'Bo', 'Cy']"
+    ],
+    "answer": 0,
+    "explain": "Sorted from youngest to oldest."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap to list the column names.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1], \"y\": [2]})\nprint(list(df.___))",
+    "bank": [
+     "columns",
+     "names",
+     "keys_"
+    ],
+    "answers": [
+     "columns"
+    ],
+    "explain": "`df.columns` holds the column names.",
+    "expect": "['x', 'y']"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "DataFrame",
+      "A whole table"
+     ],
+     [
+      "Series",
+      "One column"
+     ],
+     [
+      "df.shape",
+      "(rows, columns)"
+     ],
+     [
+      "df[df.x > 0]",
+      "Keeps matching rows"
+     ],
+     [
+      "pd.read_csv()",
+      "Loads a table from a file"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"Name\": [\"Ana\"], \"Age\": [34]})\nprint(df[\"age\"])",
+    "answer": 2,
+    "explain": "Column names are case-sensitive: the column is `\"Age\"`, not `\"age\"`.",
+    "raises": "KeyError"
+   },
+   {
+    "type": "write",
+    "prompt": "From `df`, set `avg_paris` to the average salary of people in Paris, and `top` to the name of the highest earner.",
+    "starter": "import pandas as pd\ndf = pd.DataFrame({\n    \"name\": [\"Ana\", \"Bo\", \"Cy\", \"Di\"],\n    \"city\": [\"Paris\", \"Oslo\", \"Paris\", \"Rome\"],\n    \"salary\": [52000, 61000, 48000, 75000],\n})\n",
+    "tests": "check(\"avg_paris\", lambda: float(avg_paris), 50000.0)\ncheck(\"top\", lambda: top, \"Di\")\n",
+    "solution": "import pandas as pd\ndf = pd.DataFrame({\n    \"name\": [\"Ana\", \"Bo\", \"Cy\", \"Di\"],\n    \"city\": [\"Paris\", \"Oslo\", \"Paris\", \"Rome\"],\n    \"salary\": [52000, 61000, 48000, 75000],\n})\navg_paris = df[df[\"city\"] == \"Paris\"][\"salary\"].mean()\ntop = df.sort_values(\"salary\")[\"name\"].tolist()[-1]\n",
+    "hint": "Filter with `df[df[\"city\"] == \"Paris\"]`, then take `[\"salary\"].mean()`. For the top earner, sort by salary and take the last name.",
+    "explain": ""
+   }
+  ]
+ },
+ "u10-l3": {
+  "objective": "Find and fix missing values, duplicates and messy text in a dataset.",
+  "explain": [
+   "Real data is messy. Missing values show up as `NaN` (not a number). `df.isna().sum()` counts them in each column.",
+   "You can drop rows with gaps (`df.dropna()`) or fill them in, for example with the column's average: `df[\"age\"].fillna(df[\"age\"].mean())`. Dropping loses data; filling guesses it. Choose on purpose.",
+   "`df.drop_duplicates()` removes repeated rows. Text often needs tidying: `df[\"city\"].str.strip().str.lower()` removes stray spaces and evens out capitals, so \" Paris\" and \"paris\" count as the same city."
+  ],
+  "example": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"city\": [\" Paris\", \"paris\", \"Oslo\", \"Oslo\"],\n    \"age\": [30, None, 40, 40],\n})\nprint(df.isna().sum()[\"age\"])\ndf[\"age\"] = df[\"age\"].fillna(df[\"age\"].mean())\ndf[\"city\"] = df[\"city\"].str.strip().str.lower()\nprint(df)\nprint(len(df.drop_duplicates()))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1, None, 3, None]})\nprint(df[\"x\"].isna().sum())",
+    "options": [
+     "2",
+     "4",
+     "0"
+    ],
+    "answer": 0,
+    "explain": "Two values are missing."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"x\": [1, None, 3]})\nprint(len(df.dropna()))",
+    "options": [
+     "2",
+     "3",
+     "1"
+    ],
+    "answer": 0,
+    "explain": "The row with the gap is dropped, leaving 2."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"x\": [2.0, None, 4.0]})\nprint(df[\"x\"].fillna(df[\"x\"].mean()).tolist())",
+    "options": [
+     "[2.0, 3.0, 4.0]",
+     "[2.0, 0.0, 4.0]",
+     "[2.0, 4.0]"
+    ],
+    "answer": 0,
+    "explain": "The mean of the known values is 3, and it fills the gap."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"a\": [1, 1, 2], \"b\": [\"x\", \"x\", \"y\"]})\nprint(len(df.drop_duplicates()))",
+    "options": [
+     "2",
+     "3",
+     "1"
+    ],
+    "answer": 0,
+    "explain": "The first two rows are identical, so one is removed."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gaps so all three spellings become the same city.",
+    "code": "import pandas as pd\ns = pd.Series([\" Rome\", \"rome \", \"ROME\"])\nprint(s.str.___().str.___().unique().tolist())",
+    "bank": [
+     "strip",
+     "lower",
+     "upper",
+     "title"
+    ],
+    "answers": [
+     "strip",
+     "lower"
+    ],
+    "explain": "Remove the spaces, then make the case the same.",
+    "expect": "['rome']"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "NaN",
+      "A missing value"
+     ],
+     [
+      "isna()",
+      "Finds missing values"
+     ],
+     [
+      "dropna()",
+      "Removes rows with gaps"
+     ],
+     [
+      "fillna(v)",
+      "Fills gaps with v"
+     ],
+     [
+      "drop_duplicates()",
+      "Removes repeated rows"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "choice",
+    "prompt": "A column of ages has 2 missing values out of 10,000. What's usually reasonable?",
+    "options": [
+     "Fill them with the median or mean, or drop those rows",
+     "Delete the whole column",
+     "Replace them with 0",
+     "Stop the analysis"
+    ],
+    "answer": 0,
+    "explain": "With so few gaps, either way barely changes the data. Filling with 0 would distort the average age."
+   },
+   {
+    "type": "write",
+    "prompt": "Clean `df`: tidy the `city` column (strip spaces, lower case), fill missing `score` values with the column's mean, then remove duplicate rows. Store the result in `clean`.",
+    "starter": "import pandas as pd\ndf = pd.DataFrame({\n    \"city\": [\"Oslo\", \" oslo\", \"Rome\", \"Rome\"],\n    \"score\": [80.0, 80.0, None, 60.0],\n})\n",
+    "tests": "check(\"cities\", lambda: clean[\"city\"].tolist(), [\"oslo\", \"rome\", \"rome\"])\ncheck(\"no gaps\", lambda: int(clean[\"score\"].isna().sum()), 0)\ncheck(\"filled with the mean\", lambda: clean[\"score\"].tolist(), [80.0, 220 / 3, 60.0])\n",
+    "solution": "import pandas as pd\ndf = pd.DataFrame({\n    \"city\": [\"Oslo\", \" oslo\", \"Rome\", \"Rome\"],\n    \"score\": [80.0, 80.0, None, 60.0],\n})\nclean = df.copy()\nclean[\"city\"] = clean[\"city\"].str.strip().str.lower()\nclean[\"score\"] = clean[\"score\"].fillna(clean[\"score\"].mean())\nclean = clean.drop_duplicates()\n",
+    "hint": "Work on `clean = df.copy()`. Tidy the city text, fill the score with its mean, then `drop_duplicates()` last, once the two Oslo rows match.",
+    "explain": ""
+   }
+  ]
+ },
+ "u10-l4": {
+  "objective": "Choose the right chart for your data, and draw a simple one.",
+  "explain": [
+   "Charts make patterns visible. A **bar chart** compares categories, a **line chart** shows change over time, a **scatter plot** shows how two numbers relate, and a **histogram** shows how values are spread.",
+   "In Python, charts are usually drawn with matplotlib: `plt.bar(names, values)`, `plt.plot(days, temps)` or `plt.scatter(x, y)`, then `plt.show()`. pandas can plot directly too: `df.plot()`.",
+   "Every chart needs a clear title and labelled axes. Here we draw charts out of text, which works anywhere and shows what a bar chart really is: lengths proportional to values."
+  ],
+  "example": "sales = {\"Mon\": 3, \"Tue\": 7, \"Wed\": 5}\nfor day, n in sales.items():\n    print(f\"{day} {'#' * n} {n}\")",
+  "exercises": [
+   {
+    "type": "choice",
+    "prompt": "Which chart best shows a company's monthly revenue over two years?",
+    "options": [
+     "Line chart",
+     "Pie chart",
+     "Scatter plot",
+     "Histogram"
+    ],
+    "answer": 0,
+    "explain": "Change over time is what line charts are for."
+   },
+   {
+    "type": "choice",
+    "prompt": "Which chart shows whether taller people tend to weigh more?",
+    "options": [
+     "Scatter plot",
+     "Bar chart",
+     "Line chart",
+     "Pie chart"
+    ],
+    "answer": 0,
+    "explain": "A scatter plot shows how two numbers relate."
+   },
+   {
+    "type": "choice",
+    "prompt": "You have the exam scores of 500 students. Which chart shows how they're spread out?",
+    "options": [
+     "Histogram",
+     "Line chart",
+     "Scatter plot",
+     "A table"
+    ],
+    "answer": 0,
+    "explain": "A histogram groups values into ranges and counts each."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Bar chart",
+      "Compares categories"
+     ],
+     [
+      "Line chart",
+      "Change over time"
+     ],
+     [
+      "Scatter plot",
+      "Two numbers together"
+     ],
+     [
+      "Histogram",
+      "Spread of values"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "for name, n in [(\"A\", 2), (\"B\", 4)]:\n    print(name, \"*\" * n)",
+    "options": [
+     "A **\nB ****",
+     "A 2\nB 4",
+     "A ******"
+    ],
+    "answer": 0,
+    "explain": "`\"*\" * n` repeats the star n times."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap to draw a line chart with matplotlib.",
+    "code": "import matplotlib.pyplot as plt\nplt.___([1, 2, 3], [5, 3, 6])\nplt.show()",
+    "bank": [
+     "plot",
+     "bar",
+     "line"
+    ],
+    "answers": [
+     "plot"
+    ],
+    "explain": "`plt.plot` draws a line chart; `plt.bar` draws bars."
+   },
+   {
+    "type": "choice",
+    "prompt": "What does every good chart need?",
+    "options": [
+     "A title and labelled axes",
+     "At least five colours",
+     "3D effects",
+     "A pie shape"
+    ],
+    "answer": 0,
+    "explain": "Without labels, readers have to guess what they're looking at."
+   },
+   {
+    "type": "write",
+    "prompt": "Write `text_chart(data)` that takes a dictionary and returns a list of lines like `\"Mon | ### 3\"`, one per key, with one `#` per unit.",
+    "starter": "def text_chart(data):\n    pass\n",
+    "tests": "check(\"two days\", lambda: text_chart({\"Mon\": 3, \"Tue\": 1}), [\"Mon | ### 3\", \"Tue | # 1\"])\ncheck(\"zero\", lambda: text_chart({\"Sun\": 0}), [\"Sun |  0\"], hidden=True)\n",
+    "solution": "def text_chart(data):\n    return [f\"{k} | {'#' * v} {v}\" for k, v in data.items()]\n",
+    "hint": "For each key and value, build `f\"{k} | {'#' * v} {v}\"`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u10-c": {
+  "objective": "Rescale numbers to the 0–1 range, a common step before training a model.",
+  "explain": [
+   "Min-max scaling maps the smallest value to 0 and the largest to 1: `(x - min) / (max - min)`. It stops big numbers (like salaries) drowning out small ones (like ages) in a model.",
+   "Return a plain list, rounded to 3 decimal places. If all values are equal, return all zeros instead of dividing by zero."
+  ],
+  "example": "values = [10, 20, 30]\nprint(min(values), max(values))",
+  "exercises": [
+   {
+    "type": "write",
+    "prompt": "Write `min_max(values)`.",
+    "starter": "def min_max(values):\n    pass\n",
+    "tests": "check(\"[10, 20, 30]\", lambda: min_max([10, 20, 30]), [0.0, 0.5, 1.0])\ncheck(\"[5, 1, 3]\", lambda: min_max([5, 1, 3]), [1.0, 0.0, 0.5])\ncheck(\"thirds\", lambda: min_max([0, 1, 3]), [0.0, 0.333, 1.0], hidden=True)\ncheck(\"all equal\", lambda: min_max([4, 4]), [0.0, 0.0], hidden=True)\ncheck(\"negative values\", lambda: min_max([-10, 0, 10]), [0.0, 0.5, 1.0], hidden=True)\n",
+    "solution": "def min_max(values):\n    lo, hi = min(values), max(values)\n    if hi == lo:\n        return [0.0 for _ in values]\n    return [round((x - lo) / (hi - lo), 3) for x in values]\n",
+    "hint": "Find `lo = min(values)` and `hi = max(values)`. Handle `hi == lo` first, then round each `(x - lo) / (hi - lo)`.",
+    "explain": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,107 @@
+// Learning path, Unit 2: Variables and Data Types (backend/data/lessons/u2.json)
+// ---- 1. Variables ----
+Store values in variables, use them, and change them. ⇒ တန်ဖိုးများကို variable ထဲ သိမ်းပါ၊ သုံးပါ၊ ပြောင်းပါ။
+A variable is a name that points at a value. `age = 36` stores 36 under the name `age`. The `=` means "store", not "is equal to". ⇒ Variable ဆိုသည်မှာ တန်ဖိုးတစ်ခုကို ညွှန်ပြသော အမည်ဖြစ်သည်။ `age = 36` သည် 36 ကို `age` ဆိုသော အမည်ဖြင့် သိမ်းသည်။ `=` သည် "သိမ်းပါ" ဟု ဆိုလိုခြင်းဖြစ်ပြီး "ညီမျှသည်" ဟု မဆိုလိုပါ။
+Use the name anywhere you would use the value: `print(age)` shows 36. Giving the name a new value replaces the old one, and `age = age + 1` works out the right side first, then stores the result. ⇒ တန်ဖိုးကို သုံးမည့်နေရာတိုင်းတွင် အမည်ကို သုံးနိုင်သည်။ `print(age)` သည် 36 ကို ပြသည်။ အမည်ကို တန်ဖိုးအသစ် ပေးလျှင် အဟောင်းနေရာတွင် အစားထိုးသည်။ `age = age + 1` သည် ညာဘက်ကို အရင်တွက်ပြီးမှ ရလဒ်ကို သိမ်းသည်။
+Names can use letters, digits and `_`, but can't start with a digit or contain spaces or dashes. They are case-sensitive: `score` and `Score` are different names. ⇒ အမည်တွင် အက္ခရာ၊ ဂဏန်းနှင့် `_` ကို သုံးနိုင်သည်။ သို့သော် ဂဏန်းဖြင့် မစရ၊ space သို့မဟုတ် dash (-) မပါရပါ။ စာလုံးကြီး/သေး ခွဲခြားသဖြင့် `score` နှင့် `Score` သည် မတူသော အမည်များ ဖြစ်သည်။
+The second line replaces 5 with 8. ⇒ ဒုတိယစာကြောင်းသည် 5 နေရာတွင် 8 ကို အစားထိုးသည်။
+Which is a valid variable name? ⇒ မှန်ကန်သော variable အမည်မှာ ဘယ်ဟာလဲ။
+Names can't start with a digit or contain dashes or spaces. Underscores are fine. ⇒ အမည်သည် ဂဏန်းဖြင့် မစရ၊ dash သို့မဟုတ် space မပါရပါ။ Underscore (_) ကိုမူ သုံးနိုင်သည်။
+total_score ⇒ total_score
+2nd_place ⇒ 2nd_place
+my-score ⇒ my-score
+my score ⇒ my score
+Fill the gap to store the text Lima in `city`. ⇒ Lima ဆိုသော စာသားကို `city` ထဲ သိမ်းရန် ကွက်လပ်ဖြည့်ပါ။
+A single `=` stores a value. ⇒ `=` တစ်ခုတည်းသည် တန်ဖိုးကို သိမ်းသည်။
+`b = a` copies the value 3 into `b`. Changing `a` later doesn't change `b`. ⇒ `b = a` သည် တန်ဖိုး 3 ကို `b` ထဲ ကူးထည့်သည်။ နောက်မှ `a` ကို ပြောင်းလျှင် `b` မပြောင်းပါ။
+Names are case-sensitive: the variable is `score`, but line 2 asks for `Score`. ⇒ အမည်များသည် စာလုံးကြီး/သေး ခွဲခြားသည်။ Variable မှာ `score` ဖြစ်သော်လည်း စာကြောင်း 2 က `Score` ကို ရှာနေသည်။
+Order the lines so the program prints 16. ⇒ ပရိုဂရမ်က 16 ကို ထုတ်ပြစေရန် စာကြောင်းများကို စီပါ။
+A variable must be stored before it is used: price, then total, then add one, then print. ⇒ Variable ကို မသုံးမီ အရင်သိမ်းရသည်။ price၊ ထို့နောက် total၊ ထို့နောက် တစ်ပေါင်း၊ ပြီးမှ print လုပ်ပါ။
+Stores a value in a variable ⇒ Variable ထဲ တန်ဖိုး သိမ်းသည်
+Adds 1 to x ⇒ x ကို 1 ပေါင်းသည်
+Two different names ⇒ မတူသော အမည်နှစ်ခု
+Not allowed as a name ⇒ အမည်အဖြစ် မသုံးရပါ
+Make a variable `planet` holding the text `Mars` and a variable `moons` holding the number `2`. Then print `Mars has 2 moons` using both variables. ⇒ စာသား `Mars` ပါသော `planet` variable နှင့် ဂဏန်း `2` ပါသော `moons` variable ကို ဖန်တီးပါ။ ထို့နောက် variable နှစ်ခုလုံးကို သုံးပြီး `Mars has 2 moons` ကို ထုတ်ပြပါ။
+Store the two values, then `print(planet, "has", moons, "moons")`. ⇒ တန်ဖိုးနှစ်ခုကို သိမ်းပြီး `print(planet, "has", moons, "moons")` ကို ရေးပါ။
+planet ⇒ planet
+moons ⇒ moons
+prints the sentence ⇒ ဝါကျကို ထုတ်ပြသည်
+uses the variables ⇒ Variable များကို သုံးထားသည်
+
+// ---- 2. Numbers ----
+Do maths with whole numbers (int) and decimal numbers (float). ⇒ ကိန်းပြည့် (int) နှင့် ဒသမကိန်း (float) များဖြင့် တွက်ချက်ပါ။
+Python has two kinds of number: `int` for whole numbers like `7`, and `float` for numbers with a decimal point like `2.5`. ⇒ Python တွင် ဂဏန်းနှစ်မျိုး ရှိသည်။ `7` ကဲ့သို့ ကိန်းပြည့်များအတွက် `int` နှင့် `2.5` ကဲ့သို့ ဒသမပါသော ဂဏန်းများအတွက် `float` ဖြစ်သည်။
+The operators are `+`, `-`, `*` and `/`. Division with `/` always gives a float: `6 / 3` is `2.0`. Use `//` for whole-number division (`7 // 2` is 3), `%` for the remainder (`7 % 2` is 1) and `**` for powers (`2 ** 3` is 8). ⇒ Operator များမှာ `+`၊ `-`၊ `*` နှင့် `/` ဖြစ်သည်။ `/` ဖြင့် စားလျှင် အမြဲ float ရသည်။ `6 / 3` သည် `2.0` ဖြစ်သည်။ ကိန်းပြည့်ဖြင့် စားရန် `//` (`7 // 2` သည် 3)၊ အကြွင်းအတွက် `%` (`7 % 2` သည် 1)၊ ထပ်ကိန်းအတွက် `**` (`2 ** 3` သည် 8) ကို သုံးပါ။
+Python follows the usual order: powers first, then `*` `/` `//` `%`, then `+` and `-`. Use brackets to change it: `(2 + 3) * 4` is 20. ⇒ Python သည် သင်္ချာ၏ ပုံမှန်အစဉ်အတိုင်း တွက်သည်။ ထပ်ကိန်းကို အရင်၊ ထို့နောက် `*` `/` `//` `%`၊ ထို့နောက် `+` နှင့် `-` ဖြစ်သည်။ အစဉ်ကို ပြောင်းရန် ကွင်းကို သုံးပါ။ `(2 + 3) * 4` သည် 20 ဖြစ်သည်။
+`/` gives the exact answer as a float. ⇒ `/` သည် အဖြေအတိအကျကို float အဖြစ် ပေးသည်။
+17 is 3 fives (15) with 2 left over. `%` gives what is left over. ⇒ 17 ထဲတွင် 5 သုံးခါ (15) ပါပြီး 2 ကြွင်းသည်။ `%` သည် အကြွင်းကို ပေးသည်။
+Whole-number division ⇒ ကိန်းပြည့်ဖြင့် စားခြင်း
+Remainder ⇒ အကြွင်း
+Power ⇒ ထပ်ကိန်း
+Division that gives a float ⇒ Float ရသော စားခြင်း
+Multiplication happens first: 3 * 4 is 12, plus 2 is 14. ⇒ အမြှောက်ကို အရင်တွက်သည်။ 3 * 4 သည် 12၊ 2 ပေါင်းလျှင် 14 ဖြစ်သည်။
+135 minutes is how many hours and minutes? Fill both gaps so it prints 2 15. ⇒ 135 မိနစ်သည် ဘယ်နှစ်နာရီ ဘယ်နှစ်မိနစ်လဲ။ 2 15 ဟု ထုတ်ပြစေရန် ကွက်လပ်နှစ်ခုလုံး ဖြည့်ပါ။
+`//` gives the whole hours and `%` gives the minutes left over. ⇒ `//` သည် နာရီအပြည့်ကို ပေးပြီး `%` သည် ကျန်သော မိနစ်ကို ပေးသည်။
+A decimal point makes it a float, even when the part after the point is 0. ⇒ ဒသမအမှတ် ပါလျှင် float ဖြစ်သည်၊ အမှတ်နောက်က 0 ဖြစ်နေလျှင်ပင် ဖြစ်သည်။
+Python multiplies with `*`, not `x`. ⇒ Python သည် `x` ဖြင့် မဟုတ်ဘဲ `*` ဖြင့် မြှောက်သည်။
+8 pizza slices are shared equally between 3 friends. Set `each` to the whole slices each friend gets and `spare` to the slices left over. Use `//` and `%`. ⇒ ပီဇာ 8 စိတ်ကို သူငယ်ချင်း 3 ယောက် အညီအမျှ ဝေသည်။ တစ်ယောက်ရသော အစိတ်အပြည့် အရေအတွက်ကို `each` ထဲ၊ ကျန်သော အစိတ်များကို `spare` ထဲ ထည့်ပါ။ `//` နှင့် `%` ကို သုံးပါ။
+Whole slices each: `slices // friends`. Left over: `slices % friends`. ⇒ တစ်ယောက်ရသော အစိတ်အပြည့် - `slices // friends`။ ကျန်သည် - `slices % friends`။
+each ⇒ each
+spare ⇒ spare
+works for 10 slices and 4 friends ⇒ 10 စိတ်နှင့် သူငယ်ချင်း 4 ယောက်အတွက်လည်း မှန်သည်
+
+// ---- 3. Strings ----
+Work with text: join it, measure it, pick characters, and build it with f-strings. ⇒ စာသားများကို ဆက်ပါ၊ အလျားတိုင်းပါ၊ စာလုံးများကို ရွေးယူပါ၊ f-string ဖြင့် တည်ဆောက်ပါ။
+Text values are called strings (`str`). `+` joins strings and `*` repeats them: `"ha" * 3` is `"hahaha"`. ⇒ စာသားတန်ဖိုးများကို string (`str`) ဟု ခေါ်သည်။ `+` သည် string များကို ဆက်ပြီး `*` သည် ထပ်ခါထပ်ခါ ပြုလုပ်သည်။ `"ha" * 3` သည် `"hahaha"` ဖြစ်သည်။
+`len(s)` counts the characters. `s[0]` is the first character, because Python counts from 0. Methods like `s.upper()` and `s.lower()` give a changed copy. ⇒ `len(s)` သည် စာလုံးအရေအတွက်ကို ရေတွက်သည်။ Python သည် 0 မှ စရေတွက်သဖြင့် `s[0]` သည် ပထမစာလုံး ဖြစ်သည်။ `s.upper()` နှင့် `s.lower()` ကဲ့သို့သော method များသည် ပြောင်းလဲထားသော မိတ္တူကို ပေးသည်။
+An f-string puts values straight into text: put `f` before the quote and the value in curly brackets. `f"Hi, {name}!"` becomes `Hi, Ada!` when `name` is `"Ada"`. ⇒ F-string သည် တန်ဖိုးများကို စာသားထဲ တိုက်ရိုက် ထည့်ပေးသည်။ Quote ရှေ့တွင် `f` ထည့်ပြီး တန်ဖိုးကို တွန့်ကွင်းထဲ ထည့်ပါ။ `name` သည် `"Ada"` ဖြစ်လျှင် `f"Hi, {name}!"` သည် `Hi, Ada!` ဖြစ်လာသည်။
+`+` joins strings with nothing in between. ⇒ `+` သည် string များကို ကြားတွင် ဘာမှမထည့်ဘဲ ဆက်သည်။
+h-e-l-l-o is 5 characters. ⇒ h-e-l-l-o သည် စာလုံး 5 လုံး ဖြစ်သည်။
+Positions start at 0, so `[0]` is the first character. ⇒ နေရာနံပါတ်သည် 0 မှ စသဖြင့် `[0]` သည် ပထမစာလုံး ဖြစ်သည်။
+Fill the gap so it prints Hello, Lin! ⇒ Hello, Lin! ဟု ထုတ်ပြစေရန် ကွက်လပ်ဖြည့်ပါ။
+The `f` before the quote turns `{name}` into the variable's value. ⇒ Quote ရှေ့က `f` သည် `{name}` ကို variable ၏ တန်ဖိုးအဖြစ် ပြောင်းပေးသည်။
+Number of characters ⇒ စာလုံးအရေအတွက်
+First character ⇒ ပထမစာလုံး
+Text in capitals ⇒ စာလုံးကြီးဖြင့် ရေးထားသော စာသား
+--- ⇒ ---
+Line 3 opens a bracket and never closes it. ⇒ စာကြောင်း 3 တွင် ကွင်းဖွင့်ပြီး မပိတ်ထားပါ။
+Order the lines so the program prints HELLO FROM OSLO. ⇒ ပရိုဂရမ်က HELLO FROM OSLO ဟု ထုတ်ပြစေရန် စာကြောင်းများကို စီပါ။
+Store the city, build the message from it, then print it in capitals. ⇒ မြို့အမည်ကို သိမ်းပါ၊ ၎င်းဖြင့် စာကို တည်ဆောက်ပါ၊ ပြီးမှ စာလုံးကြီးဖြင့် ထုတ်ပြပါ။
+Use an f-string to set `badge` to the name in capitals, a dash, and the number of letters. For `Grace` that is `GRACE-5`. ⇒ F-string ကို သုံးပြီး `badge` ထဲတွင် စာလုံးကြီးဖြင့် အမည်၊ dash (-) နှင့် စာလုံးအရေအတွက်ကို ထည့်ပါ။ `Grace` အတွက် `GRACE-5` ဖြစ်ရမည်။
+Inside the f-string you can call methods: `f"{name.upper()}-{len(name)}"`. ⇒ F-string ထဲတွင် method များကို ခေါ်နိုင်သည် - `f"{name.upper()}-{len(name)}"`။
+badge ⇒ badge
+works for Alan ⇒ Alan အတွက်လည်း မှန်သည်
+
+// ---- 4. Converting types ----
+Turn values from one type into another with int(), float() and str(). ⇒ int()၊ float() နှင့် str() ဖြင့် တန်ဖိုးများကို type တစ်မျိုးမှ တစ်မျိုးသို့ ပြောင်းပါ။
+Every value has a type, and `type(x)` tells you which. `"5"` is a string, `5` is an int, and `5.0` is a float. ⇒ တန်ဖိုးတိုင်းတွင် type ရှိပြီး `type(x)` က ဘယ် type ဖြစ်ကြောင်း ပြောပြသည်။ `"5"` သည် string၊ `5` သည် int၊ `5.0` သည် float ဖြစ်သည်။
+Text that looks like a number is still text: `"5" + "5"` is `"55"`. Convert it first: `int("5")` gives the number 5 and `float("2.5")` gives 2.5. Going the other way, `str(7)` gives the text `"7"`. ⇒ ဂဏန်းနှင့်တူသော စာသားသည် စာသားပင် ဖြစ်သည်။ `"5" + "5"` သည် `"55"` ဖြစ်သည်။ အရင်ပြောင်းပါ။ `int("5")` သည် ဂဏန်း 5 ကို ပေးပြီး `float("2.5")` သည် 2.5 ကို ပေးသည်။ ပြောင်းပြန်အားဖြင့် `str(7)` သည် စာသား `"7"` ကို ပေးသည်။
+`int()` cuts off the decimal part (`int(7.9)` is 7) and fails on text like `"3.14"`, which needs `float()`. Text typed by a user with `input()` always arrives as a string. ⇒ `int()` သည် ဒသမပိုင်းကို ဖြတ်ပစ်သည် (`int(7.9)` သည် 7)။ `"3.14"` ကဲ့သို့ စာသားကိုမူ မပြောင်းနိုင်ပါ၊ ၎င်းအတွက် `float()` လိုသည်။ အသုံးပြုသူက `input()` ဖြင့် ရိုက်ထည့်သော စာသားသည် အမြဲ string အဖြစ် ရောက်လာသည်။
+Both are strings, so `+` joins them. ⇒ နှစ်ခုလုံး string ဖြစ်သဖြင့် `+` က ၎င်းတို့ကို ဆက်ပေးသည်။
+`int("5")` is the number 5, so this is 5 + 5. ⇒ `int("5")` သည် ဂဏန်း 5 ဖြစ်သဖြင့် ဤသည်မှာ 5 + 5 ဖြစ်သည်။
+Which turns `"3.14"` into a number you can do maths with? ⇒ `"3.14"` ကို တွက်ချက်နိုင်သော ဂဏန်းအဖြစ် ဘယ်ဟာက ပြောင်းပေးသလဲ။
+`float()` reads decimals. `int("3.14")` raises a ValueError. ⇒ `float()` သည် ဒသမကိန်းများကို ဖတ်နိုင်သည်။ `int("3.14")` သည် ValueError ဖြစ်စေသည်။
+Whole number ⇒ ကိန်းပြည့်
+Number with a decimal point ⇒ ဒသမပါသော ဂဏန်း
+Text ⇒ စာသား
+Tells you a value's type ⇒ တန်ဖိုး၏ type ကို ပြောပြသည်
+Text and a number can't be joined with `+`. Use `str(count)` or a comma. ⇒ စာသားနှင့် ဂဏန်းကို `+` ဖြင့် ဆက်၍ မရပါ။ `str(count)` သို့မဟုတ် ကော်မာကို သုံးပါ။
+Fill the gap so it prints 9.0 ⇒ 9.0 ဟု ထုတ်ပြစေရန် ကွက်လပ်ဖြည့်ပါ။
+`"4.5"` has a decimal point, so it needs `float()`. ⇒ `"4.5"` တွင် ဒသမအမှတ် ပါသဖြင့် `float()` လိုသည်။
+`int()` drops the decimal part. It does not round. ⇒ `int()` သည် ဒသမပိုင်းကို ဖြုတ်ပစ်သည်။ အနီးစပ်ဆုံးကိန်းသို့ မယူပါ။
+Set `total` to the number you get by adding `a` and `b` (42), then set `label` to the text `Total: 42`. ⇒ `a` နှင့် `b` ကို ပေါင်း၍ ရသော ဂဏန်း (42) ကို `total` ထဲ ထည့်ပါ။ ထို့နောက် `label` ထဲ စာသား `Total: 42` ကို ထည့်ပါ။
+Convert with `int()` before adding, then `str()` to join the number to text. ⇒ မပေါင်းမီ `int()` ဖြင့် ပြောင်းပါ၊ ထို့နောက် ဂဏန်းကို စာသားနှင့် ဆက်ရန် `str()` ကို သုံးပါ။
+total ⇒ total
+label ⇒ label
+works for other values ⇒ အခြားတန်ဖိုးများအတွက်လည်း မှန်သည်
+
+// ---- Challenge ----
+Combine variables, maths and f-strings in a small converter. ⇒ Variable၊ တွက်ချက်မှုနှင့် f-string များကို ပေါင်းစပ်ပြီး အပူချိန် ပြောင်းစက်ငယ်တစ်ခု ရေးပါ။
+To turn Celsius into Fahrenheit, multiply by 9, divide by 5 and add 32. ⇒ Celsius ကို Fahrenheit သို့ ပြောင်းရန် 9 ဖြင့် မြှောက်၊ 5 ဖြင့် စားပြီး 32 ပေါင်းပါ။
+Your code should work for any value of `celsius`, not just 25: the tests change it. ⇒ သင့် code သည် 25 အတွက်သာမက `celsius` ၏ မည်သည့်တန်ဖိုးအတွက်မဆို မှန်ရမည်။ စစ်ဆေးမှုများက ၎င်းကို ပြောင်းစမ်းသည်။
+Set `fahrenheit` from `celsius`, then print a line like `25°C is 77.0°F` using an f-string. ⇒ `celsius` မှ `fahrenheit` ကို တွက်ပါ။ ထို့နောက် f-string ဖြင့် `25°C is 77.0°F` ကဲ့သို့ စာကြောင်းကို ထုတ်ပြပါ။
+Work out `celsius * 9 / 5 + 32`, then `print(f"{celsius}°C is {fahrenheit}°F")`. ⇒ `celsius * 9 / 5 + 32` ကို တွက်ပြီး `print(f"{celsius}°C is {fahrenheit}°F")` ကို ရေးပါ။
+fahrenheit ⇒ fahrenheit
+prints the line ⇒ စာကြောင်းကို ထုတ်ပြသည်
+works for 0 ⇒ 0 အတွက်လည်း မှန်သည်
+works for -40 ⇒ -40 အတွက်လည်း မှန်သည်

@@ -1,0 +1,1494 @@
+// Python Course, Module 05 (backend/data/course/python.json, module py-m05)
+
+// ==== Lesson 5.1: Creating strings ====
+Create strings with single, double and triple quotes. ⇒ Single, double နှင့် triple quote များဖြင့် string များ ဖန်တီးတတ်ရန်။
+Put quotes inside strings without breaking them. ⇒ String များထဲတွင် quote များကို မပျက်စေဘဲ ထည့်တတ်ရန်။
+Use escape sequences such as `⧵n`, `\t` and `\\`. ⇒ `⧵n`, `\t` နှင့် `\\` ကဲ့သို့ escape sequence များကို သုံးတတ်ရန်။
+Write raw strings for text full of backslashes. ⇒ Backslash များစွာပါသော စာသားအတွက် raw string များ ရေးတတ်ရန်။
+Build strings from other values with `str()`, `+` and `*`. ⇒ `str()`, `+` နှင့် `*` ဖြင့် အခြားတန်ဖိုးများမှ string များ တည်ဆောက်တတ်ရန်။
+Text is everywhere in programs: names, messages, file paths, web pages, chat replies. In Python, text is a **string**.\n\nYou've used simple strings since Module 1. This module goes much further: slicing, searching, formatting and changing text. It starts with the different ways to **create** a string, including the special characters that let one string hold quotes, tabs and several lines. ⇒ Program များထဲတွင် စာသားသည် နေရာတိုင်း ရှိသည် - အမည်၊ စာတို၊ file path၊ web page၊ chat အဖြေများ။ Python တွင် စာသားသည် **string** ဖြစ်သည်။\n\nModule 1 ကတည်းက ရိုးရှင်းသော string များကို သုံးခဲ့ပြီးပါပြီ။ ဤ module က ပိုမိုနက်ရှိုင်းစွာ သွားသည် - slicing၊ ရှာဖွေခြင်း၊ format လုပ်ခြင်းနှင့် စာသားကို ပြောင်းလဲခြင်း။ String **ဖန်တီး**နည်း အမျိုးမျိုးဖြင့် စပြီး string တစ်ခုထဲတွင် quote များ၊ tab များနှင့် စာကြောင်းများစွာ ထည့်နိုင်စေသော အထူးအက္ခရာများလည်း ပါသည်။
+A **string** (`str`) is a sequence of characters. You create one with a **string literal**: text between quotes.\n\n- `'single'` and `"double"` quotes make the same kind of string.\n- `"""triple quotes"""` (or `'''...'''`) can span several lines.\n- An **escape sequence** starts with a backslash and stands for a special character: `⧵n` new line, `\t` tab, `\\` a backslash, `\'` and `\"` quotes.\n- A **raw string** `r"..."` treats backslashes as ordinary characters.\n- `str(value)` turns any value into a string. ⇒ **String** (`str`) ဆိုသည်မှာ အစဉ်လိုက် အက္ခရာများ ဖြစ်သည်။ Quote များကြားက စာသားဖြစ်သော **string literal** ဖြင့် ဖန်တီးသည်။\n\n- `'single'` နှင့် `"double"` quote များက string အမျိုးအစားတူကို ဖြစ်စေသည်။\n- `"""triple quotes"""` (သို့မဟုတ် `'''...'''`) သည် စာကြောင်းများစွာ ရှည်နိုင်သည်။\n- **Escape sequence** သည် backslash ဖြင့် စပြီး အထူးအက္ခရာတစ်ခုကို ကိုယ်စားပြုသည် - `⧵n` စာကြောင်းအသစ်၊ `\t` tab၊ `\\` backslash တစ်ခု၊ `\'` နှင့် `\"` quote များ။\n- **Raw string** `r"..."` က backslash များကို သာမန်အက္ခရာအဖြစ် ယူသည်။\n- `str(value)` က မည်သည့်တန်ဖိုးကိုမဆို string ပြောင်းသည်။
+- **Messages.** Every prompt, label and report is a string.\n- **Real-world text** contains apostrophes, quotes, tabs and line breaks; you need to be able to write them.\n- **File paths and patterns** (Windows paths, regular expressions) are full of backslashes; raw strings keep them readable.\n- **Multi-line text** such as letters, help pages and templates is easiest with triple quotes. ⇒ - **စာများ။** Prompt၊ အညွှန်းနှင့် အစီရင်ခံစာတိုင်းသည် string ဖြစ်သည်။\n- **လက်တွေ့စာသားများတွင်** apostrophe၊ quote၊ tab နှင့် စာကြောင်းခွဲများ ပါသဖြင့် ၎င်းတို့ကို ရေးတတ်ရန် လိုသည်။\n- **File path နှင့် ပုံစံများ** (Windows path, regular expression) တွင် backslash များ ပြည့်နေသည်။ Raw string များက ဖတ်ရလွယ်စေသည်။\n- စာ၊ အကူအညီစာမျက်နှာနှင့် template ကဲ့သို့ **စာကြောင်းများစွာပါ စာသား** သည် triple quote ဖြင့် အလွယ်ဆုံး ဖြစ်သည်။
+Python reads a string literal from its opening quote to the matching closing quote. Inside, a backslash tells Python that the next character means something special. So `"Line 1⧵nLine 2"` holds 13 characters, one of which is a single new-line character.\n\nWhich quotes you use doesn't change the string: `'hi' == "hi"`. Choose the kind that avoids escaping: `"It's"` or `'She said "hi"'`.\n\nTriple-quoted strings keep their line breaks and indentation exactly as typed.\n\nA raw string `r"C:⧵new"` keeps the backslash and the `n` as two characters. (A raw string can't end with a single backslash.)\n\nTwo literals written next to each other are joined automatically: `"Py" "thon"` is `"Python"`. This is handy for splitting a long string over lines inside brackets. ⇒ Python က string literal ကို အဖွင့် quote မှ ကိုက်ညီသော အပိတ် quote အထိ ဖတ်သည်။ အတွင်းရှိ backslash က နောက်အက္ခရာသည် အထူးအဓိပ္ပာယ် ရှိကြောင်း Python ကို ပြောသည်။ ထို့ကြောင့် `"Line 1⧵nLine 2"` တွင် အက္ခရာ 13 လုံး ပါပြီး တစ်လုံးသည် စာကြောင်းအသစ် အက္ခရာတစ်ခုတည်း ဖြစ်သည်။\n\nဘယ် quote ကို သုံးသည်က string ကို မပြောင်းစေပါ - `'hi' == "hi"`။ Escape မလိုသည့်ဟာကို ရွေးပါ - `"It's"` သို့မဟုတ် `'She said "hi"'`။\n\nTriple quote string များက စာကြောင်းခွဲများနှင့် indentation ကို ရိုက်ထားသည့်အတိုင်း အတိအကျ ထားသည်။\n\nRaw string `r"C:⧵new"` က backslash နှင့် `n` ကို အက္ခရာနှစ်လုံးအဖြစ် ထားသည်။ (Raw string သည် backslash တစ်ခုတည်းဖြင့် မဆုံးနိုင်ပါ။)\n\nယှဉ်ရေးထားသော literal နှစ်ခုကို အလိုအလျောက် ဆက်ပေးသည် - `"Py" "thon"` သည် `"Python"` ဖြစ်သည်။ ကွင်းများအတွင်း string ရှည်တစ်ခုကို စာကြောင်းများ ခွဲရေးရာတွင် အသုံးဝင်သည်။
+Choose the quote type that avoids escaping. ⇒ Escape မလိုသည့် quote အမျိုးအစားကို ရွေးပါ။
+`⧵n` is one character: a line break. ⇒ `⧵n` သည် အက္ခရာတစ်လုံး ဖြစ်သည် - စာကြောင်းခွဲ။
+Use raw strings for Windows paths and regular expressions. ⇒ Windows path နှင့် regular expression များအတွက် raw string များကို သုံးပါ။
+`""` is a valid string with length 0. ⇒ `""` သည် အရှည် 0 ရှိသော မှန်ကန်သည့် string ဖြစ်သည်။
+Single, double and triple quotes ⇒ Single, double နှင့် triple quote များ
+`'...'` and `"..."` are interchangeable; PEP 8 just asks you to be consistent. Triple quotes `"""..."""` let a string run over several lines, and are also used for docstrings (Module 2).\n\n```\npoem = """Roses are red,\nViolets are blue."""\n``` ⇒ `'...'` နှင့် `"..."` ကို အပြန်အလှန် သုံးနိုင်သည်။ PEP 8 က တစ်သမတ်တည်း သုံးရန်သာ တောင်းဆိုသည်။ Triple quote `"""..."""` က string ကို စာကြောင်းများစွာ ရှည်စေနိုင်ပြီး docstring များအတွက်လည်း သုံးသည် (Module 2)။\n\n```\npoem = """Roses are red,\nViolets are blue."""\n```
+Quotes inside strings ⇒ String များထဲက quote များ
+A string ends at the next quote of the same kind, so `'It's'` breaks: Python sees `'It'` and then stray text. Three fixes:\n\n- use the other kind of quote: `"It's"`\n- escape the quote: `'It\'s'`\n- use triple quotes: `"""She said "it's fine""""` ⇒ String သည် အမျိုးအစားတူ နောက် quote တွင် ဆုံးသဖြင့် `'It's'` ပျက်သည် - Python က `'It'` ကို မြင်ပြီးနောက် ပိုနေသော စာသားကို မြင်သည်။ ပြင်နည်း သုံးမျိုး -\n\n- အခြား quote အမျိုးအစားကို သုံးပါ - `"It's"`\n- Quote ကို escape လုပ်ပါ - `'It\'s'`\n- Triple quote ကို သုံးပါ - `"""She said "it's fine""""`
+Escape sequences ⇒ Escape sequence များ
+| Sequence | Means |\n|---|---|\n| `⧵n` | new line |\n| `\t` | tab |\n| `\\` | one backslash |\n| `\'` | single quote |\n| `\"` | double quote |\n| `\u00e9` | the Unicode character with code 00e9 (é) |\n\nEach sequence counts as **one** character in `len()`. ⇒ | Sequence | အဓိပ္ပာယ် |\n|---|---|\n| `⧵n` | စာကြောင်းအသစ် |\n| `\t` | tab |\n| `\\` | backslash တစ်ခု |\n| `\'` | single quote |\n| `\"` | double quote |\n| `\u00e9` | code 00e9 ရှိသော Unicode အက္ခရာ (é) |\n\nSequence တစ်ခုစီကို `len()` တွင် အက္ခရာ **တစ်လုံး** အဖြစ် ရေသည်။
+Raw strings ⇒ Raw string များ
+In `"C:⧵new"`, Python reads `⧵n` as a new line. Prefix the string with `r` to switch escapes off: `r"C:⧵new"` is exactly the six characters you typed.\n\nRaw strings are common for Windows paths and for regular expressions, which use many backslashes. ⇒ `"C:⧵new"` တွင် Python က `⧵n` ကို စာကြောင်းအသစ်အဖြစ် ဖတ်သည်။ Escape များကို ပိတ်ရန် string ရှေ့တွင် `r` ထည့်ပါ - `r"C:⧵new"` သည် သင်ရိုက်ထားသော အက္ခရာခြောက်လုံးအတိုင်း ဖြစ်သည်။\n\nBackslash များစွာ သုံးသော Windows path နှင့် regular expression များတွင် raw string များကို အသုံးများသည်။
+Building strings from other values ⇒ အခြားတန်ဖိုးများမှ string တည်ဆောက်ခြင်း
+- `str(x)` converts any value: `str(3.5)` is `"3.5"`.\n- `+` joins strings; `*` repeats one: `"-" * 10`.\n- Adjacent literals join without `+`: `("Hello, " "world")`.\n\nModule 5's later lessons show more powerful tools: `.join()`, `.format()` and f-strings. ⇒ - `str(x)` က မည်သည့်တန်ဖိုးကိုမဆို ပြောင်းသည် - `str(3.5)` သည် `"3.5"` ဖြစ်သည်။\n- `+` က string များကို ဆက်သည်။ `*` က string တစ်ခုကို ထပ်သည် - `"-" * 10`။\n- ကပ်လျက် literal များသည် `+` မပါဘဲ ဆက်သွားသည် - `("Hello, " "world")`။\n\nModule 5 ၏ နောက်သင်ခန်းစာများက ပိုအားကောင်းသော ကိရိယာများကို ပြသည် - `.join()`, `.format()` နှင့် f-string များ။
+Three kinds of quotes ⇒ Quote သုံးမျိုး
+Single quotes. ⇒ Single quote များ။
+Double quotes. ⇒ Double quote များ။
+Triple quotes. ⇒ Triple quote များ။
+All three are ordinary strings. ⇒ သုံးခုလုံးသည် သာမန် string များ ဖြစ်သည်။
+Double quotes outside, an apostrophe inside. ⇒ အပြင်တွင် double quote၊ အတွင်းတွင် apostrophe။
+Single quotes outside, double quotes inside. ⇒ အပြင်တွင် single quote၊ အတွင်းတွင် double quote များ။
+Backslashes escape the quotes. ⇒ Backslash များက quote များကို escape လုပ်သည်။
+⧵n starts a new line. ⇒ ⧵n က စာကြောင်းအသစ် စသည်။
+\t inserts a tab. ⇒ \t က tab တစ်ခု ထည့်သည်။
+\\ prints one backslash. ⇒ \\ က backslash တစ်ခု print သည်။
+Multi-line text ⇒ စာကြောင်းများစွာပါ စာသား
+Triple quotes start a string that continues... ⇒ Triple quote များက ဆက်ရေးမည့် string ကို စသည်...
+...onto the next line. ⇒ ...နောက်စာကြောင်းသို့။
+The line break is kept. ⇒ စာကြောင်းခွဲကို ထိန်းထားသည်။
+14 + 1 (the line break) + 17 characters. ⇒ 14 + 1 (စာကြောင်းခွဲ) + အက္ခရာ 17 လုံး။
+Raw strings and str() ⇒ Raw string များနှင့် str()
+r switches escapes off, so the backslashes stay. ⇒ r က escape များကို ပိတ်သဖြင့် backslash များ ကျန်နေသည်။
+str() makes text, so + joins it. ⇒ str() က စာသား ဖြစ်စေသဖြင့် + က ဆက်နိုင်သည်။
+User interfaces ⇒ User interface များ
+Every button label, prompt and error message is a string. ⇒ ခလုတ်အညွှန်း၊ prompt နှင့် error စာတိုင်းသည် string ဖြစ်သည်။
+Files and paths ⇒ File နှင့် path များ
+Paths like `r"C:\Users\Ana"` and file contents are strings. ⇒ `r"C:\Users\Ana"` ကဲ့သို့ path များနှင့် file ထဲက အကြောင်းအရာများသည် string များ ဖြစ်သည်။
+Templates ⇒ Template များ
+Emails, letters and web pages start as multi-line strings. ⇒ Email၊ စာနှင့် web page များသည် စာကြောင်းများစွာပါ string အဖြစ် စတင်သည်။
+Data exchange ⇒ Data ဖလှယ်ခြင်း
+CSV and JSON data travel as text and are turned into strings in Python. ⇒ CSV နှင့် JSON data များသည် စာသားအဖြစ် သွားလာပြီး Python တွင် string အဖြစ် ပြောင်းသည်။
+Ways to write a string ⇒ String ရေးနည်းများ
+All of these create `str` values. ⇒ ဤအရာအားလုံးက `str` တန်ဖိုးများ ဖြစ်စေသည်။
+Literal ⇒ Literal
+Short text, text with double quotes ⇒ စာသားတို၊ double quote ပါသော စာသား
+Short text, text with apostrophes ⇒ စာသားတို၊ apostrophe ပါသော စာသား
+Several lines, docstrings ⇒ စာကြောင်းများစွာ၊ docstring များ
+a letter or help text ⇒ စာတစ်စောင် သို့မဟုတ် အကူအညီစာသား
+Backslashes ⇒ Backslash များ
+Other values as text ⇒ အခြားတန်ဖိုးများကို စာသားအဖြစ်
+Quote clash ⇒ Quote တိုက်ခြင်း
+The apostrophe ends the string early: SyntaxError. Switch quote type or escape it. ⇒ Apostrophe က string ကို စောစောပိတ်လိုက်သည် - SyntaxError။ Quote အမျိုးအစား ပြောင်းပါ သို့မဟုတ် escape လုပ်ပါ။
+Accidental escapes in paths ⇒ Path များတွင် မရည်ရွယ်သော escape များ
+`⧵n` is a new line. Use a raw string or `\\`. ⇒ `⧵n` သည် စာကြောင်းအသစ် ဖြစ်သည်။ Raw string သို့မဟုတ် `\\` ကို သုံးပါ။
+Forgetting to close a string ⇒ String ပိတ်ရန် မေ့ခြင်း
+SyntaxError: unterminated string literal. ⇒ SyntaxError - unterminated string literal။
+Joining a number with + ⇒ ဂဏန်းကို + ဖြင့် ဆက်ခြင်း
+`+` only joins strings: TypeError. Convert with `str()`. ⇒ `+` က string များကိုသာ ဆက်သည် - TypeError။ `str()` ဖြင့် ပြောင်းပါ။
+Pick one quote style and use it consistently. ⇒ Quote ပုံစံတစ်မျိုး ရွေးပြီး တစ်သမတ်တည်း သုံးပါ။
+Switch quote type instead of escaping when you can. ⇒ ဖြစ်နိုင်လျှင် escape လုပ်မည့်အစား quote အမျိုးအစား ပြောင်းပါ။
+Use triple quotes for multi-line text. ⇒ စာကြောင်းများစွာပါ စာသားအတွက် triple quote ကို သုံးပါ။
+Use raw strings for paths and patterns. ⇒ Path နှင့် ပုံစံများအတွက် raw string များကို သုံးပါ။
+Convert numbers with `str()` before joining. ⇒ မဆက်မီ ဂဏန်းများကို `str()` ဖြင့် ပြောင်းပါ။
+Strings are text, written in single, double or triple quotes. ⇒ String များသည် single, double သို့မဟုတ် triple quote ဖြင့် ရေးထားသော စာသား ဖြစ်သည်။
+Escape sequences like `⧵n` and `\t` are single special characters. ⇒ `⧵n` နှင့် `\t` ကဲ့သို့ escape sequence များသည် အထူးအက္ခရာ တစ်လုံးစီ ဖြစ်သည်။
+Raw strings keep backslashes as typed. ⇒ Raw string များက backslash များကို ရိုက်ထားသည့်အတိုင်း ထားသည်။
+`str()`, `+` and `*` build strings from other values. ⇒ `str()`, `+` နှင့် `*` က အခြားတန်ဖိုးများမှ string များ တည်ဆောက်သည်။
+Adjacent string literals are joined automatically. ⇒ ကပ်လျက် string literal များကို အလိုအလျောက် ဆက်သည်။
+Which literal can span several lines as typed? ⇒ ဘယ် literal က ရိုက်ထားသည့်အတိုင်း စာကြောင်းများစွာ ရှည်နိုင်သလဲ။
+A double-quoted string must end on the same line. ⇒ Double quote string သည် စာကြောင်းတစ်ကြောင်းတည်းတွင် ဆုံးရမည်။
+A single-quoted string must end on the same line. ⇒ Single quote string သည် စာကြောင်းတစ်ကြောင်းတည်းတွင် ဆုံးရမည်။
+Raw strings change backslashes, not lines. ⇒ Raw string များက backslash များကိုသာ ပြောင်းသည်၊ စာကြောင်းများကို မဟုတ်ပါ။
+⧵n is a line break. ⇒ ⧵n သည် စာကြောင်းခွဲ ဖြစ်သည်။
+Without r, ⧵n is an escape sequence. ⇒ r မပါလျှင် ⧵n သည် escape sequence ဖြစ်သည်။
+⧵n is a new line, not a space. ⇒ ⧵n သည် space မဟုတ်ဘဲ စာကြောင်းအသစ် ဖြစ်သည်။
+a, a new line and b: three characters. ⇒ a၊ စာကြောင်းအသစ်နှင့် b - အက္ခရာသုံးလုံး။
+⧵n is one character, not two. ⇒ ⧵n သည် အက္ခရာနှစ်လုံး မဟုတ်ဘဲ တစ်လုံး ဖြစ်သည်။
+The new line counts too. ⇒ စာကြောင်းအသစ်ကိုလည်း ရေသည်။
+\' puts an apostrophe inside single quotes. ⇒ \' က single quote များအတွင်း apostrophe ထည့်သည်။
+The backslash isn't printed. ⇒ Backslash ကို မ print ပါ။
+The escaped quote doesn't end the string. ⇒ Escape လုပ်ထားသော quote က string ကို မပိတ်ပါ။
+In a raw string the backslash stays. ⇒ Raw string ထဲတွင် backslash ကျန်နေသည်။
+r switches escapes off. ⇒ r က escape များကို ပိတ်သည်။
+The backslash is kept. ⇒ Backslash ကို ထားသည်။
+The apostrophe closes the string early. ⇒ Apostrophe က string ကို စောစောပိတ်သည်။
+Complete the code so it prints `C:⧵new`. ⇒ `C:⧵new` ကို print စေရန် code ကို ဖြည့်ပါ။
+A raw string keeps ⧵n as a backslash and an n. ⇒ Raw string က ⧵n ကို backslash နှင့် n အဖြစ် ထားသည်။
+Match each escape sequence to its character. ⇒ Escape sequence တစ်ခုစီကို ၎င်း၏ အက္ခရာနှင့် တွဲပါ။
+Arrange the lines so the program prints `Python`. ⇒ Program က `Python` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Make both parts, then join them. ⇒ အပိုင်းနှစ်ခုလုံး ဖန်တီးပြီးမှ ဆက်ပါ။
+Print `Hello` and `World` on two lines with one `print()` and `⧵n`. ⇒ `print()` တစ်ခုနှင့် `⧵n` ဖြင့် `Hello` နှင့် `World` ကို စာကြောင်းနှစ်ကြောင်းတွင် print လုပ်ပါ။
+
+// ==== Lesson 5.2: Indexing ====
+Get one character from a string with an index. ⇒ Index ဖြင့် string မှ အက္ခရာတစ်လုံး ယူတတ်ရန်။
+Count positions from 0, and from the end with negative indexes. ⇒ နေရာများကို 0 မှ ရေတွက်ပြီး အဆုံးမှ အနုတ် index များဖြင့် ရေတွက်တတ်ရန်။
+Work out the last and middle positions with `len()`. ⇒ `len()` ဖြင့် နောက်ဆုံးနှင့် အလယ်နေရာများကို တွက်တတ်ရန်။
+Recognise `IndexError` and why it happens. ⇒ `IndexError` ကို မှတ်မိပြီး ဘာကြောင့် ဖြစ်သည်ကို သိရန်။
+Explain why you can't change a character in a string. ⇒ String ထဲက အက္ခရာတစ်လုံးကို ဘာကြောင့် မပြောင်းနိုင်သည်ကို ရှင်းပြနိုင်ရန်။
+A string is a row of characters, one after another, like beads on a thread. Often you need just one of them: the first letter of a name for initials, the last character of a code to check it, the digit in a particular position.\n\n**Indexing** picks out one character by its position. You saw it briefly in Module 3; this lesson makes it second nature. ⇒ String သည် ကြိုးပေါ်က ပုတီးစေ့များကဲ့သို့ တစ်လုံးပြီးတစ်လုံး စီထားသော အက္ခရာတန်း ဖြစ်သည်။ မကြာခဏ ၎င်းတို့ထဲက တစ်လုံးတည်းကိုသာ လိုသည် - အတိုကောက်အတွက် အမည်၏ ပထမစာလုံး၊ စစ်ရန် code ၏ နောက်ဆုံးအက္ခရာ၊ နေရာတစ်ခုက ဂဏန်းလုံး။\n\n**Indexing** က အက္ခရာတစ်လုံးကို ၎င်း၏ နေရာဖြင့် ရွေးထုတ်သည်။ Module 3 တွင် အကျဉ်း တွေ့ခဲ့ပြီး ဤသင်ခန်းစာက အလွယ်တကူ သုံးတတ်စေမည်။
+Every character in a string has an **index**, its position number.\n\n- Indexes start at **0**: the first character is `s[0]`.\n- The last character is `s[len(s) - 1]`.\n- **Negative indexes** count from the end: `s[-1]` is the last character, `s[-2]` the one before it.\n- Using an index that doesn't exist raises `IndexError`.\n\n```\n P   y   t   h   o   n\n 0   1   2   3   4   5\n-6  -5  -4  -3  -2  -1\n``` ⇒ String ထဲက အက္ခရာတိုင်းတွင် ၎င်း၏ နေရာနံပါတ်ဖြစ်သော **index** ရှိသည်။\n\n- Index များသည် **0** မှ စသည် - ပထမအက္ခရာသည် `s[0]` ဖြစ်သည်။\n- နောက်ဆုံးအက္ခရာသည် `s[len(s) - 1]` ဖြစ်သည်။\n- **အနုတ် index** များက အဆုံးမှ ရေတွက်သည် - `s[-1]` သည် နောက်ဆုံးအက္ခရာ၊ `s[-2]` သည် ၎င်း၏ရှေ့က အက္ခရာ ဖြစ်သည်။\n- မရှိသော index ကို သုံးလျှင် `IndexError` ဖြစ်သည်။\n\n```\n P   y   t   h   o   n\n 0   1   2   3   4   5\n-6  -5  -4  -3  -2  -1\n```
+- **Initials and codes.** The first letter of a name, the check digit of a code.\n- **Validation.** Does this ID start with a letter? Is the last character a digit?\n- **Reading formats.** Picking the parts of a date like `2026-12-17` or a time like `09:45`.\n- **Foundations.** Slicing (next lesson), lists and loops all build on indexes. ⇒ - **အတိုကောက်နှင့် code များ။** အမည်၏ ပထမစာလုံး၊ code ၏ စစ်ဆေးရန် ဂဏန်းလုံး။\n- **စစ်ဆေးအတည်ပြုခြင်း။** ဤ ID သည် စာလုံးဖြင့် စသလား။ နောက်ဆုံးအက္ခရာသည် ဂဏန်းလား။\n- **ပုံစံများ ဖတ်ခြင်း။** `2026-12-17` ကဲ့သို့ ရက်စွဲ သို့မဟုတ် `09:45` ကဲ့သို့ အချိန်၏ အပိုင်းများကို ရွေးယူခြင်း။\n- **အခြေခံများ။** Slicing (နောက်သင်ခန်းစာ)၊ list နှင့် loop အားလုံးသည် index များပေါ်တွင် တည်ဆောက်ထားသည်။
+`s[i]` returns a **new string** of length 1 holding the character at position i. Python has no separate "character" type.\n\nValid indexes run from `0` to `len(s) - 1`, and from `-1` down to `-len(s)`. A negative index `-k` means `len(s) - k`.\n\nThe index can be any expression that gives an `int`: `s[len(s) // 2]`, `s[n - 1]`. A float or a string index raises `TypeError`.\n\nStrings are **immutable**: `s[0] = "J"` raises `TypeError: 'str' object does not support item assignment`. To "change" a string, build a new one (slicing and methods in the next lessons make this easy). ⇒ `s[i]` က နေရာ i ရှိ အက္ခရာပါသော အရှည် 1 ရှိ **string အသစ်** ကို ပြန်ပေးသည်။ Python တွင် သီးခြား "character" type မရှိပါ။\n\nမှန်ကန်သော index များသည် `0` မှ `len(s) - 1` အထိ၊ `-1` မှ `-len(s)` အထိ ဖြစ်သည်။ အနုတ် index `-k` သည် `len(s) - k` ဟု အဓိပ္ပာယ်ရသည်။\n\nIndex သည် `int` ပေးသော မည်သည့်ဖော်ပြချက်မဆို ဖြစ်နိုင်သည် - `s[len(s) // 2]`, `s[n - 1]`။ Float သို့မဟုတ် string index သည် `TypeError` ဖြစ်စေသည်။\n\nString များသည် **immutable** (မပြောင်းလဲနိုင်) ဖြစ်သည် - `s[0] = "J"` က `TypeError: 'str' object does not support item assignment` ဖြစ်စေသည်။ String ကို "ပြောင်းရန်" အသစ်တစ်ခု တည်ဆောက်ပါ (နောက်သင်ခန်းစာများမှ slicing နှင့် method များက ၎င်းကို လွယ်စေသည်)။
+The first index is 0, not 1. ⇒ ပထမ index သည် 1 မဟုတ်ဘဲ 0 ဖြစ်သည်။
+`-1` is the easiest way to get the last character. ⇒ `-1` သည် နောက်ဆုံးအက္ခရာ ယူရန် အလွယ်ဆုံးနည်း ဖြစ်သည်။
+The index must be an int. ⇒ Index သည် int ဖြစ်ရမည်။
+Indexing gives a new one-character string. ⇒ Indexing က အက္ခရာတစ်လုံးပါ string အသစ် ပေးသည်။
+Counting from zero ⇒ သုညမှ ရေတွက်ခြင်း
+The index is how many characters come **before** this one. The first character has none before it, so its index is 0. This is why the last index is `len(s) - 1`: in `"Python"` (6 characters) it's 5. ⇒ Index သည် ဤအက္ခရာ၏ **ရှေ့တွင်** အက္ခရာ ဘယ်နှလုံး ရှိသည်ကို ပြသည်။ ပထမအက္ခရာ၏ ရှေ့တွင် ဘာမှမရှိသဖြင့် index သည် 0 ဖြစ်သည်။ ထို့ကြောင့် နောက်ဆုံး index သည် `len(s) - 1` ဖြစ်သည် - `"Python"` (အက္ခရာ 6 လုံး) တွင် 5 ဖြစ်သည်။
+Negative indexes ⇒ အနုတ် index များ
+Counting from the end is so common that Python supports it directly. `s[-1]` is the last character, whatever the length. `s[-len(s)]` is the first.\n\nThink of `s[-k]` as `s[len(s) - k]`. ⇒ အဆုံးမှ ရေတွက်ခြင်းသည် အလွန်အသုံးများသဖြင့် Python က တိုက်ရိုက် ထောက်ပံ့သည်။ `s[-1]` သည် အရှည် ဘယ်လောက်ဖြစ်ဖြစ် နောက်ဆုံးအက္ခရာ ဖြစ်သည်။ `s[-len(s)]` သည် ပထမအက္ခရာ ဖြစ်သည်။\n\n`s[-k]` ကို `s[len(s) - k]` ဟု တွေးပါ။
+Calculated indexes ⇒ တွက်ချက်ထားသော index များ
+Any whole-number expression works as an index:\n\n```\ns[len(s) // 2]   # middle (for odd lengths)\ns[n - 1]         # the n-th character, counting from 1\ns[int(text)]     # an index typed by the user\n``` ⇒ ကိန်းပြည့်ပေးသော မည်သည့်ဖော်ပြချက်မဆို index အဖြစ် သုံးနိုင်သည် -\n\n```\ns[len(s) // 2]   # middle (for odd lengths)\ns[n - 1]         # the n-th character, counting from 1\ns[int(text)]     # an index typed by the user\n```
+Asking for a position that isn't there raises `IndexError: string index out of range`. Common causes: using `len(s)` instead of `len(s) - 1`, counting from 1, or indexing an empty string (`""[0]`). ⇒ မရှိသော နေရာကို တောင်းလျှင် `IndexError: string index out of range` ဖြစ်သည်။ အဖြစ်များသော အကြောင်းရင်းများ - `len(s) - 1` အစား `len(s)` ကို သုံးခြင်း၊ 1 မှ ရေတွက်ခြင်း သို့မဟုတ် string အလွတ်ကို index လုပ်ခြင်း (`""[0]`)။
+Strings can't change ⇒ String များ မပြောင်းနိုင်ပါ
+Because strings are immutable, you can read `s[0]` but not assign to it. Build a new string instead:\n\n```\nname = "jane"\nname = name[0].upper() + name[1] + name[2] + name[3]   # "Jane"\n```\n\nSlicing (next lesson) and `.capitalize()` (lesson 4) do this far more neatly. ⇒ String များသည် immutable ဖြစ်သဖြင့် `s[0]` ကို ဖတ်နိုင်သော်လည်း တန်ဖိုး မသတ်မှတ်နိုင်ပါ။ ၎င်းအစား string အသစ် တည်ဆောက်ပါ -\n\n```\nname = "jane"\nname = name[0].upper() + name[1] + name[2] + name[3]   # "Jane"\n```\n\nSlicing (နောက်သင်ခန်းစာ) နှင့် `.capitalize()` (သင်ခန်းစာ 4) က ၎င်းကို ပိုသပ်ရပ်စွာ လုပ်သည်။
+Six characters, indexes 0 to 5. ⇒ အက္ခရာခြောက်လုံး၊ index 0 မှ 5 အထိ။
+The first, second and last characters. ⇒ ပထမ၊ ဒုတိယနှင့် နောက်ဆုံးအက္ခရာများ။
+The same word. ⇒ ထိုစကားလုံးပင်။
+Last, second to last, and the first (6 from the end). ⇒ နောက်ဆုံး၊ နောက်ဆုံးမှ ဒုတိယနှင့် ပထမ (အဆုံးမှ 6 ခုမြောက်)။
+Last and middle ⇒ နောက်ဆုံးနှင့် အလယ်
+Seven characters. ⇒ အက္ခရာခုနစ်လုံး။
+Index 6, the last. ⇒ Index 6၊ နောက်ဆုံးအက္ခရာ။
+7 // 2 is 3: the middle character. ⇒ 7 // 2 သည် 3 ဖြစ်သည် - အလယ်အက္ခရာ။
+Characters are strings ⇒ အက္ခရာများသည် string များ ဖြစ်သည်
+Index straight into a literal. ⇒ Literal ကို တိုက်ရိုက် index လုပ်သည်။
+The result is a string of length 1. ⇒ ရလဒ်သည် အရှည် 1 ရှိသော string ဖြစ်သည်။
+Read the first name. ⇒ ပထမအမည်ကို ဖတ်သည်။
+Read the last name. ⇒ နောက်ဆုံးအမည်ကို ဖတ်သည်။
+Join the first character of each. ⇒ တစ်ခုစီ၏ ပထမအက္ခရာကို ဆက်သည်။
+Codes and IDs ⇒ Code နှင့် ID များ
+Product codes, postcodes and serial numbers often have meaning in particular positions. ⇒ ထုတ်ကုန် code၊ စာတိုက်သင်္ကေတနှင့် အမှတ်စဉ်များတွင် နေရာအလိုက် အဓိပ္ပာယ် ရှိတတ်သည်။
+Formatting names ⇒ အမည်များကို format လုပ်ခြင်း
+Initials, short names and capital letters use the first character. ⇒ အတိုကောက်၊ အမည်တိုနှင့် စာလုံးကြီးများက ပထမအက္ခရာကို သုံးသည်။
+Dates and times ⇒ ရက်စွဲနှင့် အချိန်များ
+Fixed formats like `YYYY-MM-DD` put each part at known indexes. ⇒ `YYYY-MM-DD` ကဲ့သို့ ပုံသေပုံစံများက အပိုင်းတစ်ခုစီကို သိထားသော index များတွင် ထားသည်။
+Word games check particular letters, such as the first and last. ⇒ စကားလုံး game များက ပထမနှင့် နောက်ဆုံးကဲ့သို့ စာလုံးများကို စစ်သည်။
+Positive and negative indexes ⇒ အပေါင်းနှင့် အနုတ် index များ
+Two ways to reach the same character in `"Python"`. ⇒ `"Python"` ထဲက အက္ခရာတစ်လုံးတည်းကို ရောက်ရန် နည်းနှစ်မျိုး။
+Character ⇒ အက္ခရာ
+Positive ⇒ အပေါင်း
+Negative ⇒ အနုတ်
+Using len(s) as an index ⇒ len(s) ကို index အဖြစ် သုံးခြင်း
+The last index is one less than the length: IndexError otherwise. ⇒ နောက်ဆုံး index သည် အရှည်ထက် တစ်ခု နည်းသည် - မဟုတ်လျှင် IndexError ဖြစ်သည်။
+Counting from 1 ⇒ 1 မှ ရေတွက်ခြင်း
+Index 2 is the third character. ⇒ Index 2 သည် တတိယအက္ခရာ ဖြစ်သည်။
+Changing a character ⇒ အက္ခရာတစ်လုံးကို ပြောင်းခြင်း
+Strings are immutable: TypeError. Build a new string. ⇒ String များသည် immutable ဖြစ်သည် - TypeError။ String အသစ် တည်ဆောက်ပါ။
+A text index ⇒ စာသား index
+Indexes must be ints: TypeError. ⇒ Index များသည် int ဖြစ်ရမည် - TypeError။
+Use `s[-1]` for the last character. ⇒ နောက်ဆုံးအက္ခရာအတွက် `s[-1]` ကို သုံးပါ။
+Remember the last positive index is `len(s) - 1`. ⇒ နောက်ဆုံး အပေါင်း index သည် `len(s) - 1` ဖြစ်ကြောင်း မှတ်ထားပါ။
+Convert typed positions with `int()`. ⇒ ရိုက်ထည့်သော နေရာများကို `int()` ဖြင့် ပြောင်းပါ။
+Check the length before indexing text that might be short or empty. ⇒ တိုနိုင် သို့မဟုတ် အလွတ်ဖြစ်နိုင်သော စာသားကို index မလုပ်မီ အရှည်ကို စစ်ပါ။
+Build new strings instead of trying to change characters. ⇒ အက္ခရာများ ပြောင်းရန် ကြိုးစားမည့်အစား string အသစ်များ တည်ဆောက်ပါ။
+`s[i]` gives the character at index i, counting from 0. ⇒ `s[i]` က 0 မှ ရေတွက်၍ index i ရှိ အက္ခရာကို ပေးသည်။
+Negative indexes count from the end: `s[-1]` is the last. ⇒ အနုတ် index များက အဆုံးမှ ရေတွက်သည် - `s[-1]` သည် နောက်ဆုံး ဖြစ်သည်။
+Valid indexes: `0` to `len(s) - 1` and `-1` to `-len(s)`. ⇒ မှန်ကန်သော index များ - `0` မှ `len(s) - 1` အထိနှင့် `-1` မှ `-len(s)` အထိ။
+A missing index raises `IndexError`. ⇒ မရှိသော index က `IndexError` ဖြစ်စေသည်။
+Strings are immutable: you can read characters but not change them. ⇒ String များသည် immutable ဖြစ်သည် - အက္ခရာများကို ဖတ်နိုင်သော်လည်း မပြောင်းနိုင်ပါ။
+What is the index of the first character of a string? ⇒ String ၏ ပထမအက္ခရာ၏ index သည် ဘာလဲ။
+It depends on the length ⇒ အရှည်ပေါ် မူတည်သည်
+Python counts from 0. ⇒ Python က 0 မှ ရေတွက်သည်။
+1 is the second character. ⇒ 1 သည် ဒုတိယအက္ခရာ ဖြစ်သည်။
+-1 is the last character. ⇒ -1 သည် နောက်ဆုံးအက္ခရာ ဖြစ်သည်။
+The first index is always 0. ⇒ ပထမ index သည် အမြဲ 0 ဖြစ်သည်။
+Index 1 is the second character. ⇒ Index 1 သည် ဒုတိယအက္ခရာ ဖြစ်သည်။
+h is at index 0. ⇒ h သည် index 0 တွင် ရှိသည်။
+l is at index 2. ⇒ l သည် index 2 တွင် ရှိသည်။
+h is the first character. ⇒ h သည် ပထမအက္ခရာ ဖြစ်သည်။
+Negative indexes are allowed. ⇒ အနုတ် index များကို ခွင့်ပြုသည်။
+len(s) - 1 is 2, the last index. ⇒ len(s) - 1 သည် 2၊ နောက်ဆုံး index ဖြစ်သည်။
+2 is the index of c. ⇒ 2 သည် c ၏ index ဖြစ်သည်။
+2 is a valid index. ⇒ 2 သည် မှန်ကန်သော index ဖြစ်သည်။
+Index 2 is the text "3", and text * 2 repeats it. ⇒ Index 2 သည် စာသား "3" ဖြစ်ပြီး text * 2 က ၎င်းကို ထပ်သည်။
+The character is text, not a number. ⇒ ထိုအက္ခရာသည် ဂဏန်းမဟုတ်ဘဲ စာသား ဖြစ်သည်။
+Index 2 is the third character, 3. ⇒ Index 2 သည် တတိယအက္ခရာ 3 ဖြစ်သည်။
+"cat" has indexes 0 to 2. ⇒ "cat" တွင် index 0 မှ 2 အထိ ရှိသည်။
+Complete the code so it prints `n`. ⇒ `n` ကို print စေရန် code ကို ဖြည့်ပါ။
+Match each index to the character it gives. ⇒ Index တစ်ခုစီကို ၎င်းပေးသော အက္ခရာနှင့် တွဲပါ။
+Last character ⇒ နောက်ဆုံးအက္ခရာ
+Second character ⇒ ဒုတိယအက္ခရာ
+Second to last character ⇒ နောက်ဆုံးမှ ဒုတိယအက္ခရာ
+Arrange the lines so the program prints `H`. ⇒ Program က `H` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Store the word, take index 0, then print it. ⇒ စကားလုံးကို သိမ်း၊ index 0 ကို ယူ၊ ထို့နောက် print လုပ်ပါ။
+Print the last character of `"Python"` using a negative index. ⇒ အနုတ် index ဖြင့် `"Python"` ၏ နောက်ဆုံးအက္ခရာကို print လုပ်ပါ။
+
+// ==== Lesson 5.3: Slicing ====
+Take part of a string with `s[start:stop]`. ⇒ `s[start:stop]` ဖြင့် string ၏ အပိုင်းကို ယူတတ်ရန်။
+Leave out start or stop to slice from the beginning or to the end. ⇒ အစမှ သို့မဟုတ် အဆုံးအထိ slice လုပ်ရန် start သို့မဟုတ် stop ကို ချန်ထားတတ်ရန်။
+Use negative positions in slices. ⇒ Slice များတွင် အနုတ်နေရာများကို သုံးတတ်ရန်။
+Skip characters with a step, and reverse a string with `[::-1]`. ⇒ Step ဖြင့် အက္ခရာများကို ကျော်ပြီး `[::-1]` ဖြင့် string ကို ပြောင်းပြန်လှန်တတ်ရန်။
+Explain why slices never raise `IndexError`. ⇒ Slice များက ဘာကြောင့် `IndexError` ဘယ်တော့မှ မဖြစ်စေသည်ကို ရှင်းပြနိုင်ရန်။
+Indexing gives you one character. Very often you want a **piece**: the first three letters of a month, the year from a date, a file name without its extension, the last four digits of a card number.\n\n**Slicing** cuts a piece out of a string in one step. It's one of Python's most loved features, and it works the same way on lists and tuples later in the course. ⇒ Indexing က အက္ခရာတစ်လုံး ပေးသည်။ မကြာခဏ **အပိုင်းတစ်ခု** ကို လိုသည် - လအမည်၏ ပထမစာလုံးသုံးလုံး၊ ရက်စွဲမှ ခုနှစ်၊ extension မပါသော file အမည်၊ ကတ်နံပါတ်၏ နောက်ဆုံးဂဏန်းလေးလုံး။\n\n**Slicing** က string မှ အပိုင်းတစ်ခုကို အဆင့်တစ်ဆင့်တည်းဖြင့် ဖြတ်ယူသည်။ ၎င်းသည် Python ၏ လူကြိုက်အများဆုံး လုပ်ဆောင်ချက်များထဲက တစ်ခု ဖြစ်ပြီး သင်တန်း၏ နောက်ပိုင်းရှိ list နှင့် tuple များတွင်လည်း အတူတူ အလုပ်လုပ်သည်။
+A **slice** `s[start:stop]` is a new string holding the characters from index `start` **up to but not including** index `stop`.\n\n- Leave out `start` to begin at 0: `s[:3]`.\n- Leave out `stop` to go to the end: `s[3:]`.\n- Negative positions count from the end: `s[-3:]` is the last three characters.\n- A third number is the **step**: `s[::2]` takes every second character, and `s[::-1]` reverses the string. ⇒ **Slice** `s[start:stop]` သည် index `start` မှ index `stop` **အထိ၊ သို့သော် stop မပါသော** အက္ခရာများပါ string အသစ် ဖြစ်သည်။\n\n- 0 မှ စရန် `start` ကို ချန်ထားပါ - `s[:3]`။\n- အဆုံးအထိ သွားရန် `stop` ကို ချန်ထားပါ - `s[3:]`။\n- အနုတ်နေရာများက အဆုံးမှ ရေတွက်သည် - `s[-3:]` သည် နောက်ဆုံးအက္ခရာ သုံးလုံး ဖြစ်သည်။\n- တတိယဂဏန်းသည် **step** ဖြစ်သည် - `s[::2]` က တစ်လုံးကျော်စီ ယူပြီး `s[::-1]` က string ကို ပြောင်းပြန်လှန်သည်။
+- **Extracting fields** from fixed formats: dates, times, codes.\n- **Trimming**: dropping a prefix, a suffix or a file extension.\n- **Masking**: showing only the last digits of a card or phone number.\n- **Reversing**: palindromes and puzzles use `[::-1]`. ⇒ - ပုံသေပုံစံများမှ **အချက်များ ထုတ်ယူခြင်း** - ရက်စွဲ၊ အချိန်၊ code။\n- **ဖြတ်တောက်ခြင်း** - ရှေ့ဆက်၊ နောက်ဆက် သို့မဟုတ် file extension ကို ဖြုတ်ခြင်း။\n- **ဖုံးကွယ်ခြင်း** - ကတ် သို့မဟုတ် ဖုန်းနံပါတ်၏ နောက်ဆုံးဂဏန်းများကိုသာ ပြခြင်း။\n- **ပြောင်းပြန်လှန်ခြင်း** - palindrome နှင့် ပဟေဠိများက `[::-1]` ကို သုံးသည်။
+Think of the positions as falling **between** the characters:\n\n```\n | P | y | t | h | o | n |\n 0   1   2   3   4   5   6\n-6  -5  -4  -3  -2  -1\n```\n\n`s[1:4]` takes everything between gap 1 and gap 4: `"yth"`. The length of a slice is `stop - start` (when both are in range).\n\nSlices are forgiving: positions past the end are cut back to the end, so `"abc"[1:100]` is `"bc"` and `"abc"[5:]` is `""`. Only single-character **indexing** raises `IndexError`.\n\nWith a negative step, Python walks backwards, so the start should be **after** the stop: `s[4:1:-1]` is `"oht"`. Leaving both out with step -1 gives the whole string reversed.\n\nA slice always makes a **new** string; the original never changes. ⇒ နေရာများကို အက္ခရာများ၏ **ကြားတွင်** ရှိသည်ဟု တွေးပါ -\n\n```\n | P | y | t | h | o | n |\n 0   1   2   3   4   5   6\n-6  -5  -4  -3  -2  -1\n```\n\n`s[1:4]` က ကြားနေရာ 1 နှင့် 4 အကြားက အရာအားလုံးကို ယူသည် - `"yth"`။ Slice ၏ အရှည်သည် `stop - start` ဖြစ်သည် (နှစ်ခုလုံး ဘောင်အတွင်း ရှိလျှင်)။\n\nSlice များက ခွင့်လွှတ်တတ်သည် - အဆုံးကို ကျော်သော နေရာများကို အဆုံးသို့ ပြန်ဖြတ်သဖြင့် `"abc"[1:100]` သည် `"bc"`၊ `"abc"[5:]` သည် `""` ဖြစ်သည်။ အက္ခရာတစ်လုံးယူသော **indexing** ကသာ `IndexError` ဖြစ်စေသည်။\n\nအနုတ် step ဖြင့် Python က နောက်ပြန် သွားသဖြင့် start သည် stop ၏ **နောက်တွင်** ရှိသင့်သည် - `s[4:1:-1]` သည် `"oht"` ဖြစ်သည်။ Step -1 ဖြင့် နှစ်ခုလုံးကို ချန်ထားလျှင် string တစ်ခုလုံးကို ပြောင်းပြန် ရသည်။\n\nSlice က အမြဲ string **အသစ်** ဖန်တီးသည်။ မူရင်းသည် ဘယ်တော့မှ မပြောင်းပါ။
+The stop position is not included. ⇒ Stop နေရာ မပါပါ။
+`s[:n] + s[n:]` is always the whole string. ⇒ `s[:n] + s[n:]` သည် အမြဲ string တစ်ခုလုံး ဖြစ်သည်။
+Out-of-range slice positions are cut back; no error. ⇒ ဘောင်ကျော်သော slice နေရာများကို ပြန်ဖြတ်သည်။ Error မဖြစ်ပါ။
+A negative step walks backwards. ⇒ အနုတ် step က နောက်ပြန် သွားသည်။
+Start and stop ⇒ Start နှင့် stop
+`s[a:b]` includes index `a` and stops **before** index `b`. That makes the arithmetic tidy: `s[0:3]` has 3 characters, and splitting at any point `n` with `s[:n]` and `s[n:]` loses nothing and repeats nothing. ⇒ `s[a:b]` တွင် index `a` ပါပြီး index `b` **မတိုင်မီ** ရပ်သည်။ ထို့ကြောင့် တွက်ရ သပ်ရပ်သည် - `s[0:3]` တွင် အက္ခရာ 3 လုံး ရှိပြီး မည်သည့်နေရာ `n` တွင်မဆို `s[:n]` နှင့် `s[n:]` ဖြင့် ခွဲလျှင် ဘာမှ မပျောက်၊ ဘာမှ မထပ်ပါ။
+Leaving positions out ⇒ နေရာများကို ချန်ထားခြင်း
+`s[:n]` is the first n characters; `s[n:]` is everything after the first n. `s[:]` is the whole string.\n\nCombined with negatives: `s[-n:]` is the last n characters and `s[:-n]` drops the last n. ⇒ `s[:n]` သည် ပထမအက္ခရာ n လုံး ဖြစ်သည်။ `s[n:]` သည် ပထမ n လုံး၏ နောက်က အရာအားလုံး ဖြစ်သည်။ `s[:]` သည် string တစ်ခုလုံး ဖြစ်သည်။\n\nအနုတ်များနှင့် တွဲလျှင် - `s[-n:]` သည် နောက်ဆုံးအက္ခရာ n လုံး ဖြစ်ပြီး `s[:-n]` က နောက်ဆုံး n လုံးကို ဖြုတ်သည်။
+Slices never crash ⇒ Slice များ ဘယ်တော့မှ crash မဖြစ်ပါ
+| Expression | Result |\n|---|---|\n| `"abc"[3]` | `IndexError` |\n| `"abc"[3:]` | `""` |\n| `"abc"[1:100]` | `"bc"` |\n| `"abc"[2:1]` | `""` (start after stop) |\n\nThis is useful (no crash on short text) and dangerous (a wrong slice quietly gives `""`). ⇒ | ဖော်ပြချက် | ရလဒ် |\n|---|---|\n| `"abc"[3]` | `IndexError` |\n| `"abc"[3:]` | `""` |\n| `"abc"[1:100]` | `"bc"` |\n| `"abc"[2:1]` | `""` (start က stop ၏ နောက်တွင် ရှိသည်) |\n\nဤအချက်သည် အသုံးဝင်သည် (စာသားတိုတွင် crash မဖြစ်) ဖြစ်သလို အန္တရာယ်လည်း ရှိသည် (မှားသော slice က တိတ်တဆိတ် `""` ပေးသည်)။
+`s[start:stop:step]` takes every `step`-th character. `"abcdefg"[::3]` is `"adg"`; `"abcdefg"[1::2]` is `"bdf"`.\n\nA negative step goes right to left: `s[::-1]` reverses. `s[-1:-4:-1]` is the last three characters, backwards. ⇒ `s[start:stop:step]` က `step` ခုမြောက် အက္ခရာတိုင်းကို ယူသည်။ `"abcdefg"[::3]` သည် `"adg"`၊ `"abcdefg"[1::2]` သည် `"bdf"` ဖြစ်သည်။\n\nအနုတ် step က ညာမှ ဘယ်သို့ သွားသည် - `s[::-1]` က ပြောင်းပြန်လှန်သည်။ `s[-1:-4:-1]` သည် နောက်ဆုံးအက္ခရာသုံးလုံးကို နောက်ပြန် ဖြစ်သည်။
+Building new strings ⇒ String အသစ်များ တည်ဆောက်ခြင်း
+Strings can't change, but slices make replacing parts easy:\n\n```\nword = "jello"\nword = "h" + word[1:]      # "hello"\n``` ⇒ String များ မပြောင်းနိုင်သော်လည်း slice များက အပိုင်းများကို အစားထိုးရ လွယ်စေသည် -\n\n```\nword = "jello"\nword = "h" + word[1:]      # "hello"\n```
+First, middle, last ⇒ ပထမ၊ အလယ်၊ နောက်ဆုံး
+Six characters. ⇒ အက္ခရာခြောက်လုံး။
+Indexes 0-1, 2-3 and 4-5. ⇒ Index 0-1, 2-3 နှင့် 4-5။
+Negative positions ⇒ အနုတ်နေရာများ
+A file name. ⇒ File အမည်တစ်ခု။
+The last three characters: the extension. ⇒ နောက်ဆုံးအက္ခရာသုံးလုံး - extension။
+Everything except the last four: ".pdf". ⇒ နောက်ဆုံးလေးလုံး ".pdf" မှလွဲ၍ အရာအားလုံး။
+Step and reverse ⇒ Step နှင့် ပြောင်းပြန်လှန်ခြင်း
+Even positions, then odd positions. ⇒ စုံနေရာများ၊ ထို့နောက် မနေရာများ။
+The whole string, backwards. ⇒ String တစ်ခုလုံး၊ နောက်ပြန်။
+Slices are forgiving ⇒ Slice များက ခွင့်လွှတ်တတ်သည်
+Three characters. ⇒ အက္ခရာသုံးလုံး။
+100 is cut back to the end. ⇒ 100 ကို အဆုံးသို့ ပြန်ဖြတ်သည်။
+Starting past the end gives the empty string. ⇒ အဆုံးကို ကျော်၍ စလျှင် string အလွတ် ရသည်။
+Masking a card number ⇒ ကတ်နံပါတ်ကို ဖုံးကွယ်ခြင်း
+Read the number as text. ⇒ နံပါတ်ကို စာသားအဖြစ် ဖတ်သည်။
+Keep only the last four digits. ⇒ နောက်ဆုံးဂဏန်းလေးလုံးကိုသာ ထားသည်။
+`date[:4]` is the year of `"2026-12-17"`; `time[3:]` is the minutes of `"09:45"`. ⇒ `date[:4]` သည် `"2026-12-17"` ၏ ခုနှစ် ဖြစ်သည်။ `time[3:]` သည် `"09:45"` ၏ မိနစ် ဖြစ်သည်။
+Privacy ⇒ ကိုယ်ရေးအချက်အလက် ကာကွယ်ခြင်း
+Receipts and apps show `"****" + card[-4:]`. ⇒ ပြေစာနှင့် app များက `"****" + card[-4:]` ကို ပြသည်။
+File names ⇒ File အမည်များ
+Separating the name from the extension. ⇒ အမည်ကို extension မှ ခွဲခြင်း။
+Text previews ⇒ စာသား အစမ်းပြခြင်း
+`text[:100]` shows the start of a long message. ⇒ `text[:100]` က စာရှည်တစ်စောင်၏ အစကို ပြသည်။
+Indexing or slicing? ⇒ Indexing လား slicing လား။
+Both use square brackets. ⇒ နှစ်ခုလုံး လေးထောင့်ကွင်း သုံးသည်။
+One character ⇒ အက္ခရာတစ်လုံး
+A piece (any length, even 0) ⇒ အပိုင်းတစ်ခု (မည်သည့်အရှည်မဆို၊ 0 ပင်)
+Cut back, no error ⇒ ပြန်ဖြတ်သည်၊ error မဖြစ်
+Empty string ⇒ String အလွတ်
+`""[0]` crashes ⇒ `""[0]` က crash ဖြစ်သည်
+`""[:3]` is `""` ⇒ `""[:3]` သည် `""` ဖြစ်သည်
+First letter, check digit ⇒ ပထမစာလုံး၊ စစ်ဆေးရန် ဂဏန်းလုံး
+Year, extension, preview ⇒ ခုနှစ်၊ extension၊ အစမ်းပြ
+Expecting stop to be included ⇒ Stop ပါမည်ဟု ထင်ခြင်း
+The stop position is left out. ⇒ Stop နေရာကို ချန်ထားသည်။
+Wrong direction with a negative step ⇒ အနုတ် step တွင် ဦးတည်ရာ မှားခြင်း
+Going backwards, start must come after stop. ⇒ နောက်ပြန်သွားလျှင် start သည် stop ၏ နောက်တွင် ရှိရမည်။
+Trying to change a slice ⇒ Slice ကို ပြောင်းရန် ကြိုးစားခြင်း
+Silent empty results ⇒ တိတ်တဆိတ် အလွတ်ရလဒ်များ
+A wrong slice doesn't crash; it quietly returns `""`. Check your positions. ⇒ မှားသော slice က crash မဖြစ်ဘဲ တိတ်တဆိတ် `""` ပြန်ပေးသည်။ နေရာများကို စစ်ပါ။
+Remember: start included, stop excluded. ⇒ မှတ်ထားပါ - start ပါသည်၊ stop မပါပါ။
+Use `s[:n]` and `s[-n:]` for the first and last n characters. ⇒ ပထမနှင့် နောက်ဆုံးအက္ခရာ n လုံးအတွက် `s[:n]` နှင့် `s[-n:]` ကို သုံးပါ။
+Use `[::-1]` to reverse. ⇒ ပြောင်းပြန်လှန်ရန် `[::-1]` ကို သုံးပါ။
+Prefer slicing to several single indexes joined with `+`. ⇒ Index တစ်ခုချင်းစီကို `+` ဖြင့် ဆက်မည့်အစား slicing ကို ဦးစားပေးပါ။
+Check results on short and empty input, since slices don't warn you. ⇒ Slice များက သတိမပေးသဖြင့် input တိုနှင့် အလွတ်များတွင် ရလဒ်ကို စစ်ပါ။
+`s[start:stop]` gives characters from start up to, not including, stop. ⇒ `s[start:stop]` က start မှ stop အထိ (stop မပါ) အက္ခရာများကို ပေးသည်။
+Missing start means 0; missing stop means the end. ⇒ Start မပါလျှင် 0၊ stop မပါလျှင် အဆုံးဟု အဓိပ္ပာယ်ရသည်။
+Negative positions count from the end. ⇒ အနုတ်နေရာများက အဆုံးမှ ရေတွက်သည်။
+`s[::step]` skips; `s[::-1]` reverses. ⇒ `s[::step]` က ကျော်သည်။ `s[::-1]` က ပြောင်းပြန်လှန်သည်။
+Slices never raise `IndexError` and always make a new string. ⇒ Slice များက `IndexError` ဘယ်တော့မှ မဖြစ်စေဘဲ အမြဲ string အသစ် ဖန်တီးသည်။
+Indexes 1, 2 and 3. ⇒ Index 1, 2 နှင့် 3။
+The stop index 4 isn't included. ⇒ Stop index 4 မပါပါ။
+Index 1 is y, not P. ⇒ Index 1 သည် P မဟုတ်ဘဲ y ဖြစ်သည်။
+The last two characters. ⇒ နောက်ဆုံးအက္ခရာနှစ်လုံး။
+Leaving out stop goes to the end. ⇒ Stop ကို ချန်ထားလျှင် အဆုံးအထိ သွားသည်။
+That's [:-1]. ⇒ ၎င်းသည် [:-1] ဖြစ်သည်။
+Every second character from index 0. ⇒ Index 0 မှ တစ်လုံးကျော်စီ။
+That would be [1::2]. ⇒ ၎င်းသည် [1::2] ဖြစ်မည်။
+A step of 2 skips characters. ⇒ Step 2 က အက္ခရာများကို ကျော်သည်။
+A slice past the end is the empty string, so print shows an empty line. ⇒ အဆုံးကို ကျော်သော slice သည် string အလွတ် ဖြစ်သဖြင့် print က စာကြောင်းအလွတ် ပြသည်။
+Nothing is left after position 5. ⇒ နေရာ 5 ၏ နောက်တွင် ဘာမှ မကျန်ပါ။
+Which expression reverses `s`? ⇒ ဘယ်ဖော်ပြချက်က `s` ကို ပြောင်းပြန်လှန်သလဲ။
+A step of -1 walks backwards over everything. ⇒ Step -1 က အရာအားလုံးကို နောက်ပြန် သွားသည်။
+That's only the last character. ⇒ ၎င်းသည် နောက်ဆုံးအက္ခရာသာ ဖြစ်သည်။
+That drops the last character. ⇒ ၎င်းက နောက်ဆုံးအက္ခရာကို ဖြုတ်သည်။
+That's only the last character, as a slice. ⇒ ၎င်းသည် slice အဖြစ် ယူထားသော နောက်ဆုံးအက္ခရာသာ ဖြစ်သည်။
+Strings are immutable; you can't assign to a slice. ⇒ String များသည် immutable ဖြစ်သည်။ Slice ကို တန်ဖိုး မသတ်မှတ်နိုင်ပါ။
+Complete the code so it prints `2026`. ⇒ `2026` ကို print စေရန် code ကို ဖြည့်ပါ။
+The first four characters. ⇒ ပထမအက္ခရာလေးလုံး။
+Match each slice to what it gives. ⇒ Slice တစ်ခုစီကို ၎င်းပေးသည့်အရာနှင့် တွဲပါ။
+First three characters ⇒ ပထမအက္ခရာသုံးလုံး
+Last three characters ⇒ နောက်ဆုံးအက္ခရာသုံးလုံး
+All but the first three ⇒ ပထမသုံးလုံးမှလွဲ၍ အားလုံး
+All but the last three ⇒ နောက်ဆုံးသုံးလုံးမှလွဲ၍ အားလုံး
+Arrange the lines so the program prints `hello`. ⇒ Program က `hello` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Make the word, replace the first letter with a slice, print. ⇒ စကားလုံးကို ဖန်တီး၊ ပထမစာလုံးကို slice ဖြင့် အစားထိုး၊ print လုပ်ပါ။
+Print `"Python"` reversed using a slice. ⇒ Slice ဖြင့် `"Python"` ကို ပြောင်းပြန် print လုပ်ပါ။
+
+// ==== Lesson 5.4: String methods ====
+Call methods on strings with dot notation. ⇒ Dot notation ဖြင့် string များပေါ်တွင် method များ ခေါ်တတ်ရန်။
+Change case with `.upper()`, `.lower()`, `.title()`, `.capitalize()` and `.swapcase()`. ⇒ `.upper()`, `.lower()`, `.title()`, `.capitalize()` နှင့် `.swapcase()` ဖြင့် အကြီးအသေး ပြောင်းတတ်ရန်။
+Clean text with `.strip()`, `.lstrip()` and `.rstrip()`. ⇒ `.strip()`, `.lstrip()` နှင့် `.rstrip()` ဖြင့် စာသားကို သန့်စင်တတ်ရန်။
+Use `.replace()` and `.count()`. ⇒ `.replace()` နှင့် `.count()` ကို သုံးတတ်ရန်။
+Test text with `.isdigit()`, `.isalpha()`, `.isupper()` and friends. ⇒ `.isdigit()`, `.isalpha()`, `.isupper()` စသည်တို့ဖြင့် စာသားကို စစ်တတ်ရန်။
+Chain methods, and remember they return new strings. ⇒ Method များကို ဆက်တွဲခေါ်တတ်ပြီး ၎င်းတို့က string အသစ် ပြန်ပေးကြောင်း မှတ်မိရန်။
+Strings come with dozens of built-in tools called **methods**. They tidy messy input, change capitals, swap words and answer questions like "is this all digits?".\n\nYou've met a few already (`.upper()`, `.isdigit()`). This lesson tours the most useful ones. Searching (`.find()`, `.startswith()`) and splitting/joining get lessons of their own later in this module. ⇒ String များတွင် **method** ဟုခေါ်သော built-in ကိရိယာ ဒါဇင်များစွာ ပါသည်။ ၎င်းတို့က ရှုပ်ထွေးသော input ကို သပ်ရပ်စေသည်၊ စာလုံးကြီးသေး ပြောင်းသည်၊ စကားလုံးများ လဲသည်၊ "ဒါ ဂဏန်းတွေချည်းပဲလား" ကဲ့သို့ မေးခွန်းများကို ဖြေသည်။\n\nအချို့ကို တွေ့ဖူးပြီးပါပြီ (`.upper()`, `.isdigit()`)။ ဤသင်ခန်းစာက အသုံးအဝင်ဆုံးများကို လိုက်ပြသည်။ ရှာဖွေခြင်း (`.find()`, `.startswith()`) နှင့် ခွဲခြင်း/ဆက်ခြင်းတို့အတွက် ဤ module ၏ နောက်ပိုင်းတွင် သီးခြားသင်ခန်းစာများ ရှိသည်။
+A **method** is a function that belongs to a value. You call it with a dot: `text.upper()`.\n\nString methods **never change** the original string (strings are immutable). They **return a new** string, number or boolean, which you print or store:\n\n```\nname = "  ana  "\nname = name.strip().title()   # "Ana"\n``` ⇒ **Method** ဆိုသည်မှာ တန်ဖိုးတစ်ခုနှင့် သက်ဆိုင်သော function ဖြစ်သည်။ Dot ဖြင့် ခေါ်သည် - `text.upper()`။\n\nString method များက မူရင်း string ကို **ဘယ်တော့မှ မပြောင်းပါ** (string များသည် immutable ဖြစ်သည်)။ ၎င်းတို့က string, ဂဏန်း သို့မဟုတ် boolean **အသစ်ကို ပြန်ပေးပြီး** ၎င်းကို သင်က print သို့မဟုတ် သိမ်းရသည် -\n\n```\nname = "  ana  "\nname = name.strip().title()   # "Ana"\n```
+- **Messy input.** Users type extra spaces and random capitals. `.strip()` and `.lower()` fix that.\n- **Consistent output.** Names in `.title()`, codes in `.upper()`.\n- **Validation.** `.isdigit()` checks before `int()` crashes.\n- **Text processing.** Counting and replacing words is the start of data cleaning. ⇒ - **ရှုပ်ထွေးသော input။** အသုံးပြုသူများက ပိုသော space နှင့် စာလုံးကြီးများ ကျပန်း ရိုက်တတ်သည်။ `.strip()` နှင့် `.lower()` က ပြင်ပေးသည်။\n- **တစ်သမတ်တည်းသော output။** အမည်များကို `.title()`၊ code များကို `.upper()` ဖြင့်။\n- **စစ်ဆေးအတည်ပြုခြင်း။** `int()` crash မဖြစ်မီ `.isdigit()` က စစ်ပေးသည်။\n- **စာသားစီမံခြင်း။** စကားလုံးများ ရေတွက်ခြင်းနှင့် အစားထိုးခြင်းသည် data သန့်စင်ခြင်း၏ အစ ဖြစ်သည်။
+`text.method(arguments)` runs the method on `text`. Python looks the method up on the `str` type, so `"abc".upper()` and `str.upper("abc")` are the same call.\n\nBecause each method returns a new string, you can **chain** them, left to right: `"  Hi  ".strip().lower()` strips first, then lowers.\n\nForgetting to store the result is the classic bug: `name.strip()` on its own line does nothing useful. Write `name = name.strip()`.\n\n`help(str)` or `dir("")` lists every method. ⇒ `text.method(arguments)` က method ကို `text` ပေါ်တွင် run သည်။ Python က method ကို `str` type တွင် ရှာသဖြင့် `"abc".upper()` နှင့် `str.upper("abc")` သည် အတူတူ ဖြစ်သည်။\n\nMethod တိုင်းက string အသစ် ပြန်ပေးသဖြင့် ဘယ်မှ ညာသို့ **ဆက်တွဲ** ခေါ်နိုင်သည် - `"  Hi  ".strip().lower()` က အရင် strip လုပ်ပြီးမှ စာလုံးသေး ပြောင်းသည်။\n\nရလဒ်ကို သိမ်းရန် မေ့ခြင်းသည် အဖြစ်အများဆုံး bug ဖြစ်သည် - `name.strip()` ကို တစ်ကြောင်းတည်း ရေးထားလျှင် ဘာမှ အကျိုးမရှိပါ။ `name = name.strip()` ဟု ရေးပါ။\n\n`help(str)` သို့မဟုတ် `dir("")` က method အားလုံးကို စာရင်းပြသည်။
+Methods use a dot and brackets. ⇒ Method များက dot နှင့် ကွင်းများ သုံးသည်။
+They return new values; store or print them. ⇒ ၎င်းတို့က တန်ဖိုးအသစ် ပြန်ပေးသည်။ သိမ်းပါ သို့မဟုတ် print လုပ်ပါ။
+`.replace(old, new, count)` can limit how many are replaced. ⇒ `.replace(old, new, count)` က ဘယ်နှခု အစားထိုးမည်ကို ကန့်သတ်နိုင်သည်။
+`is...` methods return `True` or `False`. ⇒ `is...` method များက `True` သို့မဟုတ် `False` ပြန်ပေးသည်။
+Changing case ⇒ အကြီးအသေး ပြောင်းခြင်း
+| Method | `"hello WORLD"` becomes |\n|---|---|\n| `.upper()` | `"HELLO WORLD"` |\n| `.lower()` | `"hello world"` |\n| `.title()` | `"Hello World"` |\n| `.capitalize()` | `"Hello world"` |\n| `.swapcase()` | `"HELLO world"` |\n\nFor comparing text regardless of case, lower both sides: `a.lower() == b.lower()`. (`.casefold()` is an even stronger version for other languages.) ⇒ | Method | `"hello WORLD"` က ဤသို့ ဖြစ်သည် |\n|---|---|\n| `.upper()` | `"HELLO WORLD"` |\n| `.lower()` | `"hello world"` |\n| `.title()` | `"Hello World"` |\n| `.capitalize()` | `"Hello world"` |\n| `.swapcase()` | `"HELLO world"` |\n\nအကြီးအသေး မခွဲဘဲ စာသားနှိုင်းရန် နှစ်ဖက်လုံးကို စာလုံးသေး ပြောင်းပါ - `a.lower() == b.lower()`။ (`.casefold()` သည် အခြားဘာသာစကားများအတွက် ပိုအားကောင်းသော ပုံစံ ဖြစ်သည်။)
+Removing whitespace ⇒ Whitespace ဖယ်ရှားခြင်း
+`.strip()` removes spaces, tabs and new lines from both ends (never the middle). `.lstrip()` does only the left, `.rstrip()` only the right.\n\nWith an argument it removes those characters instead: `"...hi!!".strip(".!")` is `"hi"`. ⇒ `.strip()` က အစွန်းနှစ်ဖက်လုံးမှ space, tab နှင့် စာကြောင်းအသစ်များကို ဖယ်သည် (အလယ်ကို ဘယ်တော့မှ မဖယ်ပါ)။ `.lstrip()` က ဘယ်ဘက်ကိုသာ၊ `.rstrip()` က ညာဘက်ကိုသာ လုပ်သည်။\n\nArgument ပေးလျှင် ထိုအက္ခရာများကို ဖယ်သည် - `"...hi!!".strip(".!")` သည် `"hi"` ဖြစ်သည်။
+Replace and count ⇒ အစားထိုးခြင်းနှင့် ရေတွက်ခြင်း
+`.replace(old, new)` swaps every occurrence; add a third argument to limit it. Replacing with `""` deletes: `"1,000".replace(",", "")` is `"1000"`.\n\n`.count(sub)` counts non-overlapping occurrences: `"aaaa".count("aa")` is 2. ⇒ `.replace(old, new)` က တွေ့သမျှအားလုံးကို လဲသည်။ ကန့်သတ်ရန် တတိယ argument ထည့်ပါ။ `""` ဖြင့် အစားထိုးလျှင် ဖျက်သည် - `"1,000".replace(",", "")` သည် `"1000"` ဖြစ်သည်။\n\n`.count(sub)` က မထပ်သော အကြိမ်ရေကို ရေသည် - `"aaaa".count("aa")` သည် 2 ဖြစ်သည်။
+Testing text ⇒ စာသားကို စစ်ခြင်း
+| Method | True when every character is... |\n|---|---|\n| `.isdigit()` | a digit |\n| `.isalpha()` | a letter |\n| `.isalnum()` | a letter or digit |\n| `.isspace()` | whitespace |\n| `.isupper()` / `.islower()` | upper / lower case (letters only checked) |\n\nAll return `False` for the empty string, except that `.isupper()`/`.islower()` need at least one letter. ⇒ | Method | အက္ခရာတိုင်းသည် ... ဖြစ်လျှင် True |\n|---|---|\n| `.isdigit()` | ဂဏန်းလုံး |\n| `.isalpha()` | စာလုံး |\n| `.isalnum()` | စာလုံး သို့မဟုတ် ဂဏန်းလုံး |\n| `.isspace()` | whitespace |\n| `.isupper()` / `.islower()` | စာလုံးကြီး / စာလုံးသေး (စာလုံးများကိုသာ စစ်သည်) |\n\nအားလုံးက string အလွတ်အတွက် `False` ပြန်ပေးသည်။ `.isupper()`/`.islower()` အတွက် အနည်းဆုံး စာလုံးတစ်လုံး လိုသည်။
+Padding and alignment ⇒ အကွက်ဖြည့်ခြင်းနှင့် ညှိခြင်း
+`.center(width)`, `.ljust(width)` and `.rjust(width)` pad a string to a width, with spaces or a character you choose: `"7".rjust(3, "0")` is `"007"`. `.zfill(width)` pads numbers with zeros. ⇒ `.center(width)`, `.ljust(width)` နှင့် `.rjust(width)` က string ကို အကျယ်တစ်ခုအထိ space များ သို့မဟုတ် သင်ရွေးသော အက္ခရာဖြင့် ဖြည့်သည် - `"7".rjust(3, "0")` သည် `"007"` ဖြစ်သည်။ `.zfill(width)` က ဂဏန်းများကို သုညများဖြင့် ဖြည့်သည်။
+Case methods ⇒ အကြီးအသေး method များ
+All capitals, then all small. ⇒ အားလုံး စာလုံးကြီး၊ ထို့နောက် အားလုံး စာလုံးသေး။
+Each word capitalised, then only the first letter. ⇒ စကားလုံးတိုင်း အစ စာလုံးကြီး၊ ထို့နောက် ပထမစာလုံးသာ။
+Cleaning input ⇒ Input ကို သန့်စင်ခြင်း
+Messy typing with spaces and odd capitals. ⇒ Space နှင့် စာလုံးကြီးများ မမှန်သော ရိုက်ချက်။
+Strip, then title-case, in one chain. ⇒ Strip ပြီးမှ title-case၊ ဆက်တွဲတစ်ခုတည်းဖြင့်။
+Brackets show there are no spaces left. ⇒ Space မကျန်တော့ကြောင်း လေးထောင့်ကွင်းများက ပြသည်။
+A word with three a's. ⇒ a သုံးလုံးပါသော စကားလုံး။
+Count them, then swap each for o. ⇒ ၎င်းတို့ကို ရေတွက်ပြီး တစ်ခုစီကို o ဖြင့် လဲသည်။
+Replacing with "" deletes the commas. ⇒ "" ဖြင့် အစားထိုးလျှင် comma များကို ဖျက်သည်။
+The dot is not a digit. ⇒ အစက်သည် ဂဏန်းလုံး မဟုတ်ပါ။
+The space is not a letter. ⇒ Space သည် စာလုံး မဟုတ်ပါ။
+The empty string isn't all digits. ⇒ String အလွတ်သည် ဂဏန်းလုံးချည်း မဟုတ်ပါ။
+Originals don't change ⇒ မူရင်းများ မပြောင်းပါ
+A lower-case word. ⇒ စာလုံးသေး စကားလုံးတစ်လုံး။
+The result is thrown away. ⇒ ရလဒ်ကို လွှင့်ပစ်လိုက်သည်။
+So word is unchanged. ⇒ ထို့ကြောင့် word မပြောင်းပါ။
+Store the new string. ⇒ String အသစ်ကို သိမ်းသည်။
+Now it's upper case; center pads to 10. ⇒ ယခု စာလုံးကြီး ဖြစ်ပြီ။ center က 10 အထိ ဖြည့်သည်။
+Sign-up forms ⇒ စာရင်းသွင်း form များ
+`email.strip().lower()` stores addresses consistently. ⇒ `email.strip().lower()` က လိပ်စာများကို တစ်သမတ်တည်း သိမ်းသည်။
+Lower-casing both sides makes search ignore capitals. ⇒ နှစ်ဖက်လုံးကို စာလုံးသေး ပြောင်းလျှင် ရှာဖွေရာတွင် အကြီးအသေး မခွဲတော့ပါ။
+Removing commas, currency signs and spaces before `float()`. ⇒ `float()` မတိုင်မီ comma၊ ငွေကြေးသင်္ကေတနှင့် space များကို ဖယ်ခြင်း။
+`.ljust()` and `.rjust()` line up columns. ⇒ `.ljust()` နှင့် `.rjust()` က ကော်လံများကို ညှိသည်။
+Functions or methods? ⇒ Function လား method လား။
+Both run code on a value; the way you call them differs. ⇒ နှစ်ခုလုံးက တန်ဖိုးတစ်ခုပေါ်တွင် code ကို run သည်။ ခေါ်ပုံသာ ကွာသည်။
+Built-in function ⇒ Built-in function
+String method ⇒ String method
+Many types ⇒ Type များစွာ
+Strings only ⇒ String များသာ
+Changes s? ⇒ s ကို ပြောင်းသလား။
+No (returns a new value) ⇒ No (တန်ဖိုးအသစ် ပြန်ပေးသည်)
+Not storing the result ⇒ ရလဒ်ကို မသိမ်းခြင်း
+Methods return a new string; the original never changes. ⇒ Method များက string အသစ် ပြန်ပေးသည်။ မူရင်းသည် ဘယ်တော့မှ မပြောင်းပါ။
+Without `()` you print the method itself, not its result. ⇒ `()` မပါလျှင် ရလဒ်မဟုတ်ဘဲ method ကိုယ်တိုင်ကို print မိသည်။
+Calling a string method on a number ⇒ ဂဏန်းပေါ်တွင် string method ခေါ်ခြင်း
+`int` has no `.isdigit()`: AttributeError. ⇒ `int` တွင် `.isdigit()` မရှိပါ - AttributeError။
+Expecting strip to remove inner spaces ⇒ strip က အတွင်း space များကို ဖယ်မည်ဟု ထင်ခြင်း
+`.strip()` only touches the ends. ⇒ `.strip()` က အစွန်းများကိုသာ ထိသည်။
+Strip and normalise case as soon as input arrives. ⇒ Input ရသည်နှင့် strip လုပ်ပြီး အကြီးအသေးကို ညှိပါ။
+Always store or use a method's result. ⇒ Method ၏ ရလဒ်ကို အမြဲ သိမ်းပါ သို့မဟုတ် သုံးပါ။
+Chain short, clear sequences of methods. ⇒ တိုပြီး ရှင်းလင်းသော method အစဉ်များကို ဆက်တွဲခေါ်ပါ။
+Check with `.isdigit()` before converting with `int()`. ⇒ `int()` ဖြင့် မပြောင်းမီ `.isdigit()` ဖြင့် စစ်ပါ။
+Compare text case-insensitively with `.lower()` on both sides. ⇒ နှစ်ဖက်လုံးတွင် `.lower()` သုံးပြီး အကြီးအသေး မခွဲဘဲ စာသားကို နှိုင်းပါ။
+Methods are called with a dot: `s.upper()`. ⇒ Method များကို dot ဖြင့် ခေါ်သည် - `s.upper()`။
+They return new values; strings never change. ⇒ ၎င်းတို့က တန်ဖိုးအသစ် ပြန်ပေးသည်။ String များ ဘယ်တော့မှ မပြောင်းပါ။
+Case: `upper`, `lower`, `title`, `capitalize`, `swapcase`. ⇒ အကြီးအသေး - `upper`, `lower`, `title`, `capitalize`, `swapcase`။
+Cleaning: `strip`, `replace`; counting: `count`. ⇒ သန့်စင်ခြင်း - `strip`, `replace`။ ရေတွက်ခြင်း - `count`။
+Testing: `isdigit`, `isalpha`, `isalnum`, `isupper`, `islower`. ⇒ စစ်ခြင်း - `isdigit`, `isalpha`, `isalnum`, `isupper`, `islower`။
+.title() capitalises every word. ⇒ .title() က စကားလုံးတိုင်း၏ အစကို စာလုံးကြီး ပြောင်းသည်။
+That's .capitalize(). ⇒ ၎င်းသည် .capitalize() ဖြစ်သည်။
+That's .upper(). ⇒ ၎င်းသည် .upper() ဖြစ်သည်။
+.strip() removes spaces from both ends. ⇒ .strip() က အစွန်းနှစ်ဖက်လုံးမှ space များကို ဖယ်သည်။
+The spaces are removed. ⇒ Space များကို ဖယ်လိုက်သည်။
+That's .lstrip(). ⇒ ၎င်းသည် .lstrip() ဖြစ်သည်။
+b-an-an-a: two. ⇒ b-an-an-a - နှစ်ခု။
+There are two "an"s. ⇒ "an" နှစ်ခု ရှိသည်။
+Count looks for the whole "an". ⇒ count က "an" တစ်ခုလုံးကို ရှာသည်။
+The result of .upper() was thrown away. ⇒ .upper() ၏ ရလဒ်ကို လွှင့်ပစ်လိုက်သည်။
+s itself never changes. ⇒ s ကိုယ်တိုင်သည် ဘယ်တော့မှ မပြောင်းပါ။
+Calling a method without storing it is allowed. ⇒ မသိမ်းဘဲ method ခေါ်ခြင်းကို ခွင့်ပြုသည်။
+Which is `True`? ⇒ ဘယ်ဟာက `True` လဲ။
+Only plain digits count. ⇒ ရိုးရိုးဂဏန်းလုံးများကိုသာ ရေသည်။
+The dot isn't a digit. ⇒ အစက်သည် ဂဏန်းလုံး မဟုတ်ပါ။
+The minus sign isn't a digit. ⇒ အနုတ်လက္ခဏာသည် ဂဏန်းလုံး မဟုတ်ပါ။
+The empty string gives False. ⇒ String အလွတ်က False ပေးသည်။
+Integers don't have string methods. ⇒ ကိန်းပြည့်များတွင် string method များ မရှိပါ။
+Complete the code so it prints `bonono`. ⇒ `bonono` ကို print စေရန် code ကို ဖြည့်ပါ။
+.replace(old, new) swaps every match. ⇒ .replace(old, new) က ကိုက်ညီသမျှအားလုံးကို လဲသည်။
+Match each method to what it does. ⇒ Method တစ်ခုစီကို ၎င်းလုပ်သည့်အရာနှင့် တွဲပါ။
+All capitals ⇒ အားလုံး စာလုံးကြီး
+All small letters ⇒ အားလုံး စာလုံးသေး
+Remove spaces at both ends ⇒ အစွန်းနှစ်ဖက်မှ space ဖယ်ခြင်း
+True if all letters ⇒ အားလုံး စာလုံးဖြစ်လျှင် True
+Arrange the lines so the program prints `Ana`. ⇒ Program က `Ana` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Strip the spaces, then fix the capitals, then print. ⇒ Space များ ဖယ်၊ ထို့နောက် စာလုံးကြီးသေး ပြင်၊ ထို့နောက် print လုပ်ပါ။
+Print `"Python"` in capitals with a method. ⇒ Method ဖြင့် `"Python"` ကို စာလုံးကြီးဖြင့် print လုပ်ပါ။
+
+// ==== Lesson 5.5: Formatting text ====
+Insert values into text with `.format()` and `{}` placeholders. ⇒ `.format()` နှင့် `{}` placeholder များဖြင့် စာသားထဲသို့ တန်ဖိုးများ ထည့်တတ်ရန်။
+Use numbered and named placeholders. ⇒ နံပါတ်ပါနှင့် အမည်ပါ placeholder များကို သုံးတတ်ရန်။
+Control decimals with `:.2f` and thousands separators with `:,`. ⇒ `:.2f` ဖြင့် ဒသမနေရာများ၊ `:,` ဖြင့် ထောင်ဂဏန်းခွဲများကို ထိန်းတတ်ရန်။
+Set width and alignment with `<`, `>` and `^`. ⇒ `<`, `>` နှင့် `^` ဖြင့် အကျယ်နှင့် ညှိပုံကို သတ်မှတ်တတ်ရန်။
+Recognise the older `%` style in other people's code. ⇒ အခြားသူများ၏ code ထဲက `%` ပုံစံဟောင်းကို မှတ်မိရန်။
+Joining text with `+` and `str()` gets messy fast: `"Total: " + str(round(total, 2)) + " for " + name`. And it can't line up columns or always show two decimal places.\n\n**String formatting** builds text from a template with gaps, and fills each gap with a value, formatted exactly how you want. This lesson covers `.format()` and the **format spec** language; the next lesson uses the same specs inside f-strings, the modern favourite. ⇒ စာသားကို `+` နှင့် `str()` ဖြင့် ဆက်ခြင်းသည် မြန်မြန် ရှုပ်လာသည် - `"Total: " + str(round(total, 2)) + " for " + name`။ ကော်လံများ ညှိခြင်း သို့မဟုတ် ဒသမနှစ်နေရာ အမြဲပြခြင်းလည်း မလုပ်နိုင်ပါ။\n\n**String formatting** က ကွက်လပ်များပါသော template မှ စာသားကို တည်ဆောက်ပြီး ကွက်လပ်တစ်ခုစီကို သင်လိုချင်သည့် ပုံစံအတိုင်း တန်ဖိုးဖြင့် ဖြည့်သည်။ ဤသင်ခန်းစာတွင် `.format()` နှင့် **format spec** ဘာသာစကား ပါသည်။ နောက်သင်ခန်းစာက ယနေ့ခေတ် လူကြိုက်များသော f-string များအတွင်း ထို spec များကိုပင် သုံးသည်။
+**String formatting** fills placeholders in a template string with values.\n\n- `"{} is {}".format("Ana", 12)` gives `"Ana is 12"`.\n- A placeholder can hold a **format spec** after a colon: `{:.2f}` shows 2 decimal places, `{:>8}` right-aligns in 8 characters, `{:,}` adds thousands commas.\n- The older `%` style, `"%s is %d" % ("Ana", 12)`, still appears in older code. ⇒ **String formatting** က template string ထဲက placeholder များကို တန်ဖိုးများဖြင့် ဖြည့်သည်။\n\n- `"{} is {}".format("Ana", 12)` က `"Ana is 12"` ပေးသည်။\n- Placeholder ထဲတွင် colon ၏ နောက်၌ **format spec** ပါနိုင်သည် - `{:.2f}` က ဒသမ 2 နေရာ ပြသည်၊ `{:>8}` က အက္ခရာ 8 လုံးအတွင်း ညာကပ်သည်၊ `{:,}` က ထောင်ဂဏန်း comma ထည့်သည်။\n- `%` ပုံစံဟောင်း `"%s is %d" % ("Ana", 12)` ကို code ဟောင်းများတွင် တွေ့ရဆဲ ဖြစ်သည်။
+- **Money and measurements** need fixed decimals: `£3.50`, not `£3.5`.\n- **Tables and receipts** need columns that line up.\n- **Readable code**: one template is easier to read than many `+` signs.\n- **Templates** can be stored and filled in later with different values. ⇒ - **ငွေနှင့် အတိုင်းအတာများ** တွင် ပုံသေဒသမနေရာ လိုသည် - `£3.5` မဟုတ်ဘဲ `£3.50`။\n- **ဇယားနှင့် ပြေစာများ** တွင် ညီညာသော ကော်လံများ လိုသည်။\n- **ဖတ်ရလွယ်သော code** - Template တစ်ခုသည် `+` များစွာထက် ဖတ်ရ လွယ်သည်။\n- **Template များ** ကို သိမ်းထားပြီး နောက်မှ တန်ဖိုးအမျိုးမျိုးဖြင့် ဖြည့်နိုင်သည်။
+`.format()` is a string method. It scans the template for `{...}` placeholders and replaces each with the next argument, converted with `str()` unless a format spec says otherwise. Values of any type work, so no `str()` is needed.\n\nInside the braces: an optional **field** (a number like `0` or a name like `name`), then an optional `:` and **spec**.\n\nThe spec mini-language, in order: `[fill][align][width][,][.precision][type]`:\n\n| Part | Example | Meaning |\n|---|---|---|\n| align | `<` `>` `^` | left, right, centre |\n| fill | `*^10` | pad with `*` |\n| width | `8` | at least 8 characters |\n| `,` | `{:,}` | thousands separator |\n| precision | `.2f` | 2 decimal places |\n| type | `f` `%` `d` | float, percentage, integer |\n\nTo print a literal brace, double it: `{{` and `}}`. ⇒ `.format()` သည် string method ဖြစ်သည်။ ၎င်းက template ထဲတွင် `{...}` placeholder များကို ရှာပြီး တစ်ခုစီကို နောက် argument ဖြင့် အစားထိုးသည်။ Format spec က အခြားနည်း မပြောလျှင် `str()` ဖြင့် ပြောင်းသည်။ မည်သည့် type တန်ဖိုးမဆို အလုပ်လုပ်သဖြင့် `str()` မလိုပါ။\n\nတွန့်ကွင်းအတွင်းတွင် - ရွေးချယ်နိုင်သော **field** (`0` ကဲ့သို့ နံပါတ် သို့မဟုတ် `name` ကဲ့သို့ အမည်)၊ ထို့နောက် ရွေးချယ်နိုင်သော `:` နှင့် **spec**။\n\nSpec ဘာသာစကားငယ်၏ အစဉ်မှာ - `[fill][align][width][,][.precision][type]` -\n\n| အပိုင်း | ဥပမာ | အဓိပ္ပာယ် |\n|---|---|---|\n| align | `<` `>` `^` | ဘယ်၊ ညာ၊ အလယ် |\n| fill | `*^10` | `*` ဖြင့် ဖြည့်သည် |\n| width | `8` | အနည်းဆုံး အက္ခရာ 8 လုံး |\n| `,` | `{:,}` | ထောင်ဂဏန်းခွဲ |\n| precision | `.2f` | ဒသမ 2 နေရာ |\n| type | `f` `%` `d` | float၊ ရာခိုင်နှုန်း၊ ကိန်းပြည့် |\n\nတွန့်ကွင်းကို စာသားအဖြစ် print ရန် နှစ်ခါရေးပါ - `{{` နှင့် `}}`။
+Placeholders fill left to right unless numbered or named. ⇒ နံပါတ် သို့မဟုတ် အမည် မပေးထားလျှင် placeholder များကို ဘယ်မှ ညာသို့ ဖြည့်သည်။
+The spec comes after a colon. ⇒ Spec သည် colon ၏ နောက်တွင် လာသည်။
+Numbers are right-aligned by default; text is left-aligned. ⇒ ပုံမှန်အားဖြင့် ဂဏန်းများ ညာကပ်ပြီး စာသားများ ဘယ်ကပ်သည်။
+`{{` and `}}` print literal braces. ⇒ `{{` နှင့် `}}` က တွန့်ကွင်းကို စာသားအဖြစ် print သည်။
+Empty `{}` take the arguments in order. Numbers pick by position and can repeat: `"{0}{0}{1}".format("a", "b")` is `"aab"`. Names make long templates clearer: `"{city}, {country}".format(city="Oslo", country="Norway")`.\n\nToo few arguments raises `IndexError`; a missing name raises `KeyError`. ⇒ `{}` အလွတ်များက argument များကို အစဉ်လိုက် ယူသည်။ နံပါတ်များက နေရာဖြင့် ရွေးပြီး ထပ်သုံးနိုင်သည် - `"{0}{0}{1}".format("a", "b")` သည် `"aab"` ဖြစ်သည်။ အမည်များက template ရှည်များကို ပိုရှင်းစေသည် - `"{city}, {country}".format(city="Oslo", country="Norway")`။\n\nArgument နည်းလွန်းလျှင် `IndexError`၊ အမည် မရှိလျှင် `KeyError` ဖြစ်သည်။
+Decimal places ⇒ ဒသမနေရာများ
+`{:.2f}` rounds to 2 decimal places and always shows them: `"{:.2f}".format(3.5)` is `"3.50"`. This is the right way to show money; `round()` gives `3.5`.\n\n`{:.0f}` rounds to a whole number; `{:.1%}` shows a fraction as a percentage with one decimal. ⇒ `{:.2f}` က ဒသမ 2 နေရာအထိ အနီးစပ်ယူပြီး အမြဲ ပြသည် - `"{:.2f}".format(3.5)` သည် `"3.50"` ဖြစ်သည်။ ၎င်းသည် ငွေပြရန် မှန်ကန်သောနည်း ဖြစ်သည်။ `round()` က `3.5` ပေးသည်။\n\n`{:.0f}` က ကိန်းပြည့်သို့ အနီးစပ်ယူသည်။ `{:.1%}` က အပိုင်းကိန်းကို ဒသမတစ်နေရာပါ ရာခိုင်နှုန်းအဖြစ် ပြသည်။
+Width and alignment ⇒ အကျယ်နှင့် ညှိပုံ
+A width pads the value with spaces to at least that many characters. `<` left, `>` right, `^` centre. Put a fill character before the arrow: `{:-^20}`.\n\nCombine with precision for neat money columns: `{:>8.2f}`. ⇒ Width က တန်ဖိုးကို အနည်းဆုံး ထိုအက္ခရာအရေအတွက်အထိ space များဖြင့် ဖြည့်သည်။ `<` ဘယ်၊ `>` ညာ၊ `^` အလယ်။ မြှား၏ ရှေ့တွင် ဖြည့်မည့်အက္ခရာ ထည့်ပါ - `{:-^20}`။\n\nသပ်ရပ်သော ငွေကော်လံများအတွက် precision နှင့် တွဲပါ - `{:>8.2f}`။
+Thousands and zeros ⇒ ထောင်ဂဏန်းနှင့် သုညများ
+`{:,}` inserts commas: `1,250,000`. `{:,.2f}` does both. `{:05}` pads a number with zeros to 5 digits: `00042`. ⇒ `{:,}` က comma များ ထည့်သည် - `1,250,000`။ `{:,.2f}` က နှစ်မျိုးလုံး လုပ်သည်။ `{:05}` က ဂဏန်းကို သုညများဖြင့် 5 လုံးအထိ ဖြည့်သည် - `00042`။
+The old % style ⇒ % ပုံစံဟောင်း
+Before `.format()`, Python used `%`: `"%s has %d points" % ("Ana", 9)`. `%s` is any value, `%d` an integer, `%.2f` a float. You'll meet it in older tutorials and in logging code; new code uses `.format()` or f-strings. ⇒ `.format()` မတိုင်မီ Python က `%` ကို သုံးခဲ့သည် - `"%s has %d points" % ("Ana", 9)`။ `%s` သည် မည်သည့်တန်ဖိုးမဆို၊ `%d` သည် ကိန်းပြည့်၊ `%.2f` သည် float ဖြစ်သည်။ သင်ခန်းစာဟောင်းများနှင့် logging code တွင် တွေ့ရမည်။ Code အသစ်က `.format()` သို့မဟုတ် f-string များကို သုံးသည်။
+Filling placeholders ⇒ Placeholder များ ဖြည့်ခြင်း
+Arguments fill the gaps in order; no str() needed. ⇒ Argument များက ကွက်လပ်များကို အစဉ်လိုက် ဖြည့်သည်။ str() မလိုပါ။
+Numbers choose which argument goes where. ⇒ နံပါတ်များက ဘယ် argument ကို ဘယ်နေရာထားမည် ရွေးသည်။
+A float with one decimal. ⇒ ဒသမတစ်နေရာပါ float။
+Always two decimal places. ⇒ အမြဲ ဒသမနှစ်နေရာ။
+Commas and two decimals together. ⇒ Comma များနှင့် ဒသမနှစ်နေရာ အတူ။
+Columns ⇒ ကော်လံများ
+8 characters left-aligned, then 6 right-aligned. ⇒ အက္ခရာ 8 လုံး ဘယ်ကပ်၊ ထို့နောက် 6 လုံး ညာကပ်။
+The price is right-aligned with 2 decimals. ⇒ စျေးနှုန်းကို ဒသမ 2 နေရာဖြင့် ညာကပ်သည်။
+An int works with .2f too. ⇒ Int လည်း .2f နှင့် အလုပ်လုပ်သည်။
+Fill, centre and percent ⇒ ဖြည့်ခြင်း၊ အလယ်ထားခြင်းနှင့် ရာခိုင်နှုန်း
+Centre in 20 characters, filling with =. ⇒ အက္ခရာ 20 အတွင်း အလယ်ထားပြီး = ဖြင့် ဖြည့်သည်။
+A fraction as a whole percentage. ⇒ အပိုင်းကိန်းကို ကိန်းပြည့် ရာခိုင်နှုန်းအဖြစ်။
+Pad with zeros to 3 digits. ⇒ သုညများဖြင့် 3 လုံးအထိ ဖြည့်သည်။
+Named fields and the old style ⇒ အမည်ပါ field များနှင့် ပုံစံဟောင်း
+Names make the template self-explaining. ⇒ အမည်များက template ကို သူ့ဘာသာ ရှင်းစေသည်။
+Print the filled template. ⇒ ဖြည့်ပြီးသော template ကို print သည်။
+The older % style does the same job. ⇒ % ပုံစံဟောင်းက အလုပ်တူတူ လုပ်သည်။
+Receipts and invoices ⇒ ပြေစာနှင့် ငွေတောင်းခံလွှာများ
+Aligned columns and two-decimal prices. ⇒ ညီညာသော ကော်လံများနှင့် ဒသမနှစ်နေရာပါ စျေးနှုန်းများ။
+Thousands separators and percentages for figures. ⇒ ကိန်းဂဏန်းများအတွက် ထောင်ဂဏန်းခွဲနှင့် ရာခိုင်နှုန်းများ။
+Emails and messages stored as templates with named fields. ⇒ အမည်ပါ field များဖြင့် template အဖြစ် သိမ်းထားသော email နှင့် စာများ။
+IDs ⇒ ID များ
+Zero-padded numbers like order `00042`. ⇒ အော်ဒါ `00042` ကဲ့သို့ သုညဖြည့်ထားသော နံပါတ်များ။
+Three ways to build the same line ⇒ စာကြောင်းတစ်ကြောင်းတည်းကို တည်ဆောက်နည်း သုံးမျိုး
+All print `Ana has £3.50`. ⇒ အားလုံးက `Ana has £3.50` ကို print သည်။
+Concatenation ⇒ Concatenation (ဆက်ခြင်း)
+Messy, can't fix decimals easily ⇒ ရှုပ်သည်၊ ဒသမကို လွယ်လွယ် မထိန်းနိုင်
+Clear template ⇒ ရှင်းလင်းသော template
+Old style ⇒ ပုံစံဟောင်း
+Next lesson: shortest ⇒ နောက်သင်ခန်းစာ - အတိုဆုံး
+Rounding instead of formatting money ⇒ ငွေကို format မလုပ်ဘဲ အနီးစပ်ယူခြင်း
+`round()` drops trailing zeros; `:.2f` always shows two. ⇒ `round()` က နောက်ဆုံးသုညများကို ဖြုတ်သည်။ `:.2f` က အမြဲ နှစ်လုံး ပြသည်။
+Too few arguments ⇒ Argument နည်းလွန်းခြင်း
+Each `{}` needs a value: IndexError. ⇒ `{}` တစ်ခုစီတွင် တန်ဖိုး လိုသည် - IndexError။
+A float spec on text ⇒ စာသားပေါ်တွင် float spec သုံးခြင်း
+`f` needs a number: ValueError. ⇒ `f` တွင် ဂဏန်း လိုသည် - ValueError။
+Forgetting the colon ⇒ Colon ကို မေ့ခြင်း
+The spec must come after a colon. ⇒ Spec သည် colon ၏ နောက်တွင် လာရမည်။
+Use `:.2f` for money, not `round()`. ⇒ ငွေအတွက် `round()` မဟုတ်ဘဲ `:.2f` ကို သုံးပါ။
+Use named fields in long templates. ⇒ Template ရှည်များတွင် အမည်ပါ field များကို သုံးပါ။
+Line up columns with widths, not by counting spaces. ⇒ Space များ ရေတွက်မည့်အစား width များဖြင့် ကော်လံများကို ညှိပါ။
+Prefer `.format()` or f-strings over `+` and `str()`. ⇒ `+` နှင့် `str()` ထက် `.format()` သို့မဟုတ် f-string များကို ဦးစားပေးပါ။
+Read `%` style, but don't write it in new code. ⇒ `%` ပုံစံကို ဖတ်တတ်ပါစေ၊ သို့သော် code အသစ်တွင် မရေးပါနှင့်။
+`.format()` fills `{}` placeholders with values of any type. ⇒ `.format()` က `{}` placeholder များကို မည်သည့် type တန်ဖိုးဖြင့်မဆို ဖြည့်သည်။
+Fields can be positional, numbered or named. ⇒ Field များသည် နေရာအလိုက်၊ နံပါတ်ဖြင့် သို့မဟုတ် အမည်ဖြင့် ဖြစ်နိုင်သည်။
+Specs after `:` control decimals, width, alignment, fill and commas. ⇒ `:` ၏ နောက်က spec များက ဒသမ၊ အကျယ်၊ ညှိပုံ၊ ဖြည့်အက္ခရာနှင့် comma များကို ထိန်းသည်။
+`{{` and `}}` are literal braces. ⇒ `{{` နှင့် `}}` သည် စာသားအဖြစ် ပေါ်မည့် တွန့်ကွင်းများ ဖြစ်သည်။
+`%` formatting is the older style. ⇒ `%` formatting သည် ပုံစံဟောင်း ဖြစ်သည်။
+.2f always shows two decimal places. ⇒ .2f က အမြဲ ဒသမနှစ်နေရာ ပြသည်။
+The spec adds the trailing zero. ⇒ Spec က နောက်ဆုံးသုညကို ထည့်ပေးသည်။
+.2f doesn't round to a whole number. ⇒ .2f က ကိန်းပြည့်သို့ အနီးစပ်မယူပါ။
+Field 1 is "b", field 0 is "a". ⇒ Field 1 သည် "b"၊ field 0 သည် "a" ဖြစ်သည်။
+Numbers pick the argument, not the order. ⇒ နံပါတ်များက အစဉ်ကို မဟုတ်ဘဲ argument ကို ရွေးသည်။
+Field 1 appears first and last. ⇒ Field 1 သည် ပထမနှင့် နောက်ဆုံးတွင် ပါသည်။
+The comma spec groups thousands. ⇒ Comma spec က ထောင်ဂဏန်းများကို အုပ်စုခွဲသည်။
+The , adds separators. ⇒ , က ခွဲသင်္ကေတများ ထည့်သည်။
+Python uses commas here. ⇒ Python က ဤနေရာတွင် comma ကို သုံးသည်။
+> right-aligns in 5 characters. ⇒ > က အက္ခရာ 5 လုံးအတွင်း ညာကပ်သည်။
+That's <. ⇒ ၎င်းသည် < ဖြစ်သည်။
+That's ^. ⇒ ၎င်းသည် ^ ဖြစ်သည်။
+Which shows `0.25` as `25%`? ⇒ ဘယ်ဟာက `0.25` ကို `25%` အဖြစ် ပြသလဲ။
+The % type multiplies by 100 and adds the sign. ⇒ % type က 100 ဖြင့် မြှောက်ပြီး သင်္ကေတ ထည့်သည်။
+That gives 0.25. ⇒ ၎င်းက 0.25 ပေးသည်။
+That gives 2500.000000%. ⇒ ၎င်းက 2500.000000% ပေးသည်။
+That gives 0.25%. ⇒ ၎င်းက 0.25% ပေးသည်။
+Two placeholders, one value. ⇒ Placeholder နှစ်ခု၊ တန်ဖိုးတစ်ခု။
+Complete the code so it prints `£4.00`. ⇒ `£4.00` ကို print စေရန် code ကို ဖြည့်ပါ။
+Colon, then .2f. ⇒ Colon၊ ထို့နောက် .2f။
+Match each spec to what it does. ⇒ Spec တစ်ခုစီကို ၎င်းလုပ်သည့်အရာနှင့် တွဲပါ။
+Left-align in 6 ⇒ 6 လုံးအတွင်း ဘယ်ကပ်
+Right-align in 6 ⇒ 6 လုံးအတွင်း ညာကပ်
+Centre in 6 ⇒ 6 လုံးအတွင်း အလယ်ထား
+Pad with zeros to 6 ⇒ သုညများဖြင့် 6 လုံးအထိ ဖြည့်
+Arrange the lines so the program prints `Tea: £2.50`. ⇒ Program က `Tea: £2.50` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Set the values, then format them. ⇒ တန်ဖိုးများ သတ်မှတ်ပြီးမှ format လုပ်ပါ။
+Print `3.14159` rounded to 3 decimal places with `.format()`. ⇒ `.format()` ဖြင့် `3.14159` ကို ဒသမ 3 နေရာအထိ အနီးစပ်ယူ၍ print လုပ်ပါ။
+
+// ==== Lesson 5.6: f-strings ====
+f-strings ⇒ f-string များ
+Write f-strings that put variables and expressions straight into text. ⇒ Variable နှင့် ဖော်ပြချက်များကို စာသားထဲ တိုက်ရိုက်ထည့်သော f-string များ ရေးတတ်ရန်။
+Use format specs inside f-strings. ⇒ f-string များအတွင်း format spec များကို သုံးတတ်ရန်။
+Use `{x=}` to print a variable's name and value while debugging. ⇒ Debug လုပ်စဉ် variable ၏ အမည်နှင့် တန်ဖိုးကို print ရန် `{x=}` ကို သုံးတတ်ရန်။
+Mix quotes correctly inside f-strings. ⇒ f-string များအတွင်း quote များကို မှန်ကန်စွာ ရောသုံးတတ်ရန်။
+Choose f-strings for new code, and know when `.format()` is still useful. ⇒ Code အသစ်အတွက် f-string ကို ရွေးပြီး `.format()` ကို ဘယ်အချိန် သုံးသင့်ဆဲ ဖြစ်သည်ကို သိရန်။
+An **f-string** is a string with an `f` in front. Anything in `{curly braces}` inside it is run as Python and its value is inserted. It's `.format()` without the `.format()`: shorter, and the values sit right where they appear.\n\nf-strings arrived in Python 3.6 and are now the usual way to build text. Every format spec from the last lesson works inside them. ⇒ **f-string** သည် ရှေ့တွင် `f` ပါသော string ဖြစ်သည်။ ၎င်းအတွင်း `{curly braces}` ထဲက အရာအားလုံးကို Python အဖြစ် run ပြီး တန်ဖိုးကို ထည့်ပေးသည်။ ၎င်းသည် `.format()` မရေးရသော `.format()` ဖြစ်သည် - ပိုတိုပြီး တန်ဖိုးများသည် ပေါ်မည့်နေရာတွင်ပင် ရှိသည်။\n\nf-string များသည် Python 3.6 တွင် ရောက်လာပြီး ယခု စာသားတည်ဆောက်ရန် ပုံမှန်နည်း ဖြစ်သည်။ ယခင်သင်ခန်းစာမှ format spec အားလုံးက ၎င်းတို့အတွင်း အလုပ်လုပ်သည်။
+An **f-string** (formatted string literal) starts with `f` or `F` before the quote. Each `{expression}` is evaluated and replaced by its value:\n\n```\nname = "Ana"\nprint(f"Hello, {name}!")          # Hello, Ana!\nprint(f"{2 + 3 = }")              # 2 + 3 = 5\nprint(f"£{4.5:.2f}")              # £4.50\n```\n\nFormat specs come after a colon; `=` shows the expression text too. ⇒ **f-string** (formatted string literal) သည် quote ၏ ရှေ့တွင် `f` သို့မဟုတ် `F` ဖြင့် စသည်။ `{expression}` တစ်ခုစီကို တွက်ပြီး ၎င်း၏ တန်ဖိုးဖြင့် အစားထိုးသည် -\n\n```\nname = "Ana"\nprint(f"Hello, {name}!")          # Hello, Ana!\nprint(f"{2 + 3 = }")              # 2 + 3 = 5\nprint(f"£{4.5:.2f}")              # £4.50\n```\n\nFormat spec များသည် colon ၏ နောက်တွင် လာသည်။ `=` က ဖော်ပြချက်၏ စာသားကိုပါ ပြသည်။
+- **Readable**: the values are written where they appear.\n- **Short**: no `str()`, no `+`, no `.format()` at the end.\n- **Powerful**: any expression works, from `{a + b}` to `{name.upper()}`.\n- **Debugging**: `{x=}` prints `x=...` in one step. ⇒ - **ဖတ်ရလွယ်သည်** - တန်ဖိုးများကို ပေါ်မည့်နေရာတွင်ပင် ရေးထားသည်။\n- **တိုသည်** - `str()` မပါ၊ `+` မပါ၊ အဆုံးတွင် `.format()` မပါ။\n- **အားကောင်းသည်** - `{a + b}` မှ `{name.upper()}` အထိ မည်သည့်ဖော်ပြချက်မဆို အလုပ်လုပ်သည်။\n- **Debug လုပ်ခြင်း** - `{x=}` က `x=...` ကို တစ်ဆင့်တည်းဖြင့် print သည်။
+Python evaluates each `{...}` **when the line runs**, using the current variables, then formats the result with `format(value, spec)`. So an f-string is built fresh every time; it can't be stored as a template to fill later (use `.format()` for that).\n\nInside the braces you can call functions and methods, do arithmetic and index: `f"{name[0]}. {surname.upper()}"`.\n\nQuotes inside the braces must differ from the outer ones in Python before 3.12: `f"{d['key']}"`. Literal braces are doubled, as with `.format()`: `f"{{x}}"` prints `{x}`.\n\nAfter the expression: `!r` shows the `repr()` (with quotes for strings), `=` shows the expression's text, and `:spec` formats it. `f"{price=:.2f}"` gives `price=3.50`. ⇒ Python က `{...}` တစ်ခုစီကို **စာကြောင်း run သည့်အချိန်တွင်** လက်ရှိ variable များဖြင့် တွက်ပြီး ရလဒ်ကို `format(value, spec)` ဖြင့် format လုပ်သည်။ ထို့ကြောင့် f-string ကို အကြိမ်တိုင်း အသစ် တည်ဆောက်သည်။ နောက်မှ ဖြည့်ရန် template အဖြစ် မသိမ်းနိုင်ပါ (ထိုအတွက် `.format()` ကို သုံးပါ)။\n\nတွန့်ကွင်းအတွင်း function နှင့် method များ ခေါ်နိုင်သည်၊ တွက်ချက်နိုင်သည်၊ index လုပ်နိုင်သည် - `f"{name[0]}. {surname.upper()}"`။\n\nPython 3.12 မတိုင်မီတွင် တွန့်ကွင်းအတွင်းက quote များသည် အပြင်က quote များနှင့် ကွဲပြားရမည် - `f"{d['key']}"`။ `.format()` တွင်လိုပင် စာသားအဖြစ် ပေါ်မည့် တွန့်ကွင်းများကို နှစ်ခါရေးသည် - `f"{{x}}"` က `{x}` ကို print သည်။\n\nဖော်ပြချက်၏ နောက်တွင် - `!r` က `repr()` ကို ပြသည် (string များအတွက် quote များနှင့်)၊ `=` က ဖော်ပြချက်၏ စာသားကို ပြသည်၊ `:spec` က format လုပ်သည်။ `f"{price=:.2f}"` က `price=3.50` ပေးသည်။
+Put `f` before the opening quote. ⇒ အဖွင့် quote ၏ ရှေ့တွင် `f` ထည့်ပါ။
+Any expression can go in the braces. ⇒ တွန့်ကွင်းထဲတွင် မည်သည့်ဖော်ပြချက်မဆို ထည့်နိုင်သည်။
+Specs work just as in `.format()`. ⇒ Spec များက `.format()` တွင်လိုပင် အလုပ်လုပ်သည်။
+`=` shows the expression and its value. ⇒ `=` က ဖော်ပြချက်နှင့် ၎င်း၏ တန်ဖိုးကို ပြသည်။
+Variables and expressions ⇒ Variable နှင့် ဖော်ပြချက်များ
+```\nw, h = 4, 3\nprint(f"Area: {w * h}")              # Area: 12\nprint(f"Even: {w % 2 == 0}")         # Even: True\nprint(f"Initial: {'Ana'[0]}")        # Initial: A\n```\n\nKeep expressions short; if one gets long, compute it on the line before. ⇒ ```\nw, h = 4, 3\nprint(f"Area: {w * h}")              # Area: 12\nprint(f"Even: {w % 2 == 0}")         # Even: True\nprint(f"Initial: {'Ana'[0]}")        # Initial: A\n```\n\nဖော်ပြချက်များကို တိုတိုထားပါ။ ရှည်လာလျှင် အထက်စာကြောင်းတွင် ကြိုတွက်ပါ။
+Format specs ⇒ Format spec များ
+Everything from the last lesson works after a colon:\n\n| f-string | Result |\n|---|---|\n| `f"{3.14159:.2f}"` | `3.14` |\n| `f"{1234567:,}"` | `1,234,567` |\n| `f"{'hi':^6}"` | `  hi  ` |\n| `f"{0.5:.0%}"` | `50%` |\n| `f"{7:03}"` | `007` |\n\nThe width can itself come from a variable: `f"{text:>{width}}"`. ⇒ ယခင်သင်ခန်းစာမှ အရာအားလုံးသည် colon ၏ နောက်တွင် အလုပ်လုပ်သည် -\n\n| f-string | ရလဒ် |\n|---|---|\n| `f"{3.14159:.2f}"` | `3.14` |\n| `f"{1234567:,}"` | `1,234,567` |\n| `f"{'hi':^6}"` | `  hi  ` |\n| `f"{0.5:.0%}"` | `50%` |\n| `f"{7:03}"` | `007` |\n\nWidth ကိုယ်တိုင်ကို variable မှ ယူနိုင်သည် - `f"{text:>{width}}"`။
+Debugging with = ⇒ = ဖြင့် debug လုပ်ခြင်း
+`f"{x=}"` prints the expression, an equals sign and the value: `x=5`. It also works with expressions and specs: `f"{total / n = :.1f}"` gives `total / n = 2.5`. It's a quick way to check values while finding bugs. ⇒ `f"{x=}"` က ဖော်ပြချက်၊ ညီမျှခြင်းလက္ခဏာနှင့် တန်ဖိုးကို print သည် - `x=5`။ ဖော်ပြချက်များနှင့် spec များဖြင့်လည်း အလုပ်လုပ်သည် - `f"{total / n = :.1f}"` က `total / n = 2.5` ပေးသည်။ Bug ရှာစဉ် တန်ဖိုးများကို စစ်ရန် မြန်ဆန်သောနည်း ဖြစ်သည်။
+Quotes and braces ⇒ Quote နှင့် တွန့်ကွင်းများ
+Use different quotes inside and outside: `f"{name.replace('a', 'o')}"`. Double braces for literal ones: `f"{{{x}}}"` prints `{5}` when x is 5. ⇒ အတွင်းနှင့် အပြင်တွင် မတူသော quote များကို သုံးပါ - `f"{name.replace('a', 'o')}"`။ စာသားအဖြစ် ပေါ်ရန် တွန့်ကွင်းကို နှစ်ခါရေးပါ - x သည် 5 ဖြစ်လျှင် `f"{{{x}}}"` က `{5}` ကို print သည်။
+f-strings or format()? ⇒ f-string လား format() လား။
+Use f-strings for everyday printing. Use `.format()` when the template is created **before** the values exist, for example a template stored in a constant and filled many times. ⇒ နေ့စဉ် print လုပ်ရန် f-string များကို သုံးပါ။ တန်ဖိုးများ **မရှိသေးမီ** template ကို ဖန်တီးလျှင် `.format()` ကို သုံးပါ၊ ဥပမာ constant ထဲတွင် သိမ်းပြီး အကြိမ်များစွာ ဖြည့်သော template။
+Hello, f-string ⇒ မင်္ဂလာပါ၊ f-string
+A string variable. ⇒ String variable တစ်ခု။
+An int: no str() needed. ⇒ Int တစ်ခု - str() မလိုပါ။
+Variables and an expression go straight in. ⇒ Variable များနှင့် ဖော်ပြချက်တစ်ခု တိုက်ရိုက် ဝင်သည်။
+Methods inside ⇒ အတွင်းတွင် method များ
+Two names in one line. ⇒ စာကြောင်းတစ်ကြောင်းတွင် အမည်နှစ်ခု။
+Method calls inside the braces. ⇒ တွန့်ကွင်းအတွင်း method ခေါ်ခြင်း။
+.upper() on the whole finished string. ⇒ ပြီးသား string တစ်ခုလုံးပေါ်တွင် .upper()။
+Specs ⇒ Spec များ
+A price. ⇒ စျေးနှုန်းတစ်ခု။
+Commas and 2 decimals. ⇒ Comma များနှင့် ဒသမ 2 နေရာ။
+Centre with a fill. ⇒ ဖြည့်အက္ခရာဖြင့် အလယ်ထားသည်။
+A percentage with one decimal. ⇒ ဒသမတစ်နေရာပါ ရာခိုင်နှုန်း။
+Two values to check. ⇒ စစ်ရန် တန်ဖိုးနှစ်ခု။
+Each shows its name and value. ⇒ တစ်ခုစီက ၎င်း၏ အမည်နှင့် တန်ဖိုးကို ပြသည်။
+Expressions and specs work too. ⇒ ဖော်ပြချက်များနှင့် spec များလည်း အလုပ်လုပ်သည်။
+Width from a variable ⇒ Variable မှ width
+Read a width. ⇒ Width တစ်ခုကို ဖတ်သည်။
+Nested braces put the width into the spec. ⇒ ထပ်ဆင့်တွန့်ကွင်းများက width ကို spec ထဲ ထည့်သည်။
+Everyday output ⇒ နေ့စဉ် output
+Messages, labels and results in almost every modern Python program. ⇒ ခေတ်သစ် Python program တိုင်းလိုလိုတွင် ပါသော စာများ၊ အညွှန်းများနှင့် ရလဒ်များ။
+Logging and debugging ⇒ Logging နှင့် debug လုပ်ခြင်း
+`print(f"{x=}")` shows what a variable holds. ⇒ `print(f"{x=}")` က variable ထဲတွင် ဘာရှိသည်ကို ပြသည်။
+Specs line up figures without extra code. ⇒ Spec များက code အပိုမလိုဘဲ ကိန်းဂဏန်းများကို ညှိပေးသည်။
+Building file names ⇒ File အမည်များ တည်ဆောက်ခြင်း
+Concatenation, format() and f-strings ⇒ Concatenation, format() နှင့် f-string များ
+The same output three ways. ⇒ Output တစ်ခုတည်းကို နည်းသုံးမျိုးဖြင့်။
+Feature ⇒ လုပ်ဆောင်ချက်
+`+` and `str()` ⇒ `+` နှင့် `str()`
+Need `str()` ⇒ `str()` လိုသည်
+Automatic ⇒ အလိုအလျောက်
+Template before values ⇒ တန်ဖိုးများ မတိုင်မီ template
+Forgetting the f ⇒ f ကို မေ့ခြင်း
+Without `f`, the braces are just text. ⇒ `f` မပါလျှင် တွန့်ကွင်းများသည် စာသားသက်သက် ဖြစ်သည်။
+Same quotes inside and out ⇒ အတွင်းနှင့် အပြင် quote တူခြင်း
+Use the other kind of quote inside the braces. ⇒ တွန့်ကွင်းအတွင်း အခြား quote အမျိုးအစားကို သုံးပါ။
+Using a variable before it exists ⇒ မရှိသေးသော variable ကို သုံးခြင်း
+f-strings are evaluated immediately: NameError. ⇒ f-string များကို ချက်ချင်း တွက်သည် - NameError။
+A spec without a colon ⇒ Colon မပါသော spec
+The colon separates the value from its spec. ⇒ Colon က တန်ဖိုးကို ၎င်း၏ spec မှ ခွဲသည်။
+Use f-strings for new code. ⇒ Code အသစ်အတွက် f-string များကို သုံးပါ။
+Keep expressions in braces short and simple. ⇒ တွန့်ကွင်းထဲက ဖော်ပြချက်များကို တိုပြီး ရိုးရှင်းစွာ ထားပါ။
+Use `:.2f` for money and `:,` for big numbers. ⇒ ငွေအတွက် `:.2f`၊ ဂဏန်းကြီးများအတွက် `:,` ကို သုံးပါ။
+Use `{x=}` while debugging, then remove it. ⇒ Debug လုပ်စဉ် `{x=}` ကို သုံးပြီး နောက်မှ ဖယ်ပါ။
+Use `.format()` for templates made before the values. ⇒ တန်ဖိုးများ မတိုင်မီ ဖန်တီးသော template များအတွက် `.format()` ကို သုံးပါ။
+`f"...{expr}..."` inserts the value of any expression. ⇒ `f"...{expr}..."` က မည်သည့်ဖော်ပြချက်၏ တန်ဖိုးကိုမဆို ထည့်သည်။
+Format specs follow a colon, as in `.format()`. ⇒ `.format()` တွင်လိုပင် format spec များသည် colon ၏ နောက်တွင် လာသည်။
+`{x=}` shows the expression and its value. ⇒ `{x=}` က ဖော်ပြချက်နှင့် ၎င်း၏ တန်ဖိုးကို ပြသည်။
+Use different quotes inside the braces; double braces for literal ones. ⇒ တွန့်ကွင်းအတွင်း မတူသော quote များကို သုံးပါ။ စာသားအဖြစ် ပေါ်ရန် တွန့်ကွင်းကို နှစ်ခါရေးပါ။
+f-strings are evaluated when the line runs. ⇒ f-string များကို စာကြောင်း run သည့်အချိန်တွင် တွက်သည်။
+The expressions are evaluated. ⇒ ဖော်ပြချက်များကို တွက်သည်။
+The braces hold code, not text. ⇒ တွန့်ကွင်းများထဲတွင် စာသားမဟုတ်ဘဲ code ရှိသည်။
+The f makes the braces work. ⇒ f က တွန့်ကွင်းများကို အလုပ်လုပ်စေသည်။
+No f, so the braces are plain text. ⇒ f မပါသဖြင့် တွန့်ကွင်းများသည် စာသားသက်သက် ဖြစ်သည်။
+Without f nothing is replaced. ⇒ f မပါလျှင် ဘာမှ အစားမထိုးပါ။
+It's a normal string. ⇒ ၎င်းသည် သာမန် string ဖြစ်သည်။
+Zero-padded to 3 digits. ⇒ သုညဖြင့် 3 လုံးအထိ ဖြည့်ထားသည်။
+The spec pads it. ⇒ Spec က ၎င်းကို ဖြည့်သည်။
+Padding goes on the left. ⇒ ဖြည့်ခြင်းသည် ဘယ်ဘက်တွင် ဖြစ်သည်။
+= shows the name and value with no spaces added. ⇒ = က space မထည့်ဘဲ အမည်နှင့် တန်ဖိုးကို ပြသည်။
+= adds the expression's text. ⇒ = က ဖော်ပြချက်၏ စာသားကို ထည့်သည်။
+Spaces only appear if you write them in the braces. ⇒ တွန့်ကွင်းထဲတွင် ရေးမှသာ space များ ပေါ်သည်။
+Why use `.format()` instead of an f-string? ⇒ f-string အစား `.format()` ကို ဘာကြောင့် သုံးသလဲ။
+The template is written before the values exist ⇒ တန်ဖိုးများ မရှိသေးမီ template ကို ရေးထားသဖြင့်
+It's faster to type ⇒ ရိုက်ရ ပိုမြန်သဖြင့်
+f-strings can't show decimals ⇒ f-string များက ဒသမ မပြနိုင်သဖြင့်
+f-strings only work with strings ⇒ f-string များက string များနှင့်သာ အလုပ်လုပ်သဖြင့်
+f-strings run immediately, so they need the values already. ⇒ f-string များက ချက်ချင်း run သဖြင့် တန်ဖိုးများ ရှိပြီးသား ဖြစ်ရမည်။
+f-strings are shorter. ⇒ f-string များက ပိုတိုသည်။
+f-strings support every spec. ⇒ f-string များက spec တိုင်းကို ထောက်ပံ့သည်။
+f-strings work with any value. ⇒ f-string များက မည်သည့်တန်ဖိုးနှင့်မဆို အလုပ်လုပ်သည်။
+name doesn't exist yet when the f-string runs. ⇒ f-string run သည့်အချိန်တွင် name မရှိသေးပါ။
+Complete the code so it prints `£2.50`. ⇒ `£2.50` ကို print စေရန် code ကို ဖြည့်ပါ။
+A colon, then .2f. ⇒ Colon တစ်ခု၊ ထို့နောက် .2f။
+Match each string to what it prints. ⇒ String တစ်ခုစီကို ၎င်း print သည့်အရာနှင့် တွဲပါ။
+The value of x ⇒ x ၏ တန်ဖိုး
+x= and the value ⇒ x= နှင့် တန်ဖိုး
+The text {x} ⇒ စာသား {x}
+The text {x}, no f ⇒ စာသား {x}၊ f မပါ
+Arrange the lines so the program prints `Area: 12`. ⇒ Program က `Area: 12` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Set both sides, then print the product. ⇒ အနားနှစ်ဖက် သတ်မှတ်ပြီးမှ မြှောက်လဒ်ကို print လုပ်ပါ။
+With `name = "Bo"`, print `Hi, Bo!` using an f-string. ⇒ `name = "Bo"` ဖြင့် f-string သုံးပြီး `Hi, Bo!` ကို print လုပ်ပါ။
+
+// ==== Lesson 5.7: Searching text ====
+Check whether text contains something with `in`. ⇒ `in` ဖြင့် စာသားထဲတွင် တစ်ခုခု ပါမပါ စစ်တတ်ရန်။
+Find where a substring is with `.find()` and `.rfind()`. ⇒ `.find()` နှင့် `.rfind()` ဖြင့် substring ဘယ်နေရာတွင် ရှိသည်ကို ရှာတတ်ရန်။
+Explain the difference between `.find()` and `.index()`. ⇒ `.find()` နှင့် `.index()` ၏ ကွာခြားချက်ကို ရှင်းပြနိုင်ရန်။
+Check beginnings and endings with `.startswith()` and `.endswith()`. ⇒ `.startswith()` နှင့် `.endswith()` ဖြင့် အစနှင့် အဆုံးများကို စစ်တတ်ရန်။
+Combine searching with slicing to pull out parts of text. ⇒ စာသား၏ အပိုင်းများ ထုတ်ယူရန် ရှာဖွေခြင်းကို slicing နှင့် ပေါင်းစပ်တတ်ရန်။
+Is there an `@` in this email? Where does the domain start? Does this file end in `.pdf`? How many times does a word appear?\n\nSearching answers these questions. Combined with slicing, it lets you pull out exactly the part you need, even when you don't know in advance where it is. ⇒ ဤ email တွင် `@` ပါသလား။ Domain က ဘယ်က စသလဲ။ ဤ file သည် `.pdf` ဖြင့် ဆုံးသလား။ စကားလုံးတစ်လုံး ဘယ်နှကြိမ် ပါသလဲ။\n\nရှာဖွေခြင်းက ဤမေးခွန်းများကို ဖြေသည်။ Slicing နှင့် တွဲလျှင် ဘယ်နေရာတွင် ရှိသည်ကို ကြိုမသိလျှင်ပင် လိုသည့်အပိုင်းကို အတိအကျ ထုတ်ယူနိုင်သည်။
+**String searching** looks for a **substring** (a piece of text) inside a string.\n\n- `sub in s`: `True` if it appears anywhere.\n- `s.find(sub)`: the index where it **first** starts, or `-1` if it's missing.\n- `s.rfind(sub)`: the index of the **last** match, or `-1`.\n- `s.index(sub)`: like `.find()`, but raises `ValueError` if missing.\n- `s.startswith(x)` / `s.endswith(x)`: `True` or `False`.\n- `s.count(sub)`: how many times it appears. ⇒ **String ရှာဖွေခြင်း** က string တစ်ခုအတွင်း **substring** (စာသားအပိုင်းတစ်ခု) ကို ရှာသည်။\n\n- `sub in s` - မည်သည့်နေရာတွင်မဆို ပါလျှင် `True`။\n- `s.find(sub)` - **ပထမဆုံး** စသည့် index၊ မရှိလျှင် `-1`။\n- `s.rfind(sub)` - **နောက်ဆုံး** ကိုက်ညီမှု၏ index၊ သို့မဟုတ် `-1`။\n- `s.index(sub)` - `.find()` နှင့် တူသော်လည်း မရှိလျှင် `ValueError` ဖြစ်စေသည်။\n- `s.startswith(x)` / `s.endswith(x)` - `True` သို့မဟုတ် `False`။\n- `s.count(sub)` - ဘယ်နှကြိမ် ပါသည်။
+- **Validation**: an email needs an `@`; a file must be `.csv`.\n- **Extraction**: the domain after `@`, the text between brackets.\n- **Filtering**: messages that mention a keyword.\n- **Parsing**: finding separators like `:`, `=` or `,` in data. ⇒ - **စစ်ဆေးအတည်ပြုခြင်း** - email တွင် `@` လိုသည်။ File သည် `.csv` ဖြစ်ရမည်။\n- **ထုတ်ယူခြင်း** - `@` ၏ နောက်က domain၊ ကွင်းများကြားက စာသား။\n- **စစ်ထုတ်ခြင်း** - သော့ချက်စကားလုံး ပါသော စာများ။\n- **Parsing** - data ထဲတွင် `:`, `=` သို့မဟုတ် `,` ကဲ့သို့ ခွဲသင်္ကေတများ ရှာခြင်း။
+All searches are **case-sensitive**: `"Py" in "python"` is `False`. Lower both sides for a case-insensitive search.\n\n`.find()` scans left to right and returns the index of the first character of the first match. An optional start (and end) limits the search: `s.find("a", 3)` starts looking at index 3, which is how you find the second match.\n\n`-1` is not a valid "not found" index for slicing: `s[s.find("x"):]` with a missing `x` gives just the last character. Always check for `-1` (or use `in`) before slicing with a found position.\n\n`.startswith()` and `.endswith()` accept a tuple of options: `name.endswith((".jpg", ".png"))`. ⇒ ရှာဖွေမှုအားလုံးသည် **အကြီးအသေး ခွဲသည်** - `"Py" in "python"` သည် `False` ဖြစ်သည်။ အကြီးအသေး မခွဲဘဲ ရှာရန် နှစ်ဖက်လုံးကို စာလုံးသေး ပြောင်းပါ။\n\n`.find()` က ဘယ်မှ ညာသို့ ရှာပြီး ပထမဆုံး ကိုက်ညီမှု၏ ပထမအက္ခရာ index ကို ပြန်ပေးသည်။ ရွေးချယ်နိုင်သော start (နှင့် end) က ရှာမည့်နေရာကို ကန့်သတ်သည် - `s.find("a", 3)` က index 3 မှ စရှာသဖြင့် ဒုတိယကိုက်ညီမှုကို ဤနည်းဖြင့် ရှာနိုင်သည်။\n\n`-1` ကို slicing တွင် "မတွေ့" index အဖြစ် မသုံးနိုင်ပါ - `x` မရှိလျှင် `s[s.find("x"):]` က နောက်ဆုံးအက္ခရာကိုသာ ပေးသည်။ ရှာတွေ့သောနေရာဖြင့် slice မလုပ်မီ `-1` ကို အမြဲ စစ်ပါ (သို့မဟုတ် `in` ကို သုံးပါ)။\n\n`.startswith()` နှင့် `.endswith()` က ရွေးစရာများပါ tuple ကို လက်ခံသည် - `name.endswith((".jpg", ".png"))`။
+Searches are case-sensitive. ⇒ ရှာဖွေမှုများသည် အကြီးအသေး ခွဲသည်။
+`.find()` gives `-1` when missing; `.index()` raises an error. ⇒ မရှိလျှင် `.find()` က `-1` ပေးပြီး `.index()` က error ဖြစ်စေသည်။
+`.rfind()` searches from the right. ⇒ `.rfind()` က ညာဘက်မှ ရှာသည်။
+Find a position, then slice from it. ⇒ နေရာကို ရှာပြီးမှ ထိုနေရာမှ slice လုပ်ပါ။
+in and not in ⇒ in နှင့် not in
+The simplest search: `"cat" in "concatenate"` is `True`. Use `not in` for the opposite. It's the clearest choice when you only need yes or no. ⇒ အရိုးရှင်းဆုံး ရှာဖွေမှု - `"cat" in "concatenate"` သည် `True` ဖြစ်သည်။ ဆန့်ကျင်ဘက်အတွက် `not in` ကို သုံးပါ။ ဟုတ်/မဟုတ် သာ လိုလျှင် အရှင်းဆုံး ရွေးချယ်မှု ဖြစ်သည်။
+find and rfind ⇒ find နှင့် rfind
+find or index? ⇒ find လား index လား။
+| | `.find()` | `.index()` |\n|---|---|---|\n| Found | index | index |\n| Missing | `-1` | `ValueError` |\n| Use when | missing is normal | missing is a bug | ⇒ | | `.find()` | `.index()` |\n|---|---|---|\n| တွေ့လျှင် | index | index |\n| မရှိလျှင် | `-1` | `ValueError` |\n| သုံးရမည့်အချိန် | မရှိခြင်းက ပုံမှန် | မရှိခြင်းက bug |
+Beginnings and endings ⇒ အစနှင့် အဆုံးများ
+`.startswith()` and `.endswith()` are clearer than slicing: `name.endswith(".pdf")` instead of `name[-4:] == ".pdf"`. Pass a tuple to accept several: `url.startswith(("http://", "https://"))`. ⇒ `.startswith()` နှင့် `.endswith()` က slicing ထက် ပိုရှင်းသည် - `name[-4:] == ".pdf"` အစား `name.endswith(".pdf")`။ အများအပြား လက်ခံရန် tuple ပေးပါ - `url.startswith(("http://", "https://"))`။
+Search, then slice ⇒ ရှာပြီးမှ slice လုပ်ခြင်း
+Find the position of a marker, then slice around it:\n\n```\nline = "name=Ana"\neq = line.find("=")\nkey, value = line[:eq], line[eq + 1:]   # "name", "Ana"\n```\n\n`.partition()` (next lesson) does this split in one step. ⇒ အမှတ်အသား၏ နေရာကို ရှာပြီး ၎င်း၏ ဘေးဘက်များကို slice လုပ်ပါ -\n\n```\nline = "name=Ana"\neq = line.find("=")\nkey, value = line[:eq], line[eq + 1:]   # "name", "Ana"\n```\n\n`.partition()` (နောက်သင်ခန်းစာ) က ဤခွဲခြင်းကို တစ်ဆင့်တည်းဖြင့် လုပ်သည်။
+Contains? ⇒ ပါသလား။
+A message. ⇒ စာတစ်စောင်။
+One is there, one isn't. ⇒ တစ်ခုက ပါသည်၊ တစ်ခုက မပါပါ။
+Lower first for a case-insensitive check. ⇒ အကြီးအသေး မခွဲဘဲ စစ်ရန် အရင် စာလုံးသေး ပြောင်းသည်။
+First and last ⇒ ပထမနှင့် နောက်ဆုံး
+Three a's. ⇒ a သုံးလုံး။
+First, last, and missing (-1). ⇒ ပထမ၊ နောက်ဆုံးနှင့် မရှိ (-1)။
+Start looking at index 2. ⇒ Index 2 မှ စရှာသည်။
+Domain from an email ⇒ Email မှ domain
+Read an email. ⇒ Email တစ်ခု ဖတ်သည်။
+Where the @ is. ⇒ @ ရှိသည့်နေရာ။
+Everything before it. ⇒ ၎င်း၏ ရှေ့က အရာအားလုံး။
+Everything after it. ⇒ ၎င်း၏ နောက်က အရာအားလုံး။
+Starts and ends ⇒ အစနှင့် အဆုံး
+A file name with a capital extension. ⇒ စာလုံးကြီး extension ပါသော file အမည်။
+Does it begin with Report? ⇒ Report ဖြင့် စသလား။
+Lower it, then check two endings at once. ⇒ စာလုံးသေး ပြောင်းပြီး အဆုံးနှစ်မျိုးကို တစ်ပြိုင်နက် စစ်သည်။
+Text between brackets ⇒ ကွင်းများကြားက စာသား
+A label with brackets. ⇒ ကွင်းများပါသော အညွှန်း။
+Just after the (. ⇒ ( ၏ နောက်ကပ်လျက်။
+The ) itself. ⇒ ) ကိုယ်တိုင်။
+Slice between them. ⇒ ၎င်းတို့၏ ကြားကို slice လုပ်သည်။
+Form checks ⇒ Form စစ်ဆေးမှုများ
+`"@" in email` and `.endswith(".com")` style checks. ⇒ `"@" in email` နှင့် `.endswith(".com")` ကဲ့သို့ စစ်ဆေးမှုများ။
+Finding lines that contain `ERROR`. ⇒ `ERROR` ပါသော စာကြောင်းများကို ရှာခြင်း။
+Splitting `key=value` lines at the `=`. ⇒ `key=value` စာကြောင်းများကို `=` တွင် ခွဲခြင်း။
+URLs ⇒ URL များ
+Checking `startswith("https://")`. ⇒ `startswith("https://")` ကို စစ်ခြင်း။
+Which search? ⇒ ဘယ်ရှာနည်းလဲ။
+Choose by the answer you need. ⇒ လိုသည့်အဖြေအလိုက် ရွေးပါ။
+Question ⇒ မေးခွန်း
+Where (first)? ⇒ ဘယ်နေရာ (ပထမ)?
+index or `-1` ⇒ index သို့မဟုတ် `-1`
+Where (last)? ⇒ ဘယ်နေရာ (နောက်ဆုံး)?
+Where (must exist)? ⇒ ဘယ်နေရာ (ရှိရမည်)?
+index or error ⇒ index သို့မဟုတ် error
+a number ⇒ ဂဏန်းတစ်ခု
+Starts/ends with? ⇒ ...ဖြင့် စ/ဆုံးသလား။
+Treating -1 as found ⇒ -1 ကို တွေ့သည်ဟု ယူဆခြင်း
+`-1` is a valid index (the last character), so the slice silently goes wrong. ⇒ `-1` သည် မှန်ကန်သော index (နောက်ဆုံးအက္ခရာ) ဖြစ်သဖြင့် slice က တိတ်တဆိတ် မှားသွားသည်။
+Using find as a yes/no ⇒ find ကို ဟုတ်/မဟုတ် အဖြစ် သုံးခြင်း
+A match at index 0 is falsy. Use `in` for yes/no. ⇒ Index 0 တွင် ကိုက်ညီလျှင် falsy ဖြစ်သည်။ ဟုတ်/မဟုတ် အတွက် `in` ကို သုံးပါ။
+Case-sensitive surprise ⇒ အကြီးအသေး ခွဲမှု အံ့အားသင့်စရာ
+Lower both sides for case-insensitive searches. ⇒ အကြီးအသေး မခွဲဘဲ ရှာရန် နှစ်ဖက်လုံးကို စာလုံးသေး ပြောင်းပါ။
+index on missing text ⇒ မရှိသော စာသားတွင် index သုံးခြင်း
+`.index()` raises `ValueError` when it finds nothing. ⇒ ဘာမှ မတွေ့လျှင် `.index()` က `ValueError` ဖြစ်စေသည်။
+Use `in` when you only need yes or no. ⇒ ဟုတ်/မဟုတ် သာ လိုလျှင် `in` ကို သုံးပါ။
+Use `.find()` when missing is normal and check for `-1`. ⇒ မရှိခြင်းက ပုံမှန်ဖြစ်လျှင် `.find()` ကို သုံးပြီး `-1` ကို စစ်ပါ။
+Use `.startswith()`/`.endswith()` instead of slicing comparisons. ⇒ Slicing နှိုင်းယှဉ်ချက်များအစား `.startswith()`/`.endswith()` ကို သုံးပါ။
+Lower text first for case-insensitive search. ⇒ အကြီးအသေး မခွဲဘဲ ရှာရန် စာသားကို အရင် စာလုံးသေး ပြောင်းပါ။
+Find a marker's position, then slice relative to it. ⇒ အမှတ်အသား၏ နေရာကို ရှာပြီး ၎င်းမှ တွက်၍ slice လုပ်ပါ။
+`in` checks whether a substring is present. ⇒ `in` က substring ပါမပါ စစ်သည်။
+`.find()`/`.rfind()` give the first/last index, or `-1`. ⇒ `.find()`/`.rfind()` က ပထမ/နောက်ဆုံး index သို့မဟုတ် `-1` ပေးသည်။
+`.index()` raises `ValueError` when missing. ⇒ မရှိလျှင် `.index()` က `ValueError` ဖြစ်စေသည်။
+`.startswith()`/`.endswith()` check the ends, and accept tuples. ⇒ `.startswith()`/`.endswith()` က အစွန်းများကို စစ်ပြီး tuple များကို လက်ခံသည်။
+Searching is case-sensitive. ⇒ ရှာဖွေခြင်းသည် အကြီးအသေး ခွဲသည်။
+The first l is at index 2. ⇒ ပထမ l သည် index 2 တွင် ရှိသည်။
+3 is the second l; .rfind() would give it. ⇒ 3 သည် ဒုတိယ l ဖြစ်သည်။ .rfind() ဆိုလျှင် ၎င်းကို ပေးမည်။
+There is an l. ⇒ l ပါသည်။
+.find() gives -1 when missing. ⇒ မရှိလျှင် .find() က -1 ပေးသည်။
+0 would mean a match at the start. ⇒ 0 ဆိုလျှင် အစတွင် ကိုက်ညီသည်ဟု ဆိုလိုမည်။
+Only .index() raises an error. ⇒ .index() ကသာ error ဖြစ်စေသည်။
+The last a is at index 5. ⇒ နောက်ဆုံး a သည် index 5 တွင် ရှိသည်။
+That's the first a. ⇒ ၎င်းသည် ပထမ a ဖြစ်သည်။
+That's the middle a. ⇒ ၎င်းသည် အလယ် a ဖြစ်သည်။
+P and p are different. ⇒ P နှင့် p သည် မတူပါ။
+in works on strings. ⇒ in က string များပေါ်တွင် အလုပ်လုပ်သည်။
+When should you prefer `.index()` to `.find()`? ⇒ ဘယ်အချိန်တွင် `.find()` ထက် `.index()` ကို ဦးစားပေးသင့်သလဲ။
+When the text must be there, so missing is a bug ⇒ စာသား မဖြစ်မနေ ရှိရမည်ဖြစ်၍ မရှိခြင်းက bug ဖြစ်သည့်အခါ
+When the text might be missing ⇒ စာသား မရှိနိုင်သည့်အခါ
+When you want the last match ⇒ နောက်ဆုံး ကိုက်ညီမှုကို လိုချင်သည့်အခါ
+When you only need True or False ⇒ True သို့မဟုတ် False သာ လိုသည့်အခါ
+An error makes the bug visible straight away. ⇒ Error က bug ကို ချက်ချင်း မြင်သာစေသည်။
+.find() handles that without an error. ⇒ .find() က ၎င်းကို error မဖြစ်ဘဲ ကိုင်တွယ်သည်။
+That's .rfind(). ⇒ ၎င်းသည် .rfind() ဖြစ်သည်။
+Use in for that. ⇒ ထိုအတွက် in ကို သုံးပါ။
+"d" isn't in the string. ⇒ "d" သည် string ထဲတွင် မပါပါ။
+Check the ending. ⇒ အဆုံးကို စစ်ပါ။
+Match each tool to what it returns. ⇒ ကိရိယာတစ်ခုစီကို ၎င်းပြန်ပေးသည့်အရာနှင့် တွဲပါ။
+First index or -1 ⇒ ပထမ index သို့မဟုတ် -1
+First index or ValueError ⇒ ပထမ index သို့မဟုတ် ValueError
+Number of matches ⇒ ကိုက်ညီမှု အရေအတွက်
+Arrange the lines so the program prints `example.com`. ⇒ Program က `example.com` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Find the @, then slice after it. ⇒ @ ကို ရှာပြီး ၎င်း၏ နောက်မှ slice လုပ်ပါ။
+Print whether `"data.csv"` ends with `.csv`. ⇒ `"data.csv"` သည် `.csv` ဖြင့် ဆုံးမဆုံး print လုပ်ပါ။
+
+// ==== Lesson 5.8: Manipulating text ====
+Split text into a list of words with `.split()`. ⇒ `.split()` ဖြင့် စာသားကို စကားလုံး list အဖြစ် ခွဲတတ်ရန်။
+Join a list of strings with `.join()`. ⇒ `.join()` ဖြင့် string list ကို ဆက်တတ်ရန်။
+Cut text at a separator with `.partition()`. ⇒ `.partition()` ဖြင့် စာသားကို ခွဲသင်္ကေတတွင် ဖြတ်တတ်ရန်။
+Reverse words, build acronyms and reformat text by combining tools. ⇒ ကိရိယာများ ပေါင်းစပ်ပြီး စကားလုံးများ ပြောင်းပြန်လှန်ခြင်း၊ အတိုကောက် ဖန်တီးခြင်းနှင့် စာသားပုံစံ ပြောင်းခြင်းတို့ လုပ်တတ်ရန်။
+Choose between `+`, `.join()` and f-strings for building text. ⇒ စာသားတည်ဆောက်ရန် `+`, `.join()` နှင့် f-string များအကြား ရွေးတတ်ရန်။
+You can now create, index, slice, search and format strings. The last step is **manipulation**: taking text apart and putting it back together differently. Turn `"red,green,blue"` into three colours. Turn three words into `"red - green - blue"`. Swap first and last names. Reverse the words in a sentence.\n\nTwo methods do most of this work: `.split()` and `.join()`. ⇒ ယခု string များကို ဖန်တီး၊ index လုပ်၊ slice လုပ်၊ ရှာဖွေ၊ format လုပ်တတ်ပါပြီ။ နောက်ဆုံးအဆင့်မှာ **ပြုပြင်စီမံခြင်း** ဖြစ်သည် - စာသားကို ခွဲပြီး ပုံစံပြောင်း ပြန်ဆက်ခြင်း။ `"red,green,blue"` ကို အရောင်သုံးရောင် လုပ်ပါ။ စကားလုံးသုံးလုံးကို `"red - green - blue"` လုပ်ပါ။ ပထမနှင့် နောက်ဆုံးအမည်ကို လဲပါ။ ဝါကျထဲက စကားလုံးများကို ပြောင်းပြန်လှန်ပါ။\n\nMethod နှစ်ခုက ဤအလုပ်အများစုကို လုပ်သည် - `.split()` နှင့် `.join()`။
+**String manipulation** means changing the shape of text by combining string tools.\n\n- `s.split(sep)` cuts a string at each `sep` and returns a **list** of the pieces. With no argument it splits on any whitespace and drops empty pieces.\n- `sep.join(pieces)` glues a list of strings together with `sep` between them.\n- `s.partition(sep)` cuts at the **first** `sep` and returns three parts: before, the separator, after.\n- `s.splitlines()` splits at line breaks. ⇒ **String ပြုပြင်စီမံခြင်း** ဆိုသည်မှာ string ကိရိယာများကို ပေါင်းစပ်၍ စာသား၏ ပုံစံကို ပြောင်းခြင်း ဖြစ်သည်။\n\n- `s.split(sep)` က string ကို `sep` တိုင်းတွင် ဖြတ်ပြီး အပိုင်းများပါ **list** ကို ပြန်ပေးသည်။ Argument မပါလျှင် whitespace တိုင်းတွင် ခွဲပြီး အလွတ်အပိုင်းများကို ဖယ်သည်။\n- `sep.join(pieces)` က string list တစ်ခုကို ကြားတွင် `sep` ထည့်၍ ဆက်သည်။\n- `s.partition(sep)` က **ပထမဆုံး** `sep` တွင် ဖြတ်ပြီး အပိုင်းသုံးပိုင်း ပြန်ပေးသည် - ရှေ့၊ ခွဲသင်္ကေတ၊ နောက်။\n- `s.splitlines()` က စာကြောင်းခွဲများတွင် ခွဲသည်။
+- **Data**: CSV lines like `"Ana,12,London"` are split into fields.\n- **Words**: counting, reversing or capitalising words starts with `.split()`.\n- **Output**: `", ".join(names)` makes readable lists.\n- **Parsing**: `.partition("=")` splits settings and headers cleanly. ⇒ - **Data** - `"Ana,12,London"` ကဲ့သို့ CSV စာကြောင်းများကို field များအဖြစ် ခွဲသည်။\n- **စကားလုံးများ** - စကားလုံးများ ရေတွက်ခြင်း၊ ပြောင်းပြန်လှန်ခြင်း၊ စာလုံးကြီးပြောင်းခြင်းတို့သည် `.split()` ဖြင့် စသည်။\n- **Output** - `", ".join(names)` က ဖတ်ရလွယ်သော စာရင်းများ ဖြစ်စေသည်။\n- **Parsing** - `.partition("=")` က setting နှင့် header များကို သပ်ရပ်စွာ ခွဲသည်။
+`.split()` returns a **list**, a sequence you can index, slice and measure with `len()` just like a string (Module 8 covers lists in depth). `"a b c".split()` is `["a", "b", "c"]`.\n\n`.join()` is called on the **separator**, not the list: `"-".join(["a", "b"])` is `"a-b"`. Every item must be a string, or it raises `TypeError`.\n\nSplitting and joining are opposites: `sep.join(s.split(sep)) == s`.\n\nBecause lists can be sliced too, `" ".join(s.split()[::-1])` reverses the word order, and `" ".join(s.split())` squashes repeated spaces.\n\n`.partition()` always returns 3 parts, even when the separator is missing (then the last two are `""`), so it never crashes. `.rpartition()` cuts at the last separator. ⇒ `.split()` က **list** တစ်ခု ပြန်ပေးသည်။ ၎င်းသည် string ကဲ့သို့ပင် index လုပ်၊ slice လုပ်၊ `len()` ဖြင့် တိုင်းနိုင်သော အစဉ်လိုက်အစု ဖြစ်သည် (Module 8 က list များကို အသေးစိတ် သင်သည်)။ `"a b c".split()` သည် `["a", "b", "c"]` ဖြစ်သည်။\n\n`.join()` ကို list ပေါ်တွင် မဟုတ်ဘဲ **ခွဲသင်္ကေတ** ပေါ်တွင် ခေါ်သည် - `"-".join(["a", "b"])` သည် `"a-b"` ဖြစ်သည်။ Item တိုင်းသည် string ဖြစ်ရမည်၊ မဟုတ်လျှင် `TypeError` ဖြစ်သည်။\n\nခွဲခြင်းနှင့် ဆက်ခြင်းသည် ဆန့်ကျင်ဘက် ဖြစ်သည် - `sep.join(s.split(sep)) == s`။\n\nList များကိုလည်း slice လုပ်နိုင်သဖြင့် `" ".join(s.split()[::-1])` က စကားလုံးအစဉ်ကို ပြောင်းပြန်လှန်ပြီး `" ".join(s.split())` က ထပ်နေသော space များကို ချုံ့သည်။\n\n`.partition()` က ခွဲသင်္ကေတ မရှိလျှင်ပင် အမြဲ 3 ပိုင်း ပြန်ပေးသဖြင့် (ထိုအခါ နောက်ဆုံးနှစ်ပိုင်းသည် `""` ဖြစ်သည်) ဘယ်တော့မှ crash မဖြစ်ပါ။ `.rpartition()` က နောက်ဆုံးခွဲသင်္ကေတတွင် ဖြတ်သည်။
+`.split()` gives a list of strings. ⇒ `.split()` က string list ပေးသည်။
+`.join()` is called on the separator. ⇒ `.join()` ကို ခွဲသင်္ကေတပေါ်တွင် ခေါ်သည်။
+`.partition()` always gives exactly three parts. ⇒ `.partition()` က အမြဲ သုံးပိုင်းအတိအကျ ပေးသည်။
+With no argument, `.split()` handles any amount of whitespace. ⇒ Argument မပါလျှင် `.split()` က whitespace ဘယ်လောက်ပါပါ ကိုင်တွယ်သည်။
+```\n"Ana,12,London".split(",")     # ['Ana', '12', 'London']\n"a,,b".split(",")              # ['a', '', 'b']   empty piece kept\n"  a   b ".split()             # ['a', 'b']       whitespace squashed\n```\n\nGet one piece by indexing the list: `"Ana,12,London".split(",")[2]` is `"London"`. Count words with `len(s.split())`. ⇒ ```\n"Ana,12,London".split(",")     # ['Ana', '12', 'London']\n"a,,b".split(",")              # ['a', '', 'b']   empty piece kept\n"  a   b ".split()             # ['a', 'b']       whitespace squashed\n```\n\nList ကို index လုပ်၍ အပိုင်းတစ်ခု ယူပါ - `"Ana,12,London".split(",")[2]` သည် `"London"` ဖြစ်သည်။ `len(s.split())` ဖြင့် စကားလုံးများကို ရေတွက်ပါ။
+`sep.join(list)` puts `sep` **between** items (not at the ends):\n\n```\n", ".join(["tea", "milk", "bread"])   # 'tea, milk, bread'\n"⧵n".join(["one", "two"])             # two lines\n```\n\nNumbers must be converted first: `"-".join(["1", "2"])` works, `"-".join([1, 2])` doesn't. ⇒ `sep.join(list)` က `sep` ကို item များ၏ **ကြားတွင်** ထည့်သည် (အစွန်းများတွင် မဟုတ်ပါ) -\n\n```\n", ".join(["tea", "milk", "bread"])   # 'tea, milk, bread'\n"⧵n".join(["one", "two"])             # two lines\n```\n\nဂဏန်းများကို အရင် ပြောင်းရမည် - `"-".join(["1", "2"])` က အလုပ်လုပ်သော်လည်း `"-".join([1, 2])` က အလုပ်မလုပ်ပါ။
+`before, sep, after = s.partition(":")` unpacks the three parts into variables. Compared with `.find()` and slicing, there's no index arithmetic and no `-1` trap. ⇒ `before, sep, after = s.partition(":")` က အပိုင်းသုံးပိုင်းကို variable များထဲ ဖြန့်ထည့်သည်။ `.find()` နှင့် slicing ကို နှိုင်းလျှင် index တွက်ရန် မလို၊ `-1` ထောင်ချောက်လည်း မရှိပါ။
+Combining tools ⇒ ကိရိယာများ ပေါင်းစပ်ခြင်း
+| Goal | Code |\n|---|---|\n| Reverse word order | `" ".join(s.split()[::-1])` |\n| Tidy spaces | `" ".join(s.split())` |\n| Change separator | `"-".join(s.split("/"))` or `.replace("/", "-")` |\n| Last word | `s.split()[-1]` |\n| Word count | `len(s.split())` | ⇒ | ရည်ရွယ်ချက် | Code |\n|---|---|\n| စကားလုံးအစဉ် ပြောင်းပြန်လှန်ရန် | `" ".join(s.split()[::-1])` |\n| Space များ သပ်ရပ်စေရန် | `" ".join(s.split())` |\n| ခွဲသင်္ကေတ ပြောင်းရန် | `"-".join(s.split("/"))` သို့မဟုတ် `.replace("/", "-")` |\n| နောက်ဆုံးစကားလုံး | `s.split()[-1]` |\n| စကားလုံးအရေအတွက် | `len(s.split())` |
+Building strings efficiently ⇒ String များကို ထိရောက်စွာ တည်ဆောက်ခြင်း
+`+` is fine for a few pieces. For many pieces, collect them in a list and `.join()` once: it's faster and tidier. For mixing text with values, f-strings are clearest. ⇒ အပိုင်းအနည်းငယ်အတွက် `+` က အဆင်ပြေသည်။ အပိုင်းများစွာအတွက် list ထဲ စုပြီး တစ်ကြိမ်တည်း `.join()` လုပ်ပါ - ပိုမြန်ပြီး ပိုသပ်ရပ်သည်။ စာသားနှင့် တန်ဖိုးများ ရောရန် f-string များက အရှင်းဆုံး ဖြစ်သည်။
+Split into pieces ⇒ အပိုင်းများ ခွဲခြင်း
+A comma-separated line. ⇒ Comma ဖြင့် ခွဲထားသော စာကြောင်း။
+Cut at every comma. ⇒ Comma တိုင်းတွင် ဖြတ်သည်။
+A list of three strings. ⇒ String သုံးခုပါ list။
+Index it and count it like a string. ⇒ String ကဲ့သို့ index လုပ်ပြီး ရေတွက်သည်။
+Join with a separator ⇒ ခွဲသင်္ကေတဖြင့် ဆက်ခြင်း
+Comma and space between each. ⇒ တစ်ခုစီကြားတွင် comma နှင့် space။
+Any separator works. ⇒ မည်သည့်ခွဲသင်္ကေတမဆို အလုပ်လုပ်သည်။
+Reverse the words ⇒ စကားလုံးများကို ပြောင်းပြန်လှန်ခြင်း
+Split, reverse the list, join with spaces. ⇒ ခွဲ၊ list ကို ပြောင်းပြန်လှန်၊ space များဖြင့် ဆက်သည်။
+An HTTP-style header. ⇒ HTTP ပုံစံ header တစ်ခု။
+Three parts, unpacked into three names. ⇒ အပိုင်းသုံးပိုင်းကို အမည်သုံးခုထဲ ဖြန့်ထည့်သည်။
+Before and after the separator. ⇒ ခွဲသင်္ကေတ၏ ရှေ့နှင့် နောက်။
+Missing separator: no crash. ⇒ ခွဲသင်္ကေတ မရှိလည်း crash မဖြစ်ပါ။
+Tidy and re-separate ⇒ သပ်ရပ်စေခြင်းနှင့် ခွဲသင်္ကေတ ပြောင်းခြင်း
+Extra spaces everywhere. ⇒ နေရာတိုင်းတွင် space ပိုများ။
+split() squashes whitespace; join puts single spaces back. ⇒ split() က whitespace ကို ချုံ့သည်။ join က space တစ်ခုစီ ပြန်ထည့်သည်။
+Swap one separator for another. ⇒ ခွဲသင်္ကေတတစ်မျိုးကို အခြားတစ်မျိုးနှင့် လဲသည်။
+CSV data ⇒ CSV data
+Each line is split at commas into fields. ⇒ စာကြောင်းတစ်ကြောင်းစီကို comma များတွင် field များအဖြစ် ခွဲသည်။
+Search engines ⇒ Search engine များ
+Queries are split into words before matching. ⇒ ရှာဖွေစာသားများကို မနှိုင်းမီ စကားလုံးများအဖြစ် ခွဲသည်။
+Display ⇒ ပြသခြင်း
+`", ".join(names)` shows lists to people. ⇒ `", ".join(names)` က စာရင်းများကို လူများအတွက် ပြသည်။
+Web requests ⇒ Web request များ
+Headers like `Name: value` are partitioned. ⇒ `Name: value` ကဲ့သို့ header များကို partition ဖြင့် ခွဲသည်။
+split, partition and find ⇒ split, partition နှင့် find
+Three ways to cut `"name=Ana"` at the `=`. ⇒ `"name=Ana"` ကို `=` တွင် ဖြတ်နည်း သုံးမျိုး။
+Missing separator ⇒ ခွဲသင်္ကေတ မရှိလျှင်
+wrong slice (-1) ⇒ slice မှားသည် (-1)
+Calling join on the list ⇒ join ကို list ပေါ်တွင် ခေါ်ခြင်း
+Lists have no `.join()`: AttributeError. Call it on the separator. ⇒ List များတွင် `.join()` မရှိပါ - AttributeError။ ခွဲသင်္ကေတပေါ်တွင် ခေါ်ပါ။
+Joining numbers ⇒ ဂဏန်းများကို ဆက်ခြင်း
+`.join()` needs strings: TypeError. ⇒ `.join()` တွင် string များ လိုသည် - TypeError။
+split(' ') with extra spaces ⇒ Space ပိုများတွင် split(' ') သုံးခြင်း
+With no argument, `.split()` ignores runs of spaces. ⇒ Argument မပါလျှင် `.split()` က ဆက်တိုက် space များကို လျစ်လျူရှုသည်။
+Expecting split to change the string ⇒ split က string ကို ပြောင်းမည်ဟု ထင်ခြင်း
+`.split()` returns a new list; store it. ⇒ `.split()` က list အသစ် ပြန်ပေးသည်။ ၎င်းကို သိမ်းပါ။
+Use `.split()` with no argument for words. ⇒ စကားလုံးများအတွက် `.split()` ကို argument မပါဘဲ သုံးပါ။
+Call `.join()` on the separator. ⇒ `.join()` ကို ခွဲသင်္ကေတပေါ်တွင် ခေါ်ပါ။
+Use `.partition()` to split at one separator safely. ⇒ ခွဲသင်္ကေတတစ်ခုတွင် ဘေးကင်းစွာ ခွဲရန် `.partition()` ကို သုံးပါ။
+Build many pieces into a list, then join once. ⇒ အပိုင်းများစွာကို list ထဲ စုပြီး တစ်ကြိမ်တည်း ဆက်ပါ။
+Tidy spacing with `" ".join(s.split())`. ⇒ `" ".join(s.split())` ဖြင့် space များကို သပ်ရပ်စေပါ။
+`.split(sep)` gives a list of pieces; no argument splits on whitespace. ⇒ `.split(sep)` က အပိုင်းများပါ list ပေးသည်။ Argument မပါလျှင် whitespace တွင် ခွဲသည်။
+`sep.join(list)` glues strings with `sep` between them. ⇒ `sep.join(list)` က string များကို ကြားတွင် `sep` ထည့်၍ ဆက်သည်။
+`.partition()` returns before, separator and after. ⇒ `.partition()` က ရှေ့၊ ခွဲသင်္ကေတနှင့် နောက်ကို ပြန်ပေးသည်။
+Lists from `.split()` can be indexed, sliced and measured. ⇒ `.split()` မှ list များကို index လုပ်၊ slice လုပ်၊ တိုင်းနိုင်သည်။
+Combining split, slice and join reshapes text in one line. ⇒ split, slice နှင့် join ကို ပေါင်းစပ်လျှင် စာကြောင်းတစ်ကြောင်းတည်းဖြင့် စာသားပုံစံ ပြောင်းနိုင်သည်။
+.split() returns a list. ⇒ .split() က list ပြန်ပေးသည်။
+The pieces aren't joined back together. ⇒ အပိုင်းများကို ပြန်မဆက်ပါ။
+A list prints with brackets and quotes. ⇒ List ကို လေးထောင့်ကွင်းနှင့် quote များဖြင့် print သည်။
+The separator goes between items only. ⇒ ခွဲသင်္ကေတသည် item များကြားတွင်သာ ရှိသည်။
+Nothing is added at the ends. ⇒ အစွန်းများတွင် ဘာမှ မထည့်ပါ။
+The - goes between them. ⇒ - သည် ၎င်းတို့၏ ကြားတွင် ရှိသည်။
+Whitespace runs are ignored: three words. ⇒ ဆက်တိုက် whitespace များကို လျစ်လျူရှုသည် - စကားလုံးသုံးလုံး။
+Empty pieces aren't kept by split(). ⇒ split() က အလွတ်အပိုင်းများကို မထားပါ။
+That's the number of characters. ⇒ ၎င်းသည် အက္ခရာအရေအတွက် ဖြစ်သည်။
+The last item of the list. ⇒ List ၏ နောက်ဆုံး item။
+Indexing the list gives a word, not a letter. ⇒ List ကို index လုပ်လျှင် စာလုံးမဟုတ်ဘဲ စကားလုံး ရသည်။
+-1 is the last item. ⇒ -1 သည် နောက်ဆုံး item ဖြစ်သည်။
+What does `"k=v=w".partition("=")` return? ⇒ `"k=v=w".partition("=")` က ဘာ ပြန်ပေးသလဲ။
+partition cuts at the first separator into three parts. ⇒ partition က ပထမဆုံးခွဲသင်္ကေတတွင် သုံးပိုင်း ဖြတ်သည်။
+That's split(). ⇒ ၎င်းသည် split() ဖြစ်သည်။
+That's rpartition(). ⇒ ၎င်းသည် rpartition() ဖြစ်သည်။
+The separator is included as the middle part. ⇒ ခွဲသင်္ကေတသည် အလယ်ပိုင်းအဖြစ် ပါသည်။
+.join() needs strings, not ints. ⇒ .join() တွင် int မဟုတ်ဘဲ string များ လိုသည်။
+Complete the code so it prints `fun is Python`. ⇒ `fun is Python` ကို print စေရန် code ကို ဖြည့်ပါ။
+Reverse the list of words. ⇒ စကားလုံး list ကို ပြောင်းပြန်လှန်ပါ။
+Text to a list ⇒ စာသားမှ list သို့
+A list to text ⇒ List မှ စာသားသို့
+Three parts at the first separator ⇒ ပထမဆုံးခွဲသင်္ကေတတွင် သုံးပိုင်း
+Split at line breaks ⇒ စာကြောင်းခွဲများတွင် ခွဲခြင်း
+Arrange the lines so the program prints `2026-12-17`. ⇒ Program က `2026-12-17` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Split at the slashes, then join with dashes. ⇒ Slash များတွင် ခွဲပြီး dash များဖြင့် ဆက်ပါ။
+Print the words of `"a b c"` joined with `+`. ⇒ `"a b c"` ၏ စကားလုံးများကို `+` ဖြင့် ဆက်၍ print လုပ်ပါ။
+
+// ==== Coding tasks: Lesson 5.1 ====
+Both kinds of quote ⇒ Quote နှစ်မျိုးလုံး
+Print this exact sentence, which contains both kinds of quote:\n\n```\nShe said "it's fine"\n``` ⇒ Quote နှစ်မျိုးလုံးပါသော ဤဝါကျကို အတိအကျ print လုပ်ပါ -\n\n```\nShe said "it's fine"\n```
+One `print()`. ⇒ `print()` တစ်ခု။
+Use what you know so far plus quotes, triple quotes, escape sequences, raw strings, `str()`, `+`, `*` and `len()`. ⇒ သိပြီးသမျှနှင့် quote များ၊ triple quote များ၊ escape sequence များ၊ raw string များ၊ `str()`, `+`, `*` နှင့် `len()` ကို သုံးပါ။
+Triple quotes can hold both kinds. ⇒ Triple quote များထဲတွင် နှစ်မျိုးလုံး ထည့်နိုင်သည်။
+Or escape one kind with a backslash. ⇒ သို့မဟုတ် တစ်မျိုးကို backslash ဖြင့် escape လုပ်ပါ။
+With a single `print()` and `⧵n`, print:\n\n```\nRoses are red\nViolets are blue\n``` ⇒ `print()` တစ်ခုတည်းနှင့် `⧵n` ဖြင့် ဤသို့ print လုပ်ပါ -\n\n```\nRoses are red\nViolets are blue\n```
+Put it between the two lines. ⇒ ၎င်းကို စာကြောင်းနှစ်ကြောင်းကြားတွင် ထည့်ပါ။
+Tabbed table ⇒ Tab သုံးသော ဇယား
+Print a tiny table with `\t` between the columns:\n\n```\nName	Age\nAna	12\n``` ⇒ ကော်လံများကြားတွင် `\t` ဖြင့် ဇယားငယ်တစ်ခု print လုပ်ပါ -\n\n```\nName	Age\nAna	12\n```
+Use `\t`. ⇒ `\t` ကို သုံးပါ။
+\t is a tab. ⇒ \t သည် tab ဖြစ်သည်။
+One print per row. ⇒ အတန်းတစ်တန်းလျှင် print တစ်ခု။
+Print this path exactly:\n\n```\nC:\Users\Ana⧵notes.txt\n``` ⇒ ဤ path ကို အတိအကျ print လုပ်ပါ -\n\n```\nC:\Users\Ana⧵notes.txt\n```
+Use a raw string or `\\`. ⇒ Raw string သို့မဟုတ် `\\` ကို သုံးပါ။
+⧵n in ⧵notes would be a new line! ⇒ ⧵notes ထဲက ⧵n သည် စာကြောင်းအသစ် ဖြစ်သွားမည်။
+Counting escapes ⇒ Escape များကို ရေတွက်ခြင်း
+Print the length of `"a\tb⧵nc"` and of the raw string `r"a\tb"`:\n\n```\n5 4\n``` ⇒ `"a\tb⧵nc"` ၏ အရှည်နှင့် raw string `r"a\tb"` ၏ အရှည်ကို print လုပ်ပါ -\n\n```\n5 4\n```
+Each escape is one character. ⇒ Escape တစ်ခုစီသည် အက္ခရာတစ်လုံး ဖြစ်သည်။
+In a raw string, \t is two characters. ⇒ Raw string ထဲတွင် \t သည် အက္ခရာနှစ်လုံး ဖြစ်သည်။
+Thank-you note ⇒ ကျေးဇူးတင်စာ
+Ask for a name and print a note built with `+` and `⧵n` in one string:\n\n```\nName: Ana\nDear Ana,\n\nThank you for your help.\nBest wishes\n``` ⇒ အမည်တစ်ခု မေးပြီး `+` နှင့် `⧵n` ဖြင့် string တစ်ခုတည်းအဖြစ် တည်ဆောက်ထားသော စာတိုကို print လုပ်ပါ -\n\n```\nName: Ana\nDear Ana,\n\nThank you for your help.\nBest wishes\n```
+Build one string and print it once. ⇒ String တစ်ခု တည်ဆောက်ပြီး တစ်ကြိမ်တည်း print လုပ်ပါ။
+⧵n⧵n makes an empty line. ⇒ ⧵n⧵n က စာကြောင်းအလွတ်တစ်ကြောင်း ဖြစ်စေသည်။
+Quote the speaker ⇒ ပြောသူ၏ စကားကို ကိုးကားခြင်း
+Ask for a quote and its author. Print the quote in double quotes, then the author on the next line after two spaces and a dash:\n\n```\nQuote: Be kind\nAuthor: Ana\n"Be kind"\n  - Ana\n``` ⇒ အဆိုအမိန့်တစ်ခုနှင့် ပြောသူကို မေးပါ။ အဆိုအမိန့်ကို double quote များထဲတွင် print ပြီး နောက်စာကြောင်းတွင် space နှစ်ခုနှင့် dash ၏ နောက်၌ ပြောသူကို print လုပ်ပါ -\n\n```\nQuote: Be kind\nAuthor: Ana\n"Be kind"\n  - Ana\n```
+Add the quote marks with strings. ⇒ Quote သင်္ကေတများကို string များဖြင့် ထည့်ပါ။
+'"' is a string holding one double quote. ⇒ '"' သည် double quote တစ်ခုပါသော string ဖြစ်သည်။
+Join or add ⇒ ဆက်မလား ပေါင်းမလား။
+Ask for two whole numbers. Print them joined as text, then their sum, building each line with `+` and `str()`:\n\n```\nFirst: 12\nSecond: 34\nJoined: 1234\nSum: 46\n``` ⇒ ကိန်းပြည့်နှစ်ခု မေးပါ။ စာကြောင်းတစ်ခုစီကို `+` နှင့် `str()` ဖြင့် တည်ဆောက်ပြီး စာသားအဖြစ် ဆက်ထားသည်ကို၊ ထို့နောက် ပေါင်းလဒ်ကို print လုပ်ပါ -\n\n```\nFirst: 12\nSecond: 34\nJoined: 1234\nSum: 46\n```
+input() already gives text. ⇒ input() က စာသား ပေးပြီးသား ဖြစ်သည်။
+Empty box ⇒ သေတ္တာအလွတ်
+Ask for a width and draw an empty box with `+`, `-`, `|` and spaces, using `*`:\n\n```\nWidth: 5\n+-----+\n|     |\n+-----+\n``` ⇒ အကျယ်တစ်ခု မေးပြီး `*` ကို သုံးကာ `+`, `-`, `|` နှင့် space များဖြင့် သေတ္တာအလွတ်တစ်ခု ဆွဲပါ -\n\n```\nWidth: 5\n+-----+\n|     |\n+-----+\n```
+Use `*` for the repeated characters. ⇒ ထပ်နေသော အက္ခရာများအတွက် `*` ကို သုံးပါ။
+Path inspector ⇒ Path စစ်ဆေးသူ
+Ask for a file path and print its length and whether it contains a backslash (`"\\" in path`):\n\n```\nPath: C:\temp\nLength: 7\nHas a backslash: True\n``` ⇒ File path တစ်ခု မေးပြီး ၎င်း၏ အရှည်နှင့် backslash ပါမပါ (`"\\" in path`) ကို print လုပ်ပါ -\n\n```\nPath: C:\temp\nLength: 7\nHas a backslash: True\n```
+Write the backslash as `"\\"`. ⇒ Backslash ကို `"\\"` ဟု ရေးပါ။
+Typed text is never escaped: a typed backslash is one character. ⇒ ရိုက်ထည့်သော စာသားကို ဘယ်တော့မှ escape မလုပ်ပါ - ရိုက်ထားသော backslash သည် အက္ခရာတစ်လုံး ဖြစ်သည်။
+"\\" is a string with one backslash. ⇒ "\\" သည် backslash တစ်ခုပါသော string ဖြစ်သည်။
+Star banner ⇒ ကြယ် banner
+Ask for a word and print it in a banner of stars, sized to the word:\n\n```\nWord: Python\n**********\n* Python *\n**********\n``` ⇒ စကားလုံးတစ်လုံး မေးပြီး ၎င်း၏ အရွယ်နှင့် ကိုက်သော ကြယ် banner ထဲတွင် print လုပ်ပါ -\n\n```\nWord: Python\n**********\n* Python *\n**********\n```
+Work out the border length from `len()`. ⇒ ဘောင်၏ အရှည်ကို `len()` မှ တွက်ပါ။
+The middle line is len(word) + 4 characters. ⇒ အလယ်စာကြောင်းသည် len(word) + 4 လုံး ရှည်သည်။
+Unicode escapes ⇒ Unicode escape များ
+Print `café` using the escape `\u00e9` and its length, then the Greek letter pi using `\N{GREEK SMALL LETTER PI}`:\n\n```\ncafé 4\nπ\n``` ⇒ Escape `\u00e9` ကို သုံးပြီး `café` နှင့် ၎င်း၏ အရှည်ကို၊ ထို့နောက် `\N{GREEK SMALL LETTER PI}` ဖြင့် ဂရိစာလုံး pi ကို print လုပ်ပါ -\n\n```\ncafé 4\nπ\n```
+Use both escapes; don't type é or π. ⇒ Escape နှစ်မျိုးလုံးကို သုံးပါ။ é သို့မဟုတ် π ကို မရိုက်ပါနှင့်။
+\N{...} uses the character's name. ⇒ \N{...} က အက္ခရာ၏ အမည်ကို သုံးသည်။
+Joined without + ⇒ + မပါဘဲ ဆက်ခြင်း
+Build `message` from three string literals placed next to each other inside brackets, over three lines, with no `+`:\n\n```\nPython joins these\n``` ⇒ ကွင်းများအတွင်း စာကြောင်းသုံးကြောင်းတွင် ကပ်လျက်ထားသော string literal သုံးခုမှ `+` မပါဘဲ `message` ကို တည်ဆောက်ပါ -\n\n```\nPython joins these\n```
+No `+`. ⇒ `+` မသုံးရ။
+Three literals on separate lines. ⇒ Literal သုံးခုကို သီးခြားစာကြောင်းများတွင် ထားပါ။
+Spaces belong inside the quotes. ⇒ Space များကို quote များအတွင်း ထည့်ရသည်။
+Fix: quote clash ⇒ ပြင်ပါ - quote တိုက်ခြင်း
+This doesn't run. Fix it:\n\n```\nIt's sunny\n``` ⇒ ဤ program မ run ပါ။ ပြင်ပါ -\n\n```\nIt's sunny\n```
+Keep the text. ⇒ စာသားကို ထားပါ။
+The apostrophe ends the string. ⇒ Apostrophe က string ကို ပိတ်လိုက်သည်။
+Use double quotes outside. ⇒ အပြင်တွင် double quote များကို သုံးပါ။
+Fix: the surprise line break ⇒ ပြင်ပါ - မမျှော်လင့်သော စာကြောင်းခွဲ
+This prints the path on two lines. Fix it:\n\n```\nC:⧵new_folder\n``` ⇒ ဤ program က path ကို စာကြောင်းနှစ်ကြောင်းတွင် print သည်။ ပြင်ပါ -\n\n```\nC:⧵new_folder\n```
+Keep the path. ⇒ Path ကို ထားပါ။
+⧵n is a new line. ⇒ ⧵n သည် စာကြောင်းအသစ် ဖြစ်သည်။
+Use a raw string. ⇒ Raw string ကို သုံးပါ။
+Address label ⇒ လိပ်စာ အညွှန်း
+Ask for a name, a street and a city. Build one label string with `⧵n` between the lines, print it, then print how many characters it has:\n\n```\nName: Ana Silva\nStreet: 12 Rose Lane\nCity: Leeds\nAna Silva\n12 Rose Lane\nLeeds\nCharacters: 28\n``` ⇒ အမည်၊ လမ်းနှင့် မြို့ကို မေးပါ။ စာကြောင်းများကြား `⧵n` ဖြင့် အညွှန်း string တစ်ခု တည်ဆောက်ပြီး print လုပ်ပါ။ ထို့နောက် ၎င်းတွင် အက္ခရာ ဘယ်နှလုံး ရှိသည်ကို print လုပ်ပါ -\n\n```\nName: Ana Silva\nStreet: 12 Rose Lane\nCity: Leeds\nAna Silva\n12 Rose Lane\nLeeds\nCharacters: 28\n```
+Build the label as one string. ⇒ အညွှန်းကို string တစ်ခုတည်းအဖြစ် တည်ဆောက်ပါ။
+Each ⧵n counts as one character. ⇒ ⧵n တစ်ခုစီကို အက္ခရာတစ်လုံးအဖြစ် ရေသည်။
+Speech bubble ⇒ စကားပြောပူဖောင်း
+Ask for something to say and draw a speech bubble around it, sized to the text:\n\n```\nSay: Hi!\n _____\n< Hi! >\n -----\n``` ⇒ ပြောမည့်စကား မေးပြီး ၎င်းကို စာသားအရွယ်နှင့် ကိုက်သော စကားပြောပူဖောင်းဖြင့် ဝိုင်းဆွဲပါ -\n\n```\nSay: Hi!\n _____\n< Hi! >\n -----\n```
+Size the lines with `len()`. ⇒ စာကြောင်းအရှည်များကို `len()` ဖြင့် သတ်မှတ်ပါ။
+The bubble is len(text) + 2 wide. ⇒ ပူဖောင်းသည် len(text) + 2 ကျယ်သည်။
+
+// ==== Coding tasks: Lesson 5.2 ====
+With `word = "banana"`, print its first and last characters:\n\n```\nb a\n``` ⇒ `word = "banana"` ဖြင့် ပထမနှင့် နောက်ဆုံးအက္ခရာကို print လုပ်ပါ -\n\n```\nb a\n```
+Use indexes 0 and -1. ⇒ Index 0 နှင့် -1 ကို သုံးပါ။
+Use what you know so far plus indexing with `[ ]` (positive and negative). No slicing (`[a:b]`) yet. ⇒ သိပြီးသမျှနှင့် `[ ]` ဖြင့် indexing (အပေါင်းနှင့် အနုတ်) ကို သုံးပါ။ Slicing (`[a:b]`) မသုံးရသေးပါ။
+Third from each end ⇒ အစွန်းတစ်ဖက်စီမှ တတိယ
+With `word = "Python"`, print the third character and the third from the end:\n\n```\nt h\n``` ⇒ `word = "Python"` ဖြင့် တတိယအက္ခရာနှင့် အဆုံးမှ တတိယအက္ခရာကို print လုပ်ပါ -\n\n```\nt h\n```
+One positive and one negative index. ⇒ အပေါင်း index တစ်ခုနှင့် အနုတ် index တစ်ခု။
+The third character has index 2. ⇒ တတိယအက္ခရာ၏ index သည် 2 ဖြစ်သည်။
+Using len() ⇒ len() ကို သုံးခြင်း
+With `s = "Indexing"`, print the last character using `len()`, and the first using `-len(s)`:\n\n```\ng I\n``` ⇒ `s = "Indexing"` ဖြင့် `len()` ကို သုံး၍ နောက်ဆုံးအက္ခရာကို၊ `-len(s)` ကို သုံး၍ ပထမအက္ခရာကို print လုပ်ပါ -\n\n```\ng I\n```
+Use `len()` in both indexes. ⇒ Index နှစ်ခုလုံးတွင် `len()` ကို သုံးပါ။
+Digits in a code ⇒ Code ထဲက ဂဏန်းလုံးများ
+With `code = "A7X93"`, print the characters at indexes 1 and 3 joined, then their sum as numbers:\n\n```\n79\n16\n``` ⇒ `code = "A7X93"` ဖြင့် index 1 နှင့် 3 ရှိ အက္ခရာများကို ဆက်၍၊ ထို့နောက် ဂဏန်းအဖြစ် ပေါင်းလဒ်ကို print လုပ်ပါ -\n\n```\n79\n16\n```
+Use indexes; convert with `int()` for the sum. ⇒ Index များကို သုံးပါ။ ပေါင်းလဒ်အတွက် `int()` ဖြင့် ပြောင်းပါ။
+code[1] is the text "7". ⇒ code[1] သည် စာသား "7" ဖြစ်သည်။
+With `word = "level"`, print its middle letter using `len(word) // 2`:\n\n```\nv\n``` ⇒ `word = "level"` ဖြင့် `len(word) // 2` ကို သုံး၍ ၎င်း၏ အလယ်စာလုံးကို print လုပ်ပါ -\n\n```\nv\n```
+Calculate the index. ⇒ Index ကို တွက်ပါ။
+len(word) // 2 is 2. ⇒ len(word) // 2 သည် 2 ဖြစ်သည်။
+Three initials ⇒ အတိုကောက် သုံးလုံး
+Ask for a first, middle and last name and print the initials with dots:\n\n```\nFirst name: Ana\nMiddle name: Maria\nLast name: Torres\nInitials: A.M.T.\n``` ⇒ ပထမ၊ အလယ်နှင့် နောက်ဆုံးအမည်ကို မေးပြီး အတိုကောက်များကို အစက်များဖြင့် print လုပ်ပါ -\n\n```\nFirst name: Ana\nMiddle name: Maria\nLast name: Torres\nInitials: A.M.T.\n```
+Use index 0 of each name. ⇒ အမည်တစ်ခုစီ၏ index 0 ကို သုံးပါ။
+Join with "." ⇒ "." ဖြင့် ဆက်ပါ။
+Same at both ends? ⇒ အစွန်းနှစ်ဖက် တူသလား။
+Ask for a word and print its first and last letters and whether they're the same:\n\n```\nWord: tomato\nFirst: t\nLast: o\nSame: False\n``` ⇒ စကားလုံးတစ်လုံး မေးပြီး ပထမနှင့် နောက်ဆုံးစာလုံးကို၊ ထို့နောက် တူမတူ print လုပ်ပါ -\n\n```\nWord: tomato\nFirst: t\nLast: o\nSame: False\n```
+Compare the two characters. ⇒ အက္ခရာနှစ်လုံးကို နှိုင်းပါ။
+The n-th character ⇒ n ခုမြောက် အက္ခရာ
+Ask for some text and a position counted from 1, and print the character there:\n\n```\nText: Python\nPosition: 3\nCharacter: t\n``` ⇒ စာသားတစ်ခုနှင့် 1 မှ ရေတွက်သော နေရာတစ်ခု မေးပြီး ထိုနေရာက အက္ခရာကို print လုပ်ပါ -\n\n```\nText: Python\nPosition: 3\nCharacter: t\n```
+Convert the position to an index. ⇒ နေရာကို index သို့ ပြောင်းပါ။
+Position 1 is index 0. ⇒ နေရာ 1 သည် index 0 ဖြစ်သည်။
+Counting from the end ⇒ အဆုံးမှ ရေတွက်ခြင်း
+Ask for some text and a number n, and print the n-th character from the end:\n\n```\nText: Python\nFrom the end: 2\nCharacter: o\n``` ⇒ စာသားတစ်ခုနှင့် ဂဏန်း n မေးပြီး အဆုံးမှ n ခုမြောက် အက္ခရာကို print လုပ်ပါ -\n\n```\nText: Python\nFrom the end: 2\nCharacter: o\n```
+Use a negative index. ⇒ အနုတ် index ကို သုံးပါ။
+The last character is text[-1]. ⇒ နောက်ဆုံးအက္ခရာသည် text[-1] ဖြစ်သည်။
+Ask for a date as `YYYY-MM-DD` and print the day and month as numbers, built from the characters at their indexes:\n\n```\nDate: 2026-12-07\nDay: 7\nMonth: 12\n``` ⇒ ရက်စွဲကို `YYYY-MM-DD` ပုံစံဖြင့် မေးပါ။ Index များရှိ အက္ခရာများမှ တည်ဆောက်၍ နေ့နှင့် လကို ဂဏန်းအဖြစ် print လုပ်ပါ -\n\n```\nDate: 2026-12-07\nDay: 7\nMonth: 12\n```
+Use indexes and `int()`. ⇒ Index များနှင့် `int()` ကို သုံးပါ။
+The day is at indexes 8 and 9. ⇒ နေ့သည် index 8 နှင့် 9 တွင် ရှိသည်။
+int("07") is 7. ⇒ int("07") သည် 7 ဖြစ်သည်။
+Mirror ends ⇒ မှန်ပြောင်းပြန် အစွန်းများ
+Ask for a word of at least two letters and print whether its first two letters mirror its last two (`word[0] == word[-1]` and `word[1] == word[-2]`):\n\n```\nWord: radar\nMirror ends: True\n``` ⇒ အနည်းဆုံး စာလုံးနှစ်လုံးပါသော စကားလုံးတစ်လုံး မေးပြီး ပထမစာလုံးနှစ်လုံးသည် နောက်ဆုံးနှစ်လုံး၏ မှန်ပြောင်းပြန် ဟုတ်မဟုတ် (`word[0] == word[-1]` နှင့် `word[1] == word[-2]`) print လုပ်ပါ -\n\n```\nWord: radar\nMirror ends: True\n```
+Use positive and negative indexes. ⇒ အပေါင်းနှင့် အနုတ် index များကို သုံးပါ။
+Ask for a word and print its middle: one letter for odd lengths, two for even lengths. Without `if`, join `word[(len(word) - 1) // 2]` with `word[len(word) // 2]` repeated `(len(word) % 2 == 0)` times:\n\n```\nWord: Python\nMiddle: th\n``` ⇒ စကားလုံးတစ်လုံး မေးပြီး ၎င်း၏ အလယ်ကို print လုပ်ပါ - မဂဏန်းအရှည်အတွက် စာလုံးတစ်လုံး၊ စုံဂဏန်းအရှည်အတွက် နှစ်လုံး။ `if` မပါဘဲ `word[(len(word) - 1) // 2]` ကို `(len(word) % 2 == 0)` ကြိမ် ထပ်ထားသော `word[len(word) // 2]` နှင့် ဆက်ပါ -\n\n```\nWord: Python\nMiddle: th\n```
+No `if`. ⇒ `if` မသုံးရ။
+For 6 letters the middle indexes are 2 and 3. ⇒ စာလုံး 6 လုံးအတွက် အလယ် index များသည် 2 နှင့် 3 ဖြစ်သည်။
+text * True is the text; text * False is "". ⇒ text * True သည် ထိုစာသား၊ text * False သည် "" ဖြစ်သည်။
+Shift a letter ⇒ စာလုံးကို ရွှေ့ခြင်း
+With `ALPHABET = "abcdefghijklmnopqrstuvwxyz"`, ask for a lower-case letter and a shift. Print the letter that many places later, wrapping round: `ALPHABET[(ord(letter) - ord("a") + shift) % 26]`:\n\n```\nLetter: x\nShift: 3\nResult: a\n``` ⇒ `ALPHABET = "abcdefghijklmnopqrstuvwxyz"` ဖြင့် စာလုံးသေးတစ်လုံးနှင့် ရွှေ့မည့်အရေအတွက်ကို မေးပါ။ ထိုအရေအတွက်အတိုင်း နောက်ကျသော စာလုံးကို အစသို့ ပြန်ပတ်ပြီး print လုပ်ပါ - `ALPHABET[(ord(letter) - ord("a") + shift) % 26]` -\n\n```\nLetter: x\nShift: 3\nResult: a\n```
+Index into `ALPHABET`. ⇒ `ALPHABET` ကို index လုပ်ပါ။
+ord(letter) - ord("a") is the letter's position. ⇒ ord(letter) - ord("a") သည် စာလုံး၏ နေရာ ဖြစ်သည်။
+% 26 wraps round, even for negative shifts. ⇒ % 26 က အနုတ်ရွှေ့မှုများအတွက်ပင် အစသို့ ပြန်ပတ်စေသည်။
+This crashes with `IndexError`. Fix it:\n\n```\nLast: n\n``` ⇒ ဤ program သည် `IndexError` ဖြင့် ရပ်သွားသည်။ ပြင်ပါ -\n\n```\nLast: n\n```
+Keep the variable. ⇒ Variable ကို ထားပါ။
+The last index is len(word) - 1. ⇒ နောက်ဆုံး index သည် len(word) - 1 ဖြစ်သည်။
+Or use -1. ⇒ သို့မဟုတ် -1 ကို သုံးပါ။
+Fix: a text index ⇒ ပြင်ပါ - စာသား index
+This crashes with `TypeError: string indices must be integers`. Fix it:\n\n```\nIndex: 2\nCharacter: t\n``` ⇒ ဤ program သည် `TypeError: string indices must be integers` ဖြင့် ရပ်သွားသည်။ ပြင်ပါ -\n\n```\nIndex: 2\nCharacter: t\n```
+Product code check ⇒ ထုတ်ကုန် code စစ်ခြင်း
+A product code is one letter then four digits, like `B2026`. Ask for a code and print its category (first character) and whether it's valid. Check the length first so short codes don't crash:\n\n```\nCode: B2026\nCategory: B\nValid: True\n``` ⇒ ထုတ်ကုန် code သည် `B2026` ကဲ့သို့ စာလုံးတစ်လုံး၏ နောက်တွင် ဂဏန်းလေးလုံး ဖြစ်သည်။ Code တစ်ခု မေးပြီး ၎င်း၏ အမျိုးအစား (ပထမအက္ခရာ) နှင့် မှန်ကန်မမှန်ကန် print လုပ်ပါ။ Code တိုများ crash မဖြစ်စေရန် အရှည်ကို အရင်စစ်ပါ -\n\n```\nCode: B2026\nCategory: B\nValid: True\n```
+Use `len()`, indexes, `.isalpha()` and `.isdigit()`. ⇒ `len()`, index များ၊ `.isalpha()` နှင့် `.isdigit()` ကို သုံးပါ။
+Name tag ⇒ အမည်ကတ်
+Ask for a first and last name. Print a short name (first initial, a dot, a space and the last name), a code of both initials, a dash and the total number of letters, and the last letter of each name:\n\n```\nFirst name: Ada\nLast name: Lovelace\nShort name: A. Lovelace\nCode: AL-11\nEnds with: a/e\n``` ⇒ ပထမနှင့် နောက်ဆုံးအမည် မေးပါ။ အမည်တို (ပထမအတိုကောက်၊ အစက်၊ space နှင့် နောက်ဆုံးအမည်)၊ code (အတိုကောက်နှစ်လုံး၊ dash နှင့် စာလုံးစုစုပေါင်း) နှင့် အမည်တစ်ခုစီ၏ နောက်ဆုံးစာလုံးကို print လုပ်ပါ -\n\n```\nFirst name: Ada\nLast name: Lovelace\nShort name: A. Lovelace\nCode: AL-11\nEnds with: a/e\n```
+Use indexes and `len()`. ⇒ Index များနှင့် `len()` ကို သုံးပါ။
+
+// ==== Coding tasks: Lesson 5.3 ====
+With `month = "December"`, print its first three letters:\n\n```\nDec\n``` ⇒ `month = "December"` ဖြင့် ပထမစာလုံးသုံးလုံးကို print လုပ်ပါ -\n\n```\nDec\n```
+Use a slice. ⇒ Slice ကို သုံးပါ။
+Use what you know so far plus indexing and slicing (`[start:stop:step]`). ⇒ သိပြီးသမျှနှင့် indexing၊ slicing (`[start:stop:step]`) ကို သုံးပါ။
+Leave out the start. ⇒ Start ကို ချန်ထားပါ။
+Year, month, day ⇒ ခုနှစ်၊ လ၊ နေ့
+With `date = "2026-12-17"`, print the three parts with slices:\n\n```\n2026 12 17\n``` ⇒ `date = "2026-12-17"` ဖြင့် အပိုင်းသုံးပိုင်းကို slice များဖြင့် print လုပ်ပါ -\n\n```\n2026 12 17\n```
+Three slices. ⇒ Slice သုံးခု။
+The month is at indexes 5 and 6. ⇒ လသည် index 5 နှင့် 6 တွင် ရှိသည်။
+With `file = "holiday.jpeg"`, print the name and the extension (the last 4 characters) separately:\n\n```\nholiday\njpeg\n``` ⇒ `file = "holiday.jpeg"` ဖြင့် အမည်နှင့် extension (နောက်ဆုံးအက္ခရာ 4 လုံး) ကို သီးခြားစီ print လုပ်ပါ -\n\n```\nholiday\njpeg\n```
+Use negative positions. ⇒ အနုတ်နေရာများကို သုံးပါ။
+The last 5 characters are ".jpeg". ⇒ နောက်ဆုံးအက္ခရာ 5 လုံးသည် ".jpeg" ဖြစ်သည်။
+Backwards ⇒ နောက်ပြန်
+With `word = "stressed"`, print it reversed:\n\n```\ndesserts\n``` ⇒ `word = "stressed"` ဖြင့် ပြောင်းပြန် print လုပ်ပါ -\n\n```\ndesserts\n```
+Use a slice with a step. ⇒ Step ပါသော slice ကို သုံးပါ။
+A step of -1. ⇒ Step -1။
+With `secret = "Hweolrldo"`, print the hidden word at the even positions and the one at the odd positions:\n\n```\nHello\nword\n``` ⇒ `secret = "Hweolrldo"` ဖြင့် စုံနေရာများတွင် ဝှက်ထားသော စကားလုံးနှင့် မနေရာများမှ စကားလုံးကို print လုပ်ပါ -\n\n```\nHello\nword\n```
+Use steps. ⇒ Step များကို သုံးပါ။
+Start the second at 1. ⇒ ဒုတိယကို 1 မှ စပါ။
+Time parts ⇒ အချိန်၏ အပိုင်းများ
+Ask for a time as `HH:MM` and print the hours and minutes as numbers and the total minutes since midnight:\n\n```\nTime: 09:45\nHours: 9\nMinutes: 45\nSince midnight: 585\n``` ⇒ အချိန်ကို `HH:MM` ပုံစံဖြင့် မေးပြီး နာရီနှင့် မိနစ်ကို ဂဏန်းအဖြစ်၊ ထို့နောက် သန်းခေါင်မှစ၍ စုစုပေါင်းမိနစ်ကို print လုပ်ပါ -\n\n```\nTime: 09:45\nHours: 9\nMinutes: 45\nSince midnight: 585\n```
+Use slices and `int()`. ⇒ Slice များနှင့် `int()` ကို သုံးပါ။
+time[:2] and time[3:] ⇒ time[:2] နှင့် time[3:]
+Hide the card ⇒ ကတ်ကို ဖုံးကွယ်ခြင်း
+Ask for a card number and print it with every digit but the last four replaced by `*`:\n\n```\nCard: 4111222233334444\n************4444\n``` ⇒ ကတ်နံပါတ်တစ်ခု မေးပြီး နောက်ဆုံးလေးလုံးမှလွဲ၍ ဂဏန်းတိုင်းကို `*` ဖြင့် အစားထိုး၍ print လုပ်ပါ -\n\n```\nCard: 4111222233334444\n************4444\n```
+Work out the number of stars with `len()`. ⇒ ကြယ်အရေအတွက်ကို `len()` ဖြင့် တွက်ပါ။
+len(card) - 4 stars. ⇒ ကြယ် len(card) - 4 လုံး။
+Ask for a word and print whether it reads the same backwards:\n\n```\nWord: level\nPalindrome: True\n``` ⇒ စကားလုံးတစ်လုံး မေးပြီး နောက်ပြန်ဖတ်လျှင် တူမတူ print လုပ်ပါ -\n\n```\nWord: level\nPalindrome: True\n```
+Compare with the reversed word. ⇒ ပြောင်းပြန်လှန်ထားသော စကားလုံးနှင့် နှိုင်းပါ။
+Compare with == ⇒ == ဖြင့် နှိုင်းပါ
+Swap the halves ⇒ တစ်ဝက်စီ လဲခြင်း
+Ask for a word and print it with its two halves swapped (the first half is `len(word) // 2` letters):\n\n```\nWord: python\nSwapped: honpyt\n``` ⇒ စကားလုံးတစ်လုံး မေးပြီး တစ်ဝက်နှစ်ခုကို လဲ၍ print လုပ်ပါ (ပထမတစ်ဝက်သည် စာလုံး `len(word) // 2` လုံး ဖြစ်သည်) -\n\n```\nWord: python\nSwapped: honpyt\n```
+Use slices at the middle. ⇒ အလယ်တွင် slice များကို သုံးပါ။
+Preview ⇒ အစမ်းပြခြင်း
+Ask for a message and print its first 10 characters followed by `...`. Short messages still get `...`:\n\n```\nMessage: Meeting moved to Friday\nPreview: Meeting mo...\n``` ⇒ စာတစ်စောင် မေးပြီး ပထမအက္ခရာ 10 လုံးကို `...` ဖြင့် ဆက်၍ print လုပ်ပါ။ စာတိုများတွင်လည်း `...` ပါသည် -\n\n```\nMessage: Meeting moved to Friday\nPreview: Meeting mo...\n```
+Slices don't crash on short text. ⇒ Slice များက စာသားတိုတွင် crash မဖြစ်ပါ။
+Ask for a word and a number n, and rotate the word left by n places (wrapping round, so n can be bigger than the word):\n\n```\nWord: python\nRotate by: 2\nResult: thonpy\n``` ⇒ စကားလုံးတစ်လုံးနှင့် ဂဏန်း n မေးပြီး စကားလုံးကို ဘယ်ဘက်သို့ n နေရာ လှည့်ပါ (အစသို့ ပြန်ပတ်သဖြင့် n သည် စကားလုံးထက် ကြီးနိုင်သည်) -\n\n```\nWord: python\nRotate by: 2\nResult: thonpy\n```
+Use `%` and slices. ⇒ `%` နှင့် slice များကို သုံးပါ။
+n % len(word) keeps n in range. ⇒ n % len(word) က n ကို ဘောင်အတွင်း ထားသည်။
+Last three backwards ⇒ နောက်ဆုံးသုံးလုံး နောက်ပြန်
+Ask for a word of at least three letters and print its last three letters in reverse order with ONE slice:\n\n```\nWord: python\nResult: noh\n``` ⇒ အနည်းဆုံး စာလုံးသုံးလုံးပါသော စကားလုံးတစ်လုံး မေးပြီး နောက်ဆုံးစာလုံးသုံးလုံးကို slice တစ်ခုတည်းဖြင့် ပြောင်းပြန်အစဉ်အတိုင်း print လုပ်ပါ -\n\n```\nWord: python\nResult: noh\n```
+One slice with a negative step. ⇒ အနုတ် step ပါသော slice တစ်ခု။
+Start at -1 and stop before -4. ⇒ -1 မှ စပြီး -4 မတိုင်မီ ရပ်ပါ။
+Middle part ⇒ အလယ်ပိုင်း
+Ask for a word and print the word without its first and last two letters, then that middle reversed:\n\n```\nWord: computer\nMiddle: mput\nReversed: tupm\n``` ⇒ စကားလုံးတစ်လုံး မေးပြီး ပထမနှင့် နောက်ဆုံးစာလုံးနှစ်လုံးစီ ဖြုတ်ထားသည်ကို၊ ထို့နောက် ထိုအလယ်ပိုင်းကို ပြောင်းပြန် print လုပ်ပါ -\n\n```\nWord: computer\nMiddle: mput\nReversed: tupm\n```
+Use slices. ⇒ Slice များကို သုံးပါ။
+Then reverse it. ⇒ ထို့နောက် ပြောင်းပြန်လှန်ပါ။
+Fix: one letter short ⇒ ပြင်ပါ - စာလုံးတစ်လုံး လိုနေခြင်း
+This should print `Pyth` but prints `Pyt`. Fix it:\n\n```\nPyth\n``` ⇒ ဤ program သည် `Pyth` ကို print သင့်သော်လည်း `Pyt` ကို print သည်။ ပြင်ပါ -\n\n```\nPyth\n```
+Keep the slice. ⇒ Slice ကို ထားပါ။
+The stop isn't included. ⇒ Stop မပါပါ။
+Use 4. ⇒ 4 ကို သုံးပါ။
+Fix: empty reverse ⇒ ပြင်ပါ - ပြောင်းပြန် အလွတ်ဖြစ်ခြင်း
+This should print the first four letters backwards but prints an empty line. Fix it:\n\n```\nhtyP\n``` ⇒ ဤ program သည် ပထမစာလုံးလေးလုံးကို နောက်ပြန် print သင့်သော်လည်း စာကြောင်းအလွတ် print သည်။ ပြင်ပါ -\n\n```\nhtyP\n```
+Keep a negative step. ⇒ အနုတ် step ကို ထားပါ။
+Going backwards, start after stop. ⇒ နောက်ပြန်သွားလျှင် stop ၏ နောက်မှ စပါ။
+Postcode formatter ⇒ စာတိုက်သင်္ကေတ ပုံစံချခြင်း
+A UK-style postcode is typed without a space, like `SW1A1AA`. The last three characters are the inward code. Print it with a space before them, and the two parts:\n\n```\nPostcode: SW1A1AA\nFormatted: SW1A 1AA\nArea part: SW1A\nLocal part: 1AA\n``` ⇒ UK ပုံစံ စာတိုက်သင်္ကေတကို `SW1A1AA` ကဲ့သို့ space မပါဘဲ ရိုက်ထားသည်။ နောက်ဆုံးအက္ခရာသုံးလုံးသည် inward code ဖြစ်သည်။ ၎င်းတို့၏ ရှေ့တွင် space ထည့်၍ print ပြီး အပိုင်းနှစ်ပိုင်းကိုပါ print လုပ်ပါ -\n\n```\nPostcode: SW1A1AA\nFormatted: SW1A 1AA\nArea part: SW1A\nLocal part: 1AA\n```
+Use negative slices. ⇒ အနုတ် slice များကို သုံးပါ။
+code[-3:] is the last three. ⇒ code[-3:] သည် နောက်ဆုံးသုံးလုံး ဖြစ်သည်။
+Turn a word into simple Pig Latin: move the first letter to the end and add `ay`. Also print the word's mirror (the word followed by itself reversed):\n\n```\nWord: python\nPig Latin: ythonpay\nMirror: pythonnohtyp\n``` ⇒ စကားလုံးတစ်လုံးကို ရိုးရှင်းသော Pig Latin ပြောင်းပါ - ပထမစာလုံးကို အဆုံးသို့ ရွှေ့ပြီး `ay` ထည့်ပါ။ စကားလုံး၏ မှန်ပုံရိပ် (စကားလုံး၏ နောက်တွင် ၎င်း၏ ပြောင်းပြန်) ကိုလည်း print လုပ်ပါ -\n\n```\nWord: python\nPig Latin: ythonpay\nMirror: pythonnohtyp\n```
+
+// ==== Coding tasks: Lesson 5.4 ====
+With `msg = "Hello There"`, print it in capitals, then in small letters:\n\n```\nHELLO THERE\nhello there\n``` ⇒ `msg = "Hello There"` ဖြင့် စာလုံးကြီးဖြင့်၊ ထို့နောက် စာလုံးသေးဖြင့် print လုပ်ပါ -\n\n```\nHELLO THERE\nhello there\n```
+Use methods. ⇒ Method များကို သုံးပါ။
+Use what you know so far plus string methods (`.upper()`, `.strip()`, `.replace()`, `.count()`, `.title()` and the others in this lesson). ⇒ သိပြီးသမျှနှင့် string method များ (`.upper()`, `.strip()`, `.replace()`, `.count()`, `.title()` နှင့် ဤသင်ခန်းစာမှ အခြားများ) ကို သုံးပါ။
+Tidy name ⇒ သပ်ရပ်သော အမည်
+With `name = "   grace hopper  "`, print it stripped and in title case, inside brackets:\n\n```\n[Grace Hopper]\n``` ⇒ `name = "   grace hopper  "` ဖြင့် strip လုပ်ပြီး title case ဖြင့် လေးထောင့်ကွင်းများအတွင်း print လုပ်ပါ -\n\n```\n[Grace Hopper]\n```
+Chain two methods. ⇒ Method နှစ်ခု ဆက်တွဲခေါ်ပါ။
+Add the brackets with +. ⇒ ကွင်းများကို + ဖြင့် ထည့်ပါ။
+Count the letters ⇒ စာလုံးများ ရေတွက်ခြင်း
+With `word = "Mississippi"`, print how many s, i and p it has:\n\n```\ns: 4\ni: 4\np: 2\n``` ⇒ `word = "Mississippi"` ဖြင့် s, i နှင့် p ဘယ်နှလုံးစီ ပါသည်ကို print လုပ်ပါ -\n\n```\ns: 4\ni: 4\np: 2\n```
+Use `.count()`. ⇒ `.count()` ကို သုံးပါ။
+Three prints. ⇒ print သုံးခု။
+Remove the commas ⇒ Comma များကို ဖယ်ခြင်း
+With `amount = "1,250,000"`, remove the commas, convert to a number and print double it:\n\n```\n2500000\n``` ⇒ `amount = "1,250,000"` ဖြင့် comma များကို ဖယ်၊ ဂဏန်းသို့ ပြောင်းပြီး ၎င်း၏ နှစ်ဆကို print လုပ်ပါ -\n\n```\n2500000\n```
+Use `.replace()`. ⇒ `.replace()` ကို သုံးပါ။
+Replace "," with "". ⇒ "," ကို "" ဖြင့် အစားထိုးပါ။
+Then int(). ⇒ ထို့နောက် int()။
+Padded numbers ⇒ သုညဖြည့်ထားသော ဂဏန်းများ
+Print 7, 42 and 365 each padded to 3 digits with zeros, using `.zfill()`:\n\n```\n007\n042\n365\n``` ⇒ `.zfill()` ဖြင့် 7, 42 နှင့် 365 တစ်ခုစီကို သုညများဖြင့် 3 လုံးအထိ ဖြည့်၍ print လုပ်ပါ -\n\n```\n007\n042\n365\n```
+Use `.zfill()`. ⇒ `.zfill()` ကို သုံးပါ။
+zfill works on strings. ⇒ zfill က string များပေါ်တွင် အလုပ်လုပ်သည်။
+Email cleaner ⇒ Email သန့်စင်သူ
+Ask for an email address and print it stripped and in lower case, and its length:\n\n```\nEmail:   Ana.Silva@Example.COM \nClean: ana.silva@example.com\nLength: 21\n``` ⇒ Email လိပ်စာတစ်ခု မေးပြီး strip လုပ်ကာ စာလုံးသေးဖြင့် print ပြီး ၎င်း၏ အရှည်ကို print လုပ်ပါ -\n\n```\nEmail:   Ana.Silva@Example.COM \nClean: ana.silva@example.com\nLength: 21\n```
+Chain `.strip()` and `.lower()`. ⇒ `.strip()` နှင့် `.lower()` ကို ဆက်တွဲခေါ်ပါ။
+len() after cleaning. ⇒ သန့်စင်ပြီးမှ len()။
+Same answer? ⇒ အဖြေ တူသလား။
+Ask for a capital city and print whether it's Paris, ignoring capitals and extra spaces:\n\n```\nCapital of France: PARIS \nCorrect: True\n``` ⇒ မြို့တော်တစ်ခု မေးပြီး အကြီးအသေးနှင့် space ပိုများ မခွဲဘဲ Paris ဟုတ်မဟုတ် print လုပ်ပါ -\n\n```\nCapital of France: PARIS \nCorrect: True\n```
+Normalise before comparing. ⇒ မနှိုင်းမီ ပုံစံညှိပါ။
+Compare with "paris". ⇒ "paris" နှင့် နှိုင်းပါ။
+Censor a word ⇒ စကားလုံးကို ဖုံးကွယ်ခြင်း
+Ask for a sentence and a word, and replace every copy of the word with stars of the same length. Print how many were replaced:\n\n```\nSentence: bad day, bad luck\nWord: bad\nResult: *** day, *** luck\nReplaced: 2\n``` ⇒ ဝါကျတစ်ကြောင်းနှင့် စကားလုံးတစ်လုံး မေးပြီး ထိုစကားလုံးတိုင်းကို အရှည်တူ ကြယ်များဖြင့် အစားထိုးပါ။ ဘယ်နှခု အစားထိုးခဲ့သည်ကို print လုပ်ပါ -\n\n```\nSentence: bad day, bad luck\nWord: bad\nResult: *** day, *** luck\nReplaced: 2\n```
+Use `.replace()`, `.count()` and `*`. ⇒ `.replace()`, `.count()` နှင့် `*` ကို သုံးပါ။
+Ask for a value and print whether it is all digits, all letters, and letters-or-digits:\n\n```\nValue: abc123\nDigits: False\nLetters: False\nLetters or digits: True\n``` ⇒ တန်ဖိုးတစ်ခု မေးပြီး ဂဏန်းလုံးချည်း၊ စာလုံးချည်း၊ စာလုံးသို့မဟုတ်ဂဏန်းချည်း ဟုတ်မဟုတ် print လုပ်ပါ -\n\n```\nValue: abc123\nDigits: False\nLetters: False\nLetters or digits: True\n```
+Use the `is...` methods. ⇒ `is...` method များကို သုံးပါ။
+Centered title ⇒ အလယ်ထားသော ခေါင်းစဉ်
+Ask for a title and print it centered in 20 characters, padded with `=`, in capitals:\n\n```\nTitle: Menu\n========MENU========\n``` ⇒ ခေါင်းစဉ်တစ်ခု မေးပြီး အက္ခရာ 20 အတွင်း အလယ်ထား၊ `=` ဖြင့် ဖြည့်၍ စာလုံးကြီးဖြင့် print လုပ်ပါ -\n\n```\nTitle: Menu\n========MENU========\n```
+Use `.upper()` and `.center()`. ⇒ `.upper()` နှင့် `.center()` ကို သုံးပါ။
+Chain after .upper(). ⇒ .upper() ၏ နောက်တွင် ဆက်တွဲပါ။
+Vowel count ⇒ သရအရေအတွက်
+Ask for a sentence and print how many vowels it has (a, e, i, o, u, either case):\n\n```\nSentence: Programming Is Fun\nVowels: 5\n``` ⇒ ဝါကျတစ်ကြောင်း မေးပြီး သရ ဘယ်နှလုံး ပါသည်ကို print လုပ်ပါ (a, e, i, o, u၊ အကြီးအသေး မရွေး) -\n\n```\nSentence: Programming Is Fun\nVowels: 5\n```
+Lower it once, then `.count()` each vowel. ⇒ တစ်ကြိမ် စာလုံးသေး ပြောင်းပြီး သရတစ်ခုစီကို `.count()` လုပ်ပါ။
+Lower first so capitals count. ⇒ စာလုံးကြီးများကိုပါ ရေနိုင်ရန် အရင် စာလုံးသေး ပြောင်းပါ။
+Add five counts. ⇒ အရေအတွက်ငါးခုကို ပေါင်းပါ။
+Price cleaner ⇒ စျေးနှုန်း သန့်စင်သူ
+Ask for a price typed any way like ` £1,299.50 ` and print it as a float, then with 20% off rounded to 2 places:\n\n```\nPrice:  £1,299.50 \nPrice: 1299.5\nSale: 1039.6\n``` ⇒ ` £1,299.50 ` ကဲ့သို့ မည်သည့်ပုံစံဖြင့်မဆို ရိုက်ထားသော စျေးနှုန်းတစ်ခု မေးပြီး float အဖြစ်၊ ထို့နောက် 20% လျှော့ပြီး ဒသမ 2 နေရာအထိ အနီးစပ်ယူ၍ print လုပ်ပါ -\n\n```\nPrice:  £1,299.50 \nPrice: 1299.5\nSale: 1039.6\n```
+Use `.strip()` with an argument and `.replace()`. ⇒ Argument ပါသော `.strip()` နှင့် `.replace()` ကို သုံးပါ။
+.strip("£") removes the symbol. ⇒ .strip("£") က သင်္ကေတကို ဖယ်သည်။
+Swap two words ⇒ စကားလုံးနှစ်လုံး လဲခြင်း
+Ask for a sentence and two words, and swap every copy of the first with the second (use a placeholder like `#` that won't be in the text):\n\n```\nSentence: cats chase dogs\nFirst: cats\nSecond: dogs\nResult: dogs chase cats\n``` ⇒ ဝါကျတစ်ကြောင်းနှင့် စကားလုံးနှစ်လုံး မေးပြီး ပထမစကားလုံးတိုင်းကို ဒုတိယနှင့် လဲပါ (စာသားထဲ မပါနိုင်သော `#` ကဲ့သို့ ယာယီအမှတ်အသားကို သုံးပါ) -\n\n```\nSentence: cats chase dogs\nFirst: cats\nSecond: dogs\nResult: dogs chase cats\n```
+Three `.replace()` calls. ⇒ `.replace()` သုံးကြိမ် ခေါ်ပါ။
+Replacing a with b directly loses track of which was which. ⇒ a ကို b ဖြင့် တိုက်ရိုက်အစားထိုးလျှင် ဘယ်ဟာက ဘယ်ဟာဖြစ်ခဲ့သည်ကို မသိတော့ပါ။
+Fix: the unchanged name ⇒ ပြင်ပါ - မပြောင်းသော အမည်
+This prints the name with its spaces. Fix it:\n\n```\n[Ana]\n``` ⇒ ဤ program က အမည်ကို space များနှင့်အတူ print သည်။ ပြင်ပါ -\n\n```\n[Ana]\n```
+Keep `.strip()`. ⇒ `.strip()` ကို ထားပါ။
+Methods return a new string. ⇒ Method များက string အသစ် ပြန်ပေးသည်။
+This prints something like `<built-in method upper ...>`. Fix it:\n\n```\nPYTHON\n``` ⇒ ဤ program က `<built-in method upper ...>` ကဲ့သို့ print သည်။ ပြင်ပါ -\n\n```\nPYTHON\n```
+Keep `.upper`. ⇒ `.upper` ကို ထားပါ။
+Call the method. ⇒ Method ကို ခေါ်ပါ။
+Ask for a full name and a birth year. Make a username: the name stripped, lower case, spaces removed, plus the last two digits of the year. Print whether the username is letters-or-digits only:\n\n```\nFull name:  Ada Lovelace \nBirth year: 1815\nUsername: adalovelace15\nValid: True\n``` ⇒ အမည်အပြည့်အစုံနှင့် မွေးနှစ်ကို မေးပါ။ Username ဖန်တီးပါ - strip လုပ်၊ စာလုံးသေး ပြောင်း၊ space များ ဖယ်ထားသော အမည်နှင့် နှစ်၏ နောက်ဆုံးဂဏန်းနှစ်လုံး။ Username သည် စာလုံးသို့မဟုတ်ဂဏန်းချည်း ဟုတ်မဟုတ် print လုပ်ပါ -\n\n```\nFull name:  Ada Lovelace \nBirth year: 1815\nUsername: adalovelace15\nValid: True\n```
+Use methods and a slice. ⇒ Method များနှင့် slice တစ်ခုကို သုံးပါ။
+Text statistics ⇒ စာသား စာရင်းအင်း
+Ask for a sentence. Print it stripped in title case, then its number of characters (after stripping), spaces, capital-free version, and whether it's all lower case already:\n\n```\nSentence:   the quick Brown fox \nTitle: The Quick Brown Fox\nCharacters: 19\nSpaces: 3\nLower: the quick brown fox\nWas lower: False\n``` ⇒ ဝါကျတစ်ကြောင်း မေးပါ။ Strip လုပ်ပြီး title case ဖြင့် print လုပ်ပါ၊ ထို့နောက် အက္ခရာအရေအတွက် (strip ပြီးနောက်)၊ space အရေအတွက်၊ စာလုံးသေးပုံစံနှင့် နဂိုကတည်းက စာလုံးသေးချည်း ဟုတ်မဟုတ် print လုပ်ပါ -\n\n```\nSentence:   the quick Brown fox \nTitle: The Quick Brown Fox\nCharacters: 19\nSpaces: 3\nLower: the quick brown fox\nWas lower: False\n```
+Strip once at the start. ⇒ အစတွင် တစ်ကြိမ် strip လုပ်ပါ။
+
+// ==== Coding tasks: Lesson 5.5 ====
+Fill the gaps ⇒ ကွက်လပ်များ ဖြည့်ခြင်း
+With `name = "Ana"` and `age = 12`, print using `.format()`:\n\n```\nAna is 12 years old.\n``` ⇒ `name = "Ana"` နှင့် `age = 12` ဖြင့် `.format()` ကို သုံး၍ print လုပ်ပါ -\n\n```\nAna is 12 years old.\n```
+Use `.format()`. ⇒ `.format()` ကို သုံးပါ။
+Use what you know so far plus `.format()` and format specs like `:>8`, `:.2f` and `:,`. No f-strings yet (next lesson). ⇒ သိပြီးသမျှနှင့် `.format()`၊ `:>8`, `:.2f` နှင့် `:,` ကဲ့သို့ format spec များကို သုံးပါ။ f-string မသုံးရသေးပါ (နောက်သင်ခန်းစာ)။
+Two {} placeholders. ⇒ {} placeholder နှစ်ခု။
+Two decimals ⇒ ဒသမနှစ်နေရာ
+With `price = 4.5`, print it as money:\n\n```\nPrice: £4.50\n``` ⇒ `price = 4.5` ဖြင့် ငွေပုံစံအဖြစ် print လုပ်ပါ -\n\n```\nPrice: £4.50\n```
+Use `:.2f`. ⇒ `:.2f` ကို သုံးပါ။
+Put £ before the braces. ⇒ £ ကို တွန့်ကွင်း၏ ရှေ့တွင် ထည့်ပါ။
+Big number ⇒ ဂဏန်းကြီး
+With `population = 8100000000`, print it with commas:\n\n```\nWorld: 8,100,000,000\n``` ⇒ `population = 8100000000` ဖြင့် comma များနှင့် print လုပ်ပါ -\n\n```\nWorld: 8,100,000,000\n```
+Use `:,`. ⇒ `:,` ကို သုံးပါ။
+No str() needed. ⇒ str() မလိုပါ။
+Print `GAME OVER` centred in 21 characters filled with `*`:\n\n```\n******GAME OVER******\n``` ⇒ `GAME OVER` ကို အက္ခရာ 21 လုံးအတွင်း အလယ်ထားပြီး `*` ဖြင့် ဖြည့်၍ print လုပ်ပါ -\n\n```\n******GAME OVER******\n```
+Use a fill and `^`. ⇒ ဖြည့်အက္ခရာနှင့် `^` ကို သုံးပါ။
+Fill, align, width. ⇒ ဖြည့်အက္ခရာ၊ ညှိပုံ၊ အကျယ်။
+Order number ⇒ အော်ဒါနံပါတ်
+With `order = 42`, print it padded with zeros to 6 digits:\n\n```\nOrder #000042\n``` ⇒ `order = 42` ဖြင့် သုညများဖြင့် 6 လုံးအထိ ဖြည့်၍ print လုပ်ပါ -\n\n```\nOrder #000042\n```
+Use a zero-padded spec. ⇒ သုညဖြည့်သော spec ကို သုံးပါ။
+0 then the width. ⇒ 0၊ ထို့နောက် အကျယ်။
+Bill share ⇒ ငွေတောင်းခံလွှာ ခွဲပေးခြင်း
+Ask for a bill and the number of people, and print each share with 2 decimals:\n\n```\nBill: 47.5\nPeople: 4\nEach pays £11.88\n``` ⇒ ကျသင့်ငွေနှင့် လူဦးရေကို မေးပြီး တစ်ယောက်ပေးရမည့်ငွေကို ဒသမ 2 နေရာဖြင့် print လုပ်ပါ -\n\n```\nBill: 47.5\nPeople: 4\nEach pays £11.88\n```
+Use `.format()` with `:.2f`. ⇒ `.format()` ကို `:.2f` နှင့် သုံးပါ။
+Test score ⇒ စာမေးပွဲ ရမှတ်
+Ask for marks and the total, and print the percentage with one decimal using the `%` spec type:\n\n```\nMarks: 37\nOut of: 40\nScore: 92.5%\n``` ⇒ ရမှတ်နှင့် စုစုပေါင်းမှတ်ကို မေးပြီး `%` spec type ကို သုံးကာ ဒသမတစ်နေရာပါ ရာခိုင်နှုန်းကို print လုပ်ပါ -\n\n```\nMarks: 37\nOut of: 40\nScore: 92.5%\n```
+Use `:.1%`. ⇒ `:.1%` ကို သုံးပါ။
+marks / total is a fraction. ⇒ marks / total သည် အပိုင်းကိန်း ဖြစ်သည်။
+Name card ⇒ အမည်ကတ်
+Ask for a first and last name and print `Last, First` and `First Last` using numbered placeholders in one template each:\n\n```\nFirst: Ada\nLast: Lovelace\nLovelace, Ada\nAda Lovelace\n``` ⇒ ပထမနှင့် နောက်ဆုံးအမည်ကို မေးပြီး template တစ်ခုစီတွင် နံပါတ်ပါ placeholder များကို သုံး၍ `Last, First` နှင့် `First Last` ပုံစံဖြင့် print လုပ်ပါ -\n\n```\nFirst: Ada\nLast: Lovelace\nLovelace, Ada\nAda Lovelace\n```
+Use `{0}` and `{1}`; pass the names in the same order both times. ⇒ `{0}` နှင့် `{1}` ကို သုံးပါ။ အမည်များကို နှစ်ကြိမ်လုံး အစဉ်တူ ပေးပါ။
+Price line ⇒ စျေးနှုန်း စာကြောင်း
+Ask for an item and a price, and print a 20-character line: the item left-aligned in 12, the price right-aligned in 8 with 2 decimals:\n\n```\nItem: Coffee\nPrice: 3.2\nCoffee          3.20\n``` ⇒ ပစ္စည်းတစ်ခုနှင့် စျေးနှုန်းကို မေးပြီး အက္ခရာ 20 ပါ စာကြောင်းကို print လုပ်ပါ - ပစ္စည်းကို 12 လုံးအတွင်း ဘယ်ကပ်၊ စျေးနှုန်းကို 8 လုံးအတွင်း ဒသမ 2 နေရာဖြင့် ညာကပ် -\n\n```\nItem: Coffee\nPrice: 3.2\nCoffee          3.20\n```
+Use widths and alignment. ⇒ အကျယ်နှင့် ညှိပုံများကို သုံးပါ။
+Read this older code style and write the same output with `%`: ask for a name and a score, and print:\n\n```\nName: Bo\nScore: 7\nBo scored 7 points\n``` ⇒ ဤ code ပုံစံဟောင်းကို ဖတ်ပြီး `%` ဖြင့် ထို output အတိုင်း ရေးပါ - အမည်နှင့် ရမှတ်ကို မေးပြီး print လုပ်ပါ -\n\n```\nName: Bo\nScore: 7\nBo scored 7 points\n```
+Use `%s` and `%d`. ⇒ `%s` နှင့် `%d` ကို သုံးပါ။
+A tuple of two values. ⇒ တန်ဖိုးနှစ်ခုပါ tuple။
+Ask for three item prices and print a receipt, each line 20 characters wide (label left in 12, money right in 8 with 2 decimals), with a dashed line before the total:\n\n```\nItem 1: 2.5\nItem 2: 10\nItem 3: 0.99\nItem 1          2.50\nItem 2         10.00\nItem 3          0.99\n--------------------\nTotal          13.49\n``` ⇒ ပစ္စည်းသုံးခု၏ စျေးနှုန်းကို မေးပြီး ပြေစာကို print လုပ်ပါ။ စာကြောင်းတိုင်း အက္ခရာ 20 ကျယ်သည် (အညွှန်းကို 12 လုံးအတွင်း ဘယ်ကပ်၊ ငွေကို 8 လုံးအတွင်း ဒသမ 2 နေရာဖြင့် ညာကပ်)။ စုစုပေါင်း မတိုင်မီ dash စာကြောင်း ထည့်ပါ -\n\n```\nItem 1: 2.5\nItem 2: 10\nItem 3: 0.99\nItem 1          2.50\nItem 2         10.00\nItem 3          0.99\n--------------------\nTotal          13.49\n```
+One template for every money line. ⇒ ငွေစာကြောင်းအားလုံးအတွက် template တစ်ခု။
+Store the template in a variable. ⇒ Template ကို variable ထဲ သိမ်းပါ။
+Template with braces ⇒ တွန့်ကွင်းပါသော template
+Print a JSON-like line using `.format()` with named fields. Literal braces must be doubled:\n\n```\nName: Ana\nAge: 12\n{"name": "Ana", "age": 12}\n``` ⇒ အမည်ပါ field များဖြင့် `.format()` ကို သုံးပြီး JSON ပုံစံ စာကြောင်းကို print လုပ်ပါ။ စာသားအဖြစ် ပေါ်မည့် တွန့်ကွင်းများကို နှစ်ခါရေးရမည် -\n\n```\nName: Ana\nAge: 12\n{"name": "Ana", "age": 12}\n```
+Use `{{`, `}}` and named fields. ⇒ `{{`, `}}` နှင့် အမည်ပါ field များကို သုံးပါ။
+{{ prints {. ⇒ {{ က { ကို print သည်။
+Use single quotes around the template. ⇒ Template ၏ ဘေးတွင် single quote များကို သုံးပါ။
+Ask for a percentage (0-100) and draw a 20-character bar: `#` for each 5%, `.` for the rest, and the percentage right-aligned in 4 characters:\n\n```\nPercent: 45\n[#########...........]  45%\n``` ⇒ ရာခိုင်နှုန်း (0-100) တစ်ခု မေးပြီး အက္ခရာ 20 ပါ ဘားကို ဆွဲပါ - 5% တိုင်းအတွက် `#`၊ ကျန်သည်များအတွက် `.` နှင့် ရာခိုင်နှုန်းကို 4 လုံးအတွင်း ညာကပ် -\n\n```\nPercent: 45\n[#########...........]  45%\n```
+Use `*` and a width spec. ⇒ `*` နှင့် width spec ကို သုံးပါ။
+p // 5 hashes. ⇒ # အရေအတွက်သည် p // 5 ဖြစ်သည်။
+{:>4} on the text "45%". ⇒ စာသား "45%" ပေါ်တွင် {:>4}။
+Fix: missing colon ⇒ ပြင်ပါ - colon မပါခြင်း
+This crashes. Fix it:\n\n```\nPi is about 3.14\n``` ⇒ ဤ program သည် crash ဖြစ်သည်။ ပြင်ပါ -\n\n```\nPi is about 3.14\n```
+Keep `.format()`. ⇒ `.format()` ကို ထားပါ။
+The spec needs a colon. ⇒ Spec တွင် colon လိုသည်။
+Fix: text with a number spec ⇒ ပြင်ပါ - စာသားကို ဂဏန်း spec ဖြင့် သုံးခြင်း
+This raises `ValueError`. Fix it so it works for typed input:\n\n```\nCost: 2.5\nCost: £2.50\n``` ⇒ ဤ program သည် `ValueError` ဖြစ်စေသည်။ ရိုက်ထည့်သော input အတွက် အလုပ်လုပ်စေရန် ပြင်ပါ -\n\n```\nCost: 2.5\nCost: £2.50\n```
+Keep `:.2f`. ⇒ `:.2f` ကို ထားပါ။
+Savings report ⇒ စုငွေ အစီရင်ခံစာ
+Ask for monthly savings and print a small report with commas and 2 decimals for 1 month, 1 year and 10 years (no interest):\n\n```\nMonthly savings: 1250\nMonth:    £1,250.00\nYear:     £15,000.00\n10 years: £150,000.00\n``` ⇒ လစဉ်စုငွေကို မေးပြီး 1 လ၊ 1 နှစ်နှင့် 10 နှစ်အတွက် (အတိုးမပါ) comma များနှင့် ဒသမ 2 နေရာဖြင့် အစီရင်ခံစာငယ်ကို print လုပ်ပါ -\n\n```\nMonthly savings: 1250\nMonth:    £1,250.00\nYear:     £15,000.00\n10 years: £150,000.00\n```
+Use `:,.2f` and widths so the first two lines line up as shown (`{:<9}` for labels). ⇒ `:,.2f` နှင့် width များကို သုံးပြီး ပထမစာကြောင်းနှစ်ကြောင်းကို ပြထားသည့်အတိုင်း ညှိပါ (အညွှန်းများအတွက် `{:<9}`)။
+{:<9} pads the label. ⇒ {:<9} က အညွှန်းကို ဖြည့်သည်။
+Unit converter table ⇒ ယူနစ်ပြောင်း ဇယား
+Ask for a distance in km and print it in metres, miles and feet: label left-aligned in 8, value right-aligned in 12 with commas and 2 decimals. 1 km = 1000 m = 0.621371 miles = 3280.84 feet:\n\n```\nKilometres: 5\nMetres      5,000.00\nMiles           3.11\nFeet       16,404.20\n``` ⇒ အကွာအဝေးကို km ဖြင့် မေးပြီး မီတာ၊ မိုင်နှင့် ပေဖြင့် print လုပ်ပါ - အညွှန်းကို 8 လုံးအတွင်း ဘယ်ကပ်၊ တန်ဖိုးကို 12 လုံးအတွင်း comma များနှင့် ဒသမ 2 နေရာဖြင့် ညာကပ်။ 1 km = 1000 m = 0.621371 မိုင် = 3280.84 ပေ -\n\n```\nKilometres: 5\nMetres      5,000.00\nMiles           3.11\nFeet       16,404.20\n```
+One template. ⇒ Template တစ်ခု။
+Store the template once. ⇒ Template ကို တစ်ကြိမ်တည်း သိမ်းပါ။
+
+// ==== Coding tasks: Lesson 5.6 ====
+With `name = "Kai"` and `age = 11`, print with an f-string:\n\n```\nI'm Kai and I'm 11.\n``` ⇒ `name = "Kai"` နှင့် `age = 11` ဖြင့် f-string ကို သုံး၍ print လုပ်ပါ -\n\n```\nI'm Kai and I'm 11.\n```
+Use an f-string. ⇒ f-string ကို သုံးပါ။
+Use what you know so far plus f-strings and format specs. ⇒ သိပြီးသမျှနှင့် f-string များ၊ format spec များကို သုံးပါ။
+Double quotes outside for the apostrophe. ⇒ Apostrophe ပါသဖြင့် အပြင်တွင် double quote သုံးပါ။
+With `w = 7` and `h = 4`, print the area and perimeter with expressions inside the f-string:\n\n```\nArea: 28, perimeter: 22\n``` ⇒ `w = 7` နှင့် `h = 4` ဖြင့် f-string အတွင်း ဖော်ပြချက်များကို သုံး၍ ဧရိယာနှင့် ပတ်လည်အနားကို print လုပ်ပါ -\n\n```\nArea: 28, perimeter: 22\n```
+Calculate inside the braces. ⇒ တွန့်ကွင်းများအတွင်း တွက်ပါ။
+With `price = 19.9` and `qty = 3`, print the total with 2 decimals:\n\n```\nTotal: £59.70\n``` ⇒ `price = 19.9` နှင့် `qty = 3` ဖြင့် စုစုပေါင်းကို ဒသမ 2 နေရာဖြင့် print လုပ်ပါ -\n\n```\nTotal: £59.70\n```
+Use `:.2f` in an f-string. ⇒ f-string ထဲတွင် `:.2f` ကို သုံးပါ။
+The spec goes after the expression. ⇒ Spec သည် ဖော်ပြချက်၏ နောက်တွင် လာသည်။
+With `x = 12` and `y = 5`, print both and their remainder with the `=` feature:\n\n```\nx=12 y=5\nx % y=2\n``` ⇒ `x = 12` နှင့် `y = 5` ဖြင့် နှစ်ခုလုံးနှင့် ၎င်းတို့၏ အကြွင်းကို `=` လုပ်ဆောင်ချက်ဖြင့် print လုပ်ပါ -\n\n```\nx=12 y=5\nx % y=2\n```
+Use `{...=}`. ⇒ `{...=}` ကို သုံးပါ။
+Shout ⇒ အော်ခြင်း
+With `word = "hello"`, print it in capitals with its length using methods inside the braces:\n\n```\nHELLO has 5 letters\n``` ⇒ `word = "hello"` ဖြင့် တွန့်ကွင်းများအတွင်း method များကို သုံးကာ စာလုံးကြီးဖြင့် အရှည်နှင့်အတူ print လုပ်ပါ -\n\n```\nHELLO has 5 letters\n```
+Call `.upper()` and `len()` inside the braces. ⇒ တွန့်ကွင်းများအတွင်း `.upper()` နှင့် `len()` ကို ခေါ်ပါ။
+Birthday ⇒ မွေးနေ့
+Ask for a name and an age, and print a message with the age next year:\n\n```\nName: Mia\nAge: 9\nHappy birthday, Mia! Next year you'll be 10.\n``` ⇒ အမည်နှင့် အသက်ကို မေးပြီး နောက်နှစ် အသက်ပါသော စာကို print လုပ်ပါ -\n\n```\nName: Mia\nAge: 9\nHappy birthday, Mia! Next year you'll be 10.\n```
+int() the age. ⇒ အသက်ကို int() လုပ်ပါ။
+Temperature ⇒ အပူချိန်
+Ask for degrees Celsius and print Fahrenheit with one decimal:\n\n```\nCelsius: 21.5\n21.5°C is 70.7°F\n``` ⇒ Celsius ဒီဂရီကို မေးပြီး Fahrenheit ကို ဒသမတစ်နေရာဖြင့် print လုပ်ပါ -\n\n```\nCelsius: 21.5\n21.5°C is 70.7°F\n```
+Use `:.1f`. ⇒ `:.1f` ကို သုံးပါ။
+File name ⇒ File အမည်
+Ask for a year, month and report number, and print a file name with the month and report padded with zeros:\n\n```\nYear: 2026\nMonth: 3\nReport: 7\nreport_2026-03_007.csv\n``` ⇒ ခုနှစ်၊ လနှင့် အစီရင်ခံစာနံပါတ်ကို မေးပြီး လနှင့် နံပါတ်ကို သုညများဖြင့် ဖြည့်ထားသော file အမည်ကို print လုပ်ပါ -\n\n```\nYear: 2026\nMonth: 3\nReport: 7\nreport_2026-03_007.csv\n```
+Use `:02` and `:03`. ⇒ `:02` နှင့် `:03` ကို သုံးပါ။
+int() first. ⇒ အရင် int() လုပ်ပါ။
+Score card ⇒ ရမှတ်ကတ်
+Ask for a name and marks out of 50, and print a card with the name centred in 20 `-` characters and the percentage with no decimals:\n\n```\nName: Ana\nMarks: 43\n--------Ana---------\nScore: 86%\n``` ⇒ အမည်နှင့် 50 မှတ်ဖိုးတွင် ရမှတ်ကို မေးပြီး အမည်ကို `-` အက္ခရာ 20 အတွင်း အလယ်ထားကာ ဒသမမပါ ရာခိုင်နှုန်းဖြင့် ကတ်ကို print လုပ်ပါ -\n\n```\nName: Ana\nMarks: 43\n--------Ana---------\nScore: 86%\n```
+Use `:-^20` and `:.0%`. ⇒ `:-^20` နှင့် `:.0%` ကို သုံးပါ။
+Quoted value ⇒ Quote ပါသော တန်ဖိုး
+Ask for some text and print it with `!r`, so its quotes and any spaces show, plus its length:\n\n```\nText:  hi \nYou typed ' hi ' (4 characters)\n``` ⇒ စာသားတစ်ခု မေးပြီး quote များနှင့် space များ ပေါ်စေရန် `!r` ဖြင့် အရှည်နှင့်အတူ print လုပ်ပါ -\n\n```\nText:  hi \nYou typed ' hi ' (4 characters)\n```
+Use `!r`. ⇒ `!r` ကို သုံးပါ။
+Box of any width ⇒ မည်သည့်အကျယ်မဆို သေတ္တာ
+Ask for a word and a width, and print it centred in a box of that inner width (assume the width is at least the word's length):\n\n```\nWord: Hi\nWidth: 8\n+--------+\n|   Hi   |\n+--------+\n``` ⇒ စကားလုံးတစ်လုံးနှင့် အကျယ်ကို မေးပြီး ထိုအတွင်းအကျယ်ရှိ သေတ္တာထဲတွင် အလယ်ထား၍ print လုပ်ပါ (အကျယ်သည် အနည်းဆုံး စကားလုံး၏ အရှည်ဖြစ်သည်ဟု ယူဆပါ) -\n\n```\nWord: Hi\nWidth: 8\n+--------+\n|   Hi   |\n+--------+\n```
+Use a nested width spec `{word:^{width}}`. ⇒ ထပ်ဆင့် width spec `{word:^{width}}` ကို သုံးပါ။
+'-' * width inside the braces. ⇒ တွန့်ကွင်းများအတွင်း '-' * width။
+Loan summary ⇒ ချေးငွေ အနှစ်ချုပ်
+Ask for an amount, a yearly interest rate in percent and a number of years. Print the simple interest total and the monthly payment (total / months), with commas and 2 decimals:\n\n```\nAmount: 12000\nRate (%): 5\nYears: 3\nTotal to pay: £13,800.00\nMonthly: £383.33\n``` ⇒ ငွေပမာဏ၊ နှစ်စဉ်အတိုးနှုန်း (ရာခိုင်နှုန်း) နှင့် နှစ်အရေအတွက်ကို မေးပါ။ ရိုးရိုးအတိုးပါ စုစုပေါင်းနှင့် လစဉ်ပေးရမည့်ငွေ (စုစုပေါင်း / လအရေအတွက်) ကို comma များနှင့် ဒသမ 2 နေရာဖြင့် print လုပ်ပါ -\n\n```\nAmount: 12000\nRate (%): 5\nYears: 3\nTotal to pay: £13,800.00\nMonthly: £383.33\n```
+Simple interest: amount * rate / 100 * years. ⇒ ရိုးရိုးအတိုး - ပမာဏ * နှုန်း / 100 * နှစ်။
+Template vs f-string ⇒ Template နှင့် f-string
+Store `TEMPLATE = "{item}: {qty} x £{price:.2f}"` and fill it with `.format()` for two items typed by the user. Then print the grand total with an f-string:\n\n```\nItem 1: Pen\nPrice 1: 1.2\nItem 2: Pad\nPrice 2: 3\nPen: 2 x £1.20\nPad: 1 x £3.00\nTotal: £5.40\n```\n\nThe quantities are fixed: 2 of the first item and 1 of the second. ⇒ `TEMPLATE = "{item}: {qty} x £{price:.2f}"` ကို သိမ်းပြီး အသုံးပြုသူ ရိုက်ထည့်သော ပစ္စည်းနှစ်ခုအတွက် `.format()` ဖြင့် ဖြည့်ပါ။ ထို့နောက် စုစုပေါင်းကို f-string ဖြင့် print လုပ်ပါ -\n\n```\nItem 1: Pen\nPrice 1: 1.2\nItem 2: Pad\nPrice 2: 3\nPen: 2 x £1.20\nPad: 1 x £3.00\nTotal: £5.40\n```\n\nအရေအတွက်များသည် ပုံသေ ဖြစ်သည် - ပထမပစ္စည်း 2 ခုနှင့် ဒုတိယပစ္စည်း 1 ခု။
+Use both `.format()` and an f-string. ⇒ `.format()` နှင့် f-string နှစ်မျိုးလုံးကို သုံးပါ။
+Fix: missing f ⇒ ပြင်ပါ - f မပါခြင်း
+This prints the braces instead of the values. Fix it:\n\n```\nAna has 3 cats\n``` ⇒ ဤ program က တန်ဖိုးများအစား တွန့်ကွင်းများကို print သည်။ ပြင်ပါ -\n\n```\nAna has 3 cats\n```
+Keep the template. ⇒ Template ကို ထားပါ။
+Add f before the quote. ⇒ Quote ၏ ရှေ့တွင် f ထည့်ပါ။
+Fix: too early ⇒ ပြင်ပါ - စောလွန်းခြင်း
+This crashes with `NameError`. Fix it without changing the text:\n\n```\nTotal: 15\n``` ⇒ ဤ program သည် `NameError` ဖြင့် ရပ်သွားသည်။ စာသားကို မပြောင်းဘဲ ပြင်ပါ -\n\n```\nTotal: 15\n```
+Keep both variables. ⇒ Variable နှစ်ခုလုံးကို ထားပါ။
+f-strings run immediately. ⇒ f-string များက ချက်ချင်း run သည်။
+Set total first. ⇒ total ကို အရင် သတ်မှတ်ပါ။
+Fuel cost ⇒ ဆီစရိတ်
+Ask for a trip distance in km, the car's fuel use in litres per 100 km and the price per litre. Print the litres needed (1 decimal) and the cost (2 decimals):\n\n```\nDistance (km): 340\nLitres per 100 km: 6.5\nPrice per litre: 1.48\nFuel needed: 22.1 litres\nCost: £32.71\n``` ⇒ ခရီးအကွာအဝေး (km)၊ ကား၏ 100 km လျှင် ဆီစားနှုန်း (လီတာ) နှင့် တစ်လီတာစျေးကို မေးပါ။ လိုသောလီတာ (ဒသမ 1 နေရာ) နှင့် ကုန်ကျစရိတ် (ဒသမ 2 နေရာ) ကို print လုပ်ပါ -\n\n```\nDistance (km): 340\nLitres per 100 km: 6.5\nPrice per litre: 1.48\nFuel needed: 22.1 litres\nCost: £32.71\n```
+Use f-strings with specs. ⇒ f-string များကို spec များနှင့် သုံးပါ။
+Ask for a number of seconds and print it as `H:MM:SS`, as minutes with one decimal, and with the `=` debug feature for the hours:\n\n```\nSeconds: 3725\nTime: 1:02:05\nMinutes: 62.1\nh=1\n``` ⇒ စက္ကန့်အရေအတွက်ကို မေးပြီး `H:MM:SS` ပုံစံဖြင့်၊ ဒသမတစ်နေရာပါ မိနစ်ဖြင့်၊ ထို့နောက် နာရီအတွက် `=` debug လုပ်ဆောင်ချက်ဖြင့် print လုပ်ပါ -\n\n```\nSeconds: 3725\nTime: 1:02:05\nMinutes: 62.1\nh=1\n```
+Use `//`, `%` and zero-padded specs. ⇒ `//`, `%` နှင့် သုညဖြည့်သော spec များကို သုံးပါ။
+
+// ==== Coding tasks: Lesson 5.7 ====
+Has an at sign ⇒ @ သင်္ကေတ ပါသလား
+With `email = "bo@mail.com"`, print whether it contains `@` and whether it contains a space:\n\n```\nTrue False\n``` ⇒ `email = "bo@mail.com"` ဖြင့် `@` ပါမပါနှင့် space ပါမပါ print လုပ်ပါ -\n\n```\nTrue False\n```
+Use `in`. ⇒ `in` ကို သုံးပါ။
+Use what you know so far plus `in`, `.find()`, `.rfind()`, `.index()`, `.startswith()`, `.endswith()` and `.count()`. ⇒ သိပြီးသမျှနှင့် `in`, `.find()`, `.rfind()`, `.index()`, `.startswith()`, `.endswith()` နှင့် `.count()` ကို သုံးပါ။
+With `s = "mississippi"`, print the first and last index of `ss`, and the result of searching for `x`:\n\n```\n2 5 -1\n``` ⇒ `s = "mississippi"` ဖြင့် `ss` ၏ ပထမနှင့် နောက်ဆုံး index ကို၊ ထို့နောက် `x` ကို ရှာသည့် ရလဒ်ကို print လုပ်ပါ -\n\n```\n2 5 -1\n```
+Use `.find()` and `.rfind()`. ⇒ `.find()` နှင့် `.rfind()` ကို သုံးပါ။
+Image file? ⇒ ပုံ file လား။
+With `name = "holiday.JPG"`, print whether it's an image (`.jpg`, `.png` or `.gif`, any case):\n\n```\nImage: True\n``` ⇒ `name = "holiday.JPG"` ဖြင့် ပုံ file (`.jpg`, `.png` သို့မဟုတ် `.gif`၊ အကြီးအသေး မရွေး) ဟုတ်မဟုတ် print လုပ်ပါ -\n\n```\nImage: True\n```
+Use `.endswith()` with a tuple. ⇒ `.endswith()` ကို tuple ဖြင့် သုံးပါ။
+Second match ⇒ ဒုတိယ ကိုက်ညီမှု
+With `s = "one two one two one"`, print the index of the second `one` by starting the search after the first:\n\n```\n8\n``` ⇒ `s = "one two one two one"` ဖြင့် ပထမ၏ နောက်မှ စရှာ၍ ဒုတိယ `one` ၏ index ကို print လုပ်ပါ -\n\n```\n8\n```
+Use `.find()` with a start position. ⇒ `.find()` ကို စမည့်နေရာဖြင့် သုံးပါ။
+Start one past the first match. ⇒ ပထမကိုက်ညီမှု၏ နောက်တစ်နေရာမှ စပါ။
+Secure link ⇒ လုံခြုံသော link
+With `url = "https://example.com"`, print whether it starts with `https://` and how many dots it has:\n\n```\nSecure: True\nDots: 1\n``` ⇒ `url = "https://example.com"` ဖြင့် `https://` ဖြင့် စမစနှင့် အစက် ဘယ်နှခု ပါသည်ကို print လုပ်ပါ -\n\n```\nSecure: True\nDots: 1\n```
+Use `.startswith()` and `.count()`. ⇒ `.startswith()` နှင့် `.count()` ကို သုံးပါ။
+User and domain ⇒ အသုံးပြုသူနှင့် domain
+Ask for an email and print the user part and the domain:\n\n```\nEmail: grace@navy.mil\nUser: grace\nDomain: navy.mil\n``` ⇒ Email တစ်ခု မေးပြီး အသုံးပြုသူအပိုင်းနှင့် domain ကို print လုပ်ပါ -\n\n```\nEmail: grace@navy.mil\nUser: grace\nDomain: navy.mil\n```
+Find the `@` and slice. ⇒ `@` ကို ရှာပြီး slice လုပ်ပါ။
+File parts ⇒ File အမည်၏ အပိုင်းများ
+Ask for a file name and split it at the **last** dot into name and extension:\n\n```\nFile: my.holiday.photo.jpg\nName: my.holiday.photo\nExtension: jpg\n``` ⇒ File အမည်တစ်ခု မေးပြီး **နောက်ဆုံး** အစက်တွင် အမည်နှင့် extension အဖြစ် ခွဲပါ -\n\n```\nFile: my.holiday.photo.jpg\nName: my.holiday.photo\nExtension: jpg\n```
+Use `.rfind()`. ⇒ `.rfind()` ကို သုံးပါ။
+The last dot: .rfind(".") ⇒ နောက်ဆုံးအစက် - .rfind(".")
+Slice either side. ⇒ ဘေးနှစ်ဖက်ကို slice လုပ်ပါ။
+Keyword alert ⇒ သော့ချက်စကားလုံး သတိပေးချက်
+Ask for a message and print whether it mentions `urgent` (any case) and where the word starts in the lower-cased message (-1 if missing):\n\n```\nMessage: This is URGENT, call me\nUrgent: True\nPosition: 8\n``` ⇒ စာတစ်စောင် မေးပြီး `urgent` (အကြီးအသေး မရွေး) ပါမပါနှင့် စာလုံးသေးပြောင်းထားသော စာထဲတွင် ထိုစကားလုံး ဘယ်က စသည်ကို (မပါလျှင် -1) print လုပ်ပါ -\n\n```\nMessage: This is URGENT, call me\nUrgent: True\nPosition: 8\n```
+Lower the message once. ⇒ စာကို တစ်ကြိမ် စာလုံးသေး ပြောင်းပါ။
+Between brackets ⇒ ကွင်းများကြား
+Ask for text that contains `(` and `)` and print what's between them:\n\n```\nText: Python (programming language)\nInside: programming language\n``` ⇒ `(` နှင့် `)` ပါသော စာသားကို မေးပြီး ၎င်းတို့ကြားက အရာကို print လုပ်ပါ -\n\n```\nText: Python (programming language)\nInside: programming language\n```
+Use `.find()` twice. ⇒ `.find()` ကို နှစ်ကြိမ် သုံးပါ။
+Start after the (. ⇒ ( ၏ နောက်မှ စပါ။
+Stop at the ). ⇒ ) တွင် ရပ်ပါ။
+Count a word ⇒ စကားလုံးကို ရေတွက်ခြင်း
+Ask for a sentence and a word, and print how many times the word appears, ignoring case:\n\n```\nSentence: The cat saw the dog\nWord: THE\nCount: 2\n``` ⇒ ဝါကျတစ်ကြောင်းနှင့် စကားလုံးတစ်လုံး မေးပြီး အကြီးအသေး မခွဲဘဲ ထိုစကားလုံး ဘယ်နှကြိမ် ပါသည်ကို print လုပ်ပါ -\n\n```\nSentence: The cat saw the dog\nWord: THE\nCount: 2\n```
+Lower both. ⇒ နှစ်ခုလုံးကို စာလုံးသေး ပြောင်းပါ။
+.lower() both. ⇒ နှစ်ခုလုံးကို .lower() လုပ်ပါ။
+Valid-looking email ⇒ မှန်ကန်ပုံရသော email
+Ask for an email. It looks valid if: it has exactly one `@`, the `@` isn't first, there's a `.` after the `@`, and it has no spaces. Print the checks and the result:\n\n```\nEmail: ana@example.com\nOne @: True\nDot after @: True\nNo spaces: True\nLooks valid: True\n``` ⇒ Email တစ်ခု မေးပါ။ ၎င်းသည် ဤသို့ဖြစ်လျှင် မှန်ကန်ပုံရသည် - `@` တစ်ခုတည်း အတိအကျ ပါ၊ `@` သည် ပထမဆုံးမဟုတ်၊ `@` ၏ နောက်တွင် `.` ပါ၊ space မပါ။ စစ်ဆေးမှုများနှင့် ရလဒ်ကို print လုပ်ပါ -\n\n```\nEmail: ana@example.com\nOne @: True\nDot after @: True\nNo spaces: True\nLooks valid: True\n```
+Combine searches with `and`. ⇒ ရှာဖွေမှုများကို `and` ဖြင့် ပေါင်းစပ်ပါ။
+e.find("@") > 0 means not first. ⇒ e.find("@") > 0 သည် ပထမဆုံးမဟုတ်ဟု ဆိုလိုသည်။
+e.find(".", start) searches after the @. ⇒ e.find(".", start) က @ ၏ နောက်တွင် ရှာသည်။
+Second word ⇒ ဒုတိယစကားလုံး
+Ask for a sentence with at least three words and print its second word, using the positions of the first two spaces:\n\n```\nSentence: The quick brown fox\nSecond word: quick\n``` ⇒ အနည်းဆုံး စကားလုံးသုံးလုံးပါသော ဝါကျကို မေးပြီး ပထမ space နှစ်ခု၏ နေရာများကို သုံး၍ ဒုတိယစကားလုံးကို print လုပ်ပါ -\n\n```\nSentence: The quick brown fox\nSecond word: quick\n```
+Use `.find()` with a start. ⇒ `.find()` ကို စမည့်နေရာဖြင့် သုံးပါ။
+a = first space ⇒ a = ပထမ space
+Key and value ⇒ Key နှင့် value
+Ask for a setting like `volume = 7` (spaces around `=` are optional). Print the key and value stripped, and whether the value is a number:\n\n```\nSetting: volume = 7\nKey: volume\nValue: 7\nNumber: True\n``` ⇒ `volume = 7` ကဲ့သို့ setting တစ်ခု မေးပါ (`=` ၏ ဘေးက space များ ပါလည်းရ မပါလည်းရ)။ Key နှင့် value ကို strip လုပ်၍ print ပြီး value သည် ဂဏန်း ဟုတ်မဟုတ် print လုပ်ပါ -\n\n```\nSetting: volume = 7\nKey: volume\nValue: 7\nNumber: True\n```
+Use `.find()`, slices and `.strip()`. ⇒ `.find()`, slice များနှင့် `.strip()` ကို သုံးပါ။
+Slice either side of the =. ⇒ = ၏ ဘေးနှစ်ဖက်ကို slice လုပ်ပါ။
+.strip() both parts. ⇒ အပိုင်းနှစ်ခုလုံးကို .strip() လုပ်ပါ။
+Fix: wrong extension ⇒ ပြင်ပါ - extension မှားခြင်း
+This should print the extension `gz` but prints `tar.gz`. Fix it:\n\n```\ngz\n``` ⇒ ဤ program သည် extension `gz` ကို print သင့်သော်လည်း `tar.gz` ကို print သည်။ ပြင်ပါ -\n\n```\ngz\n```
+You want the last dot. ⇒ နောက်ဆုံးအစက်ကို လိုသည်။
+Fix: the crash ⇒ ပြင်ပါ - crash ဖြစ်ခြင်း
+This crashes with `ValueError` when the text has no colon. Make it print `-1` instead:\n\n```\n-1\n``` ⇒ စာသားတွင် colon မပါလျှင် ဤ program သည် `ValueError` ဖြင့် ရပ်သွားသည်။ ၎င်းအစား `-1` ကို print စေပါ -\n\n```\n-1\n```
+Keep the search. ⇒ ရှာဖွေမှုကို ထားပါ။
+.index() raises an error. ⇒ .index() က error ဖြစ်စေသည်။
+.find() returns -1. ⇒ .find() က -1 ပြန်ပေးသည်။
+Log line reader ⇒ Log စာကြောင်း ဖတ်သူ
+A log line looks like `2026-12-17 09:45 ERROR Disk full`. Ask for one and print the time, the level (the word after the time), the message, and whether it's an error:\n\n```\nLog: 2026-12-17 09:45 ERROR Disk full\nTime: 09:45\nLevel: ERROR\nMessage: Disk full\nError: True\n``` ⇒ Log စာကြောင်းသည် `2026-12-17 09:45 ERROR Disk full` ကဲ့သို့ ဖြစ်သည်။ တစ်ကြောင်း မေးပြီး အချိန်၊ အဆင့် (အချိန်၏ နောက်က စကားလုံး)၊ စာနှင့် error ဟုတ်မဟုတ် print လုပ်ပါ -\n\n```\nLog: 2026-12-17 09:45 ERROR Disk full\nTime: 09:45\nLevel: ERROR\nMessage: Disk full\nError: True\n```
+Date and time have fixed widths; find the space after the level. ⇒ ရက်စွဲနှင့် အချိန်၏ အကျယ်သည် ပုံသေ ဖြစ်သည်။ အဆင့်၏ နောက်က space ကို ရှာပါ။
+The level starts at index 17. ⇒ အဆင့်သည် index 17 တွင် စသည်။
+log.find(" ", 17) ends it. ⇒ log.find(" ", 17) တွင် အဆင့် ဆုံးသည်။
+Hashtag finder ⇒ Hashtag ရှာသူ
+Ask for a post containing one hashtag. Print the hashtag (from `#` up to the next space, or the end), and whether the post starts with it. Hint: add a space to the end of the post before searching, so there's always a space to find:\n\n```\nPost: Loving the sun #summer today\nHashtag: #summer\nStarts with it: False\n``` ⇒ Hashtag တစ်ခုပါသော ပို့စ်ကို မေးပါ။ Hashtag ကို (`#` မှ နောက် space အထိ သို့မဟုတ် အဆုံးအထိ) print လုပ်ပြီး ပို့စ်သည် ၎င်းဖြင့် စမစ print လုပ်ပါ။ အရိပ်အမြွက် - ရှာစရာ space အမြဲ ရှိစေရန် မရှာမီ ပို့စ်၏ အဆုံးတွင် space တစ်ခု ထည့်ပါ -\n\n```\nPost: Loving the sun #summer today\nHashtag: #summer\nStarts with it: False\n```
+
+// ==== Coding tasks: Lesson 5.8 ====
+CSV fields ⇒ CSV field များ
+With `row = "Ana,12,London"`, split it and print each field on its own line with a label:\n\n```\nName: Ana\nAge: 12\nCity: London\n``` ⇒ `row = "Ana,12,London"` ဖြင့် ခွဲပြီး field တစ်ခုစီကို အညွှန်းနှင့်အတူ စာကြောင်းတစ်ကြောင်းစီတွင် print လုပ်ပါ -\n\n```\nName: Ana\nAge: 12\nCity: London\n```
+Use `.split(",")`. ⇒ `.split(",")` ကို သုံးပါ။
+Use what you know so far plus `.split()`, `.join()`, `.partition()` and the other tools in this lesson. No loops or `if` yet. ⇒ သိပြီးသမျှနှင့် `.split()`, `.join()`, `.partition()` နှင့် ဤသင်ခန်းစာမှ အခြားကိရိယာများကို သုံးပါ။ Loop သို့မဟုတ် `if` မသုံးရသေးပါ။
+With `items = ["eggs", "milk", "bread"]`, print them joined with commas, then one per line:\n\n```\neggs, milk, bread\neggs\nmilk\nbread\n``` ⇒ `items = ["eggs", "milk", "bread"]` ဖြင့် comma များဖြင့် ဆက်၍၊ ထို့နောက် တစ်ကြောင်းလျှင် တစ်ခုစီ print လုပ်ပါ -\n\n```\neggs, milk, bread\neggs\nmilk\nbread\n```
+Two `.join()` calls. ⇒ `.join()` နှစ်ကြိမ် ခေါ်ပါ။
+Word count ⇒ စကားလုံးအရေအတွက်
+With `text = "  The quick  brown fox  "`, print how many words it has and the tidied text:\n\n```\nWords: 4\nThe quick brown fox\n``` ⇒ `text = "  The quick  brown fox  "` ဖြင့် စကားလုံး ဘယ်နှလုံး ပါသည်နှင့် သပ်ရပ်ပြီးသော စာသားကို print လုပ်ပါ -\n\n```\nWords: 4\nThe quick brown fox\n```
+Use `.split()` with no argument. ⇒ `.split()` ကို argument မပါဘဲ သုံးပါ။
+With `setting = "colour=blue"`, use `.partition()` to print the key and value:\n\n```\ncolour -> blue\n``` ⇒ `setting = "colour=blue"` ဖြင့် `.partition()` ကို သုံး၍ key နှင့် value ကို print လုပ်ပါ -\n\n```\ncolour -> blue\n```
+Use `.partition()`. ⇒ `.partition()` ကို သုံးပါ။
+Three names on the left. ⇒ ဘယ်ဘက်တွင် အမည်သုံးခု။
+New separator ⇒ ခွဲသင်္ကေတအသစ်
+With `date = "17/12/2026"`, print it with dashes and with the parts reversed (`2026-12-17`):\n\n```\n17-12-2026\n2026-12-17\n``` ⇒ `date = "17/12/2026"` ဖြင့် dash များဖြင့်၊ ထို့နောက် အပိုင်းများကို ပြောင်းပြန်စီ၍ (`2026-12-17`) print လုပ်ပါ -\n\n```\n17-12-2026\n2026-12-17\n```
+Use split and join. ⇒ split နှင့် join ကို သုံးပါ။
+Ask for a sentence and print its words in reverse order:\n\n```\nSentence: I love coding in Python\nReversed: Python in coding love I\n``` ⇒ ဝါကျတစ်ကြောင်း မေးပြီး စကားလုံးများကို ပြောင်းပြန်အစဉ်ဖြင့် print လုပ်ပါ -\n\n```\nSentence: I love coding in Python\nReversed: Python in coding love I\n```
+Split, slice, join. ⇒ ခွဲ၊ slice လုပ်၊ ဆက်ပါ။
+Name flip ⇒ အမည် ပြောင်းစီခြင်း
+Ask for a full name as `First Last` and print it as `LAST, First`:\n\n```\nName: ada lovelace\nLOVELACE, Ada\n``` ⇒ အမည်အပြည့်အစုံကို `First Last` ပုံစံဖြင့် မေးပြီး `LAST, First` ပုံစံဖြင့် print လုပ်ပါ -\n\n```\nName: ada lovelace\nLOVELACE, Ada\n```
+Use `.split()`. ⇒ `.split()` ကို သုံးပါ။
+Acronym ⇒ အတိုကောက်
+Ask for three words and make an acronym from their first letters in capitals (split, then take `[0]` of each):\n\n```\nWords: portable network graphics\nAcronym: PNG\n``` ⇒ စကားလုံးသုံးလုံး မေးပြီး ပထမစာလုံးများမှ စာလုံးကြီးဖြင့် အတိုကောက် ဖန်တီးပါ (ခွဲပြီး တစ်ခုစီ၏ `[0]` ကို ယူပါ) -\n\n```\nWords: portable network graphics\nAcronym: PNG\n```
+Use `.split()` and indexing. ⇒ `.split()` နှင့် indexing ကို သုံးပါ။
+w[0][0] is the first letter of the first word. ⇒ w[0][0] သည် ပထမစကားလုံး၏ ပထမစာလုံး ဖြစ်သည်။
+.upper() at the end. ⇒ အဆုံးတွင် .upper()။
+Slug maker ⇒ Slug ဖန်တီးသူ
+Turn a title into a web address slug: strip, lower case, words joined with `-`:\n\n```\nTitle:   My First  Blog Post \nSlug: my-first-blog-post\n``` ⇒ ခေါင်းစဉ်ကို web လိပ်စာ slug အဖြစ် ပြောင်းပါ - strip လုပ်၊ စာလုံးသေး ပြောင်း၊ စကားလုံးများကို `-` ဖြင့် ဆက် -\n\n```\nTitle:   My First  Blog Post \nSlug: my-first-blog-post\n```
+Header parts ⇒ Header ၏ အပိုင်းများ
+Ask for an HTTP-style header like `Host: example.com` and print the name and value, using `.partition(":")` and stripping the value:\n\n```\nHeader: Host: example.com\nName: Host\nValue: example.com\n``` ⇒ `Host: example.com` ကဲ့သို့ HTTP ပုံစံ header တစ်ခု မေးပြီး `.partition(":")` ကို သုံးကာ value ကို strip လုပ်၍ အမည်နှင့် value ကို print လုပ်ပါ -\n\n```\nHeader: Host: example.com\nName: Host\nValue: example.com\n```
+partition cuts at the first colon. ⇒ partition က ပထမဆုံး colon တွင် ဖြတ်သည်။
+Title case, my way ⇒ ကိုယ်ပိုင်နည်းဖြင့် title case
+`.title()` capitalises after apostrophes (`It'S`). Instead, capitalise each word with `.capitalize()`. For a sentence of exactly four words:\n\n```\nSentence: it's a SUNNY day\nResult: It's A Sunny Day\n``` ⇒ `.title()` က apostrophe များ၏ နောက်တွင်လည်း စာလုံးကြီး ပြောင်းသည် (`It'S`)။ ၎င်းအစား စကားလုံးတစ်လုံးစီကို `.capitalize()` ဖြင့် ပြောင်းပါ။ စကားလုံးလေးလုံး အတိအကျပါသော ဝါကျအတွက် -\n\n```\nSentence: it's a SUNNY day\nResult: It's A Sunny Day\n```
+Split into four names, then join. ⇒ အမည်လေးခုထဲ ခွဲထည့်ပြီးမှ ဆက်ပါ။
+Middle words ⇒ အလယ်စကားလုံးများ
+Ask for a sentence and print it without its first and last words, and how many words are left:\n\n```\nSentence: please keep these words thanks\nMiddle: keep these words\nWords kept: 3\n``` ⇒ ဝါကျတစ်ကြောင်း မေးပြီး ပထမနှင့် နောက်ဆုံးစကားလုံး မပါဘဲ print လုပ်ပါ။ စကားလုံး ဘယ်နှလုံး ကျန်သည်ကိုပါ print လုပ်ပါ -\n\n```\nSentence: please keep these words thanks\nMiddle: keep these words\nWords kept: 3\n```
+Slice the list. ⇒ List ကို slice လုပ်ပါ။
+Path tools ⇒ Path ကိရိယာများ
+Ask for a file path with `/` separators. Print the folder (everything before the last `/`), the file name, and the folder names joined with ` > `:\n\n```\nPath: home/ana/docs/cv.pdf\nFolder: home/ana/docs\nFile: cv.pdf\nBreadcrumb: home > ana > docs\n``` ⇒ `/` ဖြင့် ခွဲထားသော file path တစ်ခု မေးပါ။ Folder (နောက်ဆုံး `/` ၏ ရှေ့က အရာအားလုံး)၊ file အမည်နှင့် ` > ` ဖြင့် ဆက်ထားသော folder အမည်များကို print လုပ်ပါ -\n\n```\nPath: home/ana/docs/cv.pdf\nFolder: home/ana/docs\nFile: cv.pdf\nBreadcrumb: home > ana > docs\n```
+Use `.rpartition()`, split and join. ⇒ `.rpartition()`, split နှင့် join ကို သုံးပါ။
+rpartition cuts at the last /. ⇒ rpartition က နောက်ဆုံး / တွင် ဖြတ်သည်။
+Fix: join on the list ⇒ ပြင်ပါ - list ပေါ်တွင် join ခေါ်ခြင်း
+This crashes with `AttributeError`. Fix it:\n\n```\na-b-c\n``` ⇒ ဤ program သည် `AttributeError` ဖြင့် ရပ်သွားသည်။ ပြင်ပါ -\n\n```\na-b-c\n```
+Keep the separator. ⇒ ခွဲသင်္ကေတကို ထားပါ။
+join belongs to the separator. ⇒ join သည် ခွဲသင်္ကေတနှင့် သက်ဆိုင်သည်။
+Fix: empty words ⇒ ပြင်ပါ - အလွတ်စကားလုံးများ
+This counts 6 words because of double spaces. Fix it so it counts 3:\n\n```\n3\n``` ⇒ Space နှစ်ခုဆက်များကြောင့် ဤ program က စကားလုံး 6 လုံး ရေသည်။ 3 လုံး ရေစေရန် ပြင်ပါ -\n\n```\n3\n```
+Keep `.split`. ⇒ `.split` ကို ထားပါ။
+split(" ") keeps empty pieces. ⇒ split(" ") က အလွတ်အပိုင်းများကို ထားသည်။
+Use split() with no argument. ⇒ split() ကို argument မပါဘဲ သုံးပါ။
+Contact card ⇒ ဆက်သွယ်ရန် ကတ်
+Ask for a CSV line `name,email,phone` and print a contact card. The name in title case, the email in lower case, and the phone digits with spaces removed:\n\n```\nCSV: ada LOVELACE,Ada@Example.com,07700 900 123\nName: Ada Lovelace\nEmail: ada@example.com\nPhone: 07700900123\n``` ⇒ CSV စာကြောင်း `name,email,phone` ကို မေးပြီး ဆက်သွယ်ရန်ကတ်ကို print လုပ်ပါ။ အမည်ကို title case ဖြင့်၊ email ကို စာလုံးသေးဖြင့်၊ ဖုန်းဂဏန်းများကို space များ ဖယ်၍ -\n\n```\nCSV: ada LOVELACE,Ada@Example.com,07700 900 123\nName: Ada Lovelace\nEmail: ada@example.com\nPhone: 07700900123\n```
+Split into three names, then clean each. ⇒ အမည်သုံးခုထဲ ခွဲထည့်ပြီးမှ တစ်ခုစီကို သန့်စင်ပါ။
+Sentence stats ⇒ ဝါကျ စာရင်းအင်း
+Ask for a sentence. Print the number of words, the first and last words, the longest of the first and last words (use `max(..., key=len)`), and the sentence with `_` instead of spaces:\n\n```\nSentence: Strings are surprisingly powerful\nWords: 4\nFirst: Strings\nLast: powerful\nLonger end: powerful\nSnake: Strings_are_surprisingly_powerful\n``` ⇒ ဝါကျတစ်ကြောင်း မေးပါ။ စကားလုံးအရေအတွက်၊ ပထမနှင့် နောက်ဆုံးစကားလုံး၊ ထိုနှစ်လုံးထဲက ပိုရှည်သောစကားလုံး (`max(..., key=len)` ကို သုံးပါ) နှင့် space များအစား `_` သုံးထားသော ဝါကျကို print လုပ်ပါ -\n\n```\nSentence: Strings are surprisingly powerful\nWords: 4\nFirst: Strings\nLast: powerful\nLonger end: powerful\nSnake: Strings_are_surprisingly_powerful\n```
+
+// ==== Practical tests and project ====
+Ask for a first name, a last name and the year joined. Print a badge with an inner width of 22: the name in title case and an ID, each centred. The ID is the initials in capitals, the last two digits of the year, and the first three letters of each name in capitals, joined by `-`:\n\n```\nFirst name: ada\nLast name: lovelace\nYear joined: 2026\n+----------------------+\n|     Ada Lovelace     |\n|   ID: AL-26-ADALOV   |\n+----------------------+\n``` ⇒ ပထမအမည်၊ နောက်ဆုံးအမည်နှင့် ဝင်ရောက်သည့်နှစ်ကို မေးပါ။ အတွင်းအကျယ် 22 ရှိသော ကတ်ကို print လုပ်ပါ - title case ဖြင့် အမည်နှင့် ID ကို အလယ်တွင် ထားပါ။ ID သည် စာလုံးကြီး အတိုကောက်များ၊ နှစ်၏ နောက်ဆုံးဂဏန်းနှစ်လုံးနှင့် အမည်တစ်ခုစီ၏ ပထမစာလုံးသုံးလုံး (စာလုံးကြီး) ကို `-` ဖြင့် ဆက်ထားခြင်း ဖြစ်သည် -\n\n```\nFirst name: ada\nLast name: lovelace\nYear joined: 2026\n+----------------------+\n|     Ada Lovelace     |\n|   ID: AL-26-ADALOV   |\n+----------------------+\n```
+Use slicing, methods and a centring spec. ⇒ Slicing၊ method များနှင့် အလယ်ထားသော spec ကို သုံးပါ။
+Use only what Modules 1 to 5 taught: variables, input and casting, data types, operators, and every string tool from this module. No `if` or loops. ⇒ Module 1 မှ 5 အထိ သင်ခဲ့သည်များကိုသာ သုံးပါ - variable၊ input နှင့် casting၊ data type၊ operator များနှင့် ဤ module မှ string ကိရိယာအားလုံး။ `if` သို့မဟုတ် loop မသုံးရ။
+year[-2:] and first[:3] ⇒ year[-2:] နှင့် first[:3]
+An order is typed as `quantity x item @ price`, like `3 x blue mug @ 4.5`. Split it with `.partition()` and print the item in title case, the quantity, the unit price and the line total with 2 decimals:\n\n```\nOrder: 3 x blue mug @ 4.5\nItem: Blue Mug\nQuantity: 3\nUnit price: £4.50\nLine total: £13.50\n``` ⇒ အော်ဒါကို `3 x blue mug @ 4.5` ကဲ့သို့ `quantity x item @ price` ပုံစံဖြင့် ရိုက်သည်။ `.partition()` ဖြင့် ခွဲပြီး ပစ္စည်းကို title case ဖြင့်၊ အရေအတွက်၊ တစ်ခုစျေးနှင့် စုစုပေါင်းကို ဒသမ 2 နေရာဖြင့် print လုပ်ပါ -\n\n```\nOrder: 3 x blue mug @ 4.5\nItem: Blue Mug\nQuantity: 3\nUnit price: £4.50\nLine total: £13.50\n```
+Use `.partition()` twice. ⇒ `.partition()` ကို နှစ်ကြိမ် သုံးပါ။
+This program should make a username from a full name: the first name in lower case plus the first three letters of the last name in lower case. It has three bugs: the stripped name isn't stored, the last name includes the space, and a method is missing its brackets. Fix it so it prints:\n\n```\nFull name:  Ada Lovelace \nUsername: adalov\nLength: 6\n``` ⇒ ဤ program က အမည်အပြည့်အစုံမှ username ဖန်တီးသင့်သည် - စာလုံးသေး ပထမအမည်နှင့် စာလုံးသေး နောက်ဆုံးအမည်၏ ပထမစာလုံးသုံးလုံး။ ၎င်းတွင် bug သုံးခု ရှိသည် - strip လုပ်ထားသော အမည်ကို မသိမ်းထား၊ နောက်ဆုံးအမည်တွင် space ပါနေ၊ method တစ်ခုတွင် ကွင်းများ မပါ။ ဤသို့ print စေရန် ပြင်ပါ -\n\n```\nFull name:  Ada Lovelace \nUsername: adalov\nLength: 6\n```
+Keep the `.find()` approach. ⇒ `.find()` နည်းလမ်းကို ထားပါ။
+Start the last name one after the space. ⇒ နောက်ဆုံးအမည်ကို space ၏ နောက်တစ်နေရာမှ စပါ။
+Build a tool that reads a piece of text and a word to search for, then reports statistics, search results and several transformed versions of the text. It brings together everything from Module 5: creating, indexing, slicing, methods, formatting, f-strings, searching and splitting/joining. ⇒ စာသားတစ်ခုနှင့် ရှာမည့်စကားလုံးကို ဖတ်ပြီး စာရင်းအင်း၊ ရှာဖွေမှုရလဒ်များနှင့် ပုံစံပြောင်းထားသော စာသားအမျိုးမျိုးကို ပြသော ကိရိယာကို တည်ဆောက်ပါ။ Module 5 မှ အရာအားလုံးကို ပေါင်းစည်းသည် - ဖန်တီးခြင်း၊ indexing၊ slicing၊ method များ၊ format လုပ်ခြင်း၊ f-string များ၊ ရှာဖွေခြင်းနှင့် ခွဲခြင်း/ဆက်ခြင်း။
+A constant `WIDTH = 32` used for every border and for the stat columns. ⇒ ဘောင်တိုင်းနှင့် စာရင်းအင်းကော်လံများအတွက် သုံးသော constant `WIDTH = 32`။
+Asks for the text and the search word with the prompts shown below, stripping both. ⇒ အောက်တွင် ပြထားသော prompt များဖြင့် စာသားနှင့် ရှာမည့်စကားလုံးကို မေးပြီး နှစ်ခုလုံးကို strip လုပ်သည်။
+The title line is ` TEXT ANALYSER ` centred in `WIDTH` with `=` as the fill. ⇒ ခေါင်းစဉ်စာကြောင်းသည် ` TEXT ANALYSER ` ကို `WIDTH` အတွင်း အလယ်ထားပြီး `=` ဖြင့် ဖြည့်ထားသည်။
+Stat lines put the label left-aligned and the value right-aligned so each line is exactly `WIDTH` characters (`f"{label:<20}{value:>12}"`). ⇒ စာရင်းအင်းစာကြောင်းများတွင် အညွှန်းကို ဘယ်ကပ်၊ တန်ဖိုးကို ညာကပ်ထားသဖြင့် စာကြောင်းတိုင်း `WIDTH` အက္ခရာ အတိအကျ ရှိသည် (`f"{label:<20}{value:>12}"`)။
+Vowels are counted case-insensitively. Longest and shortest words use `max()` and `min()` with `key=len` (the first one wins a tie). ⇒ သရများကို အကြီးအသေး မခွဲဘဲ ရေသည်။ အရှည်ဆုံးနှင့် အတိုဆုံးစကားလုံးအတွက် `max()` နှင့် `min()` ကို `key=len` ဖြင့် သုံးသည် (တူလျှင် ပထမတစ်ခုကို ယူသည်)။
+Search results ignore case: the position (`-1` when missing), whether it was found and how many times. ⇒ ရှာဖွေမှုရလဒ်များက အကြီးအသေး မခွဲပါ - နေရာ (မရှိလျှင် `-1`)၊ တွေ့မတွေ့နှင့် ဘယ်နှကြိမ်။
+Palindrome means the text reads the same backwards once spaces are removed and it is lower-cased. ⇒ Palindrome ဆိုသည်မှာ space များ ဖယ်ပြီး စာလုံးသေး ပြောင်းထားလျှင် နောက်ပြန်ဖတ်လည်း တူခြင်း ဖြစ်သည်။
+No `if` or loops. The output matches the expected output exactly, for any input. ⇒ `if` သို့မဟုတ် loop မသုံးရ။ မည်သည့် input အတွက်မဆို output သည် မျှော်လင့်ထားသော output နှင့် အတိအကျ ကိုက်ရမည်။
+Use only what Modules 1 to 5 taught (no `if` or loops). ⇒ Module 1 မှ 5 အထိ သင်ခဲ့သည်များကိုသာ သုံးပါ (`if` သို့မဟုတ် loop မသုံးရ)။
+Measure text with `len()`, `.split()` and `.count()`. ⇒ `len()`, `.split()` နှင့် `.count()` ဖြင့် စာသားကို တိုင်းပါ။
+Search text case-insensitively with `.find()`, `in` and `.count()`. ⇒ `.find()`, `in` နှင့် `.count()` ဖြင့် အကြီးအသေး မခွဲဘဲ စာသားကို ရှာပါ။
+Transform text with slicing, methods, split and join. ⇒ Slicing၊ method များ၊ split နှင့် join ဖြင့် စာသားကို ပုံစံပြောင်းပါ။
+Lay out a report with format specs and a constant width. ⇒ Format spec များနှင့် အကျယ် constant ဖြင့် အစီရင်ခံစာ စီစဉ်ပါ။
+Two questions. ⇒ မေးခွန်းနှစ်ခု။
+A centred title between borders. ⇒ ဘောင်များကြားတွင် အလယ်ထားသော ခေါင်းစဉ်။
+Five statistics in neat columns. ⇒ သပ်ရပ်သော ကော်လံများဖြင့် စာရင်းအင်းငါးခု။
+Three search results. ⇒ ရှာဖွေမှုရလဒ် သုံးခု။
+Five transformations. ⇒ ပုံစံပြောင်းခြင်း ငါးမျိုး။
+Create `text_analyser.py`: a docstring, then `WIDTH = 32`. ⇒ `text_analyser.py` ကို ဖန်တီးပါ - docstring၊ ထို့နောက် `WIDTH = 32`။
+Read the text and the word with `input(...).strip()`; make lower-case copies for searching. ⇒ စာသားနှင့် စကားလုံးကို `input(...).strip()` ဖြင့် ဖတ်ပါ။ ရှာဖွေရန် စာလုံးသေးမိတ္တူများ ဖန်တီးပါ။
+Split the text into words once and reuse the list. ⇒ စာသားကို စကားလုံးများအဖြစ် တစ်ကြိမ်တည်း ခွဲပြီး list ကို ပြန်သုံးပါ။
+Print the title with `f"{' TEXT ANALYSER ':=^{WIDTH}}"` between `=` borders. ⇒ `=` ဘောင်များကြားတွင် `f"{' TEXT ANALYSER ':=^{WIDTH}}"` ဖြင့် ခေါင်းစဉ်ကို print လုပ်ပါ။
+Print the statistics with one column spec. ⇒ ကော်လံ spec တစ်ခုတည်းဖြင့် စာရင်းအင်းများကို print လုပ်ပါ။
+Print the search results using the lower-case copies. ⇒ စာလုံးသေးမိတ္တူများကို သုံးပြီး ရှာဖွေမှုရလဒ်များကို print လုပ်ပါ။
+Print the transformations: upper, title, words reversed, snake case and the palindrome check. ⇒ ပုံစံပြောင်းထားသည်များကို print လုပ်ပါ - စာလုံးကြီး၊ title၊ စကားလုံးများ ပြောင်းပြန်၊ snake case နှင့် palindrome စစ်ဆေးမှု။
+Test with the sample, a word that isn't there, and a one-word text. ⇒ နမူနာ၊ မပါသော စကားလုံးနှင့် စကားလုံးတစ်လုံးတည်းပါ စာသားဖြင့် စမ်းပါ။
+Run with `Never odd or even` and `EVEN` and compare every line with the expected output. ⇒ `Never odd or even` နှင့် `EVEN` ဖြင့် run ပြီး စာကြောင်းတိုင်းကို မျှော်လင့်ထားသော output နှင့် နှိုင်းယှဉ်ပါ။
+Search for a word that isn't there: Position must be -1, Found False and Times 0. ⇒ မပါသော စကားလုံးကို ရှာပါ - Position သည် -1၊ Found သည် False၊ Times သည် 0 ဖြစ်ရမည်။
+Try a one-word text such as `Racecar`: the longest and shortest word are the same word. ⇒ `Racecar` ကဲ့သို့ စကားလုံးတစ်လုံးတည်းပါ စာသားကို စမ်းပါ - အရှည်ဆုံးနှင့် အတိုဆုံးစကားလုံးသည် တစ်လုံးတည်း ဖြစ်သည်။
+Correct output for other inputs (25%). ⇒ အခြား input များအတွက် မှန်ကန်သော output (25%)။
+String tools and format specs used as required (20%). ⇒ String ကိရိယာများနှင့် format spec များကို လိုအပ်သည့်အတိုင်း သုံးထားခြင်း (20%)။
+Docstring, comments, the constant and clean layout (15%). ⇒ Docstring၊ comment၊ constant နှင့် သပ်ရပ်သော layout (15%)။
+
+// ==== Module exam ====
+\t is one tab character, not four spaces. ⇒ \t သည် space လေးခု မဟုတ်ဘဲ tab အက္ခရာတစ်လုံး ဖြစ်သည်။
+A tab looks like spaces but is a different character. ⇒ Tab သည် space များနှင့် ဆင်သော်လည်း မတူသော အက္ခရာ ဖြစ်သည်။
+Comparing strings is allowed. ⇒ String များ နှိုင်းယှဉ်ခြင်းကို ခွင့်ပြုသည်။
+In a raw string, the backslash and n are two characters. ⇒ Raw string ထဲတွင် backslash နှင့် n သည် အက္ခရာနှစ်လုံး ဖြစ်သည်။
+Without r it would be one new-line character. ⇒ r မပါလျှင် စာကြောင်းအသစ် အက္ခရာတစ်လုံး ဖြစ်မည်။
+The string isn't empty. ⇒ String သည် အလွတ် မဟုတ်ပါ။
+Which line is a valid string? ⇒ ဘယ်စာကြောင်းက မှန်ကန်သော string လဲ။
+Different quotes inside and outside. ⇒ အတွင်းနှင့် အပြင် quote မတူပါ။
+The inner double quote ends the string. ⇒ အတွင်းက double quote က string ကို ပိတ်လိုက်သည်။
+It opens with ' and closes with ". ⇒ ' ဖြင့် ဖွင့်ပြီး " ဖြင့် ပိတ်ထားသည်။
+* repeats, then + joins the text "3". ⇒ * က ထပ်ပြီး + က စာသား "3" ကို ဆက်သည်။
+* repeats the string; it doesn't join the number. ⇒ * က string ကို ထပ်သည်။ ဂဏန်းကို မဆက်ပါ။
+str() makes the number text, so + works. ⇒ str() က ဂဏန်းကို စာသား ဖြစ်စေသဖြင့် + အလုပ်လုပ်သည်။
++ can't join a string and an int. ⇒ + က string နှင့် int ကို မဆက်နိုင်ပါ။
+Index 2 is y, -1 is d. ⇒ Index 2 သည် y၊ -1 သည် d ဖြစ်သည်။
+e is at index 1. ⇒ e သည် index 1 တွင် ရှိသည်။
+k is at index 0. ⇒ k သည် index 0 တွင် ရှိသည်။
+5 // 2 is 2: the middle. ⇒ 5 // 2 သည် 2 ဖြစ်သည် - အလယ်။
+b is at index 1. ⇒ b သည် index 1 တွင် ရှိသည်။
+d is at index 3. ⇒ d သည် index 3 တွင် ရှိသည်။
+For `s = "Python"`, which index does NOT give `n`? ⇒ `s = "Python"` အတွက် ဘယ် index က `n` ကို မပေးသလဲ။
+Index 6 is past the end: IndexError. ⇒ Index 6 သည် အဆုံးကို ကျော်နေသည် - IndexError။
+5 is the last index. ⇒ 5 သည် နောက်ဆုံး index ဖြစ်သည်။
+That's 5. ⇒ ၎င်းသည် 5 ဖြစ်သည်။
+Strings can't be changed in place. ⇒ String များကို မူရင်းနေရာတွင် မပြောင်းနိုင်ပါ။
+Complete the code so it prints `P`. ⇒ `P` ကို print စေရန် code ကို ဖြည့်ပါ။
+-6 counts back to the first character. ⇒ -6 က ပထမအက္ခရာအထိ ပြန်ရေတွက်သည်။
+Indexes 3, 4 and 5. ⇒ Index 3, 4 နှင့် 5။
+Index 6 isn't included. ⇒ Index 6 မပါပါ။
+Index 3 is p. ⇒ Index 3 သည် p ဖြစ်သည်။
+Start at 1, every second character. ⇒ 1 မှ စပြီး တစ်လုံးကျော်စီ။
+That starts at 0. ⇒ ၎င်းက 0 မှ စသည်။
+The step skips characters. ⇒ Step က အက္ခရာများကို ကျော်သည်။
+Everything except the last two. ⇒ နောက်ဆုံးနှစ်လုံးမှလွဲ၍ အရာအားလုံး။
+That's [-2:]. ⇒ ၎င်းသည် [-2:] ဖြစ်သည်။
+Only the last two are dropped. ⇒ နောက်ဆုံးနှစ်လုံးကိုသာ ဖြုတ်သည်။
+What does `"abc"[1:50]` give? ⇒ `"abc"[1:50]` က ဘာ ပေးသလဲ။
+Slices cut positions back to the end. ⇒ Slice များက နေရာများကို အဆုံးသို့ ပြန်ဖြတ်သည်။
+It starts at index 1. ⇒ Index 1 မှ စသည်။
+There are characters from 1 onwards. ⇒ 1 မှ စ၍ အက္ခရာများ ရှိသည်။
+Arrange the lines so the program prints `Mello`. ⇒ Program က `Mello` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Build a new string from a new letter and a slice. ⇒ စာလုံးအသစ်တစ်လုံးနှင့် slice မှ string အသစ် တည်ဆောက်ပါ။
+Each letter's case flips. ⇒ စာလုံးတိုင်း၏ အကြီးအသေး ပြောင်းပြန်ဖြစ်သည်။
+That's .lower(). ⇒ ၎င်းသည် .lower() ဖြစ်သည်။
+The argument says which characters to remove from both ends. ⇒ Argument က အစွန်းနှစ်ဖက်မှ ဘယ်အက္ခရာများ ဖယ်မည်ကို ပြောသည်။
+strip("-") removes the dashes. ⇒ strip("-") က dash များကို ဖယ်သည်။
+That's lstrip("-"). ⇒ ၎င်းသည် lstrip("-") ဖြစ်သည်။
+Only the first two dashes are removed. ⇒ ပထမ dash နှစ်ခုကိုသာ ဖယ်သည်။
+The 2 limits the replacements. ⇒ 2 က အစားထိုးမှုများကို ကန့်သတ်သည်။
+Replacements start from the left. ⇒ အစားထိုးခြင်းသည် ဘယ်ဘက်မှ စသည်။
+Which is `False`? ⇒ ဘယ်ဟာက `False` လဲ။
+The space isn't a letter. ⇒ Space သည် စာလုံး မဟုတ်ပါ။
+All letters are capitals. ⇒ စာလုံးအားလုံး စာလုံးကြီး ဖြစ်သည်။
+All digits. ⇒ ဂဏန်းလုံးချည်း ဖြစ်သည်။
+Letters and digits only. ⇒ စာလုံးနှင့် ဂဏန်းလုံးများသာ ဖြစ်သည်။
+.1f shows one decimal. ⇒ .1f က ဒသမတစ်နေရာ ပြသည်။
+Field 0 is used twice. ⇒ Field 0 ကို နှစ်ကြိမ် သုံးထားသည်။
+Numbers pick arguments, not order. ⇒ နံပါတ်များက အစဉ်ကို မဟုတ်ဘဲ argument များကို ရွေးသည်။
+Fields can repeat. ⇒ Field များကို ထပ်သုံးနိုင်သည်။
+> pads on the left, < on the right. ⇒ > က ဘယ်ဘက်တွင်၊ < က ညာဘက်တွင် ဖြည့်သည်။
+The arrows are the other way round. ⇒ မြှားများသည် ပြောင်းပြန် ဖြစ်သည်။
+The width adds padding. ⇒ Width က ဖြည့်အက္ခရာများ ထည့်သည်။
+What does `"%d items" % 3` give? ⇒ `"%d items" % 3` က ဘာ ပေးသလဲ။
+%d puts in an integer. ⇒ %d က ကိန်းပြည့်တစ်ခု ထည့်သည်။
+The % operator fills the placeholder. ⇒ % operator က placeholder ကို ဖြည့်သည်။
+%d shows a whole number. ⇒ %d က ကိန်းပြည့် ပြသည်။
+This is valid old-style formatting. ⇒ ဤသည်မှာ မှန်ကန်သော ပုံစံဟောင်း formatting ဖြစ်သည်။
+Complete the code so it prints `12,345.68`. ⇒ `12,345.68` ကို print စေရန် code ကို ဖြည့်ပါ။
+Commas, then two decimals, after a colon. ⇒ Colon ၏ နောက်တွင် comma၊ ထို့နောက် ဒသမနှစ်နေရာ။
+Each brace is evaluated. ⇒ တွန့်ကွင်းတစ်ခုစီကို တွက်သည်။
+Variables are replaced by their values. ⇒ Variable များကို ၎င်းတို့၏ တန်ဖိုးများဖြင့် အစားထိုးသည်။
+The expression is calculated. ⇒ ဖော်ပြချက်ကို တွက်သည်။
+The width comes from w: 6, right-aligned. ⇒ Width သည် w မှ လာသည် - 6၊ ညာကပ်။
+> right-aligns. ⇒ > က ညာကပ်သည်။
+The width pads to 6. ⇒ Width က 6 လုံးအထိ ဖြည့်သည်။
+!r shows the repr, with quotes. ⇒ !r က quote များနှင့် repr ကို ပြသည်။
+!r adds the quotes. ⇒ !r က quote များကို ထည့်သည်။
+The value is shown, not the variable name. ⇒ Variable အမည်မဟုတ်ဘဲ တန်ဖိုးကို ပြသည်။
+= keeps the expression text exactly as written, spaces included. ⇒ = က space များအပါအဝင် ဖော်ပြချက်၏ စာသားကို ရေးထားသည့်အတိုင်း ထားသည်။
+= also shows the expression. ⇒ = က ဖော်ပြချက်ကိုလည်း ပြသည်။
+The spaces you typed are kept. ⇒ သင်ရိုက်ထားသော space များကို ထားသည်။
+avg was never created. ⇒ avg ကို ဘယ်တော့မှ မဖန်တီးခဲ့ပါ။
+The search starts at index 3, so the second c is found. ⇒ ရှာဖွေမှုသည် index 3 မှ စသဖြင့် ဒုတိယ c ကို တွေ့သည်။
+Index 2 is before the start position. ⇒ Index 2 သည် စသည့်နေရာ၏ ရှေ့တွင် ရှိသည်။
+There is a c after index 3. ⇒ Index 3 ၏ နောက်တွင် c ရှိသည်။
+"tea" is inside "steam"; capital T isn't. ⇒ "tea" သည် "steam" ထဲတွင် ပါသည်။ စာလုံးကြီး T မပါပါ။
+s-t-e-a-m contains t-e-a. ⇒ s-t-e-a-m တွင် t-e-a ပါသည်။
+A tuple accepts any of the options. ⇒ Tuple က ရွေးစရာများထဲက မည်သည့်တစ်ခုကိုမဆို လက်ခံသည်။
+It starts with http://. ⇒ http:// ဖြင့် စသည်။
+`s = "a=b"`. Which gives `"b"`? ⇒ `s = "a=b"`။ ဘယ်ဟာက `"b"` ပေးသလဲ။
+Slice from just after the =. ⇒ = ၏ နောက်ကပ်လျက်မှ slice လုပ်ပါ။
+That includes the = sign. ⇒ ၎င်းတွင် = သင်္ကေတ ပါသည်။
+That's the part before. ⇒ ၎င်းသည် ရှေ့ကအပိုင်း ဖြစ်သည်။
+That's the index 2, not the text. ⇒ ၎င်းသည် စာသားမဟုတ်ဘဲ index 2 ဖြစ်သည်။
+.index() raises an error when the text is missing. ⇒ စာသား မရှိလျှင် .index() က error ဖြစ်စေသည်။
+With a separator, empty pieces are kept. ⇒ ခွဲသင်္ကေတ ပေးလျှင် အလွတ်အပိုင်းများကို ထားသည်။
+That's split() with no argument. ⇒ ၎င်းသည် argument မပါသော split() ဖြစ်သည်။
+There are spaces to split at. ⇒ ခွဲရန် space များ ရှိသည်။
+An empty separator glues the pieces directly. ⇒ ခွဲသင်္ကေတ အလွတ်က အပိုင်းများကို တိုက်ရိုက် ဆက်သည်။
+The separator is empty, not a space. ⇒ ခွဲသင်္ကေတသည် space မဟုတ်ဘဲ အလွတ် ဖြစ်သည်။
+join returns a string. ⇒ join က string ပြန်ပေးသည်။
+rpartition cuts at the last colon. ⇒ rpartition က နောက်ဆုံး colon တွင် ဖြတ်သည်။
+That's partition. ⇒ ၎င်းသည် partition ဖြစ်သည်။
+The first part keeps its colon. ⇒ ပထမအပိုင်းတွင် ၎င်း၏ colon ကျန်သည်။
+Complete the code so it prints `c-b-a`. ⇒ `c-b-a` ကို print စေရန် code ကို ဖြည့်ပါ။
+Reverse the list before joining. ⇒ မဆက်မီ list ကို ပြောင်းပြန်လှန်ပါ။
+Why join a list once instead of using `+` many times? ⇒ `+` ကို အကြိမ်များစွာ သုံးမည့်အစား list ကို တစ်ကြိမ်တည်း ဘာကြောင့် join လုပ်သလဲ။
+It's faster and tidier for many pieces ⇒ အပိုင်းများစွာအတွက် ပိုမြန်ပြီး ပိုသပ်ရပ်သဖြင့်
++ can't join strings ⇒ + က string များကို မဆက်နိုင်သဖြင့်
+join adds spaces automatically ⇒ join က space များကို အလိုအလျောက် ထည့်သဖြင့်
+join changes the original strings ⇒ join က မူရင်း string များကို ပြောင်းသဖြင့်
+Each + makes a new string; join builds the result once. ⇒ + တစ်ခုစီက string အသစ် ဖန်တီးသည်။ join က ရလဒ်ကို တစ်ကြိမ်တည်း တည်ဆောက်သည်။
++ joins strings fine. ⇒ + က string များကို ကောင်းစွာ ဆက်သည်။
+join uses whatever separator you give. ⇒ join က သင်ပေးသော ခွဲသင်္ကေတကို သုံးသည်။
+Strings never change. ⇒ String များ ဘယ်တော့မှ မပြောင်းပါ။
+2.25 is exactly halfway, and Python rounds ties to the even digit: 2.2. ⇒ 2.25 သည် အလယ်တည့်တည့် ဖြစ်ပြီး ထိုအခါ Python က စုံဂဏန်းဘက်သို့ အနီးစပ်ယူသည် - 2.2။
+A tie goes to the even digit, 2.2, not always up. ⇒ အလယ်တည့်တည့်ဖြစ်လျှင် အမြဲ အပေါ်သို့ မဟုတ်ဘဲ စုံဂဏန်း 2.2 သို့ သွားသည်။
+
+// Code and terms: the same in both languages
+['k', 'v', 'w'] ⇒ ['k', 'v', 'w']
+word[mid:] + word[:mid] ⇒ word[mid:] + word[:mid]
+total = amount + interest ⇒ total = amount + interest
+litres = km * use / 100 ⇒ litres = km * use / 100
+key, sep, value = ... ⇒ key, sep, value = ...
+name, email, phone = ....split(",") ⇒ name, email, phone = ....split(",")
+qty, sep, rest = order.partition(" x ") ⇒ qty, sep, rest = order.partition(" x ")
+item, sep, price = rest.partition(" @ ") ⇒ item, sep, price = rest.partition(" @ ")

@@ -1,0 +1,467 @@
+{
+ "u4-l1": {
+  "objective": "Repeat code once for every item in a sequence with a for loop.",
+  "explain": [
+   "A `for` loop runs its indented block once for every item. In `for letter in \"abc\":` the variable `letter` is `\"a\"`, then `\"b\"`, then `\"c\"`.",
+   "The variable after `for` is an ordinary variable that holds the current item. Name it after what the items are: `for price in prices:`.",
+   "A common pattern is the running total: set `total = 0` before the loop, add to it inside the loop, and use it after the loop, on a line that isn't indented."
+  ],
+  "example": "for letter in \"hey\":\n    print(letter)\n\ntotal = 0\nfor n in [4, 5, 6]:\n    total = total + n\nprint(\"Total:\", total)",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "for c in \"abc\":\n    print(c)",
+    "options": [
+     "a\nb\nc",
+     "abc",
+     "c\nb\na"
+    ],
+    "answer": 0,
+    "explain": "The block runs once per character, in order, and each `print` starts a new line."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "total = 0\nfor n in [1, 2, 3]:\n    total = total + n\nprint(total)",
+    "options": [
+     "6",
+     "3",
+     "1\n3\n6"
+    ],
+    "answer": 0,
+    "explain": "The `print` isn't indented, so it runs once, after the loop has added 1, 2 and 3."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "for n in [1, 2, 3]:\n    print(n * 10)\nprint(\"done\")",
+    "options": [
+     "10\n20\n30\ndone",
+     "10\ndone\n20\ndone\n30\ndone",
+     "10\n20\n30"
+    ],
+    "answer": 0,
+    "explain": "Only the indented line repeats. `print(\"done\")` runs once at the end."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so the loop prints each fruit.",
+    "code": "for fruit ___ [\"apple\", \"kiwi\"]:\n    print(fruit)",
+    "bank": [
+     "in",
+     "of",
+     "from"
+    ],
+    "answers": [
+     "in"
+    ],
+    "explain": "A for loop is written `for item in items:`.",
+    "expect": "apple\nkiwi"
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "names = [\"Ana\", \"Bo\"]\nfor name in names\n    print(name)",
+    "answer": 1,
+    "explain": "The `for` line must end with a colon.",
+    "raises": "SyntaxError"
+   },
+   {
+    "type": "arrange",
+    "prompt": "Order the lines so the program counts the words and prints 3.",
+    "lines": [
+     "count = 0",
+     "for word in [\"hi\", \"yo\", \"hey\"]:",
+     "    count = count + 1",
+     "print(count)"
+    ],
+    "explain": "Start the count before the loop, add one inside it, print after it.",
+    "expect": "3"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "for x in items:",
+      "Repeats for each item"
+     ],
+     [
+      "x",
+      "Holds the current item"
+     ],
+     [
+      "Indented block",
+      "Runs once per item"
+     ],
+     [
+      "Line after the loop",
+      "Runs once, at the end"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "Use a `for` loop to set `total` to the sum of `prices`, then print it.",
+    "starter": "prices = [3, 8, 5]\n",
+    "tests": "check(\"total\", lambda: total, 16)\ncheck(\"prints 16\", lambda: _OUTPUT.strip(), \"16\")\ncheck(\"uses a for loop\", lambda: \"for \" in _CODE, True)\ncheck(\"works for other prices\", lambda: rerun(prices=[1, 1, 1, 1])[\"total\"], 4, hidden=True)\ncheck(\"works for an empty list\", lambda: rerun(prices=[])[\"total\"], 0, hidden=True)\n",
+    "solution": "prices = [3, 8, 5]\ntotal = 0\nfor p in prices:\n    total = total + p\nprint(total)\n",
+    "hint": "Start with `total = 0`, then `for p in prices:` and add `p` to `total` inside the loop.",
+    "explain": ""
+   }
+  ]
+ },
+ "u4-l2": {
+  "objective": "Count with range() to repeat something a set number of times.",
+  "explain": [
+   "`range(5)` gives the numbers 0, 1, 2, 3, 4: it starts at 0 and stops **before** 5. So `for i in range(5):` runs 5 times.",
+   "With two numbers you choose the start: `range(2, 6)` is 2, 3, 4, 5. A third number is the step: `range(0, 10, 3)` is 0, 3, 6, 9, and a negative step counts down.",
+   "`range` doesn't build a list by itself. Wrap it in `list()` to see the numbers: `list(range(3))` is `[0, 1, 2]`."
+  ],
+  "example": "for i in range(3):\n    print(\"Hello\", i)\nprint(list(range(2, 6)))\nprint(list(range(0, 10, 3)))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(list(range(4)))",
+    "options": [
+     "[0, 1, 2, 3]",
+     "[1, 2, 3, 4]",
+     "[0, 1, 2, 3, 4]"
+    ],
+    "answer": 0,
+    "explain": "It starts at 0 and stops before 4."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(list(range(2, 5)))",
+    "options": [
+     "[2, 3, 4]",
+     "[2, 3, 4, 5]",
+     "[3, 4, 5]"
+    ],
+    "answer": 0,
+    "explain": "It starts at 2 and stops before 5."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "for i in range(0, 10, 4):\n    print(i)",
+    "options": [
+     "0\n4\n8",
+     "0\n4\n8\n12",
+     "4\n8"
+    ],
+    "answer": 0,
+    "explain": "It counts in steps of 4 and stops before 10."
+   },
+   {
+    "type": "choice",
+    "prompt": "How many times does `for i in range(5):` run its block?",
+    "options": [
+     "5",
+     "4",
+     "6",
+     "It depends on i"
+    ],
+    "answer": 0,
+    "explain": "`range(5)` has five numbers: 0 to 4."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so it prints the numbers 1 to 5.",
+    "code": "for i in range(1, ___):\n    print(i)",
+    "bank": [
+     "5",
+     "6",
+     "4"
+    ],
+    "answers": [
+     "6"
+    ],
+    "explain": "The stop number isn't included, so to reach 5 you stop at 6.",
+    "expect": "1\n2\n3\n4\n5"
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "for i in range(3):\n    print(\"Row \" + i)",
+    "answer": 1,
+    "explain": "`i` is a number, and text can't be joined to a number with `+`. Use `str(i)` or a comma.",
+    "raises": "TypeError"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "range(3)",
+      "0, 1, 2"
+     ],
+     [
+      "range(1, 4)",
+      "1, 2, 3"
+     ],
+     [
+      "range(0, 6, 2)",
+      "0, 2, 4"
+     ],
+     [
+      "range(3, 0, -1)",
+      "3, 2, 1"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "Use `range()` to set `squares` to the sum of the squares of 1 to `n`. For n = 5 that is 1 + 4 + 9 + 16 + 25 = 55.",
+    "starter": "n = 5\n",
+    "tests": "check(\"n = 5\", lambda: squares, 55)\ncheck(\"uses range\", lambda: \"range(\" in _CODE, True)\ncheck(\"n = 3\", lambda: rerun(n=3)[\"squares\"], 14, hidden=True)\ncheck(\"n = 1\", lambda: rerun(n=1)[\"squares\"], 1, hidden=True)\n",
+    "solution": "n = 5\nsquares = 0\nfor i in range(1, n + 1):\n    squares = squares + i * i\n",
+    "hint": "Loop `for i in range(1, n + 1):` so `n` itself is included, and add `i * i` each time.",
+    "explain": ""
+   }
+  ]
+ },
+ "u4-l3": {
+  "objective": "Repeat code for as long as a condition stays true with a while loop.",
+  "explain": [
+   "A `while` loop checks its condition, runs its block if it is `True`, then checks again. It stops as soon as the condition is `False`.",
+   "Something inside the loop must move it towards stopping, usually by changing a variable. If nothing changes, the condition stays `True` and the loop never ends.",
+   "Use `while` when you don't know in advance how many times to repeat, like doubling money until it reaches 100. When you loop over items or a known count, `for` is simpler."
+  ],
+  "example": "count = 3\nwhile count > 0:\n    print(count)\n    count = count - 1\nprint(\"Lift off!\")\n\nmoney = 1\ndays = 0\nwhile money < 100:\n    money = money * 2\n    days = days + 1\nprint(days, \"days\")",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "n = 1\nwhile n < 20:\n    n = n * 3\nprint(n)",
+    "options": [
+     "27",
+     "9",
+     "20"
+    ],
+    "answer": 0,
+    "explain": "n becomes 3, 9, then 27. At 27 the condition is False and the loop stops."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "x = 3\nwhile x > 0:\n    print(x)\n    x = x - 1",
+    "options": [
+     "3\n2\n1",
+     "3\n2\n1\n0",
+     "2\n1\n0"
+    ],
+    "answer": 0,
+    "explain": "When x reaches 0, `x > 0` is False, so 0 is never printed."
+   },
+   {
+    "type": "choice",
+    "prompt": "What is wrong with this loop?",
+    "options": [
+     "It never stops: n never changes",
+     "It never runs",
+     "It runs only once",
+     "Nothing"
+    ],
+    "answer": 0,
+    "explain": "Nothing inside the loop changes `n`, so `n > 0` stays True for ever.",
+    "code": "n = 1\nwhile n > 0:\n    print(n)"
+   },
+   {
+    "type": "choice",
+    "prompt": "When is a while loop a better fit than a for loop?",
+    "options": [
+     "When you don't know how many times it must repeat",
+     "When you loop over a list",
+     "When you need range()",
+     "Never"
+    ],
+    "answer": 0,
+    "explain": "`while` repeats until a condition changes. For a known list or count, `for` is clearer."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so it keeps adding until the total reaches 10.",
+    "code": "total = 0\nn = 1\n___ total < 10:\n    total = total + n\n    n = n + 1\nprint(total)",
+    "bank": [
+     "while",
+     "for",
+     "if"
+    ],
+    "answers": [
+     "while"
+    ],
+    "explain": "It must repeat while the total is under 10: 1, 3, 6, 10.",
+    "expect": "10"
+   },
+   {
+    "type": "arrange",
+    "prompt": "Order the lines so the program prints 10, 6 and 2.",
+    "lines": [
+     "n = 10",
+     "while n > 0:",
+     "    print(n)",
+     "    n = n - 4"
+    ],
+    "explain": "Print first, then subtract 4, so the values printed are 10, 6, 2.",
+    "expect": "10\n6\n2"
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "count = 0\nwhile count < 3:\n    print(count)\n    count = count + \"1\"",
+    "answer": 3,
+    "explain": "`\"1\"` is text, so it can't be added to the number `count`.",
+    "raises": "TypeError"
+   },
+   {
+    "type": "write",
+    "prompt": "The balance grows by 10% each year. Use a `while` loop to set `years` to the number of years until `balance` is at least 200.",
+    "starter": "balance = 100\n",
+    "tests": "check(\"from 100\", lambda: years, 8)\ncheck(\"uses while\", lambda: \"while\" in _CODE, True)\ncheck(\"from 150\", lambda: rerun(balance=150)[\"years\"], 4, hidden=True)\ncheck(\"already 200\", lambda: rerun(balance=200)[\"years\"], 0, hidden=True)\n",
+    "solution": "balance = 100\nyears = 0\nwhile balance < 200:\n    balance = balance * 1.1\n    years = years + 1\n",
+    "hint": "Start `years = 0`. While `balance < 200`, multiply the balance by 1.1 and add 1 to `years`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u4-l4": {
+  "objective": "Stop a loop early with break, or skip ahead with continue.",
+  "explain": [
+   "`break` leaves the loop straight away, even if there are items left. It's handy when searching: stop as soon as you find what you want.",
+   "`continue` skips the rest of the block for this item and goes on to the next one.",
+   "`while True:` loops for ever on its own, so it is always paired with a `break` inside an `if`."
+  ],
+  "example": "for n in [3, 8, -1, 5]:\n    if n < 0:\n        print(\"Negative found, stopping\")\n        break\n    print(n)\n\nfor n in range(6):\n    if n % 2 == 0:\n        continue\n    print(\"odd:\", n)",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "for n in [1, 2, 3, 4]:\n    if n == 3:\n        break\n    print(n)",
+    "options": [
+     "1\n2",
+     "1\n2\n3",
+     "1\n2\n4"
+    ],
+    "answer": 0,
+    "explain": "At 3 the loop stops completely, before printing."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "for n in [1, 2, 3, 4]:\n    if n == 3:\n        continue\n    print(n)",
+    "options": [
+     "1\n2\n4",
+     "1\n2",
+     "1\n2\n3\n4"
+    ],
+    "answer": 0,
+    "explain": "At 3 the print is skipped, then the loop carries on with 4."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "break",
+      "Leaves the loop now"
+     ],
+     [
+      "continue",
+      "Skips to the next item"
+     ],
+     [
+      "while True:",
+      "Loops until a break"
+     ],
+     [
+      "Searching a list",
+      "A good use for break"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so the loop stops at the first word longer than 3 letters.",
+    "code": "for word in [\"hi\", \"cat\", \"zebra\", \"ox\"]:\n    if len(word) > 3:\n        print(word)\n        ___",
+    "bank": [
+     "break",
+     "continue",
+     "stop"
+    ],
+    "answers": [
+     "break"
+    ],
+    "explain": "`break` ends the loop once the first long word is found.",
+    "expect": "zebra"
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "n = 0\nwhile True:\n    n = n + 5\n    if n > 12:\n        break\nprint(n)",
+    "options": [
+     "15",
+     "12",
+     "10"
+    ],
+    "answer": 0,
+    "explain": "n goes 5, 10, 15. 15 is the first value over 12, so the loop breaks there."
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "for n in range(5):\n    if n == 2:\n    continue\n    print(n)",
+    "answer": 2,
+    "explain": "The line inside the `if` must be indented further than the `if`.",
+    "raises": "IndentationError"
+   },
+   {
+    "type": "choice",
+    "prompt": "What does `continue` do inside a loop?",
+    "options": [
+     "Skips the rest of this round and starts the next",
+     "Ends the loop",
+     "Restarts from the first item",
+     "Pauses the program"
+    ],
+    "answer": 0,
+    "explain": "`continue` moves on to the next item. `break` is the one that ends the loop."
+   },
+   {
+    "type": "write",
+    "prompt": "Set `first_big` to the first number in `numbers` greater than 10. Use a loop with `break`. If there is none, leave it as `None`.",
+    "starter": "numbers = [4, 7, 12, 9, 20]\nfirst_big = None\n",
+    "tests": "check(\"finds 12\", lambda: first_big, 12)\ncheck(\"uses break\", lambda: \"break\" in _CODE, True)\ncheck(\"none found\", lambda: rerun(numbers=[1, 2, 3])[\"first_big\"], None, hidden=True)\ncheck(\"first item\", lambda: rerun(numbers=[50, 60])[\"first_big\"], 50, hidden=True)\n",
+    "solution": "numbers = [4, 7, 12, 9, 20]\nfirst_big = None\nfor n in numbers:\n    if n > 10:\n        first_big = n\n        break\n",
+    "hint": "Loop over `numbers`. When `n > 10`, store it in `first_big` and `break`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u4-c": {
+  "objective": "Combine a loop and an if / elif chain in the classic FizzBuzz puzzle.",
+  "explain": [
+   "Go through the numbers 1 to `n`. For multiples of 3 print `Fizz`, for multiples of 5 print `Buzz`, for multiples of both print `FizzBuzz`, and otherwise print the number.",
+   "Order matters: check \"both\" first, or 15 will stop at `Fizz`. The tests change `n`."
+  ],
+  "example": "for i in range(1, 4):\n    print(i, i % 3 == 0)",
+  "exercises": [
+   {
+    "type": "write",
+    "prompt": "Print FizzBuzz from 1 to `n`, one value per line.",
+    "starter": "n = 15\n",
+    "tests": "check(\"1 to 15\", lambda: _OUTPUT.split(), [\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\", \"Fizz\", \"7\", \"8\", \"Fizz\", \"Buzz\", \"11\", \"Fizz\", \"13\", \"14\", \"FizzBuzz\"])\ncheck(\"1 to 5\", lambda: run_with(n=5).split(), [\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\"])\ncheck(\"30 ends with FizzBuzz\", lambda: run_with(n=30).split()[-1], \"FizzBuzz\", hidden=True)\ncheck(\"n = 0 prints nothing\", lambda: run_with(n=0), \"\", hidden=True)\n",
+    "solution": "n = 15\nfor i in range(1, n + 1):\n    if i % 15 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)\n",
+    "hint": "Loop with `range(1, n + 1)`. Check `i % 15 == 0` first, then 3, then 5, and `else:` prints `i`.",
+    "explain": ""
+   }
+  ]
+ }
+}

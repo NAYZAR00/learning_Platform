@@ -1,0 +1,1456 @@
+// Python Course, Module 06 (backend/data/course/python.json, module py-m06)
+
+// == Lesson 1: Boolean expressions
+Write expressions that evaluate to `True` or `False`. ⇒ `True` သို့မဟုတ် `False` ထွက်သော expression များ ရေးရန်။
+Predict which values are truthy and which are falsy. ⇒ မည်သည့်တန်ဖိုးများ truthy၊ မည်သည့်တန်ဖိုးများ falsy ဖြစ်သည်ကို ခန့်မှန်းရန်။
+Store conditions in well-named boolean variables. ⇒ အခြေအနေများကို အမည်ကောင်းကောင်းပေးထားသော boolean variable များတွင် သိမ်းရန်။
+Every decision a program makes starts with a question that has a yes-or-no answer. Is the password long enough? Is the player out of lives? Is the basket over £50?\n\nIn Python those questions are **boolean expressions**. You met the pieces in Modules 3 and 4: `True` and `False`, comparisons and logical operators. This module puts them to work, so this first lesson sharpens them into reliable conditions. ⇒ Program တစ်ခု၏ ဆုံးဖြတ်ချက်တိုင်းသည် ဟုတ်/မဟုတ် ဖြေနိုင်သော မေးခွန်းဖြင့် စသည်။ Password က ရှည်လုံလောက်သလား။ ကစားသူ အသက်ကုန်သွားပြီလား။ ဈေးခြင်းက £50 ကျော်သလား။\n\nPython တွင် ထိုမေးခွန်းများသည် **boolean expression** များ ဖြစ်သည်။ အစိတ်အပိုင်းများကို Module 3 နှင့် 4 တွင် တွေ့ခဲ့ပြီ - `True` နှင့် `False`၊ နှိုင်းယှဉ်ခြင်းများနှင့် logical operator များ။ ဤ module တွင် ၎င်းတို့ကို အသုံးချမည်ဖြစ်သဖြင့် ဤပထမသင်ခန်းစာက ၎င်းတို့ကို စိတ်ချရသော အခြေအနေများ ဖြစ်အောင် သွေးပေးသည်။
+A **boolean expression** is any expression whose value is used as `True` or `False`. It's built from:\n\n- **comparisons**: `==`, `!=`, `<`, `<=`, `>`, `>=`\n- **membership and identity**: `in`, `not in`, `is`, `is not`\n- **logical operators**: `and`, `or`, `not`\n- **boolean methods**: `.isdigit()`, `.startswith()` and friends\n\nAny value can also be used as a condition: it counts as **truthy** or **falsy**. ⇒ **Boolean expression** ဆိုသည်မှာ ၎င်း၏တန်ဖိုးကို `True` သို့မဟုတ် `False` အဖြစ် သုံးသော expression ဖြစ်သည်။ ဤအရာများဖြင့် တည်ဆောက်သည် -\n\n- **နှိုင်းယှဉ်ခြင်း** - `==`, `!=`, `<`, `<=`, `>`, `>=`\n- **Membership နှင့် identity** - `in`, `not in`, `is`, `is not`\n- **Logical operator များ** - `and`, `or`, `not`\n- **Boolean method များ** - `.isdigit()`, `.startswith()` စသည်\n\nမည်သည့်တန်ဖိုးကိုမဆို အခြေအနေအဖြစ် သုံးနိုင်သည် - ၎င်းကို **truthy** သို့မဟုတ် **falsy** ဟု သတ်မှတ်သည်။
+- **Every `if`, `while` and filter** in the rest of the course uses one.\n- **Readable rules.** `can_vote = age >= 18 and is_citizen` reads like the rule it describes.\n- **Fewer bugs.** Most logic bugs are conditions that are subtly wrong: `or` instead of `and`, `>` instead of `>=`.\n- **Testing.** You can print a condition to check it before using it to make a decision. ⇒ - သင်တန်း၏ ကျန်အပိုင်းရှိ **`if`, `while` နှင့် filter တိုင်း** က ၎င်းကို သုံးသည်။\n- **ဖတ်ရလွယ်သော စည်းမျဉ်းများ။** `can_vote = age >= 18 and is_citizen` ကို ၎င်းဖော်ပြသော စည်းမျဉ်းအတိုင်း ဖတ်ရသည်။\n- **Bug နည်းသည်။** Logic bug အများစုသည် အနည်းငယ် မှားနေသော အခြေအနေများ ဖြစ်သည် - `and` အစား `or`၊ `>=` အစား `>`။\n- **စမ်းသပ်ခြင်း။** အခြေအနေကို ဆုံးဖြတ်ချက်ချရာတွင် မသုံးမီ print ပြီး စစ်နိုင်သည်။
+Python evaluates the comparisons first, then `not`, then `and`, then `or` (Module 4's precedence table). Brackets make the grouping explicit.\n\n`and` and `or` **short-circuit**: in `a and b`, if `a` is falsy, `b` is never evaluated. This lets you guard a risky check: `len(s) > 0 and s[0] == "A"` never indexes an empty string.\n\nWhen a non-boolean value is used as a condition, Python calls `bool()` on it. Falsy values are: `False`, `None`, `0`, `0.0`, `""` and empty collections like `[]`. Everything else is truthy.\n\n**De Morgan's laws** rewrite a negated condition:\n\n- `not (a and b)` is `not a or not b`\n- `not (a or b)` is `not a and not b` ⇒ Python က နှိုင်းယှဉ်ခြင်းများကို အရင်၊ ထို့နောက် `not`၊ ထို့နောက် `and`၊ ထို့နောက် `or` ကို တွက်သည် (Module 4 ၏ ဦးစားပေးဇယား)။ ကွင်းများက အုပ်စုဖွဲ့ပုံကို ရှင်းစေသည်။\n\n`and` နှင့် `or` သည် **short-circuit** ဖြစ်သည် - `a and b` တွင် `a` သည် falsy ဖြစ်လျှင် `b` ကို လုံးဝ မတွက်ပါ။ ၎င်းဖြင့် အန္တရာယ်ရှိသော စစ်ဆေးမှုကို ကာကွယ်နိုင်သည် - `len(s) > 0 and s[0] == "A"` သည် string အလွတ်ကို ဘယ်တော့မှ index မလုပ်ပါ။\n\nBoolean မဟုတ်သော တန်ဖိုးကို အခြေအနေအဖြစ် သုံးလျှင် Python က ၎င်းအပေါ် `bool()` ကို ခေါ်သည်။ Falsy တန်ဖိုးများမှာ `False`, `None`, `0`, `0.0`, `""` နှင့် `[]` ကဲ့သို့ collection အလွတ်များ ဖြစ်သည်။ ကျန်အားလုံး truthy ဖြစ်သည်။\n\n**De Morgan ၏ ဥပဒေများ** က ငြင်းထားသော အခြေအနေကို ပြန်ရေးသည် -\n\n- `not (a and b)` သည် `not a or not b` ဖြစ်သည်\n- `not (a or b)` သည် `not a and not b` ဖြစ်သည်
+Comparisons give `True` or `False`. ⇒ နှိုင်းယှဉ်ခြင်းများက `True` သို့မဟုတ် `False` ပေးသည်။
+`and` needs both; `or` needs at least one. ⇒ `and` က နှစ်ခုလုံး လိုသည်။ `or` က အနည်းဆုံး တစ်ခု လိုသည်။
+Chained comparisons read like maths. ⇒ ဆက်တိုက် နှိုင်းယှဉ်ခြင်းများကို သင်္ချာကဲ့သို့ ဖတ်ရသည်။
+Store complex conditions in named variables. ⇒ ရှုပ်ထွေးသော အခြေအနေများကို အမည်ပေးထားသော variable များတွင် သိမ်းပါ။
+Six comparison operators each give a boolean. Watch the boundaries: "at least 18" is `>= 18`, "over 18" is `> 18`. Chained comparisons like `0 <= score <= 100` test a range in one go.\n\nText compares letter by letter and is case-sensitive, so normalise it first: `answer.lower() == "yes"`. ⇒ နှိုင်းယှဉ် operator ခြောက်ခုစီက boolean တစ်ခု ပေးသည်။ နယ်နိမိတ်များကို သတိပြုပါ - "အနည်းဆုံး 18" သည် `>= 18`၊ "18 ကျော်" သည် `> 18` ဖြစ်သည်။ `0 <= score <= 100` ကဲ့သို့ ဆက်တိုက် နှိုင်းယှဉ်ခြင်းက အပိုင်းအခြားကို တစ်ခါတည်း စစ်သည်။\n\nစာသားကို အက္ခရာတစ်လုံးချင်း နှိုင်းယှဉ်ပြီး စာလုံးကြီးသေး ခွဲခြားသဖြင့် အရင် ပုံစံညှိပါ - `answer.lower() == "yes"`။
+and, or, not ⇒ and, or, not
+| a | b | `a and b` | `a or b` | `not a` |\n|---|---|---|---|---|\n| True | True | True | True | False |\n| True | False | False | True | False |\n| False | True | False | True | True |\n| False | False | False | False | True |\n\nEvery part of an `or` must be a complete comparison: `x == 1 or x == 2`, never `x == 1 or 2`. ⇒ | a | b | `a and b` | `a or b` | `not a` |\n|---|---|---|---|---|\n| True | True | True | True | False |\n| True | False | False | True | False |\n| False | True | False | True | True |\n| False | False | False | False | True |\n\n`or` ၏ အပိုင်းတိုင်းသည် ပြည့်စုံသော နှိုင်းယှဉ်ခြင်း ဖြစ်ရမည် - `x == 1 or x == 2`၊ ဘယ်တော့မှ `x == 1 or 2` မဟုတ်ပါ။
+Truthy and falsy ⇒ Truthy နှင့် falsy
+| Falsy | Truthy |\n|---|---|\n| `False`, `None` | `True` |\n| `0`, `0.0` | any other number, even `-1` |\n| `""` | any non-empty text, even `" "` or `"0"` |\n| `[]` | a list with items |\n\n`bool(value)` shows how a value will be treated. ⇒ | Falsy | Truthy |\n|---|---|\n| `False`, `None` | `True` |\n| `0`, `0.0` | အခြားဂဏန်း အားလုံး၊ `-1` ပင် |\n| `""` | အလွတ်မဟုတ်သော စာသား အားလုံး၊ `" "` သို့မဟုတ် `"0"` ပင် |\n| `[]` | အရာများ ပါသော list |\n\n`bool(value)` က တန်ဖိုးတစ်ခုကို မည်သို့ သတ်မှတ်မည်ကို ပြသည်။
+"Not (sunny and warm)" means "not sunny **or** not warm". Moving `not` inside the brackets swaps `and` and `or`:\n\n```\nnot (a and b)  ==  (not a) or (not b)\nnot (a or b)   ==  (not a) and (not b)\n```\n\nUse them to turn a confusing `not (...)` into a clearer positive condition. ⇒ "(နေသာပြီး ပူနွေး) မဟုတ်" ဆိုသည်မှာ "နေမသာ **သို့မဟုတ်** မပူနွေး" ဟု အဓိပ္ပာယ်ရသည်။ `not` ကို ကွင်းထဲ ရွှေ့လျှင် `and` နှင့် `or` နေရာလဲသည် -\n\n```\nnot (a and b)  ==  (not a) or (not b)\nnot (a or b)   ==  (not a) and (not b)\n```\n\nရှုပ်စေသော `not (...)` ကို ပိုရှင်းသော အပြုသဘော အခြေအနေသို့ ပြောင်းရန် ၎င်းတို့ကို သုံးပါ။
+Naming conditions ⇒ အခြေအနေများကို အမည်ပေးခြင်း
+A long condition is easier to read and test in parts:\n\n```\nis_adult = age >= 18\nhas_id = id_number != ""\ncan_buy = is_adult and has_id\n```\n\nName booleans as questions: `is_`, `has_`, `can_`. ⇒ အခြေအနေရှည်တစ်ခုကို အပိုင်းခွဲလျှင် ဖတ်ရ၊ စမ်းရ ပိုလွယ်သည် -\n\n```\nis_adult = age >= 18\nhas_id = id_number != ""\ncan_buy = is_adult and has_id\n```\n\nBoolean များကို မေးခွန်းပုံစံ အမည်ပေးပါ - `is_`, `has_`, `can_`။
+Comparisons and ranges ⇒ နှိုင်းယှဉ်ခြင်းများနှင့် အပိုင်းအခြားများ
+A test score. ⇒ စာမေးပွဲ ရမှတ်။
+Pass mark reached? Full marks? ⇒ အောင်မှတ် ရပြီလား။ အမှတ်ပြည့် ရသလား။
+A chained range check. ⇒ ဆက်တိုက် အပိုင်းအခြား စစ်ဆေးမှု။
+A 15-year-old... ⇒ အသက် 15 နှစ်အရွယ်...
+...alone. ⇒ ...တစ်ယောက်တည်း။
+Both needed: False. ⇒ နှစ်ခုလုံး လိုသည် - False။
+Either would do, but neither is true. ⇒ တစ်ခုခု ရလျှင် ရပြီ၊ သို့သော် နှစ်ခုလုံး မမှန်ပါ။
+not flips the value. ⇒ not က တန်ဖိုးကို ပြောင်းပြန်လှန်သည်။
+Zero and empty text are falsy; -3 and a space are truthy. ⇒ သုညနှင့် စာသားအလွတ်သည် falsy ဖြစ်သည်။ -3 နှင့် space သည် truthy ဖြစ်သည်။
+None and an empty list are falsy; the text "0" is truthy. ⇒ None နှင့် list အလွတ်သည် falsy ဖြစ်သည်။ "0" ဟူသော စာသားသည် truthy ဖြစ်သည်။
+Short-circuit guard ⇒ Short-circuit ဖြင့် ကာကွယ်ခြင်း
+Read a name (it might be empty). ⇒ အမည်တစ်ခုကို ဖတ်သည် (အလွတ် ဖြစ်နိုင်သည်)။
+name[0] is only checked when the name isn't empty. ⇒ အမည် အလွတ်မဟုတ်မှသာ name[0] ကို စစ်သည်။
+De Morgan ⇒ De Morgan
+Sunny but not warm. ⇒ နေသာသော်လည်း မပူနွေးပါ။
+Not (both). ⇒ (နှစ်ခုလုံး) မဟုတ်။
+The same thing, rewritten. ⇒ ပြန်ရေးထားသော တူညီသည့်အရာ။
+Form validation ⇒ Form စစ်ဆေးခြင်း
+`total >= 50 or is_prime_member` for free delivery. ⇒ အခမဲ့ ပို့ဆောင်ရန် `total >= 50 or is_prime_member`။
+and versus or ⇒ and နှင့် or
+Two ways to combine the same two checks. ⇒ စစ်ဆေးမှုနှစ်ခုတည်းကို ပေါင်းသည့် နည်းနှစ်နည်း။
+True when ⇒ True ဖြစ်သည့်အခါ
+both are true ⇒ နှစ်ခုလုံး မှန်လျှင်
+at least one is true ⇒ အနည်းဆုံး တစ်ခု မှန်လျှင်
+Short-circuits when ⇒ Short-circuit ဖြစ်သည့်အခါ
+the left is falsy ⇒ ဘယ်ဘက်က falsy ဖြစ်လျှင်
+the left is truthy ⇒ ဘယ်ဘက်က truthy ဖြစ်လျှင်
+Everyday word ⇒ နေ့စဉ်သုံး စကား
+"and also" ⇒ "ပြီးတော့"
+"or else" / "either" ⇒ "သို့မဟုတ်" / "တစ်ခုခု"
+all requirements met ⇒ လိုအပ်ချက်အားလုံး ပြည့်စုံခြင်း
+any reason is enough ⇒ အကြောင်းတစ်ခုခုဖြင့် လုံလောက်ခြင်း
+A half condition after or ⇒ or နောက်တွင် တစ်ဝက်တစ်ပျက် အခြေအနေ
+`"blue"` on its own is a truthy string, so the whole condition is always true. ⇒ `"blue"` တစ်ခုတည်းသည် truthy string ဖြစ်သဖြင့် အခြေအနေတစ်ခုလုံး အမြဲ မှန်နေသည်။
+= instead of == ⇒ == အစား = သုံးခြင်း
+`=` assigns; `==` compares. ⇒ `=` က တန်ဖိုးသတ်မှတ်သည်။ `==` က နှိုင်းယှဉ်သည်။
+The wrong boundary ⇒ နယ်နိမိတ် မှားခြင်း
+"18 or over" includes 18: `>=`. ⇒ "18 နှင့်အထက်" တွင် 18 ပါသည် - `>=`။
+Text "False" is truthy ⇒ "False" စာသားသည် truthy ဖြစ်သည်
+Any non-empty string is truthy. Compare the text instead. ⇒ အလွတ်မဟုတ်သော string တိုင်း truthy ဖြစ်သည်။ ၎င်းအစား စာသားကို နှိုင်းယှဉ်ပါ။
+Name complex conditions with `is_`, `has_`, `can_` variables. ⇒ ရှုပ်ထွေးသော အခြေအနေများကို `is_`, `has_`, `can_` variable များဖြင့် အမည်ပေးပါ။
+Check the boundary values (exactly 18, exactly 0). ⇒ နယ်နိမိတ်တန်ဖိုးများကို စစ်ပါ (18 အတိအကျ၊ 0 အတိအကျ)။
+Normalise text with `.strip().lower()` before comparing. ⇒ မနှိုင်းယှဉ်မီ စာသားကို `.strip().lower()` ဖြင့် ပုံစံညှိပါ။
+Put the cheap or guarding check first in `and`. ⇒ `and` တွင် လွယ်ကူသော သို့မဟုတ် ကာကွယ်ပေးသော စစ်ဆေးမှုကို အရင်ထားပါ။
+Boolean expressions evaluate to `True` or `False`. ⇒ Boolean expression များက `True` သို့မဟုတ် `False` ထွက်သည်။
+Build them from comparisons, `in`, `is` and boolean methods. ⇒ နှိုင်းယှဉ်ခြင်းများ၊ `in`, `is` နှင့် boolean method များဖြင့် တည်ဆောက်ပါ။
+Combine with `and`, `or`, `not`; they short-circuit. ⇒ `and`, `or`, `not` ဖြင့် ပေါင်းပါ။ ၎င်းတို့သည် short-circuit ဖြစ်သည်။
+Falsy: `False`, `None`, `0`, `0.0`, `""`, empty collections. ⇒ Falsy များ - `False`, `None`, `0`, `0.0`, `""`, collection အလွတ်များ။
+De Morgan: `not (a and b)` is `not a or not b`. ⇒ De Morgan - `not (a and b)` သည် `not a or not b` ဖြစ်သည်။
+Both comparisons are true. ⇒ နှိုင်းယှဉ်ခြင်း နှစ်ခုလုံး မှန်သည်။
+7 is between 5 and 10. ⇒ 7 သည် 5 နှင့် 10 ကြားတွင် ရှိသည်။
+Comparisons give booleans. ⇒ နှိုင်းယှဉ်ခြင်းများက boolean ပေးသည်။
+The text "0" isn't empty; the number 0 is falsy. ⇒ "0" စာသားသည် အလွတ် မဟုတ်ပါ။ ဂဏန်း 0 သည် falsy ဖြစ်သည်။
+"0" is a non-empty string. ⇒ "0" သည် အလွတ်မဟုတ်သော string ဖြစ်သည်။
+The number 0 is falsy. ⇒ ဂဏန်း 0 သည် falsy ဖြစ်သည်။
+The bracket is True, so not gives False. ⇒ ကွင်းထဲက True ဖြစ်သဖြင့် not က False ပေးသည်။
+3 > 2 makes the or True. ⇒ 3 > 2 က or ကို True ဖြစ်စေသည်။
+and stops at the first False, so s[0] never runs. ⇒ and က ပထမဆုံး False တွင် ရပ်သဖြင့် s[0] ဘယ်တော့မှ မ run ပါ။
+Short-circuiting skips the risky part. ⇒ Short-circuit က အန္တရာယ်ရှိသော အပိုင်းကို ကျော်သည်။
+The string is empty. ⇒ String သည် အလွတ် ဖြစ်သည်။
+Which is the same as `not (a or b)`? ⇒ `not (a or b)` နှင့် တူသည်မှာ မည်သည်နည်း။
+De Morgan: not moves inside and or becomes and. ⇒ De Morgan - not က အတွင်းသို့ ရွှေ့ပြီး or က and ဖြစ်လာသည်။
+That's not (a and b). ⇒ ၎င်းသည် not (a and b) ဖြစ်သည်။
+That's the opposite case. ⇒ ၎င်းသည် ဆန့်ကျင်ဘက် အခြေအနေ ဖြစ်သည်။
+Only a is negated. ⇒ a ကိုသာ ငြင်းထားသည်။
+= inside print is read as a keyword argument; there's no keyword called age. ⇒ print ထဲက = ကို keyword argument အဖြစ် ဖတ်သည်။ age ဟူသော keyword မရှိပါ။
+Complete the code so it prints `True` for scores from 0 to 100. ⇒ ရမှတ် 0 မှ 100 အထိအတွက် `True` ကို print စေရန် code ကို ဖြည့်ပါ။
+A chained comparison with both ends included. ⇒ အစွန်းနှစ်ဖက်လုံး ပါသော ဆက်တိုက် နှိုင်းယှဉ်ခြင်း။
+False: empty text ⇒ False - စာသားအလွတ်
+True: a space is still text ⇒ True - space သည်လည်း စာသား ဖြစ်သည်
+False: no value ⇒ False - တန်ဖိုး မရှိ
+True: a non-zero number ⇒ True - သုညမဟုတ်သော ဂဏန်း
+Arrange the lines so the program prints `True`. ⇒ Program က `True` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Set the facts, combine them, print. ⇒ အချက်အလက်များ သတ်မှတ်ပါ၊ ပေါင်းပါ၊ print ပါ။
+With `x = 15`, print whether x is between 10 and 20 (inclusive) using a chained comparison. ⇒ `x = 15` ဖြင့် x သည် 10 နှင့် 20 ကြား (အစွန်းများ အပါ) ရှိမရှိကို ဆက်တိုက် နှိုင်းယှဉ်ခြင်းဖြင့် print ပါ။
+
+// == Lesson 2: if
+Write an `if` statement with a condition, a colon and an indented block. ⇒ အခြေအနေ၊ colon နှင့် အတွင်းသို့ ရွှေ့ထားသော block ပါသည့် `if` statement ရေးရန်။
+Run several statements only when a condition is true. ⇒ အခြေအနေ မှန်မှသာ statement များစွာကို run ရန်။
+Use several independent `if` statements in a row. ⇒ သီးခြား `if` statement များစွာကို ဆက်တိုက် သုံးရန်။
+Use truthy values and boolean variables as conditions. ⇒ Truthy တန်ဖိုးများနှင့် boolean variable များကို အခြေအနေအဖြစ် သုံးရန်။
+Fix indentation errors. ⇒ Indentation error များကို ပြင်ရန်။
+Until now, every program ran every line, top to bottom. Real programs **decide**: show a warning only if the battery is low, give a discount only for members, print "Well done!" only for full marks.\n\nThe `if` statement is how a Python program chooses whether to run some code. ⇒ ယခုအထိ program တိုင်းသည် စာကြောင်းတိုင်းကို အပေါ်မှ အောက်သို့ run ခဲ့သည်။ တကယ့် program များက **ဆုံးဖြတ်** ကြသည် - battery နည်းမှသာ သတိပေးသည်၊ အဖွဲ့ဝင်များကိုသာ လျှော့ဈေးပေးသည်၊ အမှတ်ပြည့် ရမှသာ "Well done!" ဟု print သည်။\n\n`if` statement သည် Python program က code တစ်ခုကို run မည်၊ မ run မည် ရွေးချယ်သည့် နည်းလမ်း ဖြစ်သည်။
+An **`if` statement** runs a block of code only when its condition is truthy:\n\n```\nif condition:\n    statement\n    statement\n```\n\n- The line ends with a **colon**.\n- The **block** is the lines indented underneath (4 spaces by convention).\n- When the condition is falsy, Python skips the whole block and carries on after it. ⇒ **`if` statement** သည် ၎င်း၏ အခြေအနေ truthy ဖြစ်မှသာ code block တစ်ခုကို run သည် -\n\n```\nif condition:\n    statement\n    statement\n```\n\n- စာကြောင်းသည် **colon** ဖြင့် ဆုံးသည်။\n- **Block** ဆိုသည်မှာ ၎င်းအောက်တွင် အတွင်းသို့ ရွှေ့ထားသော စာကြောင်းများ ဖြစ်သည် (ဓလေ့အရ space 4 ခု)။\n- အခြေအနေ falsy ဖြစ်လျှင် Python က block တစ်ခုလုံးကို ကျော်ပြီး ၎င်းနောက်မှ ဆက်သွားသည်။
+- **Programs react** to input and data instead of always doing the same thing.\n- **Warnings and extras**: only when needed.\n- **Validation**: reject bad input before it causes a crash.\n- **Every later topic** (loops, functions, classes) uses `if`. ⇒ - **Program များက** အမြဲ တူညီသောအရာကို လုပ်မည့်အစား input နှင့် data ကို **တုံ့ပြန်သည်**။\n- **သတိပေးချက်များနှင့် အပိုများ** - လိုအပ်မှသာ။\n- **စစ်ဆေးခြင်း** - input မှားကို crash မဖြစ်စေမီ ပယ်သည်။\n- **နောက်လာမည့် ခေါင်းစဉ်တိုင်း** (loop, function, class) က `if` ကို သုံးသည်။
+Python evaluates the condition and calls `bool()` on the result. If it's `True`, the indented block runs; then execution continues with the first line after the block. If it's `False`, the block is skipped.\n\n**Indentation is the syntax.** The block ends at the first line indented less than the block. Mixing indentation levels raises `IndentationError`.\n\nSeveral `if` statements in a row are **independent**: each is checked, so several blocks can run.\n\nA block can't be empty. Use `pass` as a placeholder while you're still writing it. ⇒ Python က အခြေအနေကို တွက်ပြီး ရလဒ်အပေါ် `bool()` ကို ခေါ်သည်။ `True` ဖြစ်လျှင် အတွင်းသို့ ရွှေ့ထားသော block ကို run ပြီးနောက် block ၏ နောက်က ပထမစာကြောင်းမှ ဆက်သွားသည်။ `False` ဖြစ်လျှင် block ကို ကျော်သည်။\n\n**Indentation သည် syntax ဖြစ်သည်။** Block ထက် ရွှေ့ထားမှု နည်းသော ပထမစာကြောင်းတွင် block ဆုံးသည်။ Indentation အဆင့်များ ရောလျှင် `IndentationError` ဖြစ်သည်။\n\nဆက်တိုက်ရှိသော `if` statement များသည် **သီးခြားစီ** ဖြစ်သည် - တစ်ခုစီကို စစ်သဖြင့် block များစွာ run နိုင်သည်။\n\nBlock သည် အလွတ် မဖြစ်ရပါ။ ရေးနေဆဲအချိန်တွင် နေရာကိုင်ထားရန် `pass` ကို သုံးပါ။
+Colon at the end of the `if` line. ⇒ `if` စာကြောင်း၏ အဆုံးတွင် colon။
+Indent the block by 4 spaces. ⇒ Block ကို space 4 ခု ရွှေ့ပါ။
+Un-indent to end the block. ⇒ Block ကို အဆုံးသတ်ရန် indentation ကို ပြန်လျှော့ပါ။
+Each separate `if` is checked on its own. ⇒ သီးခြား `if` တစ်ခုစီကို သူ့ဘာသာ စစ်သည်။
+Condition, colon, block ⇒ အခြေအနေ၊ colon၊ block
+The three parts of an `if`:\n\n1. the keyword `if`\n2. a condition, then `:`\n3. an indented block of one or more statements\n\nForgetting the colon is a `SyntaxError`; forgetting the indent is an `IndentationError`. ⇒ `if` ၏ အပိုင်းသုံးပိုင်း -\n\n1. `if` keyword\n2. အခြေအနေ၊ ထို့နောက် `:`\n3. Statement တစ်ခု သို့မဟုတ် များစွာပါသော ရွှေ့ထားသည့် block\n\nColon မေ့လျှင် `SyntaxError`၊ ရွှေ့ရန် မေ့လျှင် `IndentationError` ဖြစ်သည်။
+```\nif score == 100:\n    print("Perfect!")      # inside\n    bonus = 10             # inside\nprint("Score:", score)     # outside: always runs\n```\n\nUse 4 spaces for each level (editors insert them when you press Tab). All lines in a block must line up exactly. ⇒ ```\nif score == 100:\n    print("Perfect!")      # inside\n    bonus = 10             # inside\nprint("Score:", score)     # outside: always runs\n```\n\nအဆင့်တစ်ခုစီအတွက် space 4 ခု သုံးပါ (Tab နှိပ်လျှင် editor များက ထည့်ပေးသည်)။ Block တစ်ခုထဲက စာကြောင်းအားလုံး အတိအကျ တစ်တန်းတည်း ဖြစ်ရမည်။
+Several ifs ⇒ if များစွာ
+Each `if` is a separate decision:\n\n```\nif age >= 13:\n    print("Can join the club")\nif age >= 18:\n    print("Can vote")\n```\n\nFor an age of 20, **both** print. When only one of several options should run, you need `elif` (lesson 4). ⇒ `if` တစ်ခုစီသည် သီးခြား ဆုံးဖြတ်ချက် ဖြစ်သည် -\n\n```\nif age >= 13:\n    print("Can join the club")\nif age >= 18:\n    print("Can vote")\n```\n\nအသက် 20 အတွက် **နှစ်ခုလုံး** print သည်။ ရွေးစရာများစွာမှ တစ်ခုတည်းကိုသာ run စေလိုလျှင် `elif` လိုသည် (သင်ခန်းစာ 4)။
+Truthy conditions ⇒ Truthy အခြေအနေများ
+Any value works as a condition. `if name:` means "if the name isn't empty"; `if items:` means "if the list has items". With a boolean variable write `if is_member:`, not `if is_member == True:`. ⇒ မည်သည့်တန်ဖိုးမဆို အခြေအနေအဖြစ် သုံးနိုင်သည်။ `if name:` သည် "အမည် အလွတ်မဟုတ်လျှင်" ဟု၊ `if items:` သည် "list တွင် အရာများ ရှိလျှင်" ဟု အဓိပ္ပာယ်ရသည်။ Boolean variable ဖြင့် `if is_member:` ဟု ရေးပါ၊ `if is_member == True:` ဟု မရေးပါနှင့်။
+Updating values in an if ⇒ if ထဲတွင် တန်ဖိုးများ ပြောင်းခြင်း
+A common pattern sets a default, then changes it when a condition holds:\n\n```\nprice = 10\nif is_student:\n    price = price * 0.8\nprint(price)\n``` ⇒ အသုံးများသော ပုံစံသည် မူလတန်ဖိုး သတ်မှတ်ပြီး အခြေအနေ မှန်လျှင် ပြောင်းသည် -\n\n```\nprice = 10\nif is_student:\n    price = price * 0.8\nprint(price)\n```
+A simple if ⇒ ရိုးရှင်းသော if
+Today's temperature. ⇒ ယနေ့ အပူချိန်။
+31 > 30 is True... ⇒ 31 > 30 သည် True ဖြစ်သည်...
+...so the block runs. ⇒ ...ထို့ကြောင့် block ကို run သည်။
+Not indented: always runs. ⇒ မရွှေ့ထားပါ - အမြဲ run သည်။
+Skipped block ⇒ ကျော်သွားသော block
+A cool day. ⇒ အေးသော နေ့။
+12 > 30 is False... ⇒ 12 > 30 သည် False ဖြစ်သည်...
+...so both indented lines... ⇒ ...ထို့ကြောင့် ရွှေ့ထားသော စာကြောင်းနှစ်ကြောင်းလုံးကို...
+...are skipped. ⇒ ...ကျော်သည်။
+Execution continues here. ⇒ ဤနေရာမှ ဆက် run သည်။
+Independent ifs ⇒ သီးခြား if များ
+Read an age. ⇒ အသက်ကို ဖတ်သည်။
+First check... ⇒ ပထမ စစ်ဆေးမှု...
+...true for 20. ⇒ ...20 အတွက် မှန်သည်။
+Second check, separate from the first... ⇒ ပထမနှင့် သီးခြားဖြစ်သော ဒုတိယ စစ်ဆေးမှု...
+...also true. ⇒ ...လည်း မှန်သည်။
+Default then adjust ⇒ မူလတန်ဖိုး၊ ထို့နောက် ညှိခြင်း
+The normal price. ⇒ ပုံမှန် ဈေးနှုန်း။
+A boolean from the answer. ⇒ အဖြေမှ boolean တစ်ခု။
+Members only... ⇒ အဖွဲ့ဝင်များသာ...
+...get 10% off. ⇒ ...10% လျှော့ဈေး ရသည်။
+Always print the final price. ⇒ နောက်ဆုံးဈေးကို အမြဲ print သည်။
+Truthy text ⇒ Truthy စာသား
+The user may leave this empty. ⇒ အသုံးပြုသူက ဤနေရာကို အလွတ်ထားနိုင်သည်။
+Non-empty text is truthy. ⇒ အလွတ်မဟုတ်သော စာသားသည် truthy ဖြစ်သည်။
+Only greet by nickname if one was typed. ⇒ ချစ်စနိုးအမည် ရိုက်ထားမှသာ ၎င်းဖြင့် နှုတ်ဆက်သည်။
+Always runs. ⇒ အမြဲ run သည်။
+Warnings ⇒ သတိပေးချက်များ
+Discounts ⇒ လျှော့ဈေးများ
+Adjust a price only for members or coupons. ⇒ အဖွဲ့ဝင် သို့မဟုတ် coupon များအတွက်သာ ဈေးကို ညှိသည်။
+Report a problem only when input is invalid. ⇒ Input မမှန်မှသာ ပြဿနာကို ပြောသည်။
+Award a badge only when a target is reached. ⇒ ပန်းတိုင် ရောက်မှသာ badge ပေးသည်။
+Boolean expression or if statement? ⇒ Boolean expression လား၊ if statement လား။
+Last lesson printed conditions; now they choose what runs. ⇒ ပြီးခဲ့သော သင်ခန်းစာက အခြေအနေများကို print ခဲ့သည်။ ယခု ၎င်းတို့က မည်သည်ကို run မည် ရွေးသည်။
+always prints True/False ⇒ True/False ကို အမြဲ print သည်
+prints only when true ⇒ မှန်မှသာ print သည်
+Can run several lines ⇒ စာကြောင်းများစွာ run နိုင်သလား
+Yes, the whole block ⇒ ရသည်၊ block တစ်ခုလုံး
+Changes flow ⇒ Run သည့် လမ်းကြောင်းကို ပြောင်းသလား
+Every `if` line ends with a colon: SyntaxError. ⇒ `if` စာကြောင်းတိုင်းသည် colon ဖြင့် ဆုံးသည် - SyntaxError။
+Missing indent ⇒ Indentation ကျန်ခြင်း
+The block must be indented: IndentationError. ⇒ Block ကို ရွှေ့ထားရမည် - IndentationError။
+A line that should be inside ⇒ အတွင်းတွင် ရှိသင့်သော စာကြောင်း
+Only indented lines belong to the block. ⇒ ရွှေ့ထားသော စာကြောင်းများသာ block နှင့် သက်ဆိုင်သည်။
+Comparing booleans with == True ⇒ Boolean များကို == True ဖြင့် နှိုင်းယှဉ်ခြင်း
+The boolean is already the condition. ⇒ Boolean ကိုယ်တိုင်က အခြေအနေ ဖြစ်ပြီးသားပါ။
+Use 4 spaces per indent level. ⇒ Indentation အဆင့်တစ်ခုလျှင် space 4 ခု သုံးပါ။
+Keep blocks short; move long work into variables first. ⇒ Block များကို တိုတိုထားပါ။ ရှည်သောအလုပ်ကို variable များထဲ အရင် ရွှေ့ပါ။
+Write `if flag:` and `if not flag:` for booleans. ⇒ Boolean များအတွက် `if flag:` နှင့် `if not flag:` ဟု ရေးပါ။
+Use `pass` only as a temporary placeholder. ⇒ `pass` ကို ယာယီ နေရာကိုင်ရန်သာ သုံးပါ။
+Test both the true and the false case. ⇒ မှန်သည့်အခြေအနေနှင့် မှားသည့်အခြေအနေ နှစ်ခုလုံးကို စမ်းပါ။
+`if condition:` runs the indented block when the condition is truthy. ⇒ `if condition:` က အခြေအနေ truthy ဖြစ်လျှင် ရွှေ့ထားသော block ကို run သည်။
+The block is defined by indentation; it ends when the indent ends. ⇒ Block ကို indentation ဖြင့် သတ်မှတ်သည်။ Indentation ဆုံးလျှင် ၎င်းလည်း ဆုံးသည်။
+When false, the block is skipped and the program carries on. ⇒ မှားလျှင် block ကို ကျော်ပြီး program ဆက်သွားသည်။
+Separate `if` statements are checked independently. ⇒ သီးခြား `if` statement များကို တစ်ခုစီ သီးခြား စစ်သည်။
+Missing colons and indents are syntax errors. ⇒ Colon နှင့် indentation ကျန်ခြင်းသည် syntax error များ ဖြစ်သည်။
+The condition is true, then the last line always runs. ⇒ အခြေအနေ မှန်သည်၊ ထို့နောက် နောက်ဆုံးစာကြောင်းသည် အမြဲ run သည်။
+5 > 3 is True, so big prints. ⇒ 5 > 3 သည် True ဖြစ်သဖြင့် big ကို print သည်။
+end isn't in the block. ⇒ end သည် block ထဲတွင် မရှိပါ။
+Both indented lines are skipped. ⇒ ရွှေ့ထားသော စာကြောင်းနှစ်ကြောင်းလုံးကို ကျော်သည်။
+really is inside the block too. ⇒ really သည်လည်း block ထဲတွင် ရှိသည်။
+2 > 3 is False. ⇒ 2 > 3 သည် False ဖြစ်သည်။
+Two separate ifs: both are true. ⇒ သီးခြား if နှစ်ခု - နှစ်ခုလုံး မှန်သည်။
+The second if is checked too. ⇒ ဒုတိယ if ကိုလည်း စစ်သည်။
+The first if is true too. ⇒ ပထမ if လည်း မှန်သည်။
+An empty string is falsy. ⇒ String အလွတ်သည် falsy ဖြစ်သည်။
+"" is falsy, so Hi is skipped. ⇒ "" သည် falsy ဖြစ်သဖြင့် Hi ကို ကျော်သည်။
+Bye always prints. ⇒ Bye ကို အမြဲ print သည်။
+What ends an `if` block? ⇒ `if` block ကို မည်သည်က အဆုံးသတ်သနည်း။
+The first line indented less than the block ⇒ Block ထက် ရွှေ့ထားမှု နည်းသော ပထမစာကြောင်း
+A blank line ⇒ စာကြောင်းအလွတ်
+A semicolon ⇒ Semicolon
+The word end ⇒ end ဟူသော စကားလုံး
+Indentation defines the block. ⇒ Indentation က block ကို သတ်မှတ်သည်။
+Blank lines don't end blocks. ⇒ စာကြောင်းအလွတ်များက block ကို အဆုံးမသတ်ပါ။
+Python doesn't use semicolons for this. ⇒ Python က ဤအတွက် semicolon ကို မသုံးပါ။
+Python has no end keyword. ⇒ Python တွင် end keyword မရှိပါ။
+The if line needs a colon. ⇒ if စာကြောင်းတွင် colon လိုသည်။
+Complete the code so it prints `Hot`. ⇒ `Hot` ကို print စေရန် code ကို ဖြည့်ပါ။
+if, the condition, then a colon. ⇒ if၊ အခြေအနေ၊ ထို့နောက် colon။
+Runs when x is truthy ⇒ x သည် truthy ဖြစ်လျှင် run သည်
+Runs when x is falsy ⇒ x သည် falsy ဖြစ်လျှင် run သည်
+The colon ⇒ Colon
+Marks the block ⇒ Block ကို မှတ်သားသည်
+Arrange the lines so the program prints `Price: 8.0`. ⇒ Program က `Price: 8.0` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Default, condition, adjust inside the block, then print outside. ⇒ မူလတန်ဖိုး၊ အခြေအနေ၊ block ထဲတွင် ညှိ၊ ထို့နောက် အပြင်တွင် print ပါ။
+With `lives = 0`, print `Game over` only if lives is 0. ⇒ `lives = 0` ဖြင့် lives သည် 0 ဖြစ်မှသာ `Game over` ကို print ပါ။
+
+// == Lesson 3: if-else
+Choose between two blocks with `if` and `else`. ⇒ `if` နှင့် `else` ဖြင့် block နှစ်ခုကြား ရွေးရန်။
+Explain why exactly one of the two blocks runs. ⇒ Block နှစ်ခုမှ တစ်ခုတည်းသာ အတိအကျ run ရခြင်း အကြောင်းရင်းကို ရှင်းပြရန်။
+Replace two opposite `if` statements with one `if-else`. ⇒ ဆန့်ကျင်ဘက် `if` statement နှစ်ခုကို `if-else` တစ်ခုဖြင့် အစားထိုးရန်။
+Set a variable in both branches and use it afterwards. ⇒ Branch နှစ်ခုလုံးတွင် variable တစ်ခု သတ်မှတ်ပြီး နောက်မှ သုံးရန်။
+Validate input and report either success or a problem. ⇒ Input ကို စစ်ဆေးပြီး အောင်မြင်ကြောင်း သို့မဟုတ် ပြဿနာကို ပြောရန်။
+An `if` on its own does something **or nothing**. Often you need "this **or** that": pass or fail, in stock or sold out, correct or try again.\n\n`else` gives the `if` a second block that runs exactly when the condition is false. ⇒ `if` တစ်ခုတည်းသည် တစ်ခုခု လုပ်သည် **သို့မဟုတ် ဘာမှမလုပ်ပါ**။ "ဒါ **သို့မဟုတ်** ဟိုဟာ" ကို မကြာခဏ လိုသည် - အောင်/ကျ၊ ပစ္စည်းရှိ/ကုန်၊ မှန်/ထပ်ကြိုးစား။\n\n`else` က `if` ကို ဒုတိယ block တစ်ခု ပေးပြီး အခြေအနေ မှားသည့်အခါ အတိအကျ run သည်။
+An **if-else** statement runs one of two blocks:\n\n```\nif condition:\n    block A     # when the condition is truthy\nelse:\n    block B     # otherwise\n```\n\nExactly one block runs, never both and never neither. `else` has no condition of its own, and it lines up with its `if`. ⇒ **if-else** statement က block နှစ်ခုမှ တစ်ခုကို run သည် -\n\n```\nif condition:\n    block A     # when the condition is truthy\nelse:\n    block B     # otherwise\n```\n\nBlock တစ်ခုတည်းသာ အတိအကျ run သည် - နှစ်ခုလုံး မဟုတ်၊ တစ်ခုမှ မ run ခြင်းလည်း မရှိပါ။ `else` တွင် ကိုယ်ပိုင် အခြေအနေ မရှိဘဲ ၎င်း၏ `if` နှင့် တစ်တန်းတည်း ရှိသည်။
+- **Two outcomes**: pass/fail, win/lose, valid/invalid.\n- **Clearer than two ifs**: one condition, written once, so the two branches can't both run or both be skipped by mistake.\n- **Guaranteed values**: a variable set in both branches always exists afterwards. ⇒ - **ရလဒ်နှစ်မျိုး** - အောင်/ကျ၊ နိုင်/ရှုံး၊ မှန်ကန်/မမှန်ကန်။\n- **if နှစ်ခုထက် ပိုရှင်းသည်** - အခြေအနေတစ်ခုကို တစ်ခါသာ ရေးသဖြင့် branch နှစ်ခုလုံး မှားပြီး run ခြင်း သို့မဟုတ် ကျော်ခြင်း မဖြစ်နိုင်ပါ။\n- **သေချာသော တန်ဖိုးများ** - branch နှစ်ခုလုံးတွင် သတ်မှတ်ထားသော variable သည် နောက်ပိုင်းတွင် အမြဲ ရှိသည်။
+Python evaluates the condition once. If truthy, it runs the `if` block and jumps past the `else` block. If falsy, it skips the `if` block and runs the `else` block. Either way, execution continues after the whole statement.\n\nCompare with two separate ifs:\n\n```\nif score >= 50:\n    print("Pass")\nif score < 50:\n    print("Fail")\n```\n\nThis works, but repeats the condition in reverse, and it's easy to get the boundary wrong (`< 50` vs `<= 50`). `else` can't get it wrong. ⇒ Python က အခြေအနေကို တစ်ကြိမ် တွက်သည်။ Truthy ဖြစ်လျှင် `if` block ကို run ပြီး `else` block ကို ကျော်သည်။ Falsy ဖြစ်လျှင် `if` block ကို ကျော်ပြီး `else` block ကို run သည်။ မည်သို့ဖြစ်စေ statement တစ်ခုလုံး၏ နောက်မှ ဆက် run သည်။\n\nသီးခြား if နှစ်ခုနှင့် နှိုင်းယှဉ်ပါ -\n\n```\nif score >= 50:\n    print("Pass")\nif score < 50:\n    print("Fail")\n```\n\nအလုပ်လုပ်သော်လည်း အခြေအနေကို ပြောင်းပြန် ထပ်ရေးရပြီး နယ်နိမိတ် မှားရန် လွယ်သည် (`< 50` နှင့် `<= 50`)။ `else` က ၎င်းကို မမှားနိုင်ပါ။
+`else:` has no condition and ends with a colon. ⇒ `else:` တွင် အခြေအနေ မရှိဘဲ colon ဖြင့် ဆုံးသည်။
+It lines up with `if`. ⇒ `if` နှင့် တစ်တန်းတည်း ရှိသည်။
+Both blocks can contain several lines. ⇒ Block နှစ်ခုလုံးတွင် စာကြောင်းများစွာ ပါနိုင်သည်။
+Exactly one block runs. ⇒ Block တစ်ခုတည်းသာ အတိအကျ run သည်။
+Exactly one branch ⇒ Branch တစ်ခုတည်း အတိအကျ
+For any value, one of the two blocks runs. There's no case where both run and no case where neither does. That's the main difference from writing two `if` statements. ⇒ မည်သည့်တန်ဖိုးအတွက်မဆို block နှစ်ခုမှ တစ်ခု run သည်။ နှစ်ခုလုံး run သည့်အခါ မရှိ၊ တစ်ခုမှ မ run သည့်အခါလည်း မရှိပါ။ ၎င်းသည် `if` statement နှစ်ခု ရေးခြင်းနှင့် အဓိက ကွာခြားချက် ဖြစ်သည်။
+Setting values in both branches ⇒ Branch နှစ်ခုလုံးတွင် တန်ဖိုး သတ်မှတ်ခြင်း
+```\nif age >= 18:\n    ticket = "Adult"\nelse:\n    ticket = "Child"\nprint(ticket)\n```\n\nBecause one branch always runs, `ticket` always exists. With a single `if`, you'd need a default first. ⇒ ```\nif age >= 18:\n    ticket = "Adult"\nelse:\n    ticket = "Child"\nprint(ticket)\n```\n\nBranch တစ်ခု အမြဲ run သဖြင့် `ticket` သည် အမြဲ ရှိသည်။ `if` တစ်ခုတည်းဆိုလျှင် မူလတန်ဖိုးကို အရင် သတ်မှတ်ရမည်။
+Choosing the condition ⇒ အခြေအနေကို ရွေးခြင်း
+Put the **positive** or more common case in the `if` when you can: `if is_valid:` reads better than `if not is_valid:`. Both are correct; readability decides. ⇒ ဖြစ်နိုင်လျှင် **အပြုသဘော** သို့မဟုတ် ပိုအဖြစ်များသော အခြေအနေကို `if` တွင် ထားပါ - `if is_valid:` သည် `if not is_valid:` ထက် ဖတ်ရ ပိုကောင်းသည်။ နှစ်ခုလုံး မှန်သည်။ ဖတ်ရလွယ်မှုက ဆုံးဖြတ်သည်။
+Validation with else ⇒ else ဖြင့် စစ်ဆေးခြင်း
+```\ntext = input("Age: ")\nif text.isdigit():\n    age = int(text)\n    print("Next year:", age + 1)\nelse:\n    print("Please type a whole number.")\n```\n\nThe risky `int()` only runs in the branch where it's safe. ⇒ ```\ntext = input("Age: ")\nif text.isdigit():\n    age = int(text)\n    print("Next year:", age + 1)\nelse:\n    print("Please type a whole number.")\n```\n\nအန္တရာယ်ရှိသော `int()` သည် ဘေးကင်းသည့် branch တွင်သာ run သည်။
+Lines indented to the level of `if` and `else` after the whole statement run in every case. Put shared work there rather than copying it into both branches. ⇒ Statement တစ်ခုလုံး ပြီးနောက် `if` နှင့် `else` အဆင့်တွင် ရှိသော စာကြောင်းများသည် အခြေအနေတိုင်းတွင် run သည်။ တူညီသောအလုပ်ကို branch နှစ်ခုလုံးတွင် ကူးရေးမည့်အစား ထိုနေရာတွင် ထားပါ။
+Pass or fail ⇒ အောင် သို့မဟုတ် ကျ
+Read a score. ⇒ ရမှတ်ကို ဖတ်သည်။
+42 >= 50 is False... ⇒ 42 >= 50 သည် False ဖြစ်သည်...
+...so this is skipped... ⇒ ...ထို့ကြောင့် ဤစာကြောင်းကို ကျော်သည်...
+...and the else block... ⇒ ...ပြီးလျှင် else block က...
+...runs instead. ⇒ ...အစား run သည်။
+An odd number. ⇒ မဂဏန်း။
+Remainder 1, so the condition is False. ⇒ အကြွင်း 1 ဖြစ်သဖြင့် အခြေအနေသည် False ဖြစ်သည်။
+Setting a value both ways ⇒ နှစ်ဖက်လုံးတွင် တန်ဖိုး သတ်မှတ်ခြင်း
+Under 18... ⇒ 18 အောက်...
+...so this is skipped. ⇒ ...ထို့ကြောင့် ဤစာကြောင်းကို ကျော်သည်။
+ticket is set here. ⇒ ticket ကို ဤနေရာတွင် သတ်မှတ်သည်။
+It exists either way. ⇒ မည်သို့ဖြစ်စေ ၎င်း ရှိသည်။
+Read raw text. ⇒ မူရင်းစာသားကို ဖတ်သည်။
+int() is only reached when it's safe. ⇒ ဘေးကင်းမှသာ int() သို့ ရောက်သည်။
+...a friendly message, no crash. ⇒ ...ဖော်ရွေသော message၊ crash မဖြစ်ပါ။
+Shared code afterwards ⇒ နောက်က မျှသုံးသော code
+Nothing left. ⇒ ဘာမှ မကျန်တော့ပါ။
+Not above zero... ⇒ သုညထက် မကြီးပါ...
+...so this branch runs. ⇒ ...ထို့ကြောင့် ဤ branch run သည်။
+After the statement: always runs. ⇒ Statement ၏ နောက်တွင် - အမြဲ run သည်။
+Logins ⇒ Login ဝင်ခြင်းများ
+Correct password: welcome; otherwise: try again. ⇒ Password မှန်လျှင် - ကြိုဆိုသည်။ မဟုတ်လျှင် - ထပ်ကြိုးစားခိုင်းသည်။
+In stock: add to basket; otherwise: sold out. ⇒ ပစ္စည်းရှိလျှင် - ခြင်းထဲ ထည့်သည်။ မဟုတ်လျှင် - ကုန်သွားပြီ။
+Hit: score a point; otherwise: lose a life. ⇒ ထိလျှင် - အမှတ်ရသည်။ မဟုတ်လျှင် - အသက်တစ်ခု ဆုံးရှုံးသည်။
+Valid: save; otherwise: show an error. ⇒ မှန်ကန်လျှင် - သိမ်းသည်။ မဟုတ်လျှင် - error ပြသည်။
+Two ifs or if-else? ⇒ if နှစ်ခုလား၊ if-else လား။
+Both can print Pass or Fail. ⇒ နှစ်မျိုးလုံးက Pass သို့မဟုတ် Fail ကို print နိုင်သည်။
+Two `if`s ⇒ `if` နှစ်ခု
+Condition written ⇒ အခြေအနေ ရေးရသည့် အကြိမ်
+twice (once reversed) ⇒ နှစ်ကြိမ် (တစ်ကြိမ်က ပြောင်းပြန်)
+once ⇒ တစ်ကြိမ်
+Both could run ⇒ နှစ်ခုလုံး run နိုင်သလား
+yes, if the conditions overlap ⇒ ရသည်၊ အခြေအနေများ ထပ်နေလျှင်
+never ⇒ ဘယ်တော့မှ
+Neither could run ⇒ တစ်ခုမှ မ run ခြင်း ဖြစ်နိုင်သလား
+yes, if there's a gap ⇒ ဖြစ်နိုင်သည်၊ ကွက်လပ် ရှိလျှင်
+the checks are independent ⇒ စစ်ဆေးမှုများ သီးခြားစီ ဖြစ်လျှင်
+exactly one of two outcomes ⇒ ရလဒ်နှစ်ခုမှ တစ်ခု အတိအကျ
+A condition on else ⇒ else တွင် အခြေအနေ ထည့်ခြင်း
+`else` never takes a condition: SyntaxError. ⇒ `else` က ဘယ်တော့မှ အခြေအနေ မယူပါ - SyntaxError။
+else not lined up ⇒ else တစ်တန်းတည်း မဖြစ်ခြင်း
+`else` must line up with its `if`. ⇒ `else` သည် ၎င်း၏ `if` နှင့် တစ်တန်းတည်း ဖြစ်ရမည်။
+A gap between two ifs ⇒ if နှစ်ခုကြား ကွက်လပ်
+Two hand-written opposites can leave gaps; `else` can't. ⇒ လက်ဖြင့်ရေးသော ဆန့်ကျင်ဘက်နှစ်ခုတွင် ကွက်လပ် ကျန်နိုင်သည်။ `else` တွင် မကျန်နိုင်ပါ။
+Repeating shared code ⇒ မျှသုံးသော code ကို ထပ်ရေးခြင်း
+Move lines both branches share after the statement. ⇒ Branch နှစ်ခုလုံးတွင် ပါသော စာကြောင်းများကို statement နောက်သို့ ရွှေ့ပါ။
+Use `if-else` whenever there are exactly two outcomes. ⇒ ရလဒ်နှစ်မျိုး အတိအကျ ရှိတိုင်း `if-else` ကို သုံးပါ။
+Put the positive case first. ⇒ အပြုသဘော အခြေအနေကို အရင်ထားပါ။
+Set a variable in both branches so it always exists. ⇒ Variable အမြဲ ရှိစေရန် branch နှစ်ခုလုံးတွင် သတ်မှတ်ပါ။
+Move shared code after the statement. ⇒ မျှသုံးသော code ကို statement နောက်သို့ ရွှေ့ပါ။
+Test a value on each side of the boundary. ⇒ နယ်နိမိတ်၏ တစ်ဖက်စီက တန်ဖိုးတစ်ခုစီကို စမ်းပါ။
+`if ... else` runs exactly one of two blocks. ⇒ `if ... else` က block နှစ်ခုမှ တစ်ခုတည်းကို အတိအကျ run သည်။
+`else` has no condition and lines up with `if`. ⇒ `else` တွင် အခြေအနေ မရှိဘဲ `if` နှင့် တစ်တန်းတည်း ရှိသည်။
+It replaces two opposite `if` statements and avoids gaps. ⇒ ၎င်းက ဆန့်ကျင်ဘက် `if` statement နှစ်ခုကို အစားထိုးပြီး ကွက်လပ်များကို ရှောင်သည်။
+Variables set in both branches always exist afterwards. ⇒ Branch နှစ်ခုလုံးတွင် သတ်မှတ်ထားသော variable များသည် နောက်ပိုင်းတွင် အမြဲ ရှိသည်။
+Code after the statement runs in every case. ⇒ Statement နောက်က code သည် အခြေအနေတိုင်းတွင် run သည်။
+0 > 0 is False, so else runs. ⇒ 0 > 0 သည် False ဖြစ်သဖြင့် else run သည်။
+0 isn't greater than 0. ⇒ 0 သည် 0 ထက် မကြီးပါ။
+Only one branch runs. ⇒ Branch တစ်ခုတည်းသာ run သည်။
+4 % 2 is 0, which is falsy. ⇒ 4 % 2 သည် 0 ဖြစ်ပြီး falsy ဖြစ်သည်။
+The remainder 0 is falsy. ⇒ အကြွင်း 0 သည် falsy ဖြစ်သည်။
+The value isn't printed. ⇒ တန်ဖိုးကို မ print ပါ။
+The if branch sets t to "A". ⇒ if branch က t ကို "A" ဟု သတ်မှတ်သည်။
+20 >= 18 is True. ⇒ 20 >= 18 သည် True ဖြစ်သည်။
+t is set in one of the branches. ⇒ t ကို branch များထဲမှ တစ်ခုတွင် သတ်မှတ်သည်။
+50 is neither above nor below 50: the gap. ⇒ 50 သည် 50 ထက် မကြီး၊ မငယ်ပါ - ကွက်လပ် ဖြစ်သည်။
+50 > 50 is False. ⇒ 50 > 50 သည် False ဖြစ်သည်။
+50 < 50 is False. ⇒ 50 < 50 သည် False ဖြစ်သည်။
+What's wrong with `else x < 0:`? ⇒ `else x < 0:` တွင် ဘာမှားနေသနည်း။
+else can't have a condition ⇒ else တွင် အခြေအနေ မထားနိုင်ပါ
+It needs brackets ⇒ ကွင်းများ လိုသည်
+It should be else if ⇒ else if ဖြစ်သင့်သည်
+else always means "otherwise". ⇒ else သည် အမြဲ "မဟုတ်လျှင်" ဟု အဓိပ္ပာယ်ရသည်။
+Brackets don't help. ⇒ ကွင်းများက မကူညီပါ။
+Python spells that elif (next lesson). ⇒ Python က ၎င်းကို elif ဟု ရေးသည် (နောက်သင်ခန်းစာ)။
+It's a SyntaxError. ⇒ ၎င်းသည် SyntaxError ဖြစ်သည်။
+else can't take a condition. ⇒ else က အခြေအနေ မယူနိုင်ပါ။
+Complete the code so it prints `Sold out`. ⇒ `Sold out` ကို print စေရန် code ကို ဖြည့်ပါ။
+else with a colon. ⇒ colon ပါသော else။
+Starts the decision ⇒ ဆုံးဖြတ်ချက်ကို စသည်
+Runs when the condition is false ⇒ အခြေအနေ မှားလျှင် run သည်
+Ends both header lines ⇒ ခေါင်းစာကြောင်း နှစ်ကြောင်းလုံးကို အဆုံးသတ်သည်
+Runs in every case ⇒ အခြေအနေတိုင်းတွင် run သည်
+Arrange the lines so the program prints `Child`. ⇒ Program က `Child` ကို print စေရန် စာကြောင်းများကို စီပါ။
+The condition, then each branch with its block. ⇒ အခြေအနေ၊ ထို့နောက် branch တစ်ခုစီနှင့် ၎င်း၏ block။
+With `n = 5`, print `odd` or `even` using if-else. ⇒ `n = 5` ဖြင့် if-else သုံးပြီး `odd` သို့မဟုတ် `even` ကို print ပါ။
+
+// == Lesson 4: if-elif-else
+Choose between three or more outcomes with `elif`. ⇒ `elif` ဖြင့် ရလဒ်သုံးမျိုး သို့မဟုတ် ပိုများသည်တို့ကြား ရွေးရန်။
+Explain that only the first true branch runs. ⇒ ပထမဆုံး မှန်သော branch သာ run ကြောင်း ရှင်းပြရန်။
+Order conditions so ranges don't overlap wrongly. ⇒ အပိုင်းအခြားများ မှားပြီး မထပ်စေရန် အခြေအနေများကို အစဉ်လိုက် စီရန်။
+Decide when to include a final `else`. ⇒ နောက်ဆုံး `else` ကို ဘယ်အချိန် ထည့်ရမည် ဆုံးဖြတ်ရန်။
+Turn grade boundaries and price bands into `elif` chains. ⇒ အဆင့်သတ်မှတ်ချက်များနှင့် ဈေးအုပ်စုများကို `elif` chain များအဖြစ် ပြောင်းရန်။
+Many decisions have more than two outcomes. A grade can be A, B, C or fail. A traffic light is red, amber or green. A parcel is small, medium, large or too big.\n\n`elif` (short for "else if") adds as many extra conditions as you need, and Python picks **one** branch. ⇒ ဆုံးဖြတ်ချက်များစွာတွင် ရလဒ် နှစ်မျိုးထက် ပိုသည်။ အဆင့်သည် A, B, C သို့မဟုတ် ကျရှုံး ဖြစ်နိုင်သည်။ မီးပွိုင့်သည် အနီ၊ အဝါ သို့မဟုတ် အစိမ်း ဖြစ်သည်။ ပါဆယ်သည် အသေး၊ အလတ်၊ အကြီး သို့မဟုတ် ကြီးလွန်းသည်။\n\n`elif` ("else if" ၏ အတိုကောက်) က သင်လိုသလောက် အခြေအနေများ ထပ်ထည့်ပေးပြီး Python က branch **တစ်ခု** ကို ရွေးသည်။
+An **if-elif-else chain** checks conditions in order and runs the block of the **first** one that is true:\n\n```\nif condition1:\n    block 1\nelif condition2:\n    block 2\nelif condition3:\n    block 3\nelse:\n    block 4      # none were true\n```\n\nYou can have any number of `elif`s. The `else` is optional: without it, possibly no block runs. ⇒ **if-elif-else chain** က အခြေအနေများကို အစဉ်လိုက် စစ်ပြီး **ပထမဆုံး** မှန်သည့်တစ်ခု၏ block ကို run သည် -\n\n```\nif condition1:\n    block 1\nelif condition2:\n    block 2\nelif condition3:\n    block 3\nelse:\n    block 4      # none were true\n```\n\n`elif` မည်မျှမဆို ထည့်နိုင်သည်။ `else` သည် မထည့်လည်း ရသည် - မပါလျှင် block တစ်ခုမှ မ run ခြင်း ဖြစ်နိုင်သည်။
+- **Bands and ranges**: grades, tax bands, shipping sizes, age groups.\n- **Menus**: option 1, 2, 3, or "invalid choice".\n- **One outcome guaranteed**: unlike several `if`s, at most one branch runs.\n- **Simpler conditions**: each `elif` already knows the earlier ones were false. ⇒ - **အုပ်စုများနှင့် အပိုင်းအခြားများ** - အဆင့်များ၊ အခွန်နှုန်းများ၊ ပို့ဆောင်မှု အရွယ်အစားများ၊ အသက်အုပ်စုများ။\n- **Menu များ** - ရွေးစရာ 1, 2, 3 သို့မဟုတ် "invalid choice"။\n- **ရလဒ်တစ်ခုတည်း သေချာသည်** - `if` များစွာနှင့် မတူဘဲ branch အများဆုံး တစ်ခုသာ run သည်။\n- **ပိုရိုးရှင်းသော အခြေအနေများ** - `elif` တစ်ခုစီက အရင်အခြေအနေများ မှားခဲ့ကြောင်း သိပြီးသား ဖြစ်သည်။
+Python checks each condition from the top. The first truthy one wins: its block runs and **the rest of the chain is skipped**, even if later conditions are also true. If none is true, the `else` block runs (if there is one).\n\nBecause earlier conditions are known to be false, later ones can be simpler:\n\n```\nif score >= 70:\n    grade = "A"\nelif score >= 60:      # here score is already known to be < 70\n    grade = "B"\n```\n\nOrder matters. Checking `score >= 60` **before** `score >= 70` would give every A student a B. ⇒ Python က အခြေအနေတစ်ခုစီကို အပေါ်မှ စစ်သည်။ ပထမဆုံး truthy ဖြစ်သည့်တစ်ခုက အနိုင်ရသည် - ၎င်း၏ block ကို run ပြီး နောက်က အခြေအနေများ မှန်နေလျှင်ပင် **chain ၏ ကျန်အပိုင်းကို ကျော်သည်**။ တစ်ခုမှ မမှန်လျှင် `else` block (ရှိလျှင်) ကို run သည်။\n\nအရင်အခြေအနေများ မှားကြောင်း သိပြီးသားဖြစ်သဖြင့် နောက်အခြေအနေများကို ပိုရိုးရှင်းစွာ ရေးနိုင်သည် -\n\n```\nif score >= 70:\n    grade = "A"\nelif score >= 60:      # here score is already known to be < 70\n    grade = "B"\n```\n\nအစီအစဉ်က အရေးကြီးသည်။ `score >= 60` ကို `score >= 70` ၏ **အရင်** စစ်လျှင် A ရသင့်သူတိုင်း B ရသွားမည်။
+`elif` takes a condition and a colon. ⇒ `elif` က အခြေအနေတစ်ခုနှင့် colon တစ်ခု ယူသည်။
+Only the first true branch runs. ⇒ ပထမဆုံး မှန်သော branch သာ run သည်။
+Order conditions from most to least specific. ⇒ အခြေအနေများကို အတိကျဆုံးမှ အကျယ်ဆုံးသို့ စီပါ။
+`else` catches everything left over. ⇒ `else` က ကျန်သမျှ အားလုံးကို ဖမ်းသည်။
+First true branch wins ⇒ ပထမဆုံး မှန်သော branch အနိုင်ရသည်
+```\nn = 100\nif n > 10:\n    print("big")\nelif n > 50:\n    print("huge")     # never reached for 100!\n```\n\nOnce `n > 10` is true, the chain is done. Always ask: "could an earlier condition steal this case?" ⇒ ```\nn = 100\nif n > 10:\n    print("big")\nelif n > 50:\n    print("huge")     # never reached for 100!\n```\n\n`n > 10` မှန်သည်နှင့် chain ပြီးသည်။ "အရင်အခြေအနေတစ်ခုက ဤကိစ္စကို လုယူသွားနိုင်သလား" ဟု အမြဲ မေးပါ။
+Ordering ranges ⇒ အပိုင်းအခြားများကို စီခြင်း
+For "at least" boundaries, go from the **highest** down. For "below" boundaries, go from the **lowest** up:\n\n```\nif temp < 0:\n    feel = "freezing"\nelif temp < 15:\n    feel = "cold"\nelif temp < 25:\n    feel = "mild"\nelse:\n    feel = "hot"\n``` ⇒ "အနည်းဆုံး" နယ်နိမိတ်များအတွက် **အမြင့်ဆုံး** မှ အောက်သို့ သွားပါ။ "အောက်" နယ်နိမိတ်များအတွက် **အနိမ့်ဆုံး** မှ အပေါ်သို့ သွားပါ -\n\n```\nif temp < 0:\n    feel = "freezing"\nelif temp < 15:\n    feel = "cold"\nelif temp < 25:\n    feel = "mild"\nelse:\n    feel = "hot"\n```
+With or without else ⇒ else ပါ သို့မဟုတ် မပါ
+Use `else` when every possible value needs an outcome. Leave it out when "none of these" really should do nothing. For menus, an `else` that says "Invalid choice" catches typos. ⇒ ဖြစ်နိုင်သော တန်ဖိုးတိုင်းအတွက် ရလဒ် လိုလျှင် `else` ကို သုံးပါ။ "တစ်ခုမှ မဟုတ်" လျှင် တကယ် ဘာမှမလုပ်သင့်ပါက ချန်ထားပါ။ Menu များအတွက် "Invalid choice" ဟု ပြောသော `else` က စာရိုက်မှားများကို ဖမ်းသည်။
+elif chain or separate ifs? ⇒ elif chain လား၊ သီးခြား if များလား။
+| | `elif` chain | Separate `if`s |\n|---|---|---|\n| Branches run | at most one | any number |\n| Later checks | skipped after a match | always checked |\n| Use for | one category | independent extras | ⇒ | | `elif` chain | သီးခြား `if` များ |\n|---|---|---|\n| Run သော branch | အများဆုံး တစ်ခု | မည်မျှမဆို |\n| နောက်က စစ်ဆေးမှုများ | ကိုက်ညီပြီးနောက် ကျော်သည် | အမြဲ စစ်သည် |\n| သုံးရန် | အမျိုးအစား တစ်ခုတည်း | သီးခြား အပိုများ |
+Menus ⇒ Menu များ
+```\nchoice = input("1) Start 2) Help 3) Quit: ")\nif choice == "1":\n    print("Starting...")\nelif choice == "2":\n    print("Help page")\nelif choice == "3":\n    print("Bye")\nelse:\n    print("Invalid choice")\n```\n\nThe next lessons show two alternatives: the ternary expression for two-way values and `match-case` for menus like this. ⇒ ```\nchoice = input("1) Start 2) Help 3) Quit: ")\nif choice == "1":\n    print("Starting...")\nelif choice == "2":\n    print("Help page")\nelif choice == "3":\n    print("Bye")\nelse:\n    print("Invalid choice")\n```\n\nနောက်သင်ခန်းစာများက အခြားနည်းနှစ်မျိုးကို ပြသည် - ရွေးစရာနှစ်ခုရှိသော တန်ဖိုးများအတွက် ternary expression နှင့် ဤကဲ့သို့ menu များအတွက် `match-case`။
+Grades ⇒ အဆင့်များ
+64 >= 70? No. ⇒ 64 >= 70 လား။ မဟုတ်ပါ။
+64 >= 60? Yes: this branch wins... ⇒ 64 >= 60 လား။ ဟုတ်သည် - ဤ branch အနိုင်ရသည်...
+...and prints B. ⇒ ...ပြီးလျှင် B ကို print သည်။
+Skipped: the chain is finished. ⇒ ကျော်သည် - chain ပြီးသွားပြီ။
+Temperature bands ⇒ အပူချိန် အုပ်စုများ
+A spring day. ⇒ နွေဦးနေ့တစ်နေ့။
+Below 0? No. ⇒ 0 အောက်လား။ မဟုတ်ပါ။
+Below 15? No. ⇒ 15 အောက်လား။ မဟုတ်ပါ။
+Below 25? Yes. ⇒ 25 အောက်လား။ ဟုတ်သည်။
+mild wins. ⇒ mild အနိုင်ရသည်။
+Not reached. ⇒ ဤနေရာသို့ မရောက်ပါ။
+feel was set in exactly one branch. ⇒ feel ကို branch တစ်ခုတည်းတွင် အတိအကျ သတ်မှတ်ခဲ့သည်။
+Wrong order ⇒ အစီအစဉ် မှားခြင်း
+A large number. ⇒ ဂဏန်းကြီးတစ်ခု။
+True first... ⇒ အရင် မှန်သည်...
+...so big prints... ⇒ ...ထို့ကြောင့် big ကို print သည်...
+...and this check never happens. ⇒ ...ပြီးလျှင် ဤစစ်ဆေးမှု ဘယ်တော့မှ မဖြစ်ပါ။
+A typed option. ⇒ ရိုက်ထည့်သော ရွေးချယ်မှု။
+Not 1... ⇒ 1 မဟုတ်...
+...not 2... ⇒ ...2 မဟုတ်...
+...not 3... ⇒ ...3 မဟုတ်...
+...so else catches it. ⇒ ...ထို့ကြောင့် else က ဖမ်းသည်။
+No else needed ⇒ else မလိုပါ
+Not enough for a medal. ⇒ ဆုတံဆိပ်အတွက် မလုံလောက်ပါ။
+No... ⇒ မဟုတ်ပါ...
+...and no. ⇒ ...ဤတစ်ခုလည်း မဟုတ်ပါ။
+No else: nothing extra prints. This line always runs. ⇒ else မရှိပါ - ထပ်ဆောင်း ဘာမှ မ print ပါ။ ဤစာကြောင်း အမြဲ run သည်။
+Grading ⇒ အဆင့်ပေးခြင်း
+Marks turned into grades. ⇒ ရမှတ်များကို အဆင့်များသို့ ပြောင်းခြင်း။
+Pricing ⇒ ဈေးသတ်မှတ်ခြင်း
+Tickets priced by age band; postage by weight band. ⇒ အသက်အုပ်စုအလိုက် လက်မှတ်ဈေး၊ အလေးချိန်အုပ်စုအလိုက် စာပို့ခ။
+Choosing an action from a typed option. ⇒ ရိုက်ထည့်သော ရွေးချယ်မှုမှ လုပ်ဆောင်ချက် ရွေးခြင်း။
+Status lights ⇒ အခြေအနေပြ မီးများ
+Green, amber or red depending on a measurement. ⇒ တိုင်းတာချက်အလိုက် အစိမ်း၊ အဝါ သို့မဟုတ် အနီ။
+Three ways to decide ⇒ ဆုံးဖြတ်သည့် နည်းသုံးနည်း
+Which statement fits the number of outcomes? ⇒ ရလဒ်အရေအတွက်နှင့် မည်သည့် statement ကိုက်ညီသနည်း။
+Outcomes ⇒ ရလဒ်များ
+do it or don't ⇒ လုပ်မည် သို့မဟုတ် မလုပ်ပါ
+warn if low battery ⇒ battery နည်းလျှင် သတိပေးသည်
+exactly two ⇒ နှစ်ခု အတိအကျ
+pass or fail ⇒ အောင် သို့မဟုတ် ကျ
+three or more (exactly one) ⇒ သုံးခု သို့မဟုတ် ပိုများ (တစ်ခု အတိအကျ run)
+grades A, B, C, Fail ⇒ အဆင့် A, B, C, Fail
+several, or none ⇒ များစွာ သို့မဟုတ် တစ်ခုမှ မရှိ
+medal or no medal ⇒ ဆုတံဆိပ် ရ သို့မဟုတ် မရ
+Wrong order of ranges ⇒ အပိုင်းအခြားများ၏ အစီအစဉ် မှားခြင်း
+The first true condition wins; put the strictest first. ⇒ ပထမဆုံး မှန်သော အခြေအနေက အနိုင်ရသည်။ အတင်းကျပ်ဆုံးကို အရင်ထားပါ။
+Writing else if ⇒ else if ဟု ရေးခြင်း
+Python spells it `elif`: SyntaxError otherwise. ⇒ Python က `elif` ဟု ရေးသည် - မဟုတ်လျှင် SyntaxError ဖြစ်သည်။
+Separate ifs where one answer is wanted ⇒ အဖြေတစ်ခုသာ လိုသည့်နေရာတွင် သီးခြား if များ
+Separate ifs can all run; an `elif` chain runs at most one. ⇒ သီးခြား if များ အားလုံး run နိုင်သည်။ `elif` chain က အများဆုံး တစ်ခုသာ run သည်။
+Repeating what's already known ⇒ သိပြီးသားကို ထပ်ရေးခြင်း
+Each `elif` already knows the earlier conditions were false. ⇒ `elif` တစ်ခုစီက အရင်အခြေအနေများ မှားခဲ့ကြောင်း သိပြီးသား ဖြစ်သည်။
+Order ranges so the first true condition is the right one. ⇒ ပထမဆုံး မှန်သော အခြေအနေက အဖြေမှန် ဖြစ်စေရန် အပိုင်းအခြားများကို စီပါ။
+Don't repeat conditions earlier branches already ruled out. ⇒ အရင် branch များက ဖယ်ပြီးသား အခြေအနေများကို ထပ်မရေးပါနှင့်။
+End with `else` when every value needs an outcome. ⇒ တန်ဖိုးတိုင်းအတွက် ရလဒ် လိုလျှင် `else` ဖြင့် ဆုံးပါ။
+Use an `else` that reports "invalid" for menus. ⇒ Menu များအတွက် "invalid" ဟု ပြောသော `else` ကို သုံးပါ။
+Test a value in every band and on every boundary. ⇒ အုပ်စုတိုင်းနှင့် နယ်နိမိတ်တိုင်းရှိ တန်ဖိုးတစ်ခုစီကို စမ်းပါ။
+`elif` adds more conditions to an `if`. ⇒ `elif` က `if` တွင် အခြေအနေများ ထပ်ထည့်သည်။
+Conditions are checked in order; only the first true branch runs. ⇒ အခြေအနေများကို အစဉ်လိုက် စစ်သည်။ ပထမဆုံး မှန်သော branch သာ run သည်။
+`else` runs when none of the conditions were true. ⇒ အခြေအနေ တစ်ခုမှ မမှန်လျှင် `else` run သည်။
+Order matters: put the strictest conditions first. ⇒ အစီအစဉ် အရေးကြီးသည် - အတင်းကျပ်ဆုံး အခြေအနေများကို အရင်ထားပါ။
+Use separate `if`s only for independent checks. ⇒ သီးခြား စစ်ဆေးမှုများအတွက်သာ သီးခြား `if` များကို သုံးပါ။
+15 > 20 is false; 15 > 10 is true. ⇒ 15 > 20 သည် မှားသည်။ 15 > 10 သည် မှန်သည်။
+15 isn't above 20. ⇒ 15 သည် 20 ထက် မကြီးပါ။
+An earlier branch was true. ⇒ အရင် branch တစ်ခု မှန်ခဲ့သည်။
+The first true branch wins; the rest are skipped. ⇒ ပထမဆုံး မှန်သော branch အနိုင်ရသည်။ ကျန်သည်များကို ကျော်သည်။
+x > 10 is checked first and is true. ⇒ x > 10 ကို အရင် စစ်ပြီး မှန်သည်။
+Only one branch of a chain runs. ⇒ Chain တစ်ခုမှ branch တစ်ခုသာ run သည်။
+-5 < 0 wins; then the chain ends. ⇒ -5 < 0 အနိုင်ရပြီး chain ဆုံးသည်။
+The first condition is already true. ⇒ ပထမအခြေအနေ မှန်ပြီးသား ဖြစ်သည်။
+No condition is true and there's no else. ⇒ အခြေအနေ တစ်ခုမှ မမှန်၊ else လည်း မရှိပါ။
+5 > 8 is False. ⇒ 5 > 8 သည် False ဖြစ်သည်။
+5 > 10 is False. ⇒ 5 > 10 သည် False ဖြစ်သည်။
+How many branches of an if-elif-else chain can run? ⇒ if-elif-else chain တစ်ခုမှ branch မည်မျှ run နိုင်သနည်း။
+Exactly one ⇒ တစ်ခု အတိအကျ
+At most one, even with else ⇒ else ပါလျှင်ပင် အများဆုံး တစ်ခု
+All the true ones ⇒ မှန်သမျှ အားလုံး
+Two ⇒ နှစ်ခု
+With an else, exactly one runs. ⇒ else ပါလျှင် တစ်ခု အတိအကျ run သည်။
+The else guarantees one runs. ⇒ else က တစ်ခု run ရန် အာမခံသည်။
+That's separate ifs. ⇒ ၎င်းသည် သီးခြား if များ ဖြစ်သည်။
+Only one ever runs. ⇒ အမြဲ တစ်ခုသာ run သည်။
+Python spells it elif. ⇒ Python က elif ဟု ရေးသည်။
+Complete the code so it prints `B`. ⇒ `B` ကို print စေရန် code ကို ဖြည့်ပါ။
+elif for the next condition, else for the rest. ⇒ နောက်အခြေအနေအတွက် elif၊ ကျန်သည်အတွက် else။
+The first condition ⇒ ပထမ အခြေအနေ
+Another condition, checked only if earlier ones were false ⇒ အရင်အခြေအနေများ မှားမှသာ စစ်သော နောက်ထပ် အခြေအနေ
+Runs when no condition was true ⇒ အခြေအနေ တစ်ခုမှ မမှန်လျှင် run သည်
+Order of conditions ⇒ အခြေအနေများ၏ အစီအစဉ်
+Decides which branch wins ⇒ မည်သည့် branch အနိုင်ရမည်ကို ဆုံးဖြတ်သည်
+Arrange the lines so the program prints `mild`. ⇒ Program က `mild` ကို print စေရန် စာကြောင်းများကို စီပါ။
+The chain from the lowest band up. ⇒ အနိမ့်ဆုံး အုပ်စုမှ အပေါ်သို့ စီထားသော chain။
+With `n = 0`, print `positive`, `negative` or `zero` using if-elif-else. ⇒ `n = 0` ဖြင့် if-elif-else သုံးပြီး `positive`, `negative` သို့မဟုတ် `zero` ကို print ပါ။
+
+// == Lesson 5: Nested conditions
+Put an `if` statement inside another `if`, `elif` or `else` block. ⇒ `if` statement တစ်ခုကို အခြား `if`, `elif` သို့မဟုတ် `else` block ထဲတွင် ထည့်ရန်။
+Trace which blocks run in nested code. ⇒ ထပ်ဆင့် code တွင် မည်သည့် block များ run သည်ကို လိုက်ကြည့်ရန်။
+Use nesting when a second question only makes sense after the first. ⇒ ပထမမေးခွန်း ပြီးမှသာ ဒုတိယမေးခွန်း အဓိပ္ပာယ်ရှိလျှင် nesting ကို သုံးရန်။
+Flatten unnecessary nesting with `and` or `elif`. ⇒ မလိုအပ်သော nesting ကို `and` သို့မဟုတ် `elif` ဖြင့် ပြားရန်။
+Use early checks to keep nesting shallow. ⇒ Nesting ကို တိမ်စေရန် စောစောစီးစီး စစ်ဆေးမှုများကို သုံးရန်။
+Some decisions come in stages. First: is the user logged in? Only **then**: are they an admin? First: is the input a number? Only **then**: is it in range?\n\nPutting an `if` inside another `if` is called **nesting**. It's powerful, but deep nesting quickly gets hard to read, so this lesson also shows how to keep it flat. ⇒ ဆုံးဖြတ်ချက်အချို့သည် အဆင့်ဆင့် လာသည်။ အရင် - အသုံးပြုသူ login ဝင်ထားသလား။ **ထို့နောက်မှသာ** - admin ဖြစ်သလား။ အရင် - input သည် ဂဏန်းလား။ **ထို့နောက်မှသာ** - အပိုင်းအခြားထဲတွင် ရှိသလား။\n\n`if` တစ်ခုကို အခြား `if` ထဲ ထည့်ခြင်းကို **nesting** ဟု ခေါ်သည်။ အစွမ်းထက်သော်လည်း နက်လွန်းလျှင် ဖတ်ရ မြန်မြန် ခက်လာသဖြင့် ဤသင်ခန်းစာက ၎င်းကို ပြားအောင် ထားနည်းကိုလည်း ပြသည်။
+A **nested condition** is an `if` statement inside the block of another `if`, `elif` or `else`:\n\n```\nif outer_condition:\n    if inner_condition:\n        both are true\n    else:\n        outer true, inner false\nelse:\n    outer false\n```\n\nThe inner `if` is only checked when the outer block runs. Each level is indented 4 more spaces. ⇒ **Nested condition** ဆိုသည်မှာ အခြား `if`, `elif` သို့မဟုတ် `else` ၏ block ထဲရှိ `if` statement ဖြစ်သည် -\n\n```\nif outer_condition:\n    if inner_condition:\n        both are true\n    else:\n        outer true, inner false\nelse:\n    outer false\n```\n\nအပြင် block run မှသာ အတွင်း `if` ကို စစ်သည်။ အဆင့်တစ်ခုစီကို space 4 ခု ထပ်ရွှေ့သည်။
+- **Staged questions**: the second check only makes sense after the first passes.\n- **Safety**: check that input is a number before checking its range.\n- **Different follow-ups**: each branch of the outer decision can ask its own next question. ⇒ - **အဆင့်ဆင့် မေးခွန်းများ** - ပထမစစ်ဆေးမှု အောင်မှသာ ဒုတိယက အဓိပ္ပာယ်ရှိသည်။\n- **ဘေးကင်းမှု** - အပိုင်းအခြားကို မစစ်မီ input သည် ဂဏန်း ဟုတ်မဟုတ် စစ်ပါ။\n- **မတူသော နောက်ဆက်တွဲများ** - အပြင်ဆုံးဖြတ်ချက်၏ branch တစ်ခုစီက ကိုယ်ပိုင် နောက်မေးခွန်းကို မေးနိုင်သည်။
+Python runs nested code exactly as you'd expect: it checks the outer condition; if true, it enters the block and meets the inner `if` like any other statement.\n\nIndentation shows which `else` belongs to which `if`: an `else` pairs with the `if` at the **same** indentation.\n\nNesting two `if`s with nothing else in the outer block is the same as one `if` with `and`:\n\n```\nif a:              if a and b:\n    if b:      =>      do_it()\n        do_it()\n```\n\nPrefer the flat version unless the outer block needs its own `else` or other code. ⇒ Python က ထပ်ဆင့် code ကို သင်မျှော်လင့်သည့်အတိုင်း run သည် - အပြင်အခြေအနေကို စစ်သည်။ မှန်လျှင် block ထဲ ဝင်ပြီး အတွင်း `if` ကို အခြား statement များကဲ့သို့ပင် တွေ့သည်။\n\nIndentation က မည်သည့် `else` သည် မည်သည့် `if` နှင့် ဆိုင်သည်ကို ပြသည် - `else` သည် indentation **တူသော** `if` နှင့် တွဲသည်။\n\nအပြင် block တွင် အခြားဘာမှမပါဘဲ `if` နှစ်ခု ထပ်ထားခြင်းသည် `and` ပါသော `if` တစ်ခုနှင့် တူသည် -\n\n```\nif a:              if a and b:\n    if b:      =>      do_it()\n        do_it()\n```\n\nအပြင် block တွင် ကိုယ်ပိုင် `else` သို့မဟုတ် အခြား code မလိုလျှင် ပြားသောပုံစံကို ဦးစားပေးပါ။
+The inner `if` is indented inside the outer block. ⇒ အတွင်း `if` ကို အပြင် block ထဲတွင် ရွှေ့ထားသည်။
+An `else` pairs with the `if` at the same indent. ⇒ `else` သည် indentation တူသော `if` နှင့် တွဲသည်။
+The inner check only happens when the outer one is true. ⇒ အပြင်စစ်ဆေးမှု မှန်မှသာ အတွင်းစစ်ဆေးမှု ဖြစ်သည်။
+Keep nesting to two or three levels. ⇒ Nesting ကို နှစ်ဆင့် သို့မဟုတ် သုံးဆင့်သာ ထားပါ။
+Tracing nested code ⇒ ထပ်ဆင့် code ကို လိုက်ကြည့်ခြင်း
+Work from the outside in. For `logged_in = True`, `is_admin = False`: the outer `if` is true, so "Welcome back" prints; then the inner `if` is false, so its `else` prints "Standard account". The outer `else` is skipped. ⇒ အပြင်မှ အတွင်းသို့ သွားပါ။ `logged_in = True`, `is_admin = False` အတွက် - အပြင် `if` မှန်သဖြင့် "Welcome back" ကို print သည်။ ထို့နောက် အတွင်း `if` မှားသဖြင့် ၎င်း၏ `else` က "Standard account" ကို print သည်။ အပြင် `else` ကို ကျော်သည်။
+When nesting is right ⇒ Nesting မှန်ကန်သည့်အခါ
+Nest when the outer branch needs its own work or its own `else`, or when the inner check is only **safe** after the outer one:\n\n```\nif text.isdigit():\n    age = int(text)\n    if age >= 18:\n        print("Adult")\n    else:\n        print("Child")\nelse:\n    print("Not a number")\n``` ⇒ အပြင် branch တွင် ကိုယ်ပိုင်အလုပ် သို့မဟုတ် ကိုယ်ပိုင် `else` လိုလျှင်၊ သို့မဟုတ် အတွင်းစစ်ဆေးမှုသည် အပြင်စစ်ဆေးမှု ပြီးမှသာ **ဘေးကင်း** လျှင် ထပ်ပါ -\n\n```\nif text.isdigit():\n    age = int(text)\n    if age >= 18:\n        print("Adult")\n    else:\n        print("Child")\nelse:\n    print("Not a number")\n```
+Flattening with and ⇒ and ဖြင့် ပြားခြင်း
+```\nif age >= 18:                 if age >= 18 and has_ticket:\n    if has_ticket:      =>        print("Enter")\n        print("Enter")\n```\n\nThe flat version says the rule in one line. ⇒ ```\nif age >= 18:                 if age >= 18 and has_ticket:\n    if has_ticket:      =>        print("Enter")\n        print("Enter")\n```\n\nပြားသောပုံစံက စည်းမျဉ်းကို စာကြောင်းတစ်ကြောင်းတည်းဖြင့် ဖော်ပြသည်။
+Flattening with elif ⇒ elif ဖြင့် ပြားခြင်း
+An `if` that is the only thing inside an `else` can become an `elif`:\n\n```\nif score >= 70:              if score >= 70:\n    grade = "A"                  grade = "A"\nelse:                  =>    elif score >= 50:\n    if score >= 50:              grade = "C"\n        grade = "C"\n``` ⇒ `else` ထဲတွင် တစ်ခုတည်းသာ ရှိသော `if` ကို `elif` ပြောင်းနိုင်သည် -\n\n```\nif score >= 70:              if score >= 70:\n    grade = "A"                  grade = "A"\nelse:                  =>    elif score >= 50:\n    if score >= 50:              grade = "C"\n        grade = "C"\n```
+Check problems first ⇒ ပြဿနာများကို အရင် စစ်ပါ
+Deep nesting often comes from wrapping all the real work in validity checks. Handle the problem cases first with `if/elif`, and leave the normal case in the final `else`:\n\n```\nif not text.isdigit():\n    print("Not a number")\nelif int(text) > 120:\n    print("Too old")\nelse:\n    print("OK")\n``` ⇒ နက်သော nesting သည် တကယ့်အလုပ်အားလုံးကို စစ်ဆေးမှုများထဲ ထုပ်ထားခြင်းမှ မကြာခဏ ဖြစ်သည်။ ပြဿနာရှိသည့် အခြေအနေများကို `if/elif` ဖြင့် အရင် ကိုင်တွယ်ပြီး ပုံမှန်အခြေအနေကို နောက်ဆုံး `else` တွင် ထားပါ -\n\n```\nif not text.isdigit():\n    print("Not a number")\nelif int(text) > 120:\n    print("Too old")\nelse:\n    print("OK")\n```
+Login and role ⇒ Login နှင့် အခန်းကဏ္ဍ
+Logged in... ⇒ Login ဝင်ထားသည်...
+...but not an admin. ⇒ ...သို့သော် admin မဟုတ်ပါ။
+Outer check: True. ⇒ အပြင်စစ်ဆေးမှု - True။
+Runs. ⇒ Run သည်။
+Inner check: False... ⇒ အတွင်းစစ်ဆေးမှု - False...
+...so the inner else... ⇒ ...ထို့ကြောင့် အတွင်း else...
+...runs. ⇒ ...run သည်။
+Outer else: skipped. ⇒ အပြင် else - ကျော်သည်။
+Check, then convert, then compare ⇒ စစ်၊ ပြောင်း၊ ထို့နောက် နှိုင်းယှဉ်
+Raw text. ⇒ မူရင်းစာသား။
+Safe to convert? ⇒ ပြောင်းရန် ဘေးကင်းသလား။
+Yes: convert. ⇒ ဟုတ်သည် - ပြောင်းသည်။
+Now the range check is safe. ⇒ ယခု အပိုင်းအခြား စစ်ခြင်း ဘေးကင်းပြီ။
+12 is under 18... ⇒ 12 သည် 18 အောက် ဖြစ်သည်...
+...so Child. ⇒ ...ထို့ကြောင့် Child။
+Only for non-numbers. ⇒ ဂဏန်းမဟုတ်သည်များအတွက်သာ။
+Different follow-up questions ⇒ မတူသော နောက်ဆက်တွဲ မေးခွန်းများ
+The pet. ⇒ အိမ်မွေးတိရစ္ဆာန်။
+Dog branch. ⇒ ခွေး branch။
+A detail only dogs have here. ⇒ ဤနေရာတွင် ခွေးများသာ ရှိသော အချက်။
+Asked only about dogs. ⇒ ခွေးများအကြောင်းသာ မေးသည်။
+Other pets. ⇒ အခြား အိမ်မွေးတိရစ္ဆာန်များ။
+Flattened with and ⇒ and ဖြင့် ပြားထားခြင်း
+Old enough... ⇒ အသက် ပြည့်ပြီ...
+...with a ticket. ⇒ ...လက်မှတ်လည်း ရှိသည်။
+One flat condition instead of two nested ifs. ⇒ ထပ်ထားသော if နှစ်ခုအစား ပြားသော အခြေအနေတစ်ခု။
+Problems first ⇒ ပြဿနာများ အရင်
+Handle bad input first... ⇒ Input မှားကို အရင် ကိုင်တွယ်သည်...
+...then out-of-range... ⇒ ...ထို့နောက် အပိုင်းအခြား ပြင်ပကို...
+...the normal case is left, with no nesting. ⇒ ...ပုံမှန်အခြေအနေ ကျန်ပြီး nesting မလိုပါ။
+Account pages ⇒ အကောင့် စာမျက်နှာများ
+Logged in? Then: which role? ⇒ Login ဝင်ထားသလား။ ထို့နောက် - မည်သည့် အခန်းကဏ္ဍလဲ။
+Input handling ⇒ Input ကိုင်တွယ်ခြင်း
+A number? Then: in range? ⇒ ဂဏန်းလား။ ထို့နောက် - အပိုင်းအခြားထဲတွင် ရှိသလား။
+Hit the enemy? Then: was it a critical hit? ⇒ ရန်သူကို ထိသလား။ ထို့နောက် - critical hit လား။
+Checkout ⇒ ငွေရှင်းခြင်း
+Card accepted? Then: is the delivery address valid? ⇒ Card လက်ခံသလား။ ထို့နောက် - ပို့ရမည့်လိပ်စာ မှန်သလား။
+Nested or flat? ⇒ ထပ်ဆင့်လား၊ ပြားလား။
+Choose the simplest structure that says the rule. ⇒ စည်းမျဉ်းကို ဖော်ပြသော အရိုးရှင်းဆုံး ပုံစံကို ရွေးပါ။
+Situation ⇒ အခြေအနေ
+Use ⇒ သုံးရန်
+Both conditions needed, nothing else to do ⇒ အခြေအနေနှစ်ခုလုံး လိုပြီး အခြား လုပ်စရာ မရှိ
+An `else` holding only another `if` ⇒ အခြား `if` တစ်ခုတည်းသာ ပါသော `else`
+Outer branch has its own work or `else` ⇒ အပြင် branch တွင် ကိုယ်ပိုင်အလုပ် သို့မဟုတ် `else` ရှိ
+nesting ⇒ nesting
+Inner check only safe after the outer ⇒ အပြင်စစ်ဆေးမှု ပြီးမှသာ အတွင်းစစ်ဆေးမှု ဘေးကင်း
+nesting, or problems-first `elif` ⇒ nesting သို့မဟုတ် ပြဿနာများကို အရင်စစ်သော `elif`
+The else on the wrong level ⇒ else ၏ အဆင့် မှားခြင်း
+An `else` belongs to the `if` it lines up with. ⇒ `else` သည် တစ်တန်းတည်း ရှိသော `if` နှင့် ဆိုင်သည်။
+Nesting that should be and ⇒ and ဖြစ်သင့်သော nesting
+With nothing else in the outer block, `and` is clearer. ⇒ အပြင် block တွင် အခြား ဘာမှမပါလျှင် `and` က ပိုရှင်းသည်။
+Converting before checking ⇒ မစစ်မီ ပြောင်းခြင်း
+The check must come before the risky conversion. ⇒ အန္တရာယ်ရှိသော ပြောင်းခြင်း မတိုင်မီ စစ်ဆေးမှု လာရမည်။
+Too deep ⇒ နက်လွန်းခြင်း
+More than two or three levels is hard to follow. ⇒ နှစ်ဆင့် သုံးဆင့်ထက် ပိုလျှင် လိုက်ဖတ်ရ ခက်သည်။
+Nest only when the outer branch needs its own work or `else`. ⇒ အပြင် branch တွင် ကိုယ်ပိုင်အလုပ် သို့မဟုတ် `else` လိုမှသာ ထပ်ပါ။
+Flatten `if` inside `if` to `and`. ⇒ `if` ထဲက `if` ကို `and` ဖြင့် ပြားပါ။
+Flatten `else: if` to `elif`. ⇒ `else: if` ကို `elif` ဖြင့် ပြားပါ။
+Handle problem cases first to avoid deep nesting. ⇒ နက်သော nesting ကို ရှောင်ရန် ပြဿနာရှိသည့် အခြေအနေများကို အရင် ကိုင်တွယ်ပါ။
+Line up every `else` with its own `if`. ⇒ `else` တိုင်းကို ၎င်း၏ `if` နှင့် တစ်တန်းတည်း ထားပါ။
+A nested `if` sits inside another block and is checked only when that block runs. ⇒ Nested `if` သည် အခြား block ထဲတွင် ရှိပြီး ထို block run မှသာ စစ်သည်။
+Each level adds 4 spaces of indentation. ⇒ အဆင့်တစ်ခုစီက indentation space 4 ခု ထပ်ထည့်သည်။
+`else` pairs with the `if` at the same indentation. ⇒ `else` သည် indentation တူသော `if` နှင့် တွဲသည်။
+Nesting can often be flattened with `and` or `elif`. ⇒ Nesting ကို `and` သို့မဟုတ် `elif` ဖြင့် မကြာခဏ ပြားနိုင်သည်။
+Use nesting for staged, dependent checks. ⇒ အဆင့်ဆင့် မှီခိုနေသော စစ်ဆေးမှုများအတွက် nesting ကို သုံးပါ။
+Outer true, inner false: the inner else. ⇒ အပြင် မှန်၊ အတွင်း မှား - အတွင်း else။
+b is False. ⇒ b သည် False ဖြစ်သည်။
+a is True, so the outer else is skipped. ⇒ a သည် True ဖြစ်သဖြင့် အပြင် else ကို ကျော်သည်။
+Outer true, inner false with no inner else. ⇒ အပြင် မှန်၊ အတွင်း မှား၊ အတွင်း else မရှိပါ။
+5 isn't above 10. ⇒ 5 သည် 10 ထက် မကြီးပါ။
+The outer condition is true. ⇒ အပြင်အခြေအနေ မှန်သည်။
+The outer is false, so nothing inside runs. ⇒ အပြင် မှားသဖြင့် အတွင်းက ဘာမှ မ run ပါ။
+-1 isn't above 0. ⇒ -1 သည် 0 ထက် မကြီးပါ။
+Nothing inside the outer block runs. ⇒ အပြင် block ထဲက ဘာမှ မ run ပါ။
+A number, and under 18. ⇒ ဂဏန်းဖြစ်ပြီး 18 အောက်။
+12 is under 18. ⇒ 12 သည် 18 အောက် ဖြစ်သည်။
+Both checks lead to the inner else. ⇒ စစ်ဆေးမှုနှစ်ခုလုံးက အတွင်း else သို့ ရောက်စေသည်။
+Which flat code matches `if a:` with only `if b: go()` inside it? ⇒ အတွင်းတွင် `if b: go()` သာ ပါသော `if a:` နှင့် ကိုက်ညီသည့် ပြားသော code မှာ မည်သည်နည်း။
+Both must be true. ⇒ နှစ်ခုလုံး မှန်ရမည်။
+or needs only one. ⇒ or က တစ်ခုသာ လိုသည်။
+That would run go() twice or when only one is true. ⇒ ၎င်းက go() ကို နှစ်ကြိမ် run မည်၊ သို့မဟုတ် တစ်ခုတည်း မှန်လျှင်လည်း run မည်။
+That reverses a. ⇒ ၎င်းက a ကို ပြောင်းပြန်လှန်သည်။
+The inner block needs one more indent. ⇒ အတွင်း block ကို နောက်ထပ် တစ်ဆင့် ရွှေ့ရန် လိုသည်။
+Complete the flat version of `if x > 0:` containing `if x < 10:`. ⇒ `if x < 10:` ပါသော `if x > 0:` ၏ ပြားသောပုံစံကို ဖြည့်ပါ။
+Both conditions must hold. ⇒ အခြေအနေနှစ်ခုလုံး မှန်ရမည်။
+Match each situation to the best fix. ⇒ အခြေအနေတစ်ခုစီကို အကောင်းဆုံး ပြင်နည်းနှင့် တွဲပါ။
+if inside if, nothing else ⇒ if ထဲက if၊ အခြားဘာမှ မပါ
+Flatten with and ⇒ and ဖြင့် ပြားပါ
+else containing only an if ⇒ if တစ်ခုတည်းသာ ပါသော else
+Flatten with elif ⇒ elif ဖြင့် ပြားပါ
+Inner check unsafe on its own ⇒ သူ့ချည်း မဘေးကင်းသော အတွင်းစစ်ဆေးမှု
+Keep the nesting ⇒ Nesting ကို ထားပါ
+Four levels deep ⇒ လေးဆင့် နက်နေ
+Arrange the lines so the program prints `Standard`. ⇒ Program က `Standard` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Outer if, then the inner if-else indented inside. ⇒ အပြင် if၊ ထို့နောက် ၎င်းထဲတွင် ရွှေ့ထားသော အတွင်း if-else။
+With `n = 7`, print `odd and positive` using an `if n > 0:` with an `if n % 2 == 1:` inside it. ⇒ `n = 7` ဖြင့် `if n > 0:` ထဲတွင် `if n % 2 == 1:` သုံးပြီး `odd and positive` ကို print ပါ။
+
+// == Lesson 6: Ternary operators
+Write a conditional expression `a if condition else b`. ⇒ `a if condition else b` conditional expression ရေးရန်။
+Use it to choose a value inside an assignment, `print()` or f-string. ⇒ Assignment၊ `print()` သို့မဟုတ် f-string ထဲတွင် တန်ဖိုးတစ်ခု ရွေးရန် ၎င်းကို သုံးရန်။
+Explain the difference between a conditional expression and an if-else statement. ⇒ Conditional expression နှင့် if-else statement ၏ ကွာခြားချက်ကို ရှင်းပြရန်။
+Know when a ternary makes code clearer and when it doesn't. ⇒ Ternary က code ကို ပိုရှင်းစေသည့်အခါနှင့် မရှင်းစေသည့်အခါကို သိရန်။
+Avoid hard-to-read nested ternaries. ⇒ ဖတ်ရခက်သော ထပ်ဆင့် ternary များကို ရှောင်ရန်။
+Sometimes an if-else exists only to choose between two **values**:\n\n```\nif age >= 18:\n    ticket = "Adult"\nelse:\n    ticket = "Child"\n```\n\nFour lines for one choice. Python's **conditional expression**, often called the **ternary operator**, says it in one: `ticket = "Adult" if age >= 18 else "Child"`. ⇒ တစ်ခါတစ်ရံ if-else သည် **တန်ဖိုး** နှစ်ခုကြား ရွေးရန်သာ ရှိသည် -\n\n```\nif age >= 18:\n    ticket = "Adult"\nelse:\n    ticket = "Child"\n```\n\nရွေးချယ်မှုတစ်ခုအတွက် စာကြောင်းလေးကြောင်း ဖြစ်သည်။ **Ternary operator** ဟု မကြာခဏ ခေါ်သော Python ၏ **conditional expression** က တစ်ကြောင်းတည်းဖြင့် ရေးသည် - `ticket = "Adult" if age >= 18 else "Child"`။
+A **conditional expression** (ternary) has three parts:\n\n```\nvalue_if_true if condition else value_if_false\n```\n\nIt is an **expression**: it produces a value, so it can go anywhere a value can, such as the right side of `=`, inside `print()` or inside an f-string. Both `if` and `else` are required. ⇒ **Conditional expression** (ternary) တွင် အပိုင်းသုံးပိုင်း ရှိသည် -\n\n```\nvalue_if_true if condition else value_if_false\n```\n\n၎င်းသည် **expression** ဖြစ်သည် - တန်ဖိုးတစ်ခု ထုတ်ပေးသဖြင့် `=` ၏ ညာဘက်၊ `print()` ထဲ သို့မဟုတ် f-string ထဲ ကဲ့သို့ တန်ဖိုးထားနိုင်သည့် နေရာတိုင်းတွင် ထားနိုင်သည်။ `if` နှင့် `else` နှစ်ခုလုံး လိုအပ်သည်။
+- **Short choices**: plural endings, labels, signs, defaults.\n- **Inside other expressions**: f-strings and function calls, where a statement can't go.\n- **One assignment**: the variable is set in one place. ⇒ - **တိုတောင်းသော ရွေးချယ်မှုများ** - အများကိန်း အဆုံးသတ်၊ label၊ လက္ခဏာ၊ မူလတန်ဖိုး။\n- **အခြား expression များထဲ** - statement မထားနိုင်သော f-string နှင့် function call များ။\n- **Assignment တစ်ခု** - variable ကို တစ်နေရာတည်းတွင် သတ်မှတ်သည်။
+Python evaluates the **condition first**. If it's truthy, it evaluates and returns the left value; otherwise the right value. The other side is never evaluated, so `x / y if y != 0 else 0` can't divide by zero.\n\nA ternary has very low precedence, so it takes everything around it: `"Hi " + name if name else "Hi"` means `("Hi " + name) if name else "Hi"`. Add brackets when unsure.\n\nTernaries can be chained (`"A" if s >= 70 else "B" if s >= 60 else "C"`), but that's harder to read than an elif chain. Use a ternary for **two** outcomes. ⇒ Python က **အခြေအနေကို အရင်** တွက်သည်။ Truthy ဖြစ်လျှင် ဘယ်ဘက်တန်ဖိုးကို တွက်ပြီး ပြန်ပေးသည်။ မဟုတ်လျှင် ညာဘက်တန်ဖိုးကို ပေးသည်။ ကျန်တစ်ဖက်ကို ဘယ်တော့မှ မတွက်သဖြင့် `x / y if y != 0 else 0` က သုညဖြင့် မစားနိုင်ပါ။\n\nTernary ၏ ဦးစားပေးအဆင့် အလွန်နိမ့်သဖြင့် ၎င်းပတ်ဝန်းကျင်ရှိ အားလုံးကို ယူသည် - `"Hi " + name if name else "Hi"` သည် `("Hi " + name) if name else "Hi"` ဟု အဓိပ္ပာယ်ရသည်။ မသေချာလျှင် ကွင်းများ ထည့်ပါ။\n\nTernary များကို ဆက်နိုင်သည် (`"A" if s >= 70 else "B" if s >= 60 else "C"`)၊ သို့သော် elif chain ထက် ဖတ်ရ ခက်သည်။ ရလဒ် **နှစ်မျိုး** အတွက် ternary ကို သုံးပါ။
+True value first, then the condition, then the false value. ⇒ မှန်လျှင်ရမည့်တန်ဖိုး အရင်၊ ထို့နောက် အခြေအနေ၊ ထို့နောက် မှားလျှင်ရမည့်တန်ဖိုး။
+`else` is required. ⇒ `else` လိုအပ်သည်။
+It's an expression: use it where a value goes. ⇒ ၎င်းသည် expression ဖြစ်သည် - တန်ဖိုးထားသည့်နေရာတွင် သုံးပါ။
+Keep it to one simple choice. ⇒ ရိုးရှင်းသော ရွေးချယ်မှုတစ်ခုသာ ထားပါ။
+Reading a ternary ⇒ Ternary ကို ဖတ်ခြင်း
+Read `"Adult" if age >= 18 else "Child"` as English: "Adult, if the age is at least 18, otherwise Child". The condition sits in the **middle**, unlike most other languages' `cond ? a : b`. ⇒ `"Adult" if age >= 18 else "Child"` ကို ဤသို့ ဖတ်ပါ - "Adult၊ အသက် အနည်းဆုံး 18 ဖြစ်လျှင်၊ မဟုတ်လျှင် Child"။ အခြားဘာသာစကား အများစု၏ `cond ? a : b` နှင့် မတူဘဲ အခြေအနေသည် **အလယ်** တွင် ရှိသည်။
+Statement versus expression ⇒ Statement နှင့် expression
+| | if-else statement | Ternary expression |\n|---|---|---|\n| Produces a value | no | yes |\n| Runs several lines | yes | no, one value each side |\n| Fits inside print / f-string | no | yes |\n| Best for | actions, many lines | choosing a value | ⇒ | | if-else statement | Ternary expression |\n|---|---|---|\n| တန်ဖိုး ထုတ်ပေးသလား | မပေးပါ | ပေးသည် |\n| စာကြောင်းများစွာ run သလား | ရသည် | မရပါ၊ တစ်ဖက်လျှင် တန်ဖိုးတစ်ခု |\n| print / f-string ထဲ ထားနိုင်သလား | မရပါ | ရသည် |\n| အသင့်တော်ဆုံး | လုပ်ဆောင်ချက်များ၊ စာကြောင်းများစွာ | တန်ဖိုး ရွေးခြင်း |
+In f-strings and prints ⇒ f-string နှင့် print များထဲတွင်
+```\ncount = 3\nprint(f"You have {count} message{'s' if count != 1 else ''}")\nprint("Status:", "online" if active else "offline")\n```\n\nInside an f-string, use the other kind of quotes for the strings in the ternary. ⇒ ```\ncount = 3\nprint(f"You have {count} message{'s' if count != 1 else ''}")\nprint("Status:", "online" if active else "offline")\n```\n\nf-string ထဲတွင် ternary ၏ string များအတွက် အခြား quote အမျိုးအစားကို သုံးပါ။
+Only one side runs ⇒ တစ်ဖက်သာ run သည်
+```\naverage = total / count if count > 0 else 0\n```\n\nWhen `count` is 0, the division is never evaluated, so there's no `ZeroDivisionError`. ⇒ ```\naverage = total / count if count > 0 else 0\n```\n\n`count` သည် 0 ဖြစ်လျှင် စားခြင်းကို ဘယ်တော့မှ မတွက်သဖြင့် `ZeroDivisionError` မဖြစ်ပါ။
+When not to use it ⇒ မသုံးသင့်သည့်အခါ
+- When each branch must **do** something (print several lines, update several variables): use if-else.\n- For three or more outcomes: use `elif`.\n- When the line gets long: split it into an if-else.\n\nClever one-liners are not the goal; clear code is. ⇒ - Branch တစ်ခုစီက တစ်ခုခု **လုပ်** ရမည်ဆိုလျှင် (စာကြောင်းများစွာ print၊ variable များစွာ ပြောင်း) - if-else ကို သုံးပါ။\n- ရလဒ် သုံးမျိုး သို့မဟုတ် ပိုများလျှင် - `elif` ကို သုံးပါ။\n- စာကြောင်း ရှည်လာလျှင် - if-else အဖြစ် ခွဲပါ။\n\nလည်လည်ဝယ်ဝယ် တစ်ကြောင်းတည်း ရေးခြင်းသည် ပန်းတိုင် မဟုတ်ပါ။ ရှင်းလင်းသော code သည် ပန်းတိုင် ဖြစ်သည်။
+Choosing a value ⇒ တန်ဖိုး ရွေးခြင်း
+One line instead of a four-line if-else. ⇒ စာကြောင်းလေးကြောင်း if-else အစား တစ်ကြောင်း။
+Child, because 15 < 18. ⇒ Child ဖြစ်သည်၊ အကြောင်းမှာ 15 < 18။
+Plurals ⇒ အများကိန်းများ
+One thing... ⇒ တစ်ခု...
+...and several. ⇒ ...နှင့် များစွာ။
+No s for exactly one. ⇒ တစ်ခုအတိအကျဆိုလျှင် s မပါ။
+An s otherwise. ⇒ မဟုတ်လျှင် s ပါသည်။
+Default when empty ⇒ အလွတ်ဖြစ်လျှင် မူလတန်ဖိုး
+Might be left empty. ⇒ အလွတ်ထားခဲ့နိုင်သည်။
+Empty text is falsy, so Guest is used. ⇒ စာသားအလွတ်သည် falsy ဖြစ်သဖြင့် Guest ကို သုံးသည်။
+Nothing counted yet. ⇒ ဘာမှ မရေတွက်ရသေးပါ။
+The division is never evaluated when count is 0. ⇒ count သည် 0 ဖြစ်လျှင် စားခြင်းကို ဘယ်တော့မှ မတွက်ပါ။
+No crash. ⇒ Crash မဖြစ်ပါ။
+Sign and absolute value ⇒ လက္ခဏာနှင့် ပကတိတန်ဖိုး
+A negative number. ⇒ အနုတ်ဂဏန်းတစ်ခု။
+A label. ⇒ Label တစ်ခု။
+A number: flip it when it's negative. ⇒ ဂဏန်း - အနုတ်ဖြစ်လျှင် လက္ခဏာ ပြောင်းသည်။
+Both chosen in one line each. ⇒ နှစ်ခုလုံးကို တစ်ခုလျှင် စာကြောင်းတစ်ကြောင်းဖြင့် ရွေးထားသည်။
+User interfaces ⇒ User interface များ
+`"Log out" if logged_in else "Log in"` on a button. ⇒ ခလုတ်တစ်ခုတွင် `"Log out" if logged_in else "Log in"`။
+Messages ⇒ Message များ
+Correct plurals and "Guest" defaults. ⇒ မှန်ကန်သော အများကိန်းများနှင့် "Guest" မူလတန်ဖိုးများ။
+Calculations ⇒ တွက်ချက်မှုများ
+Safe averages and minimum charges. ⇒ ဘေးကင်းသော ပျမ်းမျှများနှင့် အနည်းဆုံး ကုန်ကျစရိတ်များ။
+Replacing missing values with a default. ⇒ ပျောက်နေသော တန်ဖိုးများကို မူလတန်ဖိုးဖြင့် အစားထိုးခြင်း။
+if-else or ternary? ⇒ if-else လား၊ ternary လား။
+The same choice, two ways. ⇒ တူညီသော ရွေးချယ်မှု၊ နည်းနှစ်နည်း။
+Ternary ⇒ Ternary
+Readable when ⇒ ဖတ်ရလွယ်သည့်အခါ
+branches do several things ⇒ branch များက အရာများစွာ လုပ်လျှင်
+choosing between two values ⇒ တန်ဖိုးနှစ်ခုကြား ရွေးလျှင်
+Works inside expressions ⇒ Expression များထဲ သုံးနိုင်သလား
+two (or more with elif) ⇒ နှစ်ခု (elif ဖြင့် ပိုများနိုင်)
+two ⇒ နှစ်ခု
+Missing else ⇒ else ကျန်ခြင်း
+A ternary must have both parts: SyntaxError. ⇒ Ternary တွင် အပိုင်းနှစ်ပိုင်းလုံး ရှိရမည် - SyntaxError။
+Using it for actions ⇒ လုပ်ဆောင်ချက်များအတွက် သုံးခြင်း
+Choose the value, then do the action once. ⇒ တန်ဖိုးကို ရွေးပြီးမှ လုပ်ဆောင်ချက်ကို တစ်ကြိမ် လုပ်ပါ။
+Precedence surprise ⇒ ဦးစားပေးအဆင့် အံ့အားသင့်စရာ
+The ternary takes everything around it; use brackets. ⇒ Ternary က ပတ်ဝန်းကျင်ရှိ အားလုံးကို ယူသည်။ ကွင်းများ သုံးပါ။
+Nesting ternaries ⇒ Ternary များကို ထပ်ခြင်း
+Chains of ternaries are hard to read; use elif. ⇒ Ternary chain များကို ဖတ်ရခက်သည်။ elif ကို သုံးပါ။
+Use a ternary to choose between two values. ⇒ တန်ဖိုးနှစ်ခုကြား ရွေးရန် ternary ကို သုံးပါ။
+Keep both values short. ⇒ တန်ဖိုးနှစ်ခုလုံးကို တိုတိုထားပါ။
+Use brackets when combining with other operators. ⇒ အခြား operator များနှင့် ပေါင်းလျှင် ကွင်းများ သုံးပါ။
+Use if-else when branches perform actions. ⇒ Branch များက လုပ်ဆောင်ချက်များ လုပ်လျှင် if-else ကို သုံးပါ။
+Use elif for three or more outcomes. ⇒ ရလဒ် သုံးမျိုး သို့မဟုတ် ပိုများလျှင် elif ကို သုံးပါ။
+`a if condition else b` gives a when the condition is truthy, otherwise b. ⇒ `a if condition else b` က အခြေအနေ truthy ဖြစ်လျှင် a၊ မဟုတ်လျှင် b ပေးသည်။
+It's an expression, so it works in assignments, prints and f-strings. ⇒ ၎င်းသည် expression ဖြစ်သဖြင့် assignment၊ print နှင့် f-string များတွင် အလုပ်လုပ်သည်။
+Only the chosen side is evaluated. ⇒ ရွေးထားသော ဘက်ကိုသာ တွက်သည်။
+Use it for simple two-way choices only. ⇒ ရိုးရှင်းသော နှစ်ခုတစ်ခု ရွေးချယ်မှုများအတွက်သာ သုံးပါ။
+3 % 2 is 1, so the condition is False. ⇒ 3 % 2 သည် 1 ဖြစ်သဖြင့် အခြေအနေသည် False ဖြစ်သည်။
+3 is odd. ⇒ 3 သည် မဂဏန်း ဖြစ်သည်။
+This is a valid ternary. ⇒ ဤသည်မှာ မှန်ကန်သော ternary ဖြစ်သည်။
+n is falsy, so the division is skipped. ⇒ n သည် falsy ဖြစ်သဖြင့် စားခြင်းကို ကျော်သည်။
+The division never runs. ⇒ စားခြင်း ဘယ်တော့မှ မ run ပါ။
+The else value is "none". ⇒ else တန်ဖိုးသည် "none" ဖြစ်သည်။
+k isn't 1, so the s is added. ⇒ k သည် 1 မဟုတ်သဖြင့် s ကို ထည့်သည်။
+The plural is chosen. ⇒ အများကိန်းကို ရွေးသည်။
+Only the letter s is added. ⇒ s စာလုံးကိုသာ ထည့်သည်။
+Both choose Guest for empty text. ⇒ စာသားအလွတ်အတွက် နှစ်ခုလုံးက Guest ကို ရွေးသည်။
+or also falls back to Guest. ⇒ or သည်လည်း Guest ကို ပြန်သုံးသည်။
+The ternary also chooses Guest. ⇒ Ternary သည်လည်း Guest ကို ရွေးသည်။
+Which is a valid ternary? ⇒ မှန်ကန်သော ternary မှာ မည်သည်နည်း။
+Value, if, condition, else, value. ⇒ တန်ဖိုး၊ if၊ အခြေအနေ၊ else၊ တန်ဖိုး။
+The true value comes first. ⇒ မှန်လျှင်ရမည့်တန်ဖိုး အရင်လာသည်။
+Python doesn't use ? and :. ⇒ Python က ? နှင့် : ကို မသုံးပါ။
+else is required. ⇒ else လိုအပ်သည်။
+A ternary needs an else. ⇒ Ternary တွင် else လိုသည်။
+Complete the code so it prints `Adult`. ⇒ `Adult` ကို print စေရန် code ကို ဖြည့်ပါ။
+Value if condition else value. ⇒ တန်ဖိုး if အခြေအနေ else တန်ဖိုး။
+Match each expression to its value. ⇒ Expression တစ်ခုစီကို ၎င်း၏ တန်ဖိုးနှင့် တွဲပါ။
+b (0 is falsy) ⇒ b (0 သည် falsy ဖြစ်သည်)
+a ("x" is truthy) ⇒ a ("x" သည် truthy ဖြစ်သည်)
+Arrange the lines so the program prints `3 items`. ⇒ Program က `3 items` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Set n, choose the word, print. ⇒ n ကို သတ်မှတ်ပါ၊ စကားလုံးကို ရွေးပါ၊ print ပါ။
+With `temp = 25`, print `warm` if it's above 20 else `cool`, using a ternary inside print. ⇒ `temp = 25` ဖြင့် print ထဲတွင် ternary သုံးပြီး 20 အထက်ဖြစ်လျှင် `warm`၊ မဟုတ်လျှင် `cool` ကို print ပါ။
+
+// == Lesson 7: match-case
+Choose a branch by comparing one value with `match` and `case`. ⇒ `match` နှင့် `case` ဖြင့် တန်ဖိုးတစ်ခုကို နှိုင်းယှဉ်ပြီး branch ရွေးရန်။
+Use `case _:` as a catch-all. ⇒ ကျန်သမျှ ဖမ်းရန် `case _:` ကို သုံးရန်။
+Combine several values in one case with `|`. ⇒ `|` ဖြင့် တန်ဖိုးများစွာကို case တစ်ခုတွင် ပေါင်းရန်။
+Add extra conditions to a case with a guard (`if`). ⇒ Guard (`if`) ဖြင့် case တွင် အခြေအနေ ထပ်ထည့်ရန်။
+Capture parts of a value with patterns, such as a list's items. ⇒ List ၏ အရာများကဲ့သို့ တန်ဖိုး၏ အစိတ်အပိုင်းများကို pattern များဖြင့် ဖမ်းယူရန်။
+Decide between `match-case` and an `elif` chain. ⇒ `match-case` နှင့် `elif` chain ကြား ဆုံးဖြတ်ရန်။
+Menus, commands and codes often check **one value** against a list of possibilities:\n\n```\nif command == "start": ...\nelif command == "stop": ...\nelif command == "pause": ...\n```\n\nSince Python 3.10, `match-case` does this more neatly, and it can do much more: match several values at once, add conditions, and even pull apart lists. It's called **structural pattern matching**. ⇒ Menu၊ command နှင့် code များက **တန်ဖိုးတစ်ခု** ကို ဖြစ်နိုင်ချေစာရင်းနှင့် မကြာခဏ စစ်သည် -\n\n```\nif command == "start": ...\nelif command == "stop": ...\nelif command == "pause": ...\n```\n\nPython 3.10 မှစ၍ `match-case` က ၎င်းကို ပိုသပ်ရပ်စွာ လုပ်ပေးပြီး ထို့ထက် များစွာ လုပ်နိုင်သည် - တန်ဖိုးများစွာကို တစ်ပြိုင်နက် တိုက်ဆိုင်ခြင်း၊ အခြေအနေများ ထည့်ခြင်း၊ list များကို ခွဲထုတ်ခြင်းပင် ရသည်။ ၎င်းကို **structural pattern matching** ဟု ခေါ်သည်။
+A **match statement** compares a value (the **subject**) with a series of **patterns**, and runs the block of the first `case` that matches:\n\n```\nmatch value:\n    case pattern1:\n        block 1\n    case pattern2 | pattern3:\n        block 2\n    case _:\n        anything else\n```\n\n- A **literal pattern** (`"start"`, `1`, `None`) matches an equal value.\n- `|` means "or".\n- `_` is the **wildcard**: it matches anything.\n- A **guard** `case x if x > 0:` adds a condition. ⇒ **match statement** က တန်ဖိုးတစ်ခု (**subject**) ကို **pattern** အတွဲလိုက်နှင့် နှိုင်းယှဉ်ပြီး ပထမဆုံး ကိုက်ညီသော `case` ၏ block ကို run သည် -\n\n```\nmatch value:\n    case pattern1:\n        block 1\n    case pattern2 | pattern3:\n        block 2\n    case _:\n        anything else\n```\n\n- **Literal pattern** (`"start"`, `1`, `None`) သည် ညီသော တန်ဖိုးနှင့် ကိုက်ညီသည်။\n- `|` သည် "သို့မဟုတ်" ဟု အဓိပ္ပာယ်ရသည်။\n- `_` သည် **wildcard** ဖြစ်သည် - မည်သည့်အရာနှင့်မဆို ကိုက်ညီသည်။\n- **Guard** `case x if x > 0:` က အခြေအနေတစ်ခု ထပ်ထည့်သည်။
+- **Menus and commands**: one tidy block per option.\n- **Readability**: the value is written once, not in every comparison.\n- **Patterns**: match the shape of data, like `[x, y]` or `["move", direction]`, and capture its parts in one step.\n- **Modern Python**: you'll meet it in newer code and libraries. ⇒ - **Menu နှင့် command များ** - ရွေးစရာတစ်ခုလျှင် သပ်ရပ်သော block တစ်ခု။\n- **ဖတ်ရလွယ်ခြင်း** - နှိုင်းယှဉ်ခြင်းတိုင်းတွင် မဟုတ်ဘဲ တန်ဖိုးကို တစ်ခါသာ ရေးသည်။\n- **Pattern များ** - `[x, y]` သို့မဟုတ် `["move", direction]` ကဲ့သို့ data ၏ ပုံသဏ္ဌာန်ကို တိုက်ဆိုင်ပြီး ၎င်း၏ အစိတ်အပိုင်းများကို တစ်ဆင့်တည်းဖြင့် ဖမ်းယူသည်။\n- **ခေတ်မီ Python** - ပိုသစ်သော code နှင့် library များတွင် ၎င်းကို တွေ့ရမည်။
+Python evaluates the subject once, then tries each `case` from the top. The first pattern that matches wins; its block runs and the statement ends. If no case matches and there's no `case _:`, nothing happens (no error).\n\nLiteral patterns compare with `==`, except `None`, `True` and `False`, which compare with `is`.\n\nA bare **name** in a pattern is a **capture**: it matches anything and stores the value in that name. So `case x:` matches everything, just like `_`. To compare with a constant, use a literal or a dotted name, not a plain variable.\n\nA **sequence pattern** like `case [a, b]:` matches a list with exactly two items and stores them in `a` and `b`. `case ["go", place]:` matches a two-item list whose first item is `"go"`.\n\nA guard is checked only after the pattern matches: `case n if n < 0:`. ⇒ Python က subject ကို တစ်ကြိမ်တွက်ပြီး `case` တစ်ခုစီကို အပေါ်မှ စမ်းသည်။ ပထမဆုံး ကိုက်ညီသော pattern အနိုင်ရသည် - ၎င်း၏ block ကို run ပြီး statement ဆုံးသည်။ မည်သည့် case မှ မကိုက်ညီ၊ `case _:` လည်း မရှိလျှင် ဘာမှ မဖြစ်ပါ (error မရှိ)။\n\nLiteral pattern များက `==` ဖြင့် နှိုင်းယှဉ်သည်။ `None`, `True` နှင့် `False` ကိုမူ `is` ဖြင့် နှိုင်းယှဉ်သည်။\n\nPattern ထဲရှိ **အမည်** သက်သက်သည် **capture** ဖြစ်သည် - မည်သည့်အရာနှင့်မဆို ကိုက်ညီပြီး တန်ဖိုးကို ထိုအမည်တွင် သိမ်းသည်။ ထို့ကြောင့် `case x:` သည် `_` ကဲ့သို့ပင် အားလုံးနှင့် ကိုက်ညီသည်။ Constant တစ်ခုနှင့် နှိုင်းယှဉ်ရန် သာမန် variable မဟုတ်ဘဲ literal သို့မဟုတ် dot ပါသော အမည်ကို သုံးပါ။\n\n`case [a, b]:` ကဲ့သို့ **sequence pattern** သည် အရာနှစ်ခု အတိအကျပါသော list နှင့် ကိုက်ညီပြီး ၎င်းတို့ကို `a` နှင့် `b` တွင် သိမ်းသည်။ `case ["go", place]:` သည် ပထမအရာ `"go"` ဖြစ်သော အရာနှစ်ခုပါ list နှင့် ကိုက်ညီသည်။\n\nPattern ကိုက်ညီပြီးမှသာ guard ကို စစ်သည် - `case n if n < 0:`။
+`match` and each `case` end with a colon. ⇒ `match` နှင့် `case` တစ်ခုစီသည် colon ဖြင့် ဆုံးသည်။
+Cases are indented inside `match`; blocks inside each case. ⇒ Case များကို `match` ထဲတွင် ရွှေ့ထားသည်။ Block များကို case တစ်ခုစီထဲတွင် ရွှေ့ထားသည်။
+`|` lists alternatives. ⇒ `|` က အစားထိုးရွေးစရာများကို စာရင်းပြုသည်။
+`case _:` is the catch-all, like `else`. ⇒ `case _:` သည် `else` ကဲ့သို့ ကျန်သမျှ ဖမ်းသည်။
+Literal cases ⇒ Literal case များ
+```\nmatch day:\n    case "Sat" | "Sun":\n        print("Weekend")\n    case "Mon" | "Tue" | "Wed" | "Thu" | "Fri":\n        print("Weekday")\n    case _:\n        print("Not a day")\n```\n\nNumbers, strings, `None`, `True` and `False` can all be literal patterns. ⇒ ```\nmatch day:\n    case "Sat" | "Sun":\n        print("Weekend")\n    case "Mon" | "Tue" | "Wed" | "Thu" | "Fri":\n        print("Weekday")\n    case _:\n        print("Not a day")\n```\n\nဂဏန်း၊ string၊ `None`, `True` နှင့် `False` အားလုံး literal pattern ဖြစ်နိုင်သည်။
+The wildcard ⇒ Wildcard
+`case _:` matches anything and should come **last**; any case after it can never be reached (Python reports a `SyntaxError` for an unreachable catch-all). Leave it out when "no match" should simply do nothing. ⇒ `case _:` သည် မည်သည့်အရာနှင့်မဆို ကိုက်ညီသဖြင့် **နောက်ဆုံး** လာသင့်သည်။ ၎င်းနောက်က case သို့ ဘယ်တော့မှ မရောက်နိုင်ပါ (နောက် case များကို ပိတ်နေသော catch-all အတွက် Python က `SyntaxError` ပြသည်)။ "မကိုက်ညီ" လျှင် ဘာမှမလုပ်စေလိုပါက ချန်ထားပါ။
+Guards ⇒ Guard များ
+A guard adds an `if` to a case:\n\n```\nmatch number:\n    case 0:\n        print("zero")\n    case n if n < 0:\n        print("negative")\n    case n:\n        print("positive")\n```\n\n`n` captures the value; the guard then decides. ⇒ Guard က case တွင် `if` တစ်ခု ထည့်သည် -\n\n```\nmatch number:\n    case 0:\n        print("zero")\n    case n if n < 0:\n        print("negative")\n    case n:\n        print("positive")\n```\n\n`n` က တန်ဖိုးကို ဖမ်းယူသည်။ ထို့နောက် guard က ဆုံးဖြတ်သည်။
+Capture names and constants ⇒ Capture အမည်များနှင့် constant များ
+| Pattern | Matches |\n|---|---|\n| `"red"` | the text "red" |\n| `0 \| 1` | 0 or 1 |\n| `_` | anything (no name stored) |\n| `x` | anything, stored in x |\n| `[a, b]` | any 2-item list, items stored |\n| `["go", d]` | a 2-item list starting with "go" |\n\nA plain name always **captures**. `case LIMIT:` does not compare with your constant `LIMIT`; it matches everything. ⇒ | Pattern | ကိုက်ညီသည် |\n|---|---|\n| `"red"` | "red" ဟူသော စာသား |\n| `0 \| 1` | 0 သို့မဟုတ် 1 |\n| `_` | မည်သည့်အရာမဆို (အမည် မသိမ်းပါ) |\n| `x` | မည်သည့်အရာမဆို၊ x တွင် သိမ်းသည် |\n| `[a, b]` | အရာ 2 ခုပါ list အားလုံး၊ အရာများကို သိမ်းသည် |\n| `["go", d]` | "go" ဖြင့်စသော အရာ 2 ခုပါ list |\n\nသာမန်အမည်သည် အမြဲ **ဖမ်းယူသည်**။ `case LIMIT:` က သင့် constant `LIMIT` နှင့် မနှိုင်းယှဉ်ပါ။ အားလုံးနှင့် ကိုက်ညီသည်။
+match or elif? ⇒ match လား၊ elif လား။
+Use `match` when you compare **one value** with many fixed options or shapes. Use `elif` for ranges and unrelated conditions (`score >= 70`, `age < 18 and member`). Ranges are possible in `match` with guards, but `elif` reads better for them.\n\n`match` needs Python 3.10 or newer. ⇒ **တန်ဖိုးတစ်ခု** ကို ပုံသေ ရွေးစရာများစွာ သို့မဟုတ် ပုံသဏ္ဌာန်များနှင့် နှိုင်းယှဉ်လျှင် `match` ကို သုံးပါ။ အပိုင်းအခြားများနှင့် မဆက်စပ်သော အခြေအနေများ (`score >= 70`, `age < 18 and member`) အတွက် `elif` ကို သုံးပါ။ `match` တွင် guard များဖြင့် အပိုင်းအခြားများ ရနိုင်သော်လည်း ၎င်းတို့အတွက် `elif` က ဖတ်ရ ပိုကောင်းသည်။\n\n`match` သည် Python 3.10 သို့မဟုတ် ပိုသစ်သည် လိုသည်။
+A command menu ⇒ Command menu တစ်ခု
+Read and tidy a command. ⇒ Command ကို ဖတ်ပြီး သပ်ရပ်အောင် လုပ်သည်။
+The subject is compared with each case. ⇒ Subject ကို case တစ်ခုစီနှင့် နှိုင်းယှဉ်သည်။
+Not start... ⇒ start မဟုတ်...
+...quit matches one of the alternatives. ⇒ ...quit သည် ရွေးစရာများထဲမှ တစ်ခုနှင့် ကိုက်ညီသည်။
+This block runs; the match is finished. ⇒ ဤ block run သည်။ match ပြီးသွားပြီ။
+Numbers and the wildcard ⇒ ဂဏန်းများနှင့် wildcard
+A dice roll. ⇒ အန်စာ ခေါက်ချက်။
+Compare it... ⇒ ၎င်းကို နှိုင်းယှဉ်သည်...
+Not 1. ⇒ 1 မဟုတ်ပါ။
+6 matches. ⇒ 6 ကိုက်ညီသည်။
+Not 0. ⇒ 0 မဟုတ်ပါ။
+x captures -3; the guard is true. ⇒ x က -3 ကို ဖမ်းယူသည်။ guard မှန်သည်။
+Matching a list's shape ⇒ List ၏ ပုံသဏ္ဌာန်ကို တိုက်ဆိုင်ခြင်း
+Split a command into a list of words. ⇒ Command ကို စကားလုံး list အဖြစ် ခွဲသည်။
+Match its shape. ⇒ ၎င်း၏ ပုံသဏ္ဌာန်ကို တိုက်ဆိုင်သည်။
+Two words, the first is go: direction captures the second. ⇒ စကားလုံးနှစ်လုံး၊ ပထမက go - direction က ဒုတိယကို ဖမ်းယူသည်။
+Another shape. ⇒ အခြား ပုံသဏ္ဌာန်။
+Anything else. ⇒ အခြား မည်သည့်အရာမဆို။
+Capture trap ⇒ Capture ထောင်ချောက်
+A constant... ⇒ Constant တစ်ခု...
+...and a different value. ⇒ ...နှင့် မတူသော တန်ဖိုး။
+A plain name captures: it matches anything... ⇒ သာမန်အမည်က ဖမ်းယူသည် - မည်သည့်အရာနှင့်မဆို ကိုက်ညီပြီး...
+...and overwrites LIMIT! ⇒ ...LIMIT ကို ထပ်ရေးပစ်သည်!
+Each option gets its own case; `case _` reports invalid choices. ⇒ ရွေးစရာတစ်ခုစီတွင် ကိုယ်ပိုင် case ရှိသည်။ `case _` က မမှန်သော ရွေးချယ်မှုများကို ပြောသည်။
+Text adventures and bots ⇒ စာသားစွန့်စားခန်း game များနှင့် bot များ
+`["go", direction]` style commands. ⇒ `["go", direction]` ပုံစံ command များ။
+Status codes ⇒ Status code များ
+Data handling ⇒ Data ကိုင်တွယ်ခြင်း
+Matching the shape of messages and records. ⇒ Message နှင့် record များ၏ ပုံသဏ္ဌာန်ကို တိုက်ဆိုင်ခြင်း။
+elif chain or match? ⇒ elif chain လား၊ match လား။
+Both pick one branch. ⇒ နှစ်ခုလုံးက branch တစ်ခု ရွေးသည်။
+Compares ⇒ နှိုင်းယှဉ်သည်
+any conditions ⇒ မည်သည့်အခြေအနေမဆို
+one subject with patterns ⇒ subject တစ်ခုကို pattern များနှင့်
+ranges, mixed rules ⇒ အပိုင်းအခြားများ၊ ရောနှော စည်းမျဉ်းများ
+fixed options, shapes ⇒ ပုံသေ ရွေးစရာများ၊ ပုံသဏ္ဌာန်များ
+Catch-all ⇒ ကျန်သမျှ ဖမ်းခြင်း
+Several options ⇒ ရွေးစရာများစွာ
+Python version ⇒ Python version
+all ⇒ အားလုံး
+Matching a variable that captures ⇒ ဖမ်းယူသွားသော variable ဖြင့် တိုက်ဆိုင်ခြင်း
+A plain name in a case always captures; compare with a guard. ⇒ case ထဲက သာမန်အမည်သည် အမြဲ ဖမ်းယူသည်။ Guard ဖြင့် နှိုင်းယှဉ်ပါ။
+Wildcard first ⇒ Wildcard ကို အရင်ထားခြင်း
+`case _` matches everything: SyntaxError when other cases follow it. ⇒ `case _` သည် အားလုံးနှင့် ကိုက်ညီသည် - ၎င်းနောက်တွင် အခြား case များ ရှိလျှင် SyntaxError ဖြစ်သည်။
+Using or instead of | ⇒ | အစား or သုံးခြင်း
+Patterns use `|` for alternatives. ⇒ Pattern များက ရွေးစရာများအတွက် `|` ကို သုံးသည်။
+Forgetting to normalise ⇒ ပုံစံညှိရန် မေ့ခြင်း
+Literal cases are exact: `"Yes "` won't match `"yes"`. ⇒ Literal case များသည် အတိအကျ ဖြစ်သည် - `"Yes "` သည် `"yes"` နှင့် မကိုက်ညီပါ။
+Use `match` for one value against fixed options or shapes. ⇒ တန်ဖိုးတစ်ခုကို ပုံသေ ရွေးစရာ သို့မဟုတ် ပုံသဏ္ဌာန်များနှင့် စစ်ရန် `match` ကို သုံးပါ။
+Normalise text before matching. ⇒ မတိုက်ဆိုင်မီ စာသားကို ပုံစံညှိပါ။
+Put `case _:` last, and include it for menus. ⇒ `case _:` ကို နောက်ဆုံးထားပြီး menu များတွင် ထည့်ပါ။
+Use guards (`case x if ...`) to compare with variables. ⇒ Variable များနှင့် နှိုင်းယှဉ်ရန် guard (`case x if ...`) များကို သုံးပါ။
+Prefer `elif` for numeric ranges. ⇒ ဂဏန်း အပိုင်းအခြားများအတွက် `elif` ကို ဦးစားပေးပါ။
+`match subject:` tries each `case` in order; the first match wins. ⇒ `match subject:` က `case` တစ်ခုစီကို အစဉ်လိုက် စမ်းသည်။ ပထမဆုံး ကိုက်ညီမှု အနိုင်ရသည်။
+`|` combines alternatives; `_` matches anything. ⇒ `|` က ရွေးစရာများကို ပေါင်းသည်။ `_` သည် မည်သည့်အရာနှင့်မဆို ကိုက်ညီသည်။
+Guards add a condition: `case x if x > 0:`. ⇒ Guard များက အခြေအနေ ထည့်သည် - `case x if x > 0:`။
+Plain names capture values; they don't compare. ⇒ သာမန်အမည်များက တန်ဖိုးများကို ဖမ်းယူသည်။ မနှိုင်းယှဉ်ပါ။
+Sequence patterns like `["go", d]` match a list's shape. ⇒ `["go", d]` ကဲ့သို့ sequence pattern များသည် list ၏ ပုံသဏ္ဌာန်နှင့် ကိုက်ညီသည်။
+"b" matches the second case. ⇒ "b" သည် ဒုတိယ case နှင့် ကိုက်ညီသည်။
+A specific case matched first. ⇒ တိကျသော case တစ်ခု အရင် ကိုက်ညီခဲ့သည်။
+No case matches and there's no wildcard. ⇒ မည်သည့် case မှ မကိုက်ညီ၊ wildcard လည်း မရှိပါ။
+No match is not an error. ⇒ မကိုက်ညီခြင်းသည် error မဟုတ်ပါ။
+7 isn't 1. ⇒ 7 သည် 1 မဟုတ်ပါ။
+x captures 12 and the guard is true. ⇒ x က 12 ကို ဖမ်းယူပြီး guard မှန်သည်။
+The first case's guard is true. ⇒ ပထမ case ၏ guard မှန်သည်။
+x holds the value. ⇒ x တွင် တန်ဖိုး ရှိသည်။
+A two-word list starting with "go". ⇒ "go" ဖြင့်စသော စကားလုံးနှစ်လုံးပါ list။
+The shape matches. ⇒ ပုံသဏ္ဌာန် ကိုက်ညီသည်။
+d captures the second word. ⇒ d က ဒုတိယစကားလုံးကို ဖမ်းယူသည်။
+What does `case limit:` (a plain name) do? ⇒ `case limit:` (သာမန်အမည်) က ဘာလုပ်သနည်း။
+Matches anything and stores it in limit ⇒ မည်သည့်အရာနှင့်မဆို ကိုက်ညီပြီး limit တွင် သိမ်းသည်
+Compares with the variable limit ⇒ limit variable နှင့် နှိုင်းယှဉ်သည်
+Matches only None ⇒ None နှင့်သာ ကိုက်ညီသည်
+Plain names are capture patterns. ⇒ သာမန်အမည်များသည် capture pattern များ ဖြစ်သည်။
+That's the common trap. ⇒ ၎င်းသည် အဖြစ်များသော ထောင်ချောက် ဖြစ်သည်။
+It's valid. ⇒ ၎င်းသည် မှန်ကန်သည်။
+None is a separate literal. ⇒ None သည် သီးခြား literal ဖြစ်သည်။
+case _ matches everything, so the cases after it could never run; Python reports this line. ⇒ case _ သည် အားလုံးနှင့် ကိုက်ညီသဖြင့် ၎င်းနောက်က case များ ဘယ်တော့မှ မ run နိုင်ပါ။ Python က ဤစာကြောင်းကို error ပြသည်။
+Complete the code so it prints `weekend`. ⇒ `weekend` ကို print စေရန် code ကို ဖြည့်ပါ။
+| for alternatives, _ for the catch-all. ⇒ ရွေးစရာများအတွက် |၊ ကျန်သမျှ ဖမ်းရန် _။
+Match each case to what it matches. ⇒ Case တစ်ခုစီကို ၎င်းနှင့် ကိုက်ညီသည်နှင့် တွဲပါ။
+Matches the text a ⇒ a ဟူသော စာသားနှင့် ကိုက်ညီသည်
+Matches a or b ⇒ a သို့မဟုတ် b နှင့် ကိုက်ညီသည်
+Matches anything ⇒ မည်သည့်အရာနှင့်မဆို ကိုက်ညီသည်
+Matches positive values ⇒ အပေါင်းတန်ဖိုးများနှင့် ကိုက်ညီသည်
+Arrange the lines so the program prints `Stopping`. ⇒ Program က `Stopping` ကို print စေရန် စာကြောင်းများကို စီပါ။
+match, then each case with its block. ⇒ match၊ ထို့နောက် case တစ်ခုစီနှင့် ၎င်း၏ block။
+With `light = "red"`, use match to print `Stop` for red and `Go` for anything else. ⇒ `light = "red"` ဖြင့် match သုံးပြီး red အတွက် `Stop`၊ အခြားအရာအားလုံးအတွက် `Go` ကို print ပါ။
+
+// == Coding tasks: Lesson 1
+Pass or not ⇒ အောင်သလား မအောင်ဘူးလား
+With `score = 49` and `PASS = 50`, print whether the score passes and whether it is exactly one short:\n\n```\nPassed: False\nOne short: True\n``` ⇒ `score = 49` နှင့် `PASS = 50` ဖြင့် ရမှတ် အောင်မအောင်နှင့် တစ်မှတ်တည်း အတိအကျ လိုမလို print ပါ -\n\n```\nPassed: False\nOne short: True\n```
+Use comparisons. ⇒ နှိုင်းယှဉ်ခြင်းများကို သုံးပါ။
+Use what you know so far: comparisons, `and`, `or`, `not`, `in`, `bool()` and string methods. No `if` yet (next lesson). ⇒ ယခုအထိ သိထားသည်များကို သုံးပါ - နှိုင်းယှဉ်ခြင်းများ၊ `and`, `or`, `not`, `in`, `bool()` နှင့် string method များ။ `if` မသုံးရသေးပါ (နောက်သင်ခန်းစာ)။
+Teenager ⇒ ဆယ်ကျော်သက်
+With `age = 13`, print whether the age is a teenager (13 to 19) with a chained comparison:\n\n```\nTeenager: True\n``` ⇒ `age = 13` ဖြင့် ဆယ်ကျော်သက် (13 မှ 19) ဟုတ်မဟုတ်ကို ဆက်တိုက် နှိုင်းယှဉ်ခြင်းဖြင့် print ပါ -\n\n```\nTeenager: True\n```
+One chained comparison. ⇒ ဆက်တိုက် နှိုင်းယှဉ်ခြင်း တစ်ခု။
+Both ends included. ⇒ အစွန်းနှစ်ဖက်လုံး ပါသည်။
+Truthy or falsy ⇒ Truthy လား falsy လား
+Print `bool()` of `0`, `0.5`, `""`, `"False"` and `None` on one line:\n\n```\nFalse True False True False\n``` ⇒ `0`, `0.5`, `""`, `"False"` နှင့် `None` တို့၏ `bool()` ကို စာကြောင်းတစ်ကြောင်းတည်းတွင် print ပါ -\n\n```\nFalse True False True False\n```
+Use `bool()` five times. ⇒ `bool()` ကို ငါးကြိမ် သုံးပါ။
+None is falsy. ⇒ None သည် falsy ဖြစ်သည်။
+With `day = "Sat"`, print whether it's the weekend, using `or`, and again using `in`:\n\n```\nWeekend: True\nWeekend: True\n``` ⇒ `day = "Sat"` ဖြင့် စနေ တနင်္ဂနွေ ဟုတ်မဟုတ်ကို `or` ဖြင့် တစ်ကြိမ်၊ `in` ဖြင့် တစ်ကြိမ် print ပါ -\n\n```\nWeekend: True\nWeekend: True\n```
+One line with `or`, one with `in`. ⇒ `or` ဖြင့် တစ်ကြောင်း၊ `in` ဖြင့် တစ်ကြောင်း။
+With `raining = False` and `cold = True`, print `not (raining or cold)` and its De Morgan rewrite:\n\n```\nFalse\nFalse\n``` ⇒ `raining = False` နှင့် `cold = True` ဖြင့် `not (raining or cold)` နှင့် ၎င်းကို De Morgan ဖြင့် ပြန်ရေးထားသည်ကို print ပါ -\n\n```\nFalse\nFalse\n```
+The second line must not use brackets after `not`. ⇒ ဒုတိယစာကြောင်းတွင် `not` နောက်၌ ကွင်း မသုံးရပါ။
+not moves inside. ⇒ not က အတွင်းသို့ ရွှေ့သည်။
+or becomes and. ⇒ or က and ဖြစ်လာသည်။
+Can ride ⇒ စီးနိုင်သလား
+A ride needs height at least 120 cm and age at least 8, or any age with an adult. Ask for height, age and `yes`/`no` for an adult, and print whether they can ride:\n\n```\nHeight (cm): 125\nAge: 7\nWith an adult (yes/no): yes\nCan ride: True\n``` ⇒ စီးစရာတစ်ခုသည် အရပ် အနည်းဆုံး 120 cm နှင့် အသက် အနည်းဆုံး 8 နှစ် လိုသည်၊ သို့မဟုတ် လူကြီးပါလျှင် မည်သည့်အသက်မဆို ရသည်။ အရပ်၊ အသက်နှင့် လူကြီးအတွက် `yes`/`no` ကို မေးပြီး စီးနိုင်မနိုင် print ပါ -\n\n```\nHeight (cm): 125\nAge: 7\nWith an adult (yes/no): yes\nCan ride: True\n```
+Height is always required; then age or adult. ⇒ အရပ်သည် အမြဲ လိုအပ်သည်။ ထို့နောက် အသက် သို့မဟုတ် လူကြီး။
+Brackets around the or. ⇒ or ပတ်လည်တွင် ကွင်းများ။
+A password is strong when it has at least 8 characters, is not all letters, and is not all digits. Ask for one and print each check and the result:\n\n```\nPassword: sunny2026\nLong enough: True\nNot all letters: True\nNot all digits: True\nStrong: True\n``` ⇒ Password သည် အက္ခရာ အနည်းဆုံး 8 လုံး ရှိပြီး၊ စာလုံးချည်းမဟုတ်၊ ဂဏန်းချည်းမဟုတ်လျှင် အားကောင်းသည်။ Password တစ်ခု မေးပြီး စစ်ဆေးမှုတစ်ခုစီနှင့် ရလဒ်ကို print ပါ -\n\n```\nPassword: sunny2026\nLong enough: True\nNot all letters: True\nNot all digits: True\nStrong: True\n```
+Name each check. ⇒ စစ်ဆေးမှုတစ်ခုစီကို အမည်ပေးပါ။
+Leap year ⇒ ရက်ထပ်နှစ်
+A year is a leap year if it divides by 4 and not by 100, or if it divides by 400. Ask for a year and print the answer:\n\n```\nYear: 2024\nLeap year: True\n``` ⇒ နှစ်တစ်ခုသည် 4 ဖြင့် စားပြတ်ပြီး 100 ဖြင့် စားမပြတ်လျှင်၊ သို့မဟုတ် 400 ဖြင့် စားပြတ်လျှင် ရက်ထပ်နှစ် ဖြစ်သည်။ နှစ်တစ်ခု မေးပြီး အဖြေကို print ပါ -\n\n```\nYear: 2024\nLeap year: True\n```
+One boolean expression. ⇒ Boolean expression တစ်ခု။
+Valid score ⇒ မှန်ကန်သော ရမှတ်
+Ask for a score as text and print whether it's valid: all digits **and** between 0 and 100. Use short-circuiting so non-numbers never reach `int()`:\n\n```\nScore: 85\nValid: True\n``` ⇒ ရမှတ်ကို စာသားအဖြစ် မေးပြီး မှန်မမှန် print ပါ - ဂဏန်းများချည်း ဖြစ်ပြီး **ထို့အပြင်** 0 နှင့် 100 ကြား။ ဂဏန်းမဟုတ်သည်များ `int()` သို့ ဘယ်တော့မှ မရောက်စေရန် short-circuit ကို သုံးပါ -\n\n```\nScore: 85\nValid: True\n```
+`.isdigit()` first, then `int()`. ⇒ `.isdigit()` အရင်၊ ထို့နောက် `int()`။
+Same initial ⇒ ပထမစာလုံး တူခြင်း
+Ask for two names and print whether both are non-empty and start with the same letter, ignoring case. Guard the indexing:\n\n```\nFirst: Ana\nSecond: alex\nSame initial: True\n``` ⇒ အမည်နှစ်ခုကို မေးပြီး နှစ်ခုလုံး အလွတ်မဟုတ်ဘဲ စာလုံးကြီးသေး မခွဲဘဲ တူညီသောစာလုံးဖြင့် စ/မစ print ပါ။ Indexing ကို ကာကွယ်ပါ -\n\n```\nFirst: Ana\nSecond: alex\nSame initial: True\n```
+Check both are non-empty before indexing. ⇒ Index မလုပ်မီ နှစ်ခုလုံး အလွတ်မဟုတ်ကြောင်း စစ်ပါ။
+Lower both letters. ⇒ စာလုံးနှစ်လုံးလုံးကို စာလုံးသေး ပြောင်းပါ။
+Valid triangle ⇒ မှန်ကန်သော တြိဂံ
+Three lengths make a triangle when each is positive and every pair adds up to more than the third. Ask for three lengths and print the answer:\n\n```\nSide a: 3\nSide b: 4\nSide c: 5\nTriangle: True\n``` ⇒ အလျားသုံးခုစီ အပေါင်းဖြစ်ပြီး နှစ်ခုတွဲတိုင်း၏ ပေါင်းလဒ်သည် တတိယထက် ကြီးလျှင် တြိဂံ ဖြစ်သည်။ အလျားသုံးခု မေးပြီး အဖြေကို print ပါ -\n\n```\nSide a: 3\nSide b: 4\nSide c: 5\nTriangle: True\n```
+Name the two parts of the rule. ⇒ စည်းမျဉ်း၏ အပိုင်းနှစ်ပိုင်းကို အမည်ပေးပါ။
+Ticket rules ⇒ လက်မှတ် စည်းမျဉ်းများ
+Entry is allowed if the person has a ticket and isn't banned, **unless** they're staff (staff always get in). Write the rule, then print its De Morgan opposite (`refused`) without using `not (` :\n\n```\nTicket (yes/no): no\nBanned (yes/no): no\nStaff (yes/no): yes\nAllowed: True\nRefused: False\n``` ⇒ လူတစ်ဦးတွင် လက်မှတ်ရှိပြီး ပိတ်ပင်မခံရလျှင် ဝင်ခွင့်ရှိသည်၊ **သို့သော်** ဝန်ထမ်းဖြစ်လျှင် အမြဲ ဝင်နိုင်သည်။ စည်းမျဉ်းကို ရေးပြီးနောက် ၎င်း၏ De Morgan ဆန့်ကျင်ဘက် (`refused`) ကို `not (` မသုံးဘဲ print ပါ -\n\n```\nTicket (yes/no): no\nBanned (yes/no): no\nStaff (yes/no): yes\nAllowed: True\nRefused: False\n```
+Refused must use `not` on single values only. ⇒ Refused တွင် `not` ကို တန်ဖိုးတစ်ခုတည်းများအပေါ်သာ သုံးရမည်။
+Allowed: ticket and not banned or staff ⇒ Allowed - ticket and not banned or staff
+Negate each part and swap and/or. ⇒ အပိုင်းတစ်ခုစီကို ငြင်းပြီး and/or ကို လဲပါ။
+Odd one out ⇒ မဂဏန်း တစ်ခုတည်း
+Ask for three whole numbers and print whether exactly one of them is odd. Booleans count as 1 and 0:\n\n```\nFirst: 2\nSecond: 7\nThird: 4\nExactly one odd: True\n``` ⇒ ကိန်းပြည့်သုံးခု မေးပြီး ၎င်းတို့ထဲမှ တစ်ခုတည်း အတိအကျ မဂဏန်း ဖြစ်မဖြစ် print ပါ။ Boolean များကို 1 နှင့် 0 အဖြစ် ရေသည် -\n\n```\nFirst: 2\nSecond: 7\nThird: 4\nExactly one odd: True\n```
+Add the booleans. ⇒ Boolean များကို ပေါင်းပါ။
+True + False + False is 1. ⇒ True + False + False သည် 1 ဖြစ်သည်။
+Bracket each comparison. ⇒ နှိုင်းယှဉ်ခြင်းတစ်ခုစီကို ကွင်းခတ်ပါ။
+Fix: always true ⇒ ပြင်ပါ - အမြဲ မှန်နေခြင်း
+This prints `True` for any colour. Fix it:\n\n```\nColour: green\nPrimary: False\n``` ⇒ ဤ code က မည်သည့်အရောင်အတွက်မဆို `True` ကို print သည်။ ပြင်ပါ -\n\n```\nColour: green\nPrimary: False\n```
+"blue" alone is truthy. ⇒ "blue" တစ်ခုတည်းသည် truthy ဖြစ်သည်။
+Repeat colour == each time, or use in. ⇒ တစ်ကြိမ်စီ colour == ကို ထပ်ရေးပါ၊ သို့မဟုတ် in ကို သုံးပါ။
+Fix: the boundary ⇒ ပြင်ပါ - နယ်နိမိတ်
+Adults are 18 **or over**, but this says 18-year-olds aren't. Fix it:\n\n```\nAge: 18\nAdult: True\n``` ⇒ လူကြီးဆိုသည်မှာ 18 **နှင့်အထက်** ဖြစ်သော်လည်း ဤ code က 18 နှစ်အရွယ်များ မဟုတ်ဟု ပြောသည်။ ပြင်ပါ -\n\n```\nAge: 18\nAdult: True\n```
+"Or over" includes 18. ⇒ "နှင့်အထက်" တွင် 18 ပါသည်။
+Delivery is free if the basket is at least £50, or the customer is a member and the basket is at least £20. Ask for the basket total and membership, and print the checks:\n\n```\nBasket (£): 25\nMember (yes/no): yes\nOver £50: False\nMember deal: True\nFree delivery: True\n``` ⇒ ဈေးခြင်း အနည်းဆုံး £50 ဖြစ်လျှင်၊ သို့မဟုတ် ဝယ်သူသည် အဖွဲ့ဝင်ဖြစ်ပြီး ဈေးခြင်း အနည်းဆုံး £20 ဖြစ်လျှင် ပို့ခ အခမဲ့ ဖြစ်သည်။ ဈေးခြင်းစုစုပေါင်းနှင့် အဖွဲ့ဝင် ဟုတ်မဟုတ် မေးပြီး စစ်ဆေးမှုများကို print ပါ -\n\n```\nBasket (£): 25\nMember (yes/no): yes\nOver £50: False\nMember deal: True\nFree delivery: True\n```
+Name both checks. ⇒ စစ်ဆေးမှုနှစ်ခုလုံးကို အမည်ပေးပါ။
+Exam eligibility ⇒ စာမေးပွဲ ဖြေဆိုခွင့်
+A student can sit the exam if attendance is at least 75% and coursework is submitted, or if they have a medical note. Ask for attendance, coursework and medical note, and print the result and, using De Morgan, whether they're blocked:\n\n```\nAttendance (%): 70\nCoursework in (yes/no): yes\nMedical note (yes/no): no\nCan sit: False\nBlocked: True\n``` ⇒ ကျောင်းသားသည် တက်ရောက်မှု အနည်းဆုံး 75% ရှိပြီး coursework တင်ထားလျှင်၊ သို့မဟုတ် ဆေးစာ ရှိလျှင် စာမေးပွဲ ဖြေနိုင်သည်။ တက်ရောက်မှု၊ coursework နှင့် ဆေးစာကို မေးပြီး ရလဒ်ကို print ပါ။ ထို့နောက် De Morgan ဖြင့် ပိတ်ပင်ခံရ မခံရကို print ပါ -\n\n```\nAttendance (%): 70\nCoursework in (yes/no): yes\nMedical note (yes/no): no\nCan sit: False\nBlocked: True\n```
+Blocked must not use `not (`. ⇒ Blocked တွင် `not (` မသုံးရပါ။
+The opposite of >= 75 is < 75. ⇒ >= 75 ၏ ဆန့်ကျင်ဘက်သည် < 75 ဖြစ်သည်။
+Swap and/or as you negate. ⇒ ငြင်းသည့်အခါ and/or ကို လဲပါ။
+
+// == Coding tasks: Lesson 2
+With `temperature = 33`, print `Stay in the shade!` only if it's over 30, then always print `Have a nice day`:\n\n```\nStay in the shade!\nHave a nice day\n``` ⇒ `temperature = 33` ဖြင့် 30 ကျော်မှသာ `Stay in the shade!` ကို print ပါ၊ ထို့နောက် `Have a nice day` ကို အမြဲ print ပါ -\n\n```\nStay in the shade!\nHave a nice day\n```
+One `if`. ⇒ `if` တစ်ခု။
+Use what you know so far plus `if` statements. No `else` or `elif` yet (next lessons). ⇒ ယခုအထိ သိထားသည်များနှင့် `if` statement များကို သုံးပါ။ `else` နှင့် `elif` မသုံးရသေးပါ (နောက်သင်ခန်းစာများ)။
+The last print isn't indented. ⇒ နောက်ဆုံး print ကို မရွှေ့ပါနှင့်။
+Perfect score ⇒ အမှတ်ပြည့်
+With `score = 100`, print `Perfect!` and `+10 bonus` inside one `if`, then the score:\n\n```\nPerfect!\n+10 bonus\nScore: 100\n``` ⇒ `score = 100` ဖြင့် `if` တစ်ခုထဲတွင် `Perfect!` နှင့် `+10 bonus` ကို print ပြီးနောက် ရမှတ်ကို print ပါ -\n\n```\nPerfect!\n+10 bonus\nScore: 100\n```
+Two lines in the block. ⇒ Block ထဲတွင် စာကြောင်းနှစ်ကြောင်း။
+Indent both prints. ⇒ print နှစ်ခုလုံးကို ရွှေ့ပါ။
+Skip it ⇒ ကျော်ပါ
+With `battery = 85`, print `Low battery` only if it's under 20. Then print the level. Nothing else should print:\n\n```\nBattery: 85%\n``` ⇒ `battery = 85` ဖြင့် 20 အောက်မှသာ `Low battery` ကို print ပါ။ ထို့နောက် အဆင့်ကို print ပါ။ အခြားဘာမှ မ print ရပါ -\n\n```\nBattery: 85%\n```
+Use `if`. ⇒ `if` ကို သုံးပါ။
+The block is skipped. ⇒ Block ကို ကျော်သည်။
+Two badges ⇒ Badge နှစ်ခု
+With `points = 120`, print `Bronze badge` if points are at least 50 and `Silver badge` if at least 100 (two separate ifs):\n\n```\nBronze badge\nSilver badge\n``` ⇒ `points = 120` ဖြင့် အမှတ် အနည်းဆုံး 50 ဖြစ်လျှင် `Bronze badge`၊ အနည်းဆုံး 100 ဖြစ်လျှင် `Silver badge` ကို print ပါ (သီးခြား if နှစ်ခု) -\n\n```\nBronze badge\nSilver badge\n```
+Two independent `if` statements. ⇒ သီးခြား `if` statement နှစ်ခု။
+Two if lines. ⇒ if စာကြောင်း နှစ်ကြောင်း။
+Both are true for 120. ⇒ 120 အတွက် နှစ်ခုလုံး မှန်သည်။
+Member price ⇒ အဖွဲ့ဝင်ဈေး
+With `price = 20.0` and `member = True`, take 25% off for members, then print the price with 2 decimals:\n\n```\nPrice: £15.00\n``` ⇒ `price = 20.0` နှင့် `member = True` ဖြင့် အဖွဲ့ဝင်များအတွက် 25% လျှော့ပြီး ဈေးကို ဒဿမ 2 နေရာဖြင့် print ပါ -\n\n```\nPrice: £15.00\n```
+Change the price inside an `if`. ⇒ `if` ထဲတွင် ဈေးကို ပြောင်းပါ။
+Even number ⇒ စုံဂဏန်း
+Ask for a whole number and print `Even` only if it's even. Always print `Checked`:\n\n```\nNumber: 8\nEven\nChecked\n``` ⇒ ကိန်းပြည့်တစ်ခု မေးပြီး စုံဂဏန်းဖြစ်မှသာ `Even` ကို print ပါ။ `Checked` ကို အမြဲ print ပါ -\n\n```\nNumber: 8\nEven\nChecked\n```
+Use `%`. ⇒ `%` ကို သုံးပါ။
+Checked is outside the block. ⇒ Checked သည် block ၏ အပြင်တွင် ရှိသည်။
+Speeding ⇒ အမြန်နှုန်း ကျော်ခြင်း
+Ask for a speed. If it's over the limit of 30, print how far over it is. Always print `Drive safely`:\n\n```\nSpeed: 42\nOver the limit by 12\nDrive safely\n``` ⇒ အမြန်နှုန်းကို မေးပါ။ ကန့်သတ်ချက် 30 ကျော်လျှင် မည်မျှ ကျော်သည်ကို print ပါ။ `Drive safely` ကို အမြဲ print ပါ -\n\n```\nSpeed: 42\nOver the limit by 12\nDrive safely\n```
+Use a constant `LIMIT = 30`. ⇒ `LIMIT = 30` constant ကို သုံးပါ။
+Optional nickname ⇒ မဖြစ်မနေမဟုတ်သော ချစ်စနိုးအမည်
+Ask for a name and an optional nickname. If a nickname was typed, use it instead. Print a greeting:\n\n```\nName: Robert\nNickname (optional): Bob\nHello, Bob!\n``` ⇒ အမည်နှင့် မထည့်လည်းရသော ချစ်စနိုးအမည်ကို မေးပါ။ ချစ်စနိုးအမည် ရိုက်ထားလျှင် ၎င်းကို အစားသုံးပါ။ နှုတ်ဆက်စာကို print ပါ -\n\n```\nName: Robert\nNickname (optional): Bob\nHello, Bob!\n```
+Use a truthy check `if nickname:`. ⇒ Truthy စစ်ဆေးမှု `if nickname:` ကို သုံးပါ။
+Make it positive ⇒ အပေါင်းဖြစ်အောင် လုပ်ပါ
+Ask for a number. If it's negative, make it positive by multiplying by -1 (don't use `abs`). Print it:\n\n```\nNumber: -7.5\nSize: 7.5\n``` ⇒ ဂဏန်းတစ်ခု မေးပါ။ အနုတ်ဖြစ်လျှင် -1 ဖြင့် မြှောက်ပြီး အပေါင်းဖြစ်အောင် လုပ်ပါ (`abs` မသုံးပါနှင့်)။ Print ပါ -\n\n```\nNumber: -7.5\nSize: 7.5\n```
+No `abs()`. ⇒ `abs()` မသုံးရပါ။
+Order warnings ⇒ အော်ဒါ သတိပေးချက်များ
+Ask for a quantity. Print `Bulk order` if it's 100 or more, and `Check stock` if it's more than 50 (independent checks). Always print the quantity:\n\n```\nQuantity: 120\nBulk order\nCheck stock\nQuantity: 120\n``` ⇒ အရေအတွက်ကို မေးပါ။ 100 သို့မဟုတ် ပိုများလျှင် `Bulk order`၊ 50 ထက် များလျှင် `Check stock` ကို print ပါ (သီးခြား စစ်ဆေးမှုများ)။ အရေအတွက်ကို အမြဲ print ပါ -\n\n```\nQuantity: 120\nBulk order\nCheck stock\nQuantity: 120\n```
+Two independent ifs. ⇒ သီးခြား if နှစ်ခု။
+Two separate if statements. ⇒ သီးခြား if statement နှစ်ခု။
+Order matters for the output. ⇒ Output အတွက် အစီအစဉ် အရေးကြီးသည်။
+Swap into order ⇒ အစဉ်လိုက်ဖြစ်အောင် လဲပါ
+Ask for two numbers. If the first is bigger than the second, swap them, so they print smallest first:\n\n```\nFirst: 9\nSecond: 4\nIn order: 4 9\n``` ⇒ ဂဏန်းနှစ်ခု မေးပါ။ ပထမက ဒုတိယထက် ကြီးလျှင် ငယ်သည်က အရင် print စေရန် လဲပါ -\n\n```\nFirst: 9\nSecond: 4\nIn order: 4 9\n```
+Swap with `a, b = b, a` inside an `if`. ⇒ `if` ထဲတွင် `a, b = b, a` ဖြင့် လဲပါ။
+Biggest of three ⇒ သုံးခုထဲက အကြီးဆုံး
+Ask for three numbers and print the biggest without `max()`: assume the first is biggest, then update it with two `if` statements:\n\n```\nA: 4\nB: 11\nC: 7\nBiggest: 11\n``` ⇒ ဂဏန်းသုံးခု မေးပြီး `max()` မသုံးဘဲ အကြီးဆုံးကို print ပါ - ပထမသည် အကြီးဆုံးဟု ယူဆပြီး `if` statement နှစ်ခုဖြင့် ပြောင်းပါ -\n\n```\nA: 4\nB: 11\nC: 7\nBiggest: 11\n```
+Problem report ⇒ ပြဿနာ အစီရင်ခံစာ
+Ask for a username and an age. Print a line for each problem found (empty username; username with spaces; age under 13), then the number of problems:\n\n```\nUsername: ana li\nAge: 10\nUsername has spaces\nToo young\nProblems: 2\n``` ⇒ Username နှင့် အသက်ကို မေးပါ။ တွေ့သော ပြဿနာတစ်ခုစီအတွက် စာကြောင်းတစ်ကြောင်း print ပါ (username အလွတ်၊ space ပါသော username၊ အသက် 13 အောက်)။ ထို့နောက် ပြဿနာအရေအတွက်ကို print ပါ -\n\n```\nUsername: ana li\nAge: 10\nUsername has spaces\nToo young\nProblems: 2\n```
+Count with `+= 1` inside each if. ⇒ if တစ်ခုစီထဲတွင် `+= 1` ဖြင့် ရေပါ။
+problems = 0 first. ⇒ problems = 0 ကို အရင် ရေးပါ။
+problems += 1 in each block. ⇒ Block တစ်ခုစီတွင် problems += 1။
+Fix: the colon and indent ⇒ ပြင်ပါ - colon နှင့် indentation
+This program doesn't run. Fix both errors:\n\n```\nWinner!\n``` ⇒ ဤ program မ run ပါ။ Error နှစ်ခုလုံးကို ပြင်ပါ -\n\n```\nWinner!\n```
+Keep the condition. ⇒ အခြေအနေကို ထားပါ။
+Add a colon. ⇒ Colon တစ်ခု ထည့်ပါ။
+Indent the print. ⇒ print ကို ရွှေ့ပါ။
+Fix: the stray line ⇒ ပြင်ပါ - နေရာလွဲနေသော စာကြောင်း
+The bonus should only be added for a perfect score, but it's always added. Fix it:\n\n```\nScore: 90\nTotal: 90\n``` ⇒ Bonus ကို အမှတ်ပြည့်အတွက်သာ ပေါင်းသင့်သော်လည်း အမြဲ ပေါင်းနေသည်။ ပြင်ပါ -\n\n```\nScore: 90\nTotal: 90\n```
+Keep both lines. ⇒ စာကြောင်းနှစ်ကြောင်းလုံးကို ထားပါ။
+Only indented lines are in the block. ⇒ ရွှေ့ထားသော စာကြောင်းများသာ block ထဲတွင် ရှိသည်။
+Indent the total line. ⇒ total စာကြောင်းကို ရွှေ့ပါ။
+Parking charge ⇒ ကားရပ်နားခ
+Parking costs £2.50 per hour. Blue badge holders park free. Stays over 4 hours get an extra £5 fee. Ask for the hours and badge, and print the charge:\n\n```\nHours: 5\nBlue badge (yes/no): no\nOverstay fee added\nCharge: £17.50\n``` ⇒ ကားရပ်နားခသည် တစ်နာရီ £2.50 ဖြစ်သည်။ Blue badge ကိုင်ဆောင်သူများ အခမဲ့ ရပ်နိုင်သည်။ 4 နာရီကျော်လျှင် £5 ထပ်ပေးရသည်။ နာရီနှင့် badge ကို မေးပြီး ကျသင့်ငွေကို print ပါ -\n\n```\nHours: 5\nBlue badge (yes/no): no\nOverstay fee added\nCharge: £17.50\n```
+Work out the charge, then adjust it with ifs. The badge check comes last. ⇒ ကျသင့်ငွေကို တွက်ပြီး if များဖြင့် ညှိပါ။ Badge စစ်ဆေးမှုသည် နောက်ဆုံး လာသည်။
+Sort three ⇒ သုံးခုကို စီပါ
+Ask for three numbers and print them from smallest to largest, using only `if` statements and swaps (no `sorted`, `min` or `max`). Three compare-and-swap steps are enough: a-b, b-c, then a-b again:\n\n```\nA: 8\nB: 3\nC: 5\nSorted: 3 5 8\n``` ⇒ ဂဏန်းသုံးခု မေးပြီး `if` statement များနှင့် လဲလှယ်ခြင်းများကိုသာ သုံးကာ အငယ်ဆုံးမှ အကြီးဆုံးသို့ print ပါ (`sorted`, `min` သို့မဟုတ် `max` မသုံးရ)။ နှိုင်းယှဉ်ပြီးလဲသော အဆင့်သုံးဆင့် လုံလောက်သည် - a-b, b-c, ထို့နောက် a-b ကို ထပ်လုပ်ပါ -\n\n```\nA: 8\nB: 3\nC: 5\nSorted: 3 5 8\n```
+Three ifs with swaps. ⇒ လဲလှယ်ခြင်းပါသော if သုံးခု။
+Swap a and b if a > b. ⇒ a > b ဖြစ်လျှင် a နှင့် b ကို လဲပါ။
+Then b and c, then a and b again. ⇒ ထို့နောက် b နှင့် c၊ ထို့နောက် a နှင့် b ကို ထပ်လုပ်ပါ။
+
+// == Coding tasks: Lesson 3
+With `score = 47`, print `Pass` if it's 50 or more, otherwise `Fail`:\n\n```\nFail\n``` ⇒ `score = 47` ဖြင့် 50 သို့မဟုတ် ပိုများလျှင် `Pass`၊ မဟုတ်လျှင် `Fail` ကို print ပါ -\n\n```\nFail\n```
+Use if-else. ⇒ if-else ကို သုံးပါ။
+Use what you know so far plus `if` and `else`. No `elif` yet (next lesson). ⇒ ယခုအထိ သိထားသည်များနှင့် `if`, `else` ကို သုံးပါ။ `elif` မသုံးရသေးပါ (နောက်သင်ခန်းစာ)။
+Line it up with if. ⇒ if နှင့် တစ်တန်းတည်း ထားပါ။
+Positive? ⇒ အပေါင်းလား
+With `n = -3`, print `positive` if it's above zero, otherwise `zero or negative`:\n\n```\nzero or negative\n``` ⇒ `n = -3` ဖြင့် သုညထက် ကြီးလျှင် `positive`၊ မဟုတ်လျှင် `zero or negative` ကို print ပါ -\n\n```\nzero or negative\n```
+else covers 0 too. ⇒ else တွင် 0 လည်း ပါသည်။
+With `age = 16`, set `ticket` to `Adult` (18+) or `Junior` in the two branches, then print it outside:\n\n```\nTicket: Junior\n``` ⇒ `age = 16` ဖြင့် branch နှစ်ခုတွင် `ticket` ကို `Adult` (18+) သို့မဟုတ် `Junior` ဟု သတ်မှတ်ပြီး အပြင်တွင် print ပါ -\n\n```\nTicket: Junior\n```
+Set the variable in both branches; one print after. ⇒ Branch နှစ်ခုလုံးတွင် variable ကို သတ်မှတ်ပါ။ ပြီးနောက် print တစ်ခု။
+ticket = ... in each branch. ⇒ Branch တစ်ခုစီတွင် ticket = ...။
+print after the statement. ⇒ Statement ၏ နောက်တွင် print ပါ။
+Stock check ⇒ ပစ္စည်းလက်ကျန် စစ်ခြင်း
+With `stock = 0`, print `In stock: <n>` or `Sold out`, then always `Thank you`:\n\n```\nSold out\nThank you\n``` ⇒ `stock = 0` ဖြင့် `In stock: <n>` သို့မဟုတ် `Sold out` ကို print ပြီးနောက် `Thank you` ကို အမြဲ print ပါ -\n\n```\nSold out\nThank you\n```
+Thank you goes after. ⇒ Thank you သည် နောက်တွင် လာသည်။
+Login ⇒ Login
+With `PASSWORD = "sesame"` and `attempt = "Sesame"`, print `Welcome` or `Wrong password` (case matters):\n\n```\nWrong password\n``` ⇒ `PASSWORD = "sesame"` နှင့် `attempt = "Sesame"` ဖြင့် `Welcome` သို့မဟုတ် `Wrong password` ကို print ပါ (စာလုံးကြီးသေး အရေးကြီးသည်) -\n\n```\nWrong password\n```
+Case-sensitive. ⇒ စာလုံးကြီးသေး ခွဲခြားသည်။
+Ask for a whole number and print whether it's even or odd:\n\n```\nNumber: 13\n13 is odd\n``` ⇒ ကိန်းပြည့်တစ်ခု မေးပြီး စုံလား မလား print ပါ -\n\n```\nNumber: 13\n13 is odd\n```
+Safe age ⇒ ဘေးကင်းသော အသက်
+Ask for an age as text. If it's all digits, print the age in 10 years; otherwise print an error:\n\n```\nAge: 12\nIn 10 years: 22\n``` ⇒ အသက်ကို စာသားအဖြစ် မေးပါ။ ဂဏန်းများချည်း ဖြစ်လျှင် နောက် 10 နှစ်တွင် ရှိမည့်အသက်ကို print ပါ။ မဟုတ်လျှင် error ကို print ပါ -\n\n```\nAge: 12\nIn 10 years: 22\n```
+Only call `int()` in the safe branch. ⇒ ဘေးကင်းသော branch တွင်သာ `int()` ကို ခေါ်ပါ။
+int() inside the if block. ⇒ if block ထဲတွင် int()။
+Bigger number ⇒ ပိုကြီးသော ဂဏန်း
+Ask for two numbers and print the bigger one, or the second if they're equal, with if-else (no `max`):\n\n```\nFirst: 8\nSecond: 15\nBigger: 15\n``` ⇒ ဂဏန်းနှစ်ခု မေးပြီး if-else ဖြင့် ပိုကြီးသည်ကို၊ ညီလျှင် ဒုတိယကို print ပါ (`max` မသုံးရ) -\n\n```\nFirst: 8\nSecond: 15\nBigger: 15\n```
+Delivery cost ⇒ ပို့ဆောင်ခ
+Delivery is free for orders of £40 or more, otherwise £3.99. Ask for the order total and print the delivery charge and the total:\n\n```\nOrder (£): 32.5\nDelivery: £3.99\nTotal: £36.49\n``` ⇒ £40 သို့မဟုတ် ပိုများသော အော်ဒါများအတွက် ပို့ခ အခမဲ့၊ မဟုတ်လျှင် £3.99 ဖြစ်သည်။ အော်ဒါစုစုပေါင်းကို မေးပြီး ပို့ခနှင့် စုစုပေါင်းကို print ပါ -\n\n```\nOrder (£): 32.5\nDelivery: £3.99\nTotal: £36.49\n```
+Set `delivery` in both branches. ⇒ Branch နှစ်ခုလုံးတွင် `delivery` ကို သတ်မှတ်ပါ။
+Format both with :.2f ⇒ နှစ်ခုလုံးကို :.2f ဖြင့် ပုံစံချပါ။
+Answer check ⇒ အဖြေစစ်ခြင်း
+Ask `What is 7 x 8?`. Print `Correct!` or `Not quite, it's 56` (spaces around the answer are fine):\n\n```\nWhat is 7 x 8? 54\nNot quite, it's 56\n``` ⇒ `What is 7 x 8?` ကို မေးပါ။ `Correct!` သို့မဟုတ် `Not quite, it's 56` ကို print ပါ (အဖြေပတ်လည်တွင် space ပါလည်း ရသည်) -\n\n```\nWhat is 7 x 8? 54\nNot quite, it's 56\n```
+Compare the stripped text. ⇒ Space ဖယ်ပြီးသော စာသားကို နှိုင်းယှဉ်ပါ။
+Compare with "56". ⇒ "56" နှင့် နှိုင်းယှဉ်ပါ။
+Divide safely ⇒ ဘေးကင်းစွာ စားပါ
+Ask for two numbers. If the second is 0, print a message; otherwise print the result with 2 decimals:\n\n```\nTop: 10\nBottom: 4\nResult: 2.50\n``` ⇒ ဂဏန်းနှစ်ခု မေးပါ။ ဒုတိယသည် 0 ဖြစ်လျှင် message ကို print ပါ။ မဟုတ်လျှင် ရလဒ်ကို ဒဿမ 2 နေရာဖြင့် print ပါ -\n\n```\nTop: 10\nBottom: 4\nResult: 2.50\n```
+Never divide by zero. ⇒ သုညဖြင့် ဘယ်တော့မှ မစားပါနှင့်။
+Divide only in else. ⇒ else တွင်သာ စားပါ။
+Leap year days ⇒ ရက်ထပ်နှစ်၏ ရက်များ
+Ask for a year and print how many days it has (366 for leap years, 365 otherwise), using the leap-year rule from lesson 1:\n\n```\nYear: 2024\n2024 has 366 days\n``` ⇒ နှစ်တစ်ခု မေးပြီး သင်ခန်းစာ 1 ၏ ရက်ထပ်နှစ် စည်းမျဉ်းဖြင့် ၎င်းတွင် ရက်မည်မျှ ရှိသည်ကို print ပါ (ရက်ထပ်နှစ် 366၊ မဟုတ်လျှင် 365) -\n\n```\nYear: 2024\n2024 has 366 days\n```
+One if-else. ⇒ if-else တစ်ခု။
+The rule from lesson 1. ⇒ သင်ခန်းစာ 1 ၏ စည်းမျဉ်း။
+days = 366 or 365 ⇒ days = 366 သို့မဟုတ် 365
+A username is valid when it's 3 to 12 characters and letters or digits only. Ask for one and print either `Username OK` or a single line naming both rules:\n\n```\nUsername: ana_li\nUse 3-12 letters or digits\n``` ⇒ Username သည် အက္ခရာ 3 မှ 12 လုံး ရှိပြီး စာလုံး သို့မဟုတ် ဂဏန်းများသာ ပါလျှင် မှန်ကန်သည်။ တစ်ခု မေးပြီး `Username OK` သို့မဟုတ် စည်းမျဉ်းနှစ်ခုလုံးကို ဖော်ပြသော စာကြောင်းတစ်ကြောင်းကို print ပါ -\n\n```\nUsername: ana_li\nUse 3-12 letters or digits\n```
+Name the condition `valid` first. ⇒ အခြေအနေကို `valid` ဟု အရင် အမည်ပေးပါ။
+Fix: else with a condition ⇒ ပြင်ပါ - အခြေအနေပါသော else
+This doesn't run. Fix it:\n\n```\nCold\n``` ⇒ ဤ code မ run ပါ။ ပြင်ပါ -\n\n```\nCold\n```
+Keep both messages. ⇒ Message နှစ်ခုလုံးကို ထားပါ။
+else has no condition. ⇒ else တွင် အခြေအနေ မရှိပါ။
+Fix: the gap ⇒ ပြင်ပါ - ကွက်လပ်
+This prints nothing for exactly 18. Rewrite it with if-else so every age gets a message:\n\n```\nAge: 18\nAdult\n``` ⇒ ဤ code က 18 အတိအကျအတွက် ဘာမှ မ print ပါ။ အသက်တိုင်း message ရစေရန် if-else ဖြင့် ပြန်ရေးပါ -\n\n```\nAge: 18\nAdult\n```
+18 falls in the gap. ⇒ 18 သည် ကွက်လပ်ထဲ ကျနေသည်။
+Overtime pay ⇒ အချိန်ပိုခ
+Pay is £12 an hour for the first 40 hours and £18 for each hour over 40. Ask for a whole number of hours and print the pay:\n\n```\nHours worked: 45\nOvertime hours: 5\nPay: £570.00\n``` ⇒ ပထမ နာရီ 40 အတွက် တစ်နာရီ £12၊ 40 ကျော်သော နာရီတိုင်းအတွက် £18 ရသည်။ နာရီအရေအတွက်ကို ကိန်းပြည့်ဖြင့် မေးပြီး လုပ်ခကို print ပါ -\n\n```\nHours worked: 45\nOvertime hours: 5\nPay: £570.00\n```
+Use constants and if-else. ⇒ Constant များနှင့် if-else ကို သုံးပါ။
+Set extra and pay in both branches. ⇒ Branch နှစ်ခုလုံးတွင် extra နှင့် pay ကို သတ်မှတ်ပါ။
+Coin toss guess ⇒ ဒင်္ဂါးခေါင်းပန်း ခန့်မှန်းခြင်း
+Ask for a guess (`heads` or `tails`, any case) and the actual toss. Print whether the guess was right and a matching message. Then always print the toss in capitals:\n\n```\nYour guess: Heads\nThe toss: tails\nWrong!\nBetter luck next time.\nIt was TAILS\n``` ⇒ ခန့်မှန်းချက် (`heads` သို့မဟုတ် `tails`၊ စာလုံးကြီးသေး မရွေး) နှင့် တကယ့်ရလဒ်ကို မေးပါ။ ခန့်မှန်းချက် မှန်မမှန်နှင့် ကိုက်ညီသော message ကို print ပါ။ ထို့နောက် ရလဒ်ကို စာလုံးကြီးဖြင့် အမြဲ print ပါ -\n\n```\nYour guess: Heads\nThe toss: tails\nWrong!\nBetter luck next time.\nIt was TAILS\n```
+Normalise both answers. ⇒ အဖြေနှစ်ခုလုံးကို ပုံစံညှိပါ။
+.strip().lower() both. ⇒ နှစ်ခုလုံးကို .strip().lower() လုပ်ပါ။
+Two lines in each branch. ⇒ Branch တစ်ခုစီတွင် စာကြောင်းနှစ်ကြောင်း။
+
+// == Coding tasks: Lesson 4
+Sign of a number ⇒ ဂဏန်း၏ လက္ခဏာ
+With `n = -8`, print `positive`, `negative` or `zero`:\n\n```\nnegative\n``` ⇒ `n = -8` ဖြင့် `positive`, `negative` သို့မဟုတ် `zero` ကို print ပါ -\n\n```\nnegative\n```
+Use if-elif-else. ⇒ if-elif-else ကို သုံးပါ။
+Use what you know so far plus `if`, `elif` and `else`. ⇒ ယခုအထိ သိထားသည်များနှင့် `if`, `elif`, `else` ကို သုံးပါ။
+Three branches. ⇒ Branch သုံးခု။
+Traffic light ⇒ မီးပွိုင့်
+With `light = "amber"`, print `Stop`, `Get ready` or `Go` for red, amber and green, and `Broken light` for anything else:\n\n```\nGet ready\n``` ⇒ `light = "amber"` ဖြင့် အနီ၊ အဝါနှင့် အစိမ်းအတွက် `Stop`, `Get ready` သို့မဟုတ် `Go` ကို၊ အခြားအရာများအတွက် `Broken light` ကို print ပါ -\n\n```\nGet ready\n```
+Compare with each colour. ⇒ အရောင်တစ်ခုစီနှင့် နှိုင်းယှဉ်ပါ။
+else for the rest. ⇒ ကျန်သည်များအတွက် else။
+Grade ⇒ အဆင့်
+With `score = 58`, print A (70+), B (60+), C (50+) or Fail:\n\n```\nGrade: C\n``` ⇒ `score = 58` ဖြင့် A (70+), B (60+), C (50+) သို့မဟုတ် Fail ကို print ပါ -\n\n```\nGrade: C\n```
+Highest band first. ⇒ အမြင့်ဆုံး အုပ်စုကို အရင်ထားပါ။
+Start with >= 70. ⇒ >= 70 မှ စပါ။
+Set grade, print once. ⇒ grade ကို သတ်မှတ်ပြီး တစ်ကြိမ် print ပါ။
+With `temp = 26`, print `cold` below 10, `mild` below 20, `warm` below 30 and `hot` otherwise:\n\n```\nwarm\n``` ⇒ `temp = 26` ဖြင့် 10 အောက် `cold`၊ 20 အောက် `mild`၊ 30 အောက် `warm`၊ မဟုတ်လျှင် `hot` ကို print ပါ -\n\n```\nwarm\n```
+Lowest band first. ⇒ အနိမ့်ဆုံး အုပ်စုကို အရင်ထားပါ။
+temp < 10 first. ⇒ temp < 10 ကို အရင် စစ်ပါ။
+Then < 20, < 30. ⇒ ထို့နောက် < 20, < 30။
+Medal ⇒ ဆုတံဆိပ်
+With `place = 4`, print `Gold`, `Silver` or `Bronze` for places 1-3. Print nothing else for other places, then always `Thanks for racing`:\n\n```\nThanks for racing\n``` ⇒ `place = 4` ဖြင့် အဆင့် 1-3 အတွက် `Gold`, `Silver` သို့မဟုတ် `Bronze` ကို print ပါ။ အခြားအဆင့်များအတွက် ဘာမှ ထပ်မ print ဘဲ `Thanks for racing` ကို အမြဲ print ပါ -\n\n```\nThanks for racing\n```
+No else. ⇒ else မပါရပါ။
+Three conditions. ⇒ အခြေအနေ သုံးခု။
+No else at all. ⇒ else လုံးဝ မပါပါ။
+Ticket price ⇒ လက်မှတ်ဈေး
+Ask for an age. Children under 5 are free, under 16 pay £6, 65 and over pay £7, everyone else £10:\n\n```\nAge: 70\nPrice: £7\n``` ⇒ အသက်ကို မေးပါ။ 5 နှစ်အောက် ကလေးများ အခမဲ့၊ 16 အောက် £6၊ 65 နှင့်အထက် £7၊ ကျန်သူများ £10 ဖြစ်သည် -\n\n```\nAge: 70\nPrice: £7\n```
+Use one chain. ⇒ Chain တစ်ခု သုံးပါ။
+age < 5 first. ⇒ age < 5 ကို အရင် စစ်ပါ။
+else for adults. ⇒ လူကြီးများအတွက် else။
+BMI category ⇒ BMI အမျိုးအစား
+Ask for weight (kg) and height (m), work out BMI = weight / height², and print it with 1 decimal and its category: under 18.5 Underweight, under 25 Healthy, under 30 Overweight, otherwise Obese:\n\n```\nWeight (kg): 70\nHeight (m): 1.75\nBMI: 22.9\nCategory: Healthy\n``` ⇒ ကိုယ်အလေးချိန် (kg) နှင့် အရပ် (m) ကို မေးပြီး BMI = weight / height² ကို တွက်ကာ ဒဿမ 1 နေရာဖြင့် အမျိုးအစားနှင့်အတူ print ပါ - 18.5 အောက် Underweight၊ 25 အောက် Healthy၊ 30 အောက် Overweight၊ မဟုတ်လျှင် Obese -\n\n```\nWeight (kg): 70\nHeight (m): 1.75\nBMI: 22.9\nCategory: Healthy\n```
+Use a chain. ⇒ Chain ကို သုံးပါ။
+bmi < 18.5 first. ⇒ bmi < 18.5 ကို အရင် စစ်ပါ။
+Show a menu prompt and react to the choice: 1 adds, 2 subtracts the numbers 12 and 5, 3 quits, anything else is invalid:\n\n```\n1) Add 2) Subtract 3) Quit: 2\n12 - 5 = 7\n``` ⇒ Menu prompt ကို ပြပြီး ရွေးချယ်မှုကို တုံ့ပြန်ပါ - 12 နှင့် 5 ကို 1 က ပေါင်းသည်၊ 2 က နုတ်သည်၊ 3 က ထွက်သည်၊ အခြားအရာများသည် မမှန်ပါ -\n\n```\n1) Add 2) Subtract 3) Quit: 2\n12 - 5 = 7\n```
+Compare text choices. ⇒ ရွေးချယ်မှုများကို စာသားအဖြစ် နှိုင်းယှဉ်ပါ။
+Parcel size ⇒ ပါဆယ် အရွယ်အစား
+Ask for a weight in kg. Up to 2 kg is Small (£3.20), up to 10 kg Medium (£6.50), up to 25 kg Large (£11.00), heavier is too heavy:\n\n```\nWeight (kg): 7.5\nMedium parcel: £6.50\n``` ⇒ အလေးချိန်ကို kg ဖြင့် မေးပါ။ 2 kg အထိ Small (£3.20)၊ 10 kg အထိ Medium (£6.50)၊ 25 kg အထိ Large (£11.00) ဖြစ်ပြီး ပိုလေးလျှင် လေးလွန်းသည် -\n\n```\nWeight (kg): 7.5\nMedium parcel: £6.50\n```
+Inclusive limits (`<=`). ⇒ ကန့်သတ်တန်ဖိုး ပါဝင်သည် (`<=`)။
+w <= 2 first. ⇒ w <= 2 ကို အရင် စစ်ပါ။
+Up to means <=. ⇒ "အထိ" ဆိုသည်မှာ <= ဖြစ်သည်။
+Time of day ⇒ နေ့၏ အချိန်
+Ask for an hour (0-23) and print `Good morning` (5-11), `Good afternoon` (12-17), `Good evening` (18-21) or `Good night` (other hours). Reject hours outside 0-23 first:\n\n```\nHour: 14\nGood afternoon\n``` ⇒ နာရီ (0-23) ကို မေးပြီး `Good morning` (5-11), `Good afternoon` (12-17), `Good evening` (18-21) သို့မဟုတ် `Good night` (အခြားနာရီများ) ကို print ပါ။ 0-23 ပြင်ပ နာရီများကို အရင် ပယ်ပါ -\n\n```\nHour: 14\nGood afternoon\n```
+Check for an invalid hour first. ⇒ မမှန်သော နာရီကို အရင် စစ်ပါ။
+Invalid first. ⇒ မမှန်သည်ကို အရင်။
+Chained comparisons for each band. ⇒ အုပ်စုတစ်ခုစီအတွက် ဆက်တိုက် နှိုင်းယှဉ်ခြင်းများ။
+Income tax ⇒ ဝင်ငွေခွန်
+Tax bands: the first £12,570 is tax-free; income up to £50,270 is taxed at 20% on the part above £12,570; above that, the extra is taxed at 40%. Ask for an income and print the tax:\n\n```\nIncome (£): 60000\nTax: £11,432.00\n``` ⇒ အခွန်အုပ်စုများ - ပထမ £12,570 သည် အခွန်လွတ် ဖြစ်သည်။ £50,270 အထိ ဝင်ငွေအတွက် £12,570 ကျော်သော အပိုင်းကို 20% ကောက်သည်။ ၎င်းထက် ကျော်သော အပိုကို 40% ကောက်သည်။ ဝင်ငွေကို မေးပြီး အခွန်ကို print ပါ -\n\n```\nIncome (£): 60000\nTax: £11,432.00\n```
+Use a chain; constants for the limits. ⇒ Chain ကို သုံးပါ။ ကန့်သတ်ချက်များအတွက် constant များ သုံးပါ။
+Basic band: (income - ALLOWANCE) * 0.2 ⇒ အခြေခံအုပ်စု - (income - ALLOWANCE) * 0.2
+Higher: whole basic band + extra * 0.4 ⇒ အထက်အုပ်စု - အခြေခံအုပ်စု တစ်ခုလုံး + အပို * 0.4
+Triangle type ⇒ တြိဂံ အမျိုးအစား
+Ask for three side lengths. Print `Not a triangle` if any pair adds up to no more than the third, otherwise `Equilateral`, `Isosceles` or `Scalene`:\n\n```\nA: 5\nB: 5\nC: 8\nIsosceles\n``` ⇒ အနားသုံးဖက်၏ အလျားကို မေးပါ။ နှစ်ဖက်တွဲ တစ်ခုခု၏ ပေါင်းလဒ်သည် တတိယထက် မကြီးလျှင် `Not a triangle`၊ မဟုတ်လျှင် `Equilateral`, `Isosceles` သို့မဟုတ် `Scalene` ကို print ပါ -\n\n```\nA: 5\nB: 5\nC: 8\nIsosceles\n```
+Check validity first. ⇒ မှန်ကန်မှုကို အရင် စစ်ပါ။
+Equilateral before isosceles. ⇒ Equilateral ကို isosceles ၏ အရင် စစ်ပါ။
+Rock, paper, scissors ⇒ ကျောက်၊ စက္ကူ၊ ကတ်ကြေး
+Ask for two players' moves (any case) and print who wins: `Player 1 wins`, `Player 2 wins` or `Draw`. Reject unknown moves first:\n\n```\nPlayer 1: Rock\nPlayer 2: scissors\nPlayer 1 wins\n``` ⇒ ကစားသူနှစ်ဦး၏ အရွေ့များ (စာလုံးကြီးသေး မရွေး) ကို မေးပြီး အနိုင်ရသူကို print ပါ - `Player 1 wins`, `Player 2 wins` သို့မဟုတ် `Draw`။ မသိသော အရွေ့များကို အရင် ပယ်ပါ -\n\n```\nPlayer 1: Rock\nPlayer 2: scissors\nPlayer 1 wins\n```
+Check for invalid moves with `not in`. ⇒ `not in` ဖြင့် မမှန်သော အရွေ့များကို စစ်ပါ။
+Invalid, then draw. ⇒ မမှန်သည်ကို အရင်၊ ထို့နောက် သရေ။
+List the three winning pairs for player 1. ⇒ Player 1 အနိုင်ရသော အတွဲသုံးတွဲကို စာရင်းလုပ်ပါ။
+Fix: the order ⇒ ပြင်ပါ - အစီအစဉ်
+Everyone with 50 or more gets a C, even with 90. Fix the order:\n\n```\nScore: 90\nGrade: A\n``` ⇒ 50 သို့မဟုတ် ပိုရသူတိုင်း C ရနေသည်၊ 90 ရလျှင်ပင် ဖြစ်သည်။ အစီအစဉ်ကို ပြင်ပါ -\n\n```\nScore: 90\nGrade: A\n```
+Keep the same bands. ⇒ အုပ်စုများကို မပြောင်းပါနှင့်။
+The first true branch wins. ⇒ ပထမဆုံး မှန်သော branch အနိုင်ရသည်။
+Fix: else if ⇒ ပြင်ပါ - else if
+Keep the three outcomes. ⇒ ရလဒ်သုံးမျိုးကို ထားပါ။
+Energy rating ⇒ စွမ်းအင် အဆင့်သတ်မှတ်ချက်
+An appliance's energy use (kWh per year) gets a rating: up to 100 A, up to 200 B, up to 300 C, up to 400 D, otherwise E. Ask for the use and print the rating and the yearly cost at £0.28 per kWh:\n\n```\nUse (kWh/year): 250\nRating: C\nYearly cost: £70.00\n``` ⇒ စက်ပစ္စည်း၏ စွမ်းအင်သုံးစွဲမှု (တစ်နှစ်လျှင် kWh) ကို အဆင့်ပေးသည် - 100 အထိ A၊ 200 အထိ B၊ 300 အထိ C၊ 400 အထိ D၊ မဟုတ်လျှင် E။ သုံးစွဲမှုကို မေးပြီး အဆင့်နှင့် တစ်နှစ်ကုန်ကျစရိတ် (kWh လျှင် £0.28) ကို print ပါ -\n\n```\nUse (kWh/year): 250\nRating: C\nYearly cost: £70.00\n```
+use <= 100 first. ⇒ use <= 100 ကို အရင် စစ်ပါ။
+Season finder ⇒ ရာသီ ရှာဖွေစက်
+Ask for a month number (1-12) and print its season in the northern hemisphere (12, 1, 2 Winter; 3-5 Spring; 6-8 Summer; 9-11 Autumn), or `Not a month`:\n\n```\nMonth: 12\nWinter\n``` ⇒ လ နံပါတ် (1-12) ကို မေးပြီး မြောက်ကမ္ဘာခြမ်းရှိ ၎င်း၏ ရာသီကို print ပါ (12, 1, 2 Winter; 3-5 Spring; 6-8 Summer; 9-11 Autumn)၊ မဟုတ်လျှင် `Not a month` ကို print ပါ -\n\n```\nMonth: 12\nWinter\n```
+Use `in` for winter's months. ⇒ ဆောင်းရာသီ လများအတွက် `in` ကို သုံးပါ။
+else: Not a month ⇒ else: Not a month
+
+// == Coding tasks: Lesson 5
+Account check ⇒ အကောင့် စစ်ခြင်း
+With `logged_in = True` and `is_admin = True`, print `Please log in`, `Standard account` or `Admin account` using a nested if-else:\n\n```\nAdmin account\n``` ⇒ `logged_in = True` နှင့် `is_admin = True` ဖြင့် ထပ်ဆင့် if-else သုံးပြီး `Please log in`, `Standard account` သို့မဟုတ် `Admin account` ကို print ပါ -\n\n```\nAdmin account\n```
+Nest the role check inside the login check. ⇒ Login စစ်ဆေးမှုထဲတွင် အခန်းကဏ္ဍ စစ်ဆေးမှုကို ထပ်ပါ။
+Use what you know so far: `if`, `elif`, `else` and nesting. ⇒ ယခုအထိ သိထားသည်များကို သုံးပါ - `if`, `elif`, `else` နှင့် nesting။
+if logged_in: then if is_admin: ⇒ if logged_in: ထို့နောက် if is_admin:
+Two else blocks. ⇒ else block နှစ်ခု။
+Flatten it ⇒ ပြားပါ
+Rewrite this nested code as a single `if` with `and`:\n\n```\nEnjoy the film\n``` ⇒ ဤထပ်ဆင့် code ကို `and` ပါသော `if` တစ်ခုတည်းအဖြစ် ပြန်ရေးပါ -\n\n```\nEnjoy the film\n```
+No nesting. ⇒ Nesting မပါရပါ။
+Join the conditions with and. ⇒ အခြေအနေများကို and ဖြင့် ဆက်ပါ။
+One if. ⇒ if တစ်ခု။
+elif instead ⇒ အစား elif
+Rewrite this with `elif` instead of an `if` inside `else`:\n\n```\nB\n``` ⇒ `else` ထဲက `if` အစား `elif` ဖြင့် ပြန်ရေးပါ -\n\n```\nB\n```
+else: if becomes elif. ⇒ else: if သည် elif ဖြစ်လာသည်။
+Dedent the inner lines. ⇒ အတွင်းစာကြောင်းများ၏ indentation ကို လျှော့ပါ။
+Weather plan ⇒ ရာသီဥတု အစီအစဉ်
+With `raining = False` and `temp = 24`: if it's raining print `Take an umbrella`; otherwise, inside the else, print `Wear shorts` if it's above 20 or `Take a jumper` if not:\n\n```\nWear shorts\n``` ⇒ `raining = False` နှင့် `temp = 24` ဖြင့် - မိုးရွာလျှင် `Take an umbrella` ကို print ပါ။ မဟုတ်လျှင် else ထဲတွင် 20 အထက်ဖြစ်လျှင် `Wear shorts`၊ မဟုတ်လျှင် `Take a jumper` ကို print ပါ -\n\n```\nWear shorts\n```
+Nest the temperature check in the else. ⇒ အပူချိန် စစ်ဆေးမှုကို else ထဲတွင် ထပ်ပါ။
+else: then an if inside. ⇒ else: ထို့နောက် အတွင်းတွင် if တစ်ခု။
+Indent the inner if 4 spaces. ⇒ အတွင်း if ကို space 4 ခု ရွှေ့ပါ။
+Positive and even ⇒ အပေါင်းနှင့် စုံ
+With `n = 12`, print `positive even`, `positive odd` or `not positive`, nesting the even check inside the positive check:\n\n```\npositive even\n``` ⇒ `n = 12` ဖြင့် အပေါင်းစစ်ဆေးမှုထဲတွင် စုံစစ်ဆေးမှုကို ထပ်ပြီး `positive even`, `positive odd` သို့မဟုတ် `not positive` ကို print ပါ -\n\n```\npositive even\n```
+Nested if-else. ⇒ ထပ်ဆင့် if-else။
+Outer: n > 0 ⇒ အပြင် - n > 0
+Inner: n % 2 == 0 ⇒ အတွင်း - n % 2 == 0
+Ask for an age as text. If it's not all digits print `Not a number`. Otherwise convert it and print `Adult` (18+) or `Child`:\n\n```\nAge: 30\nAdult\n``` ⇒ အသက်ကို စာသားအဖြစ် မေးပါ။ ဂဏန်းများချည်း မဟုတ်လျှင် `Not a number` ကို print ပါ။ မဟုတ်လျှင် ပြောင်းပြီး `Adult` (18+) သို့မဟုတ် `Child` ကို print ပါ -\n\n```\nAge: 30\nAdult\n```
+Only convert inside the digit check. ⇒ ဂဏန်းစစ်ဆေးမှုထဲတွင်သာ ပြောင်းပါ။
+Convert, then compare inside. ⇒ ပြောင်းပါ၊ ထို့နောက် အတွင်းတွင် နှိုင်းယှဉ်ပါ။
+Ask for an age and whether they're a student. Under 18: `£5`. 18 and over: students pay `£7`, others `£10`:\n\n```\nAge: 20\nStudent (yes/no): yes\nPrice: £7\n``` ⇒ အသက်နှင့် ကျောင်းသား ဟုတ်မဟုတ်ကို မေးပါ။ 18 အောက် - `£5`။ 18 နှင့်အထက် - ကျောင်းသားများ `£7`၊ အခြားသူများ `£10` -\n\n```\nAge: 20\nStudent (yes/no): yes\nPrice: £7\n```
+Ask the student question for everyone, but only use it for adults with a nested if. ⇒ ကျောင်းသားမေးခွန်းကို လူတိုင်းအား မေးပါ၊ သို့သော် လူကြီးများအတွက်သာ ထပ်ဆင့် if ဖြင့် သုံးပါ။
+Outer: age < 18 ⇒ အပြင် - age < 18
+Inner (in else): if student ⇒ အတွင်း (else ထဲ) - if student
+With `USER = "ana"` and `PASSWORD = "pa55"`, ask for both. Print `Unknown user` if the username is wrong; otherwise print `Welcome, ana` or `Wrong password`:\n\n```\nUsername: ana\nPassword: pass\nWrong password\n``` ⇒ `USER = "ana"` နှင့် `PASSWORD = "pa55"` ဖြင့် နှစ်ခုလုံးကို မေးပါ။ Username မှားလျှင် `Unknown user` ကို print ပါ။ မဟုတ်လျှင် `Welcome, ana` သို့မဟုတ် `Wrong password` ကို print ပါ -\n\n```\nUsername: ana\nPassword: pass\nWrong password\n```
+Only check the password for the right user. ⇒ အသုံးပြုသူ မှန်မှသာ password ကို စစ်ပါ။
+Outer: user == USER ⇒ အပြင် - user == USER
+Inner: pw == PASSWORD ⇒ အတွင်း - pw == PASSWORD
+Rewrite the nested starter with no nesting, handling the problem cases first with `if`/`elif` and the normal case in `else`:\n\n```\nScore: 150\nOut of range\n``` ⇒ ထပ်ဆင့် starter code ကို nesting မပါဘဲ ပြန်ရေးပါ။ ပြဿနာရှိသည့် အခြေအနေများကို `if`/`elif` ဖြင့် အရင် ကိုင်တွယ်ပြီး ပုံမှန်အခြေအနေကို `else` တွင် ထားပါ -\n\n```\nScore: 150\nOut of range\n```
+No nested ifs; same messages. ⇒ ထပ်ဆင့် if မပါရပါ။ Message များ မပြောင်းရပါ။
+Shipping ⇒ ပို့ဆောင်ခြင်း
+Ask for a country and an order total. UK orders: free over £30, else £3. Other countries: free over £100, else £12:\n\n```\nCountry: France\nOrder (£): 80\nShipping: £12\n``` ⇒ နိုင်ငံနှင့် အော်ဒါစုစုပေါင်းကို မေးပါ။ UK အော်ဒါများ - £30 ကျော်လျှင် အခမဲ့၊ မဟုတ်လျှင် £3။ အခြားနိုင်ငံများ - £100 ကျော်လျှင် အခမဲ့၊ မဟုတ်လျှင် £12 -\n\n```\nCountry: France\nOrder (£): 80\nShipping: £12\n```
+Nest the total check inside each country branch. ⇒ နိုင်ငံ branch တစ်ခုစီထဲတွင် စုစုပေါင်း စစ်ဆေးမှုကို ထပ်ပါ။
+Lower the country. ⇒ နိုင်ငံကို စာလုံးသေး ပြောင်းပါ။
+Each branch has its own if-else. ⇒ Branch တစ်ခုစီတွင် ကိုယ်ပိုင် if-else ရှိသည်။
+Quadratic roots ⇒ နှစ်ထပ်ကိန်းညီမျှခြင်း၏ အဖြေများ
+For ax² + bx + c, ask for a, b and c. If a is 0, print `Not a quadratic`. Otherwise use the discriminant d = b² − 4ac: two roots (d > 0, print both with 2 decimals, `+` root first), one root (d = 0), or no real roots:\n\n```\na: 1\nb: -3\nc: 2\nTwo roots: 2.00 and 1.00\n``` ⇒ ax² + bx + c အတွက် a, b နှင့် c ကို မေးပါ။ a သည် 0 ဖြစ်လျှင် `Not a quadratic` ကို print ပါ။ မဟုတ်လျှင် discriminant d = b² − 4ac ကို သုံးပါ - အဖြေနှစ်ခု (d > 0၊ နှစ်ခုလုံးကို ဒဿမ 2 နေရာဖြင့် `+` အဖြေ အရင် print ပါ)၊ အဖြေတစ်ခု (d = 0) သို့မဟုတ် ကိန်းစစ်အဖြေ မရှိ -\n\n```\na: 1\nb: -3\nc: 2\nTwo roots: 2.00 and 1.00\n```
+Nest the discriminant chain inside the a check. ⇒ a စစ်ဆေးမှုထဲတွင် discriminant chain ကို ထပ်ပါ။
+d ** 0.5 is the square root. ⇒ d ** 0.5 သည် နှစ်ထပ်ကိန်းရင်း ဖြစ်သည်။
+Lift access ⇒ ဓာတ်လှေကား အသုံးပြုခွင့်
+A lift goes to floors 0-10. Floor 10 needs a key card. Ask for a floor (as text) and whether they have a card. Print `Not a floor` for non-numbers, `No such floor` for numbers over 10, `Key card needed` for floor 10 without a card, otherwise `Going to floor N`:\n\n```\nFloor: 10\nKey card (yes/no): no\nKey card needed\n``` ⇒ ဓာတ်လှေကားသည် အထပ် 0-10 သို့ သွားသည်။ အထပ် 10 အတွက် key card လိုသည်။ အထပ် (စာသားအဖြစ်) နှင့် card ရှိမရှိကို မေးပါ။ ဂဏန်းမဟုတ်လျှင် `Not a floor`၊ 10 ကျော်လျှင် `No such floor`၊ card မပါဘဲ အထပ် 10 ဆိုလျှင် `Key card needed`၊ မဟုတ်လျှင် `Going to floor N` ကို print ပါ -\n\n```\nFloor: 10\nKey card (yes/no): no\nKey card needed\n```
+Check the text before converting. ⇒ မပြောင်းမီ စာသားကို စစ်ပါ။
+Not a number first. ⇒ ဂဏန်းမဟုတ်သည်ကို အရင်။
+Inside else: a small chain. ⇒ else ထဲတွင် - chain ငယ်တစ်ခု။
+Leap year by steps ⇒ ရက်ထပ်နှစ်ကို အဆင့်ဆင့် တွက်ခြင်း
+Work out a leap year with nested ifs instead of one long expression: divisible by 4? then by 100? then by 400?\n\n```\nYear: 1900\nNot a leap year\n``` ⇒ ရှည်လျားသော expression တစ်ခုအစား ထပ်ဆင့် if များဖြင့် ရက်ထပ်နှစ်ကို ရှာပါ - 4 ဖြင့် စားပြတ်သလား။ ထို့နောက် 100 ဖြင့်လား။ ထို့နောက် 400 ဖြင့်လား။\n\n```\nYear: 1900\nNot a leap year\n```
+Three nested levels; no `and`/`or`. ⇒ ထပ်ဆင့် သုံးဆင့်။ `and`/`or` မသုံးရပါ။
+Outer: % 4 ⇒ အပြင် - % 4
+Middle: % 100, inner: % 400 ⇒ အလယ် - % 100၊ အတွင်း - % 400
+Fix: the else on the wrong level ⇒ ပြင်ပါ - အဆင့်မှားနေသော else
+Admins see `Admin`, other logged-in users should see `Standard`, and logged-out users `Please log in`. Fix the indentation:\n\n```\nStandard\n``` ⇒ Admin များက `Admin` ကို မြင်ရပြီး အခြား login ဝင်ထားသူများက `Standard`၊ login မဝင်ထားသူများက `Please log in` ကို မြင်ရမည်။ Indentation ကို ပြင်ပါ -\n\n```\nStandard\n```
+Add the missing outer else too. ⇒ ကျန်နေသော အပြင် else ကိုလည်း ထည့်ပါ။
+The Standard else belongs to the inner if. ⇒ Standard ၏ else သည် အတွင်း if နှင့် ဆိုင်သည်။
+Indent it, then add an outer else. ⇒ ၎င်းကို ရွှေ့ပြီး အပြင် else တစ်ခု ထည့်ပါ။
+Fix: converting too early ⇒ ပြင်ပါ - စောစွာ ပြောင်းခြင်း
+This crashes when the input isn't a number. Fix it so it prints `Not a number` instead:\n\n```\nAge: ten\nNot a number\n``` ⇒ Input သည် ဂဏန်းမဟုတ်လျှင် ဤ code crash ဖြစ်သည်။ အစား `Not a number` ကို print စေရန် ပြင်ပါ -\n\n```\nAge: ten\nNot a number\n```
+int() runs before the check. ⇒ int() က စစ်ဆေးမှု မတိုင်မီ run သည်။
+Move it inside the if. ⇒ ၎င်းကို if ထဲ ရွှေ့ပါ။
+Cash machine ⇒ ငွေထုတ်စက်
+With `BALANCE = 120` and `PIN = "4321"`, ask for a PIN and an amount. Wrong PIN: `Incorrect PIN`. Right PIN: if the amount isn't a multiple of 10 print `Use multiples of 10`; if it's more than the balance print `Insufficient funds`; otherwise print the cash given and the new balance:\n\n```\nPIN: 4321\nAmount: 50\nTake your cash: £50\nNew balance: £70\n``` ⇒ `BALANCE = 120` နှင့် `PIN = "4321"` ဖြင့် PIN နှင့် ပမာဏကို မေးပါ။ PIN မှားလျှင် - `Incorrect PIN`။ PIN မှန်လျှင် - ပမာဏသည် 10 ၏ ဆတိုးကိန်း မဟုတ်လျှင် `Use multiples of 10`၊ လက်ကျန်ထက် များလျှင် `Insufficient funds`၊ မဟုတ်လျှင် ထုတ်ပေးသောငွေနှင့် လက်ကျန်အသစ်ကို print ပါ -\n\n```\nPIN: 4321\nAmount: 50\nTake your cash: £50\nNew balance: £70\n```
+Check the PIN first, then a chain inside. ⇒ PIN ကို အရင်စစ်ပါ၊ ထို့နောက် အတွင်းတွင် chain။
+Outer: pin == PIN ⇒ အပြင် - pin == PIN
+Inner: multiples, then balance, then success. ⇒ အတွင်း - ဆတိုးကိန်း၊ ထို့နောက် လက်ကျန်၊ ထို့နောက် အောင်မြင်မှု။
+Restaurant table ⇒ စားသောက်ဆိုင် စားပွဲ
+Ask for party size and whether they booked. Parties over 8 get `Please call us`. Booked parties of 8 or fewer get `Your table is ready`. Unbooked parties: up to 4 get `Table in 10 minutes`, larger ones `Table in 30 minutes`:\n\n```\nParty size: 6\nBooked (yes/no): no\nTable in 30 minutes\n``` ⇒ လူဦးရေနှင့် ကြိုတင်မှာယူထားခြင်း ရှိမရှိကို မေးပါ။ 8 ဦးကျော်လျှင် `Please call us`။ ကြိုတင်မှာထားသော 8 ဦးနှင့်အောက်အဖွဲ့များ `Your table is ready`။ မမှာထားသော အဖွဲ့များ - 4 ဦးအထိ `Table in 10 minutes`၊ ပိုကြီးသော အဖွဲ့များ `Table in 30 minutes` -\n\n```\nParty size: 6\nBooked (yes/no): no\nTable in 30 minutes\n```
+Nest the size check inside the unbooked branch. ⇒ မမှာထားသော branch ထဲတွင် လူဦးရေ စစ်ဆေးမှုကို ထပ်ပါ။
+Too big first. ⇒ များလွန်းသည်ကို အရင်။
+
+// == Coding tasks: Lesson 6
+Ticket label ⇒ လက်မှတ် label
+With `age = 12`, set `ticket` to `Adult` or `Child` (under 18) with a ternary and print it:\n\n```\nChild\n``` ⇒ `age = 12` ဖြင့် ternary သုံးပြီး `ticket` ကို `Adult` သို့မဟုတ် `Child` (18 အောက်) ဟု သတ်မှတ်ကာ print ပါ -\n\n```\nChild\n```
+One ternary, no if statement. ⇒ Ternary တစ်ခု၊ if statement မပါ။
+Use what you know so far plus conditional expressions (`a if condition else b`). ⇒ ယခုအထိ သိထားသည်များနှင့် conditional expression များ (`a if condition else b`) ကို သုံးပါ။
+Assign it to ticket. ⇒ ၎င်းကို ticket တွင် သတ်မှတ်ပါ။
+With `n = 9`, print `9 is odd` using a ternary inside the print:\n\n```\n9 is odd\n``` ⇒ `n = 9` ဖြင့် print ထဲတွင် ternary သုံးပြီး `9 is odd` ကို print ပါ -\n\n```\n9 is odd\n```
+No if statement. ⇒ if statement မသုံးရပါ။
+Put it in print(). ⇒ ၎င်းကို print() ထဲ ထည့်ပါ။
+Plural ⇒ အများကိန်း
+With `apples = 1` and `pears = 5`, print the counts with correct plurals using ternaries in f-strings:\n\n```\n1 apple\n5 pears\n``` ⇒ `apples = 1` နှင့် `pears = 5` ဖြင့် f-string များထဲတွင် ternary သုံးပြီး မှန်ကန်သော အများကိန်းဖြင့် အရေအတွက်များကို print ပါ -\n\n```\n1 apple\n5 pears\n```
+Two f-strings with ternaries. ⇒ Ternary ပါသော f-string နှစ်ခု။
+Use single quotes inside. ⇒ အတွင်းတွင် single quote များ သုံးပါ။
+Guest name ⇒ ဧည့်သည်အမည်
+With `name = ""`, print a greeting that uses `Guest` when the name is empty:\n\n```\nHello, Guest!\n``` ⇒ `name = ""` ဖြင့် အမည် အလွတ်ဖြစ်လျှင် `Guest` ကို သုံးသော နှုတ်ဆက်စာကို print ပါ -\n\n```\nHello, Guest!\n```
+Use a ternary. ⇒ Ternary ကို သုံးပါ။
+Empty text is falsy. ⇒ စာသားအလွတ်သည် falsy ဖြစ်သည်။
+Rewrite it ⇒ ပြန်ရေးပါ
+Replace this if-else with a one-line ternary:\n\n```\nStatus: closed\n``` ⇒ ဤ if-else ကို စာကြောင်းတစ်ကြောင်း ternary ဖြင့် အစားထိုးပါ -\n\n```\nStatus: closed\n```
+Delete the if-else. ⇒ if-else ကို ဖျက်ပါ။
+Ask for a score and print `Pass` or `Fail` (50+) with the score, using a ternary:\n\n```\nScore: 63\n63: Pass\n``` ⇒ ရမှတ်ကို မေးပြီး ternary ဖြင့် ရမှတ်နှင့်အတူ `Pass` သို့မဟုတ် `Fail` (50+) ကို print ပါ -\n\n```\nScore: 63\n63: Pass\n```
+Inside an f-string. ⇒ f-string ထဲတွင်။
+Ask how many new messages there are and print `You have N new message(s)` with the right plural, or `No new messages` for 0. Use two ternaries:\n\n```\nNew messages: 1\nYou have 1 new message\n``` ⇒ Message အသစ် မည်မျှရှိသည်ကို မေးပြီး မှန်ကန်သော အများကိန်းဖြင့် `You have N new message(s)` ကို၊ 0 ဆိုလျှင် `No new messages` ကို print ပါ။ Ternary နှစ်ခု သုံးပါ -\n\n```\nNew messages: 1\nYou have 1 new message\n```
+Choose the word first. ⇒ စကားလုံးကို အရင် ရွေးပါ။
+Then choose the whole sentence. ⇒ ထို့နောက် ဝါကျတစ်ခုလုံးကို ရွေးပါ။
+Average ⇒ ပျမ်းမျှ
+Ask for a total and a count, and print the average with 1 decimal, or 0.0 if the count is 0 (no crash):\n\n```\nTotal: 17\nCount: 4\nAverage: 4.2\n``` ⇒ စုစုပေါင်းနှင့် အရေအတွက်ကို မေးပြီး ပျမ်းမျှကို ဒဿမ 1 နေရာဖြင့်၊ အရေအတွက် 0 ဖြစ်လျှင် 0.0 ကို print ပါ (crash မဖြစ်ရ) -\n\n```\nTotal: 17\nCount: 4\nAverage: 4.2\n```
+Use a ternary so the division is skipped for 0. ⇒ 0 အတွက် စားခြင်းကို ကျော်စေရန် ternary ကို သုံးပါ။
+Minimum charge ⇒ အနည်းဆုံး ကျသင့်ငွေ
+A taxi costs £2 per km with a minimum fare of £6. Ask for the distance and print the fare using a ternary (no `max`):\n\n```\nDistance (km): 2\nFare: £6.00\n``` ⇒ Taxi သည် တစ် km လျှင် £2 ဖြစ်ပြီး အနည်းဆုံး ခရီးစဉ်ခ £6 ဖြစ်သည်။ အကွာအဝေးကို မေးပြီး ternary ဖြင့် ခရီးစဉ်ခကို print ပါ (`max` မသုံးရ) -\n\n```\nDistance (km): 2\nFare: £6.00\n```
+No `max()` and no if statement. ⇒ `max()` နှင့် if statement မသုံးရပါ။
+Online status ⇒ Online အခြေအနေ
+Ask whether the user is online and how many minutes since they were last seen. Print `Online` or `Last seen N min ago`:\n\n```\nOnline (yes/no): no\nMinutes since seen: 12\nLast seen 12 min ago\n``` ⇒ အသုံးပြုသူ online ဖြစ်မဖြစ်နှင့် နောက်ဆုံးတွေ့ပြီး မိနစ်မည်မျှ ရှိပြီကို မေးပါ။ `Online` သို့မဟုတ် `Last seen N min ago` ကို print ပါ -\n\n```\nOnline (yes/no): no\nMinutes since seen: 12\nLast seen 12 min ago\n```
+One ternary in the print. ⇒ print ထဲတွင် ternary တစ်ခု။
+Read both answers first. ⇒ အဖြေနှစ်ခုလုံးကို အရင် ဖတ်ပါ။
+Absolute and sign ⇒ ပကတိတန်ဖိုးနှင့် လက္ခဏာ
+Ask for a number and print its size and sign without `abs()` or if statements:\n\n```\nNumber: -4.5\nSize: 4.5\nSign: negative\n```\n\nZero's sign is `zero`. ⇒ ဂဏန်းတစ်ခု မေးပြီး `abs()` နှင့် if statement မသုံးဘဲ ၎င်း၏ အရွယ်အစားနှင့် လက္ခဏာကို print ပါ -\n\n```\nNumber: -4.5\nSize: 4.5\nSign: negative\n```\n\nသုည၏ လက္ခဏာသည် `zero` ဖြစ်သည်။
+Two ternaries; the sign one may be chained once. ⇒ Ternary နှစ်ခု။ လက္ခဏာအတွက် ternary ကို တစ်ကြိမ် ဆက်နိုင်သည်။
+"zero" if n == 0 else "positive" as the else part. ⇒ else အပိုင်းအဖြစ် "zero" if n == 0 else "positive"။
+Bigger of two ⇒ နှစ်ခုထဲက ပိုကြီးသည်
+Ask for two numbers and print the bigger and the smaller using ternaries (no `max`/`min`):\n\n```\nA: 3\nB: 8\nBigger: 8\nSmaller: 3\n``` ⇒ ဂဏန်းနှစ်ခု မေးပြီး ternary များဖြင့် ပိုကြီးသည်နှင့် ပိုငယ်သည်ကို print ပါ (`max`/`min` မသုံးရ) -\n\n```\nA: 3\nB: 8\nBigger: 8\nSmaller: 3\n```
+No `max()`/`min()` and no if statement. ⇒ `max()`/`min()` နှင့် if statement မသုံးရပါ။
+Swap for the smaller. ⇒ ပိုငယ်သည်အတွက် လဲပါ။
+Clock format ⇒ နာရီ ပုံစံ
+Ask for an hour (0-23) and print it in 12-hour format with am/pm: 0 is 12am, 12 is 12pm:\n\n```\nHour: 15\n3pm\n``` ⇒ နာရီ (0-23) ကို မေးပြီး am/pm ပါသော 12 နာရီပုံစံဖြင့် print ပါ - 0 သည် 12am၊ 12 သည် 12pm ဖြစ်သည် -\n\n```\nHour: 15\n3pm\n```
+Use ternaries; no if statements. ⇒ Ternary များကို သုံးပါ။ if statement မသုံးရပါ။
+hour % 12 gives 0-11. ⇒ hour % 12 က 0-11 ပေးသည်။
+Fix: missing else ⇒ ပြင်ပါ - else ကျန်ခြင်း
+This doesn't run. Fix it so it prints `Free entry` for children under 5 and `£4` otherwise:\n\n```\n£4\n``` ⇒ ဤ code မ run ပါ။ 5 နှစ်အောက် ကလေးများအတွက် `Free entry`၊ မဟုတ်လျှင် `£4` ကို print စေရန် ပြင်ပါ -\n\n```\n£4\n```
+Keep the ternary. ⇒ Ternary ကို ထားပါ။
+A ternary needs else. ⇒ Ternary တွင် else လိုသည်။
+Fix: actions in a ternary ⇒ ပြင်ပါ - ternary ထဲက လုပ်ဆောင်ချက်များ
+This works but calls print in both halves. Rewrite it to choose the text with a ternary and call print once:\n\n```\nAccess denied\n``` ⇒ အလုပ်လုပ်သော်လည်း နှစ်ဖက်လုံးတွင် print ကို ခေါ်ထားသည်။ Ternary ဖြင့် စာသားကို ရွေးပြီး print ကို တစ်ကြိမ်သာ ခေါ်ရန် ပြန်ရေးပါ -\n\n```\nAccess denied\n```
+Exactly one print call. ⇒ print ခေါ်ဆိုမှု တစ်ကြိမ် အတိအကျ။
+Choose the value. ⇒ တန်ဖိုးကို ရွေးပါ။
+Shop receipt line ⇒ ဆိုင်ပြေစာ စာကြောင်း
+Ask for an item, quantity and unit price. Orders of 10 or more get 10% off. Print the line with `x` before the quantity, the right plural of `unit`, and either `(bulk discount)` or nothing:\n\n```\nItem: Pen\nQuantity: 12\nUnit price: 0.5\nPen x 12 units = £5.40 (bulk discount)\n``` ⇒ ပစ္စည်း၊ အရေအတွက်နှင့် တစ်ခုချင်းဈေးကို မေးပါ။ 10 ခု သို့မဟုတ် ပိုများသော အော်ဒါများ 10% လျှော့ဈေး ရသည်။ အရေအတွက်ရှေ့တွင် `x`၊ `unit` ၏ မှန်ကန်သော အများကိန်း၊ `(bulk discount)` သို့မဟုတ် ဘာမှမပါ ဖြင့် စာကြောင်းကို print ပါ -\n\n```\nItem: Pen\nQuantity: 12\nUnit price: 0.5\nPen x 12 units = £5.40 (bulk discount)\n```
+Battery indicator ⇒ Battery ညွှန်ပြချက်
+Ask for a battery percentage and whether it's charging. Print the level, a 10-block bar (`#` per 10%, `-` for the rest), and a status: `Charging` when charging, else `Low` under 20 or `OK`. Use ternaries, no if statements:\n\n```\nBattery (%): 15\nCharging (yes/no): no\n15% [#---------] Low\n``` ⇒ Battery ရာခိုင်နှုန်းနှင့် အားသွင်းနေခြင်း ရှိမရှိကို မေးပါ။ အဆင့်၊ အကွက် 10 ကွက်ပါ bar (10% လျှင် `#`၊ ကျန်သည်အတွက် `-`) နှင့် အခြေအနေကို print ပါ - အားသွင်းနေလျှင် `Charging`၊ မဟုတ်လျှင် 20 အောက် `Low` သို့မဟုတ် `OK`။ Ternary များကို သုံးပါ၊ if statement မသုံးရ -\n\n```\nBattery (%): 15\nCharging (yes/no): no\n15% [#---------] Low\n```
+level // 10 blocks. ⇒ အကွက် level // 10 ခု။
+
+// == Coding tasks: Lesson 7
+Day type ⇒ နေ့ အမျိုးအစား
+With `day = "Wed"`, print `Weekend` for Sat or Sun, `Weekday` for Mon to Fri, else `Not a day`:\n\n```\nWeekday\n``` ⇒ `day = "Wed"` ဖြင့် Sat သို့မဟုတ် Sun အတွက် `Weekend`၊ Mon မှ Fri အတွက် `Weekday`၊ မဟုတ်လျှင် `Not a day` ကို print ပါ -\n\n```\nWeekday\n```
+Use match with `|`. ⇒ `|` ပါသော match ကို သုံးပါ။
+Use what you know so far plus `match`/`case` (Python 3.10 or newer). ⇒ ယခုအထိ သိထားသည်များနှင့် `match`/`case` (Python 3.10 သို့မဟုတ် ပိုသစ်) ကို သုံးပါ။
+Dice ⇒ အန်စာတုံး
+With `roll = 1`, print `Unlucky!` for 1, `Roll again!` for 6, else `Move N`:\n\n```\nUnlucky!\n``` ⇒ `roll = 1` ဖြင့် 1 အတွက် `Unlucky!`၊ 6 အတွက် `Roll again!`၊ မဟုတ်လျှင် `Move N` ကို print ပါ -\n\n```\nUnlucky!\n```
+Use match. ⇒ match ကို သုံးပါ။
+Rewrite the elif chain ⇒ elif chain ကို ပြန်ရေးပါ
+Rewrite this elif chain as a match statement:\n\n```\nBonjour\n``` ⇒ ဤ elif chain ကို match statement အဖြစ် ပြန်ရေးပါ -\n\n```\nBonjour\n```
+One case per language. ⇒ ဘာသာစကားတစ်ခုလျှင် case တစ်ခု။
+No catch-all ⇒ Catch-all မပါ
+With `code = 404`, print `OK` for 200, `Not found` for 404 and `Server error` for 500 or 503. Other codes print nothing. Always print `Done`:\n\n```\nNot found\nDone\n``` ⇒ `code = 404` ဖြင့် 200 အတွက် `OK`၊ 404 အတွက် `Not found`၊ 500 သို့မဟုတ် 503 အတွက် `Server error` ကို print ပါ။ အခြား code များအတွက် ဘာမှ မ print ပါနှင့်။ `Done` ကို အမြဲ print ပါ -\n\n```\nNot found\nDone\n```
+No `case _`. ⇒ `case _` မသုံးရပါ။
+Done is outside the match. ⇒ Done သည် match ၏ အပြင်တွင် ရှိသည်။
+Sign with guards ⇒ Guard များဖြင့် လက္ခဏာ
+With `n = 0`, print `zero`, `negative` or `positive` with match, using a literal case and guards:\n\n```\nzero\n``` ⇒ `n = 0` ဖြင့် literal case နှင့် guard များ သုံးသော match ဖြင့် `zero`, `negative` သို့မဟုတ် `positive` ကို print ပါ -\n\n```\nzero\n```
+Use `case 0`, a guard, and a capture. ⇒ `case 0`၊ guard တစ်ခုနှင့် capture တစ်ခုကို သုံးပါ။
+case x: catches the rest. ⇒ case x: က ကျန်သည်ကို ဖမ်းသည်။
+Command menu ⇒ Command menu
+Ask for a command (any case, spaces allowed) and react: `start` → `Starting`, `stop`/`quit`/`exit` → `Stopping`, empty → `Type a command`, anything else → `Unknown: <command>`:\n\n```\nCommand:  Exit \nStopping\n``` ⇒ Command တစ်ခု မေးပြီး (စာလုံးကြီးသေး မရွေး၊ space ပါလည်းရ) တုံ့ပြန်ပါ - `start` → `Starting`, `stop`/`quit`/`exit` → `Stopping`, အလွတ် → `Type a command`, အခြားအရာများ → `Unknown: <command>` -\n\n```\nCommand:  Exit \nStopping\n```
+Normalise before matching. ⇒ မတိုက်ဆိုင်မီ ပုံစံညှိပါ။
+case "": for empty input. ⇒ Input အလွတ်အတွက် case "":။
+Ask for two numbers and an operator (`+ - * /`). Print the result; for `/` with a zero second number print `Can't divide by zero` (use a guard); for other operators print `Unknown operator`:\n\n```\nFirst: 9\nSecond: 4\nOperator: *\n9.0 * 4.0 = 36.0\n``` ⇒ ဂဏန်းနှစ်ခုနှင့် operator (`+ - * /`) ကို မေးပါ။ ရလဒ်ကို print ပါ။ ဒုတိယဂဏန်း သုညဖြစ်သော `/` အတွက် `Can't divide by zero` ကို print ပါ (guard သုံးပါ)။ အခြား operator များအတွက် `Unknown operator` ကို print ပါ -\n\n```\nFirst: 9\nSecond: 4\nOperator: *\n9.0 * 4.0 = 36.0\n```
+Use match with a guard for division by zero. ⇒ သုညဖြင့် စားခြင်းအတွက် guard ပါသော match ကို သုံးပါ။
+case "/" if b == 0: before case "/": ⇒ case "/": မတိုင်မီ case "/" if b == 0: ကို ထားပါ။
+case _: for unknown operators. ⇒ မသိသော operator များအတွက် case _:။
+Yes or no ⇒ Yes လား no လား
+Ask `Continue?` and accept many answers: `y`, `yes`, `yep`, `sure` mean yes; `n`, `no`, `nope` mean no; anything else is unclear:\n\n```\nContinue? Yep\nContinuing\n``` ⇒ `Continue?` ကို မေးပြီး အဖြေများစွာကို လက်ခံပါ - `y`, `yes`, `yep`, `sure` သည် yes၊ `n`, `no`, `nope` သည် no ဖြစ်သည်။ အခြားအရာများ မရှင်းလင်းပါ -\n\n```\nContinue? Yep\nContinuing\n```
+Two cases with `|` and a wildcard. ⇒ `|` ပါသော case နှစ်ခုနှင့် wildcard တစ်ခု။
+Month length ⇒ လ၏ ရက်အရေအတွက်
+Ask for a month number and print its days (February has 28). Use `|` to group the months:\n\n```\nMonth: 9\n30 days\n``` ⇒ လ နံပါတ်ကို မေးပြီး ၎င်း၏ ရက်များကို print ပါ (ဖေဖော်ဝါရီတွင် 28 ရက်)။ လများကို အုပ်စုဖွဲ့ရန် `|` ကို သုံးပါ -\n\n```\nMonth: 9\n30 days\n```
+Three groups and a wildcard. ⇒ အုပ်စုသုံးစုနှင့် wildcard တစ်ခု။
+Grade with guards ⇒ Guard များဖြင့် အဆင့်
+Ask for a score and print A (70+), B (60+), C (50+) or Fail with match and guards only, plus `Invalid` for scores outside 0-100 first:\n\n```\nScore: 61\nB\n``` ⇒ ရမှတ်ကို မေးပြီး match နှင့် guard များကိုသာ သုံးကာ A (70+), B (60+), C (50+) သို့မဟုတ် Fail ကို print ပါ။ 0-100 ပြင်ပ ရမှတ်များအတွက် `Invalid` ကို အရင် စစ်ပါ -\n\n```\nScore: 61\nB\n```
+One capture with guards per case. ⇒ Case တစ်ခုလျှင် guard ပါသော capture တစ်ခု။
+Adventure commands ⇒ စွန့်စားခန်း command များ
+Split a command into words and match its shape: `go <dir>` → `You go <dir>`, `take <item>` → `You take the <item>`, `look` → `You see a dark room`, `quit` → `Bye`, anything else → `I don't understand`:\n\n```\n> take lamp\nYou take the lamp\n``` ⇒ Command ကို စကားလုံးများ ခွဲပြီး ၎င်း၏ ပုံသဏ္ဌာန်ကို တိုက်ဆိုင်ပါ - `go <dir>` → `You go <dir>`, `take <item>` → `You take the <item>`, `look` → `You see a dark room`, `quit` → `Bye`, အခြားအရာများ → `I don't understand` -\n\n```\n> take lamp\nYou take the lamp\n```
+Use sequence patterns on `.split()`. ⇒ `.split()` ရလဒ်အပေါ် sequence pattern များကို သုံးပါ။
+Point position ⇒ အမှတ်၏ တည်နေရာ
+Ask for x and y (whole numbers) and match the pair `(x, y)` (a tuple) to print `Origin`, `On the x-axis`, `On the y-axis` or `Somewhere else`:\n\n```\nx: 0\ny: 5\nOn the y-axis\n``` ⇒ x နှင့် y (ကိန်းပြည့်များ) ကို မေးပြီး `(x, y)` အတွဲ (tuple) ကို တိုက်ဆိုင်ကာ `Origin`, `On the x-axis`, `On the y-axis` သို့မဟုတ် `Somewhere else` ကို print ပါ -\n\n```\nx: 0\ny: 5\nOn the y-axis\n```
+Match a tuple with patterns like `(0, 0)` and `(0, _)`. ⇒ `(0, 0)` နှင့် `(0, _)` ကဲ့သို့ pattern များဖြင့် tuple ကို တိုက်ဆိုင်ပါ။
+case (_, 0): any x, y is 0. ⇒ case (_, 0): မည်သည့် x မဆို၊ y သည် 0။
+Limit check ⇒ ကန့်သတ်ချက် စစ်ခြင်း
+With `LIMIT = 100`, ask for a number and print `At the limit`, `Over the limit` or `Under the limit` using match. Remember a plain `case LIMIT:` would capture, so compare with guards:\n\n```\nNumber: 100\nAt the limit\n``` ⇒ `LIMIT = 100` ဖြင့် ဂဏန်းတစ်ခု မေးပြီး match သုံးကာ `At the limit`, `Over the limit` သို့မဟုတ် `Under the limit` ကို print ပါ။ သာမန် `case LIMIT:` က ဖမ်းယူမည်ကို သတိပြုပြီး guard များဖြင့် နှိုင်းယှဉ်ပါ -\n\n```\nNumber: 100\nAt the limit\n```
+Use guards that compare with LIMIT. ⇒ LIMIT နှင့် နှိုင်းယှဉ်သော guard များကို သုံးပါ။
+case _: for the rest. ⇒ ကျန်သည်များအတွက် case _:။
+Fix: the capture trap ⇒ ပြင်ပါ - capture ထောင်ချောက်
+Every number prints `Jackpot!`. Fix it so only 7 does:\n\n```\nNumber: 3\nTry again\n``` ⇒ ဂဏန်းတိုင်းက `Jackpot!` ကို print သည်။ 7 သာ print စေရန် ပြင်ပါ -\n\n```\nNumber: 3\nTry again\n```
+Keep the LUCKY constant. ⇒ LUCKY constant ကို ထားပါ။
+A plain name captures anything. ⇒ သာမန်အမည်က မည်သည့်အရာမဆို ဖမ်းယူသည်။
+Use a guard: case x if x == LUCKY: ⇒ Guard ကို သုံးပါ - case x if x == LUCKY:
+Fix: or in a pattern ⇒ ပြင်ပါ - pattern ထဲက or
+This doesn't recognise `n`. Fix the pattern:\n\n```\nAnswer: n\nNo\n``` ⇒ ဤ code က `n` ကို မသိပါ။ Pattern ကို ပြင်ပါ -\n\n```\nAnswer: n\nNo\n```
+Keep the two cases. ⇒ Case နှစ်ခုကို ထားပါ။
+Patterns use |. ⇒ Pattern များက | ကို သုံးသည်။
+Coffee machine ⇒ ကော်ဖီစက်
+Show the menu prompt and ask for a choice and a size. Prices: 1 Espresso £2.00, 2 Latte £2.80, 3 Tea £1.60. Size `large` adds £0.50. Print the order or `Invalid choice`:\n\n```\n1) Espresso 2) Latte 3) Tea: 2\nSize (regular/large): large\nLatte (large): £3.30\n``` ⇒ Menu prompt ကို ပြပြီး ရွေးချယ်မှုနှင့် အရွယ်အစားကို မေးပါ။ ဈေးနှုန်းများ - 1 Espresso £2.00, 2 Latte £2.80, 3 Tea £1.60။ အရွယ် `large` က £0.50 ထပ်ပေါင်းသည်။ အော်ဒါ သို့မဟုတ် `Invalid choice` ကို print ပါ -\n\n```\n1) Espresso 2) Latte 3) Tea: 2\nSize (regular/large): large\nLatte (large): £3.30\n```
+Match the choice to set the name and price; a ternary for the size. ⇒ အမည်နှင့် ဈေးကို သတ်မှတ်ရန် ရွေးချယ်မှုကို match ပါ။ အရွယ်အစားအတွက် ternary သုံးပါ။
+One case per drink. ⇒ သောက်စရာတစ်ခုလျှင် case တစ်ခု။
+Ask for a value and a conversion like `km to miles`. Split it and match the shape `[from, "to", to]` with specific pairs: km→miles (× 0.621371), miles→km (÷ 0.621371), kg→lb (× 2.20462), lb→kg (÷ 2.20462). Print the result with 2 decimals, or `Can't convert that`:\n\n```\nValue: 10\nConvert: km to miles\n10.0 km = 6.21 miles\n``` ⇒ တန်ဖိုးတစ်ခုနှင့် `km to miles` ကဲ့သို့ ပြောင်းလဲမှုကို မေးပါ။ ခွဲပြီး `[from, "to", to]` ပုံသဏ္ဌာန်ကို သတ်မှတ်ထားသော အတွဲများနှင့် တိုက်ဆိုင်ပါ - km→miles (× 0.621371), miles→km (÷ 0.621371), kg→lb (× 2.20462), lb→kg (÷ 2.20462)။ ရလဒ်ကို ဒဿမ 2 နေရာဖြင့် သို့မဟုတ် `Can't convert that` ကို print ပါ -\n\n```\nValue: 10\nConvert: km to miles\n10.0 km = 6.21 miles\n```
+Use sequence patterns. ⇒ Sequence pattern များကို သုံးပါ။
+
+// == Practical tests and project
+Ask for the days a book is late and the member type (`child`, `adult` or `senior`, any case). Children pay 10p a day, adults 25p, seniors nothing. Fines are capped at £5.00. Print `No fine` when nothing is owed, `Unknown member type` for other types, otherwise the fine, adding ` (capped)` when the cap applied:\n\n```\nDays late: 7\nMember type: Adult\nFine: £1.75\n``` ⇒ စာအုပ် နောက်ကျသော ရက်များနှင့် အဖွဲ့ဝင် အမျိုးအစား (`child`, `adult` သို့မဟုတ် `senior`၊ စာလုံးကြီးသေး မရွေး) ကို မေးပါ။ ကလေးများ တစ်ရက် 10p၊ လူကြီးများ 25p ပေးရပြီး သက်ကြီးများ မပေးရပါ။ ဒဏ်ကြေး အများဆုံး £5.00 ဖြစ်သည်။ ဘာမှ မပေးရလျှင် `No fine`၊ အခြားအမျိုးအစားများအတွက် `Unknown member type`၊ မဟုတ်လျှင် ဒဏ်ကြေးကို print ပါ။ အများဆုံးကန့်သတ်ချက် သက်ရောက်လျှင် ` (capped)` ကို ထပ်ထည့်ပါ -\n\n```\nDays late: 7\nMember type: Adult\nFine: £1.75\n```
+Use an elif chain for the rate and a ternary for the cap. ⇒ နှုန်းအတွက် elif chain နှင့် ကန့်သတ်ချက်အတွက် ternary ကို သုံးပါ။
+Use only what Modules 1 to 6 taught: everything up to strings, plus `if`, `elif`, `else`, nesting, ternaries and `match`. No loops. ⇒ Module 1 မှ 6 အထိ သင်ခဲ့သည်များကိုသာ သုံးပါ - string များအထိ အားလုံးနှင့် `if`, `elif`, `else`, nesting, ternary များနှင့် `match`။ Loop မသုံးရပါ။
+Pick the rate with elif. ⇒ elif ဖြင့် နှုန်းကို ရွေးပါ။
+Read a command, split it into words, and use `match` on the list: `add A B` prints the sum of two whole numbers, `double N` prints twice N, `help` prints the command list, an empty line prints `Type a command`, and anything else prints `Unknown command`. Use guards so `add` and `double` only accept digits:\n\n```\n> add 4 5\n9\n``` ⇒ Command တစ်ခုကို ဖတ်ပြီး စကားလုံးများ ခွဲကာ list အပေါ် `match` ကို သုံးပါ - `add A B` က ကိန်းပြည့်နှစ်ခု၏ ပေါင်းလဒ်ကို၊ `double N` က N ၏ နှစ်ဆကို၊ `help` က command စာရင်းကို၊ စာကြောင်းအလွတ်က `Type a command` ကို၊ အခြားအရာများက `Unknown command` ကို print သည်။ `add` နှင့် `double` က ဂဏန်းများကိုသာ လက်ခံစေရန် guard များ သုံးပါ -\n\n```\n> add 4 5\n9\n```
+Use sequence patterns with guards. ⇒ Guard ပါသော sequence pattern များကို သုံးပါ။
+case []: matches an empty list. ⇒ case []: သည် list အလွတ်နှင့် ကိုက်ညီသည်။
+Orders of £100 or more get 20% off, £50 or more 10% off, and the code `VIP` (any case) adds another 5%. The program has three bugs: the bands are in the wrong order, a comparison uses `=`, and the code isn't made case-insensitive. Fix it so it prints:\n\n```\nCode: vip\nTotal (£): 120\nDiscount: 25%\nTo pay: £90.00\n``` ⇒ £100 သို့မဟုတ် ပိုများသော အော်ဒါများ 20%၊ £50 သို့မဟုတ် ပိုများလျှင် 10% လျှော့ဈေး ရပြီး `VIP` code (စာလုံးကြီးသေး မရွေး) က နောက်ထပ် 5% ထပ်ပေးသည်။ Program တွင် bug သုံးခု ရှိသည် - အုပ်စုများ အစီအစဉ် မှားနေသည်၊ နှိုင်းယှဉ်ခြင်းတစ်ခုက `=` ကို သုံးထားသည်၊ code ကို စာလုံးကြီးသေး မခွဲစေရန် မလုပ်ထားပါ။ ဤသို့ print စေရန် ပြင်ပါ -\n\n```\nCode: vip\nTotal (£): 120\nDiscount: 25%\nTo pay: £90.00\n```
+Fix every bug; keep the structure. ⇒ Bug တိုင်းကို ပြင်ပါ။ ဖွဲ့စည်းပုံကို ထားပါ။
+== compares; .upper() the code. ⇒ == က နှိုင်းယှဉ်သည်။ code ကို .upper() လုပ်ပါ။
+Build the ticket desk for a cinema: it asks four questions, checks the answers, works out the ticket type and price, applies a day-of-the-week deal and a film-format extra, and prints a neat ticket. It uses everything from Module 6: boolean expressions, if, if-else, if-elif-else, nesting, ternaries and match-case. ⇒ ရုပ်ရှင်ရုံအတွက် လက်မှတ်ကောင်တာ တည်ဆောက်ပါ - မေးခွန်းလေးခု မေးသည်၊ အဖြေများကို စစ်သည်၊ လက်မှတ်အမျိုးအစားနှင့် ဈေးကို တွက်သည်၊ နေ့အလိုက် အထူးဈေးနှင့် ရုပ်ရှင်ပုံစံ အပိုကြေးကို ထည့်သည်၊ သပ်ရပ်သော လက်မှတ်ကို print သည်။ Module 6 မှ အရာအားလုံးကို သုံးသည် - boolean expression များ၊ if, if-else, if-elif-else, nesting, ternary များနှင့် match-case။
+Constants `WIDTH = 30`, `DAYS` (`mon` to `sun`) and `FORMATS` (`2d`, `3d`, `imax`). ⇒ Constant များ - `WIDTH = 30`, `DAYS` (`mon` မှ `sun`) နှင့် `FORMATS` (`2d`, `3d`, `imax`)။
+Asks for age, student, day and format with the prompts shown below; the answers are case-insensitive. ⇒ အောက်တွင် ပြထားသော prompt များဖြင့် အသက်၊ ကျောင်းသား၊ နေ့နှင့် ပုံစံကို မေးသည်။ အဖြေများတွင် စာလုံးကြီးသေး မခွဲပါ။
+Prints a title ` CINEMA TICKET DESK ` centred in `WIDTH` with `=` fill, between `=` borders, and a closing border. ⇒ ခေါင်းစဉ် ` CINEMA TICKET DESK ` ကို `=` ဖြည့်ပြီး `WIDTH` ၏ အလယ်တွင် `=` ဘောင်များကြား print သည်၊ အပိတ်ဘောင်လည်း ပါသည်။
+If the age isn't a whole number, prints `Sorry, the age must be a whole number`; if the day or format isn't known, prints `Sorry, check the day and format`. ⇒ အသက်သည် ကိန်းပြည့် မဟုတ်လျှင် `Sorry, the age must be a whole number` ကို print သည်။ နေ့ သို့မဟုတ် ပုံစံကို မသိလျှင် `Sorry, check the day and format` ကို print သည်။
+Ticket types: under 3 Infant £0.00; under 16 Child £7.50; 65 and over Senior £8.00; otherwise Adult £11.00, or Student £9.00 for students (a nested if). ⇒ လက်မှတ် အမျိုးအစားများ - 3 အောက် Infant £0.00; 16 အောက် Child £7.50; 65 နှင့်အထက် Senior £8.00; မဟုတ်လျှင် Adult £11.00၊ ကျောင်းသားများအတွက် Student £9.00 (ထပ်ဆင့် if)။
+Day (use `match`): Tuesday is half price; Saturday and Sunday add £1.50 (but infants stay free, using a ternary); other days are Standard (+£0.00). ⇒ နေ့ (`match` သုံးပါ) - အင်္ဂါနေ့ ဈေးတစ်ဝက်၊ စနေနှင့် တနင်္ဂနွေ £1.50 ထပ်ပေါင်းသည် (သို့သော် infant များ အခမဲ့ ဖြစ်ဆဲ၊ ternary သုံးပါ)၊ အခြားနေ့များ Standard (+£0.00)။
+Format (use `match`): 3D adds £2.00, IMAX £4.50, 2D nothing. ⇒ ပုံစံ (`match` သုံးပါ) - 3D က £2.00၊ IMAX က £4.50 ထပ်ပေါင်းပြီး 2D က ဘာမှ မပေါင်းပါ။
+No loops. The output matches the expected output exactly, for any input. ⇒ Loop မသုံးရပါ။ မည်သည့် input အတွက်မဆို output သည် မျှော်မှန်း output နှင့် အတိအကျ တူရမည်။
+Use only what Modules 1 to 6 taught (no loops). ⇒ Module 1 မှ 6 အထိ သင်ခဲ့သည်များကိုသာ သုံးပါ (loop မသုံးရ)။
+Problems first: if not age_text.isdigit(): ... elif ...: ... else: ⇒ ပြဿနာများ အရင် - if not age_text.isdigit(): ... elif ...: ... else:
+Validate every answer before using it. ⇒ အဖြေတိုင်းကို မသုံးမီ စစ်ဆေးရန်။
+Choose a ticket type with an elif chain and a nested student check. ⇒ elif chain နှင့် ထပ်ဆင့် ကျောင်းသား စစ်ဆေးမှုဖြင့် လက်မှတ်အမျိုးအစား ရွေးရန်။
+Use match-case for the day and the film format. ⇒ နေ့နှင့် ရုပ်ရှင်ပုံစံအတွက် match-case ကို သုံးရန်။
+Use ternaries for small two-way choices. ⇒ နှစ်ခုတစ်ခု ရွေးချယ်မှုငယ်များအတွက် ternary များကို သုံးရန်။
+Four questions with validation. ⇒ စစ်ဆေးမှုပါသော မေးခွန်းလေးခု။
+Five ticket types. ⇒ လက်မှတ် အမျိုးအစား ငါးမျိုး။
+Day deals and format extras. ⇒ နေ့အလိုက် အထူးဈေးများနှင့် ပုံစံ အပိုကြေးများ။
+A bordered ticket with a total. ⇒ စုစုပေါင်းပါသော ဘောင်ခတ်လက်မှတ်။
+Create `cinema.py`: a docstring and the constants. ⇒ `cinema.py` ကို ဖန်တီးပါ - docstring နှင့် constant များ။
+Ask the four questions, tidying each answer with `.strip()` and `.lower()`. ⇒ မေးခွန်းလေးခုကို မေးပြီး အဖြေတစ်ခုစီကို `.strip()` နှင့် `.lower()` ဖြင့် သပ်ရပ်အောင် လုပ်ပါ။
+Handle the two problem cases first with `if`/`elif`, then do the real work in `else`. ⇒ ပြဿနာရှိသည့် အခြေအနေနှစ်ခုကို `if`/`elif` ဖြင့် အရင် ကိုင်တွယ်ပြီး တကယ့်အလုပ်ကို `else` တွင် လုပ်ပါ။
+Inside `else`, choose the ticket type and base price with an elif chain; nest the student check in the adult branch. ⇒ `else` ထဲတွင် elif chain ဖြင့် လက်မှတ်အမျိုးအစားနှင့် အခြေခံဈေးကို ရွေးပါ။ ကျောင်းသား စစ်ဆေးမှုကို လူကြီး branch ထဲတွင် ထပ်ပါ။
+Use `match day:` to set the day change and its text, and `match fmt:` for the format extra. ⇒ နေ့၏ ဈေးပြောင်းလဲမှုနှင့် ၎င်း၏ စာသားကို သတ်မှတ်ရန် `match day:` ကို၊ ပုံစံ အပိုကြေးအတွက် `match fmt:` ကို သုံးပါ။
+Choose `+` or `-` for the day line with a ternary, then print the ticket lines and the total. ⇒ နေ့စာကြောင်းအတွက် ternary ဖြင့် `+` သို့မဟုတ် `-` ကို ရွေးပြီး လက်မှတ်စာကြောင်းများနှင့် စုစုပေါင်းကို print ပါ။
+Test every ticket type, Tuesday, a weekend, each format and both error messages. ⇒ လက်မှတ်အမျိုးအစားတိုင်း၊ အင်္ဂါနေ့၊ စနေ တနင်္ဂနွေ၊ ပုံစံတစ်ခုစီနှင့် error message နှစ်ခုလုံးကို စမ်းပါ။
+Run with `34`, `yes`, `Sat`, `3d` and compare every line with the expected output. ⇒ `34`, `yes`, `Sat`, `3d` ဖြင့် run ပြီး စာကြောင်းတိုင်းကို မျှော်မှန်း output နှင့် နှိုင်းယှဉ်ပါ။
+Try a child on Tuesday in 2D: the day line shows `Tuesday half price -£3.75`. ⇒ အင်္ဂါနေ့တွင် 2D ကြည့်သော ကလေးတစ်ဦးကို စမ်းပါ - နေ့စာကြောင်းက `Tuesday half price -£3.75` ကို ပြသည်။
+Try an infant at the weekend: the day line shows `+£0.00`. ⇒ စနေ တနင်္ဂနွေတွင် infant တစ်ဦးကို စမ်းပါ - နေ့စာကြောင်းက `+£0.00` ကို ပြသည်။
+Try `ten` as the age and `funday` as the day: each gives its own message between the borders. ⇒ အသက်အဖြစ် `ten`၊ နေ့အဖြစ် `funday` ကို စမ်းပါ - တစ်ခုစီက ဘောင်များကြားတွင် ကိုယ်ပိုင် message ပေးသည်။
+Correct output for other inputs, including invalid answers (25%). ⇒ အဖြေမှားများ အပါအဝင် အခြား input များအတွက် မှန်ကန်သော output (25%)။
+if/elif/else, nesting, ternaries and match used as required (20%). ⇒ လိုအပ်သည့်အတိုင်း if/elif/else, nesting, ternary များနှင့် match ကို သုံးထားခြင်း (20%)။
+
+// == Module exam
+b != 0 is False, so the division never runs. ⇒ b != 0 သည် False ဖြစ်သဖြင့် စားခြင်း ဘယ်တော့မှ မ run ပါ။
+and short-circuits before dividing. ⇒ and က မစားမီ short-circuit ဖြစ်သည်။
+The first part is False. ⇒ ပထမပိုင်းသည် False ဖြစ်သည်။
+1 < 3 is true but 3 < 2 is false. ⇒ 1 < 3 မှန်သော်လည်း 3 < 2 မှားသည်။
+Both links of the chain must hold. ⇒ ဆက်တိုက် နှိုင်းယှဉ်ခြင်း၏ အပိုင်းနှစ်ပိုင်းလုံး မှန်ရမည်။
+Chained comparisons are valid. ⇒ ဆက်တိုက် နှိုင်းယှဉ်ခြင်းများသည် မှန်ကန်သည်။
+An empty list is falsy; a list with an item is truthy, whatever the item. ⇒ List အလွတ်သည် falsy ဖြစ်သည်။ အရာတစ်ခုပါသော list သည် ထိုအရာ မည်သည်ဖြစ်စေ truthy ဖြစ်သည်။
+[0] has one item. ⇒ [0] တွင် အရာတစ်ခု ရှိသည်။
+[] is empty. ⇒ [] သည် အလွတ် ဖြစ်သည်။
+Which is the same as `not (x > 5 and y)`? ⇒ `not (x > 5 and y)` နှင့် တူသည်မှာ မည်သည်နည်း။
+De Morgan: negate each part and swap and for or. ⇒ De Morgan - အပိုင်းတစ်ခုစီကို ငြင်းပြီး and ကို or ဖြင့် လဲပါ။
+and must become or. ⇒ and သည် or ဖြစ်လာရမည်။
+x > 5 must be negated. ⇒ x > 5 ကို ငြင်းရမည်။
+y must be negated and and becomes or. ⇒ y ကို ငြင်းရမည်ဖြစ်ပြီး and သည် or ဖြစ်လာသည်။
+The comparison is False, so or returns its right side: the string "blue". ⇒ နှိုင်းယှဉ်ခြင်းသည် False ဖြစ်သဖြင့် or က ၎င်း၏ ညာဘက်ဖြစ်သော "blue" string ကို ပြန်ပေးသည်။
+or returns the second value when the first is falsy. ⇒ ပထမတန်ဖိုး falsy ဖြစ်လျှင် or က ဒုတိယတန်ဖိုးကို ပြန်ပေးသည်။
+or returns a value, not a fresh True. ⇒ or က တန်ဖိုးတစ်ခုကို ပြန်ပေးသည်၊ True အသစ်တစ်ခု မဟုတ်ပါ။
+Complete the code so `can_vote` is True for ages 18 and over who are registered. ⇒ စာရင်းသွင်းထားသော အသက် 18 နှင့်အထက်များအတွက် `can_vote` သည် True ဖြစ်စေရန် code ကို ဖြည့်ပါ။
+18 counts, and both must hold. ⇒ 18 လည်း ပါပြီး နှစ်ခုလုံး မှန်ရမည်။
+First if: 10 becomes 5. Second if: 5 > 5 is False. ⇒ ပထမ if - 10 သည် 5 ဖြစ်လာသည်။ ဒုတိယ if - 5 > 5 သည် False ဖြစ်သည်။
+The second condition is checked with the new x. ⇒ ဒုတိယအခြေအနေကို x အသစ်ဖြင့် စစ်သည်။
+The first if changes x. ⇒ ပထမ if က x ကို ပြောင်းသည်။
+[] is falsy, so the block is skipped. ⇒ [] သည် falsy ဖြစ်သဖြင့် block ကို ကျော်သည်။
+len is printed outside the block. ⇒ len ကို block ၏ အပြင်တွင် print သည်။
+The block must be indented. ⇒ Block ကို ရွှေ့ထားရမည်။
+member is False, so both indented lines are skipped. ⇒ member သည် False ဖြစ်သဖြင့် ရွှေ့ထားသော စာကြောင်းနှစ်ကြောင်းလုံးကို ကျော်သည်။
+The discount line is inside the block. ⇒ လျှော့ဈေး စာကြောင်းသည် block ထဲတွင် ရှိသည်။
+The block doesn't run. ⇒ Block မ run ပါ။
+Where does an if block end? ⇒ if block သည် ဘယ်နေရာတွင် ဆုံးသနည်း။
+At the first line indented less than the block ⇒ Block ထက် ရွှေ့ထားမှု နည်းသော ပထမစာကြောင်းတွင်
+After exactly one line ⇒ စာကြောင်းတစ်ကြောင်း အတိအကျ ပြီးနောက်
+At the next blank line ⇒ နောက် စာကြောင်းအလွတ်တွင်
+At the end of the file ⇒ ဖိုင်၏ အဆုံးတွင်
+Indentation defines blocks. ⇒ Indentation က block များကို သတ်မှတ်သည်။
+A block can have many lines. ⇒ Block တစ်ခုတွင် စာကြောင်းများစွာ ပါနိုင်သည်။
+Blank lines don't matter. ⇒ စာကြောင်းအလွတ်များ အရေးမကြီးပါ။
+Un-indented lines end it. ⇒ မရွှေ့ထားသော စာကြောင်းများက ၎င်းကို အဆုံးသတ်သည်။
+Arrange the lines so the program prints `Low` then `Done`. ⇒ Program က `Low` ပြီးလျှင် `Done` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Condition, indented block, then the line after it. ⇒ အခြေအနေ၊ ရွှေ့ထားသော block၊ ထို့နောက် ၎င်းနောက်က စာကြောင်း။
+Not digits, so the else sets n to -1. ⇒ ဂဏန်းများ မဟုတ်သဖြင့် else က n ကို -1 ဟု သတ်မှတ်သည်။
+int() is never called. ⇒ int() ကို ဘယ်တော့မှ မခေါ်ပါ။
+n is set to -1. ⇒ n ကို -1 ဟု သတ်မှတ်သည်။
+kind is set in the else branch. ⇒ kind ကို else branch တွင် သတ်မှတ်သည်။
+7 % 2 is 1. ⇒ 7 % 2 သည် 1 ဖြစ်သည်။
+kind is always set. ⇒ kind ကို အမြဲ သတ်မှတ်သည်။
+Why prefer if-else to two opposite ifs? ⇒ ဆန့်ကျင်ဘက် if နှစ်ခုထက် if-else ကို အဘယ်ကြောင့် ဦးစားပေးသနည်း။
+The condition is written once and can't leave gaps ⇒ အခြေအနေကို တစ်ခါသာ ရေးရပြီး ကွက်လပ် မကျန်နိုင်ပါ
+It runs both branches ⇒ Branch နှစ်ခုလုံးကို run သည်
+It's the only way to use else ⇒ else သုံးရန် တစ်ခုတည်းသော နည်းလမ်း ဖြစ်သည်
+Two ifs are a syntax error ⇒ if နှစ်ခုသည် syntax error ဖြစ်သည်
+One condition, exactly one branch. ⇒ အခြေအနေတစ်ခု၊ branch တစ်ခု အတိအကျ။
+Only one branch ever runs. ⇒ အမြဲ branch တစ်ခုသာ run သည်။
+That's circular. ⇒ ၎င်းသည် ပတ်လည်ရိုက်နေသော အကြောင်းပြချက် ဖြစ်သည်။
+Two ifs are allowed. ⇒ if နှစ်ခုကို ခွင့်ပြုသည်။
+else never takes a condition. ⇒ else က ဘယ်တော့မှ အခြေအနေ မယူပါ။
+50 > 50 is False, then C always prints. ⇒ 50 > 50 သည် False ဖြစ်သည်၊ ထို့နောက် C ကို အမြဲ print သည်။
+50 isn't above 50. ⇒ 50 သည် 50 ထက် မကြီးပါ။
+One branch always runs. ⇒ Branch တစ်ခု အမြဲ run သည်။
+The first true branch wins, even though the order is wrong. ⇒ အစီအစဉ် မှားနေလျှင်ပင် ပထမဆုံး မှန်သော branch အနိုင်ရသည်။
+s >= 50 is checked first and is True. ⇒ s >= 50 ကို အရင် စစ်ပြီး True ဖြစ်သည်။
+15 < 20 is the first true condition. ⇒ 15 < 20 သည် ပထမဆုံး မှန်သော အခြေအနေ ဖြစ်သည်။
+An earlier branch is true. ⇒ အရင် branch တစ်ခု မှန်သည်။
+No branch is true and there's no else. ⇒ မည်သည့် branch မှ မမှန်၊ else လည်း မရှိပါ။
+3 isn't above 4. ⇒ 3 သည် 4 ထက် မကြီးပါ။
+3 isn't above 5. ⇒ 3 သည် 5 ထက် မကြီးပါ။
+The first if is separate; in the second statement B wins. ⇒ ပထမ if သည် သီးခြား ဖြစ်သည်။ ဒုတိယ statement တွင် B အနိုင်ရသည်။
+The second statement is checked too. ⇒ ဒုတိယ statement ကိုလည်း စစ်သည်။
+C is in the same chain as B. ⇒ C သည် B နှင့် chain တစ်ခုတည်းတွင် ရှိသည်။
+Match each part to when it's checked or runs. ⇒ အပိုင်းတစ်ခုစီကို စစ်သည့်အချိန် သို့မဟုတ် run သည့်အချိန်နှင့် တွဲပါ။
+First condition ⇒ ပထမ အခြေအနေ
+Next condition, only if earlier ones failed ⇒ အရင်အခြေအနေများ မှားမှသာ စစ်သော နောက်အခြေအနေ
+No condition was true ⇒ အခြေအနေ တစ်ခုမှ မမှန်ခဲ့ပါ
+Separate if ⇒ သီးခြား if
+Checked no matter what ⇒ မည်သို့ဖြစ်စေ စစ်သည်
+a is False, so the outer else runs. ⇒ a သည် False ဖြစ်သဖြင့် အပြင် else run သည်။
+The outer condition is False. ⇒ အပြင်အခြေအနေသည် False ဖြစ်သည်။
+The outer else runs. ⇒ အပြင် else run သည်။
+Outer true, inner false. ⇒ အပြင် မှန်၊ အတွင်း မှား။
+8 isn't above 10. ⇒ 8 သည် 10 ထက် မကြီးပါ။
+8 is above 5. ⇒ 8 သည် 5 ထက် ကြီးသည်။
+`if a:` contains only `if b:` with a block. What's the flat version? ⇒ `if a:` ထဲတွင် block ပါသော `if b:` သာ ရှိသည်။ ပြားသောပုံစံမှာ မည်သည်နည်း။
+elif runs when a is False. ⇒ a သည် False ဖြစ်မှ elif run သည်။
+Not logged in, so admin is never checked. ⇒ Login မဝင်ထားသဖြင့် admin ကို ဘယ်တော့မှ မစစ်ပါ။
+Only the outer else runs. ⇒ အပြင် else သာ run သည်။
+Complete the flat version of `else:` containing only `if x > 0:`. ⇒ `if x > 0:` သာ ပါသော `else:` ၏ ပြားသောပုံစံကို ဖြည့်ပါ။
+The problem case is handled first, so int() is never reached. ⇒ ပြဿနာရှိသည့် အခြေအနေကို အရင် ကိုင်တွယ်သဖြင့် int() သို့ ဘယ်တော့မှ မရောက်ပါ။
+int(t) is never evaluated. ⇒ int(t) ကို ဘယ်တော့မှ မတွက်ပါ။
+The first condition is True. ⇒ ပထမအခြေအနေသည် True ဖြစ်သည်။
+n is 1, so the empty string is chosen. ⇒ n သည် 1 ဖြစ်သဖြင့် string အလွတ်ကို ရွေးသည်။
+The s is only for n != 1. ⇒ s သည် n != 1 အတွက်သာ ဖြစ်သည်။
+The quotes aren't printed. ⇒ Quote များကို မ print ပါ။
+x < 0, so -x is chosen: 2. ⇒ x < 0 ဖြစ်သဖြင့် -x ကို ရွေးသည် - 2။
+The condition is True, so -x is used. ⇒ အခြေအနေ True ဖြစ်သဖြင့် -x ကို သုံးသည်။
+c is falsy, so the division is never evaluated. ⇒ c သည် falsy ဖြစ်သဖြင့် စားခြင်းကို ဘယ်တော့မှ မတွက်ပါ။
+The left side isn't evaluated. ⇒ ဘယ်ဘက်ကို မတွက်ပါ။
+The else value is "n/a". ⇒ else တန်ဖိုးသည် "n/a" ဖြစ်သည်။
+Which is NOT a good use of a ternary? ⇒ Ternary ကို ကောင်းစွာ အသုံးချခြင်း မဟုတ်သည်မှာ မည်သည်နည်း။
+Running several statements in each branch ⇒ Branch တစ်ခုစီတွင် statement များစွာ run ခြင်း
+Choosing a plural ending ⇒ အများကိန်း အဆုံးသတ် ရွေးခြင်း
+Choosing a default name ⇒ မူလအမည် ရွေးခြင်း
+Choosing between two prices ⇒ ဈေးနှစ်ခုကြား ရွေးခြင်း
+Ternaries choose values; use if-else for actions. ⇒ Ternary များက တန်ဖိုးများကို ရွေးသည်။ လုပ်ဆောင်ချက်များအတွက် if-else ကို သုံးပါ။
+That's a typical use. ⇒ ၎င်းသည် ပုံမှန် အသုံးပြုပုံ ဖြစ်သည်။
+"quit" is one of the alternatives. ⇒ "quit" သည် ရွေးစရာများထဲမှ တစ်ခု ဖြစ်သည်။
+"quit" isn't "start". ⇒ "quit" သည် "start" မဟုတ်ပါ။
+x captures 5 and the guard is true. ⇒ x က 5 ကို ဖမ်းယူပြီး guard မှန်သည်။
+The guard is true. ⇒ Guard မှန်သည်။
+x holds the value 5. ⇒ x တွင် တန်ဖိုး 5 ရှိသည်။
+A plain name captures: it matches 9 and stores it in TARGET. ⇒ သာမန်အမည်က ဖမ်းယူသည် - 9 နှင့် ကိုက်ညီပြီး TARGET တွင် သိမ်းသည်။
+A capture pattern matches anything. ⇒ Capture pattern သည် မည်သည့်အရာနှင့်မဆို ကိုက်ညီသည်။
+TARGET is overwritten with 9. ⇒ TARGET ကို 9 ဖြင့် ထပ်ရေးသည်။
+A two-item list starting with "go". ⇒ "go" ဖြင့်စသော အရာနှစ်ခုပါ list။
+When is an elif chain better than match? ⇒ elif chain သည် match ထက် ဘယ်အချိန်တွင် ပိုကောင်းသနည်း။
+For numeric ranges like score >= 70 ⇒ score >= 70 ကဲ့သို့ ဂဏန်း အပိုင်းအခြားများအတွက်
+For a menu of fixed options ⇒ ပုံသေ ရွေးစရာများပါ menu အတွက်
+For matching a list's shape ⇒ List ၏ ပုံသဏ္ဌာန်ကို တိုက်ဆိုင်ရန်
+For several alternatives with | ⇒ | ဖြင့် ရွေးစရာများစွာအတွက်
+Ranges read more clearly as elif conditions. ⇒ အပိုင်းအခြားများသည် elif အခြေအနေများအဖြစ် ဖတ်ရ ပိုရှင်းသည်။
+That's where match shines. ⇒ ၎င်းသည် match အကောင်းဆုံး ဖြစ်သည့်နေရာ ဖြစ်သည်။
+Only match can do that neatly. ⇒ match သာ ၎င်းကို သပ်ရပ်စွာ လုပ်နိုင်သည်။
+match has | for that. ⇒ match တွင် ၎င်းအတွက် | ရှိသည်။
+
+// == Shared with other modules
+Expression ⇒ ဖော်ပြချက်
+No ⇒ No
+Yes ⇒ Yes
+This doesn't run. Fix it:\n\n```\nnegative\n``` ⇒ ဤ code မ run ပါ။ ပြင်ပါ -\n\n```\nnegative\n```
+
+// Code and terms: the same in both languages
+if-elif-else ⇒ if-elif-else
+not a and not b ⇒ not a and not b
+not a or not b ⇒ not a or not b
+lives = 0\nif lives == 0:\n    print("Game over") ⇒ lives = 0\nif lives == 0:\n    print("Game over")
+if not a and b: go() ⇒ if not a and b: go()
+"a" if True else "b" ⇒ "a" if True else "b"
+"a" if False else "b" ⇒ "a" if False else "b"
+if not a and b: ⇒ if not a and b:
+day == "Sat" or day == "Sun" ⇒ day == "Sat" or day == "Sun"
+year % 4 == 0 and year % 100 != 0 ⇒ year % 4 == 0 and year % 100 != 0
+member and basket >= 20 ⇒ member and basket >= 20
+if b > biggest: biggest = b ⇒ if b > biggest: biggest = b
+if badge: charge = 0 ⇒ if badge: charge = 0
+if age >= 18: ... else: ... ⇒ if age >= 18: ... else: ...
+else: Invalid choice ⇒ else: Invalid choice
+else: if size <= 4 ⇒ else: if size <= 4
+"Adult" if age >= 18 else "Child" ⇒ "Adult" if age >= 18 else "Child"
+'s' if n != 1 else '' ⇒ 's' if n != 1 else ''
+name if name else 'Guest' ⇒ name if name else 'Guest'
+status = "open" if ... else "closed" ⇒ status = "open" if ... else "closed"
+'Pass' if score >= 50 else 'Fail' ⇒ 'Pass' if score >= 50 else 'Fail'
+total / count if count > 0 else 0 ⇒ total / count if count > 0 else 0
+cost if cost > MINIMUM else MINIMUM ⇒ cost if cost > MINIMUM else MINIMUM
+"Online" if online else f"..." ⇒ "Online" if online else f"..."
+0.9 if bulk else 1 ⇒ 0.9 if bulk else 1
+" (bulk discount)" if bulk else "" ⇒ " (bulk discount)" if bulk else ""
+"Charging" if charging else ("Low" if ... else "OK") ⇒ "Charging" if charging else ("Low" if ... else "OK")
+case _: Not a month ⇒ case _: Not a month
+extra = 0.5 if size == "large" else 0 ⇒ extra = 0.5 if size == "large" else 0
+fine = CAP if capped else fine ⇒ fine = CAP if capped else fine
+match day: case "sat" | "sun": ⇒ match day: case "sat" | "sun":
+sign = "+" if day_change >= 0 else "-" ⇒ sign = "+" if day_change >= 0 else "-"
+
+light = "red"\nmatch light:\n    case "red":\n        print("Stop")\n    case _:\n        print("Go") ⇒ light = "red"\nmatch light:\n    case "red":\n        print("Stop")\n    case _:\n        print("Go")

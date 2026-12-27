@@ -1,0 +1,2285 @@
+// ---- Navigation and shell ----
+Dashboard ⇒ ပင်မစာမျက်နှာ
+Home ⇒ ပင်မ
+Learning path ⇒ သင်ယူမှုလမ်းကြောင်း
+Path ⇒ လမ်းကြောင်း
+Python Course ⇒ Python သင်တန်း
+Course ⇒ သင်တန်း
+Coding Practice ⇒ Code လေ့ကျင့်ခန်း
+Practice ⇒ လေ့ကျင့်
+Leaderboard ⇒ အဆင့်ဇယား
+Ranks ⇒ အဆင့်
+Profile ⇒ ကိုယ်ရေး
+Settings ⇒ ဆက်တင်များ
+Language ⇒ ဘာသာစကား
+Appearance ⇒ အရောင်မုဒ်
+Choose light or dark colours. The command center is always dark. ⇒ အလင်း သို့မဟုတ် အမှောင် အရောင်ကို ရွေးပါ။ ထိန်းချုပ်ခန်းသည် အမြဲ အမှောင်ဖြစ်သည်။
+Light ⇒ အလင်း
+Dark ⇒ အမှောင်
+Same as device ⇒ စက်၏ ဆက်တင်အတိုင်း
+Switch to light mode ⇒ အလင်းမုဒ်သို့ ပြောင်းရန်
+Switch to dark mode ⇒ အမှောင်မုဒ်သို့ ပြောင်းရန်
+Skip to content ⇒ အကြောင်းအရာသို့ ကျော်သွားရန်
+Python Academy home ⇒ Python Academy ပင်မစာမျက်နှာ
+Main ⇒ ပင်မ
+Original AI roadmap ⇒ မူလ AI လမ်းပြမြေပုံ
+Your stats ⇒ သင့်စာရင်းအင်း
+#1-day streak ⇒ #1 ရက် ဆက်တိုက်
+day streak ⇒ ရက် ဆက်တိုက်
+#1 streak freezes ⇒ ရက်ဆက်ကာကွယ်မှု #1 ခု
+streak freezes ⇒ ရက်ဆက်ကာကွယ်မှု
+This week ⇒ ဒီအပတ်
+$1: #1 XP (streak freeze) ⇒ $1: #1 XP (ရက်ဆက်ကာကွယ်မှု သုံးထား)
+You practised today. See you tomorrow! ⇒ ဒီနေ့ လေ့ကျင့်ပြီးပါပြီ။ မနက်ဖြန် ပြန်တွေ့မယ်!
+You practised today. See you tomorrow! You have #1 streak freeze. ⇒ ဒီနေ့ လေ့ကျင့်ပြီးပါပြီ။ မနက်ဖြန် ပြန်တွေ့မယ်! ရက်ဆက်ကာကွယ်မှု #1 ခု ရှိသည်။
+You practised today. See you tomorrow! You have #1 streak freezes. ⇒ ဒီနေ့ လေ့ကျင့်ပြီးပါပြီ။ မနက်ဖြန် ပြန်တွေ့မယ်! ရက်ဆက်ကာကွယ်မှု #1 ခု ရှိသည်။
+Finish a lesson today to keep your streak. ⇒ ရက်ဆက် မပြတ်အောင် ဒီနေ့ သင်ခန်းစာတစ်ခု ပြီးအောင်လုပ်ပါ။
+Finish a lesson today to keep your streak. You have #1 streak freeze. ⇒ ရက်ဆက် မပြတ်အောင် ဒီနေ့ သင်ခန်းစာတစ်ခု ပြီးအောင်လုပ်ပါ။ ရက်ဆက်ကာကွယ်မှု #1 ခု ရှိသည်။
+Finish a lesson today to keep your streak. You have #1 streak freezes. ⇒ ရက်ဆက် မပြတ်အောင် ဒီနေ့ သင်ခန်းစာတစ်ခု ပြီးအောင်လုပ်ပါ။ ရက်ဆက်ကာကွယ်မှု #1 ခု ရှိသည်။
+Finish a lesson to start a streak. ⇒ ရက်ဆက် စတင်ရန် သင်ခန်းစာတစ်ခု ပြီးအောင်လုပ်ပါ။
+Finish a lesson to start a streak. You have #1 streak freeze. ⇒ ရက်ဆက် စတင်ရန် သင်ခန်းစာတစ်ခု ပြီးအောင်လုပ်ပါ။ ရက်ဆက်ကာကွယ်မှု #1 ခု ရှိသည်။
+Finish a lesson to start a streak. You have #1 streak freezes. ⇒ ရက်ဆက် စတင်ရန် သင်ခန်းစာတစ်ခု ပြီးအောင်လုပ်ပါ။ ရက်ဆက်ကာကွယ်မှု #1 ခု ရှိသည်။
+You have #1 streak freeze. ⇒ ရက်ဆက်ကာကွယ်မှု #1 ခု ရှိသည်။
+You have #1 streak freezes. ⇒ ရက်ဆက်ကာကွယ်မှု #1 ခု ရှိသည်။
+#1 of #2 XP today ⇒ ဒီနေ့ #2 XP အနက် #1 XP
+Daily goal ⇒ နေ့စဉ်ပန်းတိုင်
+Change goal ⇒ ပန်းတိုင်ပြောင်းရန်
+Level #1 ⇒ အဆင့် #1
+Level ⇒ အဆင့်
+Progress to the next level ⇒ နောက်အဆင့်သို့ တိုးတက်မှု
+#1 XP to level #2 ⇒ အဆင့် #2 ရောက်ရန် #1 XP လိုသည်
+Daily missions ⇒ နေ့စဉ်တာဝန်များ
+View all ⇒ အားလုံးကြည့်ရန်
+Lesson ⇒ သင်ခန်းစာ
+Coding challenge ⇒ Code စိန်ခေါ်မှု
+Checkpoint ⇒ စစ်ဆေးမှတ်
+Challenge ⇒ စိန်ခေါ်မှု
+
+// ---- Dashboard ----
+Good morning ⇒ မင်္ဂလာနံနက်ခင်းပါ
+Good afternoon ⇒ မင်္ဂလာနေ့လယ်ခင်းပါ
+Good evening ⇒ မင်္ဂလာညနေခင်းပါ
+Good morning! ⇒ မင်္ဂလာနံနက်ခင်းပါ!
+Good afternoon! ⇒ မင်္ဂလာနေ့လယ်ခင်းပါ!
+Good evening! ⇒ မင်္ဂလာညနေခင်းပါ!
+Good morning, $1! ⇒ မင်္ဂလာနံနက်ခင်းပါ၊ $1!
+Good afternoon, $1! ⇒ မင်္ဂလာနေ့လယ်ခင်းပါ၊ $1!
+Good evening, $1! ⇒ မင်္ဂလာညနေခင်းပါ၊ $1!
+Day streak ⇒ ရက်ဆက်
+Total XP ⇒ စုစုပေါင်း XP
+#1 XP to next ⇒ နောက်အဆင့်ထိ #1 XP
+Steps completed ⇒ ပြီးစီးသော အဆင့်များ
+Daily goal XP ⇒ နေ့စဉ်ပန်းတိုင် XP
+Badges ⇒ တံဆိပ်များ
+#1 / #2 done ⇒ #1 / #2 ပြီး
+New missions every day at midnight. ⇒ ညသန်းခေါင်တိုင်း တာဝန်အသစ်များ ရမည်။
+Recent achievements ⇒ မကြာသေးမီက အောင်မြင်မှုများ
+All badges ⇒ တံဆိပ်အားလုံး
+Finish your first lesson to earn ⇒ ပထမသင်ခန်းစာ ပြီးလျှင် ရမည့်တံဆိပ် -
+Anonymous learner ⇒ အမည်မဖော်သူ
+You finished the whole course! ⇒ သင်တန်းတစ်ခုလုံး ပြီးသွားပါပြီ!
+Ready to write your first line of Python? ⇒ ပထမဆုံး Python code ရေးဖို့ အဆင်သင့်ဖြစ်ပြီလား။
+Continue learning ⇒ ဆက်လက်သင်ယူရန်
+Start learning ⇒ စတင်သင်ယူရန်
+Unit #1 ⇒ အခန်း #1
+Unit #1 · $1 ⇒ အခန်း #1 · $1
+Continue ⇒ ဆက်သွားရန်
+This unit is still being written. Practise what you've learned meanwhile. ⇒ ဤအခန်းကို ရေးသားနေဆဲဖြစ်သည်။ ထိုအတောအတွင်း သင်ပြီးသမျှကို လေ့ကျင့်ပါ။
+Practise ⇒ လေ့ကျင့်ရန်
+XP per day this week: $1 ⇒ ဒီအပတ် တစ်ရက်ချင်း XP: $1
+goal #1 ⇒ ပန်းတိုင် #1
+Weekly goal: #1 XP ⇒ အပတ်စဉ်ပန်းတိုင်: #1 XP
+Weekly goal ⇒ အပတ်စဉ်ပန်းတိုင်
+Done! ⇒ ပြီးပါပြီ!
+Course progress ⇒ သင်တန်းတိုးတက်မှု
+#1% of Python to Generative AI ⇒ Python မှ Generative AI အထိ #1%
+$1 progress ⇒ $1 တိုးတက်မှု
+
+// ---- Learning path ----
+#1/#2 ⇒ #1/#2
+More units are on the way ⇒ အခန်းအသစ်များ လာပါဦးမည်
+Meanwhile, sharpen your skills in Practice. ⇒ ထိုအတောအတွင်း လေ့ကျင့်ခန်းများဖြင့် သင့်ကျွမ်းကျင်မှုကို မြှင့်ပါ။
+Go to practice ⇒ လေ့ကျင့်ခန်းသို့
+Start ⇒ စတင်ရန်
+$1 #1: $2, completed ⇒ $1 #1: $2၊ ပြီးပြီ
+$1 #1: $2, current ⇒ $1 #1: $2၊ လက်ရှိ
+$1 #1: $2, locked ⇒ $1 #1: $2၊ ပိတ်ထားသည်
+$1 · Unit #1 ⇒ $1 · အခန်း #1
+Complete the steps above to unlock this. ⇒ ၎င်းကိုဖွင့်ရန် အထက်ပါအဆင့်များကို ပြီးအောင်လုပ်ပါ။
+This lesson is still being written. Check back soon, or keep practising. ⇒ ဤသင်ခန်းစာကို ရေးသားနေဆဲဖြစ်သည်။ မကြာမီ ပြန်လာကြည့်ပါ၊ သို့မဟုတ် ဆက်လေ့ကျင့်ပါ။
+Completed. Practise it again to win back a heart, with no hearts at risk. ⇒ ပြီးပါပြီ။ ထပ်လေ့ကျင့်လျှင် အသည်းတစ်ခု ပြန်ရမည်၊ အသည်း မဆုံးရှုံးပါ။
+Write a program that passes the tests. Worth #1 XP. ⇒ စစ်ဆေးမှုအားလုံး အောင်မည့် ပရိုဂရမ်တစ်ခု ရေးပါ။ #1 XP ရမည်။
+Worth #1 XP, plus 5 XP for every correct answer. ⇒ #1 XP ရမည်၊ အဖြေမှန်တစ်ခုလျှင် 5 XP ထပ်ရမည်။
+Locked ⇒ ပိတ်ထားသည်
+Coming soon ⇒ မကြာမီ
+Start +#1 XP ⇒ စတင်ရန် +#1 XP
+
+// ---- Lessons ----
+Nice work! ⇒ ကောင်းလိုက်တာ!
+Correct! ⇒ မှန်ပါတယ်!
+Great job! ⇒ တော်လိုက်တာ!
+You got it! ⇒ ရသွားပြီ!
+Excellent! ⇒ အရမ်းကောင်းတယ်!
+Spot on! ⇒ တိတိကျကျ မှန်တယ်!
+Checking… ⇒ စစ်ဆေးနေသည်…
+Not quite. Read the failing tests, change your code and try again. ⇒ မမှန်သေးပါ။ မအောင်သော စစ်ဆေးမှုများကို ဖတ်ပြီး code ကို ပြင်ကာ ထပ်စမ်းပါ။
+Not quite. ⇒ မမှန်သေးပါ။
+Saving… ⇒ သိမ်းနေသည်…
+Your answers are in, but saving failed: $1 ⇒ အဖြေများ ရပါပြီ၊ သို့သော် သိမ်း၍မရပါ: $1
+Loading the lesson… ⇒ သင်ခန်းစာကို ဖွင့်နေသည်…
+This lesson is still locked ⇒ ဤသင်ခန်းစာ ပိတ်ထားဆဲဖြစ်သည်
+Something went wrong ⇒ တစ်ခုခု မှားယွင်းသွားသည်
+Back to the path ⇒ လမ်းကြောင်းသို့ ပြန်သွားရန်
+Saving your progress… ⇒ သင့်တိုးတက်မှုကို သိမ်းနေသည်…
+Quit lesson ⇒ သင်ခန်းစာမှ ထွက်ရန်
+Lesson progress ⇒ သင်ခန်းစာ တိုးတက်မှု
+Ask Pip ⇒ Pip ကို မေးရန်
+Ask Pip, the tutor ⇒ ဆရာ Pip ကို မေးရန်
+Practice: no hearts lost ⇒ လေ့ကျင့်မှု - အသည်း မဆုံးရှုံးပါ
+#1 hearts ⇒ အသည်း #1 ခု
+Practice mode: wrong answers cost no hearts ⇒ လေ့ကျင့်မှုမုဒ် - အဖြေမှားလည်း အသည်း မလျော့ပါ
+hearts left ⇒ အသည်း ကျန်သည်
+Previous mistake ⇒ ယခင်က မှားခဲ့သည်
+Leave the lesson? ⇒ သင်ခန်းစာမှ ထွက်မလား။
+You'll lose your progress in this lesson. ⇒ ဤသင်ခန်းစာရှိ တိုးတက်မှု ပျောက်သွားပါမည်။
+Keep learning ⇒ ဆက်သင်မည်
+End lesson ⇒ ရပ်မည်
+Starting Python… ⇒ Python ကို စတင်နေသည်…
+Goal ⇒ ရည်မှန်းချက်
+Example ⇒ ဥပမာ
+Run it ⇒ Run ကြည့်ရန်
+#1 exercises · up to #2 XP ⇒ လေ့ကျင့်ခန်း #1 ခု · #2 XP အထိ
+Start exercises ⇒ လေ့ကျင့်ခန်း စတင်ရန်
+Correct answer: ⇒ အဖြေမှန် -
+Try again ⇒ ထပ်စမ်းရန်
+Check ⇒ စစ်ဆေးရန်
+You're out of hearts ⇒ အသည်းများ ကုန်သွားပါပြီ
+Hearts refill one every 30 minutes ⇒ အသည်းသည် မိနစ် 30 တိုင်း တစ်ခု ပြန်ပြည့်သည်
+. Practising a lesson you've already finished costs no hearts and wins one back. ⇒ ။ ပြီးပြီးသား သင်ခန်းစာကို လေ့ကျင့်လျှင် အသည်း မလျော့ဘဲ တစ်ခု ပြန်ရမည်။
+Hearts refill one every 30 minutes. Practising a lesson you've already finished costs no hearts and wins one back. ⇒ အသည်းသည် မိနစ် 30 တိုင်း တစ်ခု ပြန်ပြည့်သည်။ ပြီးပြီးသား သင်ခန်းစာကို လေ့ကျင့်လျှင် အသည်း မလျော့ဘဲ တစ်ခု ပြန်ရမည်။
+; the next one arrives at ⇒ ၊ နောက်တစ်ခု ရမည့်အချိန် -
+Practise a finished lesson ⇒ ပြီးပြီးသား သင်ခန်းစာကို လေ့ကျင့်ရန်
+Checkpoint cleared! ⇒ စစ်ဆေးမှတ် အောင်ပါပြီ!
+Perfect lesson! ⇒ အမှားမရှိ ပြီးမြောက်!
+Lesson complete! ⇒ သင်ခန်းစာ ပြီးပါပြီ!
+Level up! You're now level #1. ⇒ အဆင့်တက်ပြီ! ယခု အဆင့် #1 ဖြစ်ပါပြီ။
+Amazing ⇒ အံ့မခန်း
+Time ⇒ အချိန်
+#1-day streak (a streak freeze covered #2 missed days) ⇒ #1 ရက် ဆက်တိုက် (လွတ်သွားသော #2 ရက်ကို ရက်ဆက်ကာကွယ်မှုက ကာပေးသည်)
+#1-day streak (a streak freeze covered #2 missed day) ⇒ #1 ရက် ဆက်တိုက် (လွတ်သွားသော #2 ရက်ကို ရက်ဆက်ကာကွယ်မှုက ကာပေးသည်)
+You earned a streak freeze ⇒ ရက်ဆက်ကာကွယ်မှုတစ်ခု ရပါပြီ
+Weekly goal reached: +50 XP ⇒ အပတ်စဉ်ပန်းတိုင် ပြည့်ပါပြီ: +50 XP
+Mission complete: $1 (+#1 XP) ⇒ တာဝန် ပြီးပါပြီ: $1 (+#1 XP)
+Practice finished: you won back a heart ⇒ လေ့ကျင့်မှု ပြီးပါပြီ - အသည်းတစ်ခု ပြန်ရသည်
+New badge: $1 ⇒ တံဆိပ်အသစ်: $1
+
+// ---- Leaderboard, settings, profile ----
+Weekly leaderboard ⇒ အပတ်စဉ် အဆင့်ဇယား
+XP earned since Monday. Resets every week. ⇒ တနင်္လာနေ့မှစ၍ ရထားသော XP။ အပတ်တိုင်း အစမှ ပြန်စသည်။
+Loading… ⇒ ဖွင့်နေသည်…
+Nobody has earned XP this week yet ⇒ ဒီအပတ် XP ရသူ မရှိသေးပါ
+Finish a lesson to take first place. ⇒ ပထမနေရာ ရယူရန် သင်ခန်းစာတစ်ခု ပြီးအောင်လုပ်ပါ။
+Start a lesson ⇒ သင်ခန်းစာ စတင်ရန်
+Earn XP this week to join the board. ⇒ ဇယားတွင် ပါဝင်ရန် ဒီအပတ် XP ရယူပါ။
+Your name on the board comes from ⇒ ဇယားပေါ်ရှိ သင့်အမည်ကို ဤနေရာတွင် ပြောင်းနိုင်သည် -
+Place #1 ⇒ အဆင့် #1
+$1 (you) ⇒ $1 (သင်)
+(you) ⇒ (သင်)
+Casual ⇒ ပေါ့ပေါ့ပါးပါး
+Regular ⇒ ပုံမှန်
+Serious ⇒ အလေးအနက်
+Intense ⇒ အပြင်းအထန်
+Saved. ⇒ သိမ်းပြီးပါပြီ။
+Saved ⇒ သိမ်းပြီး
+Not saved: $1 ⇒ မသိမ်းရသေးပါ: $1
+How much XP you aim for each day. Your weekly goal is five times this. ⇒ တစ်ရက်လျှင် ရယူလိုသော XP ပမာဏ။ အပတ်စဉ်ပန်းတိုင်သည် ၎င်း၏ ငါးဆဖြစ်သည်။
+#1 XP / day ⇒ တစ်ရက် #1 XP
+Display name ⇒ ပြသမည့်အမည်
+Shown on the leaderboards. Leave empty to stay anonymous. ⇒ အဆင့်ဇယားများတွင် ပြပါမည်။ အမည်မဖော်လိုလျှင် အလွတ်ထားပါ။
+e.g. Ada ⇒ ဥပမာ - Ada
+Save ⇒ သိမ်းရန်
+Your progress is saved to this browser. Sign-in to keep it across devices is coming with profiles. ⇒ သင့်တိုးတက်မှုကို ဤ browser နှင့် ချိတ်၍ သိမ်းထားသည်။ စက်အမျိုးမျိုးတွင် သုံးနိုင်ရန် အကောင့်ဝင်ခြင်းကို နောက်မှ ထည့်ပါမည်။
+In Myanmar, lessons that aren't translated yet are shown in English. ⇒ မြန်မာဘာသာ ရွေးထားလျှင် မပြန်ရသေးသော သင်ခန်းစာများကို အင်္ဂလိပ်လို ပြပါမည်။
+This text isn't in Myanmar yet, so it's shown in English. ⇒ ဤစာသားကို မြန်မာလို မပြန်ရသေးသဖြင့် အင်္ဂလိပ်လို ဖော်ပြထားပါသည်။
+Edit profile ⇒ ကိုယ်ရေး ပြင်ရန်
+Statistics ⇒ စာရင်းအင်း
+Longest streak ⇒ အရှည်ဆုံး ရက်ဆက်
+Skills ⇒ ကျွမ်းကျင်မှုများ
+Achievements ⇒ အောင်မြင်မှုများ
+Earned $1 ⇒ $1 တွင် ရရှိသည်
+Challenge history ⇒ စိန်ခေါ်မှု မှတ်တမ်း
+No challenges solved yet. ⇒ စိန်ခေါ်မှု မဖြေရှင်းရသေးပါ။
+Try one ⇒ တစ်ခု စမ်းကြည့်ရန်
+Activity ⇒ လှုပ်ရှားမှု
+#1 active day in 12 weeks ⇒ 12 ပတ်အတွင်း #1 ရက် လေ့လာခဲ့သည်
+#1 active days in 12 weeks ⇒ 12 ပတ်အတွင်း #1 ရက် လေ့လာခဲ့သည်
+#1 active days in the last 12 weeks ⇒ ပြီးခဲ့သော 12 ပတ်အတွင်း #1 ရက် လေ့လာခဲ့သည်
+Less ⇒ နည်း
+More ⇒ များ
+Freeze ⇒ ကာကွယ်မှု
+
+// ---- Badges and missions ----
+AI ready ⇒ AI အတွက် အဆင်သင့်
+Bug hunter ⇒ Bug မုဆိုး
+Century ⇒ ရာပြည့်
+Challenger ⇒ စိန်ခေါ်သူ
+Checkpoint cleared ⇒ စစ်ဆေးမှတ် အောင်မြင်
+Code machine ⇒ Code စက်ရုပ်
+Course starter ⇒ သင်တန်း စတင်သူ
+Eager learner ⇒ တက်ကြွသော သင်ယူသူ
+First steps ⇒ ပထမခြေလှမ်း
+Hard hitter ⇒ အခက်ကို အနိုင်ယူသူ
+High scorer ⇒ အမှတ်မြင့်သူ
+Module master ⇒ Module ကျွမ်းကျင်သူ
+On a mission ⇒ တာဝန်ထမ်းဆောင်သူ
+On a roll ⇒ အရှိန်ရနေသူ
+Optimizer ⇒ မြန်အောင်လုပ်သူ
+Perfect exam ⇒ အမှတ်ပြည့် စာမေးပွဲ
+Problem solver ⇒ ပြဿနာဖြေရှင်းသူ
+Topic master ⇒ ခေါင်းစဉ် ကျွမ်းကျင်သူ
+Unit complete ⇒ အခန်း ပြီးမြောက်
+Unstoppable ⇒ ရပ်မရသူ
+Week warrior ⇒ တစ်ပတ်လုံး သူရဲကောင်း
+XP legend ⇒ XP ဒဏ္ဍာရီ
+Complete a daily mission ⇒ နေ့စဉ်တာဝန်တစ်ခု ပြီးအောင်လုပ်ပါ
+Complete a module of the Python course ⇒ Python သင်တန်း၏ module တစ်ခု ပြီးအောင်လုပ်ပါ
+Complete your first lesson ⇒ ပထမဆုံး သင်ခန်းစာကို ပြီးအောင်လုပ်ပါ
+Earn #1 XP ⇒ #1 XP ရယူပါ
+Finish Mathematics for AI (unit 9) ⇒ AI အတွက် သင်္ချာ (အခန်း 9) ကို ပြီးအောင်လုပ်ပါ
+Finish every step of a unit ⇒ အခန်းတစ်ခု၏ အဆင့်အားလုံးကို ပြီးအောင်လုပ်ပါ
+Pass 8 Python course lesson quizzes ⇒ Python သင်တန်း quiz 8 ခု အောင်ပါ
+Pass a unit checkpoint ⇒ အခန်းစစ်ဆေးမှတ်တစ်ခု အောင်ပါ
+Pass your first Python course lesson quiz ⇒ ပထမဆုံး Python သင်တန်း quiz ကို အောင်ပါ
+Reach a #1-day streak ⇒ #1 ရက် ဆက်တိုက် လေ့လာပါ
+Score 100% in a module exam ⇒ Module စာမေးပွဲတစ်ခုတွင် 100% ရယူပါ
+Solve #1 practice challenges ⇒ လေ့ကျင့်ခန်း စိန်ခေါ်မှု #1 ခု ဖြေရှင်းပါ
+Solve 3 Fix-the-bugs challenges ⇒ Bug ပြင်ရသော စိန်ခေါ်မှု 3 ခု ဖြေရှင်းပါ
+Solve Easy, Medium and Hard in one topic ⇒ ခေါင်းစဉ်တစ်ခုတွင် လွယ်၊ အလယ်အလတ်၊ ခက် သုံးမျိုးလုံး ဖြေရှင်းပါ
+Solve a Hard practice challenge ⇒ ခက်ခဲသော စိန်ခေါ်မှုတစ်ခု ဖြေရှင်းပါ
+Solve an Optimize-the-code challenge ⇒ Code ကို ပိုမြန်အောင်လုပ်ရသော စိန်ခေါ်မှုတစ်ခု ဖြေရှင်းပါ
+Solve your first coding challenge ⇒ ပထမဆုံး code စိန်ခေါ်မှုကို ဖြေရှင်းပါ
+Pass a submission on 3 days ⇒ 3 ရက်တွင် အောင်မြင်စွာ တင်သွင်းပါ
+Solve 3 new challenges ⇒ စိန်ခေါ်မှုအသစ် 3 ခု ဖြေရှင်းပါ
+Solve a Hard challenge ⇒ ခက်ခဲသော စိန်ခေါ်မှုတစ်ခု ဖြေရှင်းပါ
+Solve a Medium challenge ⇒ အလယ်အလတ် စိန်ခေါ်မှုတစ်ခု ဖြေရှင်းပါ
+Solve challenges in 3 topics ⇒ ခေါင်းစဉ် 3 ခုမှ စိန်ခေါ်မှုများ ဖြေရှင်းပါ
+Complete #1 lessons ⇒ သင်ခန်းစာ #1 ခု ပြီးအောင်လုပ်ပါ
+Answer #1 exercises correctly ⇒ လေ့ကျင့်ခန်း #1 ခု မှန်အောင်ဖြေပါ
+Solve a coding challenge ⇒ Code စိန်ခေါ်မှုတစ်ခု ဖြေရှင်းပါ
+
+// ---- Python course ----
+Easy ⇒ လွယ်
+Medium ⇒ အလယ်အလတ်
+Hard ⇒ ခက်
+Beginner ⇒ အခြေခံ
+Intermediate ⇒ အလယ်အလတ်
+Advanced ⇒ အဆင့်မြင့်
+Real-world ⇒ လက်တွေ့ဘဝ
+Beginner to advanced ⇒ အခြေခံမှ အဆင့်မြင့်အထိ
+2 hours a day ⇒ တစ်ရက် 2 နာရီ
+Easy exercise ⇒ လွယ်သော လေ့ကျင့်ခန်း
+Intermediate exercise ⇒ အလယ်အလတ် လေ့ကျင့်ခန်း
+Advanced exercise ⇒ အဆင့်မြင့် လေ့ကျင့်ခန်း
+Lesson quiz passed ⇒ သင်ခန်းစာ quiz အောင်
+Module exam passed ⇒ Module စာမေးပွဲ အောင်
+Practical test passed ⇒ လက်တွေ့စစ်ဆေးမှု အောင်
+Module completed ⇒ Module ပြီးမြောက်
+Back to the course ⇒ သင်တန်းသို့ ပြန်သွားရန်
+Still locked ⇒ ပိတ်ထားဆဲ
+Not found ⇒ မတွေ့ပါ
+Loading $1… ⇒ $1 ကို ဖွင့်နေသည်…
+the course ⇒ သင်တန်း
+the module ⇒ module
+the lesson ⇒ သင်ခန်းစာ
+your certificate ⇒ သင့်လက်မှတ်
+#1 modules ⇒ Module #1 ခု
+#1 weeks ⇒ #1 ပတ်
+#1 week ⇒ #1 ပတ်
+Pass mark #1% ⇒ အောင်မှတ် #1%
+Continue: $1 ⇒ ဆက်သွားရန်: $1
+Start: $1 ⇒ စတင်ရန်: $1
+Go to the Module #1 assessments ⇒ Module #1 စစ်ဆေးမှုများသို့
+#1 of #2 lessons passed ⇒ သင်ခန်းစာ #2 ခုအနက် #1 ခု အောင်
+#1 of #2 lessons ⇒ သင်ခန်းစာ #2 ခုအနက် #1 ခု
+#1/#2 lessons passed ⇒ သင်ခန်းစာ #1/#2 အောင်
+lessons ⇒ သင်ခန်းစာ
+Modules ⇒ Module များ
+#1 of #2 complete ⇒ #2 ခုအနက် #1 ခု ပြီး
+Project track ⇒ Project လမ်းကြောင်း
+Fifteen guided projects, each opening once you finish the module it builds on. Every module also ends with its own small project. ⇒ လမ်းညွှန်ပါသော project 15 ခု။ သက်ဆိုင်ရာ module ပြီးလျှင် တစ်ခုစီ ပွင့်လာမည်။ Module တိုင်း၏ အဆုံးတွင်လည်း project ငယ်တစ်ခု ပါသည်။
+After Module #1: $1 ⇒ Module #1 ပြီးနောက်: $1
+How you earn XP ⇒ XP ရယူပုံ
+Course XP counts towards your streak, level, daily missions, weekly goal and the leaderboard. Quiz answers right first time give +5 XP each. ⇒ သင်တန်းမှ ရသော XP ကို ရက်ဆက်၊ အဆင့်၊ နေ့စဉ်တာဝန်၊ အပတ်စဉ်ပန်းတိုင်နှင့် အဆင့်ဇယားတွင် ထည့်တွက်သည်။ Quiz ကို ပထမအကြိမ်တွင် မှန်အောင်ဖြေလျှင် တစ်ခု +5 XP ရသည်။
+#1 topics ⇒ ခေါင်းစဉ် #1 ခု
+coming in a later stage ⇒ နောက်ပိုင်းတွင် လာမည်
+Pass every lesson quiz in this module to open it. ⇒ ဖွင့်ရန် ဤ module ရှိ quiz အားလုံးကို အောင်ပါ။
+Pass every lesson quiz in this module first. ⇒ ဤ module ရှိ quiz အားလုံးကို အရင်အောင်ပါ။
+Module #1 ⇒ Module #1
+View your certificate ⇒ သင့်လက်မှတ်ကို ကြည့်ရန်
+Lessons ⇒ သင်ခန်းစာများ
+#1 min ⇒ #1 မိနစ်
+quiz not taken ⇒ quiz မဖြေရသေး
+#1/#2 exercises ⇒ လေ့ကျင့်ခန်း #1/#2
+challenge solved ⇒ စိန်ခေါ်မှု ဖြေရှင်းပြီး
+Mastered ⇒ ကျွမ်းကျင်ပြီ
+Pass the previous lesson's quiz first ⇒ ရှေ့သင်ခန်းစာ၏ quiz ကို အရင်အောင်ပါ
+A lesson is ⇒ သင်ခန်းစာတစ်ခုကို
+mastered ⇒ ကျွမ်းကျင်ပြီ
+when you pass its quiz with #1% or more, solve 80% of its exercises and its challenge. ⇒ ဟု သတ်မှတ်ရန် quiz ကို #1% နှင့်အထက် အောင်ပြီး လေ့ကျင့်ခန်း 80% နှင့် စိန်ခေါ်မှုကို ဖြေရှင်းရမည်။
+Module assessments ⇒ Module စစ်ဆေးမှုများ
+Module exam ⇒ Module စာမေးပွဲ
+#1 questions drawn from every lesson. Pass with #2% (#3/#4). Retake it as often as you like. ⇒ သင်ခန်းစာအားလုံးမှ မေးခွန်း #1 ခု။ #2% (#3/#4) ဖြင့် အောင်သည်။ ကြိုက်သလောက် ပြန်ဖြေနိုင်သည်။
+Best: #1% ⇒ အကောင်းဆုံး: #1%
+passed ⇒ အောင်ပြီ
+not passed yet ⇒ မအောင်သေး
+#1 attempts, last #2% ⇒ #1 ကြိမ် ဖြေပြီး၊ နောက်ဆုံး #2%
+#1 attempt, last #2% ⇒ #1 ကြိမ် ဖြေပြီး၊ နောက်ဆုံး #2%
+Retake the exam ⇒ စာမေးပွဲ ပြန်ဖြေရန်
+Start the exam ⇒ စာမေးပွဲ စတင်ရန်
+Practical test ⇒ လက်တွေ့စစ်ဆေးမှု
+Three programs, no hints and no Pip. Your score is the share of tests you pass; you need #1%. ⇒ ပရိုဂရမ် သုံးခု၊ အရိပ်အမြွက်မပါ၊ Pip မပါ။ အောင်သော စစ်ဆေးမှုအချိုးသည် သင့်ရမှတ်ဖြစ်ပြီး #1% လိုသည်။
+Score: #1% ⇒ ရမှတ်: #1%
+Module project ⇒ Module project
+$1: a guided program that brings the whole module together. ⇒ $1: module တစ်ခုလုံးကို ပေါင်းစပ်ထားသော လမ်းညွှန်ပါ ပရိုဂရမ်။
+Module complete! Your certificate is ready. ⇒ Module ပြီးပါပြီ! သင့်လက်မှတ် အဆင်သင့်ဖြစ်ပါပြီ။
+Pass the exam and the practical test and finish the project to complete the module (+50 XP) and earn its certificate. ⇒ Module ပြီးမြောက်ပြီး (+50 XP) လက်မှတ်ရရန် စာမေးပွဲနှင့် လက်တွေ့စစ်ဆေးမှုကို အောင်ပြီး project ကို ပြီးအောင်လုပ်ပါ။
+Certificate ⇒ လက်မှတ်
+Certificate $1 ⇒ လက်မှတ် $1
+Breadcrumb ⇒ လမ်းကြောင်းပြ
+Introduction ⇒ နိဒါန်း
+Definition ⇒ အဓိပ္ပာယ်ဖွင့်ဆိုချက်
+Why it matters ⇒ ဘာကြောင့် အရေးကြီးသလဲ
+How it works ⇒ ဘယ်လို အလုပ်လုပ်သလဲ
+Syntax ⇒ Syntax (ရေးပုံ)
+Detailed explanation ⇒ အသေးစိတ် ရှင်းလင်းချက်
+Examples ⇒ ဥပမာများ
+Examples (#1) ⇒ ဥပမာများ (#1)
+Real-world uses ⇒ လက်တွေ့အသုံးများ
+Comparison ⇒ နှိုင်းယှဉ်ချက်
+Common mistakes ⇒ အဖြစ်များသော အမှားများ
+Best practices ⇒ လိုက်နာသင့်သော အလေ့အထများ
+Summary ⇒ အနှစ်ချုပ်
+Back to the module ⇒ Module သို့ ပြန်သွားရန်
+Lesson #1 of #2 ⇒ သင်ခန်းစာ #1 / #2
+about #1 min ⇒ #1 မိနစ်ခန့်
+Learning objectives ⇒ သင်ယူရမည့် ရည်မှန်းချက်များ
+Wrong ⇒ မှား
+Right ⇒ မှန်
+Knowledge quiz ⇒ အသိပညာ quiz
+#1 questions ⇒ မေးခွန်း #1 ခု
+Seven question types with instant feedback. Score 80% or more to pass and unlock the next lesson. $1 ⇒ မေးခွန်းအမျိုးအစား ခုနစ်မျိုး၊ အဖြေကို ချက်ချင်း သိရမည်။ နောက်သင်ခန်းစာကို ဖွင့်ရန် 80% နှင့်အထက် ရယူပါ။ $1
+Your best: #1%. $1 ⇒ သင့်အကောင်းဆုံး: #1%။ $1
+Retakes cost no hearts and win one back. ⇒ ပြန်ဖြေလျှင် အသည်း မလျော့ဘဲ တစ်ခု ပြန်ရမည်။
+Wrong answers cost a heart. ⇒ အဖြေမှားလျှင် အသည်းတစ်ခု လျော့မည်။
+Practise again ⇒ ထပ်လေ့ကျင့်ရန်
+Retry the quiz ⇒ Quiz ပြန်ဖြေရန်
+Take the quiz ⇒ Quiz ဖြေရန်
+Coding exercises ⇒ Code လေ့ကျင့်ခန်းများ
+#1/#2 solved ⇒ #1/#2 ဖြေရှင်းပြီး
+Run in a secure sandbox with sample and hidden tests. Solve 80% of them, plus the challenge, to master this lesson. ⇒ လုံခြုံသော sandbox ထဲတွင် နမူနာနှင့် လျှို့ဝှက်စစ်ဆေးမှုများဖြင့် run သည်။ ဤသင်ခန်းစာကို ကျွမ်းကျင်ရန် 80% နှင့် စိန်ခေါ်မှုကို ဖြေရှင်းပါ။
+hidden tests ⇒ လျှို့ဝှက်စစ်ဆေးမှုများ
+your mistakes explained ⇒ သင့်အမှားများကို ရှင်းပြပေးသည်
+open ⇒ ဖွင့်ရန်
+Take the challenge ⇒ စိန်ခေါ်မှုကို ဖြေရှင်းရန်
+Pass this lesson's quiz to unlock it ⇒ ဖွင့်ရန် ဤသင်ခန်းစာ၏ quiz ကို အောင်ပါ
+On this page ⇒ ဤစာမျက်နှာတွင်
+Quiz #1% ⇒ Quiz #1%
+Your progress in this lesson ⇒ ဤသင်ခန်းစာရှိ သင့်တိုးတက်မှု
+Jump to practice ⇒ လေ့ကျင့်ခန်းသို့ ကျော်ရန်
+Running… ⇒ Run နေသည်…
+Typed input (one answer per line) ⇒ ရိုက်ထည့်မည့် input (တစ်ကြောင်းလျှင် အဖြေတစ်ခု)
+The expected output uses the answers given here first. Change them and run again. ⇒ မျှော်မှန်း output သည် ဤနေရာတွင် ပေးထားသော အဖြေများကို သုံးထားသည်။ ပြောင်းပြီး ထပ် run ကြည့်ပါ။
+Expected output (varies by computer) ⇒ မျှော်မှန်း output (ကွန်ပျူတာအလိုက် ကွဲနိုင်သည်)
+Expected output ⇒ မျှော်မှန်း output
+(nothing printed) ⇒ (ဘာမှ မထုတ်ပါ)
+Your run (in the browser) ⇒ သင် run သည့် ရလဒ် (browser ထဲတွင်)
+Hide the line-by-line explanation ⇒ တစ်ကြောင်းချင်း ရှင်းလင်းချက်ကို ဖျောက်ရန်
+Show the line-by-line explanation ⇒ တစ်ကြောင်းချင်း ရှင်းလင်းချက်ကို ပြရန်
+Hide ⇒ ဖျောက်ရန်
+Show ⇒ ပြရန်
+Certificate of Completion ⇒ ပြီးမြောက်ကြောင်း အသိအမှတ်ပြုလက်မှတ်
+This certifies that ⇒ ဤလက်မှတ်ဖြင့်
+A Python Academy learner ⇒ Python Academy သင်ယူသူ
+has completed ⇒ သည် အောက်ပါ module ကို ပြီးမြောက်ခဲ့ကြောင်း အသိအမှတ်ပြုပါသည်
+Module #1: $1 ⇒ Module #1: $1
+of the Python Programming course ⇒ Python Programming သင်တန်း
+Exam ⇒ စာမေးပွဲ
+Print or save as PDF ⇒ ပုံနှိပ်ရန် သို့မဟုတ် PDF သိမ်းရန်
+Change the name on it in Settings. ⇒ ပေါ်ရှိအမည်ကို ဆက်တင်များတွင် ပြောင်းနိုင်သည်။
+
+// ---- Quizzes and exams ----
+Progress ⇒ တိုးတက်မှု
+Loading the quiz… ⇒ Quiz ကို ဖွင့်နေသည်…
+This quiz is still locked ⇒ ဤ quiz ပိတ်ထားဆဲဖြစ်သည်
+Leave the quiz ⇒ Quiz မှ ထွက်ရန်
+Revision ⇒ ပြန်လည်လေ့လာမှု
+Why that's wrong: ⇒ ဘာကြောင့် မှားသလဲ -
+. Re-read the lesson or practise a quiz you've passed (that wins a heart back). ⇒ ။ သင်ခန်းစာကို ပြန်ဖတ်ပါ သို့မဟုတ် အောင်ပြီးသား quiz ကို လေ့ကျင့်ပါ (အသည်းတစ်ခု ပြန်ရမည်)။
+Hearts refill one every 30 minutes. Re-read the lesson or practise a quiz you've passed (that wins a heart back). ⇒ အသည်းသည် မိနစ် 30 တိုင်း တစ်ခု ပြန်ပြည့်သည်။ သင်ခန်းစာကို ပြန်ဖတ်ပါ သို့မဟုတ် အောင်ပြီးသား quiz ကို လေ့ကျင့်ပါ (အသည်းတစ်ခု ပြန်ရမည်)။
+Back to the lesson ⇒ သင်ခန်းစာသို့ ပြန်သွားရန်
+Revision done ⇒ ပြန်လည်လေ့လာမှု ပြီးပါပြီ
+You got #1 of #2 right first time. When you feel ready, take the full quiz again. ⇒ #2 ခုအနက် #1 ခုကို ပထမအကြိမ်တွင် မှန်သည်။ အဆင်သင့်ဖြစ်လျှင် quiz အပြည့်ကို ပြန်ဖြေပါ။
+Perfect quiz! ⇒ Quiz အမှတ်ပြည့်!
+Quiz passed! ⇒ Quiz အောင်ပါပြီ!
+Not passed yet ⇒ မအောင်သေးပါ
+#1/#2 right first time ⇒ ပထမအကြိမ် မှန်သည် #1/#2
+#1% (you need #2%) ⇒ #1% (#2% လိုသည်)
+Level up! ⇒ အဆင့်တက်ပြီ!
+Topics to review ⇒ ပြန်လေ့လာသင့်သော ခေါင်းစဉ်များ
+#1 missed ⇒ #1 ခု မှား
+Re-read those parts of the lesson, then practise just those questions (no hearts, nothing saved). ⇒ သင်ခန်းစာ၏ ထိုအပိုင်းများကို ပြန်ဖတ်ပြီး ထိုမေးခွန်းများကိုသာ လေ့ကျင့်ပါ (အသည်း မလျော့၊ ဘာမှ မသိမ်းပါ)။
+Revision exercises on these topics ⇒ ဤခေါင်းစဉ်များအတွက် ပြန်လေ့ကျင့်ခန်းများ
+Next lesson: $1 ⇒ နောက်သင်ခန်းစာ: $1
+Do the coding exercises ⇒ Code လေ့ကျင့်ခန်းများ လုပ်ရန်
+Re-read the lesson ⇒ သင်ခန်းစာကို ပြန်ဖတ်ရန်
+The exam couldn't open ⇒ စာမေးပွဲကို ဖွင့်၍မရပါ
+$1: exam ⇒ $1: စာမေးပွဲ
+#1 questions from all #2 lessons, drawn fresh each time. ⇒ သင်ခန်းစာ #2 ခုလုံးမှ မေးခွန်း #1 ခု၊ အကြိမ်တိုင်း အသစ်ရွေးသည်။
+Pass with #1%: at least #2 right. ⇒ #1% ဖြင့် အောင်သည် - အနည်းဆုံး #2 ခု မှန်ရမည်။
+No hearts and no feedback until you submit; then every answer is explained. ⇒ အသည်း မသုံးပါ၊ တင်သွင်းသည်အထိ အဖြေ မပြပါ။ ပြီးလျှင် အဖြေတိုင်းကို ရှင်းပြပါမည်။
+You can move between questions and change answers before submitting. ⇒ မတင်သွင်းမီ မေးခွန်းများကြား ကူးနိုင်ပြီး အဖြေ ပြောင်းနိုင်သည်။
+Preparing… ⇒ ပြင်ဆင်နေသည်…
+Not now ⇒ နောက်မှ
+Leave the exam (answers are lost) ⇒ စာမေးပွဲမှ ထွက်ရန် (အဖြေများ ပျောက်မည်)
+Questions ⇒ မေးခွန်းများ
+Question #1, answered ⇒ မေးခွန်း #1၊ ဖြေပြီး
+Question #1 ⇒ မေးခွန်း #1
+Question #1 of #2 ⇒ မေးခွန်း #1 / #2
+Previous ⇒ ရှေ့သို့
+Next ⇒ နောက်သို့
+Grading… ⇒ အမှတ်ပေးနေသည်…
+Submit the exam ⇒ စာမေးပွဲ တင်သွင်းရန်
+Submit with #1 unanswered? ⇒ မဖြေရသေးသော မေးခွန်း #1 ခုနှင့် တင်သွင်းမလား။
+Unanswered questions count as wrong. ⇒ မဖြေသော မေးခွန်းများကို အမှားအဖြစ် ရေတွက်သည်။
+Keep answering ⇒ ဆက်ဖြေမည်
+Submit anyway ⇒ တင်သွင်းမည်
+Exam passed! ⇒ စာမေးပွဲ အောင်ပါပြီ!
+#1/#2 correct ⇒ #1/#2 မှန်
+Module #1 complete! +50 XP and a certificate. ⇒ Module #1 ပြီးပါပြီ! +50 XP နှင့် လက်မှတ်တစ်ခု ရသည်။
+Weak areas ⇒ အားနည်းသော အပိုင်းများ
+These lessons had the most mistakes. Revise them, practise their questions, then retake the exam. ⇒ ဤသင်ခန်းစာများတွင် အမှားအများဆုံးဖြစ်သည်။ ပြန်လေ့လာပြီး မေးခွန်းများကို လေ့ကျင့်ကာ စာမေးပွဲ ပြန်ဖြေပါ။
+#1/#2 wrong ⇒ #1/#2 မှား
+Topics: $1 ⇒ ခေါင်းစဉ်များ: $1
+Revision exercises ⇒ ပြန်လေ့ကျင့်ခန်းများ
+Review every answer ⇒ အဖြေတိုင်းကို ပြန်ကြည့်ရန်
+Your answer ⇒ သင့်အဖြေ
+(no answer) ⇒ (မဖြေပါ)
+Tap one item on each side to pair them. Tap a pair to undo it. ⇒ ဘေးတစ်ဖက်စီမှ တစ်ခုစီကို နှိပ်ပြီး တွဲပါ။ ပြန်ဖြုတ်ရန် တွဲထားသည်ကို နှိပ်ပါ။
+Correct answer ⇒ အဖြေမှန်
+Why yours is wrong: $1 ⇒ သင့်အဖြေ ဘာကြောင့် မှားသလဲ: $1
+Retake the exam (new questions) ⇒ စာမေးပွဲ ပြန်ဖြေရန် (မေးခွန်းအသစ်များ)
+Your code ⇒ သင့် code
+Code editor ⇒ Code ရေးရန်နေရာ
+This page didn't load ⇒ ဤစာမျက်နှာ မပွင့်ပါ
+The site may have been updated while it was open. Reload to get the latest version. Your saved progress is safe. ⇒ ဖွင့်ထားစဉ် site ကို update လုပ်ထားခြင်း ဖြစ်နိုင်သည်။ နောက်ဆုံး version ရရန် ပြန်ဖွင့်ပါ။ သိမ်းထားသော တိုးတက်မှုများ မပျောက်ပါ။
+Reload page ⇒ စာမျက်နှာ ပြန်ဖွင့်ရန်
+Python couldn't start. Copy your code, reload the page and try again. ⇒ Python စတင်၍မရပါ။ သင့် code ကို ကူးယူထားပြီး စာမျက်နှာကို ပြန်ဖွင့်ကာ ထပ်စမ်းပါ။
+Pip has answered as many questions as this site allows in one day. Ask again tomorrow. ⇒ ဤ site တွင် တစ်ရက်အတွက် ခွင့်ပြုထားသော မေးခွန်းအရေအတွက်ကို Pip ဖြေပြီးပါပြီ။ မနက်ဖြန် ထပ်မေးပါ။
+Pip can't reach the server ⇒ Pip သည် server ကို ဆက်သွယ်၍မရပါ
+$1. Check that the Go backend is running with PostgreSQL. ⇒ $1။ Go backend နှင့် PostgreSQL အလုပ်လုပ်နေကြောင်း စစ်ဆေးပါ။
+Loading your academy… ⇒ သင့် Academy ကို ဖွင့်နေသည်…
+
+// ---- Coding practice ----
+Solved ⇒ ဖြေရှင်းပြီး
+Attempted ⇒ ကြိုးစားထား
+Not started ⇒ မစရသေး
+Weekly coding missions ⇒ အပတ်စဉ် code တာဝန်များ
+#1/#2 done ⇒ #1/#2 ပြီး
+resets Monday ⇒ တနင်္လာနေ့တွင် ပြန်စမည်
+$1: #1 of #2 ⇒ $1: #2 အနက် #1
+Loading challenges… ⇒ စိန်ခေါ်မှုများကို ဖွင့်နေသည်…
+#1 challenges in #2 topics. Your code runs in a locked-down sandbox. ⇒ ခေါင်းစဉ် #2 ခုတွင် စိန်ခေါ်မှု #1 ခု။ သင့် code ကို လုံခြုံစွာ ပိတ်ထားသော sandbox ထဲတွင် run သည်။
+My progress ⇒ ကျွန်ုပ်၏ တိုးတက်မှု
+The code runner is offline, so Run and Submit won't work right now. Whoever runs the server needs Docker and the sandbox image. ⇒ Code runner ပိတ်ထားသဖြင့် Run နှင့် Submit ကို ယခု သုံး၍မရပါ။ Server တွင် Docker နှင့် sandbox image လိုအပ်သည်။
+Your coding stats ⇒ သင့် code စာရင်းအင်း
+#1 of #2 solved ⇒ #2 ခုအနက် #1 ခု ဖြေရှင်းပြီး
+of #1 ⇒ / #1
+#1 solved ⇒ #1 ခု ဖြေရှင်းပြီး
+#1-day coding streak ⇒ Code ရေးသည့်ရက် #1 ရက် ဆက်တိုက်
+$1 success rate ⇒ အောင်မြင်မှုနှုန်း $1
+Easy +10 ⇒ လွယ် +10
+Medium +20 ⇒ အလယ်အလတ် +20
+Hard +30 XP ⇒ ခက် +30 XP
+Pick up where you left off ⇒ ရပ်ထားသည့်နေရာမှ ဆက်လုပ်ပါ
+Try this next ⇒ နောက်တစ်ခု စမ်းကြည့်ပါ
+Every challenge solved! ⇒ စိန်ခေါ်မှုအားလုံး ဖြေရှင်းပြီးပါပြီ!
+Start coding ⇒ Code စရေးရန်
+Worth more practice: $1 ⇒ ပိုလေ့ကျင့်သင့်သည်: $1
+Search challenges ⇒ စိန်ခေါ်မှု ရှာရန်
+Topic ⇒ ခေါင်းစဉ်
+All topics ⇒ ခေါင်းစဉ်အားလုံး
+Exercise type ⇒ လေ့ကျင့်ခန်းအမျိုးအစား
+All types ⇒ အမျိုးအစားအားလုံး
+Status ⇒ အခြေအနေ
+Any status ⇒ အခြေအနေအားလုံး
+Difficulty ⇒ ခက်ခဲမှု
+All ⇒ အားလုံး
+Matching challenges ⇒ ကိုက်ညီသော စိန်ခေါ်မှုများ
+No challenges match. ⇒ ကိုက်ညီသော စိန်ခေါ်မှု မရှိပါ။
+Clear the filters ⇒ စစ်ထုတ်မှုများကို ဖယ်ရန်
+More ways to practise ⇒ နောက်ထပ် လေ့ကျင့်နည်းများ
+Classic challenges ⇒ ယခင်စိန်ခေါ်မှုများ
+Short AI and data problems with a points table. ⇒ အမှတ်ဇယားပါသော AI နှင့် data ပုစ္ဆာတိုများ။
+Tutorial pages ⇒ သင်ခန်းစာစာမျက်နှာများ
+Read a topic, run the examples and take a quick quiz. ⇒ ခေါင်းစဉ်ကိုဖတ်၊ ဥပမာများကို run ပြီး ဉာဏ်စမ်းတိုကို ဖြေပါ။
+and the ⇒ နှင့်
+Loading your progress… ⇒ သင့်တိုးတက်မှုကို ဖွင့်နေသည်…
+Problems solved ⇒ ဖြေရှင်းပြီးသော ပုစ္ဆာများ
+Success rate (#1/#2 submits) ⇒ အောင်မြင်မှုနှုန်း (တင်သွင်းမှု #1/#2)
+Current coding streak ⇒ လက်ရှိ code ရက်ဆက်
+Average time to solve ⇒ ပျမ်းမျှ ဖြေရှင်းချိန်
+My coding progress ⇒ ကျွန်ုပ်၏ code တိုးတက်မှု
+Totals ⇒ စုစုပေါင်း
+By difficulty ⇒ ခက်ခဲမှုအလိုက်
+#1 of #2 ⇒ #1 / #2
+Topics to work on ⇒ ပိုလေ့ကျင့်သင့်သော ခေါင်းစဉ်များ
+#1 of #2 submissions passed ⇒ တင်သွင်းမှု #2 ခုအနက် #1 ခု အောင်သည်
+#1 challenge started but not solved ⇒ စိန်ခေါ်မှု #1 ခု စထားပြီး မဖြေရှင်းရသေးပါ
+#1 challenges started but not solved ⇒ စိန်ခေါ်မှု #1 ခု စထားပြီး မဖြေရှင်းရသေးပါ
+No weak spots yet. Keep going! ⇒ အားနည်းချက် မတွေ့သေးပါ။ ဆက်လုပ်ပါ!
+Submit a few solutions and Pip will spot the topics that need more practice. ⇒ အဖြေအချို့ တင်သွင်းပါ၊ ပိုလေ့ကျင့်သင့်သော ခေါင်းစဉ်များကို Pip က ရှာပေးပါမည်။
+Topics ⇒ ခေါင်းစဉ်များ
+$1: #1 of #2 solved ⇒ $1: #2 ခုအနက် #1 ခု ဖြေရှင်းပြီး
+Personal bests ⇒ ကိုယ်ပိုင် စံချိန်များ
+Fastest solve ⇒ အမြန်ဆုံး ဖြေရှင်းချိန်
+Quickest code run ⇒ အမြန်ဆုံး code run ချိန်
+Longest coding streak ⇒ အရှည်ဆုံး code ရက်ဆက်
+Most solved in a day ⇒ တစ်ရက်တည်း အများဆုံး ဖြေရှင်းမှု
+#1 on #2-#3-#4 ⇒ #2-#3-#4 တွင် #1 ခု
+just now ⇒ ယခုလေးတင်
+#1 min ago ⇒ ပြီးခဲ့သော #1 မိနစ်က
+#1 h ago ⇒ ပြီးခဲ့သော #1 နာရီက
+Solve a challenge to set your first record. ⇒ ပထမဆုံး စံချိန်တင်ရန် စိန်ခေါ်မှုတစ်ခု ဖြေရှင်းပါ။
+Coding activity ⇒ Code လှုပ်ရှားမှု
+Passing submissions per day, last 12 weeks. Longest streak: #1 day. ⇒ ပြီးခဲ့သော 12 ပတ်အတွင်း တစ်ရက်ချင်း အောင်မြင်သော တင်သွင်းမှုများ။ အရှည်ဆုံး ရက်ဆက်: #1 ရက်။
+Passing submissions per day, last 12 weeks. Longest streak: #1 days. ⇒ ပြီးခဲ့သော 12 ပတ်အတွင်း တစ်ရက်ချင်း အောင်မြင်သော တင်သွင်းမှုများ။ အရှည်ဆုံး ရက်ဆက်: #1 ရက်။
+Recent submissions ⇒ မကြာသေးမီက တင်သွင်းမှုများ
+Nothing submitted yet. ⇒ ဘာမှ မတင်သွင်းရသေးပါ။
+Coding badges ⇒ Code တံဆိပ်များ
+#1 passing submissions in the last 12 weeks ⇒ ပြီးခဲ့သော 12 ပတ်အတွင်း အောင်မြင်သော တင်သွင်းမှု #1 ခု
+Complete the code ⇒ Code ကို ဖြည့်ပါ
+Fix the bugs ⇒ Bug များကို ပြင်ပါ
+Predict the output ⇒ Output ကို ခန့်မှန်းပါ
+Write a function ⇒ Function တစ်ခု ရေးပါ
+Algorithm problem ⇒ Algorithm ပုစ္ဆာ
+Optimize the code ⇒ Code ကို ပိုမြန်အောင်လုပ်ပါ
+Build a small app ⇒ App ငယ်တစ်ခု ဆောက်ပါ
+Explain the problem ⇒ ပုစ္ဆာကို ရှင်းပြပါ
+Give me a hint ⇒ အရိပ်အမြွက်တစ်ခု ပေးပါ
+Review my code ⇒ ကျွန်ုပ်၏ code ကို စစ်ပေးပါ
+Find the logical error ⇒ Logic အမှားကို ရှာပေးပါ
+What's the time and space complexity? ⇒ Time နှင့် space complexity က ဘယ်လောက်လဲ။
+Suggest a better solution ⇒ ပိုကောင်းသော အဖြေကို အကြံပေးပါ
+Give me a similar problem ⇒ ဆင်တူသော ပုစ္ဆာတစ်ခု ပေးပါ
+There's no challenge with that name. ⇒ ထိုအမည်ဖြင့် စိန်ခေါ်မှု မရှိပါ။
+Back to Coding Practice ⇒ Code လေ့ကျင့်ခန်းသို့ ပြန်သွားရန်
+Loading the challenge… ⇒ စိန်ခေါ်မှုကို ဖွင့်နေသည်…
+Practical test: no hints and no Pip. Your score is the share of tests your best submission passes; the module needs 80% across the three programs. ⇒ လက်တွေ့စစ်ဆေးမှု - အရိပ်အမြွက်မပါ၊ Pip မပါ။ သင့်အကောင်းဆုံး တင်သွင်းမှု အောင်သော စစ်ဆေးမှုအချိုးသည် သင့်ရမှတ်ဖြစ်သည်။ ပရိုဂရမ် သုံးခုပေါင်း 80% လိုသည်။
+Challenge sections ⇒ စိန်ခေါ်မှု အပိုင်းများ
+Problem ⇒ ပုစ္ဆာ
+Hints (#1/#2) ⇒ အရိပ်အမြွက် (#1/#2)
+Submissions ⇒ တင်သွင်းမှုများ
+Hints get more specific as you go. Try each one before opening the next. ⇒ အရိပ်အမြွက်များသည် တဖြည်းဖြည်း ပိုတိကျလာမည်။ နောက်တစ်ခု မဖွင့်မီ တစ်ခုစီကို စမ်းကြည့်ပါ။
+Hint #1 ⇒ အရိပ်အမြွက် #1
+Show hint #1 of #2 ⇒ အရိပ်အမြွက် #1 / #2 ကို ပြရန်
+Still stuck? Ask Pip ⇒ မရသေးဘူးလား။ Pip ကို မေးပါ
+Your solution ⇒ သင့်အဖြေ
+Reset to the starter code? ⇒ မူလ code သို့ ပြန်ထားမလား။
+Reset ⇒ ပြန်ထားမည်
+Reset code ⇒ Code ကို မူလအတိုင်း ပြန်ထားရန်
+Cancel ⇒ မလုပ်တော့ပါ
+Code for $1 ⇒ $1 အတွက် code
+Run code ⇒ Code ကို run ရန်
+Submit solution ⇒ အဖြေ တင်သွင်းရန်
+Ctrl/⌘ + Enter runs ⇒ Ctrl/⌘ + Enter ဖြင့် run
++ Shift submits ⇒ + Shift ဖြင့် တင်သွင်း
+The code runner is offline on this server, so code can't run right now. ⇒ ဤ server တွင် code runner ပိတ်ထားသဖြင့် code ကို ယခု run ၍မရပါ။
+Coding coach ⇒ Code နည်းပြ
+solved, so full solutions are OK ⇒ ဖြေရှင်းပြီးသဖြင့် အဖြေအပြည့် ပေးနိုင်သည်
+hints, not answers ⇒ အဖြေမဟုတ်၊ အရိပ်အမြွက်သာ
+Hints, not answers ⇒ အဖြေမဟုတ်၊ အရိပ်အမြွက်သာ
+Nice work solving it! I can review your code, explain its complexity, or show a cleaner version. ⇒ ဖြေရှင်းနိုင်တာ တော်လိုက်တာ! သင့် code ကို စစ်ပေးနိုင်တယ်၊ complexity ကို ရှင်းပြနိုင်တယ်၊ ပိုရှင်းတဲ့ပုံစံကိုလည်း ပြနိုင်တယ်။
+Hi! I'm Pip. I've read the challenge and your code. I won't write it for you, but I'll help you get there. ⇒ မင်္ဂလာပါ! Pip ပါ။ စိန်ခေါ်မှုနဲ့ သင့် code ကို ဖတ်ပြီးပါပြီ။ ကိုယ်စား ရေးမပေးပေမယ့် ရောက်အောင် ကူညီပါမယ်။
+Ask about this challenge or your code… ⇒ ဤစိန်ခေါ်မှု သို့မဟုတ် သင့် code အကြောင်း မေးပါ…
+This program reads input. When it runs, ⇒ ဤပရိုဂရမ်သည် input ဖတ်သည်။ Run သောအခါ
+receives the lines shown under Input below, one per call. Each typed answer appears in the output right after its prompt, as in a terminal. Submitting also runs hidden tests with other answers. ⇒ သည် အောက်ပါ Input ရှိ စာကြောင်းများကို တစ်ခါခေါ်လျှင် တစ်ကြောင်းစီ ရရှိမည်။ ရိုက်ထည့်သော အဖြေများသည် terminal ကဲ့သို့ မေးခွန်းနောက်တွင် ပေါ်မည်။ တင်သွင်းလျှင် အခြားအဖြေများပါသော လျှို့ဝှက်စစ်ဆေးမှုများကိုလည်း run မည်။
+Objectives ⇒ ရည်မှန်းချက်များ
+Features ⇒ လုပ်ဆောင်ချက်များ
+Step-by-step implementation ⇒ အဆင့်ဆင့် ရေးသားပုံ
+Testing requirements ⇒ စစ်ဆေးမှု လိုအပ်ချက်များ
+Final assessment ⇒ နောက်ဆုံး အကဲဖြတ်မှု
+Requirements ⇒ လိုအပ်ချက်များ
+Constraints ⇒ ကန့်သတ်ချက်များ
+Sample tests ⇒ နမူနာ စစ်ဆေးမှုများ
+The tests first run this setup: ⇒ စစ်ဆေးမှုများသည် ဤပြင်ဆင်မှုကို အရင် run သည် -
+Must finish in under #1 ms ⇒ #1 ms အတွင်း ပြီးရမည်
+Plus #1 hidden test when you submit. Code runs with a #2-second limit. ⇒ တင်သွင်းသောအခါ လျှို့ဝှက်စစ်ဆေးမှု #1 ခု ထပ်ပါမည်။ Code ကို #2 စက္ကန့် ကန့်သတ်ချက်ဖြင့် run သည်။
+Plus #1 hidden tests when you submit. Code runs with a #2-second limit. ⇒ တင်သွင်းသောအခါ လျှို့ဝှက်စစ်ဆေးမှု #1 ခု ထပ်ပါမည်။ Code ကို #2 စက္ကန့် ကန့်သတ်ချက်ဖြင့် run သည်။
+Running every test in the sandbox… ⇒ Sandbox ထဲတွင် စစ်ဆေးမှုအားလုံးကို run နေသည်…
+Running the sample tests in the sandbox… ⇒ Sandbox ထဲတွင် နမူနာစစ်ဆေးမှုများကို run နေသည်…
+Time limit ⇒ အချိန်ကန့်သတ်ချက်
+Time limit exceeded ⇒ အချိန်ကန့်သတ်ချက် ကျော်သွားသည်
+Memory limit ⇒ Memory ကန့်သတ်ချက်
+Memory limit exceeded ⇒ Memory ကန့်သတ်ချက် ကျော်သွားသည်
+Syntax error ⇒ Syntax အမှား
+Runtime error ⇒ Runtime အမှား
+Accepted ⇒ အောင်သည်
+Sample tests passed ⇒ နမူနာစစ်ဆေးမှုများ အောင်သည်
+Too slow ⇒ နှေးလွန်းသည်
+Wrong answer ⇒ အဖြေမှား
+Some sample tests failed ⇒ နမူနာစစ်ဆေးမှုအချို့ မအောင်ပါ
+Module complete! +50 XP ⇒ Module ပြီးပါပြီ! +50 XP
+See your certificate ⇒ သင့်လက်မှတ်ကို ကြည့်ရန်
+Practical test passed! +30 XP ⇒ လက်တွေ့စစ်ဆေးမှု အောင်ပါပြီ! +30 XP
+#1/#2 tests passed ⇒ စစ်ဆေးမှု #1/#2 အောင်
+#1/#2 sample tests passed ⇒ နမူနာစစ်ဆေးမှု #1/#2 အောင်
+#1 of #2 tests passed ⇒ စစ်ဆေးမှု #2 ခုအနက် #1 ခု အောင်
+#1 of #2 sample tests passed ⇒ နမူနာစစ်ဆေးမှု #2 ခုအနက် #1 ခု အောင်
+#1/#2 passed ⇒ #1/#2 အောင်
+New personal best ⇒ ကိုယ်ပိုင် စံချိန်သစ်
+Execution time: ⇒ Run ချိန် -
+(your code #1 ms, the rest is tests) ⇒ (သင့် code #1 ms၊ ကျန်သည်မှာ စစ်ဆေးမှုများ)
+round trip #1 ms ⇒ အသွားအပြန် #1 ms
+Test results ⇒ စစ်ဆေးမှု ရလဒ်များ
+Printed output ⇒ ထုတ်ပြသော output
+Sample tests pass. Submit to run the hidden tests too. ⇒ နမူနာစစ်ဆေးမှုများ အောင်သည်။ လျှို့ဝှက်စစ်ဆေးမှုများကိုပါ run ရန် တင်သွင်းပါ။
+Solved! +#1 XP ⇒ ဖြေရှင်းပြီးပါပြီ! +#1 XP
+Time to solve: $1 ⇒ ဖြေရှင်းချိန်: $1
+Weekly mission done: $1 (+#1 XP) ⇒ အပတ်စဉ်တာဝန် ပြီးပါပြီ: $1 (+#1 XP)
+Next: $1 ⇒ နောက်တစ်ခု: $1
+Next: $1 › ⇒ နောက်တစ်ခု: $1 ›
+More challenges ⇒ နောက်ထပ် စိန်ခေါ်မှုများ
+No runs yet. Your runs and submissions will appear here. ⇒ Run မထားသေးပါ။ သင့် run နှင့် တင်သွင်းမှုများ ဤနေရာတွင် ပေါ်ပါမည်။
+Load this code into the editor ⇒ ဤ code ကို ရေးရန်နေရာထဲ ထည့်ရန်
+
+// ---- Exercises and Pip ----
+Choose the answer ⇒ အဖြေကို ရွေးပါ
+Fill in the blanks ⇒ ကွက်လပ်ဖြည့်ပါ
+Arrange the code ⇒ Code ကို အစီအစဉ်တကျ စီပါ
+Find the error ⇒ အမှားကို ရှာပါ
+Match the pairs ⇒ အတွဲများကို ယှဉ်တွဲပါ
+Write the code ⇒ Code ရေးပါ
+Running your code… ⇒ သင့် code ကို run နေသည်…
+Unknown exercise. ⇒ မသိသော လေ့ကျင့်ခန်း။
+The user types: ⇒ အသုံးပြုသူ ရိုက်ထည့်သည် -
+(pressing Enter after each) ⇒ (တစ်ခုပြီးတိုင်း Enter နှိပ်သည်)
+and presses Enter ⇒ ပြီးလျှင် Enter နှိပ်သည်
+Answers ⇒ အဖြေများ
+Gap #1, empty ⇒ ကွက်လပ် #1၊ အလွတ်
+Gap #1: $1. Tap to remove ⇒ ကွက်လပ် #1: $1။ ဖယ်ရန် နှိပ်ပါ
+Word bank ⇒ စကားလုံးများ
+Remove: $1 ⇒ ဖယ်ရန်: $1
+Your program ⇒ သင့်ပရိုဂရမ်
+Tap lines below to build the program ⇒ ပရိုဂရမ် တည်ဆောက်ရန် အောက်ပါစာကြောင်းများကို နှိပ်ပါ
+Lines to use ⇒ သုံးရမည့် စာကြောင်းများ
+Code lines ⇒ Code စာကြောင်းများ
+Hide hint ⇒ အရိပ်အမြွက်ကို ဖျောက်ရန်
+Show a hint ⇒ အရိပ်အမြွက် ပြရန်
+Ctrl/⌘ + Enter to check ⇒ စစ်ဆေးရန် Ctrl/⌘ + Enter
+Explain the example step by step ⇒ ဥပမာကို အဆင့်ဆင့် ရှင်းပြပါ
+Explain the idea behind this ⇒ ၎င်း၏ အယူအဆကို ရှင်းပြပါ
+Why was my answer wrong? ⇒ ကျွန်ုပ်၏ အဖြေ ဘာကြောင့် မှားသလဲ။
+Hi! I'm Pip. I won't hand you the answer, but I'll help you find it. What's tricky? ⇒ မင်္ဂလာပါ! Pip ပါ။ အဖြေကို တိုက်ရိုက် မပေးပေမယ့် ရှာတွေ့အောင် ကူညီပါမယ်။ ဘယ်နေရာ ခက်နေလဲ။
+Ask about this exercise… ⇒ ဤလေ့ကျင့်ခန်းအကြောင်း မေးပါ…
+Pip couldn't be reached. Check your connection and try again. ⇒ Pip ကို ဆက်သွယ်၍မရပါ။ အင်တာနက်ကို စစ်ပြီး ထပ်စမ်းပါ။
+#1 message left today ⇒ ဒီနေ့ မေးခွန်း #1 ခု ကျန်သည်
+#1 messages left today ⇒ ဒီနေ့ မေးခွန်း #1 ခု ကျန်သည်
+Close the tutor ⇒ Pip ကို ပိတ်ရန်
+The tutor is switched off on this server. ⇒ ဤ server တွင် Pip ကို ပိတ်ထားသည်။
+Pip is thinking… ⇒ Pip စဉ်းစားနေသည်…
+Your question ⇒ သင့်မေးခွန်း
+No messages left today ⇒ ဒီနေ့အတွက် မေးခွန်း ကုန်ပါပြီ
+Send ⇒ ပို့ရန်
+Pip can't help with that one. Try asking about the lesson or your code. ⇒ ၎င်းကို Pip မကူညီနိုင်ပါ။ သင်ခန်းစာ သို့မဟုတ် သင့် code အကြောင်း မေးကြည့်ပါ။
+Pip is switched off during the practical test. You've got this! ⇒ လက်တွေ့စစ်ဆေးမှုအတွင်း Pip ကို ပိတ်ထားသည်။ သင် လုပ်နိုင်ပါတယ်!
+
+// ---- Classic challenges ----
+Challenges ⇒ စိန်ခေါ်မှုများ
+Could not load this challenge: $1 ⇒ ဤစိန်ခေါ်မှုကို ဖွင့်၍မရပါ: $1
+Could not load challenges: $1 ⇒ စိန်ခေါ်မှုများကို ဖွင့်၍မရပါ: $1
+✓ Solved ⇒ ✓ ဖြေရှင်းပြီး
+Solve ⇒ ဖြေရှင်းရန်
+Solutions ⇒ အဖြေများ
+Solutions 🔒 ⇒ အဖြေများ 🔒
+Starting… ⇒ စတင်နေသည်…
+Passed, but not saved: $1 ⇒ အောင်သည်၊ သို့သော် မသိမ်းရသေးပါ: $1
+Instructions ⇒ ညွှန်ကြားချက်များ
+runs the tests you can see below. ⇒ သည် အောက်တွင် မြင်ရသော စစ်ဆေးမှုများကို run သည်။
+also runs hidden tests. Pass them all to solve the challenge and earn #1 points. ⇒ သည် လျှို့ဝှက်စစ်ဆေးမှုများကိုပါ run သည်။ အားလုံးအောင်လျှင် စိန်ခေါ်မှု ပြီးမြောက်ပြီး #1 မှတ် ရမည်။
+Attempt ⇒ ဖြေဆိုရန်
+Your code runs in your browser and is saved on this device as you type. ⇒ သင့် code ကို browser ထဲတွင် run ပြီး ရိုက်နေစဉ် ဤစက်တွင် သိမ်းသည်။
+Show the sample tests ⇒ နမူနာစစ်ဆေးမှုများကို ပြရန်
+Python · your solution ⇒ Python · သင့်အဖြေ
+Stop ⇒ ရပ်ရန်
+Solved! +#1 points. ⇒ ဖြေရှင်းပြီးပါပြီ! +#1 မှတ်။
+Solved again. Your shared solution was updated. ⇒ ထပ်မံ ဖြေရှင်းပြီးပါပြီ။ မျှဝေထားသော သင့်အဖြေကို ပြင်ပြီးပါပြီ။
+You now have #1 points · $1. ⇒ ယခု #1 မှတ် ရှိပါပြီ · $1။
+See other solutions › ⇒ အခြားအဖြေများ ကြည့်ရန် ›
+Chart made by the code ⇒ Code က ဆွဲထားသော ဇယား
+Results appear here. ⇒ ရလဒ်များ ဤနေရာတွင် ပေါ်ပါမည်။
+Solve it first ⇒ အရင်ဖြေရှင်းပါ
+Other learners' solutions unlock once you pass every test. Comparing your code with theirs is one of the best ways to learn, so it's worth the effort. ⇒ စစ်ဆေးမှုအားလုံး အောင်လျှင် အခြားသူများ၏ အဖြေများ ပွင့်လာမည်။ သင့် code နှင့် နှိုင်းယှဉ်ခြင်းသည် အကောင်းဆုံး သင်ယူနည်းတစ်ခုဖြစ်၍ ကြိုးစားရကျိုး နပ်ပါသည်။
+Sorted by votes. Vote for solutions that are clear and clever. ⇒ မဲအရ စီထားသည်။ ရှင်းလင်းပြီး ဉာဏ်ကောင်းသော အဖြေများကို မဲပေးပါ။
+#1 vote ⇒ #1 မဲ
+#1 votes ⇒ #1 မဲ
+▲ #1 vote ⇒ ▲ #1 မဲ
+▲ #1 votes ⇒ ▲ #1 မဲ
+Level 1 ⇒ အဆင့် 1
+easy ⇒ လွယ်
+medium ⇒ အလယ်အလတ်
+hard ⇒ ခက်
+expert ⇒ ကျွမ်းကျင်
+#1 pts ⇒ #1 မှတ်
+Coding challenges ⇒ Code စိန်ခေါ်မှုများ
+Write a function, then press Attempt to run it against hidden tests. Each solve earns points, raises your rank and unlocks everyone else's solutions to compare with yours. ⇒ Function တစ်ခု ရေးပြီး လျှို့ဝှက်စစ်ဆေးမှုများဖြင့် စမ်းရန် "ဖြေဆိုရန်" ကို နှိပ်ပါ။ ဖြေရှင်းတိုင်း အမှတ်ရ၊ အဆင့်တက်ပြီး အခြားသူများ၏ အဖြေများကို ကြည့်နိုင်မည်။
+Stage ⇒ အဆင့်ပိုင်း
+All stages ⇒ အဆင့်ပိုင်းအားလုံး
+All levels ⇒ အဆင့်အားလုံး
+To do ⇒ လုပ်ရန်
+solved by #1 learner ⇒ သင်ယူသူ #1 ဦး ဖြေရှင်းပြီး
+solved by #1 learners ⇒ သင်ယူသူ #1 ဦး ဖြေရှင်းပြီး
+Start › ⇒ စတင်ရန် ›
+No challenges match these filters. ⇒ ဤစစ်ထုတ်မှုနှင့် ကိုက်ညီသော စိန်ခေါ်မှု မရှိပါ။
+points ⇒ မှတ်
+solved ⇒ ဖြေရှင်းပြီး
+#1 points to the next rank ⇒ နောက်အဆင့်သို့ #1 မှတ် လိုသည်
+Top rank reached ⇒ အမြင့်ဆုံးအဆင့် ရောက်ပါပြီ
+Newcomer ⇒ လူသစ်
+Leaderboard name ⇒ ဇယားပေါ်ရှိ အမည်
+No one has solved a challenge yet. Be the first. ⇒ စိန်ခေါ်မှု ဖြေရှင်းသူ မရှိသေးပါ။ ပထမဆုံးသူ ဖြစ်လိုက်ပါ။
+Solve a challenge to join the board. ⇒ ဇယားတွင် ပါဝင်ရန် စိန်ခေါ်မှုတစ်ခု ဖြေရှင်းပါ။
+Copy ⇒ ကူးယူရန်
+Copy code ⇒ Code ကူးယူရန်
+Copied ⇒ ကူးပြီး
+Select the code to copy ⇒ ကူးယူရန် code ကို ရွေးပါ
+Finished in #1 s ⇒ #1 စက္ကန့်ဖြင့် ပြီးသည်
+Python · runs in your browser ⇒ Python · browser ထဲတွင် run သည်
+Python code ⇒ Python code
+
+// ---- AI roadmap ----
+AI roadmap ⇒ AI လမ်းပြမြေပုံ
+Tutorials ⇒ သင်ခန်းစာများ
+Your progress ⇒ သင့်တိုးတက်မှု
+Route ⇒ လမ်းကြောင်း
+Stages ⇒ အဆင့်များ
+Your pace ⇒ သင့်အရှိန်
+How to study ⇒ လေ့လာနည်း
+Go from Python basics to shipping AI products ⇒ Python အခြေခံမှ AI ထုတ်ကုန် ဖန်တီးသည်အထိ
+Six stages, each with the topics to learn, the best free material, a hands-on lesson and one project to prove it. Your progress is saved on the server, so it is here when you come back. ⇒ အဆင့်ခြောက်ဆင့်၊ တစ်ဆင့်စီတွင် လေ့လာရမည့် ခေါင်းစဉ်များ၊ အကောင်းဆုံး အခမဲ့ပစ္စည်းများ၊ လက်တွေ့သင်ခန်းစာနှင့် project တစ်ခု ပါသည်။ သင့်တိုးတက်မှုကို server တွင် သိမ်းထားသဖြင့် ပြန်လာလျှင် ဆက်လုပ်နိုင်သည်။
+Start the tutorials ⇒ သင်ခန်းစာများ စတင်ရန်
+learner is following this roadmap. ⇒ ဦး ဤလမ်းပြမြေပုံဖြင့် လေ့လာနေသည်။
+learners are following this roadmap. ⇒ ဦး ဤလမ်းပြမြေပုံဖြင့် လေ့လာနေသည်။
+of your track done ⇒ သင့်လမ်းကြောင်း ပြီးစီးမှု
+weeks to go, done around $1 ⇒ ပတ် ကျန်သည်၊ $1 ခန့်တွင် ပြီးမည်
+weeks to go: track complete ⇒ ပတ် ကျန်သည် - လမ်းကြောင်း ပြီးပါပြီ
+Track ⇒ လမ်းကြောင်း
+Hours a week ⇒ တစ်ပတ် နာရီ
+AI app builder ⇒ AI app ဖန်တီးသူ
+ML engineer ⇒ ML အင်ဂျင်နီယာ
+Researcher ⇒ သုတေသီ
+Practical lessons ⇒ လက်တွေ့သင်ခန်းစာများ
+Practical lesson ⇒ လက်တွေ့သင်ခန်းစာ
+One hands-on lesson per stage: real code you run on your own computer in under an hour, with steps to follow and ideas to push further. ⇒ အဆင့်တစ်ခုလျှင် လက်တွေ့သင်ခန်းစာ တစ်ခု - သင့်ကွန်ပျူတာတွင် တစ်နာရီအတွင်း run နိုင်သော code အစစ်၊ လိုက်လုပ်ရမည့် အဆင့်များနှင့် ဆက်လုပ်ရန် အကြံများ ပါသည်။
+About #1 min ⇒ #1 မိနစ်ခန့်
+finished by #1 ⇒ #1 ဦး ပြီးပြီ
+finished by #1 learner ⇒ သင်ယူသူ #1 ဦး ပြီးပြီ
+finished by #1 learners ⇒ သင်ယူသူ #1 ဦး ပြီးပြီ
+Weeks per stage at your pace ⇒ သင့်အရှိန်ဖြင့် အဆင့်တစ်ခုစီ ကြာမည့်ပတ်
+At #1 hours a week, remaining work only. Grey stages are optional for the $1 track and are not counted in your finish date. ⇒ တစ်ပတ် #1 နာရီဖြင့် ကျန်သောအလုပ်သာ။ မီးခိုးရောင်အဆင့်များသည် သင့်လမ်းကြောင်းအတွက် မဖြစ်မနေ မဟုတ်သဖြင့် ပြီးမည့်ရက်တွင် မထည့်တွက်ပါ။
+#1 wk ⇒ #1 ပတ်
+#1 wk (opt.) ⇒ #1 ပတ် (ရွေးချယ်)
+The route ⇒ လမ်းကြောင်း
+Tap a station to jump to it. Dashed stations are optional for your track. ⇒ သွားလိုသောဘူတာကို နှိပ်ပါ။ မျဉ်းပြတ်ဘူတာများသည် သင့်လမ်းကြောင်းအတွက် မဖြစ်မနေ မဟုတ်ပါ။
+Roadmap of learning stages ⇒ သင်ယူမှုအဆင့်များ လမ်းပြမြေပုံ
+$1, #1% done ⇒ $1၊ #1% ပြီး
+You are here ⇒ သင် ဤနေရာတွင်
+Core for your track ⇒ သင့်လမ်းကြောင်း၏ အဓိက
+Optional for your track ⇒ သင့်လမ်းကြောင်းအတွက် ရွေးချယ်နိုင်
+About #1 hours ⇒ #1 နာရီခန့်
+Tutorial ⇒ သင်ခန်းစာ
+Learn from ⇒ လေ့လာရန် အရင်းအမြစ်
+Build this ⇒ ၎င်းကို ဖန်တီးပါ
+about #1 minutes ⇒ #1 မိနစ်ခန့်
+I finished this lesson ⇒ ဤသင်ခန်းစာ ပြီးပါပြီ
+Goal: ⇒ ရည်မှန်းချက် -
+Setup: ⇒ ပြင်ဆင်ရန် -
+Python · run on your computer ⇒ Python · သင့်ကွန်ပျူတာတွင် run ပါ
+Open Google Colab ⇒ Google Colab ဖွင့်ရန်
+How the code works ⇒ Code ဘယ်လို အလုပ်လုပ်သလဲ
+What you should see: ⇒ မြင်ရမည့်အရာ -
+If something goes wrong ⇒ တစ်ခုခု မှားလျှင်
+Try next ⇒ ဆက်စမ်းကြည့်ရန်
+Full walk-through: how the code works, what to expect, and fixes › ⇒ အပြည့်အစုံ - code အလုပ်လုပ်ပုံ၊ မြင်ရမည့်ရလဒ်နှင့် ပြင်နည်းများ ›
+How to make it stick ⇒ မမေ့အောင် လေ့လာနည်း
+Build before you feel ready ⇒ အဆင်သင့် မဖြစ်သေးဘူးထင်လည်း စဆောက်ပါ
+Start each stage's project halfway through it. Getting stuck shows you which topics to revisit. ⇒ အဆင့်တစ်ခု၏ တစ်ဝက်ရောက်လျှင် project ကို စလုပ်ပါ။ တစ်နေရာရာ မရလျှင် ပြန်လေ့လာရမည့် ခေါင်းစဉ်ကို သိရမည်။
+Code along, never just watch ⇒ ကြည့်ရုံမကြည့်ဘဲ လိုက်ရေးပါ
+Pause videos and retype the code. Then change one thing and predict what happens before running it. ⇒ Video ကို ရပ်ပြီး code ကို ကိုယ်တိုင် ပြန်ရိုက်ပါ။ ပြီးလျှင် တစ်ခုခု ပြောင်းပြီး မ run မီ ဘာဖြစ်မည်ကို ခန့်မှန်းပါ။
+Math on demand ⇒ သင်္ချာကို လိုမှ လေ့လာပါ
+You need intuition first, proofs later. Return to the math stage whenever a formula in deep learning stops you. ⇒ သဘောတရားကို အရင်၊ သက်သေပြချက်ကို နောက်မှ။ Deep learning ဖော်မြူလာတစ်ခု နားမလည်လျှင် သင်္ချာအဆင့်သို့ ပြန်သွားပါ။
+Show your work ⇒ သင့်လက်ရာကို ပြပါ
+Put every project on GitHub with a short README: the problem, your approach, the result and what you would try next. ⇒ Project တိုင်းကို README အတိုနှင့် GitHub တွင် တင်ပါ - ပြဿနာ၊ ဖြေရှင်းပုံ၊ ရလဒ်နှင့် ဆက်စမ်းမည့်အရာ။
+Click again to clear all ticks ⇒ အမှန်ခြစ်အားလုံး ဖျက်ရန် ထပ်နှိပ်ပါ
+Reset my progress ⇒ တိုးတက်မှုကို အစမှ ပြန်စရန်
+Close ⇒ ပိတ်ရန်
+Menu ⇒ မီနူး
+#1 of #2 done ⇒ #2 ခုအနက် #1 ခု ပြီး
+Done ⇒ ပြီးပြီ
+✓ Done ⇒ ✓ ပြီးပြီ
+Mark as done ⇒ ပြီးပြီဟု မှတ်ရန်
+Finish › ⇒ ပြီးဆုံး ›
+Key points ⇒ အဓိကအချက်များ
+Test yourself ⇒ ကိုယ်တိုင် စစ်ဆေးကြည့်ပါ
+Note: ⇒ မှတ်ချက် -
+▶ Run this code ⇒ ▶ ဤ code ကို run ရန်
+Run these commands in your terminal. ⇒ ဤ command များကို terminal တွင် run ပါ။
+This example cannot run in the browser. Run it on your computer or in ⇒ ဤဥပမာကို browser ထဲတွင် run ၍မရပါ။ သင့်ကွန်ပျူတာ သို့မဟုတ် ဤနေရာတွင် run ပါ -
+Check answer ⇒ အဖြေ စစ်ရန်
+Could not reach the server: $1. Is the Go backend running? ⇒ Server ကို ဆက်သွယ်၍မရပါ: $1။ Go backend အလုပ်လုပ်နေပါသလား။
+Loading your roadmap… ⇒ လမ်းပြမြေပုံကို ဖွင့်နေသည်…
+AI learning roadmap ⇒ AI သင်ယူမှု လမ်းပြမြေပုံ
+time estimates are rough and vary by background. ⇒ ကြာချိန်များသည် ခန့်မှန်းသာဖြစ်ပြီး အခြေခံအလိုက် ကွာနိုင်သည်။
+Back to top ⇒ အပေါ်သို့
+Stopped. ⇒ ရပ်လိုက်သည်။
+Request failed (#1) ⇒ တောင်းဆိုမှု မအောင်မြင်ပါ (#1)
+The tutor couldn't answer (#1). ⇒ Pip မဖြေနိုင်ပါ (#1)။
+Loading Python (the first run takes about 10 to 30 seconds)… ⇒ Python ကို ဖွင့်နေသည် (ပထမအကြိမ် 10 မှ 30 စက္ကန့်ခန့် ကြာသည်)…
+Waiting for the other lesson to finish… ⇒ အခြားသင်ခန်းစာ ပြီးသည်ကို စောင့်နေသည်…
+Loading packages… ⇒ Package များကို ဖွင့်နေသည်…
+Running tests… ⇒ စစ်ဆေးမှုများကို run နေသည်…
+
+// ---- Messages from the server ----
+out of hearts ⇒ အသည်း ကုန်သွားပါပြီ
+daily tutor limit reached ⇒ ဒီနေ့အတွက် Pip ကို မေးနိုင်သည့် အကြိမ် ပြည့်ပါပြီ
+this exam attempt has expired; start a new one ⇒ ဤစာမေးပွဲ အချိန်ကုန်သွားပါပြီ၊ အသစ် စတင်ပါ
+this exam attempt was already submitted ⇒ ဤစာမေးပွဲကို တင်သွင်းပြီးသားဖြစ်သည်
+this lesson is locked: finish the ones before it first ⇒ ဤသင်ခန်းစာ ပိတ်ထားသည် - ရှေ့သင်ခန်းစာများကို အရင်ပြီးအောင်လုပ်ပါ
+this lesson is still locked: pass the previous lesson's quiz first ⇒ ဤသင်ခန်းစာ ပိတ်ထားသည် - ရှေ့သင်ခန်းစာ၏ quiz ကို အရင်အောင်ပါ
+this part of the course is still locked ⇒ သင်တန်း၏ ဤအပိုင်း ပိတ်ထားဆဲဖြစ်သည်
+this task is still locked: finish the lessons before it first ⇒ ဤလေ့ကျင့်ခန်း ပိတ်ထားသည် - ရှေ့သင်ခန်းစာများကို အရင်ပြီးအောင်လုပ်ပါ
+finish the module (exam, practical test and project) to get its certificate ⇒ လက်မှတ်ရရန် module (စာမေးပွဲ၊ လက်တွေ့စစ်ဆေးမှု၊ project) ကို ပြီးအောင်လုပ်ပါ
+nickname must be 2 to 24 letters, numbers, spaces, dots, dashes or underscores ⇒ အမည်သည် စာလုံး 2 မှ 24 လုံး ဖြစ်ရမည် (စာလုံး၊ ဂဏန်း၊ space၊ . - _ သာ)
+solve this challenge before voting ⇒ မဲမပေးမီ ဤစိန်ခေါ်မှုကို ဖြေရှင်းပါ
+solve this challenge to see other solutions ⇒ အခြားအဖြေများ ကြည့်ရန် ဤစိန်ခေါ်မှုကို ဖြေရှင်းပါ
+storage error, try again ⇒ သိမ်းဆည်းမှု အမှားဖြစ်သည်၊ ထပ်စမ်းပါ
+no such challenge ⇒ ထိုစိန်ခေါ်မှု မရှိပါ
+no such lesson ⇒ ထိုသင်ခန်းစာ မရှိပါ
+no such module ⇒ ထို module မရှိပါ
+not found ⇒ မတွေ့ပါ
+this lesson isn't written yet ⇒ ဤသင်ခန်းစာကို မရေးရသေးပါ
+Lots of people are running code right now. Try again in a few seconds. ⇒ ယခု လူများစွာ code run နေသည်။ စက္ကန့်အနည်းငယ်အကြာတွင် ထပ်စမ်းပါ။
+The code runner isn't available right now. ⇒ Code runner ကို ယခု သုံး၍မရပါ။
+The code runner isn't available: Docker or its image is missing on the server. ⇒ Code runner ကို သုံး၍မရပါ - server တွင် Docker သို့မဟုတ် image မရှိပါ။
+the AI assistant isn't switched on on this server ⇒ ဤ server တွင် AI အကူကို မဖွင့်ထားပါ
+the tutor isn't switched on on this server ⇒ ဤ server တွင် Pip ကို မဖွင့်ထားပါ
+Your previous run is still going. Wait for it to finish. ⇒ ယခင် run မပြီးသေးပါ။ ပြီးသည်အထိ စောင့်ပါ။
+
+// ---- Combined labels ----
+#1 $1 ⇒ #1 $1
+Lesson #1 ⇒ သင်ခန်းစာ #1
+Lesson: $1 ⇒ သင်ခန်းစာ: $1
+Coding challenge: $1 ⇒ Code စိန်ခေါ်မှု: $1
+Checkpoint: $1 ⇒ စစ်ဆေးမှတ်: $1
+#1 days ⇒ #1 ရက်
+#1 day ⇒ #1 ရက်
+In practice ⇒ လက်တွေ့တွင်
+#1 weeks ⇒ #1 ပတ်
+#1 week ⇒ #1 ပတ်
+$1 … ⇒ $1 …
+Line #1 ⇒ စာကြောင်း #1
+expected $1, got $2 ⇒ $1 ရရမည်ဖြစ်သော်လည်း $2 ရသည်
+— expected $1, got $2 ⇒ — $1 ရရမည်ဖြစ်သော်လည်း $2 ရသည်
+
+// ---- Dates, for browsers without Myanmar dates ----
+January #1, #2 ⇒ ဇန်နဝါရီ #1၊ #2
+January #1 ⇒ ဇန်နဝါရီ #1
+#1 January #2 ⇒ #1 ဇန်နဝါရီ #2
+#1 January ⇒ #1 ဇန်နဝါရီ
+Jan #1, #2 ⇒ ဇန်နဝါရီ #1၊ #2
+Jan #1 ⇒ ဇန်နဝါရီ #1
+#1 Jan #2 ⇒ #1 ဇန်နဝါရီ #2
+#1 Jan ⇒ #1 ဇန်နဝါရီ
+February #1, #2 ⇒ ဖေဖော်ဝါရီ #1၊ #2
+February #1 ⇒ ဖေဖော်ဝါရီ #1
+#1 February #2 ⇒ #1 ဖေဖော်ဝါရီ #2
+#1 February ⇒ #1 ဖေဖော်ဝါရီ
+Feb #1, #2 ⇒ ဖေဖော်ဝါရီ #1၊ #2
+Feb #1 ⇒ ဖေဖော်ဝါရီ #1
+#1 Feb #2 ⇒ #1 ဖေဖော်ဝါရီ #2
+#1 Feb ⇒ #1 ဖေဖော်ဝါရီ
+March #1, #2 ⇒ မတ် #1၊ #2
+March #1 ⇒ မတ် #1
+#1 March #2 ⇒ #1 မတ် #2
+#1 March ⇒ #1 မတ်
+Mar #1, #2 ⇒ မတ် #1၊ #2
+Mar #1 ⇒ မတ် #1
+#1 Mar #2 ⇒ #1 မတ် #2
+#1 Mar ⇒ #1 မတ်
+April #1, #2 ⇒ ဧပြီ #1၊ #2
+April #1 ⇒ ဧပြီ #1
+#1 April #2 ⇒ #1 ဧပြီ #2
+#1 April ⇒ #1 ဧပြီ
+Apr #1, #2 ⇒ ဧပြီ #1၊ #2
+Apr #1 ⇒ ဧပြီ #1
+#1 Apr #2 ⇒ #1 ဧပြီ #2
+#1 Apr ⇒ #1 ဧပြီ
+May #1, #2 ⇒ မေ #1၊ #2
+May #1 ⇒ မေ #1
+#1 May #2 ⇒ #1 မေ #2
+#1 May ⇒ #1 မေ
+June #1, #2 ⇒ ဇွန် #1၊ #2
+June #1 ⇒ ဇွန် #1
+#1 June #2 ⇒ #1 ဇွန် #2
+#1 June ⇒ #1 ဇွန်
+Jun #1, #2 ⇒ ဇွန် #1၊ #2
+Jun #1 ⇒ ဇွန် #1
+#1 Jun #2 ⇒ #1 ဇွန် #2
+#1 Jun ⇒ #1 ဇွန်
+July #1, #2 ⇒ ဇူလိုင် #1၊ #2
+July #1 ⇒ ဇူလိုင် #1
+#1 July #2 ⇒ #1 ဇူလိုင် #2
+#1 July ⇒ #1 ဇူလိုင်
+Jul #1, #2 ⇒ ဇူလိုင် #1၊ #2
+Jul #1 ⇒ ဇူလိုင် #1
+#1 Jul #2 ⇒ #1 ဇူလိုင် #2
+#1 Jul ⇒ #1 ဇူလိုင်
+August #1, #2 ⇒ ဩဂုတ် #1၊ #2
+August #1 ⇒ ဩဂုတ် #1
+#1 August #2 ⇒ #1 ဩဂုတ် #2
+#1 August ⇒ #1 ဩဂုတ်
+Aug #1, #2 ⇒ ဩဂုတ် #1၊ #2
+Aug #1 ⇒ ဩဂုတ် #1
+#1 Aug #2 ⇒ #1 ဩဂုတ် #2
+#1 Aug ⇒ #1 ဩဂုတ်
+September #1, #2 ⇒ စက်တင်ဘာ #1၊ #2
+September #1 ⇒ စက်တင်ဘာ #1
+#1 September #2 ⇒ #1 စက်တင်ဘာ #2
+#1 September ⇒ #1 စက်တင်ဘာ
+Sep #1, #2 ⇒ စက်တင်ဘာ #1၊ #2
+Sep #1 ⇒ စက်တင်ဘာ #1
+#1 Sep #2 ⇒ #1 စက်တင်ဘာ #2
+#1 Sep ⇒ #1 စက်တင်ဘာ
+October #1, #2 ⇒ အောက်တိုဘာ #1၊ #2
+October #1 ⇒ အောက်တိုဘာ #1
+#1 October #2 ⇒ #1 အောက်တိုဘာ #2
+#1 October ⇒ #1 အောက်တိုဘာ
+Oct #1, #2 ⇒ အောက်တိုဘာ #1၊ #2
+Oct #1 ⇒ အောက်တိုဘာ #1
+#1 Oct #2 ⇒ #1 အောက်တိုဘာ #2
+#1 Oct ⇒ #1 အောက်တိုဘာ
+November #1, #2 ⇒ နိုဝင်ဘာ #1၊ #2
+November #1 ⇒ နိုဝင်ဘာ #1
+#1 November #2 ⇒ #1 နိုဝင်ဘာ #2
+#1 November ⇒ #1 နိုဝင်ဘာ
+Nov #1, #2 ⇒ နိုဝင်ဘာ #1၊ #2
+Nov #1 ⇒ နိုဝင်ဘာ #1
+#1 Nov #2 ⇒ #1 နိုဝင်ဘာ #2
+#1 Nov ⇒ #1 နိုဝင်ဘာ
+December #1, #2 ⇒ ဒီဇင်ဘာ #1၊ #2
+December #1 ⇒ ဒီဇင်ဘာ #1
+#1 December #2 ⇒ #1 ဒီဇင်ဘာ #2
+#1 December ⇒ #1 ဒီဇင်ဘာ
+Dec #1, #2 ⇒ ဒီဇင်ဘာ #1၊ #2
+Dec #1 ⇒ ဒီဇင်ဘာ #1
+#1 Dec #2 ⇒ #1 ဒီဇင်ဘာ #2
+#1 Dec ⇒ #1 ဒီဇင်ဘာ
+Mon: $1 ⇒ တနင်္လာ: $1
+Tue: $1 ⇒ အင်္ဂါ: $1
+Wed: $1 ⇒ ဗုဒ္ဓဟူး: $1
+Thu: $1 ⇒ ကြာသပတေး: $1
+Fri: $1 ⇒ သောကြာ: $1
+Sat: $1 ⇒ စနေ: $1
+Sun: $1 ⇒ တနင်္ဂနွေ: $1
+Challenges · AI learning roadmap ⇒ စိန်ခေါ်မှုများ · AI လမ်းပြမြေပုံ
+hidden test ⇒ ဖုံးထားသော စစ်ဆေးမှု
+this hidden test failed ⇒ ဤ ဖုံးထားသော စစ်ဆေးမှု မအောင်ပါ
+— this hidden test failed ⇒ — ဤ ဖုံးထားသော စစ်ဆေးမှု မအောင်ပါ
+Show what you learned in unit #1: $1. ⇒ အခန်း #1 - $1 တွင် သင်ယူခဲ့သည်များကို ပြသပါ။
+This checkpoint mixes questions from every lesson in the unit. Take your time: there's no new material. ⇒ ဤစစ်ဆေးမှတ်တွင် အခန်းရှိ သင်ခန်းစာတိုင်းမှ မေးခွန်းများ ရောပါသည်။ အေးအေးဆေးဆေး ဖြေပါ၊ အကြောင်းအရာအသစ် မပါပါ။
+prints the right output ⇒ မှန်ကန်သော output ကို print သည်
+#1 XP each ⇒ တစ်ခုလျှင် #1 XP
+Debugging ⇒ Bug ရှာပြင်ခြင်း
+Beginner challenge ⇒ အခြေခံ စိန်ခေါ်မှု
+Easy challenge ⇒ အလွယ် စိန်ခေါ်မှု
+Intermediate challenge ⇒ အလယ်အလတ် စိန်ခေါ်မှု
+Advanced challenge ⇒ အဆင့်မြင့် စိန်ခေါ်မှု
+Expert challenge ⇒ ကျွမ်းကျင်အဆင့် စိန်ခေါ်မှု
+Lesson #1: $1 ⇒ သင်ခန်းစာ #1: $1
+Module #1 practical test ⇒ Module #1 လက်တွေ့စစ်ဆေးမှု
+Module #1 project ⇒ Module #1 project
+The tests couldn't run: $1 ⇒ စစ်ဆေးမှုများကို run ၍ မရပါ - $1
+Nothing is printed ⇒ ဘာမှ မ print ပါ
+'(missing: you printed #1 line)' ⇒ '(မရှိပါ၊ သင် #1 ကြောင်း print ထားသည်)'
+'(missing: you printed #1 lines)' ⇒ '(မရှိပါ၊ သင် #1 ကြောင်း print ထားသည်)'
+‹ $1 ⇒ ‹ $1
+› $1 ⇒ › $1
+// ---- Command center (home page) ----
+Command center ⇒ ထိန်းချုပ်ခန်း
+Back to the command center ⇒ ထိန်းချုပ်ခန်းသို့
+This page drifted off into space ⇒ ဤစာမျက်နှာကို ရှာမတွေ့ပါ
+Pip, the Python Academy robot ⇒ Python Academy ၏ စက်ရုပ် Pip
+Good morning, $1 ⇒ မင်္ဂလာနံနက်ခင်းပါ၊ $1
+Good afternoon, $1 ⇒ မင်္ဂလာနေ့လယ်ခင်းပါ၊ $1
+Good evening, $1 ⇒ မင်္ဂလာညနေခင်းပါ၊ $1
+Talk to Pip ⇒ Pip နှင့် စကားပြောရန်
+You already practised today. One more round? ⇒ ဒီနေ့ လေ့ကျင့်ပြီးပါပြီ။ နောက်တစ်ကြိမ် လုပ်ကြမလား။
+One short lesson keeps your streak alive. ⇒ သင်ခန်းစာတိုတစ်ခုက သင့်ရက်ဆက်ကို ဆက်ထိန်းပေးပါသည်။
+Stuck on an error? Paste it into the Errors tab and I'll explain it. ⇒ အမှားတစ်ခုကြောင့် ရပ်နေသလား။ "အမှား" တွင် ကူးထည့်ပါ၊ ရှင်းပြပေးပါမယ်။
+Turn the ring: every hologram is a part of Python. ⇒ ကွင်းကို လှည့်ကြည့်ပါ။ ဟိုလိုဂရမ်တိုင်းသည် Python ၏ အစိတ်အပိုင်းတစ်ခုဖြစ်သည်။
+You reached today's goal. Great work! ⇒ ဒီနေ့ ပန်းတိုင် ရောက်ပါပြီ။ တော်ပါတယ်!
+#1 XP to go for today's goal. ⇒ ဒီနေ့ ပန်းတိုင်အတွက် #1 XP လိုပါသေးသည်။
+Python modules ⇒ Python ကဏ္ဍများ
+Choose a module ⇒ ကဏ္ဍတစ်ခု ရွေးပါ
+Python basics ⇒ Python အခြေခံ
+Variables and data types ⇒ Variable များနှင့် data type များ
+Conditions and loops ⇒ အခြေအနေများနှင့် loop များ
+Object-oriented programming ⇒ Object-oriented programming (OOP)
+Data structures ⇒ Data structure များ
+Algorithms ⇒ Algorithm များ
+Basics ⇒ အခြေခံ
+Meet Python, set it up, and run your first program. ⇒ Python ကို စတင်သိရှိပြီး တပ်ဆင်ကာ ပထမဆုံး ပရိုဂရမ်ကို run ပါ။
+Store numbers, text and true or false values, and change one into another. ⇒ ကိန်းဂဏန်း၊ စာသားနှင့် မှန်/မှား တန်ဖိုးများကို သိမ်းပြီး တစ်မျိုးမှ တစ်မျိုးသို့ ပြောင်းပါ။
+Let your program choose a path and repeat work for you. ⇒ ပရိုဂရမ်ကို လမ်းကြောင်းရွေးခိုင်းပြီး အလုပ်များကို ထပ်ခါထပ်ခါ လုပ်ခိုင်းပါ။
+Wrap steps in a name so you can use them again and again. ⇒ အဆင့်များကို နာမည်တစ်ခုအောက် စုထားပြီး အကြိမ်ကြိမ် ပြန်သုံးပါ။
+Design your own types that keep data and actions together. ⇒ Data နှင့် လုပ်ဆောင်ချက်များကို အတူထားသော ကိုယ်ပိုင် type များ ဖန်တီးပါ။
+Organise data in lists, tuples, sets and dictionaries. ⇒ Data ကို list, tuple, set နှင့် dictionary များဖြင့် စီစဉ်ပါ။
+Search, sort and measure how fast your code really is. ⇒ ရှာဖွေပါ၊ စီပါ၊ သင့် code ဘယ်လောက်မြန်သည်ကို တိုင်းပါ။
+Lessons passed ⇒ အောင်ပြီးသော သင်ခန်းစာများ
+Review the lessons ⇒ သင်ခန်းစာများ ပြန်ကြည့်ရန်
+Continue lessons ⇒ သင်ခန်းစာ ဆက်ရန်
+Start lessons ⇒ သင်ခန်းစာ စရန်
+Go to Module #1 ⇒ Module #1 သို့
+Open the course ⇒ သင်တန်းကို ဖွင့်ရန်
+Practise coding ⇒ Code လေ့ကျင့်ရန်
+Quick quiz ⇒ ဉာဏ်စမ်းတို
+Module #1 opens when you finish the modules before it. Practice and quizzes are open now. ⇒ Module #1 သည် ရှေ့က module များ ပြီးမှ ပွင့်ပါမည်။ လေ့ကျင့်ခန်းနှင့် ဉာဏ်စမ်းကို ယခု လုပ်နိုင်သည်။
+Exploration hub ⇒ ရှာဖွေလေ့လာရေး
+Discover ⇒ ရှာဖွေ
+Today ⇒ ဒီနေ့
+Awards ⇒ ဆုများ
+Next lesson, Module #1 ⇒ နောက်သင်ခန်းစာ၊ Module #1
+Python learning roadmap ⇒ Python သင်ယူမှု လမ်းပြမြေပုံ
+#1 of #2 steps ⇒ အဆင့် #2 ခုအနက် #1 ခု
+#1 of #2 steps, you are here ⇒ အဆင့် #2 ခုအနက် #1 ခု၊ သင် ဤနေရာတွင်
+More to explore ⇒ နောက်ထပ် လေ့လာစရာများ
+All #1 course modules ⇒ သင်တန်း module #1 ခုလုံး
+Coding practice ⇒ Code လေ့ကျင့်ခန်း
+AI roadmap and projects ⇒ AI လမ်းပြမြေပုံနှင့် ပရောဂျက်များ
+Daily challenges ⇒ နေ့စဉ် စိန်ခေါ်မှုများ
+Knowledge question ⇒ ဗဟုသုတ မေးခွန်း
+The question didn't load. Reload the page to try again. ⇒ မေးခွန်း မပွင့်ပါ။ စာမျက်နှာကို ပြန်ဖွင့်ကြည့်ပါ။
+Loading the question… ⇒ မေးခွန်းကို ဖွင့်နေသည်…
+Roadmap steps ⇒ လမ်းပြမြေပုံ အဆင့်များ
+Coding challenges solved ⇒ ဖြေရှင်းပြီး code စိန်ခေါ်မှုများ
+Streak freezes ⇒ ရက်ဆက်ကာကွယ်မှုများ
+XP this week ⇒ ဒီအပတ် XP
+See the leaderboard ⇒ အဆင့်ဇယား ကြည့်ရန်
+AI learning assistant ⇒ AI သင်ယူမှု အကူ
+#1 left today ⇒ ဒီနေ့ #1 ခု ကျန်
+Ask ⇒ မေးရန်
+Homework ⇒ အိမ်စာ
+Quiz ⇒ ဉာဏ်စမ်း
+Daily ⇒ နေ့စဉ်
+Hi, I'm Pip. Ask me anything about Python and I'll show you with a small example. ⇒ မင်္ဂလာပါ၊ Pip ပါ။ Python အကြောင်း ကြိုက်တာမေးပါ၊ ဥပမာလေးနဲ့ ပြပေးပါမယ်။
+What is a variable? ⇒ Variable ဆိုတာ ဘာလဲ။
+When do I use a list or a dictionary? ⇒ List နဲ့ dictionary ကို ဘယ်အချိန် သုံးရမလဲ။
+How does a for loop work? ⇒ for loop က ဘယ်လို အလုပ်လုပ်လဲ။
+Ask a Python question… ⇒ Python မေးခွန်း မေးပါ…
+Paste your task and what you've tried. I won't write the answer, but we'll get there step by step. ⇒ သင့်အိမ်စာနဲ့ စမ်းထားတာကို ကူးထည့်ပါ။ အဖြေကို ရေးမပေးပေမယ့် တစ်ဆင့်ချင်း အတူသွားပါမယ်။
+Help me understand the task ⇒ မေးခွန်းကို နားလည်အောင် ကူညီပါ
+Where should I start? ⇒ ဘယ်က စရမလဲ။
+Check my plan ⇒ ကျွန်ုပ်၏ အစီအစဉ်ကို စစ်ပေးပါ
+Describe your homework… ⇒ သင့်အိမ်စာကို ရေးပါ…
+Lessons about this ⇒ ဤအကြောင်း သင်ခန်းစာများ
+Clear the chat ⇒ စကားဝိုင်းကို ရှင်းရန်
+Run your code here to find the error, or paste an error message you already have. ⇒ အမှားကို ရှာရန် သင့် code ကို ဤနေရာတွင် run ပါ၊ သို့မဟုတ် ရှိပြီးသား အမှားစာကို ကူးထည့်ပါ။
+Run and explain ⇒ Run ပြီး ရှင်းပြရန်
+Try an example ⇒ ဥပမာ စမ်းကြည့်ရန်
+It ran without an error. ⇒ အမှားမရှိဘဲ run ပြီးပါပြီ။
+Error message ⇒ အမှားစာ
+Look at line #1: ⇒ စာကြောင်း #1 ကို ကြည့်ပါ -
+Ask Pip to explain more ⇒ Pip ကို ပိုရှင်းပြခိုင်းရန်
+Explain what is wrong with my code. ⇒ ကျွန်ုပ်၏ code မှာ ဘာမှားနေသည်ကို ရှင်းပြပါ။
+Right answer ⇒ အဖြေမှန်
+Five quick questions with instant feedback. This is a warm-up; the quizzes inside lessons earn XP. ⇒ ချက်ချင်း အဖြေစစ်ပေးသော မေးခွန်းတို ငါးခု။ ဤသည်မှာ အစပျိုးလေ့ကျင့်ခန်းဖြစ်ပြီး XP ကို သင်ခန်းစာထဲရှိ ဉာဏ်စမ်းများမှ ရသည်။
+Start the quiz ⇒ ဉာဏ်စမ်း စရန်
+The questions didn't load. ⇒ မေးခွန်းများ မပွင့်ပါ။
+Loading the questions… ⇒ မေးခွန်းများကို ဖွင့်နေသည်…
+Perfect score. You're ready for the real thing. ⇒ အမှတ်ပြည့် ရပါသည်။ တကယ့်ဉာဏ်စမ်းအတွက် အဆင်သင့်ဖြစ်ပါပြီ။
+Good work. One more round will make it stick. ⇒ တော်ပါတယ်။ နောက်တစ်ကြိမ် လုပ်လျှင် ပိုမှတ်မိပါမည်။
+A good start. Read the lessons on this topic, then try again. ⇒ အစကောင်းပါသည်။ ဤခေါင်းစဉ်၏ သင်ခန်းစာများကို ဖတ်ပြီး ထပ်စမ်းပါ။
+Play again ⇒ ထပ်လုပ်ရန်
+Choose a topic ⇒ ခေါင်းစဉ် ရွေးရန်
+Quiz progress ⇒ ဉာဏ်စမ်း တိုးတက်မှု
+Next question ⇒ နောက်မေးခွန်း
+See your score ⇒ သင့်ရမှတ် ကြည့်ရန်
+Today's challenge ⇒ ဒီနေ့ စိန်ခေါ်မှု
+$1, Easy ⇒ $1၊ လွယ်
+$1, Medium ⇒ $1၊ အလယ်အလတ်
+$1, Hard ⇒ $1၊ ခက်
+You solved this one. Come back tomorrow for a new challenge. ⇒ ဤတစ်ခုကို ဖြေရှင်းပြီးပါပြီ။ စိန်ခေါ်မှုအသစ်အတွက် မနက်ဖြန် ပြန်လာပါ။
+Write the code, run it safely, and pass the tests to earn #1 XP. ⇒ Code ရေးပါ၊ လုံခြုံစွာ run ပါ၊ စစ်ဆေးမှုများ အောင်လျှင် #1 XP ရပါမည်။
+Open it again ⇒ ပြန်ဖွင့်ရန်
+Start the challenge ⇒ စိန်ခေါ်မှု စရန်
+Earlier this week ⇒ ဒီအပတ် အစောပိုင်း
+New achievements ⇒ အောင်မြင်မှု အသစ်များ
+New achievement ⇒ အောင်မြင်မှု အသစ်
+You reached level #1 ⇒ အဆင့် #1 ရောက်ပါပြီ
+You also reached level #1. ⇒ အဆင့် #1 လည်း ရောက်ပါပြီ။
+Python couldn't read this code, so it never started running. ⇒ Python သည် ဤ code ကို ဖတ်၍မရသောကြောင့် စပြီး run မရပါ။
+Look at the marked line and the one above it for a missing colon, quote or bracket. ⇒ ပြထားသော စာကြောင်းနှင့် အထက်စာကြောင်းတွင် colon, quote သို့မဟုတ် bracket ကျန်နေသလား ကြည့်ပါ။
+The spaces at the start of a line don't match the block it belongs to. ⇒ စာကြောင်းအစရှိ နေရာလွတ်များသည် ၎င်းပါဝင်သော block နှင့် မကိုက်ပါ။
+Indent the lines inside if, for, while and def by four spaces, and keep them equal. ⇒ if, for, while နှင့် def အတွင်းရှိ စာကြောင်းများကို space လေးခုစီ ညီညီ ချန်ပါ။
+The code mixes tabs and spaces. ⇒ Code တွင် tab နှင့် space ရောနေသည်။
+Use four spaces for every indent. ⇒ Indent တိုင်းအတွက် space လေးခု သုံးပါ။
+Python doesn't know this name yet. ⇒ Python သည် ဤနာမည်ကို မသိသေးပါ။
+Check the spelling and capitals, and give the variable a value before you use it. Text needs quotes. ⇒ စာလုံးပေါင်းနှင့် အကြီးအသေးကို စစ်ပြီး မသုံးမီ variable ကို တန်ဖိုးပေးပါ။ စာသားအတွက် quote လိုသည်။
+A function uses a variable before giving it a value. ⇒ Function သည် variable ကို တန်ဖိုးမပေးမီ သုံးနေသည်။
+Set the variable at the top of the function, or pass it in as a parameter. ⇒ Variable ကို function ၏ ထိပ်တွင် သတ်မှတ်ပါ၊ သို့မဟုတ် parameter အဖြစ် ပေးပါ။
+A value has the wrong type for this operation. ⇒ ဤလုပ်ဆောင်ချက်အတွက် တန်ဖိုး၏ type မမှန်ပါ။
+Check the types with type(). Turn a number into text with str(), or text into a number with int(). ⇒ type() ဖြင့် type ကို စစ်ပါ။ ကိန်းကို စာသားပြောင်းရန် str()၊ စာသားကို ကိန်းပြောင်းရန် int() သုံးပါ။
+The type is right, but the value can't be used here. ⇒ Type မှန်သော်လည်း ဤတန်ဖိုးကို ဒီနေရာတွင် သုံး၍မရပါ။
+Look at the value itself. For example, int() only accepts text that contains a whole number. ⇒ တန်ဖိုးကိုယ်တိုင်ကို ကြည့်ပါ။ ဥပမာ int() သည် ကိန်းပြည့်ပါသော စာသားကိုသာ လက်ခံသည်။
+The position is past the end of the list or text. ⇒ နေရာအမှတ်သည် list သို့မဟုတ် စာသား၏ အဆုံးကို ကျော်နေသည်။
+Positions start at 0, so the last one is len(items) - 1. ⇒ နေရာအမှတ်သည် 0 မှ စသောကြောင့် နောက်ဆုံးသည် len(items) - 1 ဖြစ်သည်။
+The dictionary has no such key. ⇒ Dictionary တွင် ဤ key မရှိပါ။
+Check the key's spelling, or use .get() to allow for a missing key. ⇒ Key ၏ စာလုံးပေါင်းကို စစ်ပါ၊ သို့မဟုတ် key မရှိနိုင်လျှင် .get() သုံးပါ။
+This value has no method or attribute with that name. ⇒ ဤတန်ဖိုးတွင် ထိုနာမည်ရှိ method သို့မဟုတ် attribute မရှိပါ။
+Check the spelling and the value's type. A value of None often causes this. ⇒ စာလုံးပေါင်းနှင့် တန်ဖိုး၏ type ကို စစ်ပါ။ None ကြောင့် ဖြစ်လေ့ရှိသည်။
+The code divides by zero. ⇒ Code သည် သုညဖြင့် စားနေသည်။
+Check that the number below the line isn't 0 before you divide. ⇒ မစားမီ စားကိန်းသည် 0 မဟုတ်ကြောင်း စစ်ပါ။
+Python can't find the module you want to import. ⇒ Import လုပ်လိုသော module ကို Python ရှာမတွေ့ပါ။
+Check the module's spelling, and install it if it isn't part of Python. ⇒ Module ၏ စာလုံးပေါင်းကို စစ်ပါ၊ Python တွင် မပါလျှင် တပ်ဆင်ပါ။
+The module exists, but it doesn't have what you want to import. ⇒ Module ရှိသော်လည်း import လုပ်လိုသည့်အရာ မပါပါ။
+Check the spelling of the name after import. ⇒ import နောက်ရှိ နာမည်၏ စာလုံးပေါင်းကို စစ်ပါ။
+There is no file at that path. ⇒ ထိုနေရာတွင် ဖိုင်မရှိပါ။
+Check the file name and the folder your program runs in. ⇒ ဖိုင်နာမည်နှင့် ပရိုဂရမ် run နေသော folder ကို စစ်ပါ။
+A function kept calling itself without stopping. ⇒ Function သည် မရပ်ဘဲ မိမိကိုယ်ကို ထပ်ခါထပ်ခါ ခေါ်နေသည်။
+Add a case that returns without calling the function again, and make sure it is reached. ⇒ Function ကို ထပ်မခေါ်ဘဲ return လုပ်သော အခြေအနေတစ်ခု ထည့်ပြီး ၎င်းသို့ ရောက်ကြောင်း သေချာပါစေ။
+input() had nothing left to read. ⇒ input() ဖတ်ရန် ဘာမှမကျန်ပါ။
+Give the program a line of input for each input() call. ⇒ input() တစ်ခုစီအတွက် စာတစ်ကြောင်း ပေးပါ။
+A check in the code was false. ⇒ Code ထဲရှိ စစ်ဆေးမှုတစ်ခု မမှန်ပါ။
+Compare the value you got with the value the check expects. ⇒ သင်ရသော တန်ဖိုးကို စစ်ဆေးမှုက မျှော်လင့်သော တန်ဖိုးနှင့် နှိုင်းယှဉ်ပါ။
+The program stopped because of an error that isn't in the built-in guide. ⇒ လမ်းညွှန်တွင် မပါသော အမှားကြောင့် ပရိုဂရမ် ရပ်သွားသည်။
+Read the last line of the message, then ask Pip about it. ⇒ အမှားစာ၏ နောက်ဆုံးစာကြောင်းကို ဖတ်ပြီး Pip ကို မေးပါ။
+
+// ---- Shared frame, search, help and welcome ----
+Overview ⇒ ခြုံငုံကြည့်ရန်
+Python course ⇒ Python သင်တန်း
+Help ⇒ အကူအညီ
+$1, your profile ⇒ $1၊ သင့်ကိုယ်ရေး
+Your profile ⇒ သင့်ကိုယ်ရေး
+Your day ⇒ သင့်နေ့
+More pages ⇒ အခြားစာမျက်နှာများ
+/ #1 XP ⇒ / #1 XP
+Search lessons and challenges ⇒ သင်ခန်းစာနှင့် စိန်ခေါ်မှုများ ရှာရန်
+Page ⇒ စာမျက်နှာ
+Go to ⇒ သွားရန်
+Results ⇒ ရလဒ်များ
+Search didn't load. Check your connection. ⇒ ရှာဖွေမှု မပွင့်ပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ပါ။
+Getting the list of lessons… ⇒ သင်ခန်းစာစာရင်းကို ယူနေသည်…
+Nothing has that name. Try one word, such as "loop" or "list". ⇒ ထိုအမည်ဖြင့် မတွေ့ပါ။ "loop" သို့မဟုတ် "list" ကဲ့သို့ စကားလုံးတစ်လုံးဖြင့် စမ်းကြည့်ပါ။
+Where to learn ⇒ ဘယ်မှာ သင်မလဲ
+What the numbers mean ⇒ ဂဏန်းများ၏ အဓိပ္ပာယ်
+When you're stuck ⇒ မဆက်နိုင်တော့သည့်အခါ
+Short lessons, a few minutes each, with exercises you answer as you go. Start here if you're new to programming. ⇒ မိနစ်အနည်းငယ်စာ သင်ခန်းစာတိုများနှင့် တစ်ဆင့်ချင်း ဖြေရသော လေ့ကျင့်ခန်းများ။ Programming ကို အခုမှ စလေ့လာသူများ ဤနေရာမှ စပါ။
+Sixteen modules in depth: reading, quizzes, exams, projects and a certificate for each module. ⇒ အသေးစိတ် module 16 ခု - ဖတ်စာ၊ quiz၊ စာမေးပွဲ၊ ပရောဂျက်နှင့် module တစ်ခုစီအတွက် လက်မှတ်။
+Write real code and check it against tests. Good once you know the basics. ⇒ Code အစစ်ရေးပြီး စစ်ဆေးမှုများဖြင့် စစ်ပါ။ အခြေခံ သိပြီးသူများအတွက် သင့်တော်သည်။
+What to learn after Python to build AI products, with tutorials and projects. ⇒ AI ထုတ်ကုန်များ တည်ဆောက်ရန် Python ပြီးနောက် ဘာလေ့လာရမည်ကို သင်ခန်းစာများ၊ ပရောဂျက်များဖြင့် ပြသည်။
+Points for finishing lessons, quizzes and challenges. They raise your level. ⇒ သင်ခန်းစာ၊ quiz နှင့် စိန်ခေါ်မှုများ ပြီးလျှင် ရသော အမှတ်များ။ သင့်အဆင့်ကို မြှင့်ပေးသည်။
+Streak ⇒ ဆက်တိုက်ရက်
+How many days in a row you have learned something. ⇒ သင် ရက်ဆက်တိုက် လေ့လာခဲ့သော ရက်အရေအတွက်။
+Streak freeze ⇒ ရက်ဆက်ကာကွယ်မှု
+Covers a day you miss, so your streak survives. You get one every seven days of streak and can hold two. ⇒ သင်လွတ်သွားသော ရက်ကို ဖုံးပေးသဖြင့် ဆက်တိုက်ရက် မပျက်ပါ။ ခုနစ်ရက် ဆက်တိုက်တိုင်း တစ်ခုရပြီး နှစ်ခုအထိ သိမ်းထားနိုင်သည်။
+Hearts ⇒ အသည်းများ
+A wrong answer costs one. They come back every 30 minutes, or when you practise a lesson you've finished. ⇒ အဖြေမှားလျှင် တစ်ခု လျော့သည်။ မိနစ် 30 တိုင်း သို့မဟုတ် ပြီးထားသော သင်ခန်းစာကို ပြန်လေ့ကျင့်လျှင် ပြန်ရသည်။
+Three small tasks each day for extra XP. ⇒ XP အပိုရရန် နေ့စဉ် တာဝန်ငယ် သုံးခု။
+Press "Ask Pip" in a lesson or challenge. Pip gives hints and explains errors, but won't hand you the answer. ⇒ သင်ခန်းစာ သို့မဟုတ် စိန်ခေါ်မှုထဲရှိ "Pip ကို မေးရန်" ကို နှိပ်ပါ။ Pip က အရိပ်အမြွက်ပေးပြီး အမှားများကို ရှင်းပြမည်၊ သို့သော် အဖြေကို တိုက်ရိုက်မပေးပါ။
+Welcome to Python Academy ⇒ Python Academy မှ ကြိုဆိုပါသည်
+I'm Pip, and I'll help you learn Python. Two quick questions first. ⇒ ကျွန်တော်က Pip ပါ။ Python လေ့လာရာမှာ ကူညီပေးပါမယ်။ အရင်ဆုံး မေးခွန်းတိုနှစ်ခု မေးပါရစေ။
+How much do you want to do each day? ⇒ တစ်နေ့လျှင် ဘယ်လောက် လုပ်ချင်ပါသလဲ။
+One short lesson earns up to 50 XP. You can change this in Settings. ⇒ သင်ခန်းစာတိုတစ်ခုတွင် 50 XP အထိ ရနိုင်သည်။ ၎င်းကို ဆက်တင်များတွင် ပြောင်းနိုင်သည်။
+Where do you want to begin? ⇒ ဘယ်ကနေ စချင်ပါသလဲ။
+I'm new to programming ⇒ Programming ကို အခုမှ စလေ့လာသူပါ
+Begin with a five-minute lesson. ⇒ ငါးမိနစ်စာ သင်ခန်းစာဖြင့် စပါ။
+I want the full course ⇒ သင်တန်းအပြည့်အစုံ လိုချင်ပါသည်
+Sixteen modules, from the first line to certificates. ⇒ ပထမဆုံး code စာကြောင်းမှ လက်မှတ်အထိ module 16 ခု။
+I already know some Python ⇒ Python အနည်းငယ် သိပြီးသားပါ
+Go straight to writing code. ⇒ Code ရေးခြင်းကို တန်းသွားပါ။
+Look around first ⇒ အရင် လှည့်ကြည့်မည်
+This didn't load ⇒ ၎င်း မပွင့်ပါ
+The site can't reach its server. Check your connection and try again. ⇒ ဆာဗာကို ဆက်သွယ်၍မရပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ပြီး ထပ်စမ်းပါ။
+The site is open, but its server isn't answering. Wait a moment, then try again. ($1) ⇒ ဆိုက်ပွင့်နေသော်လည်း ဆာဗာက မတုံ့ပြန်ပါ။ ခဏစောင့်ပြီး ထပ်စမ်းပါ။ ($1)
+There's no page here ⇒ ဤနေရာတွင် စာမျက်နှာမရှိပါ
+Go to the home page ⇒ ပင်မစာမျက်နှာသို့
+The address may be mistyped, or the page has moved. Search finds any lesson by its name. ⇒ လိပ်စာ မှားရိုက်ထားခြင်း သို့မဟုတ် စာမျက်နှာ ရွှေ့ထားခြင်း ဖြစ်နိုင်သည်။ ရှာဖွေမှုဖြင့် သင်ခန်းစာကို အမည်ဖြင့် ရှာနိုင်သည်။
+
+// ---- Home ----
+Learning path, Unit #1 ⇒ သင်ယူမှုလမ်းကြောင်း၊ အခန်း #1
+Python course, Module #1 ⇒ Python သင်တန်း၊ Module #1
+You've finished every lesson ⇒ သင်ခန်းစာအားလုံး ပြီးပါပြီ
+Keep your skills fresh with a coding challenge. ⇒ Code စိန်ခေါ်မှုတစ်ခုဖြင့် သင့်ကျွမ်းကျင်မှုကို ဆက်ထိန်းပါ။
+Ways to learn ⇒ လေ့လာနည်းများ
+Python by topic ⇒ ခေါင်းစဉ်အလိုက် Python
+One a day ⇒ တစ်နေ့တစ်ခု
+Question of the day ⇒ ယနေ့မေးခွန်း
+The question didn't load. ⇒ မေးခွန်း မပွင့်ပါ။
+The topics didn't load ⇒ ခေါင်းစဉ်များ မပွင့်ပါ
+Stuck on an error? Press Ask Pip and I'll explain it. ⇒ အမှားတစ်ခုမှာ မဆက်နိုင်ဘူးလား။ "Pip ကို မေးရန်" ကို နှိပ်ပါ၊ ရှင်းပြပေးပါမယ်။
+Each shape around me is a part of Python. Pick one! ⇒ ကျွန်တော့်ပတ်လည်က ပုံတစ်ခုစီဟာ Python ရဲ့ အစိတ်အပိုင်းတစ်ခုပါ။ တစ်ခုရွေးပါ!
+Your AI learning assistant: questions, homework, error messages and quick quizzes. ⇒ သင်၏ AI သင်ယူမှုလက်ထောက် - မေးခွန်းများ၊ အိမ်စာ၊ အမှားစာများနှင့် quiz တိုများ။
+
+// ---- Learning path, lesson and quiz screens ----
+Thirteen units of short lessons. Each step opens when you finish the one before it. ⇒ သင်ခန်းစာတိုများပါသော အခန်း 13 ခန်း။ ရှေ့အဆင့် ပြီးမှ နောက်အဆင့် ပွင့်သည်။
+You've finished every unit ⇒ အခန်းအားလုံး ပြီးပါပြီ
+steps done ⇒ အဆင့် ပြီး
+, locked ⇒ ၊ ပိတ်ထားသည်
+Finish the steps above to open this one ⇒ ၎င်းကိုဖွင့်ရန် အထက်ပါအဆင့်များကို ပြီးအောင်လုပ်ပါ
+Leave the lesson ⇒ သင်ခန်းစာမှ ထွက်ရန်
+Leave lesson ⇒ သင်ခန်းစာမှ ထွက်မည်
+(practice) ⇒ (လေ့ကျင့်)
+Unit #1, $1 ⇒ အခန်း #1၊ $1
+#1 exercises, up to #2 XP ⇒ လေ့ကျင့်ခန်း #1 ခု၊ #2 XP အထိ
+Try a coding challenge ⇒ Code စိန်ခေါ်မှုတစ်ခု စမ်းရန်
+Leave the quiz? ⇒ Quiz မှ ထွက်မလား။
+Leave quiz ⇒ Quiz မှ ထွက်မည်
+Keep going ⇒ ဆက်လုပ်မည်
+Your answers so far won't be saved. ⇒ ယခုအထိ ဖြေထားသည်များကို မသိမ်းပါ။
+Leave the exam ⇒ စာမေးပွဲမှ ထွက်ရန်
+Leave the exam? ⇒ စာမေးပွဲမှ ထွက်မလား။
+Leave exam ⇒ စာမေးပွဲမှ ထွက်မည်
+Your answers will be lost, and this attempt won't count. ⇒ သင့်အဖြေများ ပျောက်မည်၊ ဤကြိုးစားမှုကိုလည်း မရေတွက်ပါ။
++#1 XP, #2-day streak. Level up! ⇒ +#1 XP၊ #2 ရက် ဆက်တိုက်။ အဆင့်တက်ပြီ!
++#1 XP, #2-day streak ⇒ +#1 XP၊ #2 ရက် ဆက်တိုက်
++#1 XP. Level up! ⇒ +#1 XP။ အဆင့်တက်ပြီ!
+Revision: $1 ⇒ ပြန်လည်လေ့ကျင့်ခြင်း: $1
+Pip's chat is switched off on this server. The hints and explanations in the lessons still work. ⇒ ဤဆာဗာတွင် Pip နှင့် စကားပြောခြင်းကို ပိတ်ထားသည်။ သင်ခန်းစာများထဲရှိ အရိပ်အမြွက်နှင့် ရှင်းလင်းချက်များ အလုပ်လုပ်ဆဲ ဖြစ်သည်။
+
+// ---- Course pages ----
+The course has no page at this address. ⇒ ဤလိပ်စာတွင် သင်တန်းစာမျက်နှာ မရှိပါ။
+Exam, test and project ⇒ စာမေးပွဲ၊ စစ်ဆေးမှုနှင့် ပရောဂျက်
+How the course works ⇒ သင်တန်း အစီအစဉ်
+#1 modules over #2 weeks, if you study $1. ⇒ $1 လေ့လာလျှင် #2 ပတ်အတွင်း module #1 ခု ပြီးမည်။
+Pass each lesson's quiz with #1% to open the next lesson. ⇒ နောက်သင်ခန်းစာကို ဖွင့်ရန် သင်ခန်းစာတစ်ခုစီ၏ quiz ကို #1% ဖြင့် အောင်ပါ။
+Finish a module's exam, practical test and project to earn its certificate. ⇒ Module ၏ စာမေးပွဲ၊ လက်တွေ့စစ်ဆေးမှုနှင့် ပရောဂျက်ကို ပြီးအောင်လုပ်လျှင် လက်မှတ် ရမည်။
+Project ideas for after each module ⇒ Module တစ်ခုစီပြီးနောက် လုပ်ရန် ပရောဂျက်များ
+After Module #1 ⇒ Module #1 ပြီးနောက်
+This module opens when you finish the one before it. You can look at what's inside. ⇒ ရှေ့ module ပြီးမှ ဤ module ပွင့်မည်။ အထဲတွင် ဘာပါသည်ကို ကြည့်နိုင်သည်။
+#1 of #2 passed ⇒ #2 ခုအနက် #1 ခု အောင်
+Challenge solved ⇒ စိန်ခေါ်မှု ဖြေရှင်းပြီး
+To master a lesson, pass its quiz with #1%, solve 80% of its exercises and finish its challenge. ⇒ သင်ခန်းစာတစ်ခုကို ကျွမ်းကျင်ရန် quiz ကို #1% ဖြင့်အောင်၊ လေ့ကျင့်ခန်း 80% ဖြေရှင်း၊ စိန်ခေါ်မှုကို ပြီးအောင်လုပ်ပါ။
+Finish the module ⇒ Module ကို ပြီးအောင်လုပ်ပါ
+Pass all three to earn 50 XP and a certificate. ⇒ သုံးခုလုံး အောင်လျှင် 50 XP နှင့် လက်မှတ် ရမည်။
+Pass every lesson quiz in this module to open these. ⇒ ၎င်းတို့ကိုဖွင့်ရန် ဤ module ရှိ သင်ခန်းစာ quiz အားလုံးကို အောင်ပါ။
+#1 questions from every lesson. You need #2% to pass, and can retake it as often as you like. ⇒ သင်ခန်းစာအားလုံးမှ မေးခွန်း #1 ခု။ အောင်ရန် #2% လိုပြီး ကြိုက်သလောက် ပြန်ဖြေနိုင်သည်။
+Passed, #1 attempts ⇒ အောင်ပြီ၊ #1 ကြိမ် ဖြေထား
+Passed, #1 attempt ⇒ အောင်ပြီ၊ #1 ကြိမ် ဖြေထား
+Not passed yet, #1 attempts ⇒ မအောင်သေးပါ၊ #1 ကြိမ် ဖြေထား
+Not passed yet, #1 attempt ⇒ မအောင်သေးပါ၊ #1 ကြိမ် ဖြေထား
+Passed ⇒ အောင်ပြီ
+Finished ⇒ ပြီးပြီ
+A guided program that brings the whole module together. ⇒ Module တစ်ခုလုံးကို ပေါင်းစပ်ထားသော လမ်းညွှန်ပါ ပရိုဂရမ်တစ်ခု။
+About #1 minutes ⇒ #1 မိနစ်ခန့်
+What you'll learn ⇒ လေ့လာရမည့်အရာများ
+Each one is checked with tests. Solve 80% of them, plus the challenge, to master this lesson. ⇒ တစ်ခုစီကို စစ်ဆေးမှုများဖြင့် စစ်သည်။ ဤသင်ခန်းစာကို ကျွမ်းကျင်ရန် 80% နှင့် စိန်ခေါ်မှုကို ဖြေရှင်းပါ။
+
+// ---- Coding practice ----
+Back to coding practice ⇒ Code လေ့ကျင့်ခန်းသို့
+There's no challenge with that name ⇒ ထိုအမည်ဖြင့် စိန်ခေါ်မှု မရှိပါ
+The challenge didn't load ⇒ စိန်ခေါ်မှု မပွင့်ပါ
+The challenges didn't load ⇒ စိန်ခေါ်မှုများ မပွင့်ပါ
+Ctrl or ⌘ + Enter runs your code. Add Shift to submit. ⇒ Ctrl သို့မဟုတ် ⌘ + Enter ဖြင့် code run နိုင်သည်။ တင်သွင်းရန် Shift ပါ ထပ်နှိပ်ပါ။
+Code can't run right now: the code runner is offline on this server. Your code is saved in this browser. ⇒ ယခု code run ၍မရပါ - ဤဆာဗာတွင် code run သည့်စနစ် ပိတ်နေသည်။ သင့် code ကို ဤ browser တွင် သိမ်းထားသည်။
+Code can't run right now: the code runner is offline on this server. You can still read the challenges and write your solution. ⇒ ယခု code run ၍မရပါ - ဤဆာဗာတွင် code run သည့်စနစ် ပိတ်နေသည်။ စိန်ခေါ်မှုများကို ဖတ်ပြီး အဖြေရေးထားနိုင်သည်။
+Reset your code? ⇒ သင့် code ကို မူလအတိုင်း ပြန်ထားမလား။
+Your changes will be replaced by the starter code. ⇒ သင်ပြင်ထားသည်များ ပျောက်ပြီး အစ code ပြန်ရောက်မည်။
+Keep my code ⇒ ကျွန်ုပ်၏ code ကို ထားမည်
+Code reset ⇒ Code ကို မူလအတိုင်း ပြန်ထားပြီး
+You solved it, so full solutions are OK ⇒ ဖြေရှင်းပြီးဖြစ်၍ အဖြေအပြည့်အစုံ မေးနိုင်သည်
+raises $1 ⇒ $1 အမှား ဖြစ်စေသည်
+gives ⇒ ရလဒ်
+#1 ms ⇒ #1 ms
+New ones on Monday ⇒ တနင်္လာနေ့တွင် အသစ်ရမည်
+Write real Python and check it against tests. Your code runs safely, away from your computer. ⇒ Python အစစ်ရေးပြီး စစ်ဆေးမှုများဖြင့် စစ်ပါ။ သင့် code သည် သင့်ကွန်ပျူတာနှင့် သီးခြားစီ လုံခြုံစွာ run သည်။
+All done ⇒ အားလုံး ပြီးပါပြီ
+All challenges ⇒ စိန်ခေါ်မှုအားလုံး
+Any difficulty ⇒ အခက်အခဲ အားလုံး
+#1 challenge ⇒ စိန်ခေါ်မှု #1 ခု
+#1 challenges ⇒ စိန်ခေါ်မှု #1 ခု
+No challenges match ⇒ ကိုက်ညီသော စိန်ခေါ်မှု မရှိပါ
+Try fewer filters or another word. ⇒ စစ်ထုတ်မှု လျှော့ပါ သို့မဟုတ် အခြားစကားလုံးဖြင့် စမ်းပါ။
+None yet ⇒ မရှိသေးပါ
+None yet. ⇒ မရှိသေးပါ။
+Submitted solutions ⇒ တင်သွင်းထားသော အဖြေများ
+No time yet ⇒ အချိန် မရှိသေးပါ
+
+// ---- Leaderboard, settings and profile ----
+XP earned since Monday. Everyone starts again from zero each week. ⇒ တနင်္လာနေ့မှစ၍ ရသော XP။ အပတ်တိုင်း အားလုံး သုညမှ ပြန်စသည်။
+You appear as "Anonymous learner". ⇒ သင့်ကို "အမည်မဖော်သူ" ဟု ပြထားသည်။
+Choose a name ⇒ အမည်ရွေးရန်
+Settings saved ⇒ ဆက်တင်များ သိမ်းပြီးပါပြီ
+Shown on the leaderboards and your certificates. Leave it empty to stay anonymous. ⇒ အဆင့်ဇယားများနှင့် လက်မှတ်များတွင် ပြပါမည်။ အမည်မဖော်လိုလျှင် အလွတ်ထားပါ။
+For example, Ada ⇒ ဥပမာ Ada
+You have unsaved changes ⇒ မသိမ်းရသေးသော ပြောင်းလဲမှုများ ရှိသည်
+Save changes ⇒ ပြောင်းလဲမှုများ သိမ်းရန်
+Changes the whole site, lessons included. ⇒ သင်ခန်းစာများအပါအဝင် ဆိုက်တစ်ခုလုံး ပြောင်းမည်။
+Light, dark, or whichever your device uses. ⇒ အလင်း၊ အမှောင် သို့မဟုတ် သင့်စက်အတိုင်း။
+Your progress belongs to this browser. If you clear its data, or use another device, you start again. ⇒ သင့်တိုးတက်မှုကို ဤ browser နှင့် ချိတ်ထားသည်။ Browser data ကို ဖျက်လျှင် သို့မဟုတ် အခြားစက်သုံးလျှင် အစမှ ပြန်စရမည်။
+Your numbers ⇒ သင့်ကိန်းဂဏန်းများ
+#1 of #2 earned ⇒ #2 ခုအနက် #1 ခု ရပြီ
+Learning path by unit ⇒ အခန်းအလိုက် သင်ယူမှုလမ်းကြောင်း
+Classic challenges you solved ⇒ သင်ဖြေရှင်းပြီးသော မူလစိန်ခေါ်မှုများ
+The list didn't load. ⇒ စာရင်း မပွင့်ပါ။
+Try your first one ⇒ ပထမဆုံးတစ်ခု စမ်းကြည့်ရန်
+Goal #1 ⇒ ပန်းတိုင် #1
+Last 12 weeks ⇒ နောက်ဆုံး 12 ပတ်
+#1 active day ⇒ လေ့လာသော ရက် #1 ရက်
+#1 active days ⇒ လေ့လာသော ရက် #1 ရက်
+No XP ⇒ XP မရှိ
+Some ⇒ အနည်းငယ်
+Goal reached ⇒ ပန်းတိုင်ပြည့်
+Freeze used ⇒ ကာကွယ်မှု သုံးထား
+
+// ---- AI roadmap ----
+Roadmap progress cleared ⇒ လမ်းပြမြေပုံ တိုးတက်မှုကို ရှင်းပြီးပါပြီ
+Time estimates are rough and vary with your background. ⇒ အချိန်ခန့်မှန်းချက်များသည် အကြမ်းဖျင်းသာဖြစ်ပြီး သင့်အတွေ့အကြုံပေါ် မူတည်သည်။
+Back to the challenges ⇒ စိန်ခေါ်မှုများသို့
+Solutions (locked) ⇒ အဖြေများ (ပိတ်ထားသည်)
+You now have #1 points. Your rank: $1. ⇒ ယခု #1 မှတ် ရှိသည်။ သင့်ရာထူး: $1။
+See other solutions ⇒ အခြားအဖြေများ ကြည့်ရန်
+Expert ⇒ ကျွမ်းကျင်
+#1 points ⇒ #1 မှတ်
+Runs in your browser ⇒ သင့် browser ထဲတွင် run သည်
+Run this on your computer ⇒ သင့်ကွန်ပျူတာတွင် run ပါ
+Full walk-through: how the code works, what to expect, and fixes ⇒ အပြည့်အစုံ - code အလုပ်လုပ်ပုံ၊ မျှော်လင့်ရမည့်ရလဒ်နှင့် ပြင်နည်းများ
+Clear your roadmap progress? ⇒ လမ်းပြမြေပုံ တိုးတက်မှုကို ရှင်းမလား။
+Every tick on the AI roadmap is removed. This can't be undone. Your lessons, XP and streak stay. ⇒ AI လမ်းပြမြေပုံရှိ အမှန်ခြစ်အားလုံး ပျောက်မည်။ ပြန်ယူ၍မရပါ။ သင့်သင်ခန်းစာ၊ XP နှင့် ဆက်တိုက်ရက်များ ကျန်နေမည်။
+Keep my progress ⇒ တိုးတက်မှုကို ထားမည်
+Clear all ticks ⇒ အမှန်ခြစ်အားလုံး ရှင်းမည်
+Hide topics ⇒ ခေါင်းစဉ်များ ဖျောက်ရန်
+Finish ⇒ ပြီးဆုံး
+, then ⇒ ၊ ထို့နောက်
+Add: $1 ⇒ ထည့်ရန်: $1
+Topics: $1 ⇒ ခေါင်းစဉ်များ: $1
+$1, #1 wk ⇒ $1၊ #1 ပတ်
+Pages: $1 ⇒ စာမျက်နှာများ: $1
+Python course: ⇒ Python သင်တန်း -
+
+// ---- Learning paths, playground, projects, community, statistics ----
+Courses ⇒ သင်တန်းများ
+Learning paths ⇒ သင်ယူမှုလမ်းကြောင်းများ
+Paths ⇒ လမ်းကြောင်း
+Python playground ⇒ Python စမ်းသပ်ခန်း
+Playground ⇒ စမ်းသပ်ခန်း
+Coding challenges ⇒ Code စိန်ခေါ်မှုများ
+AI tutor ⇒ AI နည်းပြ
+Projects ⇒ Project များ
+Project ⇒ Project
+Community ⇒ အသိုင်းအဝိုင်း
+Everything you've reached, and what you can reach next. ⇒ သင်ရရှိခဲ့သမျှနှင့် နောက်ထပ်ရနိုင်သည်များ။
+Level #1 ⇒ အဆင့် #1
+#1 XP ⇒ #1 XP
+#1 XP to level #2 ⇒ အဆင့် #2 ရောက်ရန် #1 XP လိုသည်
+Badges you've earned ⇒ သင်ရရှိထားသော တံဆိပ်များ
+None yet. Your first lesson earns you one. ⇒ မရှိသေးပါ။ ပထမသင်ခန်းစာက တစ်ခု ပေးမည်။
+Start it now ⇒ ယခု စရန်
+Still to earn ⇒ ရရန် ကျန်သည်များ
+How rewards work ⇒ ဆုများ ဘယ်လိုရသလဲ
+Back to the projects ⇒ Project များသို့ ပြန်သွားရန်
+This project builds on units you haven't finished: ⇒ ဤ project သည် သင်မပြီးသေးသော အခန်းများပေါ် အခြေခံသည် -
+. You can still try it now. ⇒ ။ ယခုလည်း စမ်းကြည့်နိုင်ပါသည်။
+See who's learning this week, and how others solved the same challenge. ⇒ ဒီအပတ် ဘယ်သူတွေ လေ့လာနေသည်နှင့် စိန်ခေါ်မှုတူကို အခြားသူများ ဘယ်လိုဖြေရှင်းသည်ကို ကြည့်ပါ။
+Shared solutions ⇒ မျှဝေထားသော အဖြေများ
+Solve a classic challenge and you can read how others did it, and vote for the best. ⇒ မူလစိန်ခေါ်မှုတစ်ခုကို ဖြေရှင်းလျှင် အခြားသူများ ဘယ်လိုလုပ်သည်ကို ဖတ်ပြီး အကောင်းဆုံးကို မဲပေးနိုင်သည်။
+Nobody has solved it yet ⇒ ဘယ်သူမှ မဖြေရှင်းရသေးပါ
+1 learner solved it ⇒ လေ့လာသူ 1 ဦး ဖြေရှင်းပြီး
+#1 learners solved it ⇒ လေ့လာသူ #1 ဦး ဖြေရှင်းပြီး
+Read solutions ⇒ အဖြေများ ဖတ်ရန်
+Solve it ⇒ ဖြေရှင်းရန်
+All classic challenges ⇒ မူလစိန်ခေါ်မှုအားလုံး
+Short lessons with exercises, from your first line of Python to AI. Start here if you're new to programming. ⇒ Python ပထမဆုံးစာကြောင်းမှ AI အထိ လေ့ကျင့်ခန်းပါသော သင်ခန်းစာတိုများ။ Programming အသစ်ဖြစ်လျှင် ဤနေရာမှ စပါ။
+Python in sixteen modules, in depth: reading, quizzes, exams, projects and certificates. Also a roadmap for AI. ⇒ Module ဆယ့်ခြောက်ခုဖြင့် Python ကို အသေးစိတ် - ဖတ်စာ၊ quiz၊ စာမေးပွဲ၊ project နှင့် လက်မှတ်များ။ AI အတွက် roadmap လည်း ပါသည်။
+An empty editor for trying things out. Nothing is marked. ⇒ စမ်းသပ်ရန် editor အလွတ်။ အမှတ်မပေးပါ။
+Whole programs close to real work. The ones you finish make up your portfolio. ⇒ တကယ့်အလုပ်နှင့် နီးစပ်သော program အပြည့်အစုံများ။ ပြီးသည်များက သင့် portfolio ဖြစ်လာသည်။
+From your first line of Python to your own AI app. A line on the map shows what a stage builds on. Choose a stage to see what's inside. ⇒ Python ပထမဆုံးစာကြောင်းမှ ကိုယ်ပိုင် AI app အထိ။ မြေပုံပေါ်က မျဉ်းသည် အဆင့်တစ်ခုက ဘာပေါ် အခြေခံသည်ကို ပြသည်။ အထဲတွင် ဘာပါသည်ကို ကြည့်ရန် အဆင့်တစ်ခု ရွေးပါ။
+Level: ⇒ အဆင့် -
+Builds on: ⇒ အခြေခံသည် -
+Units ⇒ အခန်းများ
+Subjects ⇒ ဘာသာရပ်များ
+Course module #1 ⇒ သင်တန်း module #1
+Build something with it ⇒ ၎င်းဖြင့် တစ်ခုခု တည်ဆောက်ပါ
+Six projects, easiest first ⇒ Project ခြောက်ခု၊ အလွယ်ဆုံးမှ စ၍
+Opens when you finish: ⇒ ဤဟာပြီးလျှင် ပွင့်မည် -
+Level up! You're now level #1. ⇒ အဆင့်တက်ပြီ! ယခု အဆင့် #1 ဖြစ်ပါပြီ။
+Loop and print ⇒ Loop နှင့် print
+Ask a question ⇒ မေးခွန်းတစ်ခု မေးရန်
+Count words ⇒ စကားလုံး ရေတွက်ရန်
+Draw a chart ⇒ ပုံကားချပ် ဆွဲရန်
+Explore a table ⇒ ဇယားတစ်ခု လေ့လာရန်
+Ask a database ⇒ Database ကို မေးရန်
+Explain this code line by line ⇒ ဤ code ကို တစ်ကြောင်းချင်း ရှင်းပြပါ
+Why doesn't it work? ⇒ ဘာကြောင့် အလုပ်မလုပ်သလဲ။
+How can I make it better? ⇒ ဘယ်လို ပိုကောင်းအောင် လုပ်နိုင်မလဲ။
+Give me a small change to try ⇒ စမ်းကြည့်ရန် အပြောင်းအလဲငယ်တစ်ခု ပေးပါ
+Try anything. Your code runs in this browser and stays here for next time. ⇒ ဘာမဆို စမ်းပါ။ သင့် code သည် ဤ browser ထဲတွင် run ပြီး နောက်တစ်ကြိမ်အတွက် ဤနေရာတွင် ကျန်ရှိမည်။
+Start from ⇒ ဤမှ စရန်
+Code to run ⇒ Run မည့် code
+Typed input ⇒ ရိုက်ထည့်မည့် input
+Your code calls input(). Write one answer per line. ⇒ သင့် code က input() ကို ခေါ်သည်။ တစ်ကြောင်းလျှင် အဖြေတစ်ခု ရေးပါ။
+Ask Pip about it ⇒ Pip ကို မေးရန်
+Ctrl or ⌘ + Enter runs your code. ⇒ Ctrl သို့မဟုတ် ⌘ + Enter ဖြင့် သင့် code ကို run နိုင်သည်။
+What your code prints appears here. ⇒ သင့် code က print လုပ်သည်များ ဤနေရာတွင် ပေါ်မည်။
+It ran without a problem and printed nothing. ⇒ ပြဿနာမရှိ run ပြီး ဘာမှ print မလုပ်ပါ။
+Chart drawn by your code ⇒ သင့် code က ဆွဲသော ပုံကားချပ်
+The example takes the place of what's in the editor. ⇒ ဥပမာက editor ထဲက code ကို အစားထိုးမည်။
+Replace your code? ⇒ သင့် code ကို အစားထိုးမလား။
+Ask about your code… ⇒ သင့် code အကြောင်း မေးပါ…
+Path steps ⇒ လမ်းကြောင်း အဆင့်များ
+Your statistics didn't load ⇒ သင့်စာရင်းအင်းများ မပွင့်ပါ
+How much of each stage you've finished, and how many answers you got right. ⇒ အဆင့်တစ်ခုစီကို ဘယ်လောက်ပြီးပြီ၊ အဖြေ ဘယ်လောက် မှန်သည်။
+#1 of #2 challenges ⇒ စိန်ခေါ်မှု #1 / #2
+of #1 steps ⇒ / #1 ဆင့်
+of #1 built ⇒ / #1 ခု ပြီးပြီ
+No answers yet ⇒ အဖြေ မရှိသေးပါ
+right ⇒ မှန်
+Quizzes and exams ⇒ Quiz နှင့် စာမေးပွဲများ
+No quizzes yet. Every lesson in the Python course ends with one. ⇒ Quiz မရှိသေးပါ။ Python သင်တန်း၏ သင်ခန်းစာတိုင်း အဆုံးတွင် quiz တစ်ခု ပါသည်။
+Average score #1%. You passed #2 of #3. ⇒ ပျမ်းမျှအမှတ် #1%။ #3 ခုအနက် #2 ခု အောင်သည်။
+Not passed ⇒ မအောင်ပါ
+Worth another look ⇒ ပြန်ကြည့်သင့်သည်များ
+Nothing right now. Lessons where you get less than 70% right will be listed here. ⇒ ယခု မရှိပါ။ 70% အောက်သာ မှန်သော သင်ခန်းစာများကို ဤနေရာတွင် ပြမည်။
+These went less well. A second try helps the most here. ⇒ ဤသင်ခန်းစာများ သိပ်မကောင်းခဲ့ပါ။ ဒုတိယအကြိမ် ကြိုးစားခြင်းက ဤနေရာတွင် အထောက်အကူ အများဆုံး ဖြစ်သည်။
+Learning history ⇒ လေ့လာမှုမှတ်တမ်း
+Nothing yet. ⇒ မရှိသေးပါ။
+Start your first lesson ⇒ ပထမသင်ခန်းစာ စရန်
+Show less ⇒ လျှော့ပြရန်
+Show more ⇒ ပိုပြရန်
+First learn: ⇒ အရင်လေ့လာရန် -
+The projects didn't load ⇒ Project များ မပွင့်ပါ
+Whole programs, close to real work. Submit yours and hidden tests check it. Every project you finish goes into your portfolio with its code. ⇒ တကယ့်အလုပ်နှင့် နီးစပ်သော program အပြည့်အစုံများ။ သင့် program ကို တင်လျှင် ဝှက်ထားသော test များက စစ်ပေးသည်။ ပြီးသော project တိုင်းသည် code နှင့်တကွ သင့် portfolio ထဲ ရောက်သည်။
+Code can't run right now: the code runner is offline on this server. You can still read the projects and write your solution. ⇒ ယခု code run ၍ မရပါ - ဤ server ၏ code runner ပိတ်နေသည်။ Project များကို ဖတ်ပြီး အဖြေကို ရေးနိုင်ပါသေးသည်။
+Real-world projects ⇒ လက်တွေ့ project များ
+Real-world project ⇒ လက်တွေ့ project
+Your portfolio ⇒ သင့် portfolio
+#1 built ⇒ #1 ခု ပြီးပြီ
+Start with the folder tidier. It needs loops, functions and lists. ⇒ Folder ရှင်းလင်းသူမှ စပါ။ Loop, function နှင့် list များ လိုသည်။
+Your finished projects will be here ⇒ သင်ပြီးသော project များ ဤနေရာတွင် ပေါ်မည်
+Open the first project ⇒ ပထမ project ကို ဖွင့်ရန်
+Course projects ⇒ သင်တန်း project များ
+One at the end of each course module. It opens when you've passed the module's lessons. ⇒ သင်တန်း module တစ်ခုစီ၏ အဆုံးတွင် တစ်ခု။ Module ၏ သင်ခန်းစာများ အောင်လျှင် ပွင့်မည်။
+Code copied ⇒ Code ကူးပြီးပါပြီ
+The browser didn't allow copying ⇒ Browser က ကူးခွင့် မပေးပါ
+Finished $1 ⇒ $1 တွင် ပြီးစီးသည်
+Hide the code ⇒ Code ကို ဖျောက်ရန်
+Show the code ⇒ Code ကို ပြရန်
+Open ⇒ ဖွင့်ရန်
+Save as a file ⇒ ဖိုင်အဖြစ် သိမ်းရန်
+Build one after each stage, and finish with the capstone. ⇒ အဆင့်တစ်ခုပြီးတိုင်း တစ်ခု တည်ဆောက်ပြီး capstone ဖြင့် အဆုံးသတ်ပါ။
+You're here ⇒ သင် ဤနေရာမှာ
+Steps done ⇒ ပြီးသော အဆင့်များ
+#1 points to the next rank ⇒ နောက်အဆင့်သို့ #1 မှတ် လိုသည်
+Today's coding challenge ⇒ ယနေ့ code စိန်ခေါ်မှု
+Ask Pip about Python, homework or an error message. With homework you get hints, not answers. ⇒ Python၊ အိမ်စာ သို့မဟုတ် error message အကြောင်း Pip ကို မေးပါ။ အိမ်စာအတွက် အဖြေမဟုတ်ဘဲ အရိပ်အမြွက် ရမည်။
+What to study next ⇒ နောက်ဘာလေ့လာမလဲ
+Chosen from your results so far. ⇒ ယခုအထိ သင့်ရလဒ်များမှ ရွေးထားသည်။
+Your first lesson takes about five minutes. ⇒ ပထမသင်ခန်းစာသည် ငါးမိနစ်ခန့် ကြာသည်။
+You're at level #1. #2 XP to go for today's goal. ⇒ သင် အဆင့် #1 တွင် ရှိသည်။ ယနေ့ပန်းတိုင်အတွက် #2 XP လိုသေးသည်။
+You're at level #1, and today's goal is reached. ⇒ သင် အဆင့် #1 တွင် ရှိပြီး ယနေ့ပန်းတိုင် ပြည့်ပါပြီ။
+Open this topic ⇒ ဤခေါင်းစဉ်ကို ဖွင့်ရန်
+Your route ⇒ သင့်လမ်းကြောင်း
+Open the learning paths ⇒ သင်ယူမှုလမ်းကြောင်းများ ဖွင့်ရန်
+For today ⇒ ဒီနေ့အတွက်
+Recommended next ⇒ နောက်လေ့လာရန် အကြံပြုချက်
+See all statistics ⇒ စာရင်းအင်းအားလုံး ကြည့်ရန်
+Your newest badge ⇒ သင့်နောက်ဆုံးရ တံဆိပ်
+See all achievements ⇒ အောင်မြင်မှုအားလုံး ကြည့်ရန်
+Stuck on something? ⇒ တစ်ခုခုမှာ အခက်တွေ့နေလား။
+Ask Pip, your AI tutor. ⇒ သင့် AI နည်းပြ Pip ကို မေးပါ။
+Review: ⇒ ပြန်လေ့လာရန် -
+Review: $1 ⇒ ပြန်လေ့လာရန် - $1
+
+// ---- Texts from the server: insights, history, badges ----
+You got #1% right ⇒ #1% မှန်ခဲ့သည်
+You've finished everything it needs ⇒ လိုအပ်သမျှ ပြီးပါပြီ
+Use what you just learned ⇒ ယခုလေ့လာခဲ့သည်ကို သုံးပါ
+The same subject in more depth ⇒ ဘာသာရပ်တူကို ပိုအသေးစိတ်
+Module exam ⇒ Module စာမေးပွဲ
+Practical test ⇒ လက်တွေ့စစ်ဆေးမှု
+Module finished ⇒ Module ပြီးပြီ
+Daily mission ⇒ နေ့စဉ်တာဝန်
+Weekly coding mission ⇒ အပတ်စဉ် code တာဝန်
+Builder ⇒ တည်ဆောက်သူ
+Finish your first project ⇒ ပထမဆုံး project ကို ပြီးအောင်လုပ်ပါ
+Portfolio ⇒ Portfolio
+Finish 5 projects ⇒ Project 5 ခု ပြီးအောင်လုပ်ပါ
+Finish the final capstone project ⇒ နောက်ဆုံး capstone project ကို ပြီးအောင်လုပ်ပါ
+Topics: ⇒ ခေါင်းစဉ်များ -
+Show me an example of a function ⇒ Function ဥပမာတစ်ခု ပြပါ
+Finish the Mathematics for AI unit ⇒ AI အတွက် သင်္ချာ အခန်းကို ပြီးအောင်လုပ်ပါ
+
+// ---- Accounts, notifications, Learning World and the home page ----
+Account ⇒ အကောင့်
+Create an account ⇒ အကောင့် ဖွင့်ရန်
+Sign in ⇒ ဝင်ရန်
+Username ⇒ အသုံးပြုသူအမည်
+Other learners never see it. Letters, numbers, dots, dashes and underscores. ⇒ အခြားသင်ယူသူများ မမြင်ရပါ။ အင်္ဂလိပ်အက္ခရာ၊ ဂဏန်း၊ အစက်၊ တုံးတိုနှင့် underscore များ သုံးနိုင်သည်။
+Password ⇒ စကားဝှက်
+At least 8 characters. Keep it in your password manager: it can't be reset yet. ⇒ အနည်းဆုံး စာလုံး 8 လုံး။ Password manager ထဲတွင် သိမ်းထားပါ။ စကားဝှက်ကို ပြန်သတ်မှတ်၍ မရသေးပါ။
+One moment… ⇒ ခဏစောင့်ပါ…
+Your progress in this browser moves into the account. ⇒ ဤ browser ရှိ သင့်တိုးတက်မှုသည် အကောင့်ထဲသို့ ရောက်သွားမည်။
+This browser's guest progress stays here and comes back when you sign out. ⇒ ဤ browser ရှိ ဧည့်သည်အနေဖြင့် တိုးတက်မှုသည် ဤနေရာတွင် ကျန်ရှိပြီး အကောင့်မှ ထွက်သောအခါ ပြန်ပေါ်လာမည်။
+Your lessons, XP and projects open as you left them. ⇒ သင့်သင်ခန်းစာများ၊ XP နှင့် project များကို ထားခဲ့သည့်အတိုင်း ပြန်ဖွင့်ပေးမည်။
+An account keeps your progress safe and opens it on any device. You can also go on learning as a guest. ⇒ အကောင့်ရှိလျှင် သင့်တိုးတက်မှုကို လုံခြုံစွာ သိမ်းထားပြီး မည်သည့်စက်တွင်မဆို ဖွင့်နိုင်သည်။ ဧည့်သည်အနေဖြင့်လည်း ဆက်လေ့လာနိုင်သည်။
+Your account ⇒ သင့်အကောင့်
+Password changed ⇒ စကားဝှက် ပြောင်းပြီးပါပြီ
+Signed in as ⇒ ဝင်ထားသော အကောင့် -
+Change your password ⇒ စကားဝှက် ပြောင်းရန်
+Your other devices will be signed out. ⇒ သင့်အခြားစက်များမှ အကောင့်ထွက်သွားမည်။
+Current password ⇒ လက်ရှိ စကားဝှက်
+New password ⇒ စကားဝှက်အသစ်
+Change password ⇒ စကားဝှက် ပြောင်းရန်
+Sign out ⇒ ထွက်ရန်
+Welcome back ⇒ ပြန်လည်ကြိုဆိုပါတယ်
+Welcome back! ⇒ ပြန်လည်ကြိုဆိုပါတယ်!
+Sign in to open your progress. ⇒ သင့်တိုးတက်မှုကို ဖွင့်ရန် အကောင့်ဝင်ပါ။
+Continue as a guest ⇒ ဧည့်သည်အနေဖြင့် ဆက်သွားရန်
+Open your next lesson ⇒ နောက်သင်ခန်းစာကို ဖွင့်ပါ
+Every right answer in a lesson counts ⇒ သင်ခန်းစာထဲမှ အဖြေမှန်တိုင်းကို ရေတွက်သည်
+Pick any challenge you like ⇒ ကြိုက်ရာ စိန်ခေါ်မှုကို ရွေးပါ
+Three quick questions ⇒ မေးခွန်းတို သုံးခု
+Today's missions ⇒ ဒီနေ့ တာဝန်များ
+of #1 so far ⇒ / #1 ပြီးပြီ
+All three done. New missions come tomorrow. ⇒ သုံးခုလုံး ပြီးပါပြီ။ မနက်ဖြန် တာဝန်အသစ်များ ရမည်။
+They tick themselves off when you've done the work. ⇒ လုပ်ပြီးသည်နှင့် အလိုအလျောက် အမှန်ခြစ်ပေးမည်။
+Your progress is only in this browser. An account keeps it safe and opens it on other devices. ⇒ သင့်တိုးတက်မှုသည် ဤ browser ထဲတွင်သာ ရှိသည်။ အကောင့်ရှိလျှင် လုံခြုံစွာ သိမ်းထားပြီး အခြားစက်များတွင် ဖွင့်နိုင်သည်။
+Manage account ⇒ အကောင့် စီမံရန်
+Sign in or create an account ⇒ အကောင့်ဝင်ရန် သို့မဟုတ် ဖွင့်ရန်
+Make the menu smaller ⇒ မီနူးကို ချုံ့ရန်
+Make the menu wider ⇒ မီနူးကို ချဲ့ရန်
+Notifications, #1 new ⇒ အသိပေးချက်များ၊ အသစ် #1 ခု
+They didn't load. ⇒ ဖွင့်၍ မရပါ။
+Nothing yet. Badges, finished missions and newly opened worlds will show up here. ⇒ ဘာမှ မရှိသေးပါ။ ဆုတံဆိပ်များ၊ ပြီးသွားသော တာဝန်များနှင့် အသစ်ပွင့်သော ကမ္ဘာများကို ဤနေရာတွင် ပြမည်။
+New ⇒ အသစ်
+Not signed out: $1 ⇒ အကောင့်မှ မထွက်ရသေးပါ - $1
+Guest. Your progress is only in this browser. ⇒ ဧည့်သည်။ သင့်တိုးတက်မှုသည် ဤ browser ထဲတွင်သာ ရှိသည်။
+Courses completed ⇒ ပြီးသော သင်တန်းများ
+of #1 units and modules ⇒ အခန်းနှင့် module #1 ခုအနက်
+Total progress ⇒ စုစုပေါင်း တိုးတက်မှု
+Experience points ⇒ အတွေ့အကြုံမှတ် (XP)
+#1 XP to today's goal ⇒ ဒီနေ့ပန်းတိုင်ထိ #1 XP
+Today's goal reached ⇒ ဒီနေ့ပန်းတိုင် ပြည့်ပါပြီ
+You practised today ⇒ ဒီနေ့ လေ့ကျင့်ပြီးပါပြီ
+Finish a lesson to keep it ⇒ မပြတ်အောင် သင်ခန်းစာတစ်ခု ပြီးအောင်လုပ်ပါ
+Finish a lesson to start ⇒ စတင်ရန် သင်ခန်းစာတစ်ခု ပြီးအောင်လုပ်ပါ
+Your statistics ⇒ သင့်စာရင်းအင်းများ
+About #1 minutes left ⇒ #1 မိနစ်ခန့် ကျန်သည်
+About #1 hours left ⇒ #1 နာရီခန့် ကျန်သည်
+Go to the challenges ⇒ စိန်ခေါ်မှုများသို့ သွားရန်
+View details ⇒ အသေးစိတ် ကြည့်ရန်
+#1% finished ⇒ #1% ပြီးပြီ
+of the learning path ⇒ သင်ယူမှုလမ်းကြောင်း၏
+See all ⇒ အားလုံး ကြည့်ရန်
+Earned ⇒ ရပြီး
+Not earned yet ⇒ မရသေးပါ
+Start the lesson ⇒ သင်ခန်းစာ စရန်
+Solve the challenge ⇒ စိန်ခေါ်မှုကို ဖြေရှင်းရန်
+About #1 hour ⇒ #1 နာရီခန့်
+See the project ⇒ Project ကို ကြည့်ရန်
+Recommended for you ⇒ သင့်အတွက် အကြံပြုချက်များ
+Learning World ⇒ သင်ယူမှုကမ္ဘာ
+Every world is finished. You've mastered it all. ⇒ ကမ္ဘာအားလုံး ပြီးပါပြီ။ အားလုံးကို ကျွမ်းကျင်သွားပါပြီ။
+Finish an island to open the ones it leads to. ⇒ ကျွန်းတစ်ခု ပြီးလျှင် ၎င်းနှင့် ဆက်နေသော ကျွန်းများ ပွင့်လာမည်။
+#1 projects ⇒ Project #1 ခု
+#1 units, #2 steps ⇒ အခန်း #1 ခု၊ အဆင့် #2 ဆင့်
+#1 unit, #2 steps ⇒ အခန်း #1 ခု၊ အဆင့် #2 ဆင့်
+Finish first: ⇒ အရင်ပြီးအောင်လုပ်ရန် -
+Open the projects ⇒ Project များ ဖွင့်ရန်
+Open the curriculum ⇒ သင်ရိုးကို ဖွင့်ရန်
+What the colours mean ⇒ အရောင်များ၏ အဓိပ္ပာယ်
+Loading the map… ⇒ မြေပုံကို ဖွင့်နေသည်…
+The mini quiz didn't load ⇒ Mini quiz ကို ဖွင့်၍မရပါ
+Mini quiz ⇒ Mini quiz
+You earned #1 XP. ⇒ #1 XP ရပါပြီ။
+You've already had today's XP for this quiz. A new one comes tomorrow. ⇒ ဤ quiz အတွက် ဒီနေ့ XP ကို ရပြီးပါပြီ။ မနက်ဖြန် quiz အသစ် ရမည်။
+Every answer right! ⇒ အဖြေအားလုံး မှန်ပါသည်!
+#1 of #2 right ⇒ #2 ခုအနက် #1 ခု မှန်သည်
+Back to your missions ⇒ တာဝန်များသို့ ပြန်သွားရန်
+Read about this topic ⇒ ဤခေါင်းစဉ်အကြောင်း ဖတ်ရန်
+Questions answered ⇒ ဖြေပြီးသော မေးခွန်းများ
+The result wasn't saved: $1 ⇒ ရလဒ်ကို မသိမ်းရသေးပါ - $1
+See the result ⇒ ရလဒ် ကြည့်ရန်
+You've finished today's quiz. You can take it again for practice. ⇒ ဒီနေ့ quiz ကို ပြီးပါပြီ။ လေ့ကျင့်ရန် ထပ်ဖြေနိုင်သည်။
+Continue your Python journey and complete today's mission! ⇒ သင့် Python ခရီးကို ဆက်ပြီး ဒီနေ့ တာဝန်ကို ပြီးအောင်လုပ်လိုက်ပါ!
+View roadmap ⇒ လမ်းပြမြေပုံ ကြည့်ရန်
+Complete a lesson ⇒ သင်ခန်းစာတစ်ခု ပြီးအောင်လုပ်ပါ
+Complete the mini quiz ⇒ Mini quiz ကို ပြီးအောင်လုပ်ပါ
+Every lesson, challenge and mission brings the next one closer. ⇒ သင်ခန်းစာ၊ စိန်ခေါ်မှုနှင့် တာဝန်တိုင်းက နောက်အဆင့်ကို ပိုနီးစေသည်။
+Mission complete ⇒ တာဝန် ပြီးပါပြီ
+New badge ⇒ ဆုတံဆိပ်အသစ်
+World finished ⇒ ပြီးသွားသော ကမ္ဘာ
+New world unlocked ⇒ ကမ္ဘာအသစ် ပွင့်ပါပြီ
+Try one of its coding challenges, or build a project with it. ⇒ ၎င်း၏ code စိန်ခေါ်မှုတစ်ခုကို စမ်းကြည့်ပါ၊ သို့မဟုတ် ၎င်းဖြင့် project တစ်ခု တည်ဆောက်ပါ။
+Keep your #1-day streak ⇒ #1 ရက် ဆက်တိုက်ကို ဆက်ထိန်းပါ
+Finish one lesson before midnight. ⇒ ညသန်းခေါင်မတိုင်မီ သင်ခန်းစာတစ်ခု ပြီးအောင်လုပ်ပါ။
+this username is taken ⇒ ဤအမည်ကို အခြားသူ သုံးထားပြီးပါပြီ
+this progress already belongs to an account ⇒ ဤတိုးတက်မှုသည် အကောင့်တစ်ခုနှင့် ချိတ်ထားပြီး ဖြစ်သည်
+the username or password isn't right ⇒ အသုံးပြုသူအမည် သို့မဟုတ် စကားဝှက် မမှန်ပါ
+sign in to open this progress ⇒ ဤတိုးတက်မှုကို ဖွင့်ရန် အကောင့်ဝင်ပါ
+use 3 to 24 letters, numbers, dots, dashes or underscores for the username ⇒ အသုံးပြုသူအမည်အတွက် အင်္ဂလိပ်အက္ခရာ၊ ဂဏန်း၊ အစက်၊ တုံးတို သို့မဟုတ် underscore 3 လုံးမှ 24 လုံးအထိ သုံးပါ
+too many tries. Wait 15 minutes, then try again ⇒ အကြိမ်များစွာ ကြိုးစားထားသည်။ 15 မိနစ်စောင့်ပြီးမှ ထပ်ကြိုးစားပါ
+sign in first ⇒ အရင် အကောင့်ဝင်ပါ
+answer every question first ⇒ မေးခွန်းအားလုံးကို အရင်ဖြေပါ
+Three tasks each day for extra XP: a lesson, some practice and a short quiz. ⇒ XP ပိုရရန် နေ့စဉ် တာဝန်သုံးခု - သင်ခန်းစာတစ်ခု၊ လေ့ကျင့်မှုနှင့် quiz တိုတစ်ခု။
+use a password of at least #1 characters ⇒ အနည်းဆုံး စာလုံး #1 လုံးရှိသော စကားဝှက် သုံးပါ
+
+// ---- Practice Missions ----
+Practice Missions ⇒ လေ့ကျင့်ရေး တာဝန်များ
+Missions ⇒ တာဝန်များ
+See all missions ⇒ တာဝန်အားလုံး ကြည့်ရန်
+This mission is locked ⇒ ဤတာဝန်ကို သော့ခတ်ထားသည်
+Go to $1 ⇒ $1 သို့ သွားရန်
+Open your treasure chest ⇒ ရတနာသေတ္တာကို ဖွင့်ပါ
+More projects ⇒ နောက်ထပ် ပရောဂျက်များ
+Completed ⇒ ပြီးပါပြီ
+Solved: ⇒ ဖြေရှင်းပြီး:
+Locked mission ⇒ သော့ခတ်ထားသော တာဝန်
+Solve #1 challenges in ⇒ ဖွင့်ရန် ဤတာဝန်တွင် စိန်ခေါ်မှု #1 ခု ဖြေရှင်းပါ:
+to open it. You have #1 of #2. ⇒ ။ အခု #2 ခုအနက် #1 ခု ပြီးပါပြီ။
+Reaching "$1" on the ⇒ "$1" သို့ ရောက်လျှင်လည်း ပွင့်ပါမည်:
+learning path ⇒ သင်ယူမှုလမ်းကြောင်း
+opens it too. ⇒ ။
+All Missions ⇒ တာဝန်အားလုံး
+Not Started ⇒ မစရသေး
+In Progress ⇒ လုပ်ဆောင်ဆဲ
+In progress ⇒ လုပ်ဆောင်ဆဲ
+Find a mission ⇒ တာဝန် ရှာရန်
+Mission status ⇒ တာဝန် အခြေအနေ
+Fewer filters ⇒ စစ်ထုတ်မှု လျှော့ရန်
+More filters ⇒ စစ်ထုတ်မှု ထပ်ကြည့်ရန်
+Sharpen your Python skills with hands-on challenges and earn XP, badges, and rewards. ⇒ လက်တွေ့ စိန်ခေါ်မှုများဖြင့် သင့် Python ကျွမ်းကျင်မှုကို မြှင့်ပြီး XP၊ ဆုတံဆိပ်များနှင့် ဆုလာဘ်များ ရယူပါ။
+Your rewards ⇒ သင့် ဆုလာဘ်များ
+XP to level #1 ⇒ အဆင့် #1 ရောက်ရန် XP
+Learning streak ⇒ လေ့လာမှု ရက်ဆက်
+Chests opened ⇒ ဖွင့်ပြီးသော သေတ္တာများ
+Place #1 this week ⇒ ဒီအပတ် နေရာ #1
+No place yet ⇒ နေရာ မရသေးပါ
+The missions didn't load ⇒ တာဝန်များ မပွင့်ပါ
+Loading the missions… ⇒ တာဝန်များ ဖွင့်နေသည်…
+Treasure chest opened ⇒ ရတနာသေတ္တာ ပွင့်သွားပါပြီ
+You already opened this chest ⇒ ဤသေတ္တာကို ဖွင့်ပြီးသားဖြစ်သည်
+#1 mission ⇒ တာဝန် #1 ခု
+#1 missions ⇒ တာဝန် #1 ခု
+No completed missions yet ⇒ ပြီးသော တာဝန် မရှိသေးပါ
+Solve the three challenges of a mission to complete it and unlock its chest. ⇒ တာဝန်တစ်ခု၏ စိန်ခေါ်မှု သုံးခုကို ဖြေရှင်းပြီး တာဝန်ကို ပြီးအောင်လုပ်ကာ သေတ္တာကို ဖွင့်ပါ။
+No missions in progress ⇒ လုပ်ဆောင်ဆဲ တာဝန် မရှိပါ
+Open any challenge and run your code to start its mission. ⇒ တာဝန်တစ်ခု စတင်ရန် စိန်ခေါ်မှု တစ်ခုခုကို ဖွင့်ပြီး code ကို run ပါ။
+No missions match ⇒ ကိုက်ညီသော တာဝန် မရှိပါ
+#1 of #2 challenges solved ⇒ စိန်ခေါ်မှု #2 ခုအနက် #1 ခု ဖြေရှင်းပြီး
+overall ⇒ စုစုပေါင်း
+Open the treasure chest of $1 ⇒ $1 ၏ ရတနာသေတ္တာကို ဖွင့်ရန်
+Opening… ⇒ ဖွင့်နေသည်…
+Open the chest ⇒ သေတ္တာကို ဖွင့်ရန်
++#1 XP inside ⇒ အထဲတွင် +#1 XP
+Reward collected ⇒ ဆုလာဘ် ရယူပြီး
++#1 XP bonus ⇒ အပိုဆု +#1 XP
+Solve #1 more to unlock ⇒ ဖွင့်ရန် နောက်ထပ် #1 ခု ဖြေရှင်းပါ
+You reached level #1! ⇒ အဆင့် #1 သို့ ရောက်ပါပြီ!
+Mission complete. ⇒ တာဝန် ပြီးပါပြီ။
+New mission open: ⇒ တာဝန်အသစ် ပွင့်ပါပြီ:
+Treasure chest ready ⇒ ရတနာသေတ္တာ အဆင်သင့်ဖြစ်ပါပြီ
+Treasure chest ⇒ ရတနာသေတ္တာ
+Open it for #1 XP. ⇒ #1 XP ရရန် ဖွင့်ပါ။
+Treasure hunter ⇒ ရတနာရှာဖွေသူ
+Treasure keeper ⇒ ရတနာစောင့်ရှောက်သူ
+Open your first treasure chest ⇒ သင့် ပထမဆုံး ရတနာသေတ္တာကို ဖွင့်ပါ
+Open #1 treasure chests ⇒ ရတနာသေတ္တာ #1 လုံး ဖွင့်ပါ
+Solve #1 challenges in $1 to open this mission. ⇒ ဤတာဝန်ကို ဖွင့်ရန် $1 တွင် စိန်ခေါ်မှု #1 ခု ဖြေရှင်းပါ။
+Solve every challenge of this mission first. ⇒ ဤတာဝန်၏ စိန်ခေါ်မှုအားလုံးကို အရင် ဖြေရှင်းပါ။
+no such mission ⇒ ဤတာဝန် မရှိပါ
+Take your first steps: print, slice and format text. ⇒ ပထမခြေလှမ်းများ လှမ်းပါ - စာသားကို print ထုတ်၊ ဖြတ်ယူပြီး ပုံစံချပါ။
+Tell numbers from text, and turn one into the other. ⇒ ဂဏန်းနှင့် စာသားကို ခွဲခြားပြီး တစ်ခုမှ တစ်ခုသို့ ပြောင်းပါ။
+Choose the right path with if, elif and else. ⇒ if၊ elif နှင့် else ဖြင့် လမ်းမှန်ကို ရွေးပါ။
+Repeat work without repeating yourself. ⇒ ကိုယ်တိုင် ထပ်မရေးဘဲ အလုပ်ကို ထပ်ခါထပ်ခါ လုပ်ခိုင်းပါ။
+Store, count and combine data in lists and dictionaries. ⇒ List နှင့် dictionary များတွင် data ကို သိမ်း၊ ရေတွက်ပြီး ပေါင်းစပ်ပါ။
+Build small machines that you can use again and again. ⇒ ထပ်ခါထပ်ခါ သုံးနိုင်သော စက်ငယ်လေးများ တည်ဆောက်ပါ။
+Design your own objects, with data and actions together. ⇒ Data နှင့် လုပ်ဆောင်ချက် ပေါင်းထားသော ကိုယ်ပိုင် object များ ဒီဇိုင်းဆွဲပါ။
+Find the fast way through big problems. ⇒ ပြဿနာကြီးများအတွက် မြန်သော နည်းလမ်းကို ရှာပါ။
+Write the vector maths behind every AI model. ⇒ AI model တိုင်း၏ နောက်ကွယ်မှ vector သင်္ချာကို ရေးပါ။
+Shape whole tables of data at once. ⇒ Data ဇယားတစ်ခုလုံးကို တစ်ခါတည်း ပုံဖော်ပါ။
+Measure, compare and choose models that learn. ⇒ သင်ယူနိုင်သော model များကို တိုင်းတာ၊ နှိုင်းယှဉ်ပြီး ရွေးချယ်ပါ။
+Build the parts of a neural network by hand. ⇒ Neural network ၏ အစိတ်အပိုင်းများကို ကိုယ်တိုင် တည်ဆောက်ပါ။
+
+// The course catalogue and the map's controls
+All courses ⇒ သင်တန်းအားလုံး
+Loading the courses… ⇒ သင်တန်းများကို ဖွင့်နေသည်…
+The courses didn't load ⇒ သင်တန်းများ မပွင့်ပါ
+Short courses from the learning path, or Python in full depth with exams and certificates. All of them are written by Python Academy, and Pip can help in every lesson. ⇒ သင်ယူမှုလမ်းကြောင်းမှ သင်တန်းတိုများ၊ သို့မဟုတ် စာမေးပွဲနှင့် လက်မှတ်များပါသော Python အပြည့်အစုံ။ အားလုံးကို Python Academy က ရေးသားထားပြီး သင်ခန်းစာတိုင်းတွင် Pip က ကူညီနိုင်သည်။
+Find a course ⇒ သင်တန်း ရှာရန်
+Search courses ⇒ သင်တန်းများ ရှာရန်
+Search courses and topics ⇒ သင်တန်းနှင့် ခေါင်းစဉ်များ ရှာရန်
+Subject ⇒ ဘာသာရပ်
+All subjects ⇒ ဘာသာရပ်အားလုံး
+Any level ⇒ မည်သည့်အဆင့်မဆို
+Mathematics ⇒ သင်္ချာ
+AI and Machine Learning ⇒ AI နှင့် Machine Learning
+#1 course ⇒ သင်တန်း #1 ခု
+#1 courses ⇒ သင်တန်း #1 ခု
+No courses match ⇒ ကိုက်ညီသော သင်တန်း မရှိပါ
+Quizzes ⇒ ဉာဏ်စမ်းများ
+Certificates ⇒ လက်မှတ်များ
+What's inside ⇒ ပါဝင်သည်များ
+Lessons done ⇒ ပြီးပြီးသော သင်ခန်းစာများ
+Curriculum ⇒ သင်ရိုး
+See the curriculum: $1 ⇒ သင်ရိုး ကြည့်ရန်: $1
+Tutorial pages on the whole of AI, with a plan for the job you want. ⇒ AI တစ်ခုလုံးအတွက် သင်ခန်းစာစာမျက်နှာများနှင့် သင်လိုချင်သော အလုပ်အတွက် အစီအစဉ်။
+From your first line of Python to your own AI app. Each island is a world, and the paths show what it builds on. Choose one to see what's inside. ⇒ သင်၏ ပထမဆုံး Python စာကြောင်းမှ ကိုယ်ပိုင် AI app အထိ။ ကျွန်းတစ်ကျွန်းစီသည် ကမ္ဘာတစ်ခုဖြစ်ပြီး လမ်းကြောင်းများက ၎င်းသည် မည်သည့်အရာအပေါ် အခြေခံသည်ကို ပြသည်။ အထဲတွင် ဘာရှိသည်ကို ကြည့်ရန် တစ်ခုရွေးပါ။
+Zoom the map ⇒ မြေပုံကို ချဲ့/ချုံ့ရန်
+Zoom in ⇒ ချဲ့ရန်
+Zoom out ⇒ ချုံ့ရန်
+Show all ⇒ အားလုံးပြရန်
+Zoomed to #1% ⇒ #1% အထိ ချဲ့ထားသည်
+Operators ⇒ Operator များ
+About 1 hour ⇒ ၁ နာရီခန့်
+This world is locked. It opens when you finish the ones it builds on. You can look at what's inside. ⇒ ဤကမ္ဘာကို သော့ခတ်ထားသည်။ ၎င်း အခြေခံထားသော ကမ္ဘာများကို ပြီးအောင်လုပ်လျှင် ပွင့်မည်။ အထဲတွင် ဘာရှိသည်ကို ကြည့်နိုင်သည်။
+
+// ---- Admin pages ----
+Admin ⇒ စီမံခန့်ခွဲရေး
+Admin pages ⇒ စီမံခန့်ခွဲရေး စာမျက်နှာများ
+Accounts ⇒ အကောင့်များ
+Announcements ⇒ ကြေညာချက်များ
+Changes ⇒ ပြောင်းလဲမှုများ
+Student ⇒ ကျောင်းသား
+Instructor ⇒ နည်းပြ
+This page is for instructors and admins ⇒ ဤစာမျက်နှာသည် နည်းပြများနှင့် စီမံခန့်ခွဲသူများအတွက် ဖြစ်သည်
+Sign in with an account that has one of these roles. ⇒ ဤအခန်းကဏ္ဍများထဲမှ တစ်ခုရှိသော အကောင့်ဖြင့် ဝင်ပါ။
+It may need another role. ⇒ အခြားအခန်းကဏ္ဍ လိုအပ်နိုင်သည်။
+Go to the overview ⇒ ခြုံငုံစာမျက်နှာသို့ သွားရန်
+Newer and older ⇒ အသစ်နှင့် အဟောင်း
+Take down ⇒ ဖယ်ရှားရန်
+This is you ⇒ ဤသည်မှာ သင်ဖြစ်သည်
+Newer ⇒ ပိုသစ်သော
+Older ⇒ ပိုဟောင်းသော
+Page #1 of #2 ⇒ စာမျက်နှာ #2 ခုအနက် #1
+New announcement ⇒ ကြေညာချက်အသစ်
+Every learner sees it under the bell. It isn't translated, so write it in the languages your learners read. ⇒ သင်ယူသူတိုင်း ခေါင်းလောင်းအောက်တွင် မြင်ရမည်။ ဘာသာမပြန်ပေးပါ၊ ထို့ကြောင့် သင်ယူသူများ ဖတ်တတ်သော ဘာသာစကားဖြင့် ရေးပါ။
+Title ⇒ ခေါင်းစဉ်
+Show it for ⇒ ပြသမည့်ကာလ
+1 day ⇒ 1 ရက်
+Until I take it down ⇒ ကျွန်ုပ် ဖယ်ရှားသည်အထိ
+Publish ⇒ ထုတ်ပြန်ရန်
+Publishing… ⇒ ထုတ်ပြန်နေသည်…
+Published ⇒ ထုတ်ပြန်ပြီး
+Announcement published ⇒ ကြေညာချက် ထုတ်ပြန်ပြီး
+Announcement taken down ⇒ ကြေညာချက် ဖယ်ရှားပြီး
+No longer shown ⇒ မပြတော့ပါ
+Shown until $1 ⇒ $1 အထိ ပြမည်
+Shown until you take it down ⇒ သင် ဖယ်ရှားသည်အထိ ပြမည်
+Take down this announcement? ⇒ ဤကြေညာချက်ကို ဖယ်ရှားမလား။
+Keep it ⇒ ထားရှိရန်
+It disappears from every learner's notifications and can't be brought back. ⇒ သင်ယူသူအားလုံး၏ အသိပေးချက်များမှ ပျောက်သွားမည်ဖြစ်ပြီး ပြန်မရနိုင်ပါ။
+Suspended ⇒ ရပ်ဆိုင်းထား
+Restored ⇒ ပြန်ဖွင့်ပေးခဲ့
+Published an announcement ⇒ ကြေညာချက် ထုတ်ပြန်ခဲ့
+Took down an announcement ⇒ ကြေညာချက် ဖယ်ရှားခဲ့
+Loading the changes… ⇒ ပြောင်းလဲမှုများ ဖွင့်နေသည်…
+When ⇒ အချိန်
+Who ⇒ မည်သူ
+What ⇒ ဘာလုပ်ခဲ့
+On ⇒ မည်သည့်အရာကို
+From the terminal ⇒ Terminal မှ
+New role: ⇒ အခန်းကဏ္ဍအသစ် -
+Active learners ⇒ လှုပ်ရှားနေသော သင်ယူသူများ
+Lessons finished ⇒ ပြီးသော သင်ခန်းစာများ
+Challenges solved ⇒ ဖြေရှင်းပြီး စိန်ခေါ်မှုများ
+New accounts ⇒ အကောင့်အသစ်များ
+All learners ⇒ သင်ယူသူအားလုံး
+All accounts ⇒ အကောင့်အားလုံး
+Period ⇒ ကာလ
+7 days ⇒ 7 ရက်
+30 days ⇒ 30 ရက်
+90 days ⇒ 90 ရက်
+Review 1 project ⇒ Project 1 ခုကို စစ်ဆေးရန်
+Review #1 projects ⇒ Project #1 ခုကို စစ်ဆေးရန်
+Loading the numbers… ⇒ ကိန်းဂဏန်းများ ဖွင့်နေသည်…
+Day by day ⇒ ရက်အလိုက်
+What to show ⇒ ပြမည့်အရာ
+Where learners get stuck ⇒ သင်ယူသူများ အခက်တွေ့သော နေရာများ
+Nothing yet. Challenges that learners submit but don't solve will be listed here. ⇒ မရှိသေးပါ။ သင်ယူသူများ တင်သွင်းသော်လည်း မဖြေရှင်းနိုင်သေးသော စိန်ခေါ်မှုများကို ဤနေရာတွင် ပြမည်။
+#1 of #2 solved it ⇒ #2 ဦးအနက် #1 ဦး ဖြေရှင်းနိုင်သည်
+Nothing in this period. ⇒ ဤကာလတွင် ဘာမျှ မရှိပါ။
+Active learners per day. Use the arrow keys to read each day. ⇒ တစ်ရက်ချင်း လှုပ်ရှားနေသော သင်ယူသူများ။ ရက်တစ်ရက်စီကို ဖတ်ရန် မြှားခလုတ်များ သုံးပါ။
+Lessons finished per day. Use the arrow keys to read each day. ⇒ တစ်ရက်ချင်း ပြီးသော သင်ခန်းစာများ။ ရက်တစ်ရက်စီကို ဖတ်ရန် မြှားခလုတ်များ သုံးပါ။
+Challenges solved per day. Use the arrow keys to read each day. ⇒ တစ်ရက်ချင်း ဖြေရှင်းပြီး စိန်ခေါ်မှုများ။ ရက်တစ်ရက်စီကို ဖတ်ရန် မြှားခလုတ်များ သုံးပါ။
+New accounts per day. Use the arrow keys to read each day. ⇒ တစ်ရက်ချင်း အကောင့်အသစ်များ။ ရက်တစ်ရက်စီကို ဖတ်ရန် မြှားခလုတ်များ သုံးပါ။
+Show as a table ⇒ ဇယားဖြင့် ပြရန်
+Date ⇒ ရက်စွဲ
+Review ⇒ စစ်ဆေးချက်
+Waiting ⇒ စောင့်နေသည်
+Reviewed ⇒ စစ်ဆေးပြီး
+Kind of work ⇒ အလုပ်အမျိုးအစား
+Exercises ⇒ လေ့ကျင့်ခန်းများ
+Both ⇒ နှစ်မျိုးလုံး
+Loading the submissions… ⇒ တင်သွင်းမှုများ ဖွင့်နေသည်…
+Loading the submission… ⇒ တင်သွင်းမှုကို ဖွင့်နေသည်…
+Nothing is waiting ⇒ စောင့်နေသည့်အရာ မရှိပါ
+No submissions here ⇒ ဤနေရာတွင် တင်သွင်းမှု မရှိပါ
+Each learner's newest submission to a challenge appears here. ⇒ စိန်ခေါ်မှုတစ်ခုစီအတွက် သင်ယူသူတစ်ဦးစီ၏ နောက်ဆုံးတင်သွင်းမှုကို ဤနေရာတွင် ပြသည်။
+#1 of #2 tests ⇒ စမ်းသပ်မှု #2 ခုအနက် #1
+Back to the submissions ⇒ တင်သွင်းမှုများသို့ ပြန်သွားရန်
+The task ⇒ လုပ်ရမည့်အလုပ်
+Your review ⇒ သင့်စစ်ဆေးချက်
+The learner gets a notification. Your name isn't shown, and their XP doesn't change. ⇒ သင်ယူသူထံ အသိပေးချက် ရောက်မည်။ သင့်အမည်ကို မပြပါ၊ သူတို့၏ XP လည်း မပြောင်းပါ။
+Looks good ⇒ ကောင်းပါသည်
+Needs changes ⇒ ပြင်ရန်လိုသည်
+Feedback ⇒ အကြံပြုချက်
+Choose a result first. ⇒ ရလဒ်ကို အရင်ရွေးပါ။
+Say what to change, so the learner knows what to do. ⇒ သင်ယူသူ ဘာလုပ်ရမည်ကို သိစေရန် ဘာပြင်ရမည်ကို ရေးပါ။
+Review sent ⇒ စစ်ဆေးချက် ပို့ပြီး
+Sending… ⇒ ပို့နေသည်…
+Send the review ⇒ စစ်ဆေးချက် ပို့ရန်
+Update the review ⇒ စစ်ဆေးချက်ကို ပြင်ရန်
+Search accounts ⇒ အကောင့်များ ရှာရန်
+Search by username or name ⇒ အသုံးပြုသူအမည် သို့မဟုတ် အမည်ဖြင့် ရှာရန်
+Loading the accounts… ⇒ အကောင့်များ ဖွင့်နေသည်…
+No accounts match ⇒ ကိုက်ညီသော အကောင့် မရှိပါ
+Guests have no account, so they aren't listed here. ⇒ ဧည့်သည်များတွင် အကောင့်မရှိသဖြင့် ဤစာရင်းတွင် မပါပါ။
+Role ⇒ အခန်းကဏ္ဍ
+Any role ⇒ အခန်းကဏ္ဍ အားလုံး
+Role of $1 ⇒ $1 ၏ အခန်းကဏ္ဍ
+Joined $1 ⇒ $1 တွင် စတင်ခဲ့
+Active $1 ⇒ $1 တွင် နောက်ဆုံး လှုပ်ရှားခဲ့
+Not active yet ⇒ မလှုပ်ရှားသေးပါ
+Suspend ⇒ ရပ်ဆိုင်းရန်
+Restore ⇒ ပြန်ဖွင့်ရန်
+Account changed ⇒ အကောင့် ပြောင်းပြီး
+Change the role ⇒ အခန်းကဏ္ဍ ပြောင်းရန်
+Change the role of $1? ⇒ $1 ၏ အခန်းကဏ္ဍကို ပြောင်းမလား။
+Suspend $1? ⇒ $1 ကို ရပ်ဆိုင်းမလား။
+Restore $1? ⇒ $1 ကို ပြန်ဖွင့်မလား။
+A student can only learn. They lose the Admin page. ⇒ ကျောင်းသားသည် သင်ယူရုံသာ လုပ်နိုင်သည်။ စီမံခန့်ခွဲရေး စာမျက်နှာကို မမြင်ရတော့ပါ။
+An admin can do everything here, including changing roles and suspending accounts. ⇒ စီမံခန့်ခွဲသူသည် အခန်းကဏ္ဍ ပြောင်းခြင်းနှင့် အကောင့် ရပ်ဆိုင်းခြင်း အပါအဝင် ဤနေရာရှိ အားလုံးကို လုပ်နိုင်သည်။
+They are signed out everywhere and can't sign in. Their progress is kept, and you can restore the account at any time. ⇒ စက်အားလုံးမှ ထွက်သွားမည်ဖြစ်ပြီး ပြန်ဝင်၍ မရပါ။ တိုးတက်မှုကို သိမ်းထားမည်ဖြစ်ပြီး အကောင့်ကို အချိန်မရွေး ပြန်ဖွင့်နိုင်သည်။
+They can sign in again and go on where they stopped. ⇒ ပြန်ဝင်ပြီး ရပ်ခဲ့သည့်နေရာမှ ဆက်လုပ်နိုင်မည်။
+Instructors can read what you submit, and may leave feedback here. ⇒ နည်းပြများသည် သင်တင်သွင်းသည်များကို ဖတ်နိုင်ပြီး ဤနေရာတွင် အကြံပြုချက် ရေးနိုင်သည်။
+Reviewed: looks good ⇒ စစ်ဆေးပြီး - ကောင်းပါသည်
+Reviewed: needs changes ⇒ စစ်ဆေးပြီး - ပြင်ရန်လိုသည်
+Feedback on $1 ⇒ $1 အတွက် အကြံပြုချက်
+Your work looks good. Open it to read the review. ⇒ သင့်လက်ရာ ကောင်းပါသည်။ စစ်ဆေးချက်ကို ဖတ်ရန် ဖွင့်ပါ။
+There is something to improve. Open it to read the review. ⇒ ပိုကောင်းအောင် ပြင်နိုင်သည့်အရာ ရှိသည်။ စစ်ဆေးချက်ကို ဖတ်ရန် ဖွင့်ပါ။
+this account is suspended. Ask the people who run this site ⇒ ဤအကောင့်ကို ရပ်ဆိုင်းထားသည်။ ဤဝက်ဘ်ဆိုက်ကို စီမံသူများထံ မေးမြန်းပါ
+your account can't open this page ⇒ သင့်အကောင့်ဖြင့် ဤစာမျက်နှာကို ဖွင့်၍မရပါ
+you can't change your own role or suspend yourself ⇒ သင့်ကိုယ်ပိုင် အခန်းကဏ္ဍကို ပြောင်း၍ သို့မဟုတ် ကိုယ့်ကိုယ်ကို ရပ်ဆိုင်း၍ မရပါ
+no such submission ⇒ ထိုတင်သွင်းမှု မရှိပါ
+no such announcement ⇒ ထိုကြေညာချက် မရှိပါ
+no such account ⇒ ထိုအကောင့် မရှိပါ
+write a title and a message ⇒ ခေါင်းစဉ်နှင့် မက်ဆေ့ချ် ရေးပါ
+1 lesson ⇒ သင်ခန်းစာ 1 ခု
+Administrator ⇒ စီမံခန့်ခွဲသူ
+
+// Content editing
+More courses ⇒ အခြား သင်တန်းများ
+Content ⇒ သင်ခန်းစာပါ အကြောင်းအရာ
+Hid ⇒ ဖျောက်ထားသည်
+Went back to the original ⇒ မူရင်းသို့ ပြန်ထားသည်
+Added Myanmar text ⇒ မြန်မာစာ ထည့်သည်
+The last 100 changes to accounts, announcements and content. ⇒ အကောင့်များ၊ ကြေညာချက်များနှင့် အကြောင်းအရာများအတွက် နောက်ဆုံး ပြောင်းလဲမှု 100
+Saved a draft ⇒ မူကြမ်း သိမ်းထားသည်
+Hidden ⇒ ဖျောက်ထားသည်
+Back to the original ⇒ မူရင်းသို့ ပြန်ထားသည်
+There's nothing here ⇒ ဤနေရာတွင် ဘာမျှ မရှိပါ
+Back to the list ⇒ စာရင်းသို့ ပြန်ရန်
+Draft saved ⇒ မူကြမ်း သိမ်းပြီး
+Hidden from learners ⇒ သင်ယူသူများထံမှ ဖျောက်ထားသည်
+Draft deleted ⇒ မူကြမ်း ဖျက်ပြီး
+Back on the site ⇒ ဝက်ဘ်ဆိုက်တွင် ပြန်ရှိပြီ
+Loaded. Publish it to use it. ⇒ ဖွင့်ပြီးပါပြီ။ အသုံးပြုရန် ထုတ်ဝေပါ။
+See it on the site ⇒ ဝက်ဘ်ဆိုက်တွင် ကြည့်ရန်
+These are your changes from last time. They aren't saved yet. ⇒ ဤသည်တို့မှာ ယခင်အကြိမ်က သင်ပြင်ခဲ့သည်များ ဖြစ်သည်။ မသိမ်းရသေးပါ။
+Throw them away ⇒ စွန့်ပစ်ရန်
+The sandbox is off, so anything with code can be saved as a draft but not published. ⇒ Sandbox ပိတ်ထားသဖြင့် ကုဒ်ပါသည်များကို မူကြမ်းအဖြစ် သိမ်းနိုင်သော်လည်း မထုတ်ဝေနိုင်ပါ။
+This has to be fixed before it can go live. ⇒ မထုတ်ဝေမီ ဤအချက်ကို ပြင်ရပါမည်။
+Everything works. It can go live. ⇒ အားလုံး အလုပ်လုပ်ပါသည်။ ထုတ်ဝေနိုင်ပါပြီ။
+Running the code in the sandbox… ⇒ Sandbox တွင် ကုဒ်ကို run နေသည်…
+Not saved yet ⇒ မသိမ်းရသေးပါ
+Save a draft ⇒ မူကြမ်း သိမ်းရန်
+An administrator publishes your drafts. ⇒ သင့်မူကြမ်းများကို စီမံခန့်ခွဲသူက ထုတ်ဝေပါသည်။
+History ⇒ မှတ်တမ်း
+Open the version of $1 ⇒ $1 ၏ ဗားရှင်းကို ဖွင့်ရန်
+The original ⇒ မူရင်း
+Open the original ⇒ မူရင်းကို ဖွင့်ရန်
+On the site ⇒ ဝက်ဘ်ဆိုက်ပေါ်တွင်
+Show it again ⇒ ပြန်ပြရန်
+Hide from learners ⇒ သင်ယူသူများထံမှ ဖျောက်ရန်
+Go back to the original ⇒ မူရင်းသို့ ပြန်သွားရန်
+Delete the draft ⇒ မူကြမ်းကို ဖျက်ရန်
+Hiding deletes nothing. Learners keep the XP they earned. ⇒ ဖျောက်ခြင်းသည် ဘာကိုမျှ မဖျက်ပါ။ သင်ယူသူများ ရထားသော XP များ ဆက်ရှိနေပါမည်။
+They can't open it any more. You can show it again at any time. ⇒ ၎င်းတို့ ဖွင့်၍ မရတော့ပါ။ အချိန်မရွေး ပြန်ပြနိုင်ပါသည်။
+Hide this from learners? ⇒ ဤအရာကို သင်ယူသူများထံမှ ဖျောက်မလား။
+Learners get the built-in text again. Your version stays in the history; a draft is deleted. ⇒ သင်ယူသူများ မူလပါရှိသော စာသားကို ပြန်မြင်ရပါမည်။ သင့်ဗားရှင်းသည် မှတ်တမ်းတွင် ကျန်ရှိမည်ဖြစ်ပြီး မူကြမ်းကို ဖျက်ပါမည်။
+Go back to the original? ⇒ မူရင်းသို့ ပြန်သွားမလား။
+Keep the edits ⇒ ပြင်ဆင်ချက်များ ထားရန်
+The draft can't be brought back. What learners see doesn't change. ⇒ မူကြမ်းကို ပြန်ယူ၍ မရပါ။ သင်ယူသူများ မြင်ရသည်မှာ မပြောင်းပါ။
+Delete this draft? ⇒ ဤမူကြမ်းကို ဖျက်မလား။
+Edited ⇒ ပြင်ထားသည်
+Added ⇒ ထည့်ထားသည်
+Not published ⇒ မထုတ်ဝေရသေးပါ
+Draft waiting ⇒ မူကြမ်း စောင့်နေသည်
+What to edit ⇒ ပြင်ဆင်ရန် အရာ
+Search by title ⇒ ခေါင်းစဉ်ဖြင့် ရှာရန်
+Part ⇒ အပိုင်း
+All parts ⇒ အပိုင်းအားလုံး
+Everything ⇒ အားလုံး
+Changed here ⇒ ဤနေရာတွင် ပြောင်းထားသည်များ
+With a draft ⇒ မူကြမ်းရှိသည်များ
+Nothing matches. ⇒ ကိုက်ညီသည် မရှိပါ။
+Not on the site ⇒ ဝက်ဘ်ဆိုက်တွင် မရှိပါ
+Green ⇒ အစိမ်း
+Blue ⇒ အပြာ
+Orange ⇒ လိမ္မော်
+Red ⇒ အနီ
+Yellow ⇒ အဝါ
+Choose… ⇒ ရွေးပါ…
+There's nothing to choose yet. ⇒ ရွေးစရာ မရှိသေးပါ။
+Hide the preview ⇒ အစမ်းကြည့်ရှုမှု ဖျောက်ရန်
+Move up: $1 ⇒ အပေါ်သို့ ရွှေ့ရန် - $1
+Move down: $1 ⇒ အောက်သို့ ရွှေ့ရန် - $1
+Delete: $1 ⇒ ဖျက်ရန် - $1
+Answer #1 is right ⇒ အဖြေ #1 မှန်သည်
+Answer #1 ⇒ အဖြေ #1
+Why this is wrong ⇒ ဤအဖြေ ဘာကြောင့် မှားသနည်း
+Why answer #1 is wrong ⇒ အဖြေ #1 ဘာကြောင့် မှားသနည်း
+Add an answer ⇒ အဖြေ ထည့်ရန်
+Pair #1, right ⇒ အတွဲ #1၊ ညာ
+Pair #1, left ⇒ အတွဲ #1၊ ဘယ်
+Pair #1 ⇒ အတွဲ #1
+Add a pair ⇒ အတွဲ ထည့်ရန်
+Row #1, column #2 ⇒ အတန်း #1၊ ကော်လံ #2
+Heading #1 ⇒ ခေါင်းစီး #1
+row #1 ⇒ အတန်း #1
+Add a row ⇒ အတန်း ထည့်ရန်
+No lessons yet. Make one under Lessons and choose this unit. ⇒ သင်ခန်းစာ မရှိသေးပါ။ “သင်ခန်းစာများ” တွင် တစ်ခုဖန်တီးပြီး ဤယူနစ်ကို ရွေးပါ။
+Translations saved ⇒ ဘာသာပြန်များ သိမ်းပြီး
+Myanmar text ⇒ မြန်မာစာသား
+These parts have no translation yet, so everyone sees them in English. Keep the `code` marks and the numbers as they are. ⇒ ဤအပိုင်းများကို ဘာသာမပြန်ရသေးသဖြင့် လူတိုင်း အင်္ဂလိပ်လို မြင်ရပါသည်။ `code` အမှတ်အသားများနှင့် ကိန်းဂဏန်းများကို မူလအတိုင်း ထားပါ။
+Save the translations ⇒ ဘာသာပြန်များ သိမ်းရန်
+More of the list ⇒ စာရင်း၏ ကျန်အပိုင်းများ
+Question ⇒ မေးခွန်း
+For gaps, write ___ in each place. ⇒ ကွက်လပ်အတွက် နေရာတိုင်းတွင် ___ ဟု ရေးပါ။
+Mark the right one. ⇒ မှန်သည့်အဖြေကို ရွေးမှတ်ပါ။
+What goes in the gaps, in order ⇒ ကွက်လပ်များတွင် ထည့်ရမည့်အရာများ၊ အစဉ်လိုက်
+Words to choose from ⇒ ရွေးချယ်ရန် စကားလုံးများ
+The right ones and some wrong ones. ⇒ မှန်သည်များနှင့် မှားသည် အချို့။
+Lines, in the right order ⇒ စာကြောင်းများ၊ မှန်ကန်သော အစဉ်အတိုင်း
+Lines that don't belong ⇒ မပါသင့်သော စာကြောင်းများ
+What the finished code prints ⇒ ပြီးစီးသော ကုဒ်က ထုတ်ပြသည့်အရာ
+The sandbox compares it before publishing. ⇒ မထုတ်ဝေမီ Sandbox က နှိုင်းယှဉ်ပါသည်။
+Line with the mistake ⇒ အမှားပါသော စာကြောင်း
+Error it causes ⇒ ဖြစ်ပေါ်သော error
+For example NameError. Leave it empty if the code runs but gives a wrong result. ⇒ ဥပမာ NameError။ ကုဒ် run သော်လည်း ရလဒ်မှားပါက ဗလာထားပါ။
+Pairs ⇒ အတွဲများ
+Starter code ⇒ အစပြု ကုဒ်
+Python. One line per test: check('name', lambda: call, right_answer). _OUTPUT is what the program printed. ⇒ Python ဖြင့် ရေးပါ။ စမ်းသပ်မှုတစ်ခုလျှင် တစ်ကြောင်း - check('name', lambda: call, right_answer)။ _OUTPUT သည် ပရိုဂရမ် ထုတ်ပြခဲ့သည့်အရာ ဖြစ်သည်။
+Solution ⇒ အဖြေကုဒ်
+Only for the check before publishing. It isn't kept. ⇒ မထုတ်ဝေမီ စစ်ဆေးရန်အတွက်သာ ဖြစ်သည်။ သိမ်းမထားပါ။
+Learners don't see it. It has to pass the tests. ⇒ သင်ယူသူများ မမြင်ရပါ။ စမ်းသပ်မှုများကို အောင်ရပါမည်။
+Hint ⇒ အရိပ်အမြွက်
+Explanation after answering ⇒ ဖြေပြီးနောက် ပြမည့် ရှင်းလင်းချက်
+Topic, for the learner's weak spots ⇒ ခေါင်းစဉ် (သင်ယူသူ အားနည်းသည့်နေရာများအတွက်)
+Learners see the open tests. Hidden ones stop solutions that only fit the examples; you need both. ⇒ သင်ယူသူများသည် ဖွင့်ထားသော စမ်းသပ်မှုများကို မြင်ရသည်။ ဖျောက်ထားသော စမ်းသပ်မှုများက ဥပမာများနှင့်သာ ကိုက်သည့် အဖြေများကို တားဆီးပေးသည်။ နှစ်မျိုးလုံး လိုအပ်ပါသည်။
+Name ⇒ အမည်
+Python to run after the learner's code ⇒ သင်ယူသူ၏ ကုဒ်ပြီးနောက် run မည့် Python
+For example add(2, 3), or _OUTPUT.strip() for what the program printed. ⇒ ဥပမာ add(2, 3)၊ သို့မဟုတ် ပရိုဂရမ် ထုတ်ပြသည့်အရာအတွက် _OUTPUT.strip()။
+Right answer, as Python ⇒ မှန်ကန်သော အဖြေ၊ Python ပုံစံဖြင့်
+For example 5 or 'hello'. ⇒ ဥပမာ 5 သို့မဟုတ် 'hello'။
+Or the error it must raise ⇒ သို့မဟုတ် ဖြစ်ပေါ်ရမည့် error
+For example ValueError. Empty for most tests. ⇒ ဥပမာ ValueError။ စမ်းသပ်မှု အများစုအတွက် ဗလာထားပါ။
+Time budget in milliseconds ⇒ အချိန်ကန့်သတ်ချက် (မီလီစက္ကန့်)
+Empty for no budget. ⇒ ကန့်သတ်ချက် မရှိလျှင် ဗလာထားပါ။
+What learners read as the call ⇒ ခေါ်ဆိုမှုအဖြစ် သင်ယူသူများ ဖတ်ရမည့်စာ
+Empty: the Python above. ⇒ ဗလာထားလျှင် အထက်ပါ Python ကို ပြပါမည်။
+What learners read as the right answer ⇒ မှန်ကန်သော အဖြေအဖြစ် သင်ယူသူများ ဖတ်ရမည့်စာ
+About ⇒ အကြောင်း
+What to do ⇒ လုပ်ဆောင်ရမည့်အရာ
+Details ⇒ အသေးစိတ်
+Explanation ⇒ ရှင်းလင်းချက်
+Rules ⇒ စည်းမျဉ်းများ
+Hints, from small to big ⇒ အရိပ်အမြွက်များ၊ အနည်းမှ အများသို့
+Three work well. Learners open them one at a time. ⇒ သုံးခုဆိုလျှင် သင့်တော်ပါသည်။ သင်ယူသူများက တစ်ခုချင်း ဖွင့်ကြည့်ပါသည်။
+Code and tests ⇒ ကုဒ်နှင့် စမ်းသပ်မှုများ
+Before publishing, the sandbox runs your solution against every test, and checks that the starter code doesn't pass already. ⇒ မထုတ်ဝေမီ Sandbox က သင့်အဖြေကုဒ်ကို စမ်းသပ်မှုအားလုံးဖြင့် run ပြီး အစပြုကုဒ်က အောင်မြင်နှင့်နေခြင်း မရှိကြောင်း စစ်ဆေးပါသည်။
+Learners see it after they solve it. ⇒ သင်ယူသူများ ဖြေရှင်းပြီးမှ မြင်ရပါသည်။
+Time limit in seconds ⇒ အချိန်ကန့်သတ်ချက် (စက္ကန့်)
+What input() reads, one answer per line. Empty if the program doesn't ask. ⇒ input() က ဖတ်မည့်အရာများ၊ တစ်ကြောင်းလျှင် အဖြေတစ်ခု။ ပရိုဂရမ်က မမေးလျှင် ဗလာထားပါ။
+Data the learner can see ⇒ သင်ယူသူ မြင်ရသော ဒေတာ
+Python that runs before the tests, for example a list to work on. ⇒ စမ်းသပ်မှုများမတိုင်မီ run မည့် Python၊ ဥပမာ အသုံးပြုရန် list တစ်ခု။
+Helpers only the tests use ⇒ စမ်းသပ်မှုများသာ သုံးသော အကူကုဒ်များ
+Heading ⇒ ခေါင်းစီး
+The bigger builds, with a plan and steps. ⇒ အစီအစဉ်နှင့် အဆင့်များပါသော ပိုကြီးသည့် လက်ရာများ။
+New project ⇒ ပရောဂျက်အသစ်
+Plan ⇒ အစီအစဉ်
+Short text for the list ⇒ စာရင်းအတွက် စာတို
+Area, for example Data analysis ⇒ နယ်ပယ်၊ ဥပမာ Data analysis
+Hours it takes ⇒ ကြာချိန် (နာရီ)
+Units to finish first ⇒ ဦးစွာ ပြီးရမည့် ယူနစ်များ
+What to test ⇒ စမ်းသပ်ရမည့်အရာများ
+A new course appears to learners once it has a unit with a lesson. ⇒ သင်တန်းအသစ်တွင် သင်ခန်းစာပါသော ယူနစ်တစ်ခု ရှိမှ သင်ယူသူများ မြင်ရပါမည်။
+Description ⇒ ဖော်ပြချက်
+Picture ⇒ ပုံ
+Builds on ⇒ အခြေခံသည့် သင်တန်းများ
+A unit is a few lessons on one subject, with a checkpoint at the end. ⇒ ယူနစ်ဆိုသည်မှာ ဘာသာရပ်တစ်ခုအတွက် သင်ခန်းစာအချို့ဖြစ်ပြီး အဆုံးတွင် စစ်ဆေးမှုတစ်ခု ပါသည်။
+New unit ⇒ ယူနစ်အသစ်
+A new unit appears to learners once it has a lesson. ⇒ ယူနစ်အသစ်တွင် သင်ခန်းစာတစ်ခု ရှိမှ သင်ယူသူများ မြင်ရပါမည်။
+Colour ⇒ အရောင်
+Coding challenges always come after the lessons, and the checkpoint is last. ⇒ ကုဒ်ရေးစိန်ခေါ်မှုများသည် သင်ခန်းစာများနောက်တွင် အမြဲလာပြီး စစ်ဆေးမှုသည် နောက်ဆုံးဖြစ်သည်။
+End with a checkpoint made from its lessons ⇒ ယင်း၏ သင်ခန်းစာများမှ ပြုလုပ်သော စစ်ဆေးမှုဖြင့် အဆုံးသတ်ရန်
+New lesson ⇒ သင်ခန်းစာအသစ်
+Unit ⇒ ယူနစ်
+Objective ⇒ ရည်ရွယ်ချက်
+Text, one part per box ⇒ စာသား၊ အကွက်တစ်ခုလျှင် အပိုင်းတစ်ပိုင်း
+Python course lessons ⇒ Python သင်တန်း သင်ခန်းစာများ
+Minutes it takes ⇒ ကြာချိန် (မိနစ်)
+The output is different each time ⇒ Output သည် အကြိမ်တိုင်း မတူပါ
+Line by line ⇒ တစ်ကြောင်းချင်း
+Note ⇒ မှတ်ချက်
+Comparison and mistakes ⇒ နှိုင်းယှဉ်ချက်နှင့် အမှားများ
+Table ⇒ ဇယား
+Python course tasks ⇒ Python သင်တန်း လေ့ကျင့်ခန်းများ
+Badges, and what earns them. Learners keep the ones they have. ⇒ တံဆိပ်များနှင့် ယင်းတို့ကို ရရှိပုံ။ သင်ယူသူများ ရပြီးသား တံဆိပ်များ ဆက်ရှိနေပါမည်။
+What to count ⇒ ရေတွက်မည့်အရာ
+Add: test ⇒ စမ်းသပ်မှု ထည့်ရန်
+New test ⇒ စမ်းသပ်မှုအသစ်
+Add: example ⇒ ဥပမာ ထည့်ရန်
+New example ⇒ ဥပမာအသစ်
+Add: part ⇒ အပိုင်း ထည့်ရန်
+New part ⇒ အပိုင်းအသစ်
+Add: exercise ⇒ လေ့ကျင့်ခန်း ထည့်ရန်
+New exercise ⇒ လေ့ကျင့်ခန်းအသစ်
+Course lesson ⇒ သင်တန်း သင်ခန်းစာ
+Add: mistake ⇒ အမှား ထည့်ရန်
+New mistake ⇒ အမှားအသစ်
+Add: question ⇒ မေးခွန်း ထည့်ရန်
+New question ⇒ မေးခွန်းအသစ်
+Course task ⇒ သင်တန်း လေ့ကျင့်ခန်း
+Achievement ⇒ အောင်မြင်မှု
+Where it is used ⇒ အသုံးပြုသည့်နေရာများ
+What does it print? ⇒ ဘာထုတ်ပြမလဲ
+Put the lines in order ⇒ စာကြောင်းများကို အစဉ်လိုက်စီရန်
+Find the mistake ⇒ အမှားရှာရန်
+Write code ⇒ ကုဒ်ရေးရန်
+Use `code`, **bold**, and an empty line for a new paragraph. ⇒ `code`၊ **bold** တို့ကို သုံးနိုင်ပြီး စာပိုဒ်အသစ်အတွက် ဗလာစာကြောင်း ထားပါ။
+The unit $1 needs at least one lesson. ⇒ ယူနစ် $1 တွင် သင်ခန်းစာ အနည်းဆုံး တစ်ခု ရှိရပါမည်။
+The course $1 needs at least one unit. ⇒ သင်တန်း $1 တွင် ယူနစ် အနည်းဆုံး တစ်ခု ရှိရပါမည်။
+$1 needs at least one challenge. ⇒ $1 တွင် စိန်ခေါ်မှု အနည်းဆုံး တစ်ခု ရှိရပါမည်။
+The form sent something unexpected ($1). ⇒ ပုံစံမှ မမျှော်လင့်ထားသော ဒေတာ ပို့ခဲ့သည် ($1)။
+The form sent something unexpected. ⇒ ပုံစံမှ မမျှော်လင့်ထားသော ဒေတာ ပို့ခဲ့သည်။
+There is nothing with this name. ⇒ ဤအမည်ဖြင့် ဘာမျှ မရှိပါ။
+The capstone project can't be hidden: a badge and the last world need it. ⇒ Capstone ပရောဂျက်ကို ဖျောက်၍ မရပါ။ တံဆိပ်တစ်ခုနှင့် နောက်ဆုံးကမ္ဘာက ယင်းကို လိုအပ်ပါသည်။
+The built-in units and courses can't be hidden: others build on them. Hide lessons instead. ⇒ မူလပါရှိသော ယူနစ်များနှင့် သင်တန်းများကို ဖျောက်၍ မရပါ။ အခြားအရာများက ယင်းတို့ကို အခြေခံထားသည်။ သင်ခန်းစာများကိုသာ ဖျောက်ပါ။
+The Python course needs all its lessons and tasks, so they can't be hidden. ⇒ Python သင်တန်းသည် သင်ခန်းစာနှင့် လေ့ကျင့်ခန်း အားလုံး လိုအပ်သဖြင့် ဖျောက်၍ မရပါ။
+$1 is empty. ⇒ $1 ဗလာ ဖြစ်နေသည်။
+$1 is too long: at most #1 characters. ⇒ $1 ရှည်လွန်းသည်။ အများဆုံး စာလုံး #1 လုံး။
+$1: write between #1 and #2. ⇒ $1 - #1 ခုမှ #2 ခုအထိ ရေးပါ။
+Choose a difficulty. ⇒ အခက်အခဲအဆင့် ရွေးပါ။
+The time limit is between 1 and 10 seconds. ⇒ အချိန်ကန့်သတ်ချက်သည် 1 မှ 10 စက္ကန့်အတွင်း ဖြစ်ရပါမည်။
+Write 6 examples at most. ⇒ ဥပမာ အများဆုံး 6 ခု ရေးပါ။
+Test #1 needs a name, a call and the right answer. ⇒ စမ်းသပ်မှု #1 တွင် အမည်၊ ခေါ်ဆိုမှုနှင့် မှန်ကန်သောအဖြေ လိုအပ်သည်။
+Two tests are named $1. ⇒ စမ်းသပ်မှု နှစ်ခုကို $1 ဟု အမည်ပေးထားသည်။
+Test #1 ($1): check the brackets, quotes and commas. ⇒ စမ်းသပ်မှု #1 ($1) - ကွင်းများ၊ quote များနှင့် comma များကို စစ်ဆေးပါ။
+Write #1 tests at most, with one or more that learners see and one or more hidden. ⇒ စမ်းသပ်မှု အများဆုံး #1 ခု ရေးပါ။ သင်ယူသူများ မြင်ရသည် တစ်ခုနှင့် ဖျောက်ထားသည် တစ်ခု အနည်းဆုံး ပါရပါမည်။
+Choose a topic and a type. ⇒ ခေါင်းစဉ်နှင့် အမျိုးအစား ရွေးပါ။
+The project needs a plan. ⇒ ပရောဂျက်တွင် အစီအစဉ် လိုအပ်သည်။
+The project takes between 1 and 100 hours. ⇒ ပရောဂျက်ကြာချိန်သည် 1 နာရီမှ 100 နာရီအတွင်း ဖြစ်ရပါမည်။
+Choose a level and a picture. ⇒ အဆင့်နှင့် ပုံ ရွေးပါ။
+A course can only build on courses that come before it. ⇒ သင်တန်းတစ်ခုသည် ယင်းမတိုင်မီရှိသော သင်တန်းများကိုသာ အခြေခံနိုင်သည်။
+Choose a colour. ⇒ အရောင် ရွေးပါ။
+Choose a course for this unit, and publish that course first. ⇒ ဤယူနစ်အတွက် သင်တန်းရွေးပြီး ထိုသင်တန်းကို အရင်ထုတ်ဝေပါ။
+A unit can only need units that come before it. ⇒ ယူနစ်တစ်ခုသည် ယင်းမတိုင်မီရှိသော ယူနစ်များကိုသာ လိုအပ်နိုင်သည်။
+Exercise #1: add "$1" to the words to choose from. ⇒ လေ့ကျင့်ခန်း #1 - ရွေးချယ်ရန် စကားလုံးများထဲသို့ "$1" ထည့်ပါ။
+Exercise #1: one of the answers is empty. ⇒ လေ့ကျင့်ခန်း #1 - အဖြေတစ်ခု ဗလာဖြစ်နေသည်။
+Exercise #1 (choice): $1. ⇒ လေ့ကျင့်ခန်း #1 (အဖြေရွေးရန်) - $1။
+Exercise #1 (output): $1. ⇒ လေ့ကျင့်ခန်း #1 (output) - $1။
+Exercise #1 (blanks): $1. ⇒ လေ့ကျင့်ခန်း #1 (ကွက်လပ်) - $1။
+Exercise #1 (arrange): $1. ⇒ လေ့ကျင့်ခန်း #1 (အစဉ်စီရန်) - $1။
+Exercise #1 (error): $1. ⇒ လေ့ကျင့်ခန်း #1 (အမှားရှာရန်) - $1။
+Exercise #1 (match): $1. ⇒ လေ့ကျင့်ခန်း #1 (အတွဲညှိရန်) - $1။
+Exercise #1 (write): $1. ⇒ လေ့ကျင့်ခန်း #1 (ကုဒ်ရေးရန်) - $1။
+no prompt ⇒ မေးခွန်း မပါသေးပါ
+needs options and a valid answer ⇒ ရွေးစရာများနှင့် မှန်ကန်သောအဖြေ လိုအပ်သည်
+needs one answer per ___ gap ⇒ ___ ကွက်လပ်တစ်ခုလျှင် အဖြေတစ်ခု လိုအပ်သည်
+needs at least two lines ⇒ အနည်းဆုံး စာကြောင်း နှစ်ကြောင်း လိုအပ်သည်
+answer must be a line of the code ⇒ အဖြေသည် ကုဒ်၏ စာကြောင်းတစ်ကြောင်း ဖြစ်ရပါမည်
+needs at least three pairs ⇒ အနည်းဆုံး အတွဲ သုံးတွဲ လိုအပ်သည်
+needs tests ⇒ စမ်းသပ်မှုများ လိုအပ်သည်
+Needs an objective, an explanation and exercises. ⇒ ရည်ရွယ်ချက်၊ ရှင်းလင်းချက်နှင့် လေ့ကျင့်ခန်းများ လိုအပ်သည်။
+Write 20 exercises at most. ⇒ လေ့ကျင့်ခန်း အများဆုံး 20 ရေးပါ။
+Choose a unit for this lesson, and publish that unit first. ⇒ ဤသင်ခန်းစာအတွက် ယူနစ်ရွေးပြီး ထိုယူနစ်ကို အရင်ထုတ်ဝေပါ။
+Choose a unit for this lesson. ⇒ ဤသင်ခန်းစာအတွက် ယူနစ် ရွေးပါ။
+Add an exercise that isn't “Write code”: the unit's checkpoint needs one. ⇒ “ကုဒ်ရေးရန်” မဟုတ်သော လေ့ကျင့်ခန်းတစ်ခု ထည့်ပါ။ ယူနစ်၏ စစ်ဆေးမှုအတွက် လိုအပ်ပါသည်။
+The lesson needs its minutes, an explanation and examples. ⇒ သင်ခန်းစာတွင် ကြာချိန်မိနစ်၊ ရှင်းလင်းချက်နှင့် ဥပမာများ လိုအပ်သည်။
+Each row of the comparison needs one cell per column. ⇒ နှိုင်းယှဉ်ဇယား၏ အတန်းတိုင်းတွင် ကော်လံတစ်ခုလျှင် အကွက်တစ်ကွက် လိုအပ်သည်။
+The quiz needs between 5 and 25 questions. ⇒ ဉာဏ်စမ်းတွင် မေးခွန်း 5 ခုမှ 25 ခုအထိ လိုအပ်သည်။
+Choose what to count, and a number of 1 or more. ⇒ ရေတွက်မည့်အရာနှင့် 1 သို့မဟုတ် ပိုများသော ကိန်းတစ်ခု ရွေးပါ။
+Choose a picture and a colour. ⇒ ပုံနှင့် အရောင် ရွေးပါ။
+Content can't be edited on this server. ⇒ ဤဆာဗာတွင် အကြောင်းအရာကို ပြင်ဆင်၍ မရပါ။
+No such version. ⇒ ထိုဗားရှင်း မရှိပါ။
+That would take "$1" off the site too. Move or hide it first. ⇒ ထိုသို့လုပ်လျှင် "$1" လည်း ဝက်ဘ်ဆိုက်မှ ပျောက်သွားမည်။ ယင်းကို အရင်ရွှေ့ပါ သို့မဟုတ် ဖျောက်ပါ။
+Someone else changed this while you were writing. Copy what you need, then load the page again. ⇒ သင်ရေးနေစဉ် အခြားသူတစ်ဦးက ပြောင်းလဲခဲ့သည်။ လိုအပ်သည်များကို ကူးယူပြီးမှ စာမျက်နှာကို ပြန်ဖွင့်ပါ။
+The sandbox can't run code right now, so this can't be checked. Save a draft and try again later. ⇒ Sandbox က ယခု ကုဒ် run ၍ မရသဖြင့် စစ်ဆေး၍ မရပါ။ မူကြမ်းသိမ်းပြီး နောက်မှ ထပ်ကြိုးစားပါ။
+Only an admin can publish. Save it as a draft. ⇒ စီမံခန့်ခွဲသူသာ ထုတ်ဝေနိုင်သည်။ မူကြမ်းအဖြစ် သိမ်းပါ။
+Only an admin can change what learners see. ⇒ သင်ယူသူများ မြင်ရသည်ကို စီမံခန့်ခွဲသူသာ ပြောင်းနိုင်သည်။
+This has no built-in version. ⇒ ဤအရာတွင် မူလပါရှိသော ဗားရှင်း မရှိပါ။
+Title is empty. ⇒ ခေါင်းစဉ် ဗလာဖြစ်နေသည်။
+The Python course is a fixed plan: its lessons and tasks can be edited, but not added. ⇒ Python သင်တန်းသည် ပုံသေအစီအစဉ် ဖြစ်သည်။ သင်ခန်းစာနှင့် လေ့ကျင့်ခန်းများကို ပြင်နိုင်သော်လည်း အသစ်ထည့်၍ မရပါ။
+Nothing to change. ⇒ ပြောင်းစရာ မရှိပါ။
+A text is empty or too long. ⇒ စာသားတစ်ခု ဗလာဖြစ်နေသည် သို့မဟုတ် ရှည်လွန်းသည်။
+It can't go live yet. ⇒ ယခု မထုတ်ဝေနိုင်သေးပါ။
+The example stops with an error: $1 ⇒ ဥပမာသည် error ဖြင့် ရပ်သွားသည် - $1
+The code stops with an error: $1 ⇒ ကုဒ်သည် error ဖြင့် ရပ်သွားသည် - $1
+The code prints something else: $1 ⇒ ကုဒ်က အခြားအရာကို ထုတ်ပြသည် - $1
+It fails when only the tests that learners see run: $1 ⇒ သင်ယူသူများ မြင်ရသော စမ်းသပ်မှုများကိုသာ run လျှင် မအောင်ပါ - $1
+It already passes every test, so there is nothing to solve. ⇒ စမ်းသပ်မှုအားလုံးကို အောင်ပြီးသားဖြစ်၍ ဖြေရှင်းစရာ မရှိပါ။
+The starter code already passes every test, so there is nothing to solve. ⇒ အစပြုကုဒ်က စမ်းသပ်မှုအားလုံးကို အောင်ပြီးသားဖြစ်၍ ဖြေရှင်းစရာ မရှိပါ။
+It fails the test $1: $2 ⇒ စမ်းသပ်မှု $1 ကို မအောင်ပါ - $2
+No test ran. ⇒ စမ်းသပ်မှု တစ်ခုမျှ မ run ပါ။
+The code should stop with $1, but the error is: $2 ⇒ ကုဒ်သည် $1 ဖြင့် ရပ်သင့်သော်လည်း ဖြစ်ပေါ်သော error မှာ - $2
+Python finds the mistake on line #1, not on the line you chose. ⇒ Python က အမှားကို သင်ရွေးသော စာကြောင်းတွင် မဟုတ်ဘဲ စာကြောင်း #1 တွင် တွေ့သည်။
+Write a solution, so the tests can be checked. ⇒ စမ်းသပ်မှုများကို စစ်ဆေးနိုင်ရန် အဖြေကုဒ်တစ်ခု ရေးပါ။
+This needs a library that the sandbox doesn't have, so it wasn't checked. Try it yourself. ⇒ ဤကုဒ်သည် Sandbox တွင် မရှိသော library ကို လိုအပ်သဖြင့် မစစ်ဆေးခဲ့ပါ။ ကိုယ်တိုင် စမ်းကြည့်ပါ။
+There is no solution, so the tests weren't checked. ⇒ အဖြေကုဒ် မရှိသဖြင့် စမ်းသပ်မှုများကို မစစ်ဆေးခဲ့ပါ။
+Exercise #1 ⇒ လေ့ကျင့်ခန်း #1
+Example #1 ⇒ ဥပမာ #1
+XP earned ⇒ ရရှိသော XP
+Days in a row ⇒ ဆက်တိုက် ရက်ပေါင်း
+Steps finished on the learning path ⇒ သင်ယူမှုလမ်းကြောင်းတွင် ပြီးသော အဆင့်များ
+Unit checkpoints passed ⇒ အောင်မြင်သော ယူနစ်စစ်ဆေးမှုများ
+Units finished ⇒ ပြီးသော ယူနစ်များ
+Daily missions finished ⇒ ပြီးသော နေ့စဉ်မစ်ရှင်များ
+Treasure chests opened ⇒ ဖွင့်ပြီးသော ရတနာသေတ္တာများ
+Python course quizzes passed ⇒ အောင်မြင်သော Python သင်တန်း ဉာဏ်စမ်းများ
+Python course modules finished ⇒ ပြီးသော Python သင်တန်း module များ
+Projects finished ⇒ ပြီးသော ပရောဂျက်များ
+Coding challenges solved, of every kind ⇒ ဖြေရှင်းပြီးသော ကုဒ်စိန်ခေါ်မှုများ (အမျိုးအစားအားလုံး)
+Practice challenges solved ⇒ ဖြေရှင်းပြီးသော လေ့ကျင့်ရေး စိန်ခေါ်မှုများ
+Hard practice challenges solved ⇒ ဖြေရှင်းပြီးသော ခက်ခဲသည့် လေ့ကျင့်ရေး စိန်ခေါ်မှုများ
+Fix-the-bugs challenges solved ⇒ ဖြေရှင်းပြီးသော အမှားပြင် စိန်ခေါ်မှုများ
+Optimize-the-code challenges solved ⇒ ဖြေရှင်းပြီးသော ကုဒ်မြှင့်တင်ရေး စိန်ခေါ်မှုများ
+Topics with an Easy, a Medium and a Hard solved ⇒ အလွယ်၊ အလတ်နှင့် အခက် တစ်ခုစီ ဖြေရှင်းပြီးသော ခေါင်းစဉ်များ
+Module exams with 100% ⇒ 100% ရသော module စာမေးပွဲများ
+The capstone project finished (1 = yes) ⇒ Capstone ပရောဂျက် ပြီးခြင်း (1 = ပြီး)
+The Mathematics for AI unit finished (1 = yes) ⇒ Mathematics for AI ယူနစ် ပြီးခြင်း (1 = ပြီး)
+An instructor can see the numbers, read and review submissions, and write drafts of the content. ⇒ နည်းပြသည် ကိန်းဂဏန်းများကို ကြည့်နိုင်ပြီး တင်သွင်းမှုများကို ဖတ်၍ စစ်ဆေးနိုင်ကာ အကြောင်းအရာ မူကြမ်းများ ရေးနိုင်သည်။
+See a preview ⇒ အစမ်းကြည့်ရန်
+Add another line ⇒ နောက်ထပ် စာကြောင်း ထည့်ရန်
+Steps to build it ⇒ တည်ဆောက်ရန် အဆင့်များ
+Number to reach ⇒ ရောက်ရမည့် အရေအတွက်
+Fill in the gaps ⇒ ကွက်လပ်ဖြည့်ရန်
+Practice topic ⇒ လေ့ကျင့်မည့် ဘာသာရပ်
+The sandbox runs the code of new and changed questions before publishing. ⇒ မထုတ်ဝေမီ Sandbox က မေးခွန်းအသစ်များနှင့် ပြင်ထားသော မေးခွန်းများ၏ ကုဒ်ကို run ပါသည်။
+The sandbox runs the code of new and changed exercises before publishing. ⇒ မထုတ်ဝေမီ Sandbox က လေ့ကျင့်ခန်းအသစ်များနှင့် ပြင်ထားသော လေ့ကျင့်ခန်းများ၏ ကုဒ်ကို run ပါသည်။
+The coding challenges of Practice Missions. ⇒ လေ့ကျင့်ရေးမစ်ရှင်များမှ ကုဒ်ရေးစိန်ခေါ်မှုများ။
+New challenge ⇒ စိန်ခေါ်မှုအသစ်
+The worlds of the learning path. Each holds units. ⇒ သင်ယူမှုလမ်းကြောင်း၏ ကမ္ဘာများ။ တစ်ခုစီတွင် ယူနစ်များ ပါသည်။
+New course ⇒ သင်တန်းအသစ်
+Order of the lessons ⇒ သင်ခန်းစာများ၏ အစဉ်
+The lessons and coding challenges of the learning path. ⇒ သင်ယူမှုလမ်းကြောင်း၏ သင်ခန်းစာများနှင့် ကုဒ်ရေးစိန်ခေါ်မှုများ။
+The 144 lessons of the Python course. They can be edited, but not added or hidden, because its plan is fixed. ⇒ Python သင်တန်း၏ သင်ခန်းစာ 144 ခု။ အစီအစဉ် ပုံသေဖြစ်သဖြင့် ပြင်နိုင်သော်လည်း အသစ်ထည့်ခြင်း၊ ဖျောက်ခြင်း မလုပ်နိုင်ပါ။
+The tasks, tests and module projects of the Python course. They can be edited, but not added or hidden. ⇒ Python သင်တန်း၏ လေ့ကျင့်ခန်းများ၊ စမ်းသပ်မှုများနှင့် module ပရောဂျက်များ။ ပြင်နိုင်သော်လည်း အသစ်ထည့်ခြင်း၊ ဖျောက်ခြင်း မလုပ်နိုင်ပါ။
+Loading the mission… ⇒ တာဝန်ကို ဖွင့်နေသည်…
+Explain this lesson in simple words ⇒ ဒီသင်ခန်းစာကို လွယ်ကူသော စကားဖြင့် ရှင်းပြပါ
+Show me another example ⇒ နောက်ထပ် ဥပမာတစ်ခု ပြပါ
+Explain my code line by line ⇒ ကျွန်ုပ်၏ ကုဒ်ကို တစ်ကြောင်းချင်း ရှင်းပြပါ
+Ask about this lesson… ⇒ ဒီသင်ခန်းစာအကြောင်း မေးပါ…
+About this lesson ⇒ ဒီသင်ခန်းစာအကြောင်း
+Hi! I'm Pip. Ask me about this lesson, or about the code in the editor. ⇒ မင်္ဂလာပါ! ကျွန်တော် Pip ပါ။ ဒီသင်ခန်းစာအကြောင်း သို့မဟုတ် အယ်ဒီတာထဲက ကုဒ်အကြောင်း မေးနိုင်ပါသည်။
+All exercises ⇒ လေ့ကျင့်ခန်းအားလုံး
+Loading the exercise… ⇒ လေ့ကျင့်ခန်းကို ဖွင့်နေသည်…
+Hints ⇒ အရိပ်အမြွက်များ
+Skip to the mission ⇒ တာဝန်သို့ ကျော်သွားရန်
+Course contents ⇒ သင်တန်း မာတိကာ
+Python editor ⇒ Python အယ်ဒီတာ
+Mission ⇒ တာဝန်
+Mission progress ⇒ တာဝန် တိုးတက်မှု
+Parts of the mission ⇒ တာဝန်၏ အပိုင်းများ
+Learn ⇒ လေ့လာရန်
+Previous mission ⇒ ယခင်တာဝန်
+Previous mission: $1 ⇒ ယခင်တာဝန်: $1
+Complete mission ⇒ တာဝန် ပြီးစီးရန်
+Next mission ⇒ နောက်တာဝန်
+Next mission: $1 ⇒ နောက်တာဝန်: $1
+Complete this mission to open the next one ⇒ နောက်တာဝန်ကို ဖွင့်ရန် ဒီတာဝန်ကို ပြီးအောင်လုပ်ပါ
+Write your answer in the editor, then check it. ⇒ အဖြေကို အယ်ဒီတာထဲတွင် ရေးပြီး စစ်ဆေးပါ။
+Read the explanation again ⇒ ရှင်းလင်းချက်ကို ပြန်ဖတ်ရန်
+You've finished this one, so wrong answers cost no hearts. ⇒ ဒီတာဝန် ပြီးပြီဖြစ်သဖြင့် အဖြေမှားလျှင်လည်း အသည်း မလျော့ပါ။
+A wrong answer costs a heart. One comes back every 30 minutes. ⇒ အဖြေမှားလျှင် အသည်းတစ်ခု လျော့သည်။ မိနစ် 30 တိုင်း တစ်ခု ပြန်ရသည်။
+The editor is closed during the quiz. Work it out in your head, or read the lesson again: your place is kept. ⇒ ဉာဏ်စမ်းဖြေချိန်တွင် အယ်ဒီတာကို ပိတ်ထားသည်။ စိတ်ထဲတွင် စဉ်းစားပါ၊ သို့မဟုတ် သင်ခန်းစာကို ပြန်ဖတ်ပါ။ သင့်နေရာကို သိမ်းထားပေးသည်။
+Questions you miss come back at the end. ⇒ မှားသော မေးခွန်းများကို အဆုံးတွင် ပြန်မေးပါမည်။
+Get 80% right the first time to pass. Questions you miss come back at the end. ⇒ အောင်ရန် ပထမအကြိမ်တွင် 80% မှန်ရမည်။ မှားသော မေးခွန်းများကို အဆုံးတွင် ပြန်မေးပါမည်။
+Only the topics you missed. Nothing is saved. ⇒ သင်မှားခဲ့သော အကြောင်းအရာများသာ ဖြစ်သည်။ မည်သည့်ရလဒ်မျှ မသိမ်းပါ။
+Open in the editor ⇒ အယ်ဒီတာတွင် ဖွင့်ရန်
+The example is in the editor ⇒ ဥပမာကို အယ်ဒီတာထဲ ထည့်ပြီးပါပြီ
+Pass the quiz to complete this mission ⇒ ဒီတာဝန် ပြီးစီးရန် ဉာဏ်စမ်းကို အောင်ပါ
+Perfect mission! ⇒ အပြစ်အနာအဆာမရှိသော တာဝန်!
+Mission complete! ⇒ တာဝန် ပြီးပါပြီ!
+Right first time ⇒ ပထမအကြိမ် မှန်
+Daily mission done: $1 (+#1 XP) ⇒ နေ့စဉ်တာဝန် ပြီးပါပြီ: $1 (+#1 XP)
+Back to the learning path ⇒ သင်ယူမှုလမ်းကြောင်းသို့ ပြန်သွားရန်
+Read the lesson again ⇒ သင်ခန်းစာကို ပြန်ဖတ်ရန်
+Your place here is kept. You can read the lesson again while you wait. ⇒ ဒီနေရာကို သိမ်းထားပေးသည်။ စောင့်နေစဉ် သင်ခန်းစာကို ပြန်ဖတ်နိုင်သည်။
+Step by step ⇒ တစ်ဆင့်ချင်း
+Back to the editor ⇒ အယ်ဒီတာသို့ ပြန်သွားရန်
+The program ⇒ ပရိုဂရမ်
+One step back ⇒ တစ်ဆင့် နောက်သို့
+One step forward ⇒ တစ်ဆင့် ရှေ့သို့
+Pause ⇒ ခဏရပ်ရန်
+Play ⇒ ဖွင့်ရန်
+Step ⇒ အဆင့်
+The program stopped with an error. ⇒ ပရိုဂရမ်သည် error ဖြင့် ရပ်သွားသည်။
+The program has finished. ⇒ ပရိုဂရမ် ပြီးဆုံးပါပြီ။
+Next: line #1 ⇒ နောက်တစ်ကြောင်း: စာကြောင်း #1
+Next: line #1, inside $1() ⇒ နောက်တစ်ကြောင်း: စာကြောင်း #1၊ $1() ထဲတွင်
+The first #1 steps are shown. The program goes on after this. ⇒ ပထမ အဆင့် #1 ခုကို ပြထားသည်။ ပရိုဂရမ်သည် ဆက်လက် အလုပ်လုပ်သည်။
+This program can't be shown step by step. ⇒ ဒီပရိုဂရမ်ကို တစ်ဆင့်ချင်း မပြနိုင်ပါ။
+Values ⇒ တန်ဖိုးများ
+No variables yet. ⇒ variable မရှိသေးပါ။
+Printed so far ⇒ ယခုထိ ထုတ်ပြထားသည်များ
+Changed ⇒ ပြောင်းသွားသည်
+and #1 more ⇒ နောက်ထပ် #1 ခု
+This mission is still locked ⇒ ဒီတာဝန်ကို မဖွင့်ရသေးပါ
+There's no mission at this address ⇒ ဒီလိပ်စာတွင် တာဝန် မရှိပါ
+The mission didn't load ⇒ တာဝန်ကို မဖွင့်နိုင်ပါ
+First answer the quiz: #1 to go ⇒ ဉာဏ်စမ်းကို အရင်ဖြေပါ: #1 ခု ကျန်သည်
+First finish the practice: #1 to go ⇒ လေ့ကျင့်ခန်းကို အရင်ပြီးအောင်လုပ်ပါ: #1 ခု ကျန်သည်
+Read the explanation ⇒ ရှင်းလင်းချက်ကို ဖတ်ပါ
+Run the example in the editor ⇒ ဥပမာကို အယ်ဒီတာတွင် run ပါ
+Finish 1 practice task ⇒ လေ့ကျင့်ခန်း 1 ခု ပြီးအောင်လုပ်ပါ
+Finish #1 practice tasks ⇒ လေ့ကျင့်ခန်း #1 ခု ပြီးအောင်လုပ်ပါ
+Answer #1 quiz questions ⇒ ဉာဏ်စမ်းမေးခွန်း #1 ခု ဖြေပါ
+Read the lesson and run an example ⇒ သင်ခန်းစာကို ဖတ်ပြီး ဥပမာတစ်ခု run ပါ
+Pass the quiz: #1 questions, 80% to pass ⇒ ဉာဏ်စမ်းကို အောင်ပါ: မေးခွန်း #1 ခု၊ အောင်ရန် 80%
+Solve 80% of the #1 coding exercises ⇒ ကုဒ်ရေးလေ့ကျင့်ခန်း #1 ခု၏ 80% ကို ဖြေရှင်းပါ
+Module #1, lesson #2 ⇒ Module #1၊ သင်ခန်းစာ #2
+Up to #1 XP ⇒ #1 XP အထိ
+Quiz: up to #1 XP ⇒ ဉာဏ်စမ်း: #1 XP အထိ
+Exercises: 10 to 30 XP each ⇒ လေ့ကျင့်ခန်း: တစ်ခုလျှင် 10 မှ 30 XP
+XP for right answers ⇒ မှန်သော အဖြေများအတွက် XP
+XP for new right answers ⇒ မှန်သော အဖြေသစ်များအတွက် XP
+Opens: $1 ⇒ ဖွင့်ပေးမည်: $1
+One heart back ⇒ အသည်းတစ်ခု ပြန်ရမည်
+You've finished this mission. Practise it as often as you like. ⇒ ဒီတာဝန် ပြီးပါပြီ။ ကြိုက်သလောက် ပြန်လေ့ကျင့်နိုင်သည်။
+It's in the editor too. Run it, change a line, or watch it step by step. ⇒ အယ်ဒီတာထဲတွင်လည်း ရှိသည်။ Run ကြည့်ပါ၊ စာကြောင်းတစ်ကြောင်း ပြောင်းကြည့်ပါ၊ သို့မဟုတ် တစ်ဆင့်ချင်း ကြည့်ပါ။
+Start the practice ⇒ လေ့ကျင့်ခန်း စရန်
+Practise the quiz ⇒ ဉာဏ်စမ်းကို ပြန်လေ့ကျင့်ရန်
+Practice finished ⇒ လေ့ကျင့်ခန်း ပြီးပါပြီ
+Quiz finished ⇒ ဉာဏ်စမ်း ပြီးပါပြီ
+Go to the quiz ⇒ ဉာဏ်စမ်းသို့ သွားရန်
+Go to the practice ⇒ လေ့ကျင့်ခန်းသို့ သွားရန်
+Chart drawn by the program ⇒ ပရိုဂရမ်က ဆွဲထားသော ဇယားပုံ
+Run the code to see what it prints. ⇒ ဘာထုတ်ပြသည်ကို ကြည့်ရန် ကုဒ်ကို run ပါ။
+What went wrong on line #1 ⇒ စာကြောင်း #1 တွင် ဘာမှားသလဲ
+What went wrong ⇒ ဘာမှားသလဲ
+Try it yourself ⇒ ကိုယ်တိုင် စမ်းကြည့်ပါ
+Rewards ⇒ ဆုများ
+Exam, practical test and project ⇒ စာမေးပွဲ၊ လက်တွေ့စမ်းသပ်မှုနှင့် ပရောဂျက်
+#1 of #2 solved. Solve 80% of them, plus the challenge, to master this lesson. ⇒ #2 ခုတွင် #1 ခု ဖြေရှင်းပြီး။ ဒီသင်ခန်းစာကို ကျွမ်းကျင်ရန် 80% နှင့် စိန်ခေါ်မှုကို ဖြေရှင်းပါ။
+Your answers are in, but saving failed ⇒ အဖြေများ ရပါပြီ၊ သို့သော် မသိမ်းနိုင်ပါ
+$1, unit #1 ⇒ $1၊ ယူနစ် #1

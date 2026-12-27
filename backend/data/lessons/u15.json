@@ -1,0 +1,439 @@
+{
+ "u15-l1": {
+  "objective": "Describe a list of numbers with its mean, median and standard deviation.",
+  "explain": [
+   "The **mean** is the total divided by the count. The **median** is the middle value once they're sorted. One huge value pulls the mean a long way but hardly moves the median, so incomes and house prices are usually given as medians.",
+   "Two classes can both average 70 while one has marks from 68 to 72 and the other from 40 to 100. The **variance** measures that spread: the mean of the squared distances from the mean. Its square root, the **standard deviation**, is in the same unit as the data.",
+   "A **z-score**, `(x - mean) / std`, says how many standard deviations a value is from the mean. Models often learn faster when every column is turned into z-scores first."
+  ],
+  "example": "import statistics as st\n\nmarks = [60, 70, 70, 80, 95]\nprint(st.mean(marks), st.median(marks))\nprint(round(st.pstdev(marks), 2))\nz = (95 - st.mean(marks)) / st.pstdev(marks)\nprint(round(z, 2))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "data = [2, 4, 9]\nprint(sum(data) / len(data))",
+    "options": [
+     "5.0",
+     "4",
+     "15"
+    ],
+    "answer": 0,
+    "explain": "The total is 15 and there are 3 values. 4 is the median."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import statistics\nprint(statistics.median([1, 3, 100]))",
+    "options": [
+     "3",
+     "34.67",
+     "100"
+    ],
+    "answer": 0,
+    "explain": "The middle value is 3, however large the last one is."
+   },
+   {
+    "type": "choice",
+    "prompt": "Nine people earn 2,000 a month and one earns 100,000. Which number describes a typical person?",
+    "options": [
+     "The median",
+     "The mean",
+     "The largest value",
+     "The sum"
+    ],
+    "answer": 0,
+    "explain": "The mean is 11,800, which nobody earns. The median is 2,000."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "data = [1, 3, 5]\nm = sum(data) / 3\nprint(round(sum((x - m) ** 2 for x in data) / 3, 2))",
+    "options": [
+     "2.67",
+     "0.0",
+     "8.0"
+    ],
+    "answer": 0,
+    "explain": "The distances are -2, 0 and 2. Their squares add up to 8, and 8 / 3 is 2.67."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Mean",
+      "Total divided by count"
+     ],
+     [
+      "Median",
+      "Middle value"
+     ],
+     [
+      "Standard deviation",
+      "Typical distance from the mean"
+     ],
+     [
+      "z-score",
+      "Distance from the mean in standard deviations"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "choice",
+    "prompt": "Every value in a list is 7. What is the standard deviation?",
+    "options": [
+     "0",
+     "7",
+     "1",
+     "49"
+    ],
+    "answer": 0,
+    "explain": "Nothing is any distance from the mean."
+   },
+   {
+    "type": "write",
+    "prompt": "Write `z_scores(values)`: a list with the z-score of each value, rounded to 2 decimal places. Don't use a library. The values are never all equal.",
+    "starter": "def z_scores(values):\n    pass\n",
+    "tests": "check(\"[1, 3, 5]\", lambda: z_scores([1, 3, 5]), [-1.22, 0.0, 1.22])\ncheck(\"two values\", lambda: z_scores([10, 20]), [-1.0, 1.0])\ncheck(\"negative values\", lambda: z_scores([-2, 0, 0, 2]), [-1.41, 0.0, 0.0, 1.41], hidden=True)\n",
+    "solution": "def z_scores(values):\n    m = sum(values) / len(values)\n    std = (sum((x - m) ** 2 for x in values) / len(values)) ** 0.5\n    return [round((x - m) / std, 2) for x in values]\n",
+    "hint": "First the mean `m`, then `std = (sum((x - m) ** 2 for x in values) / len(values)) ** 0.5`, then one division per value.",
+    "explain": ""
+   }
+  ]
+ },
+ "u15-l2": {
+  "objective": "Multiply matrices, and see what makes an eigenvector special.",
+  "explain": [
+   "`A @ B` multiplies matrices in NumPy: each cell is the dot product of a row of A and a column of B. The inner sizes must match, so (2, 3) @ (3, 4) gives (2, 4). `A * B` is different: it multiplies cell by cell.",
+   "`A.T` swaps rows and columns. The **inverse** undoes a matrix: `np.linalg.inv(A) @ A` is the identity matrix, with ones on the diagonal and zeros elsewhere.",
+   "Multiplying by a matrix usually turns a vector. An **eigenvector** is one that keeps its direction and is only stretched, and its **eigenvalue** says by how much: `A @ v == value * v`. The eigenvectors of a dataset point along its main directions of spread. That is how PCA squeezes many columns into a few."
+  ],
+  "example": "import numpy as np\n\nA = np.array([[2, 0], [0, 3]])\nv = np.array([1, 0])\nprint(A @ v)            # still points the same way\nprint(A @ np.array([1, 1]))  # turned\nvalues, vectors = np.linalg.eig(A)\nprint(values.tolist())",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import numpy as np\nA = np.array([[1, 2], [3, 4]])\nprint((A @ np.array([1, 1])).tolist())",
+    "options": [
+     "[3, 7]",
+     "[4, 6]",
+     "[[1, 2], [3, 4]]"
+    ],
+    "answer": 0,
+    "explain": "Each row is added up: 1 + 2 and 3 + 4."
+   },
+   {
+    "type": "choice",
+    "prompt": "A has shape (2, 3) and B has shape (3, 5). What is the shape of `A @ B`?",
+    "options": [
+     "(2, 5)",
+     "(3, 3)",
+     "(5, 2)",
+     "They can't be multiplied"
+    ],
+    "answer": 0,
+    "explain": "The inner 3s match and disappear. The outer sizes stay."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import numpy as np\nA = np.array([[1, 2, 3], [4, 5, 6]])\nprint(A.T.shape)",
+    "options": [
+     "(3, 2)",
+     "(2, 3)",
+     "6"
+    ],
+    "answer": 0,
+    "explain": "`T` swaps rows and columns."
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "import numpy as np\nA = np.ones((2, 3))\nB = np.ones((2, 3))\nprint(A @ B)",
+    "answer": 3,
+    "explain": "The inner sizes are 3 and 2, so they don't match. `A @ B.T` would work.",
+    "raises": "ValueError"
+   },
+   {
+    "type": "choice",
+    "prompt": "`A @ v` gives `[6, 3]` for `v = [2, 1]`. Is v an eigenvector of A?",
+    "options": [
+     "Yes, with eigenvalue 3",
+     "Yes, with eigenvalue 2",
+     "No, the result is different from v",
+     "No, v has to be [1, 0]"
+    ],
+    "answer": 0,
+    "explain": "`[6, 3]` is 3 times `[2, 1]`: same direction, three times as long."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "A @ B",
+      "Matrix multiplication"
+     ],
+     [
+      "A * B",
+      "Multiplies cell by cell"
+     ],
+     [
+      "A.T",
+      "Rows and columns swapped"
+     ],
+     [
+      "np.linalg.inv(A)",
+      "The matrix that undoes A"
+     ],
+     [
+      "Eigenvector",
+      "Only stretched, not turned"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "Write `eigenvalue(A, v)`: if `A @ v` is a multiple of `v`, return that number as a float. Otherwise return `None`. No value in `v` is 0.",
+    "starter": "import numpy as np\n\ndef eigenvalue(A, v):\n    pass\n",
+    "tests": "check(\"stretched 3 times\", lambda: eigenvalue(np.array([[2, 1], [1, 2]]), np.array([1, 1])), 3.0)\ncheck(\"turned\", lambda: eigenvalue(np.array([[2, 1], [1, 2]]), np.array([1, 2])), None)\ncheck(\"other direction\", lambda: eigenvalue(np.array([[2, 1], [1, 2]]), np.array([1, -1])), 1.0, hidden=True)\n",
+    "solution": "import numpy as np\n\ndef eigenvalue(A, v):\n    ratio = (A @ v) / v\n    return float(ratio[0]) if np.allclose(ratio, ratio[0]) else None\n",
+    "hint": "Divide: `ratio = (A @ v) / v`. When every number in `ratio` is the same (`np.allclose(ratio, ratio[0])`), that number is the eigenvalue.",
+    "explain": ""
+   }
+  ]
+ },
+ "u15-l3": {
+  "objective": "Use partial derivatives and the chain rule to see how a change travels through a calculation.",
+  "explain": [
+   "With several inputs, take one at a time. The **partial derivative** of f by x says how fast f changes when only x moves. For `f = x**2 + 3*y` it is `2*x` by x, and `3` by y. All of them together are the **gradient**, which points in the direction where f grows fastest.",
+   "When one calculation feeds the next, multiply the rates. If y changes 3 times as fast as x, and z changes 2 times as fast as y, then z changes 6 times as fast as x. This is the **chain rule**.",
+   "For `z = (3*x + 1)**2`, call the inside y. Then z changes by `2*y` per y and y changes by `3` per x, so the derivative is `2*y*3`. Neural networks learn by doing exactly this, layer after layer."
+  ],
+  "example": "def f(x):\n    return (3 * x + 1) ** 2\n\nx, h = 2, 1e-6\ny = 3 * x + 1\nprint(2 * y * 3)                               # chain rule\nprint(round((f(x + h) - f(x - h)) / (2 * h), 3))  # measured",
+  "exercises": [
+   {
+    "type": "choice",
+    "prompt": "f = 5*x + y**2. What is the partial derivative by x?",
+    "options": [
+     "5",
+     "5*x",
+     "2*y",
+     "5 + 2*y"
+    ],
+    "answer": 0,
+    "explain": "y is held still, so `y**2` doesn't change. Only `5*x` does, 5 for every 1."
+   },
+   {
+    "type": "choice",
+    "prompt": "y changes 4 times as fast as x, and z changes 5 times as fast as y. How fast does z change with x?",
+    "options": [
+     "20 times",
+     "9 times",
+     "1.25 times",
+     "5 times"
+    ],
+    "answer": 0,
+    "explain": "Rates along a chain are multiplied: 4 * 5."
+   },
+   {
+    "type": "output",
+    "prompt": "This works out the derivative of (2*x + 3)**2. What does it print?",
+    "code": "x = 1\ny = 2 * x + 3\nprint(2 * y * 2)",
+    "options": [
+     "20",
+     "10",
+     "4"
+    ],
+    "answer": 0,
+    "explain": "y is 5. The outside gives `2*y` = 10, times the inside rate 2."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gaps: the derivative of (4*x)**2 by the chain rule.",
+    "code": "x = 3\ny = 4 * x\nprint(___ * y * ___)",
+    "bank": [
+     "2",
+     "4",
+     "3",
+     "8"
+    ],
+    "answers": [
+     "2",
+     "4"
+    ],
+    "explain": "`y**2` changes by `2*y`, and `4*x` changes by 4.",
+    "expect": "96"
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "def f(x, y):\n    return x * y\n\nh = 0.001\nprint(round((f(2 + h, 5) - f(2, 5)) / h, 2))",
+    "options": [
+     "5.0",
+     "2.0",
+     "10.0"
+    ],
+    "answer": 0,
+    "explain": "Only x moves. `x * 5` changes by 5 for every 1."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Partial derivative",
+      "Only one input moves"
+     ],
+     [
+      "Gradient",
+      "All the partial derivatives"
+     ],
+     [
+      "Chain rule",
+      "Multiply the rates"
+     ],
+     [
+      "Derivative of 0",
+      "Flat: no change here"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "Write `gradient(f, x, y)`: measure both partial derivatives of `f` at that point with a step of `h = 1e-5` in both directions, and return them as a tuple rounded to 3 decimal places.",
+    "starter": "def gradient(f, x, y):\n    pass\n",
+    "tests": "check(\"x**2 + 3*y\", lambda: gradient(lambda x, y: x ** 2 + 3 * y, 2, 1), (4.0, 3.0))\ncheck(\"x * y\", lambda: gradient(lambda x, y: x * y, 2, 5), (5.0, 2.0))\ncheck(\"another point\", lambda: gradient(lambda x, y: x * y ** 2, 1, 3), (9.0, 6.0), hidden=True)\n",
+    "solution": "def gradient(f, x, y):\n    h = 1e-5\n    dx = (f(x + h, y) - f(x - h, y)) / (2 * h)\n    dy = (f(x, y + h) - f(x, y - h)) / (2 * h)\n    return round(dx, 3), round(dy, 3)\n",
+    "hint": "For x: `(f(x + h, y) - f(x - h, y)) / (2 * h)`. Do the same for y, keeping x still.",
+    "explain": ""
+   }
+  ]
+ },
+ "u15-l4": {
+  "objective": "Find the lowest point of a function by walking downhill, the way models are trained.",
+  "explain": [
+   "Training a model means finding the numbers that make its error as small as possible. Picture the error as a landscape: you stand somewhere in fog and can only feel the slope under your feet. So you step downhill, again and again. That is **gradient descent**.",
+   "One step is `x = x - rate * slope`. A positive slope means uphill to the right, so you go left, and the minus sign takes care of it. Near the bottom the slope is almost 0, so the steps get smaller by themselves.",
+   "The **learning rate** sets the step size. Too small, and it takes for ever. Too large, and you jump over the valley and end up higher than before. It's the first setting to change when training goes wrong."
+  ],
+  "example": "def slope(x):          # of (x - 3) ** 2\n    return 2 * (x - 3)\n\nx = 10\nfor step in range(5):\n    x = x - 0.3 * slope(x)\n    print(round(x, 3))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "x = 5\nslope = 2 * x\nprint(x - 0.1 * slope)",
+    "options": [
+     "4.0",
+     "6.0",
+     "-5"
+    ],
+    "answer": 0,
+    "explain": "The slope of `x**2` at 5 is 10. One step of 0.1 * 10 goes from 5 to 4."
+   },
+   {
+    "type": "choice",
+    "prompt": "The slope at your position is -4. Which way does gradient descent move x?",
+    "options": [
+     "Up: x gets larger",
+     "Down: x gets smaller",
+     "It stays where it is",
+     "Straight to 0"
+    ],
+    "answer": 0,
+    "explain": "Minus a negative number is plus. The ground falls to the right, so you go right."
+   },
+   {
+    "type": "choice",
+    "prompt": "The error jumps up and down and keeps growing. What do you try first?",
+    "options": [
+     "A smaller learning rate",
+     "A larger learning rate",
+     "More steps",
+     "Fewer data"
+    ],
+    "answer": 0,
+    "explain": "The steps are so large that they jump over the valley."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "x = 1.0\nfor _ in range(3):\n    x = x - 1.0 * (2 * x)\n    print(x)",
+    "options": [
+     "-1.0\n1.0\n-1.0",
+     "0.0\n0.0\n0.0",
+     "0.5\n0.25\n0.125"
+    ],
+    "answer": 0,
+    "explain": "With a rate of 1.0 each step lands on the other side, equally far away. It never gets to 0."
+   },
+   {
+    "type": "arrange",
+    "prompt": "Put the training loop in order.",
+    "lines": [
+     "w = 0.0",
+     "for step in range(20):",
+     "    slope = 2 * (w - 4)",
+     "    w = w - 0.25 * slope",
+     "print(round(w, 2))"
+    ],
+    "explain": "Start somewhere, then repeat: find the slope, take a step.",
+    "expect": "4.0"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Slope",
+      "Which way is uphill, and how steep"
+     ],
+     [
+      "Learning rate",
+      "Size of the steps"
+     ],
+     [
+      "Minimum",
+      "Lowest point, slope 0"
+     ],
+     [
+      "Loss",
+      "The error to make small"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "Write `descend(slope, x, rate, steps)`: take that many steps of gradient descent from `x`, where `slope` is a function, and return the last `x` rounded to 3 decimal places.",
+    "starter": "def descend(slope, x, rate, steps):\n    pass\n",
+    "tests": "check(\"finds 3\", lambda: descend(lambda x: 2 * (x - 3), 10, 0.1, 100), 3.0)\ncheck(\"one step\", lambda: descend(lambda x: 2 * x, 5, 0.1, 1), 4.0)\ncheck(\"no steps\", lambda: descend(lambda x: 2 * x, 5, 0.1, 0), 5, hidden=True)\ncheck(\"from the left\", lambda: descend(lambda x: 2 * (x + 1), -9, 0.25, 40), -1.0, hidden=True)\n",
+    "solution": "def descend(slope, x, rate, steps):\n    for _ in range(steps):\n        x = x - rate * slope(x)\n    return round(x, 3)\n",
+    "hint": "Inside `for _ in range(steps):` write `x = x - rate * slope(x)`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u15-c": {
+  "objective": "Teach a line to fit points with gradient descent: your first model trained by hand.",
+  "explain": [
+   "The model is `guess = w * x`. The error is the mean of `(w * x - y) ** 2` over all points. By the chain rule its slope is the mean of `2 * (w * x - y) * x`.",
+   "Start at `w = 0`, take 200 steps with a learning rate of 0.05, and return `w` rounded to 2 decimal places."
+  ],
+  "example": "xs, ys, w = [1, 2], [2, 4], 0\nslope = sum(2 * (w * x - y) * x for x, y in zip(xs, ys)) / len(xs)\nprint(slope)          # negative: w should grow\nprint(w - 0.05 * slope)",
+  "exercises": [
+   {
+    "type": "write",
+    "prompt": "Write `fit(xs, ys)`.",
+    "starter": "def fit(xs, ys):\n    pass\n",
+    "tests": "check(\"y = 2x\", lambda: fit([1, 2, 3], [2, 4, 6]), 2.0)\ncheck(\"y = -x\", lambda: fit([1, 2], [-1, -2]), -1.0)\ncheck(\"points not on a line\", lambda: fit([1, 2, 3], [2, 3, 7]), 2.07, hidden=True)\ncheck(\"flat\", lambda: fit([1, 2, 3], [0, 0, 0]), 0.0, hidden=True)\n",
+    "solution": "def fit(xs, ys):\n    w = 0.0\n    for _ in range(200):\n        slope = sum(2 * (w * x - y) * x for x, y in zip(xs, ys)) / len(xs)\n        w = w - 0.05 * slope\n    return round(w, 2)\n",
+    "hint": "Copy the two lines from the example into a loop of 200 steps.",
+    "explain": ""
+   }
+  ]
+ }
+}

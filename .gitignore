@@ -1,0 +1,14 @@
+frontend/node_modules/
+frontend/dist/
+backend/airoadmap
+backend/data/progress.json
+backend/data/progress.json.tmp
+backend/data/progress-solutions.json
+backend/data/progress-solutions.json.tmp
+backend/.env
+.claude/
+.vite/
+/dist/
+.DS_Store
+__pycache__/
+*.pyc

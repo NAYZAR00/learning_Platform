@@ -1,0 +1,137 @@
+// Learning path, Unit 12: deep learning (backend/data/lessons/u12.json)
+// ---- 1. Neurons and layers ----
+See how an artificial neuron and a layer of neurons turn inputs into outputs. ⇒ Artificial neuron တစ်ခုနှင့် neuron layer တစ်ခုက input များကို output များအဖြစ် ဘယ်လိုပြောင်းသည်ကို ကြည့်ပါ။
+An artificial neuron multiplies each input by a **weight**, adds them up, adds a **bias**, and passes the result through an activation function. The weights say how much each input matters. ⇒ Artificial neuron သည် input တစ်ခုစီကို **weight** ဖြင့် မြှောက်သည်၊ ၎င်းတို့ကို ပေါင်းသည်၊ **bias** ကို ထပ်ပေါင်းပြီး ရလဒ်ကို activation function ထဲ ဖြတ်စေသည်။ Weight များသည် input တစ်ခုစီ ဘယ်လောက်အရေးကြီးသည်ကို ပြောသည်။
+A **layer** is several neurons looking at the same inputs, each with its own weights. A layer with 3 inputs and 2 neurons has a 2×3 grid of weights, which is the matrix-times-vector from unit 9. ⇒ **Layer** ဆိုသည်မှာ တူညီသော input များကို ကြည့်နေသည့် neuron များစွာ ဖြစ်ပြီး neuron တစ်ခုစီတွင် ကိုယ်ပိုင် weight များ ရှိသည်။ Input 3 ခုနှင့် neuron 2 ခုပါသော layer တွင် 2×3 weight ဇယားကွက် ရှိသည်။ ၎င်းသည် အခန်း 9 က matrix ကို vector ဖြင့် မြှောက်ခြင်းပင် ဖြစ်သည်။
+A neural network stacks layers: the outputs of one become the inputs of the next. "Deep" learning just means many layers. Training is finding good weights. ⇒ Neural network သည် layer များကို ထပ်ထားသည်။ Layer တစ်ခု၏ output များသည် နောက်တစ်ခု၏ input များ ဖြစ်လာသည်။ "Deep" learning ဆိုသည်မှာ layer များစွာ ရှိခြင်းကို ဆိုလိုသည်။ Training ဆိုသည်မှာ ကောင်းသော weight များကို ရှာခြင်း ဖြစ်သည်။
+One output per neuron: three neurons, three numbers. ⇒ Neuron တစ်ခုလျှင် output တစ်ခု - neuron သုံးခု၊ ဂဏန်းသုံးခု။
+What does a weight control? ⇒ Weight က ဘာကို ထိန်းချုပ်သလဲ။
+A big weight means that input matters a lot; negative means it pushes the other way. ⇒ Weight ကြီးလျှင် ထို input သည် အလွန်အရေးကြီးသည်။ အနုတ်ဖြစ်လျှင် ဆန့်ကျင်ဘက်သို့ တွန်းသည်။
+How much an input affects the neuron ⇒ Input တစ်ခုက neuron ကို ဘယ်လောက် သက်ရောက်သည်
+How many layers there are ⇒ Layer ဘယ်နှစ်ခု ရှိသည်
+The learning rate ⇒ Learning rate
+The number of inputs ⇒ Input အရေအတွက်
+A layer has 4 inputs and 3 neurons. How many weights does it have (not counting biases)? ⇒ Layer တစ်ခုတွင် input 4 ခုနှင့် neuron 3 ခု ရှိသည်။ Weight ဘယ်နှစ်ခု ရှိသလဲ (bias များ မပါ)။
+Each of the 3 neurons has one weight per input: 3 × 4. ⇒ Neuron 3 ခု တစ်ခုစီတွင် input တစ်ခုလျှင် weight တစ်ခု ရှိသည် - 3 × 4။
+Importance of an input ⇒ Input တစ်ခု၏ အရေးကြီးမှု
+A constant added to the sum ⇒ ပေါင်းလဒ်ထဲ ထပ်ပေါင်းသော ကိန်းသေ
+Neurons that share inputs ⇒ Input များကို အတူသုံးသော neuron များ
+Many stacked layers ⇒ ထပ်ထားသော layer များစွာ
+Fill the gap so the neuron adds its bias. ⇒ Neuron က ၎င်း၏ bias ကို ပေါင်းစေရန် ကွက်လပ်ဖြည့်ပါ။
+The bias is added after the weighted sum. ⇒ Weight ဖြင့် မြှောက်ပြီး ပေါင်းပြီးနောက် bias ကို ပေါင်းသည်။
+The first layer passes [1, 2] through; the second adds them and its bias: 1 + 2 + 1. ⇒ ပထမ layer သည် [1, 2] ကို မပြောင်းဘဲ ဖြတ်ပေးသည်။ ဒုတိယ layer သည် ၎င်းတို့နှင့် ၎င်း၏ bias ကို ပေါင်းသည် - 1 + 2 + 1။
+Write `dense(x, weights, biases)` that returns one output per neuron: each neuron's weighted sum of `x` plus its bias. ⇒ Neuron တစ်ခုလျှင် output တစ်ခု return လုပ်သော `dense(x, weights, biases)` ကို ရေးပါ။ Output သည် `x` ကို neuron ၏ weight များဖြင့် မြှောက်ပြီး ပေါင်းကာ bias ကို ထပ်ပေါင်းခြင်း ဖြစ်သည်။
+Loop over `zip(weights, biases)`; for each, `sum(a * w for a, w in zip(x, row)) + b`. ⇒ `zip(weights, biases)` ကို loop လုပ်ပါ၊ တစ်ခုစီအတွက် `sum(a * w for a, w in zip(x, row)) + b` ကို တွက်ပါ။
+two neurons ⇒ Neuron နှစ်ခု
+one neuron ⇒ Neuron တစ်ခု
+three inputs ⇒ Input သုံးခု
+
+// ---- 2. Activation functions ----
+Understand activation functions and why networks need them. ⇒ Activation function များကို နားလည်ပြီး network များက ဘာကြောင့် လိုအပ်သည်ကို သိပါ။
+Without activation functions, stacking layers would be pointless: layers of weighted sums still add up to one big weighted sum, a straight line. Activations bend the line, so networks can learn curves. ⇒ Activation function မပါလျှင် layer များ ထပ်ခြင်းသည် အဓိပ္ပာယ်မရှိပါ။ Weight ဖြင့် ပေါင်းသော layer များစွာသည် ပေါင်းလဒ်ကြီးတစ်ခုတည်း၊ မျဉ်းဖြောင့်တစ်ကြောင်းသာ ဖြစ်နေသည်။ Activation များက မျဉ်းကို ကွေးစေသဖြင့် network များသည် မျဉ်းကွေးများကို သင်ယူနိုင်သည်။
+**ReLU** is the most common: `max(0, x)`. Negative values become 0, positive ones pass through. **Sigmoid**, `1 / (1 + e^-x)`, squashes any number into 0 to 1, handy for probabilities. ⇒ **ReLU** သည် အသုံးအများဆုံး ဖြစ်သည် - `max(0, x)`။ အနုတ်တန်ဖိုးများသည် 0 ဖြစ်သွားပြီး အပေါင်းတန်ဖိုးများသည် မပြောင်းဘဲ ဖြတ်သွားသည်။ **Sigmoid** `1 / (1 + e^-x)` သည် မည်သည့်ဂဏန်းကိုမဆို 0 နှင့် 1 ကြားသို့ ချုံ့ပေးသဖြင့် probability များအတွက် အသုံးဝင်သည်။
+**tanh** squashes into −1 to 1. Output layers often use sigmoid (yes/no) or softmax (choose one of many), which is this unit's challenge. ⇒ **tanh** သည် −1 နှင့် 1 ကြားသို့ ချုံ့ပေးသည်။ Output layer များတွင် sigmoid (ဟုတ်/မဟုတ်) သို့မဟုတ် softmax (များစွာထဲမှ တစ်ခုရွေး) ကို မကြာခဏ သုံးသည်။ Softmax သည် ဤအခန်း၏ စိန်ခေါ်မှု ဖြစ်သည်။
+Negatives become 0; positives pass through. ⇒ အနုတ်များသည် 0 ဖြစ်သွားပြီး အပေါင်းများသည် မပြောင်းဘဲ ဖြတ်သွားသည်။
+Sigmoid of 0 is exactly halfway: 1 / (1 + 1). ⇒ 0 ၏ sigmoid သည် အလယ်တည့်တည့် ဖြစ်သည် - 1 / (1 + 1)။
+What range does sigmoid output? ⇒ Sigmoid ၏ output သည် ဘယ်အပိုင်းအခြားထဲ ရှိသလဲ။
+That's why it's used for probabilities. ⇒ ထို့ကြောင့် probability များအတွက် သုံးသည်။
+Between 0 and 1 ⇒ 0 နှင့် 1 ကြား
+Between −1 and 1 ⇒ −1 နှင့် 1 ကြား
+0 or positive ⇒ 0 သို့မဟုတ် အပေါင်း
+Any number ⇒ မည်သည့်ဂဏန်းမဆို
+Why do neural networks need activation functions? ⇒ Neural network များက activation function များကို ဘာကြောင့် လိုအပ်သလဲ။
+Non-linear activations let networks learn curved patterns. ⇒ မျဉ်းဖြောင့်မဟုတ်သော activation များကြောင့် network များသည် ကွေးသောပုံစံများကို သင်ယူနိုင်သည်။
+Without them, all the layers collapse into one straight-line model ⇒ ၎င်းတို့မပါလျှင် layer အားလုံးသည် မျဉ်းဖြောင့် model တစ်ခုတည်း ဖြစ်သွားသည်
+They make training slower but safer ⇒ Training ကို ပိုနှေးသော်လည်း ပိုစိတ်ချရစေသည်
+They store the weights ⇒ Weight များကို သိမ်းသည်
+They count the layers ⇒ Layer များကို ရေတွက်သည်
+max(0, x) ⇒ max(0, x)
+Squashes to 0…1 ⇒ 0…1 ထဲသို့ ချုံ့သည်
+Squashes to −1…1 ⇒ −1…1 ထဲသို့ ချုံ့သည်
+Turns scores into probabilities ⇒ Score များကို probability များအဖြစ် ပြောင်းသည်
+Fill the gap so this is ReLU. ⇒ ၎င်းသည် ReLU ဖြစ်စေရန် ကွက်လပ်ဖြည့်ပါ။
+ReLU keeps the bigger of 0 and x. ⇒ ReLU သည် 0 နှင့် x ထဲမှ ပိုကြီးသည်ကို ယူသည်။
+Large inputs push sigmoid very close to 1. ⇒ Input ကြီးများသည် sigmoid ကို 1 နှင့် အလွန်နီးစေသည်။
+Write `leaky_relu(x, slope=0.01)`: like ReLU, but negative inputs are multiplied by `slope` instead of becoming 0. ⇒ `leaky_relu(x, slope=0.01)` ကို ရေးပါ။ ReLU ကဲ့သို့ပင် ဖြစ်သော်လည်း အနုတ် input များကို 0 ဖြစ်စေမည့်အစား `slope` ဖြင့် မြှောက်ရမည်။
+Return `x` when it's positive, otherwise `x * slope`. ⇒ အပေါင်းဖြစ်လျှင် `x` ကို return လုပ်ပါ၊ မဟုတ်လျှင် `x * slope` ကို return လုပ်ပါ။
+positive ⇒ အပေါင်း ဖြစ်သောအခါ
+negative ⇒ အနုတ် ဖြစ်သောအခါ
+custom slope ⇒ slope ကို ကိုယ်တိုင်ပေးသောအခါ
+
+// ---- 3. Backpropagation ----
+See how backpropagation works out which way to nudge each weight. ⇒ Weight တစ်ခုစီကို ဘယ်ဘက်သို့ ရွှေ့ရမည်ကို backpropagation က ဘယ်လိုတွက်သည်ကို ကြည့်ပါ။
+A **loss** measures how wrong the network is, for example the squared error `(prediction - target)²`. Training means making the loss smaller. ⇒ **Loss** သည် network ဘယ်လောက်မှားနေသည်ကို တိုင်းသည်။ ဥပမာ နှစ်ထပ်ကိန်းတင်ထားသော error `(prediction - target)²`။ Training ဆိုသည်မှာ loss ကို ပိုငယ်စေခြင်း ဖြစ်သည်။
+**Backpropagation** uses the chain rule to find the gradient of the loss with respect to every weight: how much the loss would change if that weight changed a little. It works backwards from the output, layer by layer. ⇒ **Backpropagation** သည် chain rule ကို သုံးပြီး weight တိုင်းအတွက် loss ၏ gradient ကို ရှာသည်။ Gradient ဆိုသည်မှာ ထို weight အနည်းငယ် ပြောင်းလျှင် loss ဘယ်လောက်ပြောင်းမည်ကို ဆိုလိုသည်။ Output မှ နောက်ပြန် layer တစ်ခုချင်း တွက်သည်။
+For one neuron `pred = w * x`, the loss `(w*x - t)²` has gradient `2 * (w*x - t) * x`. Then gradient descent updates `w = w - rate * gradient`, as in unit 9. ⇒ Neuron တစ်ခု `pred = w * x` အတွက် loss `(w*x - t)²` ၏ gradient သည် `2 * (w*x - t) * x` ဖြစ်သည်။ ထို့နောက် အခန်း 9 ကအတိုင်း gradient descent က `w = w - rate * gradient` ဖြင့် ပြင်သည်။
+The error is −3, and squaring makes it 9. ⇒ Error သည် −3 ဖြစ်ပြီး နှစ်ထပ်ကိန်းတင်လျှင် 9 ဖြစ်သည်။
+2 × (3 − 9) × 3 = −36. Negative means increasing w lowers the loss. ⇒ 2 × (3 − 9) × 3 = −36။ အနုတ်ဆိုသည်မှာ w ကို တိုးလျှင် loss ကျမည်ဟု ဆိုလိုသည်။
+The gradient for a weight is negative. To reduce the loss, the weight should… ⇒ Weight တစ်ခု၏ gradient သည် အနုတ်ဖြစ်သည်။ Loss ကို လျှော့ရန် ထို weight သည်…
+We step against the gradient: w − rate × (negative) makes w bigger. ⇒ Gradient ၏ ဆန့်ကျင်ဘက်သို့ လှမ်းသည် - w − rate × (အနုတ်) သည် w ကို ပိုကြီးစေသည်။
+Increase ⇒ တိုးရမည်
+Decrease ⇒ လျှော့ရမည်
+Stay the same ⇒ မပြောင်းဘဲ ထားရမည်
+Become zero ⇒ သုည ဖြစ်ရမည်
+What does backpropagation calculate? ⇒ Backpropagation က ဘာကို တွက်သလဲ။
+Forward pass makes predictions; backward pass finds the gradients. ⇒ Forward pass က ခန့်မှန်းချက်များ ထုတ်ပေးပြီး backward pass က gradient များကို ရှာသည်။
+The gradient of the loss for every weight ⇒ Weight တိုင်းအတွက် loss ၏ gradient
+The network's predictions ⇒ Network ၏ ခန့်မှန်းချက်များ
+The training data ⇒ Training data
+The best number of layers ⇒ အကောင်းဆုံး layer အရေအတွက်
+How wrong the prediction is ⇒ ခန့်မှန်းချက် ဘယ်လောက်မှားသည်
+Direction and size of change ⇒ ပြောင်းလဲမှု၏ ဦးတည်ရာနှင့် ပမာဏ
+Multiplies slopes through layers ⇒ Layer များတစ်လျှောက် slope များကို မြှောက်သည်
+Inputs to prediction ⇒ Input မှ ခန့်မှန်းချက်သို့
+Loss back to every weight ⇒ Loss မှ weight တိုင်းသို့ နောက်ပြန်
+Each step moves w towards 3, where 3 × 2 = 6, getting closer every time. ⇒ ခြေလှမ်းတိုင်းတွင် w သည် 3 ဆီသို့ ရွှေ့ပြီး (3 × 2 = 6 ဖြစ်သောကြောင့်) အကြိမ်တိုင်း ပိုနီးလာသည်။
+Fill the gap so the weight moves against the gradient. ⇒ Weight က gradient ၏ ဆန့်ကျင်ဘက်သို့ ရွှေ့စေရန် ကွက်လပ်ဖြည့်ပါ။
+Gradient descent subtracts. ⇒ Gradient descent သည် နုတ်သည်။
+Write `train_weight(x, target, w, rate, steps)` that repeats `steps` gradient descent updates on the loss `(w*x - target)²` and returns the final `w`, rounded to 3 places. ⇒ `train_weight(x, target, w, rate, steps)` ကို ရေးပါ။ Loss `(w*x - target)²` ပေါ်တွင် gradient descent ပြင်ဆင်မှုကို `steps` ကြိမ် ထပ်လုပ်ပြီး နောက်ဆုံး `w` ကို ဒသမ 3 နေရာအထိ အနီးစပ်ဆုံးယူကာ return လုပ်ရမည်။
+Loop `steps` times: `grad = 2 * (w * x - target) * x`, then `w = w - rate * grad`. ⇒ `steps` ကြိမ် loop လုပ်ပါ - `grad = 2 * (w * x - target) * x`၊ ထို့နောက် `w = w - rate * grad`။
+learns 3 ⇒ 3 ကို သင်ယူသည်
+learns -2 ⇒ -2 ကို သင်ယူသည်
+zero steps ⇒ ခြေလှမ်း သုည ဖြစ်သောအခါ
+
+// ---- 4. Training loop ----
+Put it together: a training loop that learns from data, epoch after epoch. ⇒ အားလုံးကို ပေါင်းစပ်ပါ - epoch တစ်ခုပြီးတစ်ခု data မှ သင်ယူသော training loop။
+A training loop repeats: predict, measure the loss, compute gradients, update the weights. One pass over all the training data is an **epoch**. ⇒ Training loop သည် ဤအဆင့်များကို ထပ်လုပ်သည် - ခန့်မှန်းပါ၊ loss ကို တိုင်းပါ၊ gradient များကို တွက်ပါ၊ weight များကို ပြင်ပါ။ Training data အားလုံးကို တစ်ပတ်ဖြတ်ခြင်းသည် **epoch** တစ်ခု ဖြစ်သည်။
+Watch the loss: it should go down. If it goes up or jumps around, the learning rate is probably too big; if it falls painfully slowly, too small. ⇒ Loss ကို စောင့်ကြည့်ပါ၊ ကျသွားသင့်သည်။ တက်လာလျှင် သို့မဟုတ် အတက်အကျ ခုန်နေလျှင် learning rate ကြီးလွန်းနိုင်သည်။ အလွန်နှေးနှေး ကျလျှင် ငယ်လွန်းနိုင်သည်။
+Libraries like PyTorch run exactly this loop for millions of weights, working out the gradients automatically. Here we train a neuron with a weight and a bias to learn y = 2x + 1. ⇒ PyTorch ကဲ့သို့ library များသည် weight သန်းပေါင်းများစွာအတွက် ဤ loop ကိုပင် run ပြီး gradient များကို အလိုအလျောက် တွက်ပေးသည်။ ဤနေရာတွင် weight တစ်ခုနှင့် bias တစ်ခုပါသော neuron ကို y = 2x + 1 သင်ယူရန် train လုပ်သည်။
+One pass over all the data ⇒ Data အားလုံးကို တစ်ပတ် ဖြတ်ခြင်း
+Size of each update ⇒ ပြင်ဆင်မှုတစ်ခုစီ၏ အရွယ်အစား
+The model is learning ⇒ Model သင်ယူနေသည်
+Learning rate too big ⇒ Learning rate ကြီးလွန်းသည်
+The loss gets bigger every epoch. What should you try first? ⇒ Epoch တိုင်း loss ပိုကြီးလာသည်။ ဘာကို အရင်စမ်းသင့်သလဲ။
+Steps that are too big overshoot the minimum and grow. ⇒ ကြီးလွန်းသော ခြေလှမ်းများသည် အနိမ့်ဆုံးအမှတ်ကို လွန်သွားပြီး ပိုကြီးလာသည်။
+Lower the learning rate ⇒ Learning rate ကို လျှော့ပါ
+Train for more epochs ⇒ Epoch ပိုများများ train လုပ်ပါ
+Add more layers ⇒ Layer များ ထပ်ထည့်ပါ
+Remove the bias ⇒ Bias ကို ဖယ်ပါ
+Order the steps inside one training step. ⇒ Training အဆင့်တစ်ခုအတွင်းရှိ စာကြောင်းများကို စီပါ။
+Predict, measure the error, then update the weights using it. ⇒ ခန့်မှန်းပါ၊ error ကို တိုင်းပါ၊ ထို့နောက် ၎င်းကို သုံးပြီး weight များကို ပြင်ပါ။
+Each loss is smaller than the one before, so training is working. ⇒ Loss တစ်ခုစီသည် ယခင်တစ်ခုထက် ငယ်သဖြင့် training အလုပ်ဖြစ်နေသည်။
+First update: 0 + 0.2 = 0.2. Second: 0.2 − 0.1 × 2 × (−0.8) = 0.36. ⇒ ပထမပြင်ဆင်မှု - 0 + 0.2 = 0.2။ ဒုတိယ - 0.2 − 0.1 × 2 × (−0.8) = 0.36။
+What does a framework like PyTorch do for you? ⇒ PyTorch ကဲ့သို့ framework က သင့်အတွက် ဘာလုပ်ပေးသလဲ။
+Automatic differentiation is the big time-saver. ⇒ Derivative များကို အလိုအလျောက် တွက်ပေးခြင်း (automatic differentiation) က အချိန်ကို အများကြီး သက်သာစေသည်။
+Computes the gradients automatically ⇒ Gradient များကို အလိုအလျောက် တွက်ပေးသည်
+Chooses your data ⇒ သင့် data ကို ရွေးပေးသည်
+Guarantees the model is accurate ⇒ Model တိကျမည်ဟု အာမခံသည်
+Removes the need for a loss ⇒ Loss မလိုတော့အောင် လုပ်ပေးသည်
+Fill the gap so the loop runs 100 epochs. ⇒ Loop က epoch 100 run စေရန် ကွက်လပ်ဖြည့်ပါ။
+`range(100)` repeats 100 times. ⇒ `range(100)` သည် အကြိမ် 100 ထပ်လုပ်သည်။
+Train `w` and `b` on `data` (it follows y = 3x − 2) with the loop shown in the example: `rate` 0.02 and 500 epochs. Then set `w` and `b` to their final values rounded to 1 decimal place. ⇒ ဥပမာတွင် ပြထားသော loop ဖြင့် `w` နှင့် `b` ကို `data` ပေါ်တွင် train လုပ်ပါ (data သည် y = 3x − 2 ကို လိုက်နာသည်)။ `rate` 0.02 နှင့် epoch 500 ကို သုံးပါ။ ထို့နောက် `w` နှင့် `b` ကို နောက်ဆုံးတန်ဖိုးများ ဒသမ 1 နေရာအထိ အနီးစပ်ဆုံးယူ၍ ထားပါ။
+For each epoch and each (x, y): `err = (w * x + b) - y`, then update w and b. Round them at the end. ⇒ Epoch တစ်ခုစီနှင့် (x, y) တစ်စုံစီအတွက် `err = (w * x + b) - y` ကို တွက်ပါ၊ ထို့နောက် w နှင့် b ကို ပြင်ပါ။ အဆုံးတွင် ၎င်းတို့ကို အနီးစပ်ဆုံးယူပါ။
+w ⇒ w
+b ⇒ b
+other data ⇒ အခြား data
+
+// ---- Challenge ----
+Implement softmax, the output layer of every classifier and language model. ⇒ Classifier နှင့် language model တိုင်း၏ output layer ဖြစ်သော softmax ကို ရေးပါ။
+Softmax turns a list of scores into probabilities that add up to 1: `exp(score) / sum of exp(all scores)`. Bigger scores get bigger shares. ⇒ Softmax သည် score list ကို ပေါင်းလဒ် 1 ဖြစ်သော probability များအဖြစ် ပြောင်းသည် - `exp(score) / sum of exp(all scores)`။ Score ပိုကြီးလျှင် ဝေစု ပိုများသည်။
+Big scores like 1000 overflow `math.exp`. The standard trick is to subtract the largest score from every score first, which doesn't change the result. Round each value to 3 places. ⇒ 1000 ကဲ့သို့ score ကြီးများသည် `math.exp` ကို overflow ဖြစ်စေသည်။ ပုံမှန်နည်းလမ်းမှာ score တိုင်းထဲမှ အကြီးဆုံး score ကို အရင်နုတ်ခြင်း ဖြစ်ပြီး ရလဒ် မပြောင်းပါ။ တန်ဖိုးတစ်ခုစီကို ဒသမ 3 နေရာအထိ အနီးစပ်ဆုံးယူပါ။
+Write `softmax(scores)`. ⇒ `softmax(scores)` ကို ရေးပါ။
+Subtract `max(scores)` from each score, `math.exp` each, divide by their sum, and round. ⇒ Score တစ်ခုစီမှ `max(scores)` ကို နုတ်ပါ၊ တစ်ခုစီကို `math.exp` လုပ်ပါ၊ ၎င်းတို့၏ ပေါင်းလဒ်ဖြင့် စားပါ၊ ပြီးလျှင် အနီးစပ်ဆုံးယူပါ။
+equal scores ⇒ score များ တူသောအခါ
+three scores ⇒ score သုံးခု
+adds to 1 ⇒ ပေါင်းလဒ် 1 ဖြစ်သည်
+huge scores ⇒ score အလွန်ကြီးသောအခါ
+one score ⇒ score တစ်ခုတည်း

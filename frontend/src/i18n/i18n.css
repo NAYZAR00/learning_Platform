@@ -1,0 +1,20 @@
+/* Buttons that sit together, one of them on: language and appearance. */
+.lang-switch { display: inline-flex; flex: none; gap: 2px; padding: 3px; border-radius: 12px; background: var(--color-locked); }
+.lang-switch button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 9px; background: none; color: var(--color-mute); font: 500 15px/1.4 var(--font-sans); cursor: pointer; }
+.lang-switch button:hover { color: var(--color-ink); }
+.lang-switch button[aria-pressed="true"] { background: var(--color-card); color: var(--color-ink); box-shadow: 0 1px 3px rgb(0 0 0 / .16); }
+.theme-picker { flex-wrap: wrap; }
+.theme-picker button { display: inline-flex; align-items: center; gap: 6px; }
+.lang-note.lang-note { margin-block: 16px; }
+.lang-note { border-radius: 12px; padding: 10px 16px; background: var(--color-blue-soft); color: var(--color-blue-ink); font-size: 15px; }
+
+/* Myanmar letters stack above and below the line, so they need more room,
+   and letter spacing pulls their parts apart. */
+html[lang="my"] body * { letter-spacing: 0 !important; }
+html[lang="my"] body :is(h1, h2, h3, h4, p, a, button, label, span, li, b, small, legend, dt, dd, th, td, option, summary):not(.font-mono, pre *, code) { line-height: 1.65; }
+html[lang="my"] body :is(h1, h2) { line-height: 1.5; }
+html[lang="my"] .truncate { padding-block: 2px; }
+
+/* Narrow places: one button, named after the other language. */
+.lang-switch.compact button[aria-pressed="true"] { display: none; }
+.lang-switch.compact button { padding: 0 8px; }

@@ -1,0 +1,204 @@
+// Real-world projects (backend/data/projects.json)
+
+// == pj-automation
+Folder tidier ⇒ Folder ရှင်းလင်းသူ
+Your downloads folder is full of photos, reports and songs, all mixed up. Write the program that puts each file into the right subfolder. The tests build real folders with real files, so a mistake would lose something: that's why the rule about names matters. ⇒ သင့် downloads folder သည် ဓာတ်ပုံ၊ report နှင့် သီချင်းများ ရောထွေးပြည့်နေသည်။ ဖိုင်တစ်ခုစီကို မှန်ကန်သော subfolder ထဲ ထည့်ပေးသော program ကို ရေးပါ။ Test များက တကယ့်ဖိုင်များပါသော တကယ့် folder များ ဆောက်သဖြင့် အမှားတစ်ခုက တစ်ခုခု ပျောက်စေနိုင်သည် - ထို့ကြောင့် အမည်ဆိုင်ရာ စည်းမျဉ်း အရေးကြီးသည်။
+`folder_for(name)` returns the subfolder for a file name, or `"Other"` when the ending is unknown or missing. Capitals don't matter. ⇒ `folder_for(name)` က ဖိုင်အမည်အတွက် subfolder ကို return လုပ်သည်။ ဖိုင်အဆုံးသတ်ကို မသိလျှင် သို့မဟုတ် မပါလျှင် `"Other"` ဖြစ်သည်။ စာလုံးကြီးသေး မခွဲပါ။
+`free_name(name, taken)` returns `name` if it isn't in `taken`. Otherwise it returns the first free one of `name (1)`, `name (2)`…, with the number before the ending: `a (1).txt`. ⇒ `free_name(name, taken)` က `name` သည် `taken` ထဲ မရှိလျှင် ၎င်းကိုပင် return လုပ်သည်။ ရှိလျှင် `name (1)`, `name (2)`… ထဲမှ ပထမဆုံး လွတ်သည့်တစ်ခုကို return လုပ်ပြီး နံပါတ်ကို ဖိုင်အဆုံးသတ်ရှေ့တွင် ထားသည် - `a (1).txt`။
+`tidy(folder)` moves every file directly inside `folder` into its subfolder, and leaves folders alone. ⇒ `tidy(folder)` က `folder` ထဲ တိုက်ရိုက်ရှိသော ဖိုင်တိုင်းကို ၎င်း၏ subfolder သို့ ရွှေ့ပြီး folder များကို မထိပါ။
+`tidy` returns a dictionary with the number of files moved into each subfolder. ⇒ `tidy` က subfolder တစ်ခုစီသို့ ရွှေ့ခဲ့သော ဖိုင်အရေအတွက်ပါသည့် dictionary ကို return လုပ်သည်။
+Only the standard library. ⇒ Standard library သာ။
+`Path("a.txt")` has a `.stem` (`a`) and a `.suffix` (`.txt`). ⇒ `Path("a.txt")` တွင် `.stem` (`a`) နှင့် `.suffix` (`.txt`) ရှိသည်။
+In `free_name`, count up in a `while new in taken:` loop. ⇒ `free_name` တွင် `while new in taken:` loop ဖြင့် တိုးရေတွက်ပါ။
+In `tidy`, make a list of the files first. Then `target.mkdir(exist_ok=True)` and `file.rename(target / name)`. ⇒ `tidy` တွင် ဖိုင်များ၏ list ကို အရင်ဆောက်ပါ။ ထို့နောက် `target.mkdir(exist_ok=True)` နှင့် `file.rename(target / name)`။
+Capitals in the ending don't matter. ⇒ ဖိုင်အဆုံးသတ်တွင် စာလုံးကြီးသေး မခွဲပါ။
+The first two names are taken. ⇒ ပထမအမည်နှစ်ခု ရှိပြီးသားဖြစ်သည်။
+picture ⇒ ပုံ
+unknown ending ⇒ မသိသော ဖိုင်အဆုံးသတ်
+free already ⇒ လွတ်နေပြီးသား
+two are taken ⇒ နှစ်ခု ရှိပြီးသား
+A script that sorts a messy downloads folder by file type, and never overwrites a file. ⇒ ရှုပ်ထွေးနေသော downloads folder ကို ဖိုင်အမျိုးအစားအလိုက် ခွဲပြီး ဖိုင်တစ်ခုကို ဘယ်တော့မှ ထပ်မရေးသော script။
+Python Automation ⇒ Python အလိုအလျောက်လုပ်ခြင်း
+Turn a boring job into a script. ⇒ ပျင်းစရာအလုပ်တစ်ခုကို script အဖြစ် ပြောင်းပါ။
+Work with real files through `pathlib`. ⇒ `pathlib` ဖြင့် တကယ့်ဖိုင်များကို ကိုင်တွယ်ပါ။
+Handle the awkward cases before they lose someone's data. ⇒ ခက်ခဲသော အခြေအနေများကို တစ်စုံတစ်ဦး၏ data မပျောက်မီ ကိုင်တွယ်ပါ။
+Sorts files by their ending. ⇒ ဖိုင်များကို အဆုံးသတ်အလိုက် ခွဲသည်။
+Keeps both files when two have the same name. ⇒ အမည်တူ ဖိုင်နှစ်ခု ရှိလျှင် နှစ်ခုစလုံးကို ထိန်းထားသည်။
+Reports what it did. ⇒ လုပ်ခဲ့သည်များကို ဖော်ပြသည်။
+Write `folder_for(name)`: look up the ending in `FOLDERS`, whatever its capitals. ⇒ `folder_for(name)` ကို ရေးပါ - စာလုံးကြီးသေး မခွဲဘဲ ဖိုင်အဆုံးသတ်ကို `FOLDERS` ထဲတွင် ရှာပါ။
+Write `free_name(name, taken)`: add ` (1)`, ` (2)` and so on before the ending until the name is free. ⇒ `free_name(name, taken)` ကို ရေးပါ - အမည်လွတ်သည်အထိ ဖိုင်အဆုံးသတ်ရှေ့တွင် ` (1)`, ` (2)` စသည်ဖြင့် ထည့်ပါ။
+Write `tidy(folder)`: go through the files, make the subfolder when it's missing, and move each file. ⇒ `tidy(folder)` ကို ရေးပါ - ဖိုင်များကို တစ်ခုချင်းသွား၊ subfolder မရှိလျှင် ဆောက်ပြီး ဖိုင်တစ်ခုစီကို ရွှေ့ပါ။
+Count the moved files per subfolder and return the counts. ⇒ Subfolder အလိုက် ရွှေ့ခဲ့သော ဖိုင်များကို ရေတွက်ပြီး return လုပ်ပါ။
+Try a file without an ending. ⇒ အဆုံးသတ်မပါသော ဖိုင်ဖြင့် စမ်းပါ။
+Try `photo.JPG` and `photo.jpg`. ⇒ `photo.JPG` နှင့် `photo.jpg` ဖြင့် စမ်းပါ။
+Run it twice: the second run should move nothing. ⇒ နှစ်ကြိမ် run ပါ - ဒုတိယအကြိမ်တွင် ဘာမှ မရွှေ့သင့်ပါ။
+All sample and hidden tests pass. ⇒ နမူနာနှင့် ဝှက်ထားသော test အားလုံး အောင်သည်။
+No file is ever overwritten. ⇒ ဘယ်ဖိုင်ကိုမှ ထပ်မရေးပါ။
+
+// == pj-sales
+Shop sales report ⇒ ဆိုင်အရောင်း report
+A shop owner sends you the export of the till. Product names are typed in five different ways, some rows appear twice and some prices are missing. They want to know what sells, which month was best, and how much each customer brings in. ⇒ ဆိုင်ပိုင်ရှင်တစ်ဦးက ငွေရှင်းကောင်တာမှ export ကို ပို့လာသည်။ ပစ္စည်းအမည်များကို ပုံစံငါးမျိုးဖြင့် ရိုက်ထားသည်၊ row အချို့ နှစ်ခါပါပြီး စျေးအချို့ မပါပါ။ ဘာရောင်းရသည်၊ ဘယ်လ အကောင်းဆုံးနှင့် ဖောက်သည်တစ်ဦးစီက ဘယ်လောက် ဝင်ငွေပေးသည်ကို သိချင်သည်။
+`clean(df)` returns a new table: rows without a `price` removed, `product` in small letters without spaces around it, then double rows removed, and a new column `income` = `price * units`. ⇒ `clean(df)` က table အသစ်ကို return လုပ်သည် - `price` မပါသော row များကို ဖယ်၊ `product` ကို ဘေးတွင် space မပါသော စာလုံးသေး ပြောင်း၊ ထို့နောက် ထပ်နေသော row များကို ဖယ်ပြီး column အသစ် `income` = `price * units` ကို ထည့်သည်။
+`top_products(df, n)` returns the n products with the highest total income, as a list of `(product, income)` with income rounded to 2 decimal places. Products with the same income are in alphabetical order. ⇒ `top_products(df, n)` က စုစုပေါင်းဝင်ငွေ အများဆုံး ပစ္စည်း n ခုကို `(product, income)` list အဖြစ် ဝင်ငွေကို ဒဿမ 2 နေရာအထိ ဖြတ်၍ return လုပ်သည်။ ဝင်ငွေတူသော ပစ္စည်းများကို အက္ခရာစဉ်အတိုင်း စီသည်။
+`monthly(df)` returns a dictionary such as `{"2026-01": 12.5}`, in order of month. ⇒ `monthly(df)` က `{"2026-01": 12.5}` ကဲ့သို့ dictionary ကို လအစဉ်အတိုင်း return လုပ်သည်။
+`best_month(df)` returns the month with the highest income, or `None` when no row is left after cleaning. ⇒ `best_month(df)` က ဝင်ငွေအများဆုံးလကို return လုပ်သည်။ သန့်ရှင်းပြီးနောက် row မကျန်လျှင် `None` ဖြစ်သည်။
+The three questions take the messy table and clean it themselves. ⇒ မေးခွန်းသုံးခုသည် ရှုပ်ထွေးသော table ကို ယူပြီး ကိုယ်တိုင် သန့်ရှင်းသည်။
+Use pandas. Don't change the table you receive. ⇒ Pandas ကို သုံးပါ။ ရရှိသော table ကို မပြောင်းပါနှင့်။
+`df.dropna(subset=["price"]).copy()` gives you a table of your own to work on. ⇒ `df.dropna(subset=["price"]).copy()` က အလုပ်လုပ်ရန် ကိုယ်ပိုင် table တစ်ခု ပေးသည်။
+Tidy the names **before** `drop_duplicates()`, or " Tea" and "tea" count as different rows. ⇒ `drop_duplicates()` **မတိုင်မီ** အမည်များကို ညှိပါ၊ မဟုတ်လျှင် " Tea" နှင့် "tea" ကို မတူသော row များဟု တွက်မည်။
+Sort with `key=lambda p: (-p[1], p[0])`: highest income first, then the name. ⇒ `key=lambda p: (-p[1], p[0])` ဖြင့် စီပါ - ဝင်ငွေအများဆုံး အရင်၊ ထို့နောက် အမည်။
+`df` is the small table in the setup below. ⇒ `df` သည် အောက်က setup ထဲရှိ table အသေး ဖြစ်သည်။
+rows left after cleaning ⇒ သန့်ရှင်းပြီးနောက် ကျန်သော row များ
+income column ⇒ ဝင်ငွေ column
+per month ⇒ လအလိုက်
+best month ⇒ အကောင်းဆုံးလ
+Clean a messy export from a shop, and answer the owner's questions with pandas. ⇒ ဆိုင်တစ်ဆိုင်၏ ရှုပ်ထွေးသော export ကို သန့်ရှင်းပြီး ပိုင်ရှင်၏ မေးခွန်းများကို pandas ဖြင့် ဖြေပါ။
+Data Analysis ⇒ Data ခွဲခြမ်းစိတ်ဖြာခြင်း
+Turn a messy table into one you can trust. ⇒ ရှုပ်ထွေးသော table ကို ယုံကြည်ရသော table ဖြစ်စေပါ။
+Answer business questions with `groupby`. ⇒ လုပ်ငန်းမေးခွန်းများကို `groupby` ဖြင့် ဖြေပါ။
+Return results that another program can use. ⇒ အခြား program က သုံးနိုင်သော ရလဒ်များကို return လုပ်ပါ။
+A cleaning step used by every question. ⇒ မေးခွန်းတိုင်းက သုံးသော သန့်ရှင်းရေးအဆင့်။
+Best products and income per month. ⇒ အကောင်းဆုံး ပစ္စည်းများနှင့် လအလိုက် ဝင်ငွေ။
+One table that is ready to share. ⇒ မျှဝေရန် အဆင်သင့်ဖြစ်သော table တစ်ခု။
+Write `clean(df)` and look at the result before you go on. ⇒ `clean(df)` ကို ရေးပြီး ရှေ့မဆက်မီ ရလဒ်ကို ကြည့်ပါ။
+Write `top_products(df, n)` on top of `clean`. ⇒ `clean` ပေါ်တွင် အခြေခံ၍ `top_products(df, n)` ကို ရေးပါ။
+Write `monthly(df)`: the month is the first 7 characters of the date. ⇒ `monthly(df)` ကို ရေးပါ - လသည် ရက်စွဲ၏ ပထမစာလုံး 7 လုံး ဖြစ်သည်။
+Write `best_month(df)` using `monthly`. ⇒ `monthly` ကို သုံးပြီး `best_month(df)` ကို ရေးပါ။
+Compare the number of rows before and after cleaning. ⇒ သန့်ရှင်းမှု မတိုင်မီနှင့် ပြီးနောက် row အရေအတွက်ကို နှိုင်းယှဉ်ပါ။
+Check one product by hand. ⇒ ပစ္စည်းတစ်ခုကို လက်ဖြင့် တွက်စစ်ပါ။
+The table you were given is never changed. ⇒ ပေးထားသော table ကို ဘယ်တော့မှ မပြောင်းပါ။
+
+// == pj-prices
+House price predictor ⇒ အိမ်စျေး ခန့်မှန်းစနစ်
+An estate agent wants a first price for new flats. Build the whole path in NumPy: split the data, scale it, train a linear model with gradient descent, and measure it on flats it has never seen. A model is only worth something if it beats the simplest guess, so you'll compare it with that. ⇒ အိမ်ခြံမြေ ကိုယ်စားလှယ်တစ်ဦးက တိုက်ခန်းအသစ်များအတွက် ပထမစျေးကို လိုချင်သည်။ NumPy ဖြင့် လမ်းကြောင်းတစ်ခုလုံးကို တည်ဆောက်ပါ - data ကို ခွဲ၊ scale လုပ်၊ gradient descent ဖြင့် linear model ကို train ပြီး တစ်ခါမှ မမြင်ဖူးသော တိုက်ခန်းများပေါ်တွင် တိုင်းပါ။ Model သည် အရိုးရှင်းဆုံး ခန့်မှန်းချက်ကို အနိုင်ရမှသာ တန်ဖိုးရှိသဖြင့် ၎င်းနှင့် နှိုင်းယှဉ်ပါမည်။
+`split(X, y, share, seed)` returns `X_train, X_test, y_train, y_test`. The test part has `int(len(X) * share)` rows, no row is lost and none is in both parts. ⇒ `split(X, y, share, seed)` က `X_train, X_test, y_train, y_test` ကို return လုပ်သည်။ Test အပိုင်းတွင် `int(len(X) * share)` row ရှိပြီး row မပျောက်ပါ၊ နှစ်ဖက်လုံးတွင်လည်း မပါပါ။
+`train(X, y)` returns a dictionary with at least `w`, `b`, `mean` and `std`. Scaling uses the mean and standard deviation of the columns of `X`. ⇒ `train(X, y)` က အနည်းဆုံး `w`, `b`, `mean` နှင့် `std` ပါသော dictionary ကို return လုပ်သည်။ Scaling သည် `X` ၏ column များ၏ mean နှင့် standard deviation ကို သုံးသည်။
+`predict(model, X)` returns one price per row. ⇒ `predict(model, X)` က row တစ်ခုလျှင် စျေးတစ်ခု return လုပ်သည်။
+`report(X, y)` splits with a share of 0.25 and seed 0, and returns the mean absolute errors on the test part as `model` and `baseline` (rounded to 1 decimal place) and `better` (True or False). ⇒ `report(X, y)` က share 0.25 နှင့် seed 0 ဖြင့် ခွဲပြီး test အပိုင်းပေါ်က mean absolute error များကို `model` နှင့် `baseline` အဖြစ် (ဒဿမ 1 နေရာအထိ ဖြတ်၍) နှင့် `better` (True သို့မဟုတ် False) ကို return လုပ်သည်။
+NumPy only: no scikit-learn. ⇒ NumPy သာ - scikit-learn မသုံးရ။
+`X` is an array of shape (rows, columns). No column has the same value everywhere. ⇒ `X` သည် shape (rows, columns) ရှိသော array ဖြစ်သည်။ နေရာတိုင်း တန်ဖိုးတူသော column မရှိပါ။
+Scale first: `Z = (X - X.mean(axis=0)) / X.std(axis=0)`. Without it, gradient descent on sizes of 100 or more runs away. ⇒ အရင် scale လုပ်ပါ - `Z = (X - X.mean(axis=0)) / X.std(axis=0)`။ မလုပ်လျှင် 100 နှင့်အထက် အရွယ်များပေါ်တွင် gradient descent က ထိန်းမရ ဖြစ်သွားသည်။
+The slope for the weights is `2 * Z.T @ error / len(y)`, and for the intercept `2 * error.mean()`. A rate of 0.1 and 2,000 steps are plenty. ⇒ Weight များအတွက် slope သည် `2 * Z.T @ error / len(y)`၊ intercept အတွက် `2 * error.mean()` ဖြစ်သည်။ Rate 0.1 နှင့် အဆင့် 2,000 ဆိုလျှင် လုံလောက်သည်။
+`predict` has to use the mean and std saved in the model, never those of the new data. ⇒ `predict` သည် model ထဲ သိမ်းထားသော mean နှင့် std ကို သုံးရမည်၊ data အသစ်၏ တန်ဖိုးများကို ဘယ်တော့မှ မသုံးရ။
+One row in, one price out. ⇒ Row တစ်ခု ဝင်၊ စျေးတစ်ခု ထွက်။
+sizes of the split ⇒ ခွဲထားသော အရွယ်များ
+straight line ⇒ မျဉ်းဖြောင့်
+beats the baseline ⇒ baseline ကို အနိုင်ရသည်
+Train a regression model from scratch and prove that it beats a simple guess. ⇒ Regression model ကို အစမှ train ပြီး ရိုးရှင်းသော ခန့်မှန်းချက်ကို အနိုင်ရကြောင်း သက်သေပြပါ။
+Build a training pipeline without a ready-made model. ⇒ အဆင်သင့် model မသုံးဘဲ training pipeline တည်ဆောက်ပါ။
+Keep test data out of training. ⇒ Test data ကို training ထဲ မပါစေပါနှင့်။
+Compare a model with a baseline. ⇒ Model ကို baseline နှင့် နှိုင်းယှဉ်ပါ။
+The same split every time, thanks to a seed. ⇒ Seed ကြောင့် အကြိမ်တိုင်း တူညီသော ခွဲမှု။
+Scaling learned from the training data only. ⇒ Training data မှသာ သင်ယူသော scaling။
+An honest report. ⇒ ရိုးသားသော report။
+Write `split`: shuffle the row numbers with `np.random.default_rng(seed).permutation(len(X))`, and use the first part for testing. ⇒ `split` ကို ရေးပါ - row နံပါတ်များကို `np.random.default_rng(seed).permutation(len(X))` ဖြင့် ရောပြီး ပထမအပိုင်းကို စမ်းသပ်ရန် သုံးပါ။
+Write `train`: scale the columns, then run gradient descent on the weights and the intercept. ⇒ `train` ကို ရေးပါ - column များကို scale လုပ်ပြီး weight နှင့် intercept ပေါ်တွင် gradient descent ကို run ပါ။
+Write `predict` with the scaling that `train` saved. ⇒ `train` သိမ်းထားသော scaling ဖြင့် `predict` ကို ရေးပါ။
+Write `report`: compare the error of your model with always guessing the mean price of the training data. ⇒ `report` ကို ရေးပါ - သင့် model ၏ error ကို training data ၏ ပျမ်းမျှစျေးကို အမြဲခန့်မှန်းခြင်းနှင့် နှိုင်းယှဉ်ပါ။
+Try data where the price is exactly `3 * size + 10`: the error should be close to 0. ⇒ စျေးသည် `3 * size + 10` အတိအကျဖြစ်သော data ဖြင့် စမ်းပါ - error သည် 0 နီးပါး ဖြစ်သင့်သည်။
+Change the seed and see how much the result moves. ⇒ Seed ကို ပြောင်းပြီး ရလဒ် ဘယ်လောက် ပြောင်းသည်ကို ကြည့်ပါ။
+The model's error is far below the baseline's. ⇒ Model ၏ error သည် baseline ၏ error ထက် များစွာ နိမ့်သည်။
+
+// == pj-chatbot
+Help desk chatbot ⇒ အကူအညီပေးသော chatbot
+A small company gets the same questions every day. Build the bot that answers them from a list of prepared answers. It works without any AI service, yet it has the parts of a real assistant: understanding, memory, search, and a safe way out when nothing fits. Swap the search for a language model later and the rest stays. ⇒ ကုမ္ပဏီငယ်တစ်ခုသည် နေ့တိုင်း မေးခွန်းတူများ ရသည်။ ပြင်ဆင်ထားသော အဖြေစာရင်းမှ ဖြေပေးသော bot ကို တည်ဆောက်ပါ။ AI service မပါဘဲ အလုပ်လုပ်သော်လည်း တကယ့် assistant ၏ အပိုင်းများ ပါသည် - နားလည်မှု၊ မှတ်ဉာဏ်၊ ရှာဖွေမှုနှင့် ဘာမှမကိုက်ညီလျှင် လုံခြုံသော ထွက်ပေါက်။ နောက်ပိုင်း ရှာဖွေမှုကို language model ဖြင့် အစားထိုးနိုင်ပြီး ကျန်သည်များ မပြောင်းပါ။
+`ChatBot(faq)` takes a dictionary of questions and answers. ⇒ `ChatBot(faq)` က မေးခွန်းနှင့် အဖြေများပါသော dictionary ကို ယူသည်။
+`reply("My name is ana")` returns `"Nice to meet you, Ana!"` and remembers the name with a capital first letter. Capitals in the message don't matter. ⇒ `reply("My name is ana")` က `"Nice to meet you, Ana!"` ကို return လုပ်ပြီး အမည်ကို ပထမစာလုံးကြီးဖြင့် မှတ်ထားသည်။ Message ထဲတွင် စာလုံးကြီးသေး မခွဲပါ။
+For other messages, score each question of the FAQ: shared words divided by the number of words in the FAQ question. Use the answer with the best score, if it's at least 0.5. The first one wins a tie. ⇒ အခြား message များအတွက် FAQ မေးခွန်းတစ်ခုစီကို score ပေးပါ - တူသော စကားလုံးအရေအတွက်ကို FAQ မေးခွန်း၏ စကားလုံးအရေအတွက်ဖြင့် စားပါ။ Score အကောင်းဆုံးသည် အနည်းဆုံး 0.5 ဖြစ်လျှင် ၎င်း၏ အဖြေကို သုံးပါ။ အမှတ်တူလျှင် ပထမတစ်ခု နိုင်သည်။
+When the name is known, the answer starts with it: `"Ana, "` and then the answer with a small first letter. ⇒ အမည်ကို သိလျှင် အဖြေသည် အမည်ဖြင့် စသည် - `"Ana, "` နှင့် ထို့နောက် ပထမစာလုံးသေးဖြင့် အဖြေ။
+When nothing fits, return `"I'm not sure. Can you say it differently?"`. After two misses in a row, return `"Let me connect you to a person."` from then on, until an answer is found. ⇒ ဘာမှမကိုက်ညီလျှင် `"I'm not sure. Can you say it differently?"` ကို return လုပ်ပါ။ နှစ်ကြိမ်ဆက် မတွေ့ပြီးနောက် အဖြေတွေ့သည်အထိ `"Let me connect you to a person."` ကို return လုပ်ပါ။
+`history` is a list of `(message, answer)` pairs. ⇒ `history` သည် `(message, answer)` အတွဲများ၏ list ဖြစ်သည်။
+`re.search(r"my name is (\w+)", text, re.I)` finds the name whatever the capitals; the name is in group 1. ⇒ `re.search(r"my name is (\w+)", text, re.I)` က စာလုံးကြီးသေး မရွေး အမည်ကို ရှာသည်; အမည်သည် group 1 တွင် ရှိသည်။
+Keep `best` and `top` while you go through the FAQ, and replace them only when a score is higher. ⇒ FAQ ကို တစ်ခုချင်းသွားစဉ် `best` နှင့် `top` ကို ထိန်းပြီး score ပိုမြင့်မှသာ အစားထိုးပါ။
+Count misses in `self.misses`. Set it back to 0 when an answer is found. The third miss in a row is the first one that connects to a person. ⇒ မတွေ့သည့်အကြိမ်များကို `self.misses` တွင် ရေတွက်ပါ။ အဖြေတွေ့လျှင် 0 ပြန်ထားပါ။ ဆက်တိုက် တတိယအကြိမ် မတွေ့မှ လူနှင့် စချိတ်ဆက်ပေးသည်။
+No question in the FAQ shares half of its words. ⇒ FAQ ထဲက ဘယ်မေးခွန်းမှ စကားလုံးတစ်ဝက် မတူပါ။
+finds an answer ⇒ အဖြေကို ရှာတွေ့သည်
+learns the name ⇒ အမည်ကို မှတ်ယူသည်
+words ⇒ စကားလုံးများ
+doesn't know ⇒ မသိပါ
+A chatbot that answers from your own documents, remembers names, and admits when it doesn't know. ⇒ သင့်ကိုယ်ပိုင် document များမှ ဖြေ၊ အမည်များ မှတ်မိပြီး မသိလျှင် ဝန်ခံသော chatbot။
+AI Chatbot ⇒ AI Chatbot
+Design a class with a memory. ⇒ မှတ်ဉာဏ်ပါသော class ကို ဒီဇိုင်းဆွဲပါ။
+Find the best answer by comparing words. ⇒ စကားလုံးများကို နှိုင်းယှဉ်ပြီး အကောင်းဆုံးအဖြေကို ရှာပါ။
+Fail politely instead of guessing. ⇒ မှန်းဆမည့်အစား ယဉ်ကျေးစွာ မသိကြောင်း ပြောပါ။
+Remembers the user's name. ⇒ အသုံးပြုသူ၏ အမည်ကို မှတ်မိသည်။
+Finds an answer even when the question is worded differently. ⇒ မေးခွန်းကို ပုံစံကွဲဖြင့် မေးလည်း အဖြေကို ရှာတွေ့သည်။
+Hands over to a person after two misses in a row. ⇒ နှစ်ကြိမ်ဆက် မတွေ့ပြီးနောက် လူထံ လွှဲပေးသည်။
+Write `words(text)`: small letters, no punctuation, without the words in `STOP`. ⇒ `words(text)` ကို ရေးပါ - စာလုံးသေး၊ ပုဒ်ဖြတ်မပါ၊ `STOP` ထဲက စကားလုံးများ မပါ။
+Write `find(question)`: the entry that shares the largest share of its words with the question. ⇒ `find(question)` ကို ရေးပါ - မေးခွန်းနှင့် စကားလုံးအချိုးအစား အများဆုံးတူသော အချက်။
+Write `reply(text)`: first check for a name, then search, then fall back. ⇒ `reply(text)` ကို ရေးပါ - အရင် အမည်ကို စစ်၊ ထို့နောက် ရှာ၊ ထို့နောက် အရန်အဖြေ။
+Keep the conversation in `history`. ⇒ စကားပြောဆိုမှုကို `history` ထဲ သိမ်းပါ။
+Ask the same thing in three ways. ⇒ တစ်ခုတည်းကို ပုံစံသုံးမျိုးဖြင့် မေးပါ။
+Ask something that has nothing to do with the company. ⇒ ကုမ္ပဏီနှင့် လုံးဝမသက်ဆိုင်သည်ကို မေးပါ။
+Two bots never share a memory. ⇒ Bot နှစ်ခုသည် မှတ်ဉာဏ်ကို ဘယ်တော့မှ မမျှဝေပါ။
+
+// == pj-digits
+Handwritten digit reader ⇒ လက်ရေးဂဏန်း ဖတ်စနစ်
+1,797 small pictures of handwritten digits, 8 × 8 pixels each, come with the sandbox. Write a classifier in plain NumPy: one layer with a weight for every pixel and digit, softmax, and gradient descent. The tests train it on part of the pictures and check it on the rest. ⇒ တစ်ပုံလျှင် 8 × 8 pixel ရှိသော လက်ရေးဂဏန်းပုံငယ် 1,797 ပုံသည် sandbox နှင့်အတူ ပါလာသည်။ NumPy သက်သက်ဖြင့် classifier ရေးပါ - pixel နှင့် ဂဏန်းတိုင်းအတွက် weight ပါသော layer တစ်ခု၊ softmax နှင့် gradient descent။ Test များက ပုံအချို့ဖြင့် train ပြီး ကျန်ပုံများဖြင့် စစ်သည်။
+`softmax(scores)` works on each row, and very large scores don't give `nan`. ⇒ `softmax(scores)` သည် row တစ်ခုစီပေါ် အလုပ်လုပ်ပြီး အလွန်ကြီးသော score များက `nan` မပေးရ။
+`one_hot(y, classes)` returns an array of shape (rows, classes). ⇒ `one_hot(y, classes)` က shape (rows, classes) ရှိသော array ကို return လုပ်သည်။
+`train(X, y)` returns a model. Pixels are numbers from 0 to 16 and `y` holds the digits 0 to 9. ⇒ `train(X, y)` က model ကို return လုပ်သည်။ Pixel များသည် 0 မှ 16 အထိ ဂဏန်းများ ဖြစ်ပြီး `y` တွင် ဂဏန်း 0 မှ 9 ပါသည်။
+`predict(model, X)` returns the most likely digit of each row. ⇒ `predict(model, X)` က row တစ်ခုစီ၏ ဖြစ်နိုင်ခြေအများဆုံး ဂဏန်းကို return လုပ်သည်။
+`confusion(real, guess)` returns a 10 × 10 table of counts: rows are the real digits, columns the guesses. ⇒ `confusion(real, guess)` က 10 × 10 အရေအတွက်ဇယားကို return လုပ်သည် - row များသည် တကယ့်ဂဏန်း၊ column များသည် ခန့်မှန်းချက် ဖြစ်သည်။
+Training on 1,300 pictures must reach at least 90% on the others, within the time limit. ⇒ ပုံ 1,300 ဖြင့် train ပြီး ကျန်ပုံများတွင် အချိန်ကန့်သတ်ချက်အတွင်း အနည်းဆုံး 90% ရရမည်။
+NumPy only: no scikit-learn models. ⇒ NumPy သာ - scikit-learn model မသုံးရ။
+10 seconds for everything together. ⇒ အားလုံးပေါင်း 10 စက္ကန့်။
+`np.eye(classes)[y]` picks one row of the identity matrix for each answer. ⇒ `np.eye(classes)[y]` က အဖြေတစ်ခုစီအတွက် identity matrix ၏ row တစ်ခုကို ရွေးသည်။
+Divide the pixels by 16, in `train` and in `predict`. Then a rate of 0.5 and 400 steps are enough. ⇒ `train` နှင့် `predict` နှစ်ခုစလုံးတွင် pixel များကို 16 ဖြင့် စားပါ။ ထို့နောက် rate 0.5 နှင့် အဆင့် 400 ဆိုလျှင် လုံလောက်သည်။
+Inside the loop: `error = softmax(X @ W + b) - one_hot(y, 10)`, then `W -= rate * X.T @ error / len(X)`. ⇒ Loop အတွင်း - `error = softmax(X @ W + b) - one_hot(y, 10)`၊ ထို့နောက် `W -= rate * X.T @ error / len(X)`။
+One row per answer. ⇒ အဖြေတစ်ခုလျှင် row တစ်ခု။
+softmax adds up to 1 ⇒ softmax ၏ ပေါင်းလဒ် 1 ဖြစ်သည်
+one row per answer ⇒ အဖြေတစ်ခုလျှင် row တစ်ခု
+knows its training pictures ⇒ training ပုံများကို သိသည်
+Train a network in NumPy that reads handwritten digits it has never seen, with over 90% right. ⇒ တစ်ခါမှ မမြင်ဖူးသော လက်ရေးဂဏန်းများကို 90% ကျော် မှန်အောင် ဖတ်သော network ကို NumPy ဖြင့် train ပါ။
+Image Classification ⇒ ပုံ အမျိုးအစားခွဲခြင်း
+Train a classifier for ten classes. ⇒ အမျိုးအစား ဆယ်ခုအတွက် classifier ကို train ပါ။
+Write softmax and its slope yourself. ⇒ Softmax နှင့် ၎င်း၏ slope ကို ကိုယ်တိုင်ရေးပါ။
+Find out which digits get mixed up. ⇒ ဘယ်ဂဏန်းများ ရောထွေးသည်ကို ရှာပါ။
+Learns from pictures in a few seconds. ⇒ ပုံများမှ စက္ကန့်အနည်းငယ်အတွင်း သင်ယူသည်။
+Gives a probability for each digit. ⇒ ဂဏန်းတစ်ခုစီအတွက် ဖြစ်နိုင်ခြေ ပေးသည်။
+Shows its mistakes in a confusion matrix. ⇒ ၎င်း၏ အမှားများကို confusion matrix တွင် ပြသည်။
+Write `softmax`: subtract the largest score of each row before `np.exp`. ⇒ `softmax` ကို ရေးပါ - `np.exp` မတိုင်မီ row တစ်ခုစီ၏ အကြီးဆုံး score ကို နုတ်ပါ။
+Write `one_hot`: a row of zeros with a single 1 at the right digit. ⇒ `one_hot` ကို ရေးပါ - မှန်သော ဂဏန်းနေရာတွင် 1 တစ်ခုတည်းပါသော သုည row။
+Write `train`: the slope of the weights is `X.T @ (probabilities - one_hot) / rows`. ⇒ `train` ကို ရေးပါ - weight များ၏ slope သည် `X.T @ (probabilities - one_hot) / rows` ဖြစ်သည်။
+Write `predict` and `confusion`. ⇒ `predict` နှင့် `confusion` ကို ရေးပါ။
+Check that each row of `softmax` adds up to 1. ⇒ `softmax` ၏ row တစ်ခုစီ ပေါင်းလဒ် 1 ဖြစ်ကြောင်း စစ်ပါ။
+Look at the confusion matrix: which digits look alike? ⇒ Confusion matrix ကို ကြည့်ပါ - ဘယ်ဂဏန်းများ ဆင်တူသလဲ။
+At least 90% of the new pictures are read correctly. ⇒ ပုံအသစ်များ၏ အနည်းဆုံး 90% ကို မှန်ကန်စွာ ဖတ်သည်။
+
+// == pj-capstone
+Support ticket assistant ⇒ Support ticket လက်ထောက်
+Build the engine behind a support team. Tickets arrive as JSON. Your program cleans them, stores them in a database, learns from old tickets which team each one belongs to, sends new ones the right way, and reports how well it does. It needs files of data, SQL, statistics, machine learning and good design, just like the real thing. ⇒ Support အဖွဲ့တစ်ဖွဲ့၏ နောက်ကွယ်က စနစ်ကို တည်ဆောက်ပါ။ Ticket များသည် JSON အဖြစ် ရောက်လာသည်။ သင့် program က ၎င်းတို့ကို သန့်ရှင်း၊ database ထဲ သိမ်း၊ ဘယ်အဖွဲ့နှင့် ဆိုင်သည်ကို ticket ဟောင်းများမှ သင်ယူ၊ အသစ်များကို မှန်ရာသို့ ပို့ပြီး ဘယ်လောက်ကောင်းသည်ကို ဖော်ပြသည်။ တကယ့်လုပ်ငန်းကဲ့သို့ပင် data ဖိုင်များ၊ SQL၊ statistics၊ machine learning နှင့် ကောင်းသော ဒီဇိုင်း လိုသည်။
+`tokens(text)` returns the list of words in small letters: runs of a to z. ⇒ `tokens(text)` က စာလုံးသေးဖြင့် စကားလုံးများ၏ list ကို return လုပ်သည် - a မှ z အထိ စာလုံးအတန်းများ။
+`load(text)` returns a list of tickets (dictionaries) from text with one JSON object per line. Skip lines that aren't valid JSON objects, and those without `id` or `text`. ⇒ `load(text)` က တစ်ကြောင်းလျှင် JSON object တစ်ခုပါသော စာသားမှ ticket (dictionary) များ၏ list ကို return လုပ်သည်။ မှန်ကန်သော JSON object မဟုတ်သည့် စာကြောင်းများနှင့် `id` သို့မဟုတ် `text` မပါသည်များကို ကျော်ပါ။
+`Store()` opens a database in memory. `add(ticket)` saves the `id`, `text` and `team` (`None` when missing) and replaces a ticket with the same id. `count()` returns a dictionary with the number of tickets per team. ⇒ `Store()` က memory ထဲတွင် database ဖွင့်သည်။ `add(ticket)` က `id`, `text` နှင့် `team` (မပါလျှင် `None`) ကို သိမ်းပြီး id တူသော ticket ကို အစားထိုးသည်။ `count()` က အဖွဲ့အလိုက် ticket အရေအတွက်ပါသော dictionary ကို return လုပ်သည်။
+`Router().fit(tickets)` learns from tickets with a `team`, and returns the router. `predict(text)` returns `(team, confidence)` with the confidence between 0 and 1. Use add-one smoothing: (count of the word in the team + 1) / (words in the team + size of the vocabulary). Ignore words that no training ticket has. ⇒ `Router().fit(tickets)` က `team` ပါသော ticket များမှ သင်ယူပြီး router ကို return လုပ်သည်။ `predict(text)` က `(team, confidence)` ကို return လုပ်ပြီး confidence သည် 0 နှင့် 1 ကြား ဖြစ်သည်။ Add-one smoothing ကို သုံးပါ - (အဖွဲ့ထဲ စကားလုံး၏ အရေအတွက် + 1) / (အဖွဲ့၏ စကားလုံးစုစုပေါင်း + vocabulary အရွယ်)။ ဘယ် training ticket မှာမှ မပါသော စကားလုံးများကို လျစ်လျူရှုပါ။
+`evaluate(router, tickets)` returns the share of tickets sent to the right team, rounded to 2 decimal places, or `None` for an empty list. ⇒ `evaluate(router, tickets)` က မှန်ကန်သောအဖွဲ့သို့ ပို့ခဲ့သော ticket များ၏ အချိုးကို ဒဿမ 2 နေရာအထိ ဖြတ်၍ return လုပ်သည်။ List အလွတ်အတွက် `None` ဖြစ်သည်။
+`handle(store, router, text, sure=0.6)` loads new tickets, gives each the predicted team, or `"person"` when the confidence is below `sure`, saves them, and returns the number of tickets per team in this batch. ⇒ `handle(store, router, text, sure=0.6)` က ticket အသစ်များကို ဖတ်၊ တစ်ခုစီကို ခန့်မှန်းအဖွဲ့ ပေး (confidence သည် `sure` အောက် ဖြစ်လျှင် `"person"`)၊ သိမ်းပြီး ဤအသုတ်တွင် အဖွဲ့အလိုက် ticket အရေအတွက်ကို return လုပ်သည်။
+Work from top to bottom and run the sample tests after each part. `json.JSONDecodeError` is what a broken line raises. ⇒ အပေါ်မှအောက်သို့ လုပ်ပြီး အပိုင်းတစ်ခုပြီးတိုင်း နမူနာ test များကို run ပါ။ ပျက်နေသော စာကြောင်းက `json.JSONDecodeError` ကို ဖြစ်စေသည်။
+For each team: start with `math.log(tickets of the team / all tickets)`, then add `math.log((count + 1) / (words in the team + vocabulary))` for each known word. ⇒ အဖွဲ့တစ်ဖွဲ့စီအတွက် - `math.log(tickets of the team / all tickets)` ဖြင့် စပါ၊ ထို့နောက် သိသော စကားလုံးတစ်လုံးစီအတွက် `math.log((count + 1) / (words in the team + vocabulary))` ကို ပေါင်းပါ။
+Turn the scores into a confidence with `1 / sum(math.exp(s - best) for s in scores)`, where `best` is the highest score. ⇒ Score များကို `1 / sum(math.exp(s - best) for s in scores)` ဖြင့် confidence အဖြစ် ပြောင်းပါ။ `best` သည် အမြင့်ဆုံး score ဖြစ်သည်။
+The second line isn't JSON. ⇒ ဒုတိယစာကြောင်းသည် JSON မဟုတ်ပါ။
+words of a text ⇒ စာသားတစ်ခု၏ စကားလုံးများ
+skips a broken line ⇒ ပျက်နေသော စာကြောင်းကို ကျော်သည်
+right team ⇒ မှန်ကန်သော အဖွဲ့
+sends a new ticket ⇒ ticket အသစ်ကို ပို့သည်
+Everything together: read data, store it, train a model, test it, and answer customers. ⇒ အားလုံးပေါင်းစပ် - data ဖတ်၊ သိမ်း၊ model ကို train၊ စမ်းသပ်ပြီး ဖောက်သည်များကို ဖြေပါ။
+Final Capstone Project ⇒ နောက်ဆုံး Capstone Project
+Connect data, database and model in one program. ⇒ Data, database နှင့် model ကို program တစ်ခုတွင် ချိတ်ဆက်ပါ။
+Train a text classifier (naive Bayes) from scratch. ⇒ စာသား classifier (naive Bayes) ကို အစမှ train ပါ။
+Send unsure cases to a person. ⇒ မသေချာသည်များကို လူထံ ပို့ပါ။
+Survives broken input. ⇒ ပျက်နေသော input ကို ခံနိုင်ရည်ရှိသည်။
+Stores tickets without doubles. ⇒ Ticket များကို ထပ်မနေစေဘဲ သိမ်းသည်။
+Explains its performance with numbers. ⇒ ၎င်း၏ စွမ်းဆောင်ရည်ကို ဂဏန်းများဖြင့် ရှင်းပြသည်။
+`load`: read one JSON object per line and skip lines that are broken or incomplete. ⇒ `load` - တစ်ကြောင်းလျှင် JSON object တစ်ခု ဖတ်ပြီး ပျက်နေသော သို့မဟုတ် မပြည့်စုံသော စာကြောင်းများကို ကျော်ပါ။
+`Store`: a table with the primary key `id`. `INSERT OR REPLACE` avoids doubles. ⇒ `Store` - primary key `id` ပါသော table။ `INSERT OR REPLACE` က ထပ်ခြင်းကို ရှောင်သည်။
+`Router.fit`: count the tickets per team, and each word per team. ⇒ `Router.fit` - အဖွဲ့အလိုက် ticket များနှင့် အဖွဲ့အလိုက် စကားလုံးတစ်လုံးစီကို ရေတွက်ပါ။
+`Router.predict`: add up the logarithms of the probabilities, and turn them into a share with softmax. ⇒ `Router.predict` - ဖြစ်နိုင်ခြေများ၏ logarithm များကို ပေါင်းပြီး softmax ဖြင့် အချိုးအဖြစ် ပြောင်းပါ။
+`evaluate`: train on one part, test on the other, and count. ⇒ `evaluate` - တစ်ပိုင်းဖြင့် train၊ အခြားတစ်ပိုင်းဖြင့် စမ်းသပ်ပြီး ရေတွက်ပါ။
+`handle`: put it all together for new tickets. ⇒ `handle` - ticket အသစ်များအတွက် အားလုံးကို ပေါင်းစပ်ပါ။
+Send a line that isn't JSON. ⇒ JSON မဟုတ်သော စာကြောင်းကို ပို့ပါ။
+Send the same ticket twice. ⇒ Ticket တစ်ခုတည်းကို နှစ်ကြိမ် ပို့ပါ။
+Send a ticket with words the model has never seen. ⇒ Model တစ်ခါမှ မမြင်ဖူးသော စကားလုံးပါသည့် ticket ကို ပို့ပါ။
+New words, empty texts and broken lines don't stop it. ⇒ စကားလုံးအသစ်များ၊ စာသားအလွတ်များနှင့် ပျက်နေသော စာကြောင်းများက ၎င်းကို မရပ်စေပါ။
+You can explain every part to someone else. ⇒ အပိုင်းတိုင်းကို အခြားသူတစ်ယောက်အား ရှင်းပြနိုင်သည်။

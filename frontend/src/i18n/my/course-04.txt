@@ -1,0 +1,1331 @@
+// Python Course, Module 04 (backend/data/course/python.json, module py-m04)
+
+// ==== Lesson 4.1: Arithmetic operators ====
+Use Python's seven arithmetic operators: `+ - * / // % **`. ⇒ Python ၏ တွက်ချက်မှု operator ခုနစ်မျိုး `+ - * / // % **` ကို သုံးတတ်ရန်။
+Predict whether a result is an `int` or a `float`. ⇒ ရလဒ်သည် `int` လား `float` လား ကြိုတင်ခန့်မှန်းနိုင်ရန်။
+Use `//` and `%` together to split a quantity into parts. ⇒ ပမာဏတစ်ခုကို အပိုင်းများ ခွဲရန် `//` နှင့် `%` ကို တွဲသုံးတတ်ရန်။
+Explain how `//` and `%` behave with negative numbers. ⇒ `//` နှင့် `%` က အနုတ်ဂဏန်းများနှင့် ဘယ်လို အလုပ်လုပ်သည်ကို ရှင်းပြနိုင်ရန်။
+Use `**` for powers and roots. ⇒ ထပ်ကိန်းနှင့် အမြစ်များအတွက် `**` ကို သုံးတတ်ရန်။
+Computers started as calculators, and arithmetic is still at the heart of almost every program: totals in a shop, scores in a game, distances on a map, pixels on a screen.\n\nYou've already used `+`, `*` and `/`. This lesson puts all seven arithmetic operators side by side, including the two that beginners find most useful once they understand them: `//` (floor division) and `%` (remainder). ⇒ ကွန်ပျူတာများသည် ဂဏန်းတွက်စက်အဖြစ် စတင်ခဲ့ပြီး တွက်ချက်မှုသည် ယနေ့တိုင် program တိုင်းလိုလို၏ အဓိကအပိုင်း ဖြစ်သည် - ဆိုင်မှ စုစုပေါင်း၊ game မှ ရမှတ်၊ မြေပုံပေါ်က အကွာအဝေး၊ screen ပေါ်က pixel များ။\n\n`+`, `*` နှင့် `/` ကို သုံးဖူးပြီးပါပြီ။ ဤသင်ခန်းစာက တွက်ချက်မှု operator ခုနစ်မျိုးလုံးကို ယှဉ်ပြသည်။ နားလည်သွားလျှင် စတင်သူများအတွက် အသုံးအဝင်ဆုံး ဖြစ်သော နှစ်ခုလည်း ပါသည် - `//` (floor division) နှင့် `%` (အကြွင်း)။
+An **operator** is a symbol that combines values (its **operands**) into a new value. **Arithmetic operators** do maths:\n\n| Operator | Name | Example | Result |\n|---|---|---|---|\n| `+` | addition | `7 + 2` | `9` |\n| `-` | subtraction | `7 - 2` | `5` |\n| `*` | multiplication | `7 * 2` | `14` |\n| `/` | division | `7 / 2` | `3.5` |\n| `//` | floor division | `7 // 2` | `3` |\n| `%` | modulus (remainder) | `7 % 2` | `1` |\n| `**` | exponent (power) | `7 ** 2` | `49` |\n\n`-` also works with a single operand: `-x` is the negative of `x`. ⇒ **Operator** ဆိုသည်မှာ တန်ဖိုးများ (၎င်း၏ **operand** များ) ကို ပေါင်းစပ်ပြီး တန်ဖိုးအသစ် ဖြစ်စေသော သင်္ကေတ ဖြစ်သည်။ **တွက်ချက်မှု operator** များက သင်္ချာတွက်သည် -\n\n| Operator | အမည် | ဥပမာ | ရလဒ် |\n|---|---|---|---|\n| `+` | အပေါင်း | `7 + 2` | `9` |\n| `-` | အနုတ် | `7 - 2` | `5` |\n| `*` | အမြှောက် | `7 * 2` | `14` |\n| `/` | အစား | `7 / 2` | `3.5` |\n| `//` | floor division | `7 // 2` | `3` |\n| `%` | modulus (အကြွင်း) | `7 % 2` | `1` |\n| `**` | ထပ်ကိန်း (power) | `7 ** 2` | `49` |\n\n`-` သည် operand တစ်ခုတည်းနှင့်လည်း အလုပ်လုပ်သည် - `-x` သည် `x` ၏ အနုတ်တန်ဖိုး ဖြစ်သည်။
+- **Every program counts something.** Prices, times, scores and sizes all need arithmetic.\n- **`//` and `%` split things.** Minutes into hours, cents into coins, items into boxes.\n- **`%` tests patterns.** Even or odd, every third row, the last digit of a number.\n- **`**` grows things.** Interest, areas, square roots and scientific values use powers. ⇒ - **Program တိုင်း တစ်ခုခုကို ရေတွက်သည်။** စျေးနှုန်း၊ အချိန်၊ ရမှတ်၊ အရွယ်အစား အားလုံး တွက်ချက်မှု လိုသည်။\n- **`//` နှင့် `%` က ခွဲပေးသည်။** မိနစ်ကို နာရီသို့၊ ဆင့်ကို အကြွေစေ့သို့၊ ပစ္စည်းကို သေတ္တာများသို့။\n- **`%` က ပုံစံများကို စစ်သည်။** စုံ သို့မဟုတ် မ၊ တတိယအတန်းတိုင်း၊ ဂဏန်း၏ နောက်ဆုံးဂဏန်းလုံး။\n- **`**` က တိုးပွားစေသည်။** အတိုး၊ ဧရိယာ၊ နှစ်ထပ်ကိန်းရင်းနှင့် သိပ္ပံတန်ဖိုးများက ထပ်ကိန်း သုံးသည်။
+Python works out each operator from its two operands:\n\n- `+ - * // % **` give an `int` when both operands are ints, and a `float` if either is a float.\n- `/` **always** gives a float.\n- `//` rounds the true quotient **down** (towards minus infinity), so `-7 // 2` is `-4`, not `-3`.\n- `%` gives what's left so that `(a // b) * b + a % b == a` is always true. Its result has the sign of the divisor: `-7 % 3` is `2`.\n- Dividing by zero with `/`, `//` or `%` raises `ZeroDivisionError`.\n- `**` with a fractional power makes roots: `9 ** 0.5` is `3.0`. A negative power gives a fraction: `2 ** -1` is `0.5`. ⇒ Python က operator တစ်ခုစီကို ၎င်း၏ operand နှစ်ခုမှ တွက်သည် -\n\n- Operand နှစ်ခုလုံး int ဖြစ်လျှင် `+ - * // % **` က `int` ပေးပြီး တစ်ခုခု float ဖြစ်လျှင် `float` ပေးသည်။\n- `/` က **အမြဲ** float ပေးသည်။\n- `//` က တကယ့်စားလဒ်ကို **အောက်သို့** (အနုတ်အနန္တဘက်သို့) အနီးစပ်ယူသဖြင့် `-7 // 2` သည် `-3` မဟုတ်ဘဲ `-4` ဖြစ်သည်။\n- `%` က ကျန်သည်ကို ပေးသဖြင့် `(a // b) * b + a % b == a` သည် အမြဲ မှန်သည်။ ၎င်း၏ ရလဒ်သည် စားကိန်း၏ လက္ခဏာ ရှိသည် - `-7 % 3` သည် `2` ဖြစ်သည်။\n- `/`, `//` သို့မဟုတ် `%` ဖြင့် သုညနှင့် စားလျှင် `ZeroDivisionError` ဖြစ်သည်။\n- အပိုင်းကိန်း ထပ်ကိန်းပါသော `**` က အမြစ် ပေးသည် - `9 ** 0.5` သည် `3.0` ဖြစ်သည်။ အနုတ်ထပ်ကိန်းက အပိုင်းကိန်း ပေးသည် - `2 ** -1` သည် `0.5` ဖြစ်သည်။
+Put spaces around operators: `a + b`, not `a+b` (PEP 8). ⇒ Operator များ၏ ဘေးတွင် space ထည့်ပါ - `a+b` မဟုတ်ဘဲ `a + b` (PEP 8)။
+`/` gives a float; `//` gives a whole number (as an int or a float). ⇒ `/` က float ပေးသည်။ `//` က ကိန်းပြည့် (int သို့မဟုတ် float အဖြစ်) ပေးသည်။
+`%` is the remainder, not a percentage. ⇒ `%` သည် အကြွင်း ဖြစ်သည်၊ ရာခိုင်နှုန်း မဟုတ်ပါ။
+`**` is the power operator; `^` is something else in Python (bitwise XOR). ⇒ `**` သည် ထပ်ကိန်း operator ဖြစ်သည်။ `^` သည် Python တွင် အခြားအရာ (bitwise XOR) ဖြစ်သည်။
+The everyday four ⇒ နေ့စဉ်သုံး လေးမျိုး
+`+`, `-` and `*` work as in maths. `/` is true division and always returns a float, so `8 / 2` is `4.0`. When you need a whole number, use `//` or convert.\n\n`+` and `*` also work on text (`"ab" + "c"`, `"ab" * 3`), as you saw in Module 3, but `-` and `/` don't. ⇒ `+`, `-` နှင့် `*` က သင်္ချာတွင်လိုပင် အလုပ်လုပ်သည်။ `/` သည် တကယ့်စားခြင်း ဖြစ်ပြီး အမြဲ float ပေးသဖြင့် `8 / 2` သည် `4.0` ဖြစ်သည်။ ကိန်းပြည့် လိုလျှင် `//` ကို သုံးပါ သို့မဟုတ် ပြောင်းပါ။\n\nModule 3 တွင် တွေ့ခဲ့သလို `+` နှင့် `*` က စာသားပေါ်တွင်လည်း အလုပ်လုပ်သည် (`"ab" + "c"`, `"ab" * 3`)၊ သို့သော် `-` နှင့် `/` က အလုပ်မလုပ်ပါ။
+Floor division and remainder ⇒ Floor division နှင့် အကြွင်း
+`a // b` asks "how many whole times does b fit into a?" and `a % b` asks "what's left over?".\n\n```\n135 // 60   # 2 hours\n135 % 60    # 15 minutes\n```\n\nThese two always go together. `divmod(a, b)` returns both at once as a pair. ⇒ `a // b` က "a ထဲတွင် b အပြည့် ဘယ်နှကြိမ် ဝင်သလဲ" ဟု မေးပြီး `a % b` က "ဘာကျန်သလဲ" ဟု မေးသည်။\n\n```\n135 // 60   # 2 hours\n135 % 60    # 15 minutes\n```\n\nဤနှစ်ခုသည် အမြဲ တွဲနေသည်။ `divmod(a, b)` က နှစ်ခုလုံးကို အတွဲတစ်ခုအဖြစ် တစ်ပြိုင်နက် ပေးသည်။
+Using % for patterns ⇒ ပုံစံများအတွက် % ကို သုံးခြင်း
+The remainder repeats in a cycle, which makes `%` perfect for patterns:\n\n- `n % 2 == 0`: n is even.\n- `n % 10`: the last digit of n.\n- `n % 7`: the day of the week, counting from day 0.\n- `(hour + 5) % 24`: the time 5 hours later on a 24-hour clock. ⇒ အကြွင်းသည် စက်ဝိုင်းပုံ ထပ်နေသဖြင့် `%` သည် ပုံစံများအတွက် အကောင်းဆုံး ဖြစ်သည် -\n\n- `n % 2 == 0` - n သည် စုံဂဏန်း ဖြစ်သည်။\n- `n % 10` - n ၏ နောက်ဆုံးဂဏန်းလုံး။\n- `n % 7` - နေ့ 0 မှ ရေတွက်သော ရက်သတ္တပတ်၏ နေ့။\n- `(hour + 5) % 24` - 24 နာရီ နာရီပေါ်တွင် နောက် 5 နာရီကြာသော အချိန်။
+Negative numbers ⇒ အနုတ်ဂဏန်းများ
+`//` always rounds **down**, so with negatives it moves away from zero: `-7 // 2` is `-4` because −3.5 rounded down is −4.\n\n`%` then fills the gap: `-7 % 2` is `1`, since `-4 * 2 + 1 == -7`. The rule is that the remainder has the same sign as the divisor. This is different from `int(-7 / 2)`, which truncates towards zero to `-3`. ⇒ `//` က အမြဲ **အောက်သို့** အနီးစပ်ယူသဖြင့် အနုတ်များတွင် သုညမှ ဝေးသွားသည် - −3.5 ကို အောက်သို့ယူလျှင် −4 ဖြစ်၍ `-7 // 2` သည် `-4` ဖြစ်သည်။\n\nထို့နောက် `%` က ကွာဟချက်ကို ဖြည့်သည် - `-4 * 2 + 1 == -7` ဖြစ်သဖြင့် `-7 % 2` သည် `1` ဖြစ်သည်။ စည်းမျဉ်းမှာ အကြွင်းသည် စားကိန်းနှင့် လက္ခဏာတူသည် ဟူ၍ ဖြစ်သည်။ ၎င်းသည် သုညဘက်သို့ ဖြတ်ပြီး `-3` ပေးသော `int(-7 / 2)` နှင့် မတူပါ။
+Powers and roots ⇒ ထပ်ကိန်းနှင့် အမြစ်များ
+`x ** n` multiplies x by itself n times: `2 ** 10` is 1024. Python ints never overflow, so `2 ** 100` works exactly.\n\nFractional powers give roots: `x ** 0.5` is the square root and `x ** (1/3)` the cube root (as floats, sometimes with tiny rounding errors). The built-in `pow(x, n)` does the same as `x ** n`. ⇒ `x ** n` က x ကို ၎င်းကိုယ်တိုင်နှင့် n ကြိမ် မြှောက်သည် - `2 ** 10` သည် 1024 ဖြစ်သည်။ Python int များသည် ဘယ်တော့မှ မလျှံသဖြင့် `2 ** 100` သည် အတိအကျ ရသည်။\n\nအပိုင်းကိန်း ထပ်ကိန်းများက အမြစ် ပေးသည် - `x ** 0.5` သည် နှစ်ထပ်ကိန်းရင်း၊ `x ** (1/3)` သည် သုံးထပ်ကိန်းရင်း ဖြစ်သည် (float အဖြစ်၊ တစ်ခါတစ်ရံ အနီးစပ်ယူမှု အမှားသေးသေးနှင့်)။ Built-in `pow(x, n)` က `x ** n` နှင့် အတူတူ လုပ်သည်။
+All seven operators ⇒ Operator ခုနစ်မျိုးလုံး
+Two ints, assigned together. ⇒ Int နှစ်ခုကို အတူ သတ်မှတ်သည်။
+Addition, subtraction, multiplication. ⇒ အပေါင်း၊ အနုတ်၊ အမြှောက်။
+True division (a float), floor division, remainder and power. ⇒ တကယ့်စားခြင်း (float)၊ floor division၊ အကြွင်းနှင့် ထပ်ကိန်း။
+3.5 rounds down to 3; -3.5 rounds down to -4. ⇒ 3.5 သည် 3 သို့ ဆင်းသည်။ -3.5 သည် -4 သို့ ဆင်းသည်။
+-7 % 3 is 2, because -3 * 3 + 2 is -7. ⇒ -3 * 3 + 2 သည် -7 ဖြစ်သဖြင့် -7 % 3 သည် 2 ဖြစ်သည်။
+2 multiplied by itself 10 times. ⇒ 2 ကို ၎င်းကိုယ်တိုင်နှင့် 10 ကြိမ် မြှောက်သည်။
+A power of one half is a square root (a float). ⇒ တစ်ဝက် ထပ်ကိန်းသည် နှစ်ထပ်ကိန်းရင်း (float) ဖြစ်သည်။
+A negative power is one divided by the power. ⇒ အနုတ်ထပ်ကိန်းသည် 1 ကို ထိုထပ်ကိန်းဖြင့် စားထားခြင်း ဖြစ်သည်။
+Splitting minutes ⇒ မိနစ်များကို ခွဲခြင်း
+A number of minutes. ⇒ မိနစ် အရေအတွက်။
+60 fits into 135 twice. ⇒ 135 ထဲတွင် 60 နှစ်ကြိမ် ဝင်သည်။
+15 minutes are left over. ⇒ 15 မိနစ် ကျန်သည်။
+The two parts together. ⇒ အပိုင်းနှစ်ခုကို အတူပြသည်။
+Even and last digit ⇒ စုံဂဏန်းနှင့် နောက်ဆုံးဂဏန်းလုံး
+Read a whole number. ⇒ ကိန်းပြည့်တစ်ခုကို ဖတ်သည်။
+Even numbers leave no remainder when divided by 2. ⇒ စုံဂဏန်းများကို 2 ဖြင့် စားလျှင် အကြွင်း မကျန်ပါ။
+The remainder after dividing by 10 is the last digit. ⇒ 10 ဖြင့် စားပြီး ကျန်သော အကြွင်းသည် နောက်ဆုံးဂဏန်းလုံး ဖြစ်သည်။
+Try other numbers in the Typed input box, such as 1000 or 58. ⇒ ရိုက်ထည့်မည့် input အကွက်တွင် 1000 သို့မဟုတ် 58 ကဲ့သို့ အခြားဂဏန်းများကို စမ်းကြည့်ပါ။
+Time and dates ⇒ အချိန်နှင့် ရက်စွဲ
+Clocks, timers and calendars split seconds into minutes and hours with `//` and `%`. ⇒ နာရီ၊ timer နှင့် ပြက္ခဒိန်များက `//` နှင့် `%` ဖြင့် စက္ကန့်များကို မိနစ်နှင့် နာရီ ခွဲသည်။
+Grids use `%` to wrap around the edges and `//` to find a tile's row. ⇒ Grid များက အနားစွန်းများတွင် ပတ်ရန် `%` ကို၊ tile ၏ အတန်းကို ရှာရန် `//` ကို သုံးသည်။
+Shops calculate totals, tax and change; banks use `**` for compound interest. ⇒ ဆိုင်များက စုစုပေါင်း၊ အခွန်နှင့် ပြန်အမ်းငွေကို တွက်သည်။ ဘဏ်များက အတိုးပေါ်အတိုးအတွက် `**` ကို သုံးသည်။
+Data ⇒ ဒေတာ
+Averages, percentages and scaling in data science are all arithmetic. ⇒ Data science ၏ ပျမ်းမျှ၊ ရာခိုင်နှုန်းနှင့် scale ချိန်ခြင်း အားလုံးသည် တွက်ချက်မှု ဖြစ်သည်။
+Three kinds of division ⇒ စားခြင်း သုံးမျိုး
+Each answers a different question about `a` divided by `b`. ⇒ တစ်ခုစီက `a` ကို `b` ဖြင့် စားခြင်းနှင့် ပတ်သက်သော မတူသည့် မေးခွန်းကို ဖြေသည်။
+Expression ⇒ ဖော်ပြချက်
+17 and 5 ⇒ 17 နှင့် 5
+-17 and 5 ⇒ -17 နှင့် 5
+The exact quotient (a float) ⇒ အတိအကျ စားလဒ် (float)
+Whole times, rounded down ⇒ အကြိမ်ပြည့်၊ အောက်သို့ယူ
+What's left over ⇒ ကျန်သည်
+Quotient truncated towards zero ⇒ သုညဘက်သို့ ဖြတ်ထားသော စားလဒ်
+`^` is bitwise XOR in Python, not a power. Use `**`. ⇒ `^` သည် Python တွင် ထပ်ကိန်း မဟုတ်ဘဲ bitwise XOR ဖြစ်သည်။ `**` ကို သုံးပါ။
+Expecting / to give an int ⇒ / က int ပေးမည်ဟု ထင်ခြင်း
+`/` always gives a float. Use `//` for whole-number results. ⇒ `/` က အမြဲ float ပေးသည်။ ကိန်းပြည့်ရလဒ်အတွက် `//` ကို သုံးပါ။
+Thinking % means percent ⇒ % ကို ရာခိုင်နှုန်းဟု ထင်ခြင်း
+`%` is the remainder. For a percentage, multiply and divide by 100. ⇒ `%` သည် အကြွင်း ဖြစ်သည်။ ရာခိုင်နှုန်းအတွက် မြှောက်ပြီး 100 ဖြင့် စားပါ။
+Any division by zero raises ZeroDivisionError. Module 6 shows how to check first with `if`. ⇒ သုညဖြင့် စားသမျှ ZeroDivisionError ဖြစ်သည်။ `if` ဖြင့် အရင်စစ်နည်းကို Module 6 တွင် ပြသည်။
+Put a space on each side of binary operators. ⇒ Operand နှစ်ခုပါ operator များ၏ တစ်ဘက်စီတွင် space တစ်ခု ထည့်ပါ။
+Use `//` and `%` together to split quantities. ⇒ ပမာဏများ ခွဲရန် `//` နှင့် `%` ကို တွဲသုံးပါ။
+Use `/` when you want the exact answer, `//` for whole parts. ⇒ အဖြေအတိအကျ လိုလျှင် `/` ကို၊ အပိုင်းပြည့်များအတွက် `//` ကို သုံးပါ။
+Use `**` for powers, never `^`. ⇒ ထပ်ကိန်းအတွက် `**` ကို သုံးပါ၊ `^` ကို ဘယ်တော့မှ မသုံးပါနှင့်။
+Name the parts: `hours = total // 60` is clearer than a bare expression. ⇒ အပိုင်းများကို အမည်ပေးပါ - `hours = total // 60` သည် ဖော်ပြချက်သက်သက်ထက် ပိုရှင်းသည်။
+Python has seven arithmetic operators: `+ - * / // % **`. ⇒ Python တွင် တွက်ချက်မှု operator ခုနစ်မျိုး ရှိသည် - `+ - * / // % **`။
+`/` always gives a float; the others give a float only if an operand is one. ⇒ `/` က အမြဲ float ပေးသည်။ ကျန်သည်များက operand တစ်ခု float ဖြစ်မှသာ float ပေးသည်။
+`//` rounds down and `%` gives the remainder, with the divisor's sign. ⇒ `//` က အောက်သို့ယူပြီး `%` က စားကိန်း၏ လက္ခဏာရှိသော အကြွင်းကို ပေးသည်။
+`**` makes powers; fractional powers make roots. ⇒ `**` က ထပ်ကိန်း တွက်သည်။ အပိုင်းကိန်း ထပ်ကိန်းများက အမြစ် ပေးသည်။
+Dividing by zero raises `ZeroDivisionError`. ⇒ သုညဖြင့် စားလျှင် `ZeroDivisionError` ဖြစ်သည်။
+Which operator gives the remainder of a division? ⇒ ဘယ် operator က စားခြင်း၏ အကြွင်းကို ပေးသလဲ။
+% is the modulus (remainder) operator. ⇒ % သည် modulus (အကြွင်း) operator ဖြစ်သည်။
+// gives the whole number of times. ⇒ // က အကြိမ်ပြည့် အရေအတွက်ကို ပေးသည်။
+/ gives the exact quotient. ⇒ / က အတိအကျ စားလဒ်ကို ပေးသည်။
+** is the power operator. ⇒ ** သည် ထပ်ကိန်း operator ဖြစ်သည်။
+-3.5 rounded down (towards minus infinity) is -4. ⇒ -3.5 ကို အောက်သို့ (အနုတ်အနန္တဘက်သို့) ယူလျှင် -4 ဖြစ်သည်။
+// rounds down, not towards zero. ⇒ // က သုညဘက်သို့ မဟုတ်ဘဲ အောက်သို့ ယူသည်။
+// gives a whole number. ⇒ // က ကိန်းပြည့် ပေးသည်။
+10 % 4 leaves 2; 10 / 4 is exactly 2.5. ⇒ 10 % 4 က 2 ကျန်သည်။ 10 / 4 သည် 2.5 အတိအကျ ဖြစ်သည်။
+% is the remainder, / the quotient. ⇒ % သည် အကြွင်း၊ / သည် စားလဒ် ဖြစ်သည်။
+/ always gives the exact float. ⇒ / က အမြဲ အတိအကျ float ကို ပေးသည်။
+With a float operand, // gives a whole number as a float. ⇒ Float operand ပါလျှင် // က ကိန်းပြည့်ကို float အဖြစ် ပေးသည်။
+A float operand makes the result a float. ⇒ Float operand က ရလဒ်ကို float ဖြစ်စေသည်။
+// rounds down to a whole number. ⇒ // က ကိန်းပြည့်သို့ အောက်ယူသည်။
+Subtracting negative 2 adds 2. ⇒ အနုတ် 2 ကို နုတ်လျှင် 2 ပေါင်းသည်။
+-2 is negative, so subtracting it adds. ⇒ -2 သည် အနုတ်ဖြစ်သဖြင့် ၎င်းကို နုတ်လျှင် ပေါင်းသည်။
+Unary minus after - is allowed. ⇒ - ၏ နောက်တွင် unary minus ကို ခွင့်ပြုသည်။
+% divides, so a divisor of 0 raises ZeroDivisionError. ⇒ % က စားသဖြင့် စားကိန်း 0 ဖြစ်လျှင် ZeroDivisionError ဖြစ်သည်။
+Complete the code so it prints `32`. ⇒ `32` ကို print စေရန် code ကို ဖြည့်ပါ။
+2 to the power of 5 is 32. ⇒ 2 ၏ 5 ထပ်သည် 32 ဖြစ်သည်။
+Match each operator to its name. ⇒ Operator တစ်ခုစီကို ၎င်း၏ အမည်နှင့် တွဲပါ။
+Addition ⇒ အပေါင်း
+Arrange the lines so the program prints `3`. ⇒ Program က `3` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Store the seconds, find the whole minutes, then print. ⇒ စက္ကန့်များကို သိမ်း၊ မိနစ်ပြည့်များကို ရှာ၊ ထို့နောက် print လုပ်ပါ။
+Print 2 to the power of 8. ⇒ 2 ၏ 8 ထပ်ကို print လုပ်ပါ။
+
+// ==== Lesson 4.2: Assignment operators ====
+Use `=` and the augmented assignment operators `+= -= *= /= //= %= **=`. ⇒ `=` နှင့် augmented assignment operator `+= -= *= /= //= %= **=` ကို သုံးတတ်ရန်။
+Explain that `x += 1` means `x = x + 1`. ⇒ `x += 1` သည် `x = x + 1` ဟု ဆိုလိုကြောင်း ရှင်းပြနိုင်ရန်။
+Use augmented assignment with text. ⇒ စာသားနှင့် augmented assignment ကို သုံးတတ်ရန်။
+Use chained assignment `a = b = 0`. ⇒ Chained assignment `a = b = 0` ကို သုံးတတ်ရန်။
+Recognise the assignment expression (walrus) operator `:=`. ⇒ Assignment expression (walrus) operator `:=` ကို မှတ်မိရန်။
+Programs keep updating values: a score goes up, lives go down, a total grows with every item, a balance earns interest.\n\nWriting `score = score + 10` works, but it says `score` twice. Python has a shorter way, `score += 10`, and a whole family of **assignment operators** like it. ⇒ Program များက တန်ဖိုးများကို အမြဲ update လုပ်နေသည် - ရမှတ် တက်သည်၊ အသက် လျော့သည်၊ ပစ္စည်းတိုင်းနှင့် စုစုပေါင်း တိုးသည်၊ လက်ကျန်ငွေက အတိုးရသည်။\n\n`score = score + 10` ဟု ရေးလျှင် ရသော်လည်း `score` ကို နှစ်ကြိမ် ရေးရသည်။ Python တွင် ပိုတိုသောနည်း `score += 10` ရှိပြီး ၎င်းနှင့်တူသော **assignment operator** အုပ်စုတစ်ခုလုံး ရှိသည်။
+An **assignment operator** stores a value in a variable.\n\n- `=` is plain assignment: `x = 5`.\n- **Augmented assignment** operators combine an arithmetic operator with `=`: `x += 3` means `x = x + 3`.\n\n| Operator | Example | Same as |\n|---|---|---|\n| `+=` | `x += 3` | `x = x + 3` |\n| `-=` | `x -= 3` | `x = x - 3` |\n| `*=` | `x *= 3` | `x = x * 3` |\n| `/=` | `x /= 3` | `x = x / 3` |\n| `//=` | `x //= 3` | `x = x // 3` |\n| `%=` | `x %= 3` | `x = x % 3` |\n| `**=` | `x **= 3` | `x = x ** 3` |\n\n`:=` (the "walrus") assigns **inside** an expression and gives back the value. ⇒ **Assignment operator** က တန်ဖိုးတစ်ခုကို variable ထဲ သိမ်းသည်။\n\n- `=` သည် ရိုးရိုး assignment ဖြစ်သည် - `x = 5`။\n- **Augmented assignment** operator များက တွက်ချက်မှု operator ကို `=` နှင့် ပေါင်းသည် - `x += 3` သည် `x = x + 3` ဟု ဆိုလိုသည်။\n\n| Operator | ဥပမာ | တူညီသည် |\n|---|---|---|\n| `+=` | `x += 3` | `x = x + 3` |\n| `-=` | `x -= 3` | `x = x - 3` |\n| `*=` | `x *= 3` | `x = x * 3` |\n| `/=` | `x /= 3` | `x = x / 3` |\n| `//=` | `x //= 3` | `x = x // 3` |\n| `%=` | `x %= 3` | `x = x % 3` |\n| `**=` | `x **= 3` | `x = x ** 3` |\n\n`:=` ("walrus") က ဖော်ပြချက် **အတွင်း** သတ်မှတ်ပြီး တန်ဖိုးကို ပြန်ပေးသည်။
+- **Shorter, clearer updates.** `total += price` reads as "add price to total".\n- **Fewer typos.** The variable name appears once, so you can't update the wrong one by mistake.\n- **Counting and totals.** Every loop in Module 7 uses `+=` to count or add up.\n- **Common in real code.** You'll see augmented assignment in almost every Python program. ⇒ - **ပိုတိုပြီး ပိုရှင်းသော update များ။** `total += price` ကို "price ကို total ထဲ ပေါင်းပါ" ဟု ဖတ်ရသည်။\n- **စာလုံးပေါင်းမှား နည်းသည်။** Variable အမည်ကို တစ်ကြိမ်သာ ရေးသဖြင့် မှားယွင်းပြီး အခြားတစ်ခုကို update မလုပ်မိပါ။\n- **ရေတွက်ခြင်းနှင့် စုစုပေါင်း။** Module 7 ၏ loop တိုင်းက ရေတွက်ရန် သို့မဟုတ် ပေါင်းရန် `+=` ကို သုံးသည်။\n- **တကယ့် code တွင် အသုံးများသည်။** Python program တိုင်းလိုလိုတွင် augmented assignment ကို တွေ့ရမည်။
+`x += 3` reads the current value of `x`, adds 3, and stores the result back in `x`. That means `x` must already exist: `count += 1` on a new name raises `NameError`.\n\nThe result type follows the operator: `n /= 2` always makes `n` a float, just like `/`.\n\nAugmented assignment is a **statement**: you can't print it or use it inside another expression. The walrus operator `:=` is the exception: `print((n := 5) * 2)` stores 5 in `n` and prints 10. It's handy in conditions and loops (Modules 6 and 7); use it sparingly.\n\nChained assignment `a = b = 0` gives both names the same value. Multiple assignment `a, b = 1, 2` (Module 2) gives them different values. ⇒ `x += 3` က `x` ၏ လက်ရှိတန်ဖိုးကို ဖတ်၊ 3 ပေါင်းပြီး ရလဒ်ကို `x` ထဲ ပြန်သိမ်းသည်။ ထို့ကြောင့် `x` သည် ရှိပြီးသား ဖြစ်ရမည် - အမည်အသစ်ပေါ်တွင် `count += 1` ဆိုလျှင် `NameError` ဖြစ်သည်။\n\nရလဒ်၏ type သည် operator အတိုင်း ဖြစ်သည် - `/` ကဲ့သို့ပင် `n /= 2` က `n` ကို အမြဲ float ဖြစ်စေသည်။\n\nAugmented assignment သည် **statement** ဖြစ်သည် - ၎င်းကို print မလုပ်နိုင်၊ အခြားဖော်ပြချက်ထဲတွင်လည်း မသုံးနိုင်ပါ။ Walrus operator `:=` က ခြွင်းချက် ဖြစ်သည် - `print((n := 5) * 2)` က `n` ထဲ 5 သိမ်းပြီး 10 ကို print သည်။ ၎င်းသည် အခြေအနေများနှင့် loop များတွင် (Module 6 နှင့် 7) အသုံးဝင်သည်။ လိုမှသာ သုံးပါ။\n\nChained assignment `a = b = 0` က အမည်နှစ်ခုလုံးကို တန်ဖိုးတူ ပေးသည်။ Multiple assignment `a, b = 1, 2` (Module 2) က မတူသော တန်ဖိုးများ ပေးသည်။
+No space inside the operator: `+=`, not `+ =`. ⇒ Operator အတွင်း space မပါရ - `+ =` မဟုတ်ဘဲ `+=`။
+The variable must already have a value. ⇒ Variable တွင် တန်ဖိုး ရှိပြီးသား ဖြစ်ရမည်။
+`/=` always makes a float. ⇒ `/=` က အမြဲ float ဖြစ်စေသည်။
+`+=` and `*=` also work on strings. ⇒ `+=` နှင့် `*=` က string များပေါ်တွင်လည်း အလုပ်လုပ်သည်။
+Updating a variable ⇒ Variable ကို update လုပ်ခြင်း
+Read `x += 3` as "increase x by 3". Python evaluates the right side first, combines it with the current value, then stores the result:\n\n```\nlives = 3\nlives -= 1     # lives is now 2\n``` ⇒ `x += 3` ကို "x ကို 3 တိုးပါ" ဟု ဖတ်ပါ။ Python က ညာဘက်ကို အရင်တွက်၊ လက်ရှိတန်ဖိုးနှင့် ပေါင်းစပ်ပြီး ရလဒ်ကို သိမ်းသည် -\n\n```\nlives = 3\nlives -= 1     # lives is now 2\n```
+All the arithmetic shortcuts ⇒ တွက်ချက်မှု အတိုကောက်များ အားလုံး
+Every arithmetic operator has an augmented form. They're especially useful for repeated changes:\n\n```\nprice = 80\nprice *= 1.2      # add 20% tax\nprice -= 5        # take off a voucher\n```\n\nThe right-hand side is worked out completely before the update: `x *= 2 + 3` multiplies x by 5. ⇒ တွက်ချက်မှု operator တိုင်းတွင် augmented ပုံစံ ရှိသည်။ ထပ်ခါထပ်ခါ ပြောင်းလဲမှုများအတွက် အထူး အသုံးဝင်သည် -\n\n```\nprice = 80\nprice *= 1.2      # add 20% tax\nprice -= 5        # take off a voucher\n```\n\nUpdate မလုပ်မီ ညာဘက်ကို အပြီးအစီး တွက်သည် - `x *= 2 + 3` က x ကို 5 ဖြင့် မြှောက်သည်။
+With text ⇒ စာသားနှင့်
+`+=` joins text and `*=` repeats it:\n\n```\nmessage = "Hi"\nmessage += ", Ana"     # "Hi, Ana"\nline = "-"\nline *= 10             # "----------"\n```\n\nStrings are immutable, so this creates a new string and stores it in the variable. ⇒ `+=` က စာသားကို ဆက်ပြီး `*=` က ထပ်သည် -\n\n```\nmessage = "Hi"\nmessage += ", Ana"     # "Hi, Ana"\nline = "-"\nline *= 10             # "----------"\n```\n\nString များသည် immutable ဖြစ်သဖြင့် ၎င်းက string အသစ်တစ်ခု ဖန်တီးပြီး variable ထဲ သိမ်းသည်။
+`a = b = c = 0` sets all three names to 0 in one statement. It's useful for starting several counters. Changing one later (`a += 1`) doesn't change the others, because numbers can't be changed in place. ⇒ `a = b = c = 0` က statement တစ်ခုတည်းဖြင့် အမည်သုံးခုလုံးကို 0 သတ်မှတ်သည်။ Counter များစွာ စရန် အသုံးဝင်သည်။ ဂဏန်းများကို နေရာတွင်ပင် မပြောင်းနိုင်သဖြင့် နောက်မှ တစ်ခုကို ပြောင်းလျှင် (`a += 1`) အခြားများ မပြောင်းပါ။
+The walrus operator := ⇒ Walrus operator :=
+Added in Python 3.8, `name := value` assigns and returns the value in one step, so it can sit inside a bigger expression:\n\n```\nprint("Double:", (n := int(input("Number: "))) * 2)\nprint("Square:", n ** 2)\n```\n\nThe brackets around `n := ...` are usually required. It shines in `if` and `while` conditions; elsewhere, a separate line is often clearer. ⇒ Python 3.8 တွင် ထည့်ခဲ့သော `name := value` က တန်ဖိုးကို သတ်မှတ်ပြီး တစ်ဆင့်တည်းဖြင့် ပြန်ပေးသဖြင့် ပိုကြီးသော ဖော်ပြချက်ထဲတွင် ထားနိုင်သည် -\n\n```\nprint("Double:", (n := int(input("Number: "))) * 2)\nprint("Square:", n ** 2)\n```\n\n`n := ...` ၏ ဘေးမှ ကွင်းများ များသောအားဖြင့် လိုသည်။ `if` နှင့် `while` အခြေအနေများတွင် အထူးကောင်းသည်။ အခြားနေရာများတွင် သီးသန့်စာကြောင်းက ပိုရှင်းတတ်သည်။
+Keeping score ⇒ ရမှတ် မှတ်ခြင်း
+Add 10. ⇒ 10 ပေါင်းသည်။
+Add 5: 15. ⇒ 5 ပေါင်းသည် - 15။
+Take 3 away: 12. ⇒ 3 နုတ်သည် - 12။
+Show the final score. ⇒ နောက်ဆုံးရမှတ်ကို ပြသည်။
+All the shortcuts ⇒ အတိုကောက်များ အားလုံး
+Start at 10. ⇒ 10 မှ စသည်။
+Times 3: 30. ⇒ 3 မြှောက်သည် - 30။
+Floor-divide by 4: 7. ⇒ 4 ဖြင့် floor-divide လုပ်သည် - 7။
+Squared: 49. ⇒ နှစ်ထပ်ကိန်း - 49။
+Remainder after dividing by 10: 9. ⇒ 10 ဖြင့် စားပြီး ကျန်သော အကြွင်း - 9။
+Show the result. ⇒ ရလဒ်ကို ပြသည်။
+/= makes a float ⇒ /= က float ဖြစ်စေသည်
+Division always gives a float, so n becomes 4.0. ⇒ စားခြင်းက အမြဲ float ပေးသဖြင့် n သည် 4.0 ဖြစ်သွားသည်။
+The type changed to float. ⇒ Type က float သို့ ပြောင်းသွားသည်။
+Text grows too ⇒ စာသားလည်း တိုးလာသည်
+A short string. ⇒ String အတိုတစ်ခု။
+Join an exclamation mark. ⇒ အာမေဋိတ်သင်္ကေတတစ်ခု ဆက်သည်။
+Repeat the whole text three times. ⇒ စာသားတစ်ခုလုံးကို သုံးကြိမ် ထပ်သည်။
+Chained and walrus ⇒ Chained နှင့် walrus
+Both names start at 0. ⇒ အမည်နှစ်ခုလုံး 0 မှ စသည်။
+Only a changes. ⇒ a သာ ပြောင်းသည်။
+b is still 0. ⇒ b သည် 0 ဖြစ်နေဆဲ ဖြစ်သည်။
+total gets 7 inside the expression; the expression doubles it. ⇒ total က ဖော်ပြချက်အတွင်းတွင် 7 ရပြီး ဖော်ပြချက်က ၎င်းကို နှစ်ဆလုပ်သည်။
+Scores, lives, health and positions change every frame with `+=` and `-=`. ⇒ ရမှတ်၊ အသက်၊ ကျန်းမာရေးနှင့် တည်နေရာများသည် frame တိုင်းတွင် `+=` နှင့် `-=` ဖြင့် ပြောင်းသည်။
+Shopping baskets, invoices and reports add items to a running total with `+=`. ⇒ စျေးဝယ်ခြင်း၊ ငွေတောင်းခံလွှာနှင့် အစီရင်ခံစာများက `+=` ဖြင့် ပစ္စည်းများကို စုစုပေါင်းထဲ ပေါင်းထည့်သည်။
+Finance ⇒ ဘဏ္ဍာရေး
+Balances grow with `*= 1 + rate` each period. ⇒ လက်ကျန်ငွေများသည် ကာလတိုင်း `*= 1 + rate` ဖြင့် တိုးသည်။
+Building text ⇒ စာသား တည်ဆောက်ခြင်း
+Reports and HTML pages are often built piece by piece with `+=`. ⇒ အစီရင်ခံစာနှင့် HTML စာမျက်နှာများကို `+=` ဖြင့် တစ်ပိုင်းချင်း တည်ဆောက်လေ့ရှိသည်။
+Kinds of assignment ⇒ Assignment အမျိုးအစားများ
+All of them store values in names. ⇒ အားလုံးက တန်ဖိုးများကို အမည်များထဲ သိမ်းသည်။
+What it does ⇒ လုပ်ဆောင်ချက်
+Plain ⇒ ရိုးရိုး
+Updates using the old value ⇒ တန်ဖိုးဟောင်းကို သုံးပြီး update လုပ်သည်
+Different values to several names ⇒ အမည်များစွာကို မတူသော တန်ဖိုးများ
+The same value to several names ⇒ အမည်များစွာကို တူညီသော တန်ဖိုး
+Stores inside an expression and returns the value ⇒ ဖော်ပြချက်အတွင်း သိမ်းပြီး တန်ဖိုးကို ပြန်ပေးသည်
+Writing =+ instead of += ⇒ += အစား =+ ရေးခြင်း
+`=+ 5` means "assign +5". The operator symbol comes before `=`. ⇒ `=+ 5` သည် "+5 ကို သတ်မှတ်ပါ" ဟု ဆိုလိုသည်။ Operator သင်္ကေတသည် `=` ၏ ရှေ့တွင် ရှိရသည်။
+Updating a variable that doesn't exist ⇒ မရှိသော variable ကို update လုပ်ခြင်း
+`+=` needs a starting value: NameError otherwise. ⇒ `+=` က စတင်တန်ဖိုး လိုသည် - မရှိလျှင် NameError ဖြစ်သည်။
+Mixing text and numbers ⇒ စာသားနှင့် ဂဏန်း ရောခြင်း
+`+=` follows the rules of `+`: text and numbers don't mix (TypeError). ⇒ `+=` က `+` ၏ စည်းမျဉ်းများကို လိုက်နာသည် - စာသားနှင့် ဂဏန်း မရောရပါ (TypeError)။
+Using += inside print() ⇒ print() ထဲတွင် += သုံးခြင်း
+Augmented assignment is a statement, not a value: SyntaxError. ⇒ Augmented assignment သည် တန်ဖိုး မဟုတ်ဘဲ statement ဖြစ်သည် - SyntaxError။
+Use `x += 1` instead of `x = x + 1`. ⇒ `x = x + 1` အစား `x += 1` ကို သုံးပါ။
+Give a variable a starting value before updating it. ⇒ Variable ကို update မလုပ်မီ စတင်တန်ဖိုး ပေးပါ။
+Remember `/=` turns the variable into a float. ⇒ `/=` က variable ကို float ဖြစ်စေကြောင်း သတိရပါ။
+Use chained assignment only for simple starting values. ⇒ Chained assignment ကို ရိုးရှင်းသော စတင်တန်ဖိုးများအတွက်သာ သုံးပါ။
+Use `:=` only where it makes code clearer. ⇒ `:=` ကို code ပိုရှင်းစေသော နေရာတွင်သာ သုံးပါ။
+`=` stores a value; `x op= y` means `x = x op y`. ⇒ `=` က တန်ဖိုးကို သိမ်းသည်။ `x op= y` သည် `x = x op y` ဟု ဆိုလိုသည်။
+There's an augmented form for every arithmetic operator. ⇒ တွက်ချက်မှု operator တိုင်းအတွက် augmented ပုံစံ ရှိသည်။
+`+=` and `*=` work on strings too. ⇒ `+=` နှင့် `*=` က string များပေါ်တွင်လည်း အလုပ်လုပ်သည်။
+`a = b = 0` gives several names the same value. ⇒ `a = b = 0` က အမည်များစွာကို တန်ဖိုးတူ ပေးသည်။
+`:=` assigns inside an expression (Python 3.8+). ⇒ `:=` က ဖော်ပြချက်အတွင်း သတ်မှတ်သည် (Python 3.8+)။
+What does `x += 3` do? ⇒ `x += 3` က ဘာလုပ်သလဲ။
+Sets x to x + 3 ⇒ x ကို x + 3 သတ်မှတ်သည်
+Sets x to 3 ⇒ x ကို 3 သတ်မှတ်သည်
+Compares x with 3 ⇒ x ကို 3 နှင့် နှိုင်းယှဉ်သည်
+Sets x to +3 ⇒ x ကို +3 သတ်မှတ်သည်
+Augmented assignment updates x using its old value. ⇒ Augmented assignment က x ကို ၎င်း၏ တန်ဖိုးဟောင်း သုံးပြီး update လုပ်သည်။
+That's x = 3. ⇒ ၎င်းသည် x = 3 ဖြစ်သည်။
+Comparing uses ==. ⇒ နှိုင်းယှဉ်ခြင်းက == ကို သုံးသည်။
+That's x =+ 3, a common typo. ⇒ ၎င်းသည် အဖြစ်များသော စာလုံးပေါင်းမှား x =+ 3 ဖြစ်သည်။
+5 - 2 is 3; 3 * 4 is 12. ⇒ 5 - 2 သည် 3 ဖြစ်သည်။ 3 * 4 သည် 12 ဖြစ်သည်။
+The subtraction happens first. ⇒ အနုတ်က အရင်ဖြစ်သည်။
+x is multiplied by 4 afterwards. ⇒ ထို့နောက် x ကို 4 ဖြင့် မြှောက်သည်။
+//= floor-divides: 7 // 2 is 3. ⇒ //= က floor-divide လုပ်သည် - 7 // 2 သည် 3 ဖြစ်သည်။
+Two ints give an int. ⇒ Int နှစ်ခုက int ပေးသည်။
+*= repeats the text. ⇒ *= က စာသားကို ထပ်သည်။
+* repeats text; it doesn't join numbers. ⇒ * က စာသားကို ထပ်သည်၊ ဂဏန်းများကို မဆက်ပါ။
+Text times an int is allowed. ⇒ စာသားကို int ဖြင့် မြှောက်ခြင်း ခွင့်ပြုသည်။
+Only a is updated. ⇒ a ကိုသာ update လုပ်သည်။
+a was increased by 1. ⇒ a ကို 1 တိုးခဲ့သည်။
+count has no value yet, so it can't be increased. ⇒ count တွင် တန်ဖိုး မရှိသေးသဖြင့် မတိုးနိုင်ပါ။
+Complete the code so it prints `50`. ⇒ `50` ကို print စေရန် code ကို ဖြည့်ပါ။
+10 times 5 is 50. ⇒ 10 ကို 5 ဖြင့် မြှောက်လျှင် 50 ဖြစ်သည်။
+Match each operator to what it does. ⇒ Operator တစ်ခုစီကို ၎င်း၏ လုပ်ဆောင်ချက်နှင့် တွဲပါ။
+Add and store ⇒ ပေါင်းပြီး သိမ်းသည်
+Subtract and store ⇒ နုတ်ပြီး သိမ်းသည်
+Floor-divide and store ⇒ Floor-divide လုပ်ပြီး သိမ်းသည်
+Raise to a power and store ⇒ ထပ်ကိန်းတင်ပြီး သိမ်းသည်
+Arrange the lines so the program prints `2`. ⇒ Program က `2` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Start with 3 lives, lose one, then print. ⇒ အသက် 3 ခုဖြင့် စ၊ တစ်ခု လျှော့၊ ထို့နောက် print လုပ်ပါ။
+Set `points = 100`, double it with `*=` and print it. ⇒ `points = 100` သတ်မှတ်ပြီး `*=` ဖြင့် နှစ်ဆလုပ်ကာ print လုပ်ပါ။
+
+// ==== Lesson 4.3: Comparison operators ====
+Use the six comparison operators `== != < > <= >=`. ⇒ နှိုင်းယှဉ်ခြင်း operator ခြောက်မျိုး `== != < > <= >=` ကို သုံးတတ်ရန်။
+Write chained comparisons such as `0 <= x <= 100`. ⇒ `0 <= x <= 100` ကဲ့သို့ chained comparison များ ရေးတတ်ရန်။
+Predict how strings compare, character by character. ⇒ String များကို အက္ခရာတစ်လုံးချင်း ဘယ်လို နှိုင်းသည်ကို ကြိုတင်ခန့်မှန်းနိုင်ရန်။
+Compare floats safely with `math.isclose()`. ⇒ Float များကို `math.isclose()` ဖြင့် ဘေးကင်းစွာ နှိုင်းယှဉ်တတ်ရန်။
+Know which comparisons between different types work and which raise errors. ⇒ မတူသော type များကြား ဘယ်နှိုင်းယှဉ်ခြင်းများ အလုပ်လုပ်ပြီး ဘယ်ဟာများက error ပေးသည်ကို သိရန်။
+Is the answer right? Is the player old enough? Is the basket over the free-delivery limit? Which name comes first alphabetically?\n\nEvery decision a program makes starts with a **comparison**. In Module 3 you met booleans; this lesson looks closely at the operators that produce them, including some surprises with text and floats. ⇒ အဖြေ မှန်သလား။ ကစားသူ အသက်ပြည့်ပြီလား။ စျေးဝယ်ခြင်းက အခမဲ့ပို့ဆောင်ရန် ကန့်သတ်ချက်ကို ကျော်ပြီလား။ အက္ခရာစဉ်အရ ဘယ်အမည်က အရင်လာသလဲ။\n\nProgram က ချသော ဆုံးဖြတ်ချက်တိုင်းသည် **နှိုင်းယှဉ်ခြင်း** ဖြင့် စသည်။ Module 3 တွင် boolean များကို တွေ့ခဲ့ပြီး ဤသင်ခန်းစာက ၎င်းတို့ကို ထုတ်ပေးသော operator များကို စာသားနှင့် float တို့၏ အံ့ဩစရာများအပါအဝင် အနီးကပ် ကြည့်သည်။
+A **comparison operator** compares two values and gives `True` or `False`:\n\n| Operator | Meaning | Example | Result |\n|---|---|---|---|\n| `==` | equal to | `5 == 5` | `True` |\n| `!=` | not equal to | `5 != 3` | `True` |\n| `<` | less than | `3 < 5` | `True` |\n| `>` | greater than | `3 > 5` | `False` |\n| `<=` | less than or equal to | `5 <= 5` | `True` |\n| `>=` | greater than or equal to | `4 >= 5` | `False` |\n\nComparisons can be **chained**: `a < b < c` means `a < b and b < c`. ⇒ **နှိုင်းယှဉ်ခြင်း operator** က တန်ဖိုးနှစ်ခုကို နှိုင်းပြီး `True` သို့မဟုတ် `False` ပေးသည် -\n\n| Operator | အဓိပ္ပာယ် | ဥပမာ | ရလဒ် |\n|---|---|---|---|\n| `==` | ညီသည် | `5 == 5` | `True` |\n| `!=` | မညီပါ | `5 != 3` | `True` |\n| `<` | ငယ်သည် | `3 < 5` | `True` |\n| `>` | ကြီးသည် | `3 > 5` | `False` |\n| `<=` | ငယ်သည် သို့မဟုတ် ညီသည် | `5 <= 5` | `True` |\n| `>=` | ကြီးသည် သို့မဟုတ် ညီသည် | `4 >= 5` | `False` |\n\nနှိုင်းယှဉ်ခြင်းများကို **ဆက်တွဲ** ရေးနိုင်သည် - `a < b < c` သည် `a < b and b < c` ဟု ဆိုလိုသည်။
+- **Decisions.** `if` statements (Module 6) and loops (Module 7) run on comparisons.\n- **Validation.** Checking that an age, a score or a quantity is in range.\n- **Sorting and searching.** Putting names in order relies on comparing text.\n- **Testing.** Every automatic test, including the ones checking your tasks, compares what your program printed with what was expected. ⇒ - **ဆုံးဖြတ်ချက်များ။** `if` statement (Module 6) နှင့် loop (Module 7) များသည် နှိုင်းယှဉ်ခြင်းပေါ်တွင် အလုပ်လုပ်သည်။\n- **မှန်ကန်မှု စစ်ခြင်း။** အသက်၊ ရမှတ် သို့မဟုတ် အရေအတွက်သည် အပိုင်းအခြားအတွင်း ရှိမရှိ စစ်ခြင်း။\n- **စီခြင်းနှင့် ရှာခြင်း။** အမည်များကို အစဉ်လိုက် ထားရန် စာသားနှိုင်းယှဉ်ခြင်း လိုသည်။\n- **စမ်းသပ်ခြင်း။** သင့်လေ့ကျင့်ခန်းများကို စစ်သော test များအပါအဝင် အလိုအလျောက် test တိုင်းက သင့် program print လုပ်သည်ကို မျှော်လင့်ထားသည်နှင့် နှိုင်းသည်။
+- **Numbers** compare by value, across `int`, `float` and `bool`: `2 == 2.0` and `True == 1` are `True`.\n- **Strings** compare character by character using each character's Unicode code (`ord()`). The first difference decides. So `"apple" < "banana"`, but `"Zebra" < "apple"` (capital letters come before lower-case) and `"10" < "9"` (the character `"1"` comes before `"9"`). If one string is the start of the other, the shorter one is smaller: `"ab" < "abc"`.\n- **Different types**: `==` and `!=` always work (a string is simply never equal to a number), but ordering a string against a number with `<` raises `TypeError`.\n- **Chaining**: `0 <= x <= 100` checks both comparisons, and evaluates `x` only once.\n- **Floats**: tiny rounding errors make `==` unreliable; use `math.isclose(a, b)`. ⇒ - **ဂဏန်းများ** ကို `int`, `float` နှင့် `bool` အားလုံးတွင် တန်ဖိုးဖြင့် နှိုင်းသည် - `2 == 2.0` နှင့် `True == 1` သည် `True` ဖြစ်သည်။\n- **String များ** ကို အက္ခရာတစ်လုံးစီ၏ Unicode code (`ord()`) သုံးပြီး တစ်လုံးချင်း နှိုင်းသည်။ ပထမဆုံး ကွာခြားချက်က ဆုံးဖြတ်သည်။ ထို့ကြောင့် `"apple" < "banana"` ဖြစ်သော်လည်း `"Zebra" < "apple"` (စာလုံးကြီးများက စာလုံးသေးများထက် အရင်လာသည်) နှင့် `"10" < "9"` (အက္ခရာ `"1"` က `"9"` ထက် အရင်လာသည်) ဖြစ်သည်။ String တစ်ခုသည် အခြားတစ်ခု၏ အစ ဖြစ်လျှင် ပိုတိုသည်က ပိုငယ်သည် - `"ab" < "abc"`။\n- **မတူသော type များ** - `==` နှင့် `!=` က အမြဲ အလုပ်လုပ်သည် (string သည် ဂဏန်းနှင့် ဘယ်တော့မှ မညီပါ)၊ သို့သော် string ကို ဂဏန်းနှင့် `<` ဖြင့် အစဉ်စီလျှင် `TypeError` ဖြစ်သည်။\n- **ဆက်တွဲခြင်း** - `0 <= x <= 100` က နှိုင်းယှဉ်ခြင်းနှစ်ခုလုံးကို စစ်ပြီး `x` ကို တစ်ကြိမ်သာ တွက်သည်။\n- **Float များ** - အနီးစပ်ယူမှု အမှားသေးသေးများကြောင့် `==` ကို မယုံရပါ။ `math.isclose(a, b)` ကို သုံးပါ။
+`==` compares; `=` assigns. ⇒ `==` က နှိုင်းယှဉ်သည်။ `=` က သတ်မှတ်သည်။
+`<=` and `>=`: the `<` or `>` always comes first. ⇒ `<=` နှင့် `>=` - `<` သို့မဟုတ် `>` က အမြဲ အရင်လာသည်။
+Chain comparisons instead of repeating the variable. ⇒ Variable ကို ထပ်ရေးမည့်အစား နှိုင်းယှဉ်ခြင်းများကို ဆက်တွဲပါ။
+Compare floats with `math.isclose()`, not `==`. ⇒ Float များကို `==` ဖြင့် မဟုတ်ဘဲ `math.isclose()` ဖြင့် နှိုင်းပါ။
+Equal and not equal ⇒ ညီခြင်းနှင့် မညီခြင်း
+`==` asks "do these have the same value?" and `!=` asks the opposite. They work on any two values:\n\n```\n"yes" == "yes"    # True\n"Yes" == "yes"    # False: case matters\n7 == 7.0          # True: same value\n"7" == 7          # False: text is never a number\n``` ⇒ `==` က "ဤနှစ်ခုသည် တန်ဖိုးတူသလား" ဟု မေးပြီး `!=` က ဆန့်ကျင်ဘက်ကို မေးသည်။ ၎င်းတို့သည် မည်သည့်တန်ဖိုးနှစ်ခုပေါ်တွင်မဆို အလုပ်လုပ်သည် -\n\n```\n"yes" == "yes"    # True\n"Yes" == "yes"    # False: case matters\n7 == 7.0          # True: same value\n"7" == 7          # False: text is never a number\n```
+Ordering numbers ⇒ ဂဏန်းများကို အစဉ်စီခြင်း
+`<`, `>`, `<=` and `>=` order numbers as you'd expect. The difference between `<` and `<=` is whether equal values count: `80 >= 80` is `True`, `80 > 80` is `False`. Many bugs come from choosing the wrong one at a boundary, so test the boundary value. ⇒ `<`, `>`, `<=` နှင့် `>=` က သင်မျှော်လင့်သည့်အတိုင်း ဂဏန်းများကို အစဉ်စီသည်။ `<` နှင့် `<=` ၏ ကွာခြားချက်မှာ ညီသောတန်ဖိုးများကို ရေတွက်မရေတွက် ဖြစ်သည် - `80 >= 80` သည် `True`၊ `80 > 80` သည် `False` ဖြစ်သည်။ Bug များစွာသည် နယ်နိမိတ်တွင် မှားရွေးခြင်းကြောင့် ဖြစ်သဖြင့် နယ်နိမိတ်တန်ဖိုးကို စမ်းပါ။
+Python lets you chain comparisons the way maths does:\n\n```\n13 <= age <= 19     # same as 13 <= age and age <= 19\n```\n\nAny operators can be chained (`a < b == c`), but keep chains readable: ranges are the main use. ⇒ Python က သင်္ချာတွင်လို နှိုင်းယှဉ်ခြင်းများကို ဆက်တွဲခွင့် ပေးသည် -\n\n```\n13 <= age <= 19     # same as 13 <= age and age <= 19\n```\n\nမည်သည့် operator ကိုမဆို ဆက်တွဲနိုင်သည် (`a < b == c`)၊ သို့သော် ဖတ်ရလွယ်အောင် ထားပါ - အပိုင်းအခြားများသည် အဓိက အသုံး ဖြစ်သည်။
+Comparing text ⇒ စာသား နှိုင်းယှဉ်ခြင်း
+Strings are compared one character at a time by their Unicode codes: `ord("A")` is 65, `ord("Z")` 90, `ord("a")` 97. So:\n\n- `"cat" < "dog"`: `c` comes before `d`.\n- `"Dog" < "cat"`: every capital comes before every lower-case letter.\n- `"10" < "9"`: text digits compare as characters, not numbers.\n\nTo compare numbers that arrived as text, convert them first. ⇒ String များကို ၎င်းတို့၏ Unicode code များဖြင့် တစ်ကြိမ်လျှင် အက္ခရာတစ်လုံး နှိုင်းသည် - `ord("A")` သည် 65၊ `ord("Z")` သည် 90၊ `ord("a")` သည် 97 ဖြစ်သည်။ ထို့ကြောင့် -\n\n- `"cat" < "dog"` - `c` က `d` ထက် အရင်လာသည်။\n- `"Dog" < "cat"` - စာလုံးကြီးတိုင်းက စာလုံးသေးတိုင်းထက် အရင်လာသည်။\n- `"10" < "9"` - စာသားဂဏန်းလုံးများကို ဂဏန်းအဖြစ် မဟုတ်ဘဲ အက္ခရာအဖြစ် နှိုင်းသည်။\n\nစာသားအဖြစ် ရောက်လာသော ဂဏန်းများကို နှိုင်းရန် အရင် ပြောင်းပါ။
+Floats and different types ⇒ Float နှင့် မတူသော type များ
+`0.1 + 0.2 == 0.3` is `False` because of binary rounding. `math.isclose(a, b)` is `True` when the values are equal to about 9 significant digits.\n\nOrdering values of unrelated types fails: `5 < "6"` raises `TypeError: '<' not supported between instances of 'int' and 'str'`. ⇒ Binary အနီးစပ်ယူမှုကြောင့် `0.1 + 0.2 == 0.3` သည် `False` ဖြစ်သည်။ တန်ဖိုးများသည် အရေးပါဂဏန်း 9 လုံးခန့်အထိ ညီလျှင် `math.isclose(a, b)` သည် `True` ဖြစ်သည်။\n\nမဆက်စပ်သော type များကို အစဉ်စီလျှင် မအောင်ပါ - `5 < "6"` က `TypeError: '<' not supported between instances of 'int' and 'str'` ပေးသည်။
+Six comparisons ⇒ နှိုင်းယှဉ်ခြင်း ခြောက်မျိုး
+Two numbers. ⇒ ဂဏန်းနှစ်ခု။
+Not equal, so == is False and != is True. ⇒ မညီသဖြင့် == သည် False၊ != သည် True ဖြစ်သည်။
+7 is bigger; 7 >= 7 counts equal values; 3 isn't <= 2. ⇒ 7 က ပိုကြီးသည်။ 7 >= 7 က ညီသောတန်ဖိုးကိုလည်း ရေသည်။ 3 <= 2 မမှန်ပါ။
+A teenager. ⇒ ဆယ်ကျော်သက်တစ်ယောက်။
+Both parts are true. ⇒ အပိုင်းနှစ်ခုလုံး မှန်သည်။
+15 isn't below 13, so the whole chain is False. ⇒ 15 သည် 13 အောက် မဟုတ်သဖြင့် ဆက်တွဲတစ်ခုလုံး False ဖြစ်သည်။
+a comes before b. ⇒ a က b ထက် အရင်လာသည်။
+Capital Z (90) comes before lower-case a (97). ⇒ စာလုံးကြီး Z (90) က စာလုံးသေး a (97) ထက် အရင်လာသည်။
+The character 1 comes before 9, so the text is smaller. ⇒ အက္ခရာ 1 က 9 ထက် အရင်လာသဖြင့် စာသားက ပိုငယ်သည်။
+Floats and isclose() ⇒ Float များနှင့် isclose()
+isclose() lives in the math module. ⇒ isclose() သည် math module ထဲတွင် ရှိသည်။
+This is 0.30000000000000004. ⇒ ၎င်းသည် 0.30000000000000004 ဖြစ်သည်။
+Not exactly equal. ⇒ အတိအကျ မညီပါ။
+Close enough, so isclose() says True. ⇒ လုံလောက်အောင် နီးသဖြင့် isclose() က True ဟု ပေးသည်။
+Checking an answer ⇒ အဖြေကို စစ်ခြင်း
+Read the answer as a number. ⇒ အဖြေကို ဂဏန်းအဖြစ် ဖတ်သည်။
+Compare it with the right answer. ⇒ အဖြေမှန်နှင့် နှိုင်းသည်။
+Check which side it's on. ⇒ ဘယ်ဘက်တွင် ရှိသည်ကို စစ်သည်။
+Try 42 and 40 in the Typed input box. ⇒ ရိုက်ထည့်မည့် input အကွက်တွင် 42 နှင့် 40 ကို စမ်းကြည့်ပါ။
+Checking that an age is between 18 and 120 or a quantity is at least 1. ⇒ အသက်သည် 18 နှင့် 120 ကြား ဟုတ်မဟုတ် သို့မဟုတ် အရေအတွက်သည် အနည်းဆုံး 1 ဟုတ်မဟုတ် စစ်ခြင်း။
+Has the score beaten the high score? Is the player's health above zero? ⇒ ရမှတ်က အမြင့်ဆုံးရမှတ်ကို ကျော်ပြီလား။ ကစားသူ၏ ကျန်းမာရေးက သုညထက် ကြီးသလား။
+Ordering names alphabetically and prices from lowest to highest. ⇒ အမည်များကို အက္ခရာစဉ်အလိုက်၊ စျေးနှုန်းများကို အနိမ့်မှ အမြင့်သို့ စီခြင်း။
+Science and data ⇒ သိပ္ပံနှင့် ဒေတာ
+Comparing measurements with thresholds, using tolerances for floats. ⇒ တိုင်းတာချက်များကို ကန့်သတ်တန်ဖိုးများနှင့် နှိုင်းခြင်း၊ float များအတွက် ခွင့်ပြုကွာဟချက် သုံးခြင်း။
+What different values compare like ⇒ မတူသော တန်ဖိုးများ နှိုင်းလျှင် ရသည်များ
+Results of `==` and `<` across types. ⇒ Type များကြား `==` နှင့် `<` ၏ ရလဒ်များ။
+Numbers compare by value ⇒ ဂဏန်းများကို တန်ဖိုးဖြင့် နှိုင်းသည်
+True has the value 1 ⇒ True ၏ တန်ဖိုးသည် 1 ဖြစ်သည်
+Text never equals a number ⇒ စာသားသည် ဂဏန်းနှင့် ဘယ်တော့မှ မညီပါ
+Text and numbers can't be ordered ⇒ စာသားနှင့် ဂဏန်းကို အစဉ်မစီနိုင်ပါ
+Capitals have smaller codes ⇒ စာလုံးကြီးများတွင် ပိုငယ်သော code ရှိသည်
+Text compares character by character ⇒ စာသားကို အက္ခရာတစ်လုံးချင်း နှိုင်းသည်
+Using = to compare ⇒ နှိုင်းယှဉ်ရန် = သုံးခြင်း
+`=` assigns; inside print() it's an error. Compare with `==`. ⇒ `=` က သတ်မှတ်သည်။ print() အတွင်းတွင် error ဖြစ်သည်။ `==` ဖြင့် နှိုင်းပါ။
+Comparing typed text with a number ⇒ ရိုက်ထည့်ထားသော စာသားကို ဂဏန်းနှင့် နှိုင်းခြင်း
+input() gives text, and `<`/`>=` between text and a number is a TypeError. ⇒ input() က စာသား ပေးပြီး စာသားနှင့် ဂဏန်းကြား `<`/`>=` သည် TypeError ဖြစ်သည်။
+Wrong operator at the boundary ⇒ နယ်နိမိတ်တွင် operator မှားခြင်း
+Decide whether the boundary value counts, and test it. ⇒ နယ်နိမိတ်တန်ဖိုး ပါမပါ ဆုံးဖြတ်ပြီး စမ်းပါ။
+Comparing floats with == ⇒ Float များကို == ဖြင့် နှိုင်းခြင်း
+Floats carry tiny errors. Use `math.isclose()`. ⇒ Float များတွင် အမှားသေးသေး ပါသည်။ `math.isclose()` ကို သုံးပါ။
+Use `==` for comparing and `=` only for assigning. ⇒ နှိုင်းယှဉ်ရန် `==` ကို၊ သတ်မှတ်ရန်သာ `=` ကို သုံးပါ။
+Convert input before comparing it with numbers. ⇒ Input ကို ဂဏန်းများနှင့် မနှိုင်းမီ ပြောင်းပါ။
+Use chained comparisons for ranges. ⇒ အပိုင်းအခြားများအတွက် chained comparison ကို သုံးပါ။
+Test the boundary values: equal, one below, one above. ⇒ နယ်နိမိတ်တန်ဖိုးများကို စမ်းပါ - ညီ၊ တစ်ခုလျော့၊ တစ်ခုပို။
+Six comparison operators give `True` or `False`. ⇒ နှိုင်းယှဉ်ခြင်း operator ခြောက်မျိုးက `True` သို့မဟုတ် `False` ပေးသည်။
+Chains like `a < b < c` check every link. ⇒ `a < b < c` ကဲ့သို့ ဆက်တွဲများက အဆက်တိုင်းကို စစ်သည်။
+Strings compare character by character by Unicode code. ⇒ String များကို Unicode code ဖြင့် အက္ခရာတစ်လုံးချင်း နှိုင်းသည်။
+Text never equals a number; ordering them raises TypeError. ⇒ စာသားသည် ဂဏန်းနှင့် ဘယ်တော့မှ မညီပါ။ ၎င်းတို့ကို အစဉ်စီလျှင် TypeError ဖြစ်သည်။
+Use `math.isclose()` for floats. ⇒ Float များအတွက် `math.isclose()` ကို သုံးပါ။
+Which operator means "not equal to"? ⇒ ဘယ် operator က "မညီပါ" ဟု ဆိုလိုသလဲ။
+!= is Python's not-equal operator. ⇒ != သည် Python ၏ မညီကြောင်း operator ဖြစ်သည်။
+<> was removed in Python 3. ⇒ <> ကို Python 3 တွင် ဖယ်ရှားခဲ့သည်။
+That isn't a Python operator. ⇒ ၎င်းသည် Python operator မဟုတ်ပါ။
+That's JavaScript, not Python. ⇒ ၎င်းသည် Python မဟုတ်ဘဲ JavaScript ဖြစ်သည်။
+3 and 3.0 have the same value, so they aren't unequal. ⇒ 3 နှင့် 3.0 သည် တန်ဖိုးတူသဖြင့် "မညီ" ဟု မဆိုနိုင်ပါ။
+Comparing an int and a float is fine. ⇒ Int နှင့် float ကို နှိုင်းနိုင်သည်။
+1 < 5 is true but 5 < 4 is false, so the chain is False. ⇒ 1 < 5 မှန်သော်လည်း 5 < 4 မှားသဖြင့် ဆက်တွဲသည် False ဖြစ်သည်။
+Every link must be true. ⇒ အဆက်တိုင်း မှန်ရမည်။
+Chaining is allowed. ⇒ ဆက်တွဲခြင်းကို ခွင့်ပြုသည်။
+c comes before d; capital C comes before lower-case c. ⇒ c က d ထက် အရင်လာသည်။ စာလုံးကြီး C က စာလုံးသေး c ထက် အရင်လာသည်။
+Capitals have smaller codes than lower-case letters. ⇒ စာလုံးကြီးများတွင် စာလုံးသေးများထက် ပိုငယ်သော code ရှိသည်။
+c comes before d. ⇒ c က d ထက် အရင်လာသည်။
+Text compares character by character: "1" comes before "9". ⇒ စာသားကို အက္ခရာတစ်လုံးချင်း နှိုင်းသည် - "1" က "9" ထက် အရင်လာသည်။
+These are strings, not numbers. ⇒ ၎င်းတို့သည် ဂဏန်း မဟုတ်ဘဲ string များ ဖြစ်သည်။
+Two strings can be ordered. ⇒ String နှစ်ခုကို အစဉ်စီနိုင်သည်။
+An int can't be ordered against a str. ⇒ Int ကို str နှင့် အစဉ်မစီနိုင်ပါ။
+80 >= 80 is True because equal values count. ⇒ ညီသောတန်ဖိုးကိုလည်း ရေသဖြင့် 80 >= 80 သည် True ဖြစ်သည်။
+Match each operator to its meaning. ⇒ Operator တစ်ခုစီကို ၎င်း၏ အဓိပ္ပာယ်နှင့် တွဲပါ။
+Less than or equal to ⇒ ငယ်သည် သို့မဟုတ် ညီသည်
+Greater than ⇒ ကြီးသည်
+Arrange the lines so the program prints `True`. ⇒ Program က `True` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Store the age, check the range, then print. ⇒ အသက်ကို သိမ်း၊ အပိုင်းအခြားကို စစ်၊ ထို့နောက် print လုပ်ပါ။
+Print whether `7 * 6` equals 42. ⇒ `7 * 6` သည် 42 နှင့် ညီမညီ print လုပ်ပါ။
+
+// ==== Lesson 4.4: Logical operators ====
+Read and build truth tables. ⇒ Truth table များကို ဖတ်ပြီး တည်ဆောက်တတ်ရန်။
+Use short-circuit evaluation to avoid errors. ⇒ Error များ ရှောင်ရန် short-circuit evaluation ကို သုံးတတ်ရန်။
+Explain that `and` and `or` return one of their operands. ⇒ `and` နှင့် `or` က ၎င်းတို့၏ operand တစ်ခုကို ပြန်ပေးကြောင်း ရှင်းပြနိုင်ရန်။
+Real rules usually have more than one part. You can ride the roller coaster if you're tall enough **and** old enough. Delivery is free if the basket is over 50 **or** you're a member. The shop is open if it's **not** a holiday.\n\n**Logical operators** join simple comparisons into rules like these. You met them briefly with booleans in Module 3; this lesson shows exactly how they work, including the shortcuts Python takes. ⇒ တကယ့်စည်းမျဉ်းများတွင် အပိုင်းတစ်ခုထက် ပိုပါလေ့ရှိသည်။ အရပ်ပြည့် **ပြီး** အသက်လည်း ပြည့်လျှင် roller coaster စီးနိုင်သည်။ စျေးဝယ်ခြင်းက 50 ကျော်လျှင် **သို့မဟုတ်** အဖွဲ့ဝင် ဖြစ်လျှင် ပို့ဆောင်ခ အခမဲ့ ဖြစ်သည်။ ရုံးပိတ်ရက် **မဟုတ်**လျှင် ဆိုင်ဖွင့်သည်။\n\n**Logical operator** များက ရိုးရှင်းသော နှိုင်းယှဉ်ခြင်းများကို ဤကဲ့သို့ စည်းမျဉ်းများအဖြစ် ဆက်ပေးသည်။ Module 3 တွင် boolean များနှင့်အတူ အကျဉ်း တွေ့ခဲ့သည်။ ဤသင်ခန်းစာက Python သုံးသော ဖြတ်လမ်းများအပါအဝင် ၎င်းတို့ အတိအကျ ဘယ်လို အလုပ်လုပ်သည်ကို ပြသည်။
+**Logical operators** combine truth values:\n\n- `a and b` is true only if **both** a and b are true.\n- `a or b` is true if **at least one** of them is true.\n- `not a` is true if a is false, and false if a is true.\n\n| a | b | `a and b` | `a or b` | `not a` |\n|---|---|---|---|---|\n| True | True | True | True | False |\n| True | False | False | True | False |\n| False | True | False | True | True |\n| False | False | False | False | True | ⇒ **Logical operator** များက မှန်/မှား တန်ဖိုးများကို ပေါင်းစပ်သည် -\n\n- `a and b` သည် a နှင့် b **နှစ်ခုလုံး** မှန်မှသာ မှန်သည်။\n- `a or b` သည် ၎င်းတို့ထဲက **အနည်းဆုံး တစ်ခု** မှန်လျှင် မှန်သည်။\n- `not a` သည် a မှားလျှင် မှန်ပြီး a မှန်လျှင် မှားသည်။\n\n| a | b | `a and b` | `a or b` | `not a` |\n|---|---|---|---|---|\n| True | True | True | True | False |\n| True | False | False | True | False |\n| False | True | False | True | True |\n| False | False | False | False | True |
+- **Real rules have several parts.** Eligibility, discounts, permissions and validation all combine conditions.\n- **Safety.** Short-circuiting lets you check that something is safe before using it, like `n != 0 and total / n > 5`.\n- **Defaults.** `name or "Guest"` picks a fallback in one expression.\n- **Clear logic.** Knowing De Morgan's laws helps you simplify confusing conditions. ⇒ - **တကယ့်စည်းမျဉ်းများတွင် အပိုင်းများစွာ ပါသည်။** ရပိုင်ခွင့်၊ လျှော့စျေး၊ ခွင့်ပြုချက်နှင့် မှန်ကန်မှုစစ်ခြင်း အားလုံးက အခြေအနေများကို ပေါင်းစပ်သည်။\n- **ဘေးကင်းမှု။** Short-circuit ကြောင့် တစ်ခုခုကို မသုံးမီ ဘေးကင်းမကင်း စစ်နိုင်သည်၊ ဥပမာ `n != 0 and total / n > 5`။\n- **Default များ။** `name or "Guest"` က ဖော်ပြချက်တစ်ခုတည်းဖြင့် အစားထိုးတန်ဖိုး ရွေးပေးသည်။\n- **ရှင်းလင်းသော logic။** De Morgan's laws ကို သိလျှင် ရှုပ်ထွေးသော အခြေအနေများကို ရိုးရှင်းစေနိုင်သည်။
+Python evaluates logical operators **left to right** and stops as soon as the answer is known. This is called **short-circuit evaluation**:\n\n- `a and b`: if `a` is falsy, the answer is `a`, and `b` is never evaluated. Otherwise the answer is `b`.\n- `a or b`: if `a` is truthy, the answer is `a`, and `b` is never evaluated. Otherwise the answer is `b`.\n\nSo `and` and `or` return one of their **operands**, not necessarily `True` or `False`: `0 or "none"` is `"none"`, and `3 and 5` is `5`. `not` always returns a bool.\n\nPriority: `not` binds tightest, then `and`, then `or`. So `a or b and c` means `a or (b and c)`. All three come after comparisons, so `x > 1 and x < 9` needs no brackets. ⇒ Python က logical operator များကို **ဘယ်မှ ညာသို့** တွက်ပြီး အဖြေသိသည်နှင့် ရပ်သည်။ ၎င်းကို **short-circuit evaluation** ဟု ခေါ်သည် -\n\n- `a and b` - `a` သည် falsy ဖြစ်လျှင် အဖြေသည် `a` ဖြစ်ပြီး `b` ကို ဘယ်တော့မှ မတွက်ပါ။ မဟုတ်လျှင် အဖြေသည် `b` ဖြစ်သည်။\n- `a or b` - `a` သည် truthy ဖြစ်လျှင် အဖြေသည် `a` ဖြစ်ပြီး `b` ကို ဘယ်တော့မှ မတွက်ပါ။ မဟုတ်လျှင် အဖြေသည် `b` ဖြစ်သည်။\n\nထို့ကြောင့် `and` နှင့် `or` က `True` သို့မဟုတ် `False` မဖြစ်မနေ မဟုတ်ဘဲ ၎င်းတို့၏ **operand** တစ်ခုကို ပြန်ပေးသည် - `0 or "none"` သည် `"none"`၊ `3 and 5` သည် `5` ဖြစ်သည်။ `not` က အမြဲ bool ပြန်ပေးသည်။\n\nဦးစားပေးအစဉ် - `not` က အရင်ဆုံး၊ ထို့နောက် `and`၊ ထို့နောက် `or`။ ထို့ကြောင့် `a or b and c` သည် `a or (b and c)` ဟု ဆိုလိုသည်။ သုံးခုလုံးသည် နှိုင်းယှဉ်ခြင်းများ၏ နောက်မှ လာသဖြင့် `x > 1 and x < 9` တွင် ကွင်း မလိုပါ။
+Logical operators are words: `and`, `or`, `not` (not `&&`, `||`, `!`). ⇒ Logical operator များသည် စကားလုံးများ ဖြစ်သည် - `and`, `or`, `not` (`&&`, `||`, `!` မဟုတ်ပါ)။
+`not` first, then `and`, then `or`; use brackets for clarity. ⇒ `not` အရင်၊ ထို့နောက် `and`၊ ထို့နောက် `or`။ ရှင်းလင်းစေရန် ကွင်းများ သုံးပါ။
+Put the safety check on the left of `and`. ⇒ ဘေးကင်းမှုစစ်ဆေးချက်ကို `and` ၏ ဘယ်ဘက်တွင် ထားပါ။
+Each side must be a full condition: `x == 1 or x == 2`, not `x == 1 or 2`. ⇒ တစ်ဘက်စီသည် အခြေအနေ အပြည့်အစုံ ဖြစ်ရမည် - `x == 1 or 2` မဟုတ်ဘဲ `x == 1 or x == 2`။
+and, or, not ⇒ and, or, not
+`and` is strict: everything must be true. `or` is generous: one true part is enough. `not` flips a value.\n\n```\ncan_ride = age >= 8 and height >= 120\nweekend = day == "Saturday" or day == "Sunday"\nopen_today = not holiday\n``` ⇒ `and` က တင်းကျပ်သည် - အားလုံး မှန်ရမည်။ `or` က လျော့ရဲသည် - တစ်ပိုင်း မှန်လျှင် လုံလောက်သည်။ `not` က တန်ဖိုးကို လှန်သည်။\n\n```\ncan_ride = age >= 8 and height >= 120\nweekend = day == "Saturday" or day == "Sunday"\nopen_today = not holiday\n```
+Python stops as soon as it knows the answer. With `and`, a false left side means the right side is skipped; with `or`, a true left side does the same.\n\nThis lets the left side **guard** the right side:\n\n```\nn != 0 and total / n > 5      # never divides by zero\ntext != "" and text[0] == "A" # never indexes an empty string\n```\n\nSwapping the two sides would crash when n is 0 or the text is empty. ⇒ Python က အဖြေသိသည်နှင့် ရပ်သည်။ `and` တွင် ဘယ်ဘက် မှားလျှင် ညာဘက်ကို ကျော်သည်။ `or` တွင် ဘယ်ဘက် မှန်လျှင် ထိုနည်းတူ ကျော်သည်။\n\n၎င်းကြောင့် ဘယ်ဘက်က ညာဘက်ကို **ကာကွယ်** နိုင်သည် -\n\n```\nn != 0 and total / n > 5      # never divides by zero\ntext != "" and text[0] == "A" # never indexes an empty string\n```\n\nနှစ်ဘက်ကို လဲလိုက်လျှင် n သည် 0 ဖြစ်သောအခါ သို့မဟုတ် စာသား အလွတ်ဖြစ်သောအခါ crash ဖြစ်လိမ့်မည်။
+and and or return values ⇒ and နှင့် or က တန်ဖိုးများ ပြန်ပေးသည်
+`and` and `or` return the operand that decided the result:\n\n- `"" or "Guest"` → `"Guest"` (the first truthy value).\n- `"Ana" or "Guest"` → `"Ana"`.\n- `0 and 10` → `0` (the first falsy value).\n- `3 and 5` → `5` (all truthy, so the last one).\n\nUsed in `print()` or assignments this gives defaults. Inside `if` (Module 6) only the truthiness matters. ⇒ `and` နှင့် `or` က ရလဒ်ကို ဆုံးဖြတ်ခဲ့သော operand ကို ပြန်ပေးသည် -\n\n- `"" or "Guest"` → `"Guest"` (ပထမဆုံး truthy တန်ဖိုး)။\n- `"Ana" or "Guest"` → `"Ana"`။\n- `0 and 10` → `0` (ပထမဆုံး falsy တန်ဖိုး)။\n- `3 and 5` → `5` (အားလုံး truthy ဖြစ်သဖြင့် နောက်ဆုံးတစ်ခု)။\n\n`print()` သို့မဟုတ် assignment တွင် သုံးလျှင် ၎င်းက default များ ပေးသည်။ `if` (Module 6) အတွင်းတွင် truthiness သာ အရေးကြီးသည်။
+Priority and brackets ⇒ ဦးစားပေးအစဉ်နှင့် ကွင်းများ
+`not` > `and` > `or`. So:\n\n```\nTrue or False and False      # True or (False and False) -> True\nnot True or True             # (not True) or True -> True\n```\n\nWhen mixing `and` and `or`, add brackets to show what you mean, even when they're not needed. ⇒ `not` > `and` > `or`။ ထို့ကြောင့် -\n\n```\nTrue or False and False      # True or (False and False) -> True\nnot True or True             # (not True) or True -> True\n```\n\n`and` နှင့် `or` ကို ရောလျှင် မလိုသည့်အခါပင် သင်ဆိုလိုသည်ကို ပြရန် ကွင်းများ ထည့်ပါ။
+Two rules for moving `not` inside brackets:\n\n- `not (a and b)` is the same as `not a or not b`.\n- `not (a or b)` is the same as `not a and not b`.\n\n"Not (raining or cold)" means "not raining and not cold". Use whichever form reads more naturally. ⇒ `not` ကို ကွင်းထဲ ရွှေ့ရန် စည်းမျဉ်းနှစ်ခု -\n\n- `not (a and b)` သည် `not a or not b` နှင့် တူသည်။\n- `not (a or b)` သည် `not a and not b` နှင့် တူသည်။\n\n"(မိုးရွာ သို့မဟုတ် အေး) မဟုတ်" သည် "မိုးမရွာ ပြီး မအေး" ဟု ဆိုလိုသည်။ ပိုသဘာဝကျစွာ ဖတ်ရသော ပုံစံကို သုံးပါ။
+The truth table in code ⇒ Code ဖြင့် truth table
+and needs both; or needs one; not flips. ⇒ and က နှစ်ခုလုံး လိုသည်။ or က တစ်ခု လိုသည်။ not က လှန်သည်။
+A boolean. ⇒ Boolean တစ်ခု။
+Neither part is true. ⇒ ဘယ်အပိုင်းမှ မမှန်ပါ။
+Short-circuit saves the day ⇒ Short-circuit က ကယ်တင်သည်
+Zero would break a division. ⇒ သုညက စားခြင်းကို ပျက်စေမည်။
+n != 0 is False, so Python never evaluates 10 / n. ⇒ n != 0 သည် False ဖြစ်သဖြင့် Python က 10 / n ကို ဘယ်တော့မှ မတွက်ပါ။
+0 is falsy, so or gives "default"; both 3 and 5 are truthy, so and gives the last; None is falsy, so or gives 0. ⇒ 0 သည် falsy ဖြစ်သဖြင့် or က "default" ပေးသည်။ 3 နှင့် 5 နှစ်ခုလုံး truthy ဖြစ်သဖြင့် and က နောက်ဆုံးတစ်ခုကို ပေးသည်။ None သည် falsy ဖြစ်သဖြင့် or က 0 ပေးသည်။
+Not raining... ⇒ မိုးမရွာပါ...
+...but cold. ⇒ ...သို့သော် အေးသည်။
+It's not true that it's neither: False. ⇒ "နှစ်ခုလုံး မဟုတ်" ဆိုသည် မမှန်ပါ - False။
+The same rule written the other way: same answer. ⇒ တူညီသော စည်းမျဉ်းကို အခြားနည်းဖြင့် ရေးထားသည် - အဖြေတူသည်။
+Websites check that a user is logged in and has permission before showing a page. ⇒ Website များက စာမျက်နှာ မပြမီ အသုံးပြုသူ login ဝင်ထားပြီး ခွင့်ပြုချက် ရှိမရှိ စစ်သည်။
+Discounts and free delivery combine basket totals, membership and promotions. ⇒ လျှော့စျေးနှင့် အခမဲ့ပို့ဆောင်ခြင်းက စျေးဝယ်စုစုပေါင်း၊ အဖွဲ့ဝင်ဖြစ်မှုနှင့် ပရိုမိုးရှင်းများကို ပေါင်းစပ်သည်။
+A form field must be non-empty and the right length and only letters. ⇒ Form field တစ်ခုသည် အလွတ်မဟုတ်ရ၊ အရှည်မှန်ရပြီး စာလုံးများသာ ပါရမည်။
+A level is complete when all enemies are gone or the timer runs out. ⇒ ရန်သူအားလုံး ကုန်လျှင် သို့မဟုတ် timer ကုန်လျှင် အဆင့် ပြီးသည်။
+The three logical operators ⇒ Logical operator သုံးမျိုး
+What each returns and when it stops. ⇒ တစ်ခုစီ ဘာပြန်ပေးပြီး ဘယ်အချိန် ရပ်သည်။
+True when ⇒ True ဖြစ်သည့်အခါ
+Stops early when ⇒ စောရပ်သည့်အခါ
+Both are truthy ⇒ နှစ်ခုလုံး truthy ဖြစ်သောအခါ
+The first falsy operand, or the last ⇒ ပထမဆုံး falsy operand သို့မဟုတ် နောက်ဆုံးတစ်ခု
+a is falsy ⇒ a သည် falsy ဖြစ်သောအခါ
+At least one is truthy ⇒ အနည်းဆုံး တစ်ခု truthy ဖြစ်သောအခါ
+The first truthy operand, or the last ⇒ ပထမဆုံး truthy operand သို့မဟုတ် နောက်ဆုံးတစ်ခု
+a is truthy ⇒ a သည် truthy ဖြစ်သောအခါ
+Always `True` or `False` ⇒ အမြဲ `True` သို့မဟုတ် `False`
+Never (one operand) ⇒ ဘယ်တော့မှ မရပ်ပါ (operand တစ်ခုတည်း)
+Each side of `or` is its own condition. `"blue"` alone is truthy, so it's returned. ⇒ `or` ၏ တစ်ဘက်စီသည် ကိုယ်ပိုင်အခြေအနေ ဖြစ်သည်။ `"blue"` တစ်ခုတည်းသည် truthy ဖြစ်သဖြင့် ၎င်းကို ပြန်ပေးသည်။
+Using && or || ⇒ && သို့မဟုတ် || သုံးခြင်း
+Python uses the words `and`, `or`, `not`: SyntaxError otherwise. ⇒ Python က `and`, `or`, `not` စကားလုံးများကို သုံးသည် - မဟုတ်လျှင် SyntaxError ဖြစ်သည်။
+The guard on the wrong side ⇒ ကာကွယ်သည့်စစ်ဆေးချက် ဘက်မှားနေခြင်း
+Short-circuiting works left to right; the check must come first. ⇒ Short-circuit သည် ဘယ်မှ ညာသို့ အလုပ်လုပ်သဖြင့် စစ်ဆေးမှုက အရင်လာရမည်။
+and where or was meant ⇒ or ဆိုလိုသည့်နေရာတွင် and သုံးခြင်း
+A day can't be both. Read the rule aloud to choose `and` or `or`. ⇒ နေ့တစ်နေ့သည် နှစ်ခုလုံး မဖြစ်နိုင်ပါ။ `and` သို့မဟုတ် `or` ရွေးရန် စည်းမျဉ်းကို အသံထွက်ဖတ်ပါ။
+Write a complete comparison on each side of `and` and `or`. ⇒ `and` နှင့် `or` ၏ တစ်ဘက်စီတွင် ပြည့်စုံသော နှိုင်းယှဉ်ခြင်း ရေးပါ။
+Put cheap or safety checks on the left. ⇒ မြန်သော သို့မဟုတ် ဘေးကင်းမှုစစ်ဆေးချက်များကို ဘယ်ဘက်တွင် ထားပါ။
+Use `value or default` for simple defaults. ⇒ ရိုးရှင်းသော default များအတွက် `value or default` ကို သုံးပါ။
+Simplify `not` around brackets with De Morgan's laws. ⇒ ကွင်းများရှေ့က `not` ကို De Morgan's laws ဖြင့် ရိုးရှင်းစေပါ။
+`and` needs both, `or` needs one, `not` flips. ⇒ `and` က နှစ်ခုလုံး လိုသည်၊ `or` က တစ်ခု လိုသည်၊ `not` က လှန်သည်။
+Python stops evaluating as soon as the answer is known. ⇒ Python က အဖြေသိသည်နှင့် ဆက်မတွက်တော့ပါ။
+`and`/`or` return one of their operands; `not` returns a bool. ⇒ `and`/`or` က ၎င်းတို့၏ operand တစ်ခုကို ပြန်ပေးသည်။ `not` က bool ပြန်ပေးသည်။
+Priority: `not`, then `and`, then `or`. ⇒ ဦးစားပေးအစဉ် - `not`၊ ထို့နောက် `and`၊ ထို့နောက် `or`။
+`not (a and b)` == `not a or not b`; `not (a or b)` == `not a and not b`. ⇒ `not (a and b)` == `not a or not b`၊ `not (a or b)` == `not a and not b`။
+When is `a or b` true? ⇒ `a or b` က ဘယ်အခါ မှန်သလဲ။
+When at least one of a and b is true ⇒ a နှင့် b ထဲက အနည်းဆုံး တစ်ခု မှန်သောအခါ
+Only when both are true ⇒ နှစ်ခုလုံး မှန်မှသာ
+Only when exactly one is true ⇒ တစ်ခုတည်း အတိအကျ မှန်မှသာ
+Only when both are false ⇒ နှစ်ခုလုံး မှားမှသာ
+or needs just one true side. ⇒ or က တစ်ဘက်သာ မှန်ရန် လိုသည်။
+That's and. ⇒ ၎င်းသည် and ဖြစ်သည်။
+or is also true when both are true. ⇒ နှစ်ခုလုံး မှန်လျှင်လည်း or သည် မှန်သည်။
+That's when or is false. ⇒ ၎င်းသည် or မှားသည့်အခါ ဖြစ်သည်။
+5 > 3 is True, and not flips it. ⇒ 5 > 3 သည် True ဖြစ်ပြီး not က လှန်သည်။
+The comparison happens first, then not. ⇒ နှိုင်းယှဉ်ခြင်းက အရင်၊ ထို့နောက် not ဖြစ်သည်။
+not before a comparison is fine. ⇒ နှိုင်းယှဉ်ခြင်း၏ ရှေ့တွင် not ထားနိုင်သည်။
+and goes first: True or (False and False) is True. ⇒ and က အရင်လုပ်သည် - True or (False and False) သည် True ဖြစ်သည်။
+and binds tighter than or. ⇒ and က or ထက် ပိုအရင် တွဲသည်။
+This is valid code. ⇒ ၎င်းသည် မှန်ကန်သော code ဖြစ်သည်။
+or returns the first truthy value. ⇒ or က ပထမဆုံး truthy တန်ဖိုးကို ပြန်ပေးသည်။
+or returns an operand, not True. ⇒ or က True မဟုတ်ဘဲ operand တစ်ခုကို ပြန်ပေးသည်။
+0 is falsy, so or keeps looking. ⇒ 0 သည် falsy ဖြစ်သဖြင့် or က ဆက်ရှာသည်။
+The left side is False, so the division never runs. ⇒ ဘယ်ဘက်သည် False ဖြစ်သဖြင့် စားခြင်းကို ဘယ်တော့မှ မ run ပါ။
+Short-circuiting skips the division. ⇒ Short-circuit က စားခြင်းကို ကျော်သည်။
+x != 0 is False. ⇒ x != 0 သည် False ဖြစ်သည်။
+and needs a value on both sides. ⇒ and က နှစ်ဘက်လုံးတွင် တန်ဖိုး လိုသည်။
+x > 10 is true, so or is true; and would be false. ⇒ x > 10 မှန်သဖြင့် or သည် မှန်သည်။ and ဆိုလျှင် မှားမည်။
+Stops once the answer is known ⇒ အဖြေသိသည်နှင့် ရပ်သည်
+Print whether 7 is greater than 1 and less than 10, using `and`. ⇒ `and` ကို သုံးပြီး 7 သည် 1 ထက် ကြီးပြီး 10 ထက် ငယ်မငယ် print လုပ်ပါ။
+
+// ==== Lesson 4.5: Identity operators ====
+Explain the difference between a value and an object. ⇒ တန်ဖိုးနှင့် object ကြား ကွာခြားချက်ကို ရှင်းပြနိုင်ရန်။
+Use `is` and `is not` to check whether two names refer to the same object. ⇒ အမည်နှစ်ခုက object တစ်ခုတည်းကို ညွှန်းမညွှန်း စစ်ရန် `is` နှင့် `is not` ကို သုံးတတ်ရန်။
+Explain why `==` and `is` can give different answers. ⇒ `==` နှင့် `is` က အဘယ်ကြောင့် မတူသော အဖြေ ပေးနိုင်သည်ကို ရှင်းပြနိုင်ရန်။
+See how a change through one name shows through another name for the same list. ⇒ အမည်တစ်ခုမှ ပြောင်းလဲမှုသည် list တူသော အခြားအမည်မှလည်း ဘယ်လို မြင်ရသည်ကို ကြည့်ရန်။
+Know when to use `is` (with `None`) and when not to (numbers and text). ⇒ `is` ကို ဘယ်အခါ သုံးပြီး (`None` နှင့်) ဘယ်အခါ မသုံးရသည်ကို (ဂဏန်းနှင့် စာသား) သိရန်။
+Two friends can own identical bikes, or share one bike. If someone paints the shared bike red, both friends now have a red bike. If one of the identical bikes is painted, the other stays as it was.\n\nPython has the same distinction. `==` asks "are these **equal**?" (identical bikes). The **identity operators** `is` and `is not` ask "are these the **same object**?" (one shared bike). The difference matters as soon as values can change, as lists can. ⇒ သူငယ်ချင်းနှစ်ယောက်သည် တစ်ပုံစံတည်း စက်ဘီးတစ်စီးစီ ပိုင်နိုင်သည် သို့မဟုတ် စက်ဘီးတစ်စီးကို အတူသုံးနိုင်သည်။ အတူသုံးသော စက်ဘီးကို အနီရောင် ဆေးသုတ်လျှင် နှစ်ယောက်လုံးတွင် စက်ဘီးအနီ ရှိသွားသည်။ တစ်ပုံစံတည်း စက်ဘီးများထဲက တစ်စီးကို ဆေးသုတ်လျှင် ကျန်တစ်စီးက မပြောင်းပါ။\n\nPython တွင်လည်း ဤကွာခြားချက် ရှိသည်။ `==` က "ဤနှစ်ခု **ညီသလား**" (တစ်ပုံစံတည်း စက်ဘီးများ) ဟု မေးသည်။ **Identity operator** `is` နှင့် `is not` က "ဤနှစ်ခုသည် **object တစ်ခုတည်းလား**" (အတူသုံးသော စက်ဘီးတစ်စီး) ဟု မေးသည်။ List များကဲ့သို့ တန်ဖိုးများ ပြောင်းနိုင်သည်နှင့် ဤကွာခြားချက်က အရေးကြီးလာသည်။
+Every value in a running program is an **object** stored somewhere in memory, with its own identity. A variable is a **name** that refers to an object; several names can refer to the same one.\n\n- `a is b` is `True` when a and b refer to the **same object**.\n- `a is not b` is `True` when they refer to different objects.\n- `id(x)` gives a number that identifies x's object while it exists. `a is b` is the same as `id(a) == id(b)`.\n\nIn this lesson you'll use **lists** to see identity in action. A list holds several values in square brackets, `[1, 2, 3]`, and can be changed after it's made. You'll study lists fully in Module 8. ⇒ Run နေသော program ထဲက တန်ဖိုးတိုင်းသည် memory တစ်နေရာတွင် သိမ်းထားပြီး ကိုယ်ပိုင် identity ရှိသော **object** ဖြစ်သည်။ Variable ဆိုသည်မှာ object ကို ညွှန်းသော **အမည်** ဖြစ်သည်။ အမည်များစွာက object တစ်ခုတည်းကို ညွှန်းနိုင်သည်။\n\n- a နှင့် b က **object တစ်ခုတည်း** ကို ညွှန်းလျှင် `a is b` သည် `True` ဖြစ်သည်။\n- မတူသော object များကို ညွှန်းလျှင် `a is not b` သည် `True` ဖြစ်သည်။\n- `id(x)` က x ၏ object ရှိနေစဉ် ၎င်းကို ခွဲခြားသော ဂဏန်း ပေးသည်။ `a is b` သည် `id(a) == id(b)` နှင့် တူသည်။\n\nဤသင်ခန်းစာတွင် identity ကို လက်တွေ့မြင်ရန် **list** များကို သုံးမည်။ List က လေးထောင့်ကွင်းထဲတွင် တန်ဖိုးများစွာ ထားပြီး `[1, 2, 3]`၊ ဖန်တီးပြီးနောက် ပြောင်းနိုင်သည်။ List များကို Module 8 တွင် အပြည့်အစုံ လေ့လာမည်။
+- **Checking for None.** `x is None` is the standard test (Module 3).\n- **Avoiding surprise changes.** Two names for one list means a change through either name changes "both". Many beginner bugs come from this.\n- **Copying correctly.** Knowing when you have a copy and when you have a second name for the same object.\n- **Reading other people's code.** `is` appears in professional code mainly with `None`, `True` and `False` and with types. ⇒ - **None ကို စစ်ခြင်း။** `x is None` သည် စံစစ်ဆေးနည်း ဖြစ်သည် (Module 3)။\n- **မမျှော်လင့်သော ပြောင်းလဲမှုများ ရှောင်ခြင်း။** List တစ်ခုအတွက် အမည်နှစ်ခု ရှိလျှင် ဘယ်အမည်မှ ပြောင်းပြောင်း "နှစ်ခုလုံး" ပြောင်းသည်။ စတင်သူများ၏ bug များစွာသည် ၎င်းမှ လာသည်။\n- **မှန်ကန်စွာ ကူးယူခြင်း။** မိတ္တူ ရှိသည်လား၊ object တစ်ခုတည်းအတွက် ဒုတိယအမည် ရှိသည်လား သိခြင်း။\n- **အခြားသူများ၏ code ဖတ်ခြင်း။** `is` သည် ကျွမ်းကျင်သူများ၏ code တွင် အဓိကအားဖြင့် `None`, `True` နှင့် `False`၊ type များနှင့် ပါသည်။
+`b = a` does **not** copy anything: it makes `b` another name for the object `a` refers to. For numbers and strings this never matters, because they can't be changed (they're **immutable**); "changing" one makes a new object.\n\nLists are **mutable**: they can change in place. `b += [3]` changes the list itself, so the change shows through every name for it. To get an independent list, make a copy: `list(a)` (or `a.copy()` and `a[:]`, which you'll meet later).\n\n`==` compares values: two separate lists with the same items are equal. `is` compares identity: they're still two objects.\n\nDon't use `is` to compare numbers or text. Python sometimes reuses objects for small numbers and short strings and sometimes doesn't, so `is` can give different answers on different computers. Python 3.8+ even warns: `SyntaxWarning: "is" with a literal`. ⇒ `b = a` က ဘာကိုမှ **မကူးပါ** - `a` ညွှန်းသော object အတွက် `b` ကို နောက်ထပ်အမည် ဖြစ်စေသည်။ ဂဏန်းနှင့် string များကို မပြောင်းနိုင်သဖြင့် (**immutable** ဖြစ်သည်) ၎င်းတို့အတွက် ဘယ်တော့မှ အရေးမကြီးပါ။ တစ်ခုကို "ပြောင်း" လျှင် object အသစ် ဖြစ်သည်။\n\nList များသည် **mutable** ဖြစ်သည် - နေရာတွင်ပင် ပြောင်းနိုင်သည်။ `b += [3]` က list ကိုယ်တိုင်ကို ပြောင်းသဖြင့် ၎င်းအတွက် အမည်တိုင်းမှ ပြောင်းလဲမှုကို မြင်ရသည်။ သီးခြား list ရရန် မိတ္တူကူးပါ - `list(a)` (သို့မဟုတ် နောက်မှ တွေ့မည့် `a.copy()` နှင့် `a[:]`)။\n\n`==` က တန်ဖိုးများကို နှိုင်းသည် - တူညီသော item များပါ သီးခြား list နှစ်ခုသည် ညီသည်။ `is` က identity ကို နှိုင်းသည် - ၎င်းတို့သည် object နှစ်ခု ဖြစ်နေဆဲ ဖြစ်သည်။\n\nဂဏန်း သို့မဟုတ် စာသားကို နှိုင်းရန် `is` ကို မသုံးပါနှင့်။ Python က ဂဏန်းသေးများနှင့် string တိုများအတွက် object များကို တစ်ခါတစ်ရံ ပြန်သုံးပြီး တစ်ခါတစ်ရံ မသုံးသဖြင့် `is` က ကွန်ပျူတာအလိုက် မတူသော အဖြေ ပေးနိုင်သည်။ Python 3.8+ က သတိပေးသည် - `SyntaxWarning: "is" with a literal`။
+`is` checks identity; `==` checks equality. ⇒ `is` က identity ကို စစ်သည်။ `==` က ညီမျှမှုကို စစ်သည်။
+`b = a` shares; `b = list(a)` copies a list. ⇒ `b = a` က မျှသုံးသည်။ `b = list(a)` က list ကို ကူးသည်။
+Use `is` with `None` (and `True`/`False`, types), not with numbers or text. ⇒ `is` ကို `None` (နှင့် `True`/`False`, type များ) နှင့် သုံးပါ၊ ဂဏန်း သို့မဟုတ် စာသားနှင့် မသုံးပါနှင့်။
+`is not` is one operator: write `a is not b`, not `not a is b`. ⇒ `is not` သည် operator တစ်ခုတည်း ဖြစ်သည် - `not a is b` မဟုတ်ဘဲ `a is not b` ဟု ရေးပါ။
+Names and objects ⇒ အမည်များနှင့် object များ
+Think of variables as labels tied to objects. `a = [1, 2]` creates a list and ties the label `a` to it. `b = a` ties a second label to the **same** list. There is still only one list.\n\n`id(a)` gives the object's identity number. Two names with the same id refer to one object. ⇒ Variable များကို object များတွင် ချည်ထားသော တံဆိပ်များဟု စဉ်းစားပါ။ `a = [1, 2]` က list တစ်ခု ဖန်တီးပြီး တံဆိပ် `a` ကို ချည်သည်။ `b = a` က **တူညီသော** list တွင် ဒုတိယတံဆိပ် ချည်သည်။ List တစ်ခုတည်းသာ ရှိနေဆဲ ဖြစ်သည်။\n\n`id(a)` က object ၏ identity ဂဏန်းကို ပေးသည်။ id တူသော အမည်နှစ်ခုသည် object တစ်ခုတည်းကို ညွှန်းသည်။
+is versus == ⇒ is နှင့် ==
+```\na = [1, 2]\nc = [1, 2]\na == c    # True: same items\na is c    # False: two separate lists\n```\n\nIf `a is b` is True, then `a == b` is (almost always) True too. The reverse isn't so: equal values can live in different objects. ⇒ ```\na = [1, 2]\nc = [1, 2]\na == c    # True: same items\na is c    # False: two separate lists\n```\n\n`a is b` သည် True ဖြစ်လျှင် `a == b` လည်း (အမြဲလိုလို) True ဖြစ်သည်။ ပြောင်းပြန်မူ မမှန်ပါ - ညီသောတန်ဖိုးများသည် မတူသော object များထဲတွင် ရှိနိုင်သည်။
+Shared changes ⇒ မျှသုံးသော ပြောင်းလဲမှုများ
+Because `b = a` shares the list, changing it through `b` is visible through `a`:\n\n```\na = [1, 2]\nb = a\nb += [3]\nprint(a)    # [1, 2, 3]\n```\n\nBut **rebinding** a name doesn't affect the other: `a = [9]` ties `a` to a new list, and `b` still refers to the old one. With immutable values like numbers, `x += 1` always rebinds, which is why `a = b = 0` followed by `a += 1` leaves b at 0. ⇒ `b = a` က list ကို မျှသုံးသဖြင့် `b` မှ ပြောင်းလျှင် `a` မှလည်း မြင်ရသည် -\n\n```\na = [1, 2]\nb = a\nb += [3]\nprint(a)    # [1, 2, 3]\n```\n\nသို့သော် အမည်ကို **ပြန်ချည်ခြင်း** က အခြားအမည်ကို မထိခိုက်ပါ - `a = [9]` က `a` ကို list အသစ်တွင် ချည်ပြီး `b` က အဟောင်းကို ညွှန်းနေဆဲ ဖြစ်သည်။ ဂဏန်းကဲ့သို့ immutable တန်ဖိုးများတွင် `x += 1` က အမြဲ ပြန်ချည်သဖြင့် `a = b = 0` ၏ နောက်တွင် `a += 1` လုပ်လျှင် b သည် 0 ဖြစ်နေသည်။
+Making copies ⇒ မိတ္တူကူးခြင်း
+To get a separate list with the same items, build a new one: `copy = list(original)`. Now `copy == original` but `copy is not original`, and changing one leaves the other alone.\n\n(This is a *shallow* copy; Module 8 explains what that means for lists inside lists.) ⇒ တူညီသော item များပါ သီးခြား list ရရန် အသစ်တစ်ခု တည်ဆောက်ပါ - `copy = list(original)`။ ယခု `copy == original` ဖြစ်သော်လည်း `copy is not original` ဖြစ်ပြီး တစ်ခုကို ပြောင်းလျှင် အခြားတစ်ခု မပြောင်းပါ။\n\n(၎င်းသည် *shallow* copy ဖြစ်သည်။ List ထဲက list များအတွက် ၎င်း၏ အဓိပ္ပာယ်ကို Module 8 တွင် ရှင်းပြသည်။)
+When to use is ⇒ is ကို ဘယ်အခါ သုံးမလဲ
+Use `is` for objects that exist only once:\n\n- `x is None` / `x is not None`\n- `type(x) is int` for an exact type check\n\nUse `==` for everything else, especially numbers and text. `x is True` works but `if x:` (Module 6) is usually better. ⇒ တစ်ခုတည်းသာ ရှိသော object များအတွက် `is` ကို သုံးပါ -\n\n- `x is None` / `x is not None`\n- Type အတိအကျ စစ်ရန် `type(x) is int`\n\nကျန်အားလုံးအတွက် အထူးသဖြင့် ဂဏန်းနှင့် စာသားအတွက် `==` ကို သုံးပါ။ `x is True` က အလုပ်လုပ်သော်လည်း `if x:` (Module 6) က များသောအားဖြင့် ပိုကောင်းသည်။
+b is another name for the same list. ⇒ b သည် တူညီသော list ၏ နောက်ထပ်အမည် ဖြစ်သည်။
+Same object, so the same id. ⇒ Object တူသဖြင့် id တူသည်။
+Equal but not identical ⇒ ညီသော်လည်း တစ်ခုတည်း မဟုတ်
+One list. ⇒ List တစ်ခု။
+A second list with the same items. ⇒ တူညီသော item များပါ ဒုတိယ list။
+Equal values, different objects. ⇒ တန်ဖိုး ညီသည်၊ object မတူပါ။
+Changes show through every name ⇒ ပြောင်းလဲမှုများကို အမည်တိုင်းမှ မြင်ရသည်
+Share it. ⇒ ၎င်းကို မျှသုံးသည်။
++= changes the list itself. ⇒ += က list ကိုယ်တိုင်ကို ပြောင်းသည်။
+a sees the change: it's the same list. ⇒ a က ပြောင်းလဲမှုကို မြင်သည် - ၎င်းသည် list တစ်ခုတည်း ဖြစ်သည်။
+A copy is a new object ⇒ မိတ္တူသည် object အသစ် ဖြစ်သည်
+list() builds a new list with the same items. ⇒ list() က တူညီသော item များဖြင့် list အသစ် တည်ဆောက်သည်။
+Change only the copy. ⇒ မိတ္တူကိုသာ ပြောင်းသည်။
+The original is untouched; they're different objects. ⇒ မူရင်း မပြောင်းပါ။ ၎င်းတို့သည် မတူသော object များ ဖြစ်သည်။
+Where is belongs ⇒ is ၏ နေရာမှန်
+No reply yet. ⇒ ပြန်စာ မရှိသေးပါ။
+Test None with is and is not. ⇒ None ကို is နှင့် is not ဖြင့် စစ်သည်။
+Equal in value, but its exact type isn't float. ⇒ တန်ဖိုး ညီသော်လည်း ၎င်း၏ type အတိအကျသည် float မဟုတ်ပါ။
+Missing values ⇒ ပျောက်နေသော တန်ဖိုးများ
+`if result is None:` is the standard test in libraries and APIs. ⇒ `if result is None:` သည် library နှင့် API များတွင် စံစစ်ဆေးနည်း ဖြစ်သည်။
+Shared data ⇒ မျှသုံးသော ဒေတာ
+Apps deliberately share one list between parts of a program, such as a shopping basket used by several screens. ⇒ App များက screen များစွာ သုံးသော စျေးဝယ်ခြင်းကဲ့သို့ program ၏ အပိုင်းများကြား list တစ်ခုကို တမင် မျှသုံးသည်။
+Templates ⇒ Template များ
+Copying a template list before changing it prevents every user getting the same edits. ⇒ Template list ကို မပြောင်းမီ ကူးယူခြင်းက အသုံးပြုသူတိုင်း တူညီသော ပြင်ဆင်မှု ရခြင်းကို ကာကွယ်သည်။
+Printing `id()` or `a is b` reveals when two variables accidentally share an object. ⇒ `id()` သို့မဟုတ် `a is b` ကို print လုပ်လျှင် variable နှစ်ခုက object တစ်ခုကို မတော်တဆ မျှသုံးနေသည်ကို သိရသည်။
+is and == ⇒ is နှင့် ==
+Two different questions about two values. ⇒ တန်ဖိုးနှစ်ခုနှင့် ပတ်သက်သော မတူသည့် မေးခွန်းနှစ်ခု။
+Situation ⇒ အခြေအနေ
+`b = a` (lists) ⇒ `b = a` (list များ)
+Two lists with equal items ⇒ Item များ ညီသော list နှစ်ခု
+`5` and `5.0` ⇒ `5` နှင့် `5.0`
+Using is to compare values ⇒ တန်ဖိုးများ နှိုင်းရန် is သုံးခြင်း
+`is` checks for the same object. Compare contents with `==`. ⇒ `is` က object တစ်ခုတည်း ဟုတ်မဟုတ် စစ်သည်။ အထဲပါသည်များကို `==` ဖြင့် နှိုင်းပါ။
+Thinking = copies a list ⇒ = က list ကို ကူးသည်ဟု ထင်ခြင်း
+Assignment shares the object. Make a copy with `list()`. ⇒ Assignment က object ကို မျှသုံးသည်။ `list()` ဖြင့် မိတ္တူကူးပါ။
+is with numbers or text ⇒ ဂဏန်း သို့မဟုတ် စာသားနှင့် is
+Whether Python reuses number and text objects isn't guaranteed; `is` with a literal also gives a SyntaxWarning. ⇒ Python က ဂဏန်းနှင့် စာသား object များကို ပြန်သုံးမသုံး အာမမခံပါ။ Literal နှင့် `is` သုံးလျှင် SyntaxWarning လည်း ပေးသည်။
+Both work, but `is not` is the clear, recommended form. ⇒ နှစ်ခုလုံး အလုပ်လုပ်သော်လည်း `is not` က ရှင်းလင်းပြီး အကြံပြုထားသော ပုံစံ ဖြစ်သည်။
+Use `is` / `is not` for `None`. ⇒ `None` အတွက် `is` / `is not` ကို သုံးပါ။
+Use `==` for numbers, text and list contents. ⇒ ဂဏန်း၊ စာသားနှင့် list ထဲပါသည်များအတွက် `==` ကို သုံးပါ။
+Copy a list with `list()` before changing it, if the original must stay. ⇒ မူရင်း မပြောင်းစေလိုလျှင် list ကို မပြောင်းမီ `list()` ဖြင့် ကူးပါ။
+Remember `b = a` gives one object two names. ⇒ `b = a` က object တစ်ခုကို အမည်နှစ်ခု ပေးကြောင်း သတိရပါ။
+Use `id()` or `is` when debugging surprising changes. ⇒ မမျှော်လင့်သော ပြောင်းလဲမှုများကို debug လုပ်ရာတွင် `id()` သို့မဟုတ် `is` ကို သုံးပါ။
+`is` asks whether two names refer to the same object; `==` asks whether values are equal. ⇒ `is` က အမည်နှစ်ခုသည် object တစ်ခုတည်းကို ညွှန်းမညွှန်း မေးသည်။ `==` က တန်ဖိုးများ ညီမညီ မေးသည်။
+`a is b` means `id(a) == id(b)`. ⇒ `a is b` သည် `id(a) == id(b)` ဟု ဆိုလိုသည်။
+Assignment shares objects; changes to a shared list show through every name. ⇒ Assignment က object များကို မျှသုံးသည်။ မျှသုံးသော list ၏ ပြောင်းလဲမှုများကို အမည်တိုင်းမှ မြင်ရသည်။
+`list(a)` makes a separate copy. ⇒ `list(a)` က သီးခြား မိတ္တူ ပေးသည်။
+Use `is` with `None`, not with numbers or text. ⇒ `is` ကို `None` နှင့် သုံးပါ၊ ဂဏန်း သို့မဟုတ် စာသားနှင့် မသုံးပါနှင့်။
+What does `a is b` check? ⇒ `a is b` က ဘာကို စစ်သလဲ။
+Whether a and b refer to the same object ⇒ a နှင့် b က object တစ်ခုတည်းကို ညွှန်းမညွှန်း
+Whether a and b have equal values ⇒ a နှင့် b တန်ဖိုး ညီမညီ
+Whether a and b have the same type ⇒ a နှင့် b type တူမတူ
+Whether a contains b ⇒ a ထဲတွင် b ပါမပါ
+is checks identity: one object, two names. ⇒ is က identity ကို စစ်သည် - object တစ်ခု၊ အမည်နှစ်ခု။
+That's ==. ⇒ ၎င်းသည် == ဖြစ်သည်။
+That's type(a) is type(b). ⇒ ၎င်းသည် type(a) is type(b) ဖြစ်သည်။
+That's in. ⇒ ၎င်းသည် in ဖြစ်သည်။
+b = a makes b another name for the same list. ⇒ b = a က b ကို တူညီသော list ၏ နောက်ထပ်အမည် ဖြစ်စေသည်။
+Assignment doesn't copy. ⇒ Assignment က မကူးပါ။
+is gives a boolean. ⇒ is က boolean ပေးသည်။
+Equal items, but two separate lists. ⇒ Item များ ညီသော်လည်း သီးခြား list နှစ်ခု ဖြစ်သည်။
+Two list literals make two objects. ⇒ List literal နှစ်ခုက object နှစ်ခု ဖြစ်စေသည်။
+The items are equal, so == is True. ⇒ Item များ ညီသဖြင့် == သည် True ဖြစ်သည်။
++= changes the shared list, so a sees it. ⇒ += က မျှသုံးသော list ကို ပြောင်းသဖြင့် a က မြင်သည်။
+a and b are the same list. ⇒ a နှင့် b သည် list တစ်ခုတည်း ဖြစ်သည်။
++= adds to the list. ⇒ += က list ထဲ ပေါင်းထည့်သည်။
+There is only one None; 3's exact type is int. ⇒ None တစ်ခုတည်းသာ ရှိသည်။ 3 ၏ type အတိအကျသည် int ဖြစ်သည်။
+type(3) is exactly int. ⇒ type(3) သည် int အတိအကျ ဖြစ်သည်။
+None is always the same object. ⇒ None သည် အမြဲ object တစ်ခုတည်း ဖြစ်သည်။
+The operator is two words: is not. ⇒ Operator သည် စကားလုံးနှစ်လုံး ဖြစ်သည် - is not။
+Complete the code so it prints `False`. ⇒ `False` ကို print စေရန် code ကို ဖြည့်ပါ။
+reply is None, so `is not None` is False. ⇒ reply သည် None ဖြစ်သဖြင့် `is not None` သည် False ဖြစ်သည်။
+Match each operator or function to what it checks or gives. ⇒ Operator သို့မဟုတ် function တစ်ခုစီကို ၎င်း စစ်သည် သို့မဟုတ် ပေးသည့်အရာနှင့် တွဲပါ။
+Same object ⇒ Object တူ
+Equal values ⇒ တန်ဖိုးညီ
+Different objects ⇒ Object မတူ
+An object's identity number ⇒ Object ၏ identity ဂဏန်း
+Make the list, share it, then check identity. ⇒ List ဖန်တီး၊ မျှသုံး၊ ထို့နောက် identity ကို စစ်ပါ။
+Make `a = [1, 2]` and `b = [1, 2]`, then print whether a is b. ⇒ `a = [1, 2]` နှင့် `b = [1, 2]` ဖန်တီးပြီး a is b ဟုတ်မဟုတ် print လုပ်ပါ။
+
+// ==== Lesson 4.6: Membership operators ====
+Use `in` and `not in` to check whether a value is inside another. ⇒ တန်ဖိုးတစ်ခုသည် အခြားတစ်ခုထဲတွင် ပါမပါ စစ်ရန် `in` နှင့် `not in` ကို သုံးတတ်ရန်။
+Search text for characters and substrings. ⇒ စာသားထဲတွင် အက္ခရာများနှင့် substring များကို ရှာတတ်ရန်။
+Check whether an item is in a list. ⇒ Item တစ်ခုသည် list ထဲတွင် ပါမပါ စစ်တတ်ရန်။
+Make searches case-insensitive with `.lower()`. ⇒ `.lower()` ဖြင့် စာလုံးအကြီးအသေး မခွဲဘဲ ရှာတတ်ရန်။
+Know which values can be searched and which raise `TypeError`. ⇒ ဘယ်တန်ဖိုးများထဲတွင် ရှာနိုင်ပြီး ဘယ်ဟာများက `TypeError` ပေးသည်ကို သိရန်။
+Is "milk" on the shopping list? Does the email address contain "@"? Is the username one of the reserved names? Is this letter a vowel?\n\nThese are all **membership** questions: is this value inside that collection? Python answers them with two short operators, `in` and `not in`. ⇒ စျေးဝယ်စာရင်းထဲတွင် "milk" ပါသလား။ Email လိပ်စာထဲတွင် "@" ပါသလား။ Username သည် ကြိုတင်သတ်မှတ်ထားသော အမည်များထဲက တစ်ခုလား။ ဤစာလုံးသည် သရလား။\n\nဤအားလုံးသည် **ပါဝင်မှု (membership)** မေးခွန်းများ ဖြစ်သည် - ဤတန်ဖိုးသည် ထိုအစုထဲတွင် ပါသလား။ Python က operator တိုနှစ်ခုဖြစ်သော `in` နှင့် `not in` ဖြင့် ဖြေသည်။
+The **membership operators** check whether a value is found inside a **container** (a value that holds other values, such as a string or a list):\n\n- `x in y` is `True` if x is found in y.\n- `x not in y` is `True` if x is **not** found in y.\n\nFor **strings**, `in` looks for a **substring**: `"py" in "python"` is `True`. For **lists**, `in` looks for a whole **item**: `"pear" in ["apple", "pear"]` is `True`. ⇒ **Membership operator** များက တန်ဖိုးတစ်ခုကို **container** (string သို့မဟုတ် list ကဲ့သို့ အခြားတန်ဖိုးများကို ထားသော တန်ဖိုး) ထဲတွင် တွေ့မတွေ့ စစ်သည် -\n\n- x ကို y ထဲတွင် တွေ့လျှင် `x in y` သည် `True` ဖြစ်သည်။\n- x ကို y ထဲတွင် **မတွေ့**လျှင် `x not in y` သည် `True` ဖြစ်သည်။\n\n**String** များအတွက် `in` က **substring** ကို ရှာသည် - `"py" in "python"` သည် `True` ဖြစ်သည်။ **List** များအတွက် `in` က **item** တစ်ခုလုံးကို ရှာသည် - `"pear" in ["apple", "pear"]` သည် `True` ဖြစ်သည်။
+- **Validation.** Does an email contain "@"? Is an answer one of the allowed choices?\n- **Search.** Finding a word in a message, a name in a guest list.\n- **Filtering.** Blocking reserved usernames or banned words.\n- **Readable code.** `answer in ["yes", "y"]` is clearer than a chain of `==` and `or`. ⇒ - **မှန်ကန်မှု စစ်ခြင်း။** Email တွင် "@" ပါသလား။ အဖြေသည် ခွင့်ပြုထားသော ရွေးချယ်စရာများထဲက တစ်ခုလား။\n- **ရှာဖွေခြင်း။** စာတစ်စောင်ထဲက စကားလုံး၊ ဧည့်သည်စာရင်းထဲက အမည်ကို ရှာခြင်း။\n- **စစ်ထုတ်ခြင်း။** ကြိုတင်သတ်မှတ်ထားသော username သို့မဟုတ် ပိတ်ပင်ထားသော စကားလုံးများကို တားခြင်း။\n- **ဖတ်ရလွယ်သော code။** `answer in ["yes", "y"]` သည် `==` နှင့် `or` ဆက်တွဲများထက် ပိုရှင်းသည်။
+Python checks each piece of the container in turn, comparing with `==`, and stops at the first match.\n\n- In a **string**, `x` must be a string, and Python looks for it anywhere as a run of characters. The empty string `""` is in every string.\n- In a **list**, Python compares `x` with each whole item. `"app" in ["apple"]` is `False`: no item equals `"app"`.\n- Matching is **exact**, so it's case-sensitive: `"Py" in "python"` is `False`. Lower-case both sides with `.lower()` to ignore case.\n- Numbers aren't containers: `5 in 12345` raises `TypeError: argument of type 'int' is not iterable`. Search the digits as text instead: `"5" in str(12345)`.\n\n`in` also works on tuples, sets, dictionaries (it checks keys) and ranges, which you'll meet in Modules 7 and 8. ⇒ Python က container ၏ အပိုင်းတစ်ခုစီကို အလှည့်ကျ `==` ဖြင့် နှိုင်းပြီး ပထမဆုံး ကိုက်ညီသည်တွင် ရပ်သည်။\n\n- **String** တွင် `x` သည် string ဖြစ်ရမည်၊ Python က ၎င်းကို ဆက်နေသော အက္ခရာများအဖြစ် မည်သည့်နေရာတွင်မဆို ရှာသည်။ String အလွတ် `""` သည် string တိုင်းထဲတွင် ပါသည်။\n- **List** တွင် Python က `x` ကို item တစ်ခုလုံးစီနှင့် နှိုင်းသည်။ `"app" in ["apple"]` သည် `False` ဖြစ်သည် - `"app"` နှင့် ညီသော item မရှိပါ။\n- ကိုက်ညီမှုသည် **အတိအကျ** ဖြစ်သဖြင့် စာလုံးအကြီးအသေး ခွဲခြားသည် - `"Py" in "python"` သည် `False` ဖြစ်သည်။ အကြီးအသေးကို လျစ်လျူရှုရန် နှစ်ဘက်လုံးကို `.lower()` ဖြင့် စာလုံးသေး ပြောင်းပါ။\n- ဂဏန်းများသည် container မဟုတ်ပါ - `5 in 12345` က `TypeError: argument of type 'int' is not iterable` ပေးသည်။ အစား ဂဏန်းလုံးများကို စာသားအဖြစ် ရှာပါ - `"5" in str(12345)`။\n\n`in` က Module 7 နှင့် 8 တွင် တွေ့မည့် tuple, set, dictionary (key များကို စစ်သည်) နှင့် range များပေါ်တွင်လည်း အလုပ်လုပ်သည်။
+`in` gives `True` or `False`. ⇒ `in` က `True` သို့မဟုတ် `False` ပေးသည်။
+Write `x not in y`, not `not x in y`. ⇒ `not x in y` မဟုတ်ဘဲ `x not in y` ဟု ရေးပါ။
+Text searches find substrings; list searches find whole items. ⇒ စာသားတွင် substring များကို၊ list တွင် item တစ်ခုလုံးကို ရှာသည်။
+Use `.lower()` on both sides to ignore case. ⇒ အကြီးအသေးကို လျစ်လျူရှုရန် နှစ်ဘက်လုံးတွင် `.lower()` ကို သုံးပါ။
+in and not in ⇒ in နှင့် not in
+`x in y` asks "can I find x in y?" and `x not in y` asks the opposite. They're comparisons, so they combine with `and`, `or` and `not`:\n\n```\n"@" in email and " " not in email\n``` ⇒ `x in y` က "x ကို y ထဲတွင် တွေ့နိုင်သလား" ဟု မေးပြီး `x not in y` က ဆန့်ကျင်ဘက်ကို မေးသည်။ ၎င်းတို့သည် နှိုင်းယှဉ်ခြင်းများ ဖြစ်သဖြင့် `and`, `or` နှင့် `not` ဖြင့် ပေါင်းစပ်နိုင်သည် -\n\n```\n"@" in email and " " not in email\n```
+Searching text ⇒ စာသားထဲတွင် ရှာခြင်း
+For strings, `in` finds substrings: any run of characters in the right order.\n\n```\n"cat" in "concatenate"   # True\n"nate" in "concatenate"  # True\n"tac" in "concatenate"   # False\n```\n\nA single character is a substring too, so `ch in "aeiou"` checks for a vowel (but note `"ae" in "aeiou"` is also True). ⇒ String များအတွက် `in` က substring များကို ရှာသည် - အစဉ်မှန်ဖြင့် ဆက်နေသော အက္ခရာများ။\n\n```\n"cat" in "concatenate"   # True\n"nate" in "concatenate"  # True\n"tac" in "concatenate"   # False\n```\n\nအက္ခရာတစ်လုံးတည်းလည်း substring ဖြစ်သဖြင့် `ch in "aeiou"` က သရ ဟုတ်မဟုတ် စစ်သည် (သို့သော် `"ae" in "aeiou"` သည်လည်း True ဖြစ်ကြောင်း သတိပြုပါ)။
+Searching a list ⇒ List ထဲတွင် ရှာခြင်း
+For lists, `in` compares with each item using `==`:\n\n```\nmenu = ["tea", "coffee"]\n"tea" in menu     # True\n"te" in menu      # False: no item equals "te"\n3 in [1, 2, 3]    # True\n"3" in [1, 2, 3]  # False: text is never equal to a number\n``` ⇒ List များအတွက် `in` က `==` ကို သုံးပြီး item တစ်ခုစီနှင့် နှိုင်းသည် -\n\n```\nmenu = ["tea", "coffee"]\n"tea" in menu     # True\n"te" in menu      # False: no item equals "te"\n3 in [1, 2, 3]    # True\n"3" in [1, 2, 3]  # False: text is never equal to a number\n```
+Ignoring case and spaces ⇒ အကြီးအသေးနှင့် space များကို လျစ်လျူရှုခြင်း
+`in` is exact. To find a word whatever its capitals, lower-case the text first: `"spam" in message.lower()`. To ignore spaces around a typed answer, use `.strip()`: `answer.strip().lower() in ["yes", "y"]`.\n\nYou'll learn many more string methods in Module 5. ⇒ `in` က အတိအကျ ရှာသည်။ အကြီးအသေး မရွေး စကားလုံးကို ရှာရန် စာသားကို အရင် စာလုံးသေး ပြောင်းပါ - `"spam" in message.lower()`။ ရိုက်ထည့်ထားသော အဖြေဘေးက space များကို လျစ်လျူရှုရန် `.strip()` ကို သုံးပါ - `answer.strip().lower() in ["yes", "y"]`။\n\nModule 5 တွင် string method များစွာကို ထပ်မံ လေ့လာမည်။
+What can be searched ⇒ ဘာထဲတွင် ရှာနိုင်သလဲ
+The right-hand side must be a container. Strings, lists, tuples, sets, dictionaries and ranges all work. Numbers, booleans and `None` don't: `3 in 123` raises `TypeError`.\n\nFor text, the left side must be text too: `5 in "12345"` raises `TypeError: 'in <string>' requires string as left operand, not int`. ⇒ ညာဘက်သည် container ဖြစ်ရမည်။ String, list, tuple, set, dictionary နှင့် range အားလုံး ရသည်။ ဂဏန်း၊ boolean နှင့် `None` မရပါ - `3 in 123` က `TypeError` ပေးသည်။\n\nစာသားအတွက် ဘယ်ဘက်သည်လည်း စာသား ဖြစ်ရမည် - `5 in "12345"` က `TypeError: 'in <string>' requires string as left operand, not int` ပေးသည်။
+"py" appears at the start. ⇒ "py" သည် အစတွင် ပါသည်။
+Capital P doesn't match: in is case-sensitive. ⇒ စာလုံးကြီး P မကိုက်ညီပါ - in သည် အကြီးအသေး ခွဲခြားသည်။
+In a list ⇒ List ထဲတွင်
+A list of two strings. ⇒ String နှစ်ခုပါ list တစ်ခု။
+pear is an item; grape isn't, so not in is True. ⇒ pear သည် item တစ်ခု ဖြစ်သည်။ grape မပါသဖြင့် not in သည် True ဖြစ်သည်။
+Whole items only ⇒ Item တစ်ခုလုံးသာ
+No item in the list equals "app". ⇒ List ထဲတွင် "app" နှင့် ညီသော item မရှိပါ။
+In a string, "app" is a substring. ⇒ String ထဲတွင် "app" သည် substring ဖြစ်သည်။
+Ignoring case ⇒ အကြီးအသေးကို လျစ်လျူရှုခြင်း
+"world" doesn't match "World". ⇒ "world" သည် "World" နှင့် မကိုက်ညီပါ။
+lower() gives "hello world", which contains it. ⇒ lower() က ၎င်းပါဝင်သော "hello world" ကို ပေးသည်။
+Read one letter. ⇒ စာလုံးတစ်လုံး ဖတ်သည်။
+Look for it in the string of vowels. ⇒ သရများပါ string ထဲတွင် ရှာသည်။
+Try a consonant, or a capital E, in the Typed input box. ⇒ ရိုက်ထည့်မည့် input အကွက်တွင် ဗျည်း သို့မဟုတ် စာလုံးကြီး E ကို စမ်းကြည့်ပါ။
+Accepting "y", "yes" or "sure" as agreement with `answer in [...]`. ⇒ `answer in [...]` ဖြင့် "y", "yes" သို့မဟုတ် "sure" ကို သဘောတူသည်ဟု လက်ခံခြင်း။
+Content filters ⇒ အကြောင်းအရာ စစ်ထုတ်ခြင်း
+Chat apps and email filters look for banned words with `in`. ⇒ Chat app နှင့် email စစ်ထုတ်စနစ်များက `in` ဖြင့် ပိတ်ပင်ထားသော စကားလုံးများကို ရှာသည်။
+Access lists ⇒ ဝင်ခွင့်စာရင်းများ
+Checking whether a username is on an allowed or reserved list. ⇒ Username သည် ခွင့်ပြုထားသော သို့မဟုတ် ကြိုတင်သတ်မှတ်ထားသော စာရင်းထဲ ပါမပါ စစ်ခြင်း။
+Spotting values that contain unwanted characters, like spaces in an ID. ⇒ ID ထဲက space ကဲ့သို့ မလိုသော အက္ခရာများပါသည့် တန်ဖိုးများကို ရှာဖွေခြင်း။
+in with strings and lists ⇒ String နှင့် list များတွင် in
+The same operator, two kinds of search. ⇒ Operator တူသည်၊ ရှာပုံ နှစ်မျိုး။
+Substring of the text ⇒ စာသား၏ substring
+No item equals "an" ⇒ "an" နှင့် ညီသော item မရှိပါ
+A whole item matches ⇒ Item တစ်ခုလုံး ကိုက်ညီသည်
+The empty string is in every string ⇒ String အလွတ်သည် string တိုင်းထဲတွင် ပါသည်
+An int isn't a container ⇒ Int သည် container မဟုတ်ပါ
+Searching inside a number ⇒ ဂဏန်းထဲတွင် ရှာခြင်း
+Numbers aren't containers: TypeError. Search the text form. ⇒ ဂဏန်းများသည် container မဟုတ်ပါ - TypeError။ စာသားပုံစံထဲတွင် ရှာပါ။
+Forgetting case ⇒ အကြီးအသေးကို မေ့ခြင်း
+`in` is exact. Lower-case the text to ignore case. ⇒ `in` က အတိအကျ ရှာသည်။ အကြီးအသေးကို လျစ်လျူရှုရန် စာသားကို စာလုံးသေး ပြောင်းပါ။
+Expecting partial matches in a list ⇒ List ထဲတွင် တစ်စိတ်တစ်ပိုင်း ကိုက်ညီမည်ဟု ထင်ခြင်း
+List membership compares whole items. ⇒ List ၏ membership က item တစ်ခုလုံးကို နှိုင်းသည်။
+Both work, but `not in` reads naturally and is the recommended form. ⇒ နှစ်ခုလုံး အလုပ်လုပ်သော်လည်း `not in` က သဘာဝကျစွာ ဖတ်ရပြီး အကြံပြုထားသော ပုံစံ ဖြစ်သည်။
+Use `in` with a list instead of long `==` / `or` chains. ⇒ ရှည်လျားသော `==` / `or` ဆက်တွဲများအစား list နှင့် `in` ကို သုံးပါ။
+Use `not in` rather than `not ... in`. ⇒ `not ... in` အစား `not in` ကို သုံးပါ။
+Lower-case and strip text before searching when case and spaces don't matter. ⇒ အကြီးအသေးနှင့် space အရေးမကြီးလျှင် မရှာမီ စာသားကို စာလုံးသေး ပြောင်းပြီး space ဖယ်ပါ။
+Convert numbers to text before searching their digits. ⇒ ဂဏန်းလုံးများ မရှာမီ ဂဏန်းကို စာသားသို့ ပြောင်းပါ။
+Remember the empty string is always found. ⇒ String အလွတ်ကို အမြဲ တွေ့ကြောင်း သတိရပါ။
+`in` and `not in` check whether a value is inside a container. ⇒ `in` နှင့် `not in` က တန်ဖိုးတစ်ခုသည် container ထဲတွင် ပါမပါ စစ်သည်။
+In strings they find substrings; in lists they find whole items. ⇒ String တွင် substring များကို၊ list တွင် item တစ်ခုလုံးကို ရှာသည်။
+Matching is exact and case-sensitive. ⇒ ကိုက်ညီမှုသည် အတိအကျ ဖြစ်ပြီး အကြီးအသေး ခွဲခြားသည်။
+Numbers aren't containers: searching them raises TypeError. ⇒ ဂဏန်းများသည် container မဟုတ်ပါ - ၎င်းတို့ထဲတွင် ရှာလျှင် TypeError ဖြစ်သည်။
+`in` returns `True` or `False`, so it combines with `and`/`or`/`not`. ⇒ `in` က `True` သို့မဟုတ် `False` ပြန်ပေးသဖြင့် `and`/`or`/`not` နှင့် ပေါင်းစပ်နိုင်သည်။
+What does `x not in y` check? ⇒ `x not in y` က ဘာကို စစ်သလဲ။
+That x is not found in y ⇒ x ကို y ထဲတွင် မတွေ့ကြောင်း
+That x is not equal to y ⇒ x သည် y နှင့် မညီကြောင်း
+That x and y are different objects ⇒ x နှင့် y သည် မတူသော object များ ဖြစ်ကြောင်း
+That y is empty ⇒ y သည် အလွတ်ဖြစ်ကြောင်း
+not in is the opposite of in. ⇒ not in သည် in ၏ ဆန့်ကျင်ဘက် ဖြစ်သည်။
+That's !=. ⇒ ၎င်းသည် != ဖြစ်သည်။
+That's is not. ⇒ ၎င်းသည် is not ဖြစ်သည်။
+Emptiness isn't what not in checks. ⇒ not in က အလွတ်ဟုတ်မဟုတ်ကို မစစ်ပါ။
+"cat" appears inside "concatenate". ⇒ "cat" သည် "concatenate" ထဲတွင် ပါသည်။
+in finds substrings anywhere. ⇒ in က substring များကို မည်သည့်နေရာတွင်မဆို ရှာတွေ့သည်။
+Searching a string for a string is fine. ⇒ String ထဲတွင် string ကို ရှာနိုင်သည်။
+3 is an item; the text "3" isn't equal to any item. ⇒ 3 သည် item တစ်ခု ဖြစ်သည်။ စာသား "3" သည် ဘယ် item နှင့်မှ မညီပါ။
+Text is never equal to a number. ⇒ စာသားသည် ဂဏန်းနှင့် ဘယ်တော့မှ မညီပါ။
+3 is in the list. ⇒ 3 သည် list ထဲတွင် ပါသည်။
+The empty string is found in every string. ⇒ String အလွတ်ကို string တိုင်းထဲတွင် တွေ့ရသည်။
+An empty substring is always there. ⇒ Substring အလွတ်သည် အမြဲ ရှိသည်။
+This is allowed. ⇒ ၎င်းကို ခွင့်ပြုသည်။
+"Apple" has a capital A but no lower-case a. ⇒ "Apple" တွင် စာလုံးကြီး A ပါသော်လည်း စာလုံးသေး a မပါပါ။
+in is case-sensitive. ⇒ in သည် စာလုံးအကြီးအသေး ခွဲခြားသည်။
+not in works on strings. ⇒ not in က string များပေါ်တွင် အလုပ်လုပ်သည်။
+An int isn't a container, so in can't search it. ⇒ Int သည် container မဟုတ်သဖြင့် in က ၎င်းထဲတွင် မရှာနိုင်ပါ။
+"z" appears in "pizza". ⇒ "z" သည် "pizza" ထဲတွင် ပါသည်။
+Match each item to its meaning or result. ⇒ တစ်ခုစီကို ၎င်း၏ အဓိပ္ပာယ် သို့မဟုတ် ရလဒ်နှင့် တွဲပါ။
+Found inside ⇒ အတွင်းတွင် တွေ့သည်
+Not found inside ⇒ အတွင်းတွင် မတွေ့ပါ
+Make the list, search it, then print. ⇒ List ဖန်တီး၊ ၎င်းထဲတွင် ရှာ၊ ထို့နောက် print လုပ်ပါ။
+Print whether `"@"` is in `"ana@example.com"`. ⇒ `"@"` သည် `"ana@example.com"` ထဲတွင် ပါမပါ print လုပ်ပါ။
+
+// ==== Lesson 4.7: Operator precedence ====
+List Python's operators from highest to lowest priority. ⇒ Python ၏ operator များကို ဦးစားပေးအမြင့်မှ အနိမ့်သို့ စီပြနိုင်ရန်။
+Predict the result of expressions that mix several operators. ⇒ Operator များစွာ ရောထားသော ဖော်ပြချက်များ၏ ရလဒ်ကို ကြိုတင်ခန့်မှန်းနိုင်ရန်။
+Explain associativity: left to right, except `**`. ⇒ Associativity ကို ရှင်းပြနိုင်ရန် - `**` မှလွဲ၍ ဘယ်မှ ညာသို့။
+Use brackets to make the order of operations clear. ⇒ လုပ်ဆောင်မည့်အစဉ်ကို ရှင်းလင်းစေရန် ကွင်းများ သုံးတတ်ရန်။
+Fix bugs caused by the wrong order of operations. ⇒ အစဉ်မှားခြင်းကြောင့် ဖြစ်သော bug များကို ပြင်တတ်ရန်။
+What is `2 + 3 * 4`? If you work left to right you get 20; a maths teacher would say 14. Python agrees with the maths teacher.\n\nWhen an expression has several operators, **operator precedence** decides which runs first. You've now met all the everyday operators: arithmetic, comparison, logical, identity and membership. This lesson puts them in one table, so you can read any expression and know exactly what Python will do. ⇒ `2 + 3 * 4` သည် ဘယ်လောက်လဲ။ ဘယ်မှ ညာသို့ တွက်လျှင် 20 ရသည်။ သင်္ချာဆရာက 14 ဟု ပြောမည်။ Python က သင်္ချာဆရာနှင့် သဘောတူသည်။\n\nဖော်ပြချက်တစ်ခုတွင် operator များစွာ ပါလျှင် ဘယ်ဟာ အရင် run မည်ကို **operator precedence** က ဆုံးဖြတ်သည်။ နေ့စဉ်သုံး operator အားလုံးကို တွေ့ပြီးပါပြီ - တွက်ချက်မှု၊ နှိုင်းယှဉ်ခြင်း၊ logical, identity နှင့် membership။ ဤသင်ခန်းစာက ၎င်းတို့ကို ဇယားတစ်ခုတည်းတွင် ထားသဖြင့် မည်သည့်ဖော်ပြချက်ကိုမဆို ဖတ်ပြီး Python ဘာလုပ်မည်ကို အတိအကျ သိနိုင်မည်။
+**Operator precedence** is the order in which Python applies operators in an expression. Operators higher in the table run first.\n\n| Priority | Operators | Kind |\n|---|---|---|\n| 1 (highest) | `( )` | brackets |\n| 2 | `**` | power |\n| 3 | `+x`, `-x` | unary plus and minus |\n| 4 | `*`, `/`, `//`, `%` | multiply and divide |\n| 5 | `+`, `-` | add and subtract |\n| 6 | `==`, `!=`, `<`, `>`, `<=`, `>=`, `is`, `is not`, `in`, `not in` | comparisons |\n| 7 | `not` | logical not |\n| 8 | `and` | logical and |\n| 9 | `or` | logical or |\n| 10 (lowest) | `:=` | assignment expression |\n\n**Associativity** decides the order between operators of the **same** priority: left to right for all of them except `**`, which goes right to left. ⇒ **Operator precedence** ဆိုသည်မှာ ဖော်ပြချက်တစ်ခုထဲက operator များကို Python လုပ်ဆောင်သော အစဉ် ဖြစ်သည်။ ဇယားတွင် ပိုမြင့်သော operator များ အရင် run သည်။\n\n| ဦးစားပေး | Operator များ | အမျိုးအစား |\n|---|---|---|\n| 1 (အမြင့်ဆုံး) | `( )` | ကွင်းများ |\n| 2 | `**` | ထပ်ကိန်း |\n| 3 | `+x`, `-x` | unary အပေါင်းနှင့် အနုတ် |\n| 4 | `*`, `/`, `//`, `%` | မြှောက်နှင့် စား |\n| 5 | `+`, `-` | ပေါင်းနှင့် နုတ် |\n| 6 | `==`, `!=`, `<`, `>`, `<=`, `>=`, `is`, `is not`, `in`, `not in` | နှိုင်းယှဉ်ခြင်းများ |\n| 7 | `not` | logical not |\n| 8 | `and` | logical and |\n| 9 | `or` | logical or |\n| 10 (အနိမ့်ဆုံး) | `:=` | assignment expression |\n\n**Associativity** က ဦးစားပေး **တူသော** operator များကြား အစဉ်ကို ဆုံးဖြတ်သည် - ညာမှ ဘယ်သို့ သွားသော `**` မှလွဲ၍ အားလုံး ဘယ်မှ ညာသို့ ဖြစ်သည်။
+- **Correct answers.** Most calculation bugs are order-of-operations bugs: `a + b / 2` is not an average.\n- **Reading code.** You'll read expressions others wrote and need to know what they do.\n- **Correct conditions.** `and` before `or` changes which rule a program follows.\n- **Clear code.** Knowing the rules tells you where brackets are needed, and where adding them helps readers anyway. ⇒ - **မှန်ကန်သော အဖြေများ။** တွက်ချက်မှု bug အများစုသည် အစဉ်မှားသော bug များ ဖြစ်သည် - `a + b / 2` သည် ပျမ်းမျှ မဟုတ်ပါ။\n- **Code ဖတ်ခြင်း။** အခြားသူများ ရေးထားသော ဖော်ပြချက်များကို ဖတ်ရမည်ဖြစ်ပြီး ၎င်းတို့ ဘာလုပ်သည်ကို သိရန် လိုသည်။\n- **မှန်ကန်သော အခြေအနေများ။** `or` မတိုင်မီ `and` လုပ်ခြင်းက program လိုက်နာသော စည်းမျဉ်းကို ပြောင်းစေသည်။\n- **ရှင်းလင်းသော code။** စည်းမျဉ်းများကို သိလျှင် ကွင်းများ ဘယ်နေရာတွင် လိုပြီး၊ မလိုသော်လည်း ဘယ်နေရာတွင် ထည့်လျှင် ဖတ်သူကို ကူညီသည်ကို သိသည်။
+Python reads the whole expression, then applies the operator with the highest priority first, using its neighbours as operands, and repeats until one value is left.\n\n```\n2 + 3 * 4 ** 2\n2 + 3 * 16        # ** first\n2 + 48            # then *\n50                # then +\n```\n\nSome details:\n\n- `**` binds tighter than a minus sign on its left: `-2 ** 2` is `-(2 ** 2)`, which is `-4`. Write `(-2) ** 2` for 4.\n- `**` is right-associative: `2 ** 3 ** 2` is `2 ** 9`, which is `512`.\n- Same-priority operators otherwise go left to right: `100 / 10 / 5` is `(100 / 10) / 5`, `2.0`.\n- Comparisons are all at one level and chain: `a < b == c` means `a < b and b == c`.\n- Arithmetic happens before comparisons, which happen before logic, so `x + 1 > 5 and y < 3` needs no brackets.\n\n(Python also has bitwise operators such as `&`, `|`, `^`, `<<` between arithmetic and comparisons; you won't need them in this course.) ⇒ Python က ဖော်ပြချက်တစ်ခုလုံးကို ဖတ်ပြီး ဦးစားပေးအမြင့်ဆုံး operator ကို ဘေးနှစ်ဘက်မှ တန်ဖိုးများကို operand အဖြစ် သုံးကာ အရင်လုပ်သည်။ တန်ဖိုးတစ်ခုတည်း ကျန်သည်အထိ ထပ်လုပ်သည်။\n\n```\n2 + 3 * 4 ** 2\n2 + 3 * 16        # ** first\n2 + 48            # then *\n50                # then +\n```\n\nအသေးစိတ်အချို့ -\n\n- `**` က ၎င်း၏ ဘယ်ဘက်က အနုတ်လက္ခဏာထက် ပိုအရင် တွဲသည် - `-2 ** 2` သည် `-(2 ** 2)` ဖြစ်ပြီး `-4` ဖြစ်သည်။ 4 ရရန် `(-2) ** 2` ဟု ရေးပါ။\n- `**` သည် ညာမှ ဘယ်သို့ ဖြစ်သည် - `2 ** 3 ** 2` သည် `2 ** 9` ဖြစ်ပြီး `512` ဖြစ်သည်။\n- ကျန်သော ဦးစားပေးတူ operator များသည် ဘယ်မှ ညာသို့ ဖြစ်သည် - `100 / 10 / 5` သည် `(100 / 10) / 5`၊ `2.0` ဖြစ်သည်။\n- နှိုင်းယှဉ်ခြင်းများ အားလုံးသည် အဆင့်တစ်ခုတည်းတွင် ရှိပြီး ဆက်တွဲသည် - `a < b == c` သည် `a < b and b == c` ဟု ဆိုလိုသည်။\n- တွက်ချက်မှုသည် နှိုင်းယှဉ်ခြင်းမတိုင်မီ၊ နှိုင်းယှဉ်ခြင်းသည် logic မတိုင်မီ ဖြစ်သဖြင့် `x + 1 > 5 and y < 3` တွင် ကွင်း မလိုပါ။\n\n(Python တွင် တွက်ချက်မှုနှင့် နှိုင်းယှဉ်ခြင်းကြား `&`, `|`, `^`, `<<` ကဲ့သို့ bitwise operator များလည်း ရှိသည်။ ဤသင်တန်းတွင် မလိုပါ။)
+Brackets always win: use them when in doubt. ⇒ ကွင်းများက အမြဲ အနိုင်ရသည် - မသေချာလျှင် သုံးပါ။
+`**` > unary `-` > `* / // %` > `+ -` > comparisons > `not` > `and` > `or`. ⇒ `**` > unary `-` > `* / // %` > `+ -` > နှိုင်းယှဉ်ခြင်းများ > `not` > `and` > `or`။
+Everything is left to right except `**`. ⇒ `**` မှလွဲ၍ အားလုံး ဘယ်မှ ညာသို့ ဖြစ်သည်။
+Brackets that make code clearer are good, even when they're not needed. ⇒ မလိုသည့်အခါပင် code ကို ပိုရှင်းစေသော ကွင်းများသည် ကောင်းသည်။
+Arithmetic order ⇒ တွက်ချက်မှု အစဉ်
+Python follows the order you learned in maths (often remembered as BODMAS, BIDMAS or PEMDAS): **B**rackets, **O**rders (powers), **D**ivision and **M**ultiplication, **A**ddition and **S**ubtraction.\n\nMultiplication and division share a level, so `12 / 3 * 2` goes left to right: `(12 / 3) * 2` is `8.0`, not `2.0`. ⇒ Python က သင်္ချာတွင် သင်ခဲ့သော အစဉ်ကို လိုက်နာသည် (BODMAS, BIDMAS သို့မဟုတ် PEMDAS ဟု မှတ်လေ့ရှိသည်) - **B**rackets (ကွင်း)၊ **O**rders (ထပ်ကိန်း)၊ **D**ivision (စား) နှင့် **M**ultiplication (မြှောက်)၊ **A**ddition (ပေါင်း) နှင့် **S**ubtraction (နုတ်)။\n\nမြှောက်ခြင်းနှင့် စားခြင်းသည် အဆင့်တူသဖြင့် `12 / 3 * 2` သည် ဘယ်မှ ညာသို့ သွားသည် - `(12 / 3) * 2` သည် `2.0` မဟုတ်ဘဲ `8.0` ဖြစ်သည်။
+The power operator ⇒ ထပ်ကိန်း operator
+`**` is special in two ways:\n\n1. It binds tighter than a unary minus **on its left**: `-3 ** 2` is `-9`. Bracket the base for a negative base: `(-3) ** 2` is `9`.\n2. It's right-associative, as in maths: `2 ** 3 ** 2` means `2 ** (3 ** 2)`.\n\nA minus on its **right** works as expected: `2 ** -1` is `0.5`. ⇒ `**` သည် နှစ်မျိုးဖြင့် ထူးခြားသည် -\n\n1. ၎င်း၏ **ဘယ်ဘက်** က unary အနုတ်ထက် ပိုအရင် တွဲသည် - `-3 ** 2` သည် `-9` ဖြစ်သည်။ အခြေကိန်း အနုတ်ဖြစ်စေလိုလျှင် ကွင်းခတ်ပါ - `(-3) ** 2` သည် `9` ဖြစ်သည်။\n2. သင်္ချာတွင်လို ညာမှ ဘယ်သို့ ဖြစ်သည် - `2 ** 3 ** 2` သည် `2 ** (3 ** 2)` ဟု ဆိုလိုသည်။\n\n၎င်း၏ **ညာဘက်** က အနုတ်သည် မျှော်လင့်သည့်အတိုင်း အလုပ်လုပ်သည် - `2 ** -1` သည် `0.5` ဖြစ်သည်။
+Comparisons and logic ⇒ နှိုင်းယှဉ်ခြင်းနှင့် logic
+Arithmetic is finished before comparisons, and comparisons before logic:\n\n```\ntotal + delivery > 50 and not express\n# ((total + delivery) > 50) and (not express)\n```\n\nAmong the logical operators: `not` first, then `and`, then `or`. So `a or b and c` is `a or (b and c)`. If you meant `(a or b) and c`, you must write the brackets. ⇒ တွက်ချက်မှုကို နှိုင်းယှဉ်ခြင်းမတိုင်မီ၊ နှိုင်းယှဉ်ခြင်းကို logic မတိုင်မီ ပြီးစီးသည် -\n\n```\ntotal + delivery > 50 and not express\n# ((total + delivery) > 50) and (not express)\n```\n\nLogical operator များထဲတွင် `not` အရင်၊ ထို့နောက် `and`၊ ထို့နောက် `or` ဖြစ်သည်။ ထို့ကြောင့် `a or b and c` သည် `a or (b and c)` ဖြစ်သည်။ `(a or b) and c` ကို ဆိုလိုလျှင် ကွင်းများကို ရေးရမည်။
+Brackets for meaning and for readers ⇒ အဓိပ္ပာယ်နှင့် ဖတ်သူများအတွက် ကွင်းများ
+Brackets change the order: `(a + b) / 2` is an average, `a + b / 2` isn't.\n\nBrackets also help readers even when they don't change anything: `(age >= 65) or (student and total > 20)` is easier to check than the bare version. Don't overdo it; `((x))` is just noise. ⇒ ကွင်းများက အစဉ်ကို ပြောင်းသည် - `(a + b) / 2` သည် ပျမ်းမျှ ဖြစ်ပြီး `a + b / 2` မဟုတ်ပါ။\n\nဘာမှ မပြောင်းသည့်အခါပင် ကွင်းများက ဖတ်သူကို ကူညီသည် - `(age >= 65) or (student and total > 20)` သည် ကွင်းမပါသည်ထက် စစ်ရ ပိုလွယ်သည်။ အလွန်အကျွံ မသုံးပါနှင့်။ `((x))` သည် အပိုသာ ဖြစ်သည်။
+Working an expression by hand ⇒ ဖော်ပြချက်ကို လက်ဖြင့် တွက်ခြင်း
+To evaluate a tricky expression, rewrite it step by step, doing the highest-priority operator each time:\n\n```\nnot 1 + 1 == 2 or 3 > 4\nnot 2 == 2 or 3 > 4          # + first\nnot True or False            # comparisons\nFalse or False               # not\nFalse                        # or\n``` ⇒ ခက်သော ဖော်ပြချက်ကို တွက်ရန် တစ်ကြိမ်စီ ဦးစားပေးအမြင့်ဆုံး operator ကို လုပ်ပြီး တစ်ဆင့်ချင်း ပြန်ရေးပါ -\n\n```\nnot 1 + 1 == 2 or 3 > 4\nnot 2 == 2 or 3 > 4          # + first\nnot True or False            # comparisons\nFalse or False               # not\nFalse                        # or\n```
+Multiplication first ⇒ မြှောက်ခြင်း အရင်
+Without brackets 3 * 4 goes first; with them, 2 + 3 does. ⇒ ကွင်းမပါလျှင် 3 * 4 အရင် ဖြစ်ပြီး ပါလျှင် 2 + 3 အရင် ဖြစ်သည်။
+Power binds tightest ⇒ ထပ်ကိန်းက အရင်ဆုံး တွဲသည်
+-2 ** 2 is -(2 ** 2); the bracketed version squares -2. ⇒ -2 ** 2 သည် -(2 ** 2) ဖြစ်သည်။ ကွင်းခတ်ထားသည်က -2 ကို နှစ်ထပ်ကိန်းတင်သည်။
+Right to left for ** ⇒ ** အတွက် ညာမှ ဘယ်သို့
+2 ** (3 ** 2) is 2 ** 9; forcing the left pair first gives 8 ** 2. ⇒ 2 ** (3 ** 2) သည် 2 ** 9 ဖြစ်သည်။ ဘယ်ဘက်အတွဲကို အရင်လုပ်စေလျှင် 8 ** 2 ရသည်။
+Left to right for the rest ⇒ ကျန်သည်များအတွက် ဘယ်မှ ညာသို့
+(100 / 10) / 5 and (10 - 4) - 3. ⇒ (100 / 10) / 5 နှင့် (10 - 4) - 3။
+/ and * share a level: (12 / 3) * 2. ⇒ / နှင့် * သည် အဆင့်တူသည် - (12 / 3) * 2။
+Logic comes last ⇒ Logic က နောက်ဆုံး
+(x > 5 and x < 10) or (x == 0): the and part is True. ⇒ (x > 5 and x < 10) or (x == 0) - and အပိုင်းသည် True ဖြစ်သည်။
+5 + 3 first, then 7 > 8 is False, then not makes it True. ⇒ 5 + 3 အရင်၊ ထို့နောက် 7 > 8 သည် False၊ ထို့နောက် not က True ဖြစ်စေသည်။
+Formulas ⇒ ဖော်မြူလာများ
+Physics, finance and geometry formulas must be bracketed correctly when typed into code. ⇒ ရူပဗေဒ၊ ဘဏ္ဍာရေးနှင့် ဂျီဩမေတြီ ဖော်မြူလာများကို code အဖြစ် ရိုက်လျှင် ကွင်းများ မှန်ကန်စွာ ခတ်ရမည်။
+Spreadsheets ⇒ Spreadsheet များ
+Spreadsheet formulas follow nearly the same rules; mistakes there come from the same order-of-operations errors. ⇒ Spreadsheet ဖော်မြူလာများက စည်းမျဉ်း တူလုနီးပါး လိုက်နာသည်။ ထိုနေရာက အမှားများသည်လည်း အစဉ်မှားခြင်းမှ လာသည်။
+Business rules ⇒ လုပ်ငန်းစည်းမျဉ်းများ
+Discount and access rules mix `and` and `or`; brackets make the intended rule explicit. ⇒ လျှော့စျေးနှင့် ဝင်ခွင့်စည်းမျဉ်းများက `and` နှင့် `or` ကို ရောသည်။ ကွင်းများက ရည်ရွယ်သော စည်းမျဉ်းကို ထင်ရှားစေသည်။
+Reviewers often ask for brackets in complex expressions so the meaning is obvious. ⇒ အဓိပ္ပာယ် ထင်ရှားစေရန် စစ်ဆေးသူများက ရှုပ်ထွေးသော ဖော်ပြချက်များတွင် ကွင်းများ ထည့်ရန် တောင်းဆိုလေ့ရှိသည်။
+Same numbers, different order ⇒ ဂဏန်းတူ၊ အစဉ်မတူ
+Brackets and precedence change the result. ⇒ ကွင်းများနှင့် precedence က ရလဒ်ကို ပြောင်းစေသည်။
+* then + ⇒ * ပြီး +
+brackets then * ⇒ ကွင်းများ ပြီး *
+** then minus ⇒ ** ပြီး အနုတ်
+minus then ** ⇒ အနုတ် ပြီး **
+right to left ⇒ ညာမှ ဘယ်သို့
+and then or ⇒ and ပြီး or
+Average without brackets ⇒ ကွင်းမပါဘဲ ပျမ်းမျှတွက်ခြင်း
+Division happens before addition. Bracket the sum. ⇒ စားခြင်းက ပေါင်းခြင်းမတိုင်မီ ဖြစ်သည်။ ပေါင်းလဒ်ကို ကွင်းခတ်ပါ။
+Squaring a negative number ⇒ အနုတ်ဂဏန်းကို နှစ်ထပ်ကိန်းတင်ခြင်း
+`**` runs before the minus sign. ⇒ `**` က အနုတ်လက္ခဏာမတိုင်မီ run သည်။
+Mixing and and or ⇒ and နှင့် or ရောခြင်း
+`and` runs first, so a member gets in without a ticket. Bracket the `or` part. ⇒ `and` က အရင် run သဖြင့် အဖွဲ့ဝင်က လက်မှတ်မပါဘဲ ဝင်ခွင့်ရသည်။ `or` အပိုင်းကို ကွင်းခတ်ပါ။
+Dividing by a product ⇒ မြှောက်လဒ်ဖြင့် စားခြင်း
+`/` and `*` go left to right. Bracket the divisor. ⇒ `/` နှင့် `*` သည် ဘယ်မှ ညာသို့ သွားသည်။ စားကိန်းကို ကွင်းခတ်ပါ။
+Bracket sums and differences that should run first. ⇒ အရင် run စေလိုသော ပေါင်းခြင်းနှင့် နုတ်ခြင်းများကို ကွင်းခတ်ပါ။
+Bracket negative bases: `(-x) ** 2`. ⇒ အနုတ်အခြေကိန်းများကို ကွင်းခတ်ပါ - `(-x) ** 2`။
+Add brackets when mixing `and` and `or`. ⇒ `and` နှင့် `or` ကို ရောလျှင် ကွင်းများ ထည့်ပါ။
+Split long formulas into named steps. ⇒ ဖော်မြူလာရှည်များကို အမည်ပေးထားသော အဆင့်များအဖြစ် ခွဲပါ။
+Check formulas with a value you can work out by hand. ⇒ လက်ဖြင့် တွက်နိုင်သော တန်ဖိုးဖြင့် ဖော်မြူလာများကို စစ်ပါ။
+Precedence decides which operator runs first. ⇒ Precedence က ဘယ် operator အရင် run မည်ကို ဆုံးဖြတ်သည်။
+Order: brackets, `**`, unary minus, `* / // %`, `+ -`, comparisons, `not`, `and`, `or`. ⇒ အစဉ် - ကွင်းများ၊ `**`၊ unary အနုတ်၊ `* / // %`, `+ -`၊ နှိုင်းယှဉ်ခြင်းများ၊ `not`, `and`, `or`။
+Same-level operators go left to right, except `**`. ⇒ အဆင့်တူ operator များသည် `**` မှလွဲ၍ ဘယ်မှ ညာသို့ သွားသည်။
+`-2 ** 2` is `-4`; `2 ** 3 ** 2` is `512`. ⇒ `-2 ** 2` သည် `-4` ဖြစ်သည်။ `2 ** 3 ** 2` သည် `512` ဖြစ်သည်။
+Use brackets to change the order and to make it clear. ⇒ အစဉ်ကို ပြောင်းရန်နှင့် ရှင်းလင်းစေရန် ကွင်းများကို သုံးပါ။
+In `a + b * c ** d`, which operator runs first? ⇒ `a + b * c ** d` တွင် ဘယ် operator က အရင် run သလဲ။
+They run left to right ⇒ ဘယ်မှ ညာသို့ run သည်
+** has the highest priority of these. ⇒ ဤအထဲတွင် ** က ဦးစားပေးအမြင့်ဆုံး ဖြစ်သည်။
+* comes after **. ⇒ * က ** ၏ နောက်မှ လာသည်။
++ comes last. ⇒ + က နောက်ဆုံး လာသည်။
+Precedence decides, not position. ⇒ တည်နေရာ မဟုတ်ဘဲ precedence က ဆုံးဖြတ်သည်။
+2 * 3 first, then 10 - 6. ⇒ 2 * 3 အရင်၊ ထို့နောက် 10 - 6။
+* runs before -. ⇒ * က - မတိုင်မီ run သည်။
+10 - 6 is 4. ⇒ 10 - 6 သည် 4 ဖြစ်သည်။
+Right to left: 2 ** (2 ** 3) is 2 ** 8. ⇒ ညာမှ ဘယ်သို့ - 2 ** (2 ** 3) သည် 2 ** 8 ဖြစ်သည်။
+** goes right to left, not left to right. ⇒ ** သည် ဘယ်မှ ညာသို့ မဟုတ်ဘဲ ညာမှ ဘယ်သို့ သွားသည်။
+** is a power, not multiplication. ⇒ ** သည် မြှောက်ခြင်း မဟုတ်ဘဲ ထပ်ကိန်း ဖြစ်သည်။
+** before the minus: -(3 ** 2). ⇒ ** က အနုတ်မတိုင်မီ - -(3 ** 2)။
+The minus is applied after the power. ⇒ အနုတ်ကို ထပ်ကိန်းပြီးမှ လုပ်သည်။
+** is a power. ⇒ ** သည် ထပ်ကိန်း ဖြစ်သည်။
+/ and * share a level: (20 / 4) * 2. ⇒ / နှင့် * သည် အဆင့်တူသည် - (20 / 4) * 2။
+Left to right, not 20 / (4 * 2). ⇒ ဘယ်မှ ညာသို့၊ 20 / (4 * 2) မဟုတ်ပါ။
+/ makes the result a float. ⇒ / က ရလဒ်ကို float ဖြစ်စေသည်။
+A bracket is opened but never closed. ⇒ ကွင်းတစ်ခု ဖွင့်ထားသော်လည်း ဘယ်တော့မှ မပိတ်ထားပါ။
+Complete the code so it prints `64`. ⇒ `64` ကို print စေရန် code ကို ဖြည့်ပါ။
+(2 ** 3) ** 2 is 8 ** 2. ⇒ (2 ** 3) ** 2 သည် 8 ** 2 ဖြစ်သည်။
+Match each operator group to its place in the order. ⇒ Operator အုပ်စုတစ်ခုစီကို အစဉ်ထဲက ၎င်း၏ နေရာနှင့် တွဲပါ။
+Highest arithmetic priority ⇒ တွက်ချက်မှုတွင် ဦးစားပေးအမြင့်ဆုံး
+Before + and - ⇒ + နှင့် - မတိုင်မီ
+Before and ⇒ and မတိုင်မီ
+Lowest of the logical operators ⇒ Logical operator များထဲတွင် အနိမ့်ဆုံး
+Arrange the lines so the program prints `6.0`. ⇒ Program က `6.0` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Set the values, bracket the sum, then print. ⇒ တန်ဖိုးများကို သတ်မှတ်၊ ပေါင်းလဒ်ကို ကွင်းခတ်၊ ထို့နောက် print လုပ်ပါ။
+Print 2 plus 3, multiplied by 4, using brackets. ⇒ ကွင်းများကို သုံးပြီး 2 နှင့် 3 ပေါင်းလဒ်ကို 4 ဖြင့် မြှောက်ကာ print လုပ်ပါ။
+
+// ==== Coding tasks: Lesson 4.1 ====
+Four results ⇒ ရလဒ်လေးခု
+With `a = 20` and `b = 8`, print their sum, difference, product and true quotient on one line:\n\n```\n28 12 160 2.5\n``` ⇒ `a = 20` နှင့် `b = 8` ဖြင့် ၎င်းတို့၏ ပေါင်းလဒ်၊ ခြားနားချက်၊ မြှောက်လဒ်နှင့် တကယ့်စားလဒ်ကို စာကြောင်းတစ်ကြောင်းတွင် print လုပ်ပါ -\n\n```\n28 12 160 2.5\n```
+Use the variables, not typed answers. ⇒ ရိုက်ထားသော အဖြေများ မဟုတ်ဘဲ variable များကို သုံးပါ။
+Use what you know so far: variables, `print()`, `input()`, casting, and the operators `+ - * / // % **`. ⇒ သိပြီးသမျှကို သုံးပါ - variable, `print()`, `input()`, casting နှင့် operator `+ - * / // % **`။
+/ gives 2.5. ⇒ / က 2.5 ပေးသည်။
+Sharing sweets ⇒ သကြားလုံး ခွဲဝေခြင်း
+47 sweets are shared equally by 6 children. Print how many each child gets and how many are left over:\n\n```\nEach child: 7\nLeft over: 5\n``` ⇒ သကြားလုံး 47 လုံးကို ကလေး 6 ယောက် အညီအမျှ ခွဲယူသည်။ ကလေးတစ်ယောက် ဘယ်နှလုံးရပြီး ဘယ်နှလုံး ကျန်သည်ကို print လုပ်ပါ -\n\n```\nEach child: 7\nLeft over: 5\n```
+Use `//` and `%`. ⇒ `//` နှင့် `%` ကို သုံးပါ။
+Powers ⇒ ထပ်ကိန်းများ
+Print `2` to the power 10, `10` to the power 3 and `5` squared on one line:\n\n```\n1024 1000 25\n``` ⇒ `2` ၏ 10 ထပ်၊ `10` ၏ 3 ထပ်နှင့် `5` ၏ နှစ်ထပ်ကိန်းကို စာကြောင်းတစ်ကြောင်းတွင် print လုပ်ပါ -\n\n```\n1024 1000 25\n```
+Square roots ⇒ နှစ်ထပ်ကိန်းရင်းများ
+Use `** 0.5` to print the square roots of 16 and 2:\n\n```\n4.0 1.4142135623730951\n``` ⇒ `** 0.5` ကို သုံးပြီး 16 နှင့် 2 ၏ နှစ်ထပ်ကိန်းရင်းများကို print လုပ်ပါ -\n\n```\n4.0 1.4142135623730951\n```
+Use `** 0.5`. ⇒ `** 0.5` ကို သုံးပါ။
+The answers are floats. ⇒ အဖြေများသည် float များ ဖြစ်သည်။
+Negative division ⇒ အနုတ် စားခြင်း
+Print `-17 // 5` and `-17 % 5`, then check the rule by printing `(-17 // 5) * 5 + (-17 % 5)`:\n\n```\n-4 3\n-17\n``` ⇒ `-17 // 5` နှင့် `-17 % 5` ကို print လုပ်ပါ၊ ထို့နောက် `(-17 // 5) * 5 + (-17 % 5)` ကို print လုပ်ပြီး စည်းမျဉ်းကို စစ်ပါ -\n\n```\n-4 3\n-17\n```
+// rounds down. ⇒ // က အောက်သို့ ယူသည်။
+The rule always gives back the original number. ⇒ စည်းမျဉ်းက မူရင်းဂဏန်းကို အမြဲ ပြန်ပေးသည်။
+Minutes to hours ⇒ မိနစ်မှ နာရီသို့
+Ask for a number of minutes and print it in hours and minutes:\n\n```\nMinutes: 135\n2 h 15 min\n``` ⇒ မိနစ်အရေအတွက်ကို မေးပြီး နာရီနှင့် မိနစ်ဖြင့် print လုပ်ပါ -\n\n```\nMinutes: 135\n2 h 15 min\n```
+total // 60 gives the hours. ⇒ total // 60 က နာရီကို ပေးသည်။
+total % 60 gives the minutes left. ⇒ total % 60 က ကျန်မိနစ်ကို ပေးသည်။
+Three digits ⇒ ဂဏန်းလုံးသုံးလုံး
+Ask for a three-digit number, print its digits and their sum, using `//` and `%`:\n\n```\nNumber: 472\nDigits: 4 7 2\nSum: 13\n``` ⇒ ဂဏန်းလုံးသုံးလုံးပါ ဂဏန်းတစ်ခုကို မေးပြီး `//` နှင့် `%` ကို သုံးကာ ၎င်း၏ ဂဏန်းလုံးများနှင့် ပေါင်းလဒ်ကို print လုပ်ပါ -\n\n```\nNumber: 472\nDigits: 4 7 2\nSum: 13\n```
+Use maths, not string indexes. ⇒ String index များ မဟုတ်ဘဲ သင်္ချာကို သုံးပါ။
+n // 100 is the hundreds digit. ⇒ n // 100 သည် ရာဂဏန်း ဖြစ်သည်။
+n // 10 % 10 is the tens digit. ⇒ n // 10 % 10 သည် ဆယ်ဂဏန်း ဖြစ်သည်။
+Ask for a whole number and print whether it's even:\n\n```\nNumber: 14\nEven: True\n``` ⇒ ကိန်းပြည့်တစ်ခုကို မေးပြီး စုံဂဏန်း ဟုတ်မဟုတ် print လုပ်ပါ -\n\n```\nNumber: 14\nEven: True\n```
+Use `%`. ⇒ `%` ကို သုံးပါ။
+n % 2 is 0 for even numbers. ⇒ စုံဂဏန်းများအတွက် n % 2 သည် 0 ဖြစ်သည်။
+Ask for a rectangle's length and width (decimals allowed) and print its area and perimeter:\n\n```\nLength: 4.5\nWidth: 2\nArea: 9.0\nPerimeter: 13.0\n``` ⇒ ထောင့်မှန်စတုဂံ၏ အလျားနှင့် အနံကို (ဒသမ ခွင့်ပြုသည်) မေးပြီး ဧရိယာနှင့် ပတ်လည်အနားကို print လုပ်ပါ -\n\n```\nLength: 4.5\nWidth: 2\nArea: 9.0\nPerimeter: 13.0\n```
+Cast with `float()`. ⇒ `float()` ဖြင့် cast လုပ်ပါ။
+Average speed ⇒ ပျမ်းမျှ အမြန်နှုန်း
+Ask for a distance in km and a time in minutes (whole numbers). Print the average speed in km/h, rounded to 1 decimal:\n\n```\nDistance (km): 42\nTime (min): 35\nSpeed: 72.0 km/h\n``` ⇒ အကွာအဝေးကို km ဖြင့်၊ အချိန်ကို မိနစ်ဖြင့် မေးပါ (ကိန်းပြည့်များ)။ ပျမ်းမျှ အမြန်နှုန်းကို km/h ဖြင့် ဒသမ 1 နေရာအထိ အနီးစပ်ယူပြီး print လုပ်ပါ -\n\n```\nDistance (km): 42\nTime (min): 35\nSpeed: 72.0 km/h\n```
+Turn minutes into hours with `/ 60`. ⇒ `/ 60` ဖြင့် မိနစ်ကို နာရီသို့ ပြောင်းပါ။
+Seconds to days ⇒ စက္ကန့်မှ ရက်သို့
+Ask for a number of seconds and split it into days, hours, minutes and seconds with `//` and `%`:\n\n```\nSeconds: 100000\n1 d 3 h 46 min 40 s\n``` ⇒ စက္ကန့်အရေအတွက်ကို မေးပြီး `//` နှင့် `%` ဖြင့် ရက်၊ နာရီ၊ မိနစ်၊ စက္ကန့် ခွဲပါ -\n\n```\nSeconds: 100000\n1 d 3 h 46 min 40 s\n```
+Use `//` and `%` (or `divmod()`). ⇒ `//` နှင့် `%` (သို့မဟုတ် `divmod()`) ကို သုံးပါ။
+A day has 86400 seconds; an hour 3600. ⇒ တစ်ရက်တွင် 86400 စက္ကန့်၊ တစ်နာရီတွင် 3600 စက္ကန့် ရှိသည်။
+total % 86400 // 3600 gives the hours left after whole days. ⇒ total % 86400 // 3600 က ရက်ပြည့်များပြီးနောက် ကျန်နာရီကို ပေးသည်။
+Hypotenuse ⇒ ထောင့်မှန်ခံအနား
+Ask for the two short sides of a right-angled triangle and print the long side, `(a ** 2 + b ** 2) ** 0.5`, rounded to 2 decimals:\n\n```\nSide a: 3\nSide b: 4\nHypotenuse: 5.0\n``` ⇒ ထောင့်မှန်တြိဂံ၏ အနားတိုနှစ်ခုကို မေးပြီး အနားရှည် `(a ** 2 + b ** 2) ** 0.5` ကို ဒသမ 2 နေရာအထိ အနီးစပ်ယူကာ print လုပ်ပါ -\n\n```\nSide a: 3\nSide b: 4\nHypotenuse: 5.0\n```
+Use `**`, not the `math` module. ⇒ `math` module မဟုတ်ဘဲ `**` ကို သုံးပါ။
+Then ** 0.5 for the square root. ⇒ ထို့နောက် နှစ်ထပ်ကိန်းရင်းအတွက် ** 0.5။
+Buses needed ⇒ လိုအပ်သော ဘတ်စ်ကားများ
+A school trip needs buses. Ask for the number of people and seats per bus, and print how many buses are needed, rounding **up** without `math`: `(people + seats - 1) // seats`.\n\n```\nPeople: 45\nSeats per bus: 20\nBuses: 3\n``` ⇒ ကျောင်းခရီးစဉ်အတွက် ဘတ်စ်ကားများ လိုသည်။ လူဦးရေနှင့် ကားတစ်စီး၏ ထိုင်ခုံအရေအတွက်ကို မေးပြီး `math` မပါဘဲ **အပေါ်သို့** ယူကာ ဘယ်နှစီး လိုသည်ကို print လုပ်ပါ - `(people + seats - 1) // seats`။\n\n```\nPeople: 45\nSeats per bus: 20\nBuses: 3\n```
+No `import`. ⇒ `import` မသုံးရ။
+Use `//`. ⇒ `//` ကို သုံးပါ။
+people // seats rounds down. ⇒ people // seats က အောက်သို့ ယူသည်။
+Adding seats - 1 first makes it round up. ⇒ seats - 1 ကို အရင်ပေါင်းလျှင် အပေါ်သို့ ယူသည်။
+Fix: the average ⇒ ပြင်ပါ - ပျမ်းမျှ
+This prints `15.666666666666666` instead of the average. Fix it:\n\n```\nAverage: 7.0\n``` ⇒ ဤ program သည် ပျမ်းမျှအစား `15.666666666666666` ကို print သည်။ ပြင်ပါ -\n\n```\nAverage: 7.0\n```
+Keep the variables. ⇒ Variable များကို ထားပါ။
+Add brackets. ⇒ ကွင်းများ ထည့်ပါ။
+Fix: splitting the bill ⇒ ပြင်ပါ - ငွေတောင်းခံလွှာ ခွဲခြင်း
+Four friends share a bill of 10, but each pays only 2. Fix it:\n\n```\nEach pays: 2.5\n``` ⇒ သူငယ်ချင်းလေးယောက်က 10 ကျသော ငွေတောင်းခံလွှာကို ခွဲပေးသော်လည်း တစ်ယောက်လျှင် 2 သာ ပေးနေသည်။ ပြင်ပါ -\n\n```\nEach pays: 2.5\n```
+// throws away the fraction. ⇒ // က အပိုင်းကိန်းကို လွှင့်ပစ်သည်။
+Use true division. ⇒ တကယ့်စားခြင်းကို သုံးပါ။
+Pizza party ⇒ Pizza ပါတီ
+Each pizza has `SLICES_PER_PIZZA = 8` slices. Ask for the number of guests and slices per guest, then print the slices needed, the pizzas to order (rounded up) and the slices left over:\n\n```\nGuests: 10\nSlices each: 3\nSlices needed: 30\nPizzas: 4\nLeft over: 2\n``` ⇒ Pizza တစ်ချပ်တွင် `SLICES_PER_PIZZA = 8` စိတ် ရှိသည်။ ဧည့်သည်အရေအတွက်နှင့် တစ်ယောက်စားမည့် အစိတ်အရေအတွက်ကို မေးပါ၊ ထို့နောက် လိုအပ်သော အစိတ်များ၊ မှာရမည့် pizza (အပေါ်သို့ယူ) နှင့် ကျန်မည့် အစိတ်များကို print လုပ်ပါ -\n\n```\nGuests: 10\nSlices each: 3\nSlices needed: 30\nPizzas: 4\nLeft over: 2\n```
+Use the constant. ⇒ Constant ကို သုံးပါ။
+Round up with `//`, no `import`. ⇒ `//` ဖြင့် အပေါ်သို့ ယူပါ၊ `import` မသုံးရ။
+How long did it take? ⇒ ဘယ်လောက် ကြာခဲ့သလဲ။
+Ask for a start and end time as hours and minutes on a 24-hour clock. Print how long it took in minutes and in hours and minutes. If the end is past midnight, `% 1440` (minutes in a day) still gives the right answer:\n\n```\nStart hour: 9\nStart minute: 45\nEnd hour: 13\nEnd minute: 10\nDuration: 205 min\nThat is 3 h 25 min\n``` ⇒ စချိန်နှင့် ဆုံးချိန်ကို 24 နာရီပုံစံ နာရီနှင့် မိနစ်အဖြစ် မေးပါ။ ဘယ်လောက်ကြာသည်ကို မိနစ်ဖြင့်လည်းကောင်း၊ နာရီနှင့် မိနစ်ဖြင့်လည်းကောင်း print လုပ်ပါ။ ဆုံးချိန်က သန်းခေါင်ကျော်လျှင်လည်း `% 1440` (တစ်ရက်၏ မိနစ်) က အဖြေမှန် ပေးသည် -\n\n```\nStart hour: 9\nStart minute: 45\nEnd hour: 13\nEnd minute: 10\nDuration: 205 min\nThat is 3 h 25 min\n```
+Use `%` so overnight times work. ⇒ ညဉ့်ကျော်အချိန်များ အလုပ်လုပ်ရန် `%` ကို သုံးပါ။
+Use `//` and `%` to split the result. ⇒ ရလဒ်ကို ခွဲရန် `//` နှင့် `%` ကို သုံးပါ။
+Turn each time into minutes since midnight: hour * 60 + minute. ⇒ အချိန်တစ်ခုစီကို သန်းခေါင်မှစသော မိနစ်သို့ ပြောင်းပါ - hour * 60 + minute။
+(end - start) % 1440 is never negative. ⇒ (end - start) % 1440 သည် ဘယ်တော့မှ အနုတ် မဖြစ်ပါ။
+
+// ==== Coding tasks: Lesson 4.2 ====
+Start `score` at 0. Add 50, add 25, then take away 10, using `+=` and `-=`. Print:\n\n```\nScore: 65\n``` ⇒ `score` ကို 0 မှ စပါ။ `+=` နှင့် `-=` ကို သုံးပြီး 50 ပေါင်း၊ 25 ပေါင်း၊ ထို့နောက် 10 နုတ်ပါ။ Print လုပ်ပါ -\n\n```\nScore: 65\n```
+Three augmented assignments. ⇒ Augmented assignment သုံးခု။
+Use what you know so far plus the assignment operators `= += -= *= /= //= %= **=` and `:=`. ⇒ သိပြီးသမျှနှင့် assignment operator `= += -= *= /= //= %= **=` နှင့် `:=` ကို သုံးပါ။
+Halve it ⇒ တစ်ဝက်လုပ်ပါ
+With `n = 9`, halve it with `/=` and print it and its type name:\n\n```\n4.5 float\n``` ⇒ `n = 9` ဖြင့် `/=` သုံးပြီး တစ်ဝက်လုပ်ကာ ၎င်းနှင့် ၎င်း၏ type အမည်ကို print လုပ်ပါ -\n\n```\n4.5 float\n```
+Use `/=`. ⇒ `/=` ကို သုံးပါ။
+Shortcut chain ⇒ အတိုကောက် ဆက်တွဲ
+Start with `x = 2`. Use `**=` to raise it to the power 5, `//=` to floor-divide by 3, then `%=` to take the remainder after dividing by 7. Print x after each step:\n\n```\n32\n10\n3\n``` ⇒ `x = 2` ဖြင့် စပါ။ `**=` ဖြင့် 5 ထပ်တင်၊ `//=` ဖြင့် 3 နှင့် floor-divide လုပ်၊ ထို့နောက် `%=` ဖြင့် 7 နှင့် စားပြီး ကျန်သော အကြွင်းကို ယူပါ။ အဆင့်တိုင်းပြီးလျှင် x ကို print လုပ်ပါ -\n\n```\n32\n10\n3\n```
+Use `**=`, `//=` and `%=`. ⇒ `**=`, `//=` နှင့် `%=` ကို သုံးပါ။
+Laugh track ⇒ ရယ်သံ
+With `word = "ha"`, use `*=` to repeat it 3 times and `+=` to add `!`:\n\n```\nhahaha!\n``` ⇒ `word = "ha"` ဖြင့် `*=` သုံးပြီး 3 ကြိမ် ထပ်ကာ `+=` ဖြင့် `!` ထည့်ပါ -\n\n```\nhahaha!\n```
+Use `*=` and `+=`. ⇒ `*=` နှင့် `+=` ကို သုံးပါ။
+Three counters ⇒ Counter သုံးခု
+Start `a`, `b` and `c` at 0 with one chained assignment. Add 1 to `a` and 2 to `b`, then print all three:\n\n```\n1 2 0\n``` ⇒ Chained assignment တစ်ခုတည်းဖြင့် `a`, `b` နှင့် `c` ကို 0 မှ စပါ။ `a` ကို 1၊ `b` ကို 2 ပေါင်းပြီး သုံးခုလုံးကို print လုပ်ပါ -\n\n```\n1 2 0\n```
+One chained assignment. ⇒ Chained assignment တစ်ခု။
+Savings jar ⇒ စုဘူး
+Ask for a starting amount and a weekly saving (whole numbers). Add the saving four times with `+=`, printing the total each week:\n\n```\nStart: 20\nWeekly: 5\nWeek 1: 25\nWeek 2: 30\nWeek 3: 35\nWeek 4: 40\n``` ⇒ စတင်ငွေနှင့် အပတ်စဉ် စုငွေကို (ကိန်းပြည့်များ) မေးပါ။ စုငွေကို `+=` ဖြင့် လေးကြိမ် ပေါင်းပြီး အပတ်တိုင်း စုစုပေါင်းကို print လုပ်ပါ -\n\n```\nStart: 20\nWeekly: 5\nWeek 1: 25\nWeek 2: 30\nWeek 3: 35\nWeek 4: 40\n```
+Use `+=` four times. ⇒ `+=` ကို လေးကြိမ် သုံးပါ။
+Repeat it after each print. ⇒ Print တစ်ခါလုပ်ပြီးတိုင်း ၎င်းကို ထပ်လုပ်ပါ။
+Price changes ⇒ စျေးနှုန်း ပြောင်းလဲမှုများ
+Ask for a price. Raise it by 10% with `*=`, print it, then take off 5 with `-=` and print again, rounding to 2 decimals for display:\n\n```\nPrice: 50\nAfter rise: 55.0\nAfter discount: 50.0\n``` ⇒ စျေးနှုန်းတစ်ခု မေးပါ။ `*=` ဖြင့် 10% တင်ပြီး print လုပ်ပါ၊ ထို့နောက် `-=` ဖြင့် 5 လျှော့ကာ ထပ် print လုပ်ပါ။ ပြသရန် ဒသမ 2 နေရာအထိ အနီးစပ်ယူပါ -\n\n```\nPrice: 50\nAfter rise: 55.0\nAfter discount: 50.0\n```
+Use `*=` and `-=`. ⇒ `*=` နှင့် `-=` ကို သုံးပါ။
+round(price, 2) only when printing. ⇒ Print လုပ်သည့်အခါမှသာ round(price, 2)။
+Ask for two words, swap them with one multiple assignment, and print them again:\n\n```\nFirst: cat\nSecond: dog\nFirst: dog\nSecond: cat\n``` ⇒ စကားလုံးနှစ်လုံး မေးပါ၊ multiple assignment တစ်ခုတည်းဖြင့် လဲပြီး ထပ် print လုပ်ပါ -\n\n```\nFirst: cat\nSecond: dog\nFirst: dog\nSecond: cat\n```
+No third variable needed. ⇒ တတိယ variable မလိုပါ။
+Chopping digits ⇒ ဂဏန်းလုံးများ ဖြတ်ခြင်း
+Ask for a four-digit number. Use `//= 10` four times, printing the number after each step:\n\n```\nNumber: 2026\n202\n20\n2\n0\n``` ⇒ ဂဏန်းလုံးလေးလုံးပါ ဂဏန်းတစ်ခု မေးပါ။ `//= 10` ကို လေးကြိမ် သုံးပြီး အဆင့်တိုင်းပြီးလျှင် ဂဏန်းကို print လုပ်ပါ -\n\n```\nNumber: 2026\n202\n20\n2\n0\n```
+Use `//=`. ⇒ `//=` ကို သုံးပါ။
+n //= 10 removes the last digit. ⇒ n //= 10 က နောက်ဆုံးဂဏန်းလုံးကို ဖယ်သည်။
+Print after each step. ⇒ အဆင့်တိုင်းပြီးလျှင် print လုပ်ပါ။
+One variable, three units ⇒ Variable တစ်ခု၊ ယူနစ်သုံးမျိုး
+Ask for a length in metres. Reuse one variable: `*=` 100 to get centimetres, then `/=` 2.54 to get inches (round to 2 decimals when printing):\n\n```\nMetres: 2\nCentimetres: 200.0\nInches: 78.74\n``` ⇒ အရှည်ကို မီတာဖြင့် မေးပါ။ Variable တစ်ခုတည်းကို ပြန်သုံးပါ - စင်တီမီတာရရန် `*=` 100၊ ထို့နောက် လက်မရရန် `/=` 2.54 (print လုပ်သည့်အခါ ဒသမ 2 နေရာအထိ အနီးစပ်ယူပါ) -\n\n```\nMetres: 2\nCentimetres: 200.0\nInches: 78.74\n```
+Use `*=` and `/=` on the same variable. ⇒ Variable တစ်ခုတည်းပေါ်တွင် `*=` နှင့် `/=` ကို သုံးပါ။
+The balance starts at `100.0`. Ask for a deposit, a withdrawal and an interest rate in percent. Apply them in that order with `+=`, `-=` and `*=`, then print the balance rounded to 2 decimals:\n\n```\nDeposit: 50\nWithdrawal: 30\nInterest (%): 2\nBalance: 122.4\n``` ⇒ လက်ကျန်ငွေသည် `100.0` မှ စသည်။ သွင်းငွေ၊ ထုတ်ငွေနှင့် အတိုးနှုန်း (ရာခိုင်နှုန်း) ကို မေးပါ။ `+=`, `-=` နှင့် `*=` ဖြင့် ထိုအစဉ်အတိုင်း လုပ်ပြီး လက်ကျန်ကို ဒသမ 2 နေရာအထိ အနီးစပ်ယူကာ print လုပ်ပါ -\n\n```\nDeposit: 50\nWithdrawal: 30\nInterest (%): 2\nBalance: 122.4\n```
+Use `+=`, `-=` and `*=`. ⇒ `+=`, `-=` နှင့် `*=` ကို သုံးပါ။
+Round only when printing. ⇒ Print လုပ်သည့်အခါမှသာ အနီးစပ်ယူပါ။
+Walrus input ⇒ Walrus ဖြင့် input
+Ask for a number inside the first `print()` using `:=`, print it doubled, then print its square on the next line using the same variable:\n\n```\nNumber: 6\nDouble: 12\nSquare: 36\n``` ⇒ ပထမ `print()` အတွင်းတွင် `:=` ဖြင့် ဂဏန်းတစ်ခု မေးပြီး နှစ်ဆကို print လုပ်ပါ၊ ထို့နောက် variable တူကို သုံးပြီး နောက်စာကြောင်းတွင် ၎င်း၏ နှစ်ထပ်ကိန်းကို print လုပ်ပါ -\n\n```\nNumber: 6\nDouble: 12\nSquare: 36\n```
+Use `:=` inside `print()`. ⇒ `print()` အတွင်းတွင် `:=` ကို သုံးပါ။
+Then use n ** 2. ⇒ ထို့နောက် n ** 2 ကို သုံးပါ။
+Reverse three digits ⇒ ဂဏန်းလုံးသုံးလုံးကို ပြောင်းပြန်လှန်ပါ
+Ask for a three-digit number and reverse it with maths only: repeat `rev = rev * 10 + n % 10` and `n //= 10` three times. Leading zeros disappear in the result:\n\n```\nNumber: 123\nReversed: 321\n``` ⇒ ဂဏန်းလုံးသုံးလုံးပါ ဂဏန်းတစ်ခု မေးပြီး သင်္ချာဖြင့်သာ ပြောင်းပြန်လှန်ပါ - `rev = rev * 10 + n % 10` နှင့် `n //= 10` ကို သုံးကြိမ် ထပ်လုပ်ပါ။ ရလဒ်တွင် ရှေ့သုညများ ပျောက်သည် -\n\n```\nNumber: 123\nReversed: 321\n```
+Use `//=` and `%`. ⇒ `//=` နှင့် `%` ကို သုံးပါ။
+No string indexes. ⇒ String index များ မသုံးရ။
+n //= 10 removes it. ⇒ n //= 10 က ၎င်းကို ဖယ်သည်။
+Fix: =+ ⇒ ပြင်ပါ - =+
+This prints `Score: 5` instead of `Score: 15`. Fix it:\n\n```\nScore: 15\n``` ⇒ ဤ program သည် `Score: 15` အစား `Score: 5` ကို print သည်။ ပြင်ပါ -\n\n```\nScore: 15\n```
+Keep both lines that set `score`. ⇒ `score` ကို သတ်မှတ်သော စာကြောင်းနှစ်ကြောင်းလုံးကို ထားပါ။
+Look closely at =+. ⇒ =+ ကို သေချာကြည့်ပါ။
+The operator comes before = ⇒ Operator က = ၏ ရှေ့တွင် ရှိရသည်။
+Fix: joining a number ⇒ ပြင်ပါ - ဂဏန်းကို ဆက်ခြင်း
+This crashes with `TypeError`. Fix it (keep `+=`):\n\n```\nLevel 3\n``` ⇒ ဤ program သည် `TypeError` ဖြင့် ရပ်သွားသည်။ ပြင်ပါ (`+=` ကို ထားပါ) -\n\n```\nLevel 3\n```
+Keep `+=`. ⇒ `+=` ကို ထားပါ။
+Text and numbers don't mix. ⇒ စာသားနှင့် ဂဏန်း မရောရပါ။
+Ask for three prices and build the total with `+=`. Then take 10% off with `*=` and add `DELIVERY = 4.99` with `+=`. Round to 2 decimals when printing:\n\n```\nItem 1: 12.5\nItem 2: 7.5\nItem 3: 20\nSubtotal: 40.0\nAfter discount: 36.0\nTo pay: 40.99\n``` ⇒ စျေးနှုန်းသုံးခု မေးပြီး စုစုပေါင်းကို `+=` ဖြင့် တည်ဆောက်ပါ။ ထို့နောက် `*=` ဖြင့် 10% လျှော့ပြီး `DELIVERY = 4.99` ကို `+=` ဖြင့် ပေါင်းပါ။ Print လုပ်သည့်အခါ ဒသမ 2 နေရာအထိ အနီးစပ်ယူပါ -\n\n```\nItem 1: 12.5\nItem 2: 7.5\nItem 3: 20\nSubtotal: 40.0\nAfter discount: 36.0\nTo pay: 40.99\n```
+Start `total = 0` and use `+=`, `*=`. ⇒ `total = 0` မှ စပြီး `+=`, `*=` ကို သုံးပါ။
+Game health ⇒ Game ကျန်းမာရေး
+A game character starts with `health = 100` (the maximum). Ask for a hit, a healing potion and a second hit. Apply them with `-=`, `+=` and `-=`, but after healing cap the health at 100 with `health = min(health, 100)`:\n\n```\nHit: 30\nPotion: 50\nHit: 45\nHealth: 55 / 100\n``` ⇒ Game ဇာတ်ကောင်တစ်ကောင်သည် `health = 100` (အများဆုံး) ဖြင့် စသည်။ ထိခိုက်မှု၊ ကုသဆေးနှင့် ဒုတိယထိခိုက်မှုကို မေးပါ။ `-=`, `+=` နှင့် `-=` ဖြင့် လုပ်ဆောင်ပါ၊ သို့သော် ကုသပြီးနောက် `health = min(health, 100)` ဖြင့် ကျန်းမာရေးကို 100 ထက် မကျော်စေပါနှင့် -\n\n```\nHit: 30\nPotion: 50\nHit: 45\nHealth: 55 / 100\n```
+Use `-=` and `+=`. ⇒ `-=` နှင့် `+=` ကို သုံးပါ။
+Cap with `min()`. ⇒ `min()` ဖြင့် ကန့်သတ်ပါ။
+`min(a, b)` gives the smaller value. ⇒ `min(a, b)` က ပိုငယ်သော တန်ဖိုးကို ပေးသည်။
+health = min(health, 100) after the potion. ⇒ ဆေးသောက်ပြီးနောက် health = min(health, 100)။
+
+// ==== Coding tasks: Lesson 4.3 ====
+Six answers ⇒ အဖြေခြောက်ခု
+With `a = 12` and `b = 20`, print `a == b`, `a != b`, `a < b`, `a > b`, `a <= b` and `a >= b` on one line:\n\n```\nFalse True True False True False\n``` ⇒ `a = 12` နှင့် `b = 20` ဖြင့် `a == b`, `a != b`, `a < b`, `a > b`, `a <= b` နှင့် `a >= b` ကို စာကြောင်းတစ်ကြောင်းတွင် print လုပ်ပါ -\n\n```\nFalse True True False True False\n```
+Six comparisons. ⇒ နှိုင်းယှဉ်ခြင်း ခြောက်ခု။
+Use what you know so far plus the comparison operators `== != < > <= >=`, chained comparisons and `math.isclose()`. ⇒ သိပြီးသမျှနှင့် နှိုင်းယှဉ်ခြင်း operator `== != < > <= >=`, chained comparison နှင့် `math.isclose()` ကို သုံးပါ။
+Six expressions separated by commas. ⇒ Comma ဖြင့် ခြားထားသော ဖော်ပြချက် ခြောက်ခု။
+Comfortable room ⇒ သက်တောင့်သက်သာ အခန်း
+A room is comfortable between 18 and 25 degrees (inclusive). With `temp = 23`, print the check using one chained comparison:\n\n```\nComfortable: True\n``` ⇒ အခန်းသည် 18 နှင့် 25 ဒီဂရီကြား (နှစ်ခုလုံး ပါ) သက်တောင့်သက်သာ ဖြစ်သည်။ `temp = 23` ဖြင့် chained comparison တစ်ခုတည်း သုံးပြီး စစ်ဆေးမှုကို print လုပ်ပါ -\n\n```\nComfortable: True\n```
+Use a chained comparison. ⇒ Chained comparison ကို သုံးပါ။
+<= includes the ends. ⇒ <= က အစွန်းများကိုလည်း ပါစေသည်။
+Alphabetical ⇒ အက္ခရာစဉ်
+Print `"apple" < "banana"`, `"apple" < "Apple"` and `"a" < "aa"` on one line:\n\n```\nTrue False True\n``` ⇒ `"apple" < "banana"`, `"apple" < "Apple"` နှင့် `"a" < "aa"` ကို စာကြောင်းတစ်ကြောင်းတွင် print လုပ်ပါ -\n\n```\nTrue False True\n```
+Three comparisons. ⇒ နှိုင်းယှဉ်ခြင်း သုံးခု။
+Capitals have smaller codes. ⇒ စာလုံးကြီးများတွင် ပိုငယ်သော code ရှိသည်။
+A shorter start is smaller. ⇒ အစတူလျှင် ပိုတိုသည်က ပိုငယ်သည်။
+Text versus number ⇒ စာသားနှင့် ဂဏန်း
+Print `"5" == 5`, `5 == 5.0` and `"5" == str(5)` on one line:\n\n```\nFalse True True\n``` ⇒ `"5" == 5`, `5 == 5.0` နှင့် `"5" == str(5)` ကို စာကြောင်းတစ်ကြောင်းတွင် print လုပ်ပါ -\n\n```\nFalse True True\n```
+str(5) is "5". ⇒ str(5) သည် "5" ဖြစ်သည်။
+Nearly 0.3 ⇒ 0.3 နီးပါး
+Print whether `0.1 * 3 == 0.3`, then whether they're close with `math.isclose()`:\n\n```\nFalse\nTrue\n``` ⇒ `0.1 * 3 == 0.3` ဟုတ်မဟုတ် print လုပ်ပါ၊ ထို့နောက် `math.isclose()` ဖြင့် နီးမနီး print လုပ်ပါ -\n\n```\nFalse\nTrue\n```
+Import `math`. ⇒ `math` ကို import လုပ်ပါ။
+Guess check ⇒ ခန့်မှန်းချက် စစ်ခြင်း
+The secret number is `SECRET = 7`. Ask for a guess and print whether it's correct, too low and too high:\n\n```\nGuess: 4\nCorrect: False\nToo low: True\nToo high: False\n``` ⇒ လျှို့ဝှက်ဂဏန်းသည် `SECRET = 7` ဖြစ်သည်။ ခန့်မှန်းချက်ကို မေးပြီး မှန်မမှန်၊ နည်းလွန်းမလွန်း၊ များလွန်းမလွန်း print လုပ်ပါ -\n\n```\nGuess: 4\nCorrect: False\nToo low: True\nToo high: False\n```
+Pass mark ⇒ အောင်မှတ်
+The pass mark is `PASS_MARK = 80` (80 passes). Ask for a score and print whether it passed:\n\n```\nScore: 79\nPassed: False\n``` ⇒ အောင်မှတ်သည် `PASS_MARK = 80` ဖြစ်သည် (80 ဆိုလျှင် အောင်သည်)။ ရမှတ်ကို မေးပြီး အောင်မအောင် print လုပ်ပါ -\n\n```\nScore: 79\nPassed: False\n```
+80 must pass. ⇒ 80 သည် အောင်ရမည်။
+Which operator includes 80? ⇒ ဘယ် operator က 80 ပါသလဲ။
+Which comes first? ⇒ ဘယ်ဟာ အရင်လာသလဲ။
+Ask for two words and print whether the first comes before the second (Python's order) and whether they're the same:\n\n```\nFirst word: pear\nSecond word: apple\nFirst comes first: False\nSame word: False\n``` ⇒ စကားလုံးနှစ်လုံး မေးပြီး ပထမက ဒုတိယထက် အရင်လာမလာ (Python ၏ အစဉ်) နှင့် တူမတူ print လုပ်ပါ -\n\n```\nFirst word: pear\nSecond word: apple\nFirst comes first: False\nSame word: False\n```
+Compare the text directly. ⇒ စာသားကို တိုက်ရိုက် နှိုင်းပါ။
+Ask for an age and print three checks: Child (under 13), Teen (13 to 19) and Adult (20 or over). Use a chained comparison for Teen:\n\n```\nAge: 15\nChild: False\nTeen: True\nAdult: False\n``` ⇒ အသက်ကို မေးပြီး စစ်ဆေးမှုသုံးခု print လုပ်ပါ - Child (13 အောက်), Teen (13 မှ 19) နှင့် Adult (20 နှင့်အထက်)။ Teen အတွက် chained comparison ကို သုံးပါ -\n\n```\nAge: 15\nChild: False\nTeen: True\nAdult: False\n```
+Test the boundaries 12, 13, 19 and 20. ⇒ နယ်နိမိတ် 12, 13, 19 နှင့် 20 ကို စမ်းပါ။
+Close enough ⇒ လုံလောက်အောင် နီးသည်
+Ask for two decimal numbers and print whether they're exactly equal and whether they're close (`math.isclose()`):\n\n```\nFirst: 0.3\nSecond: 0.30000000000000004\nExactly equal: False\nClose: True\n``` ⇒ ဒသမဂဏန်းနှစ်ခု မေးပြီး အတိအကျ ညီမညီနှင့် နီးမနီး (`math.isclose()`) print လုပ်ပါ -\n\n```\nFirst: 0.3\nSecond: 0.30000000000000004\nExactly equal: False\nClose: True\n```
+Use `==` and `math.isclose()`. ⇒ `==` နှင့် `math.isclose()` ကို သုံးပါ။
+In order? ⇒ အစဉ်လိုက်လား။
+Ask for three whole numbers and print whether they never go down (`a <= b <= c`) and whether they strictly go up (`a < b < c`):\n\n```\nA: 3\nB: 3\nC: 8\nNever goes down: True\nStrictly goes up: False\n``` ⇒ ကိန်းပြည့်သုံးခု မေးပြီး ဘယ်တော့မှ မကျမကျ (`a <= b <= c`) နှင့် အမြဲ တက်မတက် (`a < b < c`) print လုပ်ပါ -\n\n```\nA: 3\nB: 3\nC: 8\nNever goes down: True\nStrictly goes up: False\n```
+Use chained comparisons. ⇒ Chained comparison များကို သုံးပါ။
+Level by counting ⇒ ရေတွက်၍ အဆင့်တွက်ခြင်း
+Without `if`, work out a level from a score by adding comparisons (True counts as 1): `(score >= 50) + (score >= 70) + (score >= 90)`:\n\n```\nScore: 75\nLevel: 2\n``` ⇒ `if` မပါဘဲ နှိုင်းယှဉ်ခြင်းများ ပေါင်းပြီး (True ကို 1 အဖြစ် ရေသည်) ရမှတ်မှ အဆင့်ကို တွက်ပါ - `(score >= 50) + (score >= 70) + (score >= 90)` -\n\n```\nScore: 75\nLevel: 2\n```
+(score >= 50) is 1 or 0. ⇒ (score >= 50) သည် 1 သို့မဟုတ် 0 ဖြစ်သည်။
+Add three of them. ⇒ ၎င်းတို့ သုံးခုကို ပေါင်းပါ။
+Version numbers ⇒ Version နံပါတ်များ
+Ask for an old and a new version as major and minor numbers. Print whether the new one is newer, comparing `major * 1000 + minor`. Then show why text comparison fails by comparing the versions as text such as `"3.12"`:\n\n```\nOld major: 3\nOld minor: 9\nNew major: 3\nNew minor: 12\nNewer: True\nText says newer: False\n``` ⇒ Version အဟောင်းနှင့် အသစ်ကို major နှင့် minor ဂဏန်းများအဖြစ် မေးပါ။ `major * 1000 + minor` ကို နှိုင်းပြီး အသစ်က ပိုသစ်မသစ် print လုပ်ပါ။ ထို့နောက် version များကို `"3.12"` ကဲ့သို့ စာသားအဖြစ် နှိုင်းပြီး စာသားနှိုင်းယှဉ်ခြင်း အဘယ်ကြောင့် မအောင်သည်ကို ပြပါ -\n\n```\nOld major: 3\nOld minor: 9\nNew major: 3\nNew minor: 12\nNewer: True\nText says newer: False\n```
+Compare numbers for Newer. ⇒ Newer အတွက် ဂဏန်းများကို နှိုင်းပါ။
+Build the text with `str()` for the second line. ⇒ ဒုတိယစာကြောင်းအတွက် စာသားကို `str()` ဖြင့် တည်ဆောက်ပါ။
+"3.12" > "3.9" compares the characters 1 and 9. ⇒ "3.12" > "3.9" က အက္ခရာ 1 နှင့် 9 ကို နှိုင်းသည်။
+Fix: = instead of == ⇒ ပြင်ပါ - == အစား =
+This crashes with `TypeError` because `=` is used where a comparison belongs. Fix it:\n\n```\nMatch: True\n``` ⇒ နှိုင်းယှဉ်ရမည့်နေရာတွင် `=` သုံးထားသဖြင့် ဤ program သည် `TypeError` ဖြင့် ရပ်သွားသည်။ ပြင်ပါ -\n\n```\nMatch: True\n```
+Keep the variable. ⇒ Variable ကို ထားပါ။
+One = assigns. ⇒ = တစ်ခုက သတ်မှတ်သည်။
+Use == ⇒ == ကို သုံးပါ
+Fix: comparing text with a number ⇒ ပြင်ပါ - စာသားကို ဂဏန်းနှင့် နှိုင်းခြင်း
+This crashes with `TypeError`. Fix it:\n\n```\nAge: 21\nAdult: True\n``` ⇒ ဤ program သည် `TypeError` ဖြင့် ရပ်သွားသည်။ ပြင်ပါ -\n\n```\nAge: 21\nAdult: True\n```
+Speed camera ⇒ အမြန်နှုန်း ကင်မရာ
+The speed limit is `LIMIT = 50`. Ask for a speed and print whether it's over the limit, by how much (0 if not over: use `max(0, ...)`), and whether it's more than 10 over:\n\n```\nSpeed: 63\nOver the limit: True\nOver by: 13\nMore than 10 over: True\n``` ⇒ အမြန်နှုန်း ကန့်သတ်ချက်သည် `LIMIT = 50` ဖြစ်သည်။ အမြန်နှုန်းကို မေးပြီး ကန့်သတ်ချက် ကျော်မကျော်၊ ဘယ်လောက်ကျော်သည် (မကျော်လျှင် 0 - `max(0, ...)` ကို သုံးပါ) နှင့် 10 ထက် ပိုကျော်မကျော် print လုပ်ပါ -\n\n```\nSpeed: 63\nOver the limit: True\nOver by: 13\nMore than 10 over: True\n```
+Use `max()` for Over by. ⇒ Over by အတွက် `max()` ကို သုံးပါ။
+`max(a, b)` gives the larger value. ⇒ `max(a, b)` က ပိုကြီးသော တန်ဖိုးကို ပေးသည်။
+Exactly 10 over isn't more than 10. ⇒ အတိအကျ 10 ကျော်ခြင်းသည် 10 ထက် ပိုခြင်း မဟုတ်ပါ။
+Letter position ⇒ စာလုံး၏ နေရာ
+Ask for a single lower-case letter. Print whether it really is a lower-case letter (`"a" <= ch <= "z"`), its position in the alphabet (`ord(ch) - ord("a") + 1`) and whether it's in the first half (a to m):\n\n```\nLetter: k\nLower-case letter: True\nPosition: 11\nFirst half: True\n``` ⇒ စာလုံးသေးတစ်လုံး မေးပါ။ တကယ် စာလုံးသေး ဟုတ်မဟုတ် (`"a" <= ch <= "z"`)၊ အက္ခရာစဉ်တွင် ၎င်း၏ နေရာ (`ord(ch) - ord("a") + 1`) နှင့် ပထမတစ်ဝက် (a မှ m) တွင် ရှိမရှိ print လုပ်ပါ -\n\n```\nLetter: k\nLower-case letter: True\nPosition: 11\nFirst half: True\n```
+Use a chained comparison on text. ⇒ စာသားပေါ်တွင် chained comparison ကို သုံးပါ။
+Use `ord()`. ⇒ `ord()` ကို သုံးပါ။
+ord("a") is 97. ⇒ ord("a") သည် 97 ဖြစ်သည်။
+
+// ==== Coding tasks: Lesson 4.4 ====
+Truth table row ⇒ Truth table အတန်းတစ်ကြောင်း
+With `a = True` and `b = False`, print `a and b`, `a or b`, `not a` and `not b` on one line:\n\n```\nFalse True False True\n``` ⇒ `a = True` နှင့် `b = False` ဖြင့် `a and b`, `a or b`, `not a` နှင့် `not b` ကို စာကြောင်းတစ်ကြောင်းတွင် print လုပ်ပါ -\n\n```\nFalse True False True\n```
+Four expressions. ⇒ ဖော်ပြချက် လေးခု။
+Use what you know so far plus `and`, `or` and `not`. No `if` statements yet: print the results of expressions. ⇒ သိပြီးသမျှနှင့် `and`, `or`, `not` ကို သုံးပါ။ `if` statement မသုံးသေးပါနှင့် - ဖော်ပြချက်များ၏ ရလဒ်ကို print လုပ်ပါ။
+Ride check ⇒ စီးခွင့် စစ်ခြင်း
+You can ride if you're at least 120 cm tall and at least 8 years old. With `height = 135` and `age = 9`, print:\n\n```\nCan ride: True\n``` ⇒ အရပ် အနည်းဆုံး 120 cm နှင့် အသက် အနည်းဆုံး 8 နှစ် ဖြစ်လျှင် စီးနိုင်သည်။ `height = 135` နှင့် `age = 9` ဖြင့် print လုပ်ပါ -\n\n```\nCan ride: True\n```
+Use `and`. ⇒ `and` ကို သုံးပါ။
+Both must be true. ⇒ နှစ်ခုလုံး မှန်ရမည်။
+With `day = "Sunday"`, print whether it's the weekend (Saturday or Sunday):\n\n```\nWeekend: True\n``` ⇒ `day = "Sunday"` ဖြင့် ပိတ်ရက် (Saturday သို့မဟုတ် Sunday) ဟုတ်မဟုတ် print လုပ်ပါ -\n\n```\nWeekend: True\n```
+Use `or` with two full comparisons. ⇒ ပြည့်စုံသော နှိုင်းယှဉ်ခြင်းနှစ်ခုနှင့် `or` ကို သုံးပါ။
+Each side needs day == ⇒ တစ်ဘက်စီတွင် day == လိုသည်။
+With `name = ""` and `count = 0`, use `or` to print a default for each:\n\n```\nAnonymous\nnone\n``` ⇒ `name = ""` နှင့် `count = 0` ဖြင့် တစ်ခုစီအတွက် default ကို `or` သုံးပြီး print လုပ်ပါ -\n\n```\nAnonymous\nnone\n```
+Use `or`. ⇒ `or` ကို သုံးပါ။
+0 is falsy too. ⇒ 0 သည်လည်း falsy ဖြစ်သည်။
+De Morgan check ⇒ De Morgan စစ်ဆေးခြင်း
+With `a = True` and `b = False`, print `not (a and b)` and `not a or not b` to see they match:\n\n```\nTrue True\n``` ⇒ `a = True` နှင့် `b = False` ဖြင့် `not (a and b)` နှင့် `not a or not b` ကို print လုပ်ပြီး တူကြောင်း ကြည့်ပါ -\n\n```\nTrue True\n```
+Both forms. ⇒ ပုံစံနှစ်ခုလုံး။
+Leap year ⇒ ရက်ထပ်နှစ်
+A year is a leap year if it's divisible by 4 but not by 100, or if it's divisible by 400. Ask for a year and print:\n\n```\nYear: 2024\nLeap year: True\n``` ⇒ နှစ်တစ်နှစ်သည် 4 ဖြင့် စားပြတ်ပြီး 100 ဖြင့် စားမပြတ်လျှင် သို့မဟုတ် 400 ဖြင့် စားပြတ်လျှင် ရက်ထပ်နှစ် ဖြစ်သည်။ နှစ်ကို မေးပြီး print လုပ်ပါ -\n\n```\nYear: 2024\nLeap year: True\n```
+Combine `%`, `and` and `or`. ⇒ `%`, `and` နှင့် `or` ကို ပေါင်းစပ်ပါ။
+Ask for two whole numbers A and B. Print whether A / B is bigger than 1, without crashing when B is 0 (short-circuit):\n\n```\nA: 10\nB: 4\nBigger than 1: True\n``` ⇒ ကိန်းပြည့် A နှင့် B ကို မေးပါ။ B သည် 0 ဖြစ်လျှင်လည်း crash မဖြစ်ဘဲ A / B က 1 ထက် ကြီးမကြီး print လုပ်ပါ (short-circuit) -\n\n```\nA: 10\nB: 4\nBigger than 1: True\n```
+Guard the division with `and`. ⇒ စားခြင်းကို `and` ဖြင့် ကာကွယ်ပါ။
+The check must come first. ⇒ စစ်ဆေးမှုက အရင်လာရမည်။
+Club entry ⇒ ကလပ် ဝင်ခွင့်
+You can enter the club if you're 18 or over, or if you're a member aged 16 or over. Ask and print:\n\n```\nMember (yes/no): no\nAge: 17\nCan enter: False\n``` ⇒ အသက် 18 နှင့်အထက် ဖြစ်လျှင် သို့မဟုတ် အသက် 16 နှင့်အထက် အဖွဲ့ဝင် ဖြစ်လျှင် ကလပ်ထဲ ဝင်နိုင်သည်။ မေးပြီး print လုပ်ပါ -\n\n```\nMember (yes/no): no\nAge: 17\nCan enter: False\n```
+Turn the answer into a boolean with `== "yes"`. ⇒ `== "yes"` ဖြင့် အဖြေကို boolean ပြောင်းပါ။
+Use brackets to show the rule. ⇒ စည်းမျဉ်းကို ပြရန် ကွင်းများ သုံးပါ။
+Exactly one pet ⇒ အိမ်မွေးတိရစ္ဆာန် တစ်ကောင်တည်း
+Ask two yes/no questions and print whether exactly one answer is yes (one, but not both):\n\n```\nHas a cat? (yes/no) yes\nHas a dog? (yes/no) no\nExactly one pet: True\n``` ⇒ Yes/no မေးခွန်းနှစ်ခု မေးပြီး အဖြေတစ်ခုတည်းသာ yes ဟုတ်မဟုတ် (တစ်ခု၊ နှစ်ခုလုံး မဟုတ်) print လုပ်ပါ -\n\n```\nHas a cat? (yes/no) yes\nHas a dog? (yes/no) no\nExactly one pet: True\n```
+Use `and`, `or` and `not`. ⇒ `and`, `or` နှင့် `not` ကို သုံးပါ။
+cat != dog also works for booleans. ⇒ Boolean များအတွက် cat != dog လည်း ရသည်။
+A username is valid if it has 3 to 12 characters, only letters and digits (`.isalnum()`), and doesn't start with a digit. Ask for one and print whether it's valid:\n\n```\nUsername: ana99\nValid: True\n``` ⇒ Username သည် အက္ခရာ 3 မှ 12 လုံးအထိ ရှိ၊ စာလုံးနှင့် ဂဏန်းလုံးများသာ ပါပြီး (`.isalnum()`) ဂဏန်းလုံးဖြင့် မစလျှင် မှန်ကန်သည်။ တစ်ခု မေးပြီး မှန်ကန်မမှန်ကန် print လုပ်ပါ -\n\n```\nUsername: ana99\nValid: True\n```
+One expression with `and` and `not`. ⇒ `and` နှင့် `not` ပါသော ဖော်ပြချက်တစ်ခုတည်း။
+A customer gets a discount if they're under 18, 65 or over, or a student, and their total is at least 20. Ask and print:\n\n```\nAge: 30\nStudent (yes/no): yes\nTotal: 25.5\nDiscount: True\n``` ⇒ ဝယ်သူသည် အသက် 18 အောက်၊ 65 နှင့်အထက် သို့မဟုတ် ကျောင်းသား ဖြစ်ပြီး စုစုပေါင်းက အနည်းဆုံး 20 ဖြစ်လျှင် လျှော့စျေး ရသည်။ မေးပြီး print လုပ်ပါ -\n\n```\nAge: 30\nStudent (yes/no): yes\nTotal: 25.5\nDiscount: True\n```
+Use brackets around the `or` part. ⇒ `or` အပိုင်းကို ကွင်းခတ်ပါ။
+First nickname ⇒ ပထမဆုံး နာမည်ပြောင်
+Ask for three nicknames (any may be left empty). Print the first one that isn't empty, or `Anonymous` if all are empty, with one `or` chain:\n\n```\nNickname 1: Kit\nNickname 2: Zed\nNickname 3: Amy\nUsing: Kit\n``` ⇒ နာမည်ပြောင်သုံးခု မေးပါ (မည်သည့်ဟာကိုမဆို အလွတ်ထားနိုင်သည်)။ `or` ဆက်တွဲတစ်ခုဖြင့် ပထမဆုံး အလွတ်မဟုတ်သည်ကို သို့မဟုတ် အားလုံး အလွတ်ဖြစ်လျှင် `Anonymous` ကို print လုပ်ပါ -\n\n```\nNickname 1: Kit\nNickname 2: Zed\nNickname 3: Amy\nUsing: Kit\n```
+One `or` chain. ⇒ `or` ဆက်တွဲ တစ်ခု။
+Capital first? ⇒ စာလုံးကြီးဖြင့် စသလား။
+Ask for some text and print whether it starts with a capital letter (`.isupper()`), without crashing on empty text: guard with `text != "" and ...`:\n\n```\nText: Hello\nStarts with a capital: True\n``` ⇒ စာသားတစ်ခု မေးပြီး စာလုံးကြီးဖြင့် စမစ (`.isupper()`) print လုပ်ပါ၊ စာသားအလွတ်တွင် crash မဖြစ်စေရန် `text != "" and ...` ဖြင့် ကာကွယ်ပါ -\n\n```\nText: Hello\nStarts with a capital: True\n```
+Guard with `and`. ⇒ `and` ဖြင့် ကာကွယ်ပါ။
+text[0] crashes on empty text. ⇒ စာသားအလွတ်တွင် text[0] က crash ဖြစ်သည်။
+Fix: or with a bare value ⇒ ပြင်ပါ - တန်ဖိုးသက်သက်နှင့် or
+This prints `Primary: blue` instead of a boolean. Fix it so each colour is compared:\n\n```\nPrimary: False\n``` ⇒ ဤ program သည် boolean အစား `Primary: blue` ကို print သည်။ အရောင်တစ်ခုစီကို နှိုင်းယှဉ်စေရန် ပြင်ပါ -\n\n```\nPrimary: False\n```
+Keep `or`. ⇒ `or` ကို ထားပါ။
+"blue" on its own is truthy. ⇒ "blue" တစ်ခုတည်းသည် truthy ဖြစ်သည်။
+Fix: or instead of and ⇒ ပြင်ပါ - and အစား or
+To vote you must be 18 or over and registered. This says a 16-year-old can vote. Fix it:\n\n```\nCan vote: False\n``` ⇒ မဲပေးရန် အသက် 18 နှင့်အထက် ဖြစ်ပြီး စာရင်းသွင်းထားရမည်။ ဤ program က အသက် 16 နှစ်က မဲပေးနိုင်သည်ဟု ဆိုနေသည်။ ပြင်ပါ -\n\n```\nCan vote: False\n```
+Both conditions must hold. ⇒ အခြေအနေနှစ်ခုလုံး မှန်ရမည်။
+Delivery is free if the basket is at least 50 or the customer is a member, but never for express delivery. Ask and print:\n\n```\nBasket total: 42.5\nMember (yes/no): yes\nExpress (yes/no): no\nFree delivery: True\n``` ⇒ စျေးဝယ်ခြင်းက အနည်းဆုံး 50 ဖြစ်လျှင် သို့မဟုတ် ဝယ်သူက အဖွဲ့ဝင် ဖြစ်လျှင် ပို့ဆောင်ခ အခမဲ့ ဖြစ်သည်၊ သို့သော် express ပို့ဆောင်ခြင်းအတွက် ဘယ်တော့မှ အခမဲ့ မဟုတ်ပါ။ မေးပြီး print လုပ်ပါ -\n\n```\nBasket total: 42.5\nMember (yes/no): yes\nExpress (yes/no): no\nFree delivery: True\n```
+Use `and`, `or`, `not` and brackets. ⇒ `and`, `or`, `not` နှင့် ကွင်းများကို သုံးပါ။
+Rock, paper, scissors judge ⇒ ကျောက်တုံး၊ စက္ကူ၊ ကတ်ကြေး ဒိုင်လူကြီး
+Ask for two moves (`rock`, `paper` or `scissors`). Print whether it's a draw, whether player 1 wins and whether player 2 wins. Rock beats scissors, scissors beats paper, paper beats rock:\n\n```\nPlayer 1: rock\nPlayer 2: scissors\nDraw: False\nPlayer 1 wins: True\nPlayer 2 wins: False\n``` ⇒ ရွေးချယ်မှုနှစ်ခု မေးပါ (`rock`, `paper` သို့မဟုတ် `scissors`)။ သရေ ဟုတ်မဟုတ်၊ ကစားသူ 1 နိုင်မနိုင်၊ ကစားသူ 2 နိုင်မနိုင် print လုပ်ပါ။ Rock က scissors ကို၊ scissors က paper ကို၊ paper က rock ကို နိုင်သည် -\n\n```\nPlayer 1: rock\nPlayer 2: scissors\nDraw: False\nPlayer 1 wins: True\nPlayer 2 wins: False\n```
+Player 1 wins: three `and` pairs joined with `or`. ⇒ ကစားသူ 1 နိုင်သည် - `or` ဖြင့် ဆက်ထားသော `and` အတွဲသုံးတွဲ။
+Player 2 wins: neither a draw nor a player 1 win. ⇒ ကစားသူ 2 နိုင်သည် - သရေ မဟုတ်၊ ကစားသူ 1 နိုင်ခြင်းလည်း မဟုတ်။
+Player 2 wins: not draw and not p1 ⇒ ကစားသူ 2 နိုင်သည် - not draw and not p1
+
+// ==== Coding tasks: Lesson 4.5 ====
+With `a = [10, 20]` and `b = a`, print `a is b` and `a == b`:\n\n```\nTrue True\n``` ⇒ `a = [10, 20]` နှင့် `b = a` ဖြင့် `a is b` နှင့် `a == b` ကို print လုပ်ပါ -\n\n```\nTrue True\n```
+Use `is` and `==`. ⇒ `is` နှင့် `==` ကို သုံးပါ။
+Use what you know so far plus `is`, `is not`, `id()`, simple lists in square brackets, `list()` to copy one, and `+=` on lists. ⇒ သိပြီးသမျှနှင့် `is`, `is not`, `id()`, လေးထောင့်ကွင်းထဲက ရိုးရှင်းသော list များ၊ ကူးရန် `list()` နှင့် list များပေါ်က `+=` ကို သုံးပါ။
+Twins ⇒ အမြွှာများ
+With `a = [10, 20]` and `c = [10, 20]`, print `a is c` and `a == c`:\n\n```\nFalse True\n``` ⇒ `a = [10, 20]` နှင့် `c = [10, 20]` ဖြင့် `a is c` နှင့် `a == c` ကို print လုပ်ပါ -\n\n```\nFalse True\n```
+Two lists, equal items. ⇒ List နှစ်ခု၊ item များ ညီသည်။
+is checks the object. ⇒ is က object ကို စစ်သည်။
+Testing None ⇒ None ကို စစ်ခြင်း
+Set `value = None` and print `value is None`. Then set `value = 0` and print `value is None` and `value is not None`:\n\n```\nTrue\nFalse True\n``` ⇒ `value = None` သတ်မှတ်ပြီး `value is None` ကို print လုပ်ပါ။ ထို့နောက် `value = 0` သတ်မှတ်ပြီး `value is None` နှင့် `value is not None` ကို print လုပ်ပါ -\n\n```\nTrue\nFalse True\n```
+Use `is None` and `is not None`. ⇒ `is None` နှင့် `is not None` ကို သုံးပါ။
+0 is a value, not None. ⇒ 0 သည် None မဟုတ်ဘဲ တန်ဖိုးတစ်ခု ဖြစ်သည်။
+Exact types ⇒ Type အတိအကျ
+With `x = 7` and `y = True`, print `type(x) is int`, `type(y) is int` and `type(y) is bool`:\n\n```\nTrue False True\n``` ⇒ `x = 7` နှင့် `y = True` ဖြင့် `type(x) is int`, `type(y) is int` နှင့် `type(y) is bool` ကို print လုပ်ပါ -\n\n```\nTrue False True\n```
+Use `type(...) is ...`. ⇒ `type(...) is ...` ကို သုံးပါ။
+type(y) is bool, not int. ⇒ type(y) သည် int မဟုတ်ဘဲ bool ဖြစ်သည်။
+Same id ⇒ id တူသလား
+With `a = [1]`, `b = a` and `c = [1]`, print whether `a` and `b` have the same `id()`, then `a` and `c`:\n\n```\nTrue False\n``` ⇒ `a = [1]`, `b = a` နှင့် `c = [1]` ဖြင့် `a` နှင့် `b` ၏ `id()` တူမတူ၊ ထို့နောက် `a` နှင့် `c` တူမတူ print လုပ်ပါ -\n\n```\nTrue False\n```
+Use `id()`. ⇒ `id()` ကို သုံးပါ။
+c is a different list. ⇒ c သည် မတူသော list ဖြစ်သည်။
+Shared shopping list ⇒ မျှသုံးသော စျေးဝယ်စာရင်း
+With `basket = ["tea"]` and `other = basket`, add `"milk"` through `other` with `+=`. Print both names and whether they're the same list:\n\n```\n['tea', 'milk']\n['tea', 'milk']\nSame list: True\n``` ⇒ `basket = ["tea"]` နှင့် `other = basket` ဖြင့် `other` မှတစ်ဆင့် `"milk"` ကို `+=` ဖြင့် ထည့်ပါ။ အမည်နှစ်ခုလုံးနှင့် list တစ်ခုတည်း ဟုတ်မဟုတ် print လုပ်ပါ -\n\n```\n['tea', 'milk']\n['tea', 'milk']\nSame list: True\n```
+Change the list through `other`. ⇒ `other` မှတစ်ဆင့် list ကို ပြောင်းပါ။
+A real copy ⇒ တကယ့် မိတ္တူ
+With `basket = ["tea"]`, make a copy with `list()`, add `"jam"` to the copy, and print both and whether they're the same list:\n\n```\n['tea'] ['tea', 'jam'] False\n``` ⇒ `basket = ["tea"]` ဖြင့် `list()` သုံးပြီး မိတ္တူကူးကာ မိတ္တူထဲ `"jam"` ထည့်ပါ။ နှစ်ခုလုံးနှင့် list တစ်ခုတည်း ဟုတ်မဟုတ် print လုပ်ပါ -\n\n```\n['tea'] ['tea', 'jam'] False\n```
+Copy with `list()`. ⇒ `list()` ဖြင့် ကူးပါ။
+Optional middle name ⇒ ရွေးချယ်နိုင်သော အလယ်အမည်
+Ask for a middle name; an empty answer means none, stored as `None`. Print whether there is one and the stored value:\n\n```\nMiddle name: Rose\nHas middle name: True\nStored: Rose\n``` ⇒ အလယ်အမည်ကို မေးပါ။ အဖြေအလွတ်သည် မရှိဟု ဆိုလိုပြီး `None` အဖြစ် သိမ်းပါ။ ရှိမရှိနှင့် သိမ်းထားသော တန်ဖိုးကို print လုပ်ပါ -\n\n```\nMiddle name: Rose\nHas middle name: True\nStored: Rose\n```
+Store an empty answer as `None` with `or None`. ⇒ အဖြေအလွတ်ကို `or None` ဖြင့် `None` အဖြစ် သိမ်းပါ။
+Use `is not None`. ⇒ `is not None` ကို သုံးပါ။
+Equal but different types ⇒ ညီသော်လည်း type မတူ
+Ask for a whole number and a decimal. Print whether they're equal and whether their types are the same object (`type(a) is type(b)`):\n\n```\nWhole: 3\nDecimal: 3.0\nEqual: True\nSame type: False\n``` ⇒ ကိန်းပြည့်တစ်ခုနှင့် ဒသမတစ်ခု မေးပါ။ ညီမညီနှင့် ၎င်းတို့၏ type များသည် object တစ်ခုတည်း ဟုတ်မဟုတ် (`type(a) is type(b)`) print လုပ်ပါ -\n\n```\nWhole: 3\nDecimal: 3.0\nEqual: True\nSame type: False\n```
+Cast with `int()` and `float()`. ⇒ `int()` နှင့် `float()` ဖြင့် cast လုပ်ပါ။
+Compare types with `is`. ⇒ Type များကို `is` ဖြင့် နှိုင်းပါ။
+Rebinding ⇒ ပြန်ချည်ခြင်း
+With `a = [1, 2]` and `b = a`, give `a` a brand-new list `[3, 4]` with `=`. Print both and whether they're the same:\n\n```\n[3, 4] [1, 2] False\n``` ⇒ `a = [1, 2]` နှင့် `b = a` ဖြင့် `a` ကို `=` သုံးပြီး list အသစ် `[3, 4]` ပေးပါ။ နှစ်ခုလုံးနှင့် တစ်ခုတည်း ဟုတ်မဟုတ် print လုပ်ပါ -\n\n```\n[3, 4] [1, 2] False\n```
+Rebind `a` with `=`. ⇒ `a` ကို `=` ဖြင့် ပြန်ချည်ပါ။
+a = [3, 4] makes a new list. ⇒ a = [3, 4] က list အသစ် ဖြစ်စေသည်။
+b still refers to the old one. ⇒ b သည် အဟောင်းကို ညွှန်းနေဆဲ ဖြစ်သည်။
+Copy or share? ⇒ ကူးမလား မျှသုံးမလား
+With `original = [1, 2, 3]`, make `shared = original` and `copied = list(original)`. Add `[4]` to `shared` and `[5]` to `copied` with `+=`. Print all three and the two identity checks:\n\n```\n[1, 2, 3, 4]\n[1, 2, 3, 4]\n[1, 2, 3, 5]\nshared is original: True\ncopied is original: False\n``` ⇒ `original = [1, 2, 3]` ဖြင့် `shared = original` နှင့် `copied = list(original)` ဖန်တီးပါ။ `+=` ဖြင့် `shared` ထဲ `[4]`၊ `copied` ထဲ `[5]` ထည့်ပါ။ သုံးခုလုံးနှင့် identity စစ်ဆေးမှုနှစ်ခုကို print လုပ်ပါ -\n\n```\n[1, 2, 3, 4]\n[1, 2, 3, 4]\n[1, 2, 3, 5]\nshared is original: True\ncopied is original: False\n```
+Use `+=` on both. ⇒ နှစ်ခုလုံးတွင် `+=` ကို သုံးပါ။
+shared += [4] changes original too. ⇒ shared += [4] က original ကိုလည်း ပြောင်းသည်။
+copied is separate. ⇒ copied သည် သီးခြား ဖြစ်သည်။
++ versus += on lists ⇒ List များပေါ်တွင် + နှင့် +=
+With `a = [1]` and `b = a`, do `b = b + [2]` and print `a, b, a is b`. Then with `c = a`, do `c += [3]` and print `a, c, a is c`:\n\n```\n[1] [1, 2] False\n[1, 3] [1, 3] True\n``` ⇒ `a = [1]` နှင့် `b = a` ဖြင့် `b = b + [2]` လုပ်ပြီး `a, b, a is b` ကို print လုပ်ပါ။ ထို့နောက် `c = a` ဖြင့် `c += [3]` လုပ်ပြီး `a, c, a is c` ကို print လုပ်ပါ -\n\n```\n[1] [1, 2] False\n[1, 3] [1, 3] True\n```
+Use `b = b + [2]` and `c += [3]`. ⇒ `b = b + [2]` နှင့် `c += [3]` ကို သုံးပါ။
+b + [2] builds a new list, then b is rebound to it. ⇒ b + [2] က list အသစ် တည်ဆောက်ပြီး b ကို ၎င်းတွင် ပြန်ချည်သည်။
+c += [3] changes the list in place. ⇒ c += [3] က list ကို နေရာတွင်ပင် ပြောင်းသည်။
+Optional time limit ⇒ ရွေးချယ်နိုင်သော အချိန်ကန့်သတ်ချက်
+Ask for a time limit in seconds; empty means no limit (`None`). Print the stored value, whether there's no limit, and whether there's a positive limit, guarding `int()` with short-circuit `is not None and ...`:\n\n```\nTime limit: 30\nStored: 30\nNo limit: False\nPositive limit: True\n``` ⇒ အချိန်ကန့်သတ်ချက်ကို စက္ကန့်ဖြင့် မေးပါ။ အလွတ်သည် ကန့်သတ်ချက် မရှိ (`None`) ဟု ဆိုလိုသည်။ သိမ်းထားသော တန်ဖိုး၊ ကန့်သတ်ချက် မရှိ ဟုတ်မဟုတ်နှင့် အပေါင်းကန့်သတ်ချက် ရှိမရှိ print လုပ်ပါ၊ `int()` ကို short-circuit `is not None and ...` ဖြင့် ကာကွယ်ပါ -\n\n```\nTime limit: 30\nStored: 30\nNo limit: False\nPositive limit: True\n```
+Use `or None`. ⇒ `or None` ကို သုံးပါ။
+Guard the `int()` call. ⇒ `int()` ခေါ်ဆိုမှုကို ကာကွယ်ပါ။
+int(None) would crash, so the check comes first. ⇒ int(None) က crash ဖြစ်မည်ဖြစ်၍ စစ်ဆေးမှုက အရင်လာသည်။
+Fix: is for equal contents ⇒ ပြင်ပါ - အထဲပါသည်များ ညီမညီအတွက် is
+This says two lists with the same items aren't the same, because it checks identity. Fix it to compare contents:\n\n```\nSame contents: True\n``` ⇒ ဤ program သည် identity ကို စစ်သဖြင့် item တူသော list နှစ်ခုကို မတူဟု ဆိုနေသည်။ အထဲပါသည်များကို နှိုင်းစေရန် ပြင်ပါ -\n\n```\nSame contents: True\n```
+Keep both lists. ⇒ List နှစ်ခုလုံးကို ထားပါ။
+== checks the items. ⇒ == က item များကို စစ်သည်။
+Fix: == None ⇒ ပြင်ပါ - == None
+This works, but tests for `None` the wrong way. Change it to the recommended form:\n\n```\nNo answer: True\n``` ⇒ ဤ program သည် အလုပ်လုပ်သော်လည်း `None` ကို နည်းမှားဖြင့် စစ်သည်။ အကြံပြုထားသော ပုံစံသို့ ပြောင်းပါ -\n\n```\nNo answer: True\n```
+Use `is None`. ⇒ `is None` ကို သုံးပါ။
+There's only one None. ⇒ None တစ်ခုတည်းသာ ရှိသည်။
+Team template ⇒ အသင်း template
+A coach keeps a starter list `starter = ["Ana", "Bo"]`. Team A gets a copy with `list()`; team B uses the starter list directly (`team_b = starter`). Ask for a new player and add them to team B with `+=`. Print everything:\n\n```\nNew player: Cy\nStarter: ['Ana', 'Bo', 'Cy']\nTeam A: ['Ana', 'Bo']\nTeam B: ['Ana', 'Bo', 'Cy']\nTeam B shares the starter list: True\n``` ⇒ နည်းပြတစ်ဦးက စတင်စာရင်း `starter = ["Ana", "Bo"]` ကို ထားသည်။ အသင်း A က `list()` ဖြင့် မိတ္တူရပြီး အသင်း B က စတင်စာရင်းကို တိုက်ရိုက် သုံးသည် (`team_b = starter`)။ ကစားသူအသစ်ကို မေးပြီး `+=` ဖြင့် အသင်း B ထဲ ထည့်ပါ။ အားလုံးကို print လုပ်ပါ -\n\n```\nNew player: Cy\nStarter: ['Ana', 'Bo', 'Cy']\nTeam A: ['Ana', 'Bo']\nTeam B: ['Ana', 'Bo', 'Cy']\nTeam B shares the starter list: True\n```
+Copy for team A, share for team B. ⇒ အသင်း A အတွက် ကူးပါ၊ အသင်း B အတွက် မျှသုံးပါ။
+Identity detective ⇒ Identity စုံထောက်
+With `a = [1, 2]`, `b = a`, `c = [1, 2]` and `d = list(c)`, print for the pairs (a, b), (a, c) and (c, d) whether they're equal and whether they're identical. Then add `[3]` to `b` with `+=` and print `a`:\n\n```\na, b: True True\na, c: True False\nc, d: True False\n[1, 2, 3]\n``` ⇒ `a = [1, 2]`, `b = a`, `c = [1, 2]` နှင့် `d = list(c)` ဖြင့် အတွဲ (a, b), (a, c) နှင့် (c, d) တို့ ညီမညီနှင့် object တစ်ခုတည်း ဟုတ်မဟုတ် print လုပ်ပါ။ ထို့နောက် `b` ထဲ `+=` ဖြင့် `[3]` ထည့်ပြီး `a` ကို print လုပ်ပါ -\n\n```\na, b: True True\na, c: True False\nc, d: True False\n[1, 2, 3]\n```
+Use `==` and `is`. ⇒ `==` နှင့် `is` ကို သုံးပါ။
+b and a share a list. ⇒ b နှင့် a သည် list တစ်ခုကို မျှသုံးသည်။
+Two lines. ⇒ စာကြောင်းနှစ်ကြောင်း။
+
+// ==== Coding tasks: Lesson 4.6 ====
+Find the word ⇒ စကားလုံးကို ရှာပါ
+With `sentence = "Python is fun"`, print whether it contains `"fun"`, `"Fun"` and `"is"`:\n\n```\nTrue False True\n``` ⇒ `sentence = "Python is fun"` ဖြင့် `"fun"`, `"Fun"` နှင့် `"is"` ပါမပါ print လုပ်ပါ -\n\n```\nTrue False True\n```
+Three `in` checks. ⇒ `in` စစ်ဆေးမှု သုံးခု။
+Use what you know so far plus `in`, `not in`, simple lists in square brackets, and `.lower()` / `.strip()` on text. ⇒ သိပြီးသမျှနှင့် `in`, `not in`, လေးထောင့်ကွင်းထဲက ရိုးရှင်းသော list များနှင့် စာသားပေါ်က `.lower()` / `.strip()` ကို သုံးပါ။
+Case matters. ⇒ အကြီးအသေး အရေးကြီးသည်။
+Guest list ⇒ ဧည့်သည်စာရင်း
+With `guests = ["Ana", "Bo", "Cy"]`, print whether `"Bo"` is in it and whether `"Dee"` is not in it:\n\n```\nTrue True\n``` ⇒ `guests = ["Ana", "Bo", "Cy"]` ဖြင့် `"Bo"` ပါမပါနှင့် `"Dee"` မပါကြောင်း ဟုတ်မဟုတ် print လုပ်ပါ -\n\n```\nTrue True\n```
+Use `in` and `not in`. ⇒ `in` နှင့် `not in` ကို သုံးပါ။
+Pieces versus items ⇒ အပိုင်းများနှင့် item များ
+Print whether `"an"` is in the string `"banana"` and whether it's in the list `["banana"]`:\n\n```\nTrue False\n``` ⇒ `"an"` သည် string `"banana"` ထဲတွင် ပါမပါနှင့် list `["banana"]` ထဲတွင် ပါမပါ print လုပ်ပါ -\n\n```\nTrue False\n```
+Two checks. ⇒ စစ်ဆေးမှု နှစ်ခု။
+Strings find substrings. ⇒ String များက substring များကို ရှာသည်။
+Lists compare whole items. ⇒ List များက item တစ်ခုလုံးကို နှိုင်းသည်။
+Code characters ⇒ ကုဒ်၏ အက္ခရာများ
+With `code = "A7X"`, print whether it contains `"7"` and whether it contains `"x"`:\n\n```\nTrue False\n``` ⇒ `code = "A7X"` ဖြင့် `"7"` ပါမပါနှင့် `"x"` ပါမပါ print လုပ်ပါ -\n\n```\nTrue False\n```
+Lower-case x isn't there. ⇒ စာလုံးသေး x မပါပါ။
+Empty search ⇒ အလွတ်ကို ရှာခြင်း
+Print whether `""` is in `"abc"` and whether `""` is in `""`:\n\n```\nTrue True\n``` ⇒ `""` သည် `"abc"` ထဲတွင် ပါမပါနှင့် `""` သည် `""` ထဲတွင် ပါမပါ print လုပ်ပါ -\n\n```\nTrue True\n```
+The empty string is in every string. ⇒ String အလွတ်သည် string တိုင်းထဲတွင် ပါသည်။
+Even in another empty string. ⇒ အခြား string အလွတ်ထဲတွင်ပင် ပါသည်။
+Vowel? ⇒ သရလား။
+Ask for a lower-case letter and print whether it's a vowel:\n\n```\nLetter: e\nVowel: True\n``` ⇒ စာလုံးသေးတစ်လုံး မေးပြီး သရ ဟုတ်မဟုတ် print လုပ်ပါ -\n\n```\nLetter: e\nVowel: True\n```
+Use `in` with `"aeiou"`. ⇒ `in` ကို `"aeiou"` နှင့် သုံးပါ။
+A string of vowels works as the container. ⇒ သရများပါ string သည် container အဖြစ် အလုပ်လုပ်သည်။
+Ask for an email address. It looks valid if it contains `@` and `.` and no spaces:\n\n```\nEmail: ana@example.com\nLooks valid: True\n``` ⇒ Email လိပ်စာတစ်ခု မေးပါ။ `@` နှင့် `.` ပါပြီး space မပါလျှင် မှန်ကန်ပုံ ရသည် -\n\n```\nEmail: ana@example.com\nLooks valid: True\n```
+Use `in`, `not in` and `and`. ⇒ `in`, `not in` နှင့် `and` ကို သုံးပါ။
+Spam word ⇒ Spam စကားလုံး
+Ask for a message and print whether it contains `spam` in any capitals:\n\n```\nMessage: Buy SPAM now\nContains spam: True\n``` ⇒ စာတစ်စောင် မေးပြီး အကြီးအသေး မရွေး `spam` ပါမပါ print လုပ်ပါ -\n\n```\nMessage: Buy SPAM now\nContains spam: True\n```
+Use `.lower()`. ⇒ `.lower()` ကို သုံးပါ။
+On the menu ⇒ Menu တွင် ပါသလား
+With `MENU = ["tea", "coffee", "juice"]`, ask for an order and print whether it's on the menu (exact match):\n\n```\nOrder: coffee\nOn the menu: True\n``` ⇒ `MENU = ["tea", "coffee", "juice"]` ဖြင့် အော်ဒါတစ်ခု မေးပြီး menu တွင် ပါမပါ (အတိအကျ ကိုက်ညီ) print လုပ်ပါ -\n\n```\nOrder: coffee\nOn the menu: True\n```
+Use `in` with the list. ⇒ List နှင့် `in` ကို သုံးပါ။
+Matching is exact. ⇒ ကိုက်ညီမှုသည် အတိအကျ ဖြစ်သည်။
+Reserved names ⇒ ကြိုတင်သတ်မှတ်ထားသော အမည်များ
+With `RESERVED = ["admin", "root", "system"]`, ask for a username and print whether it's allowed, ignoring case:\n\n```\nUsername: Admin\nAllowed: False\n``` ⇒ `RESERVED = ["admin", "root", "system"]` ဖြင့် username တစ်ခု မေးပြီး အကြီးအသေး မခွဲဘဲ ခွင့်ပြုမပြု print လုပ်ပါ -\n\n```\nUsername: Admin\nAllowed: False\n```
+Use `not in` and `.lower()`. ⇒ `not in` နှင့် `.lower()` ကို သုံးပါ။
+Many ways to say yes ⇒ Yes ဟု ပြောနည်းများစွာ
+With `YES = ["yes", "y", "yeah", "sure"]`, ask `Do you agree? ` and print whether the answer means yes, ignoring case and surrounding spaces:\n\n```\nDo you agree? Y\nAgreed: True\n``` ⇒ `YES = ["yes", "y", "yeah", "sure"]` ဖြင့် `Do you agree? ` ဟု မေးပြီး အကြီးအသေးနှင့် ဘေးက space များ မခွဲဘဲ အဖြေက yes ဟု ဆိုလိုမလို print လုပ်ပါ -\n\n```\nDo you agree? Y\nAgreed: True\n```
+Use `.strip()`, `.lower()` and `in`. ⇒ `.strip()`, `.lower()` နှင့် `in` ကို သုံးပါ။
+Chess square ⇒ စစ်တုရင် အကွက်
+A chess square is a letter `a`-`h` followed by a digit `1`-`8`, like `e4`. Ask for one and print whether it's valid. Check the length first so short answers don't crash (and remember `""` is in every string):\n\n```\nSquare: e4\nValid: True\n``` ⇒ စစ်တုရင်အကွက်သည် `e4` ကဲ့သို့ စာလုံး `a`-`h` ၏ နောက်တွင် ဂဏန်းလုံး `1`-`8` ပါသည်။ တစ်ခု မေးပြီး မှန်ကန်မမှန်ကန် print လုပ်ပါ။ အဖြေတိုများ crash မဖြစ်စေရန် အရှည်ကို အရင်စစ်ပါ (`""` သည် string တိုင်းထဲ ပါကြောင်းလည်း သတိရပါ) -\n\n```\nSquare: e4\nValid: True\n```
+Use `len()`, `in` and `and`. ⇒ `len()`, `in` နှင့် `and` ကို သုံးပါ။
+Hidden word ⇒ ဝှက်ထားသော စကားလုံး
+Ask for a sentence and a word. Print whether the word is hidden in the sentence once spaces are removed (`.replace(" ", "")`) and case is ignored:\n\n```\nSentence: I love Python\nWord: ePy\nHidden: True\n``` ⇒ ဝါကျတစ်ကြောင်းနှင့် စကားလုံးတစ်လုံး မေးပါ။ Space များ ဖယ်ပြီး (`.replace(" ", "")`) အကြီးအသေး မခွဲလျှင် စကားလုံးသည် ဝါကျထဲတွင် ဝှက်ထားမထား print လုပ်ပါ -\n\n```\nSentence: I love Python\nWord: ePy\nHidden: True\n```
+Use `.replace()`, `.lower()` and `in`. ⇒ `.replace()`, `.lower()` နှင့် `in` ကို သုံးပါ။
+`.replace(old, new)` swaps every `old` for `new`. ⇒ `.replace(old, new)` က `old` တိုင်းကို `new` ဖြင့် အစားထိုးသည်။
+Lower-case both. ⇒ နှစ်ခုလုံးကို စာလုံးသေး ပြောင်းပါ။
+Fix: searching a number ⇒ ပြင်ပါ - ဂဏန်းထဲတွင် ရှာခြင်း
+This crashes with `TypeError`. Fix it so it checks the digits:\n\n```\nHas a 0: True\n``` ⇒ ဤ program သည် `TypeError` ဖြင့် ရပ်သွားသည်။ ဂဏန်းလုံးများကို စစ်စေရန် ပြင်ပါ -\n\n```\nHas a 0: True\n```
+Keep `number = 2026`. ⇒ `number = 2026` ကို ထားပါ။
+An int isn't a container. ⇒ Int သည် container မဟုတ်ပါ။
+Fix: wrong case ⇒ ပြင်ပါ - အကြီးအသေး မှားခြင်း
+This says `Red` isn't a known colour. Fix it so case doesn't matter:\n\n```\nKnown: True\n``` ⇒ ဤ program က `Red` ကို မသိသောအရောင်ဟု ဆိုနေသည်။ အကြီးအသေး အရေးမကြီးစေရန် ပြင်ပါ -\n\n```\nKnown: True\n```
+Keep the list and `choice`. ⇒ List နှင့် `choice` ကို ထားပါ။
+in is exact. ⇒ in က အတိအကျ ရှာသည်။
+Allergy check ⇒ ဓာတ်မတည့်မှု စစ်ခြင်း
+With `ALLERGENS = ["nuts", "milk", "egg"]`, ask for three ingredients and print whether any is an allergen (ignore case and spaces):\n\n```\nIngredient 1: flour\nIngredient 2: Milk\nIngredient 3: sugar\nContains an allergen: True\n``` ⇒ `ALLERGENS = ["nuts", "milk", "egg"]` ဖြင့် ပါဝင်ပစ္စည်းသုံးခု မေးပြီး တစ်ခုခုသည် ဓာတ်မတည့်စေသောအရာ ဟုတ်မဟုတ် print လုပ်ပါ (အကြီးအသေးနှင့် space များ မခွဲပါ) -\n\n```\nIngredient 1: flour\nIngredient 2: Milk\nIngredient 3: sugar\nContains an allergen: True\n```
+Use `in`, `or`, `.strip()` and `.lower()`. ⇒ `in`, `or`, `.strip()` နှင့် `.lower()` ကို သုံးပါ။
+Spam score ⇒ Spam ရမှတ်
+Ask for a message. Its spam score is how many of the words `free`, `winner` and `prize` it contains (any capitals): add the three `in` checks. Print the score and whether it's spam (score 2 or more):\n\n```\nMessage: You are a WINNER of a free prize\nSpam score: 3\nSpam: True\n``` ⇒ စာတစ်စောင် မေးပါ။ ၎င်း၏ spam ရမှတ်သည် `free`, `winner` နှင့် `prize` စကားလုံးများထဲက ဘယ်နှလုံး ပါသည် (အကြီးအသေး မရွေး) ဖြစ်သည် - `in` စစ်ဆေးမှုသုံးခုကို ပေါင်းပါ။ ရမှတ်နှင့် spam ဟုတ်မဟုတ် (ရမှတ် 2 သို့မဟုတ် ပိုများ) print လုပ်ပါ -\n\n```\nMessage: You are a WINNER of a free prize\nSpam score: 3\nSpam: True\n```
+Add three `in` checks. ⇒ `in` စစ်ဆေးမှုသုံးခုကို ပေါင်းပါ။
+Lower-case once and reuse it. ⇒ စာလုံးသေးကို တစ်ကြိမ် ပြောင်းပြီး ပြန်သုံးပါ။
+("free" in message) is True or False. ⇒ ("free" in message) သည် True သို့မဟုတ် False ဖြစ်သည်။
+True adds as 1. ⇒ True ကို 1 အဖြစ် ပေါင်းသည်။
+
+// ==== Coding tasks: Lesson 4.7 ====
+Brackets change it ⇒ ကွင်းများက ပြောင်းစေသည်
+Print `2 + 3 * 4`, then `(2 + 3) * 4`:\n\n```\n14\n20\n``` ⇒ `2 + 3 * 4` ကို၊ ထို့နောက် `(2 + 3) * 4` ကို print လုပ်ပါ -\n\n```\n14\n20\n```
+Use what you know so far: all the operators from this module, brackets, casting and `round()`. ⇒ သိပြီးသမျှကို သုံးပါ - ဤ module မှ operator အားလုံး၊ ကွင်းများ၊ casting နှင့် `round()`။
+* runs first. ⇒ * က အရင် run သည်။
+Brackets run before *. ⇒ ကွင်းများက * မတိုင်မီ run သည်။
+Negative squares ⇒ အနုတ်ကိန်း နှစ်ထပ်ကိန်းများ
+Print `-5 ** 2` and `(-5) ** 2` on one line:\n\n```\n-25 25\n``` ⇒ `-5 ** 2` နှင့် `(-5) ** 2` ကို စာကြောင်းတစ်ကြောင်းတွင် print လုပ်ပါ -\n\n```\n-25 25\n```
+One line. ⇒ စာကြောင်းတစ်ကြောင်း။
+** runs before the minus. ⇒ ** က အနုတ်မတိုင်မီ run သည်။
+Bracket the base. ⇒ အခြေကိန်းကို ကွင်းခတ်ပါ။
+Power tower ⇒ ထပ်ကိန်း မျှော်စင်
+Print `2 ** 3 ** 2` and `(2 ** 3) ** 2` on one line:\n\n```\n512 64\n``` ⇒ `2 ** 3 ** 2` နှင့် `(2 ** 3) ** 2` ကို စာကြောင်းတစ်ကြောင်းတွင် print လုပ်ပါ -\n\n```\n512 64\n```
+** goes right to left. ⇒ ** သည် ညာမှ ဘယ်သို့ သွားသည်။
+Brackets force the left pair first. ⇒ ကွင်းများက ဘယ်ဘက်အတွဲကို အရင်လုပ်စေသည်။
+Left to right ⇒ ဘယ်မှ ညာသို့
+Print `100 / 10 / 5` and `100 / (10 / 5)` on one line:\n\n```\n2.0 50.0\n``` ⇒ `100 / 10 / 5` နှင့် `100 / (10 / 5)` ကို စာကြောင်းတစ်ကြောင်းတွင် print လုပ်ပါ -\n\n```\n2.0 50.0\n```
+Same-level operators go left to right. ⇒ အဆင့်တူ operator များသည် ဘယ်မှ ညာသို့ သွားသည်။
+Brackets change it. ⇒ ကွင်းများက ၎င်းကို ပြောင်းစေသည်။
+Make it 19 ⇒ 19 ဖြစ်အောင် လုပ်ပါ
+Add brackets to `2 + 3 * 4 - 1` (keep the numbers and operators in the same order) so it prints:\n\n```\n19\n``` ⇒ `2 + 3 * 4 - 1` တွင် ကွင်းများ ထည့်ပြီး (ဂဏန်းနှင့် operator များကို အစဉ်မပြောင်းဘဲ ထားပါ) ဤသို့ print စေပါ -\n\n```\n19\n```
+Only add brackets. ⇒ ကွင်းများကိုသာ ထည့်ပါ။
+Which addition should happen first? ⇒ ဘယ်ပေါင်းခြင်းက အရင်ဖြစ်သင့်သလဲ။
+(2 + 3) * 4 is 20. ⇒ (2 + 3) * 4 သည် 20 ဖြစ်သည်။
+Celsius to Fahrenheit ⇒ Celsius မှ Fahrenheit သို့
+Ask for a temperature in Celsius and print it in Fahrenheit, `c * 9 / 5 + 32`:\n\n```\nCelsius: 25\nFahrenheit: 77.0\n``` ⇒ အပူချိန်ကို Celsius ဖြင့် မေးပြီး Fahrenheit ဖြင့် print လုပ်ပါ၊ `c * 9 / 5 + 32` -\n\n```\nCelsius: 25\nFahrenheit: 77.0\n```
+One expression. ⇒ ဖော်ပြချက်တစ်ခု။
+c * 9 / 5 + 32 needs no brackets. ⇒ c * 9 / 5 + 32 တွင် ကွင်း မလိုပါ။
+Use float(). ⇒ float() ကို သုံးပါ။
+Fahrenheit to Celsius ⇒ Fahrenheit မှ Celsius သို့
+Ask for a temperature in Fahrenheit and print it in Celsius, `(f - 32) * 5 / 9`, rounded to 1 decimal:\n\n```\nFahrenheit: 98.6\nCelsius: 37.0\n``` ⇒ အပူချိန်ကို Fahrenheit ဖြင့် မေးပြီး Celsius ဖြင့် ဒသမ 1 နေရာအထိ အနီးစပ်ယူကာ print လုပ်ပါ၊ `(f - 32) * 5 / 9` -\n\n```\nFahrenheit: 98.6\nCelsius: 37.0\n```
+Bracket the subtraction. ⇒ နုတ်ခြင်းကို ကွင်းခတ်ပါ။
+(f - 32) must happen first. ⇒ (f - 32) က အရင်ဖြစ်ရမည်။
+Average of two ⇒ နှစ်ခု၏ ပျမ်းမျှ
+Ask for two numbers and print their average:\n\n```\nA: 7\nB: 10\nAverage: 8.5\n``` ⇒ ဂဏန်းနှစ်ခု မေးပြီး ၎င်းတို့၏ ပျမ်းမျှကို print လုပ်ပါ -\n\n```\nA: 7\nB: 10\nAverage: 8.5\n```
+Bracket the sum. ⇒ ပေါင်းလဒ်ကို ကွင်းခတ်ပါ။
+a + b / 2 halves only b. ⇒ a + b / 2 က b ကိုသာ တစ်ဝက်လုပ်သည်။
+and before or ⇒ or မတိုင်မီ and
+With `age = 70`, `member = False` and `total = 10`, print `age >= 65 or member and total > 50`, then `(age >= 65 or member) and total > 50`:\n\n```\nTrue\nFalse\n``` ⇒ `age = 70`, `member = False` နှင့် `total = 10` ဖြင့် `age >= 65 or member and total > 50` ကို၊ ထို့နောက် `(age >= 65 or member) and total > 50` ကို print လုပ်ပါ -\n\n```\nTrue\nFalse\n```
+and runs first in the first line. ⇒ ပထမစာကြောင်းတွင် and က အရင် run သည်။
+Brackets make or run first. ⇒ ကွင်းများက or ကို အရင် run စေသည်။
+Discounted price ⇒ လျှော့ပြီးစျေးနှုန်း
+Ask for a price and a discount percentage. Print the price to pay, `price - price * pct / 100`, rounded to 2 decimals:\n\n```\nPrice: 80\nDiscount (%): 15\nTo pay: 68.0\n``` ⇒ စျေးနှုန်းနှင့် လျှော့စျေးရာခိုင်နှုန်းကို မေးပါ။ ပေးရမည့်စျေး `price - price * pct / 100` ကို ဒသမ 2 နေရာအထိ အနီးစပ်ယူကာ print လုပ်ပါ -\n\n```\nPrice: 80\nDiscount (%): 15\nTo pay: 68.0\n```
+* and / run before -. ⇒ * နှင့် / က - မတိုင်မီ run သည်။
+No brackets needed. ⇒ ကွင်းများ မလိုပါ။
+Quadratic root ⇒ နှစ်ထပ်ညီမျှခြင်း၏ အဖြေ
+Ask for whole numbers a, b and c and print one root of `ax² + bx + c = 0`: `(-b + (b ** 2 - 4 * a * c) ** 0.5) / (2 * a)`:\n\n```\na: 1\nb: -3\nc: 2\nRoot: 2.0\n``` ⇒ ကိန်းပြည့် a, b နှင့် c ကို မေးပြီး `ax² + bx + c = 0` ၏ အဖြေတစ်ခုကို print လုပ်ပါ - `(-b + (b ** 2 - 4 * a * c) ** 0.5) / (2 * a)` -\n\n```\na: 1\nb: -3\nc: 2\nRoot: 2.0\n```
+Bracket the numerator and the denominator. ⇒ ပိုင်းဝေနှင့် ပိုင်းခြေကို ကွင်းခတ်ပါ။
+(b ** 2 - 4 * a * c) ** 0.5 is the square root part. ⇒ (b ** 2 - 4 * a * c) ** 0.5 သည် နှစ်ထပ်ကိန်းရင်း အပိုင်း ဖြစ်သည်။
+Divide by (2 * a), with brackets. ⇒ ကွင်းများနှင့် (2 * a) ဖြင့် စားပါ။
+Ask for a weight in kg and a height in cm. Print the BMI, `weight / (height / 100) ** 2`, rounded to 1 decimal:\n\n```\nWeight (kg): 70\nHeight (cm): 175\nBMI: 22.9\n``` ⇒ အလေးချိန်ကို kg ဖြင့်၊ အရပ်ကို cm ဖြင့် မေးပါ။ BMI ဖြစ်သော `weight / (height / 100) ** 2` ကို ဒသမ 1 နေရာအထိ အနီးစပ်ယူကာ print လုပ်ပါ -\n\n```\nWeight (kg): 70\nHeight (cm): 175\nBMI: 22.9\n```
+Bracket the conversion to metres. ⇒ မီတာသို့ ပြောင်းခြင်းကို ကွင်းခတ်ပါ။
+Without brackets, ** would square only 100. ⇒ ကွင်းများမပါလျှင် ** က 100 ကိုသာ နှစ်ထပ်ကိန်းတင်မည်။
+Fully bracketed ⇒ ကွင်းအပြည့်ခတ်ခြင်း
+Print `3 + 4 * 2 ** 2 - 6 / 3`. Then print the same expression with brackets showing every step Python takes, and whether the two are equal:\n\n```\n17.0\n17.0\nTrue\n``` ⇒ `3 + 4 * 2 ** 2 - 6 / 3` ကို print လုပ်ပါ။ ထို့နောက် Python လုပ်သော အဆင့်တိုင်းကို ပြသည့် ကွင်းများနှင့် ထိုဖော်ပြချက်ကိုပင် print လုပ်ပြီး နှစ်ခု ညီမညီ print လုပ်ပါ -\n\n```\n17.0\n17.0\nTrue\n```
+Bracket the power, the product and the division. ⇒ ထပ်ကိန်း၊ မြှောက်လဒ်နှင့် စားခြင်းကို ကွင်းခတ်ပါ။
+2 ** 2 first, then 4 * 4, then 6 / 3. ⇒ 2 ** 2 အရင်၊ ထို့နောက် 4 * 4၊ ထို့နောက် 6 / 3။
+Fix: squaring -3 ⇒ ပြင်ပါ - -3 ကို နှစ်ထပ်ကိန်းတင်ခြင်း
+This should print the square of -3 but prints -9. Fix it:\n\n```\nSquare of -3: 9\n``` ⇒ ဤ program သည် -3 ၏ နှစ်ထပ်ကိန်းကို print သင့်သော်လည်း -9 ကို print သည်။ ပြင်ပါ -\n\n```\nSquare of -3: 9\n```
+Keep `** 2`. ⇒ `** 2` ကို ထားပါ။
+Fix: and before or ⇒ ပြင်ပါ - or မတိုင်မီ and
+You can enter if you're a member or an adult, and you must have a ticket. This lets in a member without a ticket. Fix it:\n\n```\nCan enter: False\n``` ⇒ အဖွဲ့ဝင် သို့မဟုတ် အရွယ်ရောက်သူ ဖြစ်လျှင် ဝင်နိုင်ပြီး လက်မှတ်လည်း ရှိရမည်။ ဤ program က လက်မှတ်မပါသော အဖွဲ့ဝင်ကို ဝင်ခွင့်ပေးနေသည်။ ပြင်ပါ -\n\n```\nCan enter: False\n```
+and runs before or. ⇒ and က or မတိုင်မီ run သည်။
+Bracket the or part. ⇒ or အပိုင်းကို ကွင်းခတ်ပါ။
+A bill has two dishes (price and quantity each), a service charge of `SERVICE = 12.5` percent, and is split between some people. Print what each person pays, rounded to 2 decimals, with one expression:\n\n```\nDish 1 price: 12.5\nDish 1 quantity: 2\nDish 2 price: 8\nDish 2 quantity: 1\nPeople: 3\nEach pays: 12.38\n``` ⇒ ငွေတောင်းခံလွှာတွင် ဟင်းပွဲနှစ်ပွဲ (တစ်ခုစီ၏ စျေးနှုန်းနှင့် အရေအတွက်)၊ ဝန်ဆောင်ခ `SERVICE = 12.5` ရာခိုင်နှုန်း ပါပြီး လူအချို့ကြား ခွဲပေးသည်။ တစ်ယောက်ပေးရမည့် ငွေကို ဖော်ပြချက်တစ်ခုတည်းဖြင့် ဒသမ 2 နေရာအထိ အနီးစပ်ယူကာ print လုပ်ပါ -\n\n```\nDish 1 price: 12.5\nDish 1 quantity: 2\nDish 2 price: 8\nDish 2 quantity: 1\nPeople: 3\nEach pays: 12.38\n```
+One expression for the amount. ⇒ ပမာဏအတွက် ဖော်ပြချက်တစ်ခုတည်း။
+(p1 * q1 + p2 * q2) is the subtotal. ⇒ (p1 * q1 + p2 * q2) သည် ခွဲစုစုပေါင်း ဖြစ်သည်။
+Multiply by (1 + SERVICE / 100), then divide by people. ⇒ (1 + SERVICE / 100) ဖြင့် မြှောက်ပြီး လူဦးရေဖြင့် စားပါ။
+Ask for two points (whole-number coordinates). Print the straight-line distance `((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5`, rounded to 2 decimals, and the grid distance `abs(x2 - x1) + abs(y2 - y1)`:\n\n```\nx1: 1\ny1: 2\nx2: 4\ny2: 6\nStraight line: 5.0\nGrid distance: 7\n``` ⇒ အမှတ်နှစ်ခု (ကိန်းပြည့် ကိုဩဒိနိတ်) ကို မေးပါ။ မျဉ်းဖြောင့်အကွာအဝေး `((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5` ကို ဒသမ 2 နေရာအထိ အနီးစပ်ယူပြီး၊ grid အကွာအဝေး `abs(x2 - x1) + abs(y2 - y1)` ကိုပါ print လုပ်ပါ -\n\n```\nx1: 1\ny1: 2\nx2: 4\ny2: 6\nStraight line: 5.0\nGrid distance: 7\n```
+Bracket every difference. ⇒ ခြားနားချက်တိုင်းကို ကွင်းခတ်ပါ။
+`abs(x)` gives the size of x without its sign. ⇒ `abs(x)` က x ၏ လက္ခဏာမပါသော အရွယ်အစားကို ပေးသည်။
+Bracket the whole sum before ** 0.5. ⇒ ** 0.5 မတိုင်မီ ပေါင်းလဒ်တစ်ခုလုံးကို ကွင်းခတ်ပါ။
+
+// ==== Practical tests and project ====
+Ask for the hour now (0 to 23) and a number of hours to add. Print the new hour, how many days later it is, and whether the new hour is in the morning (before 12):\n\n```\nHour now: 22\nHours to add: 5\nNew hour: 3\nDays later: 1\nMorning: True\n``` ⇒ ယခုနာရီ (0 မှ 23) နှင့် ပေါင်းမည့် နာရီအရေအတွက်ကို မေးပါ။ နာရီအသစ်၊ နောက်ဘယ်နှရက် ဖြစ်သည်နှင့် နာရီအသစ်သည် မနက်ပိုင်း (12 မတိုင်မီ) ဟုတ်မဟုတ် print လုပ်ပါ -\n\n```\nHour now: 22\nHours to add: 5\nNew hour: 3\nDays later: 1\nMorning: True\n```
+Use `%` and `//`. ⇒ `%` နှင့် `//` ကို သုံးပါ။
+Use a comparison for Morning. ⇒ Morning အတွက် နှိုင်းယှဉ်ခြင်းကို သုံးပါ။
+Use only what Modules 1 to 4 taught: variables, input and casting, strings, booleans, `None`, simple lists, and every operator from this module. ⇒ Module 1 မှ 4 အထိ သင်ခဲ့သည်များကိုသာ သုံးပါ - variable၊ input နှင့် casting၊ string၊ boolean၊ `None`၊ ရိုးရှင်းသော list များနှင့် ဤ module မှ operator အားလုံး။
+Your program is tested with other typed answers too. ⇒ သင့် program ကို အခြားရိုက်ထည့်သော အဖြေများဖြင့်လည်း စမ်းသည်။
+With `INVITED = ["ana", "bo", "cy"]`, ask for a name (any capitals, spaces allowed around it) and an optional guest's name (empty means none, stored as `None`). Print whether the person is invited, whether they're bringing a guest, and how many people that is (0 if not invited), using booleans as numbers:\n\n```\nName: Bo\nGuest's name (empty if none): Dee\nInvited: True\nBringing a guest: True\nPeople: 2\n``` ⇒ `INVITED = ["ana", "bo", "cy"]` ဖြင့် အမည်တစ်ခု (အကြီးအသေး မရွေး၊ ဘေးတွင် space ခွင့်ပြုသည်) နှင့် ရွေးချယ်နိုင်သော ဧည့်သည်၏ အမည် (အလွတ်သည် မရှိဟု ဆိုလိုပြီး `None` အဖြစ် သိမ်းပါ) ကို မေးပါ။ ထိုသူ ဖိတ်ထားမထား၊ ဧည့်သည် ခေါ်လာမလာနှင့် လူဘယ်နှယောက် ဖြစ်သည် (မဖိတ်ထားလျှင် 0) ကို boolean များကို ဂဏန်းအဖြစ် သုံးပြီး print လုပ်ပါ -\n\n```\nName: Bo\nGuest's name (empty if none): Dee\nInvited: True\nBringing a guest: True\nPeople: 2\n```
+Use `in`, `.strip()`, `.lower()`. ⇒ `in`, `.strip()`, `.lower()` ကို သုံးပါ။
+Use `or None` and `is not None`. ⇒ `or None` နှင့် `is not None` ကို သုံးပါ။
+People = invited × (1 + bringing a guest). ⇒ လူဦးရေ = invited × (1 + bringing a guest)။
+invited * (1 + bringing): True counts as 1. ⇒ invited * (1 + bringing) - True ကို 1 အဖြစ် ရေသည်။
+This program has three operator bugs: the average is missing brackets, a bonus uses `=+`, and the pass rule uses `or` where every condition must hold. A student passes when the final mark is at least `PASS` **and** every test is at least 40. Fix it so it prints (for `60`, `70`, `80`):\n\n```\nTest 1: 60\nTest 2: 70\nTest 3: 80\nFinal: 75.0\nPassed: True\n``` ⇒ ဤ program တွင် operator bug သုံးခု ရှိသည် - ပျမ်းမျှတွင် ကွင်းများ မပါ၊ bonus က `=+` ကို သုံးထား၊ အောင်စည်းမျဉ်းက အခြေအနေတိုင်း မှန်ရမည့်နေရာတွင် `or` ကို သုံးထားသည်။ နောက်ဆုံးရမှတ်က အနည်းဆုံး `PASS` ဖြစ်**ပြီး** စာမေးပွဲတိုင်းက အနည်းဆုံး 40 ဖြစ်မှ ကျောင်းသား အောင်သည်။ (`60`, `70`, `80` အတွက်) ဤသို့ print စေရန် ပြင်ပါ -\n\n```\nTest 1: 60\nTest 2: 70\nTest 3: 80\nFinal: 75.0\nPassed: True\n```
+Keep `PASS` and the bonus of 5. ⇒ `PASS` နှင့် bonus 5 ကို ထားပါ။
+Bracket the sum before dividing. ⇒ မစားမီ ပေါင်းလဒ်ကို ကွင်းခတ်ပါ။
+Every condition must hold: use and. ⇒ အခြေအနေတိုင်း မှန်ရမည် - and ကို သုံးပါ။
+Build a two-number calculator that shows every arithmetic operator at work, then compares and checks the numbers. It brings together everything from Module 4: arithmetic, assignment, comparison, logical, identity and membership operators, and operator precedence, including a short-circuit trick so that dividing by zero never crashes. ⇒ တွက်ချက်မှု operator တိုင်း အလုပ်လုပ်ပုံကို ပြပြီး ဂဏန်းများကို နှိုင်းယှဉ်စစ်ဆေးသော ဂဏန်းနှစ်လုံး ဂဏန်းတွက်စက်ကို တည်ဆောက်ပါ။ Module 4 မှ အရာအားလုံးကို ပေါင်းစည်းသည် - တွက်ချက်မှု၊ assignment၊ နှိုင်းယှဉ်ခြင်း၊ logical, identity နှင့် membership operator များ၊ operator precedence၊ သုညဖြင့် စားလျှင် ဘယ်တော့မှ crash မဖြစ်စေသော short-circuit နည်းလမ်း။
+A constant `WIDTH = 30` used for every border. ⇒ ဘောင်တိုင်းအတွက် သုံးသော constant `WIDTH = 30`။
+Asks for two numbers with `float()`, using the prompts shown below. ⇒ အောက်တွင် ပြထားသော prompt များဖြင့် ဂဏန်းနှစ်ခုကို `float()` ဖြင့် မေးသည်။
+Prints one line per operator in the form `a op b = result`, and `a ** 2` for the power line. ⇒ Operator တစ်ခုလျှင် စာကြောင်းတစ်ကြောင်းကို `a op b = result` ပုံစံဖြင့် print ပြီး ထပ်ကိန်းစာကြောင်းအတွက် `a ** 2` ကို သုံးသည်။
+When the second number is 0, the `/`, `//` and `%` lines show `None` instead of crashing. Use `safe = b != 0 or None`, then `safe and a / b`: if b is 0, `safe` is `None` and the division never runs. ⇒ ဒုတိယဂဏန်းသည် 0 ဖြစ်လျှင် `/`, `//` နှင့် `%` စာကြောင်းများက crash ဖြစ်မည့်အစား `None` ပြသည်။ `safe = b != 0 or None` ကို၊ ထို့နောက် `safe and a / b` ကို သုံးပါ - b သည် 0 ဖြစ်လျှင် `safe` သည် `None` ဖြစ်ပြီး စားခြင်းကို ဘယ်တော့မှ မ run ပါ။
+Prints whether the numbers are equal, whether the first is bigger, whether both are positive and whether both are whole numbers (`.is_integer()`). ⇒ ဂဏန်းများ ညီမညီ၊ ပထမက ပိုကြီးမကြီး၊ နှစ်ခုလုံး အပေါင်း ဟုတ်မဟုတ်၊ နှစ်ခုလုံး ကိန်းပြည့် ဟုတ်မဟုတ် (`.is_integer()`) ကို print သည်။
+Use only what Modules 1 to 4 taught (no `if`). ⇒ Module 1 မှ 4 အထိ သင်ခဲ့သည်များကိုသာ သုံးပါ (`if` မသုံးရ)။
+Apply all seven arithmetic operators to typed numbers. ⇒ ရိုက်ထည့်ထားသော ဂဏန်းများပေါ်တွင် တွက်ချက်မှု operator ခုနစ်မျိုးလုံး သုံးပါ။
+Compare numbers and combine checks with logical operators. ⇒ ဂဏန်းများကို နှိုင်းပြီး စစ်ဆေးမှုများကို logical operator များဖြင့် ပေါင်းစပ်ပါ။
+Use short-circuit evaluation to avoid dividing by zero. ⇒ သုညဖြင့် စားခြင်းကို ရှောင်ရန် short-circuit evaluation ကို သုံးပါ။
+Lay out a clear report with a constant width. ⇒ အကျယ်ကို constant ဖြင့် ထားပြီး ရှင်းလင်းသော အစီရင်ခံစာ စီစဉ်ပါ။
+Two questions. ⇒ မေးခွန်းနှစ်ခု။
+A bordered title. ⇒ ဘောင်ခတ်ထားသော ခေါင်းစဉ်။
+Seven calculation lines. ⇒ တွက်ချက်မှု စာကြောင်းခုနစ်ကြောင်း။
+A divider, then four checks. ⇒ ခြားမျဉ်း၊ ထို့နောက် စစ်ဆေးမှုလေးခု။
+Safe division by zero. ⇒ သုညဖြင့် စားခြင်းကို ဘေးကင်းစွာ ကိုင်တွယ်ခြင်း။
+Create `calculator.py`: a docstring, then `WIDTH = 30`. ⇒ `calculator.py` ကို ဖန်တီးပါ - docstring၊ ထို့နောက် `WIDTH = 30`။
+Ask for the two numbers with `float(input(...))`. ⇒ ဂဏန်းနှစ်ခုကို `float(input(...))` ဖြင့် မေးပါ။
+Make the borders: `"=" * WIDTH` and `"-" * WIDTH`. ⇒ ဘောင်များကို ဖန်တီးပါ - `"=" * WIDTH` နှင့် `"-" * WIDTH`။
+Work out `safe = b != 0 or None` (precedence: the comparison runs before `or`). ⇒ `safe = b != 0 or None` ကို တွက်ပါ (precedence - နှိုင်းယှဉ်ခြင်းက `or` မတိုင်မီ run သည်)။
+Print the seven calculation lines, using `safe and ...` for the three divisions. ⇒ တွက်ချက်မှု စာကြောင်းခုနစ်ကြောင်းကို print လုပ်ပါ၊ စားခြင်းသုံးမျိုးအတွက် `safe and ...` ကို သုံးပါ။
+Print the four checks with `==`, `>`, `and` and `.is_integer()`. ⇒ စစ်ဆေးမှုလေးခုကို `==`, `>`, `and` နှင့် `.is_integer()` ဖြင့် print လုပ်ပါ။
+Test with the sample input, then with a 0 and with negative and decimal numbers. ⇒ နမူနာ input ဖြင့် စမ်းပါ၊ ထို့နောက် 0၊ အနုတ်နှင့် ဒသမဂဏန်းများဖြင့် စမ်းပါ။
+Run with `17` and `5` and compare every line with the expected output. ⇒ `17` နှင့် `5` ဖြင့် run ပြီး စာကြောင်းတိုင်းကို မျှော်လင့်ထားသော output နှင့် နှိုင်းယှဉ်ပါ။
+Try `7.5` and `0`: the three division lines must show `None`, and nothing may crash. ⇒ `7.5` နှင့် `0` ကို စမ်းပါ - စားခြင်းစာကြောင်းသုံးကြောင်းက `None` ပြရမည်ဖြစ်ပြီး ဘာမှ crash မဖြစ်ရပါ။
+Try `-3` and `2`: check `//` and `%` with a negative number. ⇒ `-3` နှင့် `2` ကို စမ်းပါ - အနုတ်ဂဏန်းဖြင့် `//` နှင့် `%` ကို စစ်ပါ။
+Correct output for other inputs, including 0 and negatives (25%). ⇒ 0 နှင့် အနုတ်များအပါအဝင် အခြား input များအတွက် မှန်ကန်သော output (25%)။
+Operators, short-circuiting and checks used as required (20%). ⇒ Operator, short-circuit နှင့် စစ်ဆေးမှုများကို လိုအပ်သည့်အတိုင်း သုံးထားခြင်း (20%)။
+Docstring, comments, the constant and clean layout (15%). ⇒ Docstring၊ comment၊ constant နှင့် သပ်ရပ်သော layout (15%)။
+
+// ==== Module exam ====
+7 // 3 is 2 whole times, leaving 1. ⇒ 7 // 3 သည် အကြိမ်ပြည့် 2 ဖြစ်ပြီး 1 ကျန်သည်။
+% (the remainder) comes first here. ⇒ ဤနေရာတွင် % (အကြွင်း) က အရင်လာသည်။
+A negative power is one over the power: 1 / 4. ⇒ အနုတ်ထပ်ကိန်းသည် 1 ကို ထိုထပ်ကိန်းဖြင့် စားခြင်း ဖြစ်သည် - 1 / 4။
+The minus is on the exponent, not the result. ⇒ အနုတ်သည် ရလဒ်ပေါ်တွင် မဟုတ်ဘဲ ထပ်ကိန်းပေါ်တွင် ရှိသည်။
+2 ** 2 would be 4; the power is -2. ⇒ 2 ** 2 ဆိုလျှင် 4 ဖြစ်မည်။ ထပ်ကိန်းသည် -2 ဖြစ်သည်။
+-2.25 rounded down is -3. ⇒ -2.25 ကို အောက်သို့ယူလျှင် -3 ဖြစ်သည်။
+// rounds down, towards minus infinity. ⇒ // က အောက်သို့၊ အနုတ်အနန္တဘက်သို့ ယူသည်။
+Which operator always gives a float? ⇒ ဘယ် operator က အမြဲ float ပေးသလဲ။
+True division always returns a float. ⇒ တကယ့်စားခြင်းက အမြဲ float ပြန်ပေးသည်။
+// of two ints is an int. ⇒ Int နှစ်ခု၏ // သည် int ဖြစ်သည်။
+% of two ints is an int. ⇒ Int နှစ်ခု၏ % သည် int ဖြစ်သည်။
+** of two positive ints is an int. ⇒ အပေါင်း int နှစ်ခု၏ ** သည် int ဖြစ်သည်။
+Floor division by zero raises ZeroDivisionError. ⇒ သုညဖြင့် floor division လုပ်လျှင် ZeroDivisionError ဖြစ်သည်။
+Complete the code so it prints `1`. ⇒ `1` ကို print စေရန် code ကို ဖြည့်ပါ။
+10 divided by 3 leaves a remainder of 1. ⇒ 10 ကို 3 ဖြင့် စားလျှင် အကြွင်း 1 ကျန်သည်။
+3 squared is 9, minus 1 is 8. ⇒ 3 ၏ နှစ်ထပ်ကိန်းသည် 9၊ 1 နုတ်လျှင် 8 ဖြစ်သည်။
+**= squares, it doesn't double. ⇒ **= က နှစ်ဆမလုပ်ဘဲ နှစ်ထပ်ကိန်းတင်သည်။
+The power comes first: 9 - 1. ⇒ ထပ်ကိန်းက အရင်လာသည် - 9 - 1။
+"ab" repeated twice. ⇒ "ab" ကို နှစ်ကြိမ် ထပ်ထားသည်။
+The whole string "ab" is repeated. ⇒ String "ab" တစ်ခုလုံးကို ထပ်သည်။
+/= is true division, giving 2.5. ⇒ /= သည် တကယ့်စားခြင်း ဖြစ်ပြီး 2.5 ပေးသည်။
+/= doesn't floor. ⇒ /= က အောက်သို့ မယူပါ။
+10 / 4 is 2.5 exactly. ⇒ 10 / 4 သည် 2.5 အတိအကျ ဖြစ်သည်။
+y has no value yet, so it can't be increased. ⇒ y တွင် တန်ဖိုး မရှိသေးသဖြင့် မတိုးနိုင်ပါ။
+What is `x` after `x = 7` and `x //= 2`? ⇒ `x = 7` နှင့် `x //= 2` ပြီးနောက် `x` သည် ဘာလဲ။
+7 // 2 is 3. ⇒ 7 // 2 သည် 3 ဖြစ်သည်။
+//= floors the result. ⇒ //= က ရလဒ်ကို အောက်သို့ ယူသည်။
+That's x *= 2. ⇒ ၎င်းသည် x *= 2 ဖြစ်သည်။
+That's x %= 2. ⇒ ၎င်းသည် x %= 2 ဖြစ်သည်။
+Complete the code so it prints `5`. ⇒ `5` ကို print စေရန် code ကို ဖြည့်ပါ။
+1 + 4 is 5. ⇒ 1 + 4 သည် 5 ဖြစ်သည်။
+>= includes equal values; > doesn't. ⇒ >= က ညီသောတန်ဖိုးများ ပါသည်။ > က မပါပါ။
+10 isn't greater than itself. ⇒ 10 သည် ၎င်းကိုယ်တိုင်ထက် မကြီးပါ။
+10 >= 10 is True. ⇒ 10 >= 10 သည် True ဖြစ်သည်။
+Capital letters have smaller codes than lower-case ones. ⇒ စာလုံးကြီးများတွင် စာလုံးသေးများထက် ပိုငယ်သော code ရှိသည်။
+ord("B") is 66, ord("a") is 97. ⇒ ord("B") သည် 66၊ ord("a") သည် 97 ဖြစ်သည်။
+Strings can be ordered. ⇒ String များကို အစဉ်စီနိုင်သည်။
+Both parts of the chain are true. ⇒ ဆက်တွဲ၏ အပိုင်းနှစ်ခုလုံး မှန်သည်။
+<= includes 15. ⇒ <= က 15 ပါသည်။
+Chained comparisons are allowed. ⇒ Chained comparison များကို ခွင့်ပြုသည်။
+What's the safe way to compare two floats? ⇒ Float နှစ်ခုကို နှိုင်းရန် ဘေးကင်းသောနည်းက ဘာလဲ။
+isclose() allows for tiny rounding errors. ⇒ isclose() က အနီးစပ်ယူမှု အမှားသေးသေးများကို ခွင့်ပြုသည်။
+Rounding errors can make == fail. ⇒ အနီးစပ်ယူမှု အမှားများကြောင့် == မအောင်နိုင်ပါ။
+is compares objects. ⇒ is က object များကို နှိုင်းသည်။
+The text forms have the same rounding problem. ⇒ စာသားပုံစံများတွင်လည်း အနီးစပ်ယူမှု ပြဿနာ တူတူ ရှိသည်။
+A str can't be ordered against an int. ⇒ Str ကို int နှင့် အစဉ်မစီနိုင်ပါ။
+7 and 7.0 have the same value. ⇒ 7 နှင့် 7.0 သည် တန်ဖိုးတူသည်။
+or returns the first truthy value, or the last one. ⇒ or က ပထမဆုံး truthy တန်ဖိုး သို့မဟုတ် နောက်ဆုံးတစ်ခုကို ပြန်ပေးသည်။
+or keeps going past falsy values. ⇒ or က falsy တန်ဖိုးများကို ကျော်ပြီး ဆက်သွားသည်။
+0 is falsy, so or moves on. ⇒ 0 သည် falsy ဖြစ်သဖြင့် or က ဆက်သွားသည်။
+(not True) and False is False and False. ⇒ (not True) and False သည် False and False ဖြစ်သည်။
+not binds tighter than and. ⇒ not က and ထက် ပိုအရင် တွဲသည်။
+The left side is True, so or stops before dividing. ⇒ ဘယ်ဘက်သည် True ဖြစ်သဖြင့် or က မစားမီ ရပ်သည်။
+x == 0 is True. ⇒ x == 0 သည် True ဖြစ်သည်။
+What does `a and b` return when `a` is falsy? ⇒ `a` သည် falsy ဖြစ်လျှင် `a and b` က ဘာ ပြန်ပေးသလဲ။
+and stops at the first falsy value and returns it. ⇒ and က ပထမဆုံး falsy တန်ဖိုးတွင် ရပ်ပြီး ၎င်းကို ပြန်ပေးသည်။
+b is never evaluated. ⇒ b ကို ဘယ်တော့မှ မတွက်ပါ။
+and returns an operand. ⇒ and က operand တစ်ခုကို ပြန်ပေးသည်။
+It returns a itself, which might be 0 or "". ⇒ ၎င်းက a ကိုယ်တိုင်ကို ပြန်ပေးပြီး 0 သို့မဟုတ် "" ဖြစ်နိုင်သည်။
+Python uses the word and, not &&. ⇒ Python က && မဟုတ်ဘဲ စကားလုံး and ကို သုံးသည်။
+b shares a's list; c is a separate list. ⇒ b က a ၏ list ကို မျှသုံးသည်။ c သည် သီးခြား list ဖြစ်သည်။
+c is a different object. ⇒ c သည် မတူသော object ဖြစ်သည်။
+b = a shares the list. ⇒ b = a က list ကို မျှသုံးသည်။
+list(a) made a copy, so a is unchanged. ⇒ list(a) က မိတ္တူကူးသဖြင့် a မပြောင်းပါ။
+b is a separate copy. ⇒ b သည် သီးခြား မိတ္တူ ဖြစ်သည်။
+a still holds 5. ⇒ a တွင် 5 ရှိနေဆဲ ဖြစ်သည်။
+Which is the recommended test for `None`? ⇒ `None` အတွက် အကြံပြုထားသော စစ်ဆေးနည်းက ဘယ်ဟာလဲ။
+There's only one None, so test identity. ⇒ None တစ်ခုတည်းသာ ရှိသဖြင့် identity ကို စစ်ပါ။
+Works, but isn't recommended. ⇒ အလုပ်လုပ်သော်လည်း အကြံမပြုပါ။
+= assigns. ⇒ = က သတ်မှတ်သည်။
+in searches a container. ⇒ in က container ထဲတွင် ရှာသည်။
+The exact type of True is bool. ⇒ True ၏ type အတိအကျသည် bool ဖြစ်သည်။
+type(True) is bool. ⇒ type(True) သည် bool ဖြစ်သည်။
+is returns a boolean. ⇒ is က boolean ပြန်ပေးသည်။
+a and b refer to the same list. ⇒ a နှင့် b က list တစ်ခုတည်းကို ညွှန်းသည်။
+Arrange the lines so the program prints `True False`. ⇒ Program က `True False` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Make the list, copy it, then compare. ⇒ List ဖန်တီး၊ ကူး၊ ထို့နောက် နှိုင်းပါ။
+"ell" is a substring of "hello". ⇒ "ell" သည် "hello" ၏ substring ဖြစ်သည်။
+Searching text for text is fine. ⇒ စာသားထဲတွင် စာသားကို ရှာနိုင်သည်။
+No item in the list equals "x". ⇒ List ထဲတွင် "x" နှင့် ညီသော item မရှိပါ။
+Searching a list is fine. ⇒ List ထဲတွင် ရှာနိုင်သည်။
+There's no q in python. ⇒ python ထဲတွင် q မပါပါ။
+How do you check for "py" in `text`, ignoring case? ⇒ `text` ထဲတွင် "py" ကို အကြီးအသေး မခွဲဘဲ ဘယ်လို စစ်မလဲ။
+Lower-case the text first, then search. ⇒ စာသားကို အရင် စာလုံးသေး ပြောင်းပြီးမှ ရှာပါ။
+That only finds capitals. ⇒ ၎င်းက စာလုံးကြီးများကိုသာ ရှာတွေ့သည်။
+That searches the other way round. ⇒ ၎င်းက ပြောင်းပြန် ရှာသည်။
+2 ** 2 is 4, 2 * 4 is 8, 2 + 8 is 10. ⇒ 2 ** 2 သည် 4၊ 2 * 4 သည် 8၊ 2 + 8 သည် 10 ဖြစ်သည်။
+Left to right isn't Python's order. ⇒ ဘယ်မှ ညာသို့သည် Python ၏ အစဉ် မဟုတ်ပါ။
+** runs first, then *, then +. ⇒ ** က အရင်၊ ထို့နောက် *၊ ထို့နောက် + run သည်။
+** before the minus: -(2 ** 4). ⇒ ** က အနုတ်မတိုင်မီ - -(2 ** 4)။
+1 + 2 == 3 is True, and not (4 < 2) is True. ⇒ 1 + 2 == 3 သည် True ဖြစ်ပြီး not (4 < 2) သည် True ဖြစ်သည်။
+Arithmetic, then comparisons, then logic. ⇒ တွက်ချက်မှု၊ ထို့နောက် နှိုင်းယှဉ်ခြင်း၊ ထို့နောက် logic။
+Which operator is evaluated right to left? ⇒ ဘယ် operator ကို ညာမှ ဘယ်သို့ တွက်သလဲ။
+2 ** 3 ** 2 is 2 ** (3 ** 2). ⇒ 2 ** 3 ** 2 သည် 2 ** (3 ** 2) ဖြစ်သည်။
+* goes left to right. ⇒ * သည် ဘယ်မှ ညာသို့ သွားသည်။
+- goes left to right. ⇒ - သည် ဘယ်မှ ညာသို့ သွားသည်။
+// goes left to right. ⇒ // သည် ဘယ်မှ ညာသို့ သွားသည်။
+Arrange the lines so the program prints `16`. ⇒ Program က `16` ကို print စေရန် စာကြောင်းများကို စီပါ။
+
+// Terms and code shown as a hint: the same in both languages
+Short-circuit evaluation ⇒ Short-circuit evaluation
+needed = guests * each ⇒ needed = guests * each
+first, second = second, first ⇒ first, second = second, first
+height >= 120 and age >= 8 ⇒ height >= 120 and age >= 8
+day == "Saturday" or day == "Sunday" ⇒ day == "Saturday" or day == "Sunday"
+not a or not b ⇒ not a or not b
+year % 4 == 0 and year % 100 != 0 ⇒ year % 4 == 0 and year % 100 != 0
+a or b or c or "Anonymous" ⇒ a or b or c or "Anonymous"
+text != "" and text[0].isupper() ⇒ text != "" and text[0].isupper()
+... and not express ⇒ ... and not express
+value is not None ⇒ value is not None
+basket is other ⇒ basket is other
+middle is not None ⇒ middle is not None
+limit is not None and int(limit) > 0 ⇒ limit is not None and int(limit) > 0
+answer is None ⇒ answer is None
+"Dee" not in guests ⇒ "Dee" not in guests
+" " not in email ⇒ " " not in email
+safe = b != 0 or None ⇒ safe = b != 0 or None

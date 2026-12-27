@@ -1,0 +1,106 @@
+// Learning path, Unit 5: lists and dictionaries (backend/data/lessons/u5.json)
+// ---- 1. Lists ----
+Keep several values in order in a list, and read, change and add items. ⇒ တန်ဖိုးများစွာကို list တစ်ခုထဲ အစဉ်လိုက် သိမ်းပြီး item များကို ဖတ်ပါ၊ ပြောင်းပါ၊ ထည့်ပါ။
+A list holds items in order inside square brackets: `colors = ["red", "green"]`. Items can be of any type. ⇒ List သည် item များကို လေးထောင့်ကွင်းထဲ အစဉ်လိုက် သိမ်းသည် - `colors = ["red", "green"]`။ Item များသည် မည်သည့် type မဆို ဖြစ်နိုင်သည်။
+Each item has an index starting at 0: `colors[0]` is the first item. Negative indexes count from the end, so `colors[-1]` is the last. You can change an item with `colors[0] = "pink"`. ⇒ Item တိုင်းတွင် 0 မှ စသော index (နေရာနံပါတ်) ရှိသည်။ `colors[0]` သည် ပထမ item ဖြစ်သည်။ အနုတ် index များသည် အဆုံးမှ ရေတွက်သဖြင့် `colors[-1]` သည် နောက်ဆုံး item ဖြစ်သည်။ `colors[0] = "pink"` ဖြင့် item ကို ပြောင်းနိုင်သည်။
+`colors.append("blue")` adds an item at the end, `len(colors)` counts the items, and `"red" in colors` checks whether an item is there. ⇒ `colors.append("blue")` သည် အဆုံးတွင် item တစ်ခု ထည့်သည်၊ `len(colors)` သည် item များကို ရေတွက်သည်၊ `"red" in colors` သည် item ရှိမရှိ စစ်သည်။
+Indexes start at 0, so index 1 is the second item. ⇒ Index သည် 0 မှ စသဖြင့် index 1 သည် ဒုတိယ item ဖြစ်သည်။
+`-1` means the last item. ⇒ `-1` သည် နောက်ဆုံး item ကို ဆိုလိုသည်။
+`append` adds to the end. ⇒ `append` သည် အဆုံးတွင် ထည့်သည်။
+Fill the gap to add 5 to the list, so it has 3 items. ⇒ List တွင် item 3 ခု ဖြစ်စေရန် 5 ကို ထည့်ဖို့ ကွက်လပ်ဖြည့်ပါ။
+Lists grow with `append`. ⇒ List ကို `append` ဖြင့် တိုးချဲ့သည်။
+A list of 3 items has indexes 0, 1 and 2. Index 3 doesn't exist. ⇒ Item 3 ခုပါသော list တွင် index 0၊ 1 နှင့် 2 သာ ရှိသည်။ Index 3 မရှိပါ။
+First item ⇒ ပထမ item
+Last item ⇒ နောက်ဆုံး item
+How many items ⇒ Item ဘယ်နှစ်ခု ရှိသည်
+Is x in the list? ⇒ x သည် list ထဲ ရှိသလား
+Index 1 is the second item, and it is replaced. ⇒ Index 1 သည် ဒုတိယ item ဖြစ်ပြီး ၎င်းကို အစားထိုးလိုက်သည်။
+Without using `max()`, set `warmest` to the highest value in `temps` (use a loop), and `count` to the number of readings. ⇒ `max()` ကို မသုံးဘဲ `temps` ထဲက အမြင့်ဆုံးတန်ဖိုးကို `warmest` ထဲ ထည့်ပါ (loop သုံးပါ)။ တိုင်းတာမှု အရေအတွက်ကို `count` ထဲ ထည့်ပါ။
+Start with `warmest = temps[0]` (not 0: temperatures can be negative), then replace it whenever you find a bigger one. ⇒ `warmest = temps[0]` ဖြင့် စပါ (0 ဖြင့် မစပါနှင့်၊ အပူချိန်သည် အနုတ်ဖြစ်နိုင်သည်)။ ထို့နောက် ပိုကြီးသည်ကို တွေ့တိုင်း အစားထိုးပါ။
+warmest ⇒ warmest
+count ⇒ count
+no max() ⇒ max() မသုံးထားပါ
+all below zero ⇒ အားလုံး သုညအောက် ဖြစ်သောအခါ
+one reading ⇒ တိုင်းတာမှု တစ်ခုတည်း ဖြစ်သောအခါ
+
+// ---- 2. Slices ----
+Take parts of lists and strings with slices. ⇒ Slice ဖြင့် list နှင့် string များ၏ အစိတ်အပိုင်းကို ယူပါ။
+A slice `items[start:stop]` gives the items from `start` up to, but not including, `stop`. `nums[1:4]` is items 1, 2 and 3. ⇒ Slice `items[start:stop]` သည် `start` မှ `stop` မတိုင်မီအထိ item များကို ပေးသည် (ထိုနေရာက item မပါဝင်ပါ)။ `nums[1:4]` သည် item 1၊ 2 နှင့် 3 ဖြစ်သည်။
+Leave out a number to go from the beginning or to the end: `nums[:2]` is the first two, `nums[3:]` is everything from index 3. Negative numbers count from the end: `nums[-2:]` is the last two. ⇒ အစမှ ယူရန် သို့မဟုတ် အဆုံးအထိ ယူရန် ဂဏန်းကို ချန်ထားနိုင်သည်။ `nums[:2]` သည် ပထမနှစ်ခု၊ `nums[3:]` သည် index 3 မှစ၍ အားလုံး ဖြစ်သည်။ အနုတ်ကိန်းများသည် အဆုံးမှ ရေတွက်သည်။ `nums[-2:]` သည် နောက်ဆုံးနှစ်ခု ဖြစ်သည်။
+A third number is the step: `nums[::2]` takes every second item, and `word[::-1]` reverses. Slices work on strings too, and always give a new list or string. ⇒ တတိယဂဏန်းသည် step ဖြစ်သည်။ `nums[::2]` သည် တစ်ခုခြား item များကို ယူပြီး `word[::-1]` သည် ပြောင်းပြန်လှန်သည်။ Slice ကို string များတွင်လည်း သုံးနိုင်ပြီး အမြဲ list အသစ် သို့မဟုတ် string အသစ်ကို ပေးသည်။
+From index 2 up to, but not including, index 5. ⇒ Index 2 မှ index 5 မတိုင်မီအထိ (index 5 မပါဝင်ပါ)။
+The first three characters: indexes 0, 1 and 2. ⇒ ပထမစာလုံးသုံးလုံး - index 0၊ 1 နှင့် 2။
+From the second-to-last item to the end. ⇒ နောက်ဆုံးမှ ဒုတိယ item မှ အဆုံးအထိ။
+Every second character, starting with the first. ⇒ ပထမစာလုံးမှ စပြီး တစ်လုံးခြား စာလုံးများ။
+Fill the gap so it prints the word backwards: nohtyp ⇒ စကားလုံးကို နောက်ပြန် ထုတ်ပြစေရန် ကွက်လပ်ဖြည့်ပါ - nohtyp
+A step of -1 walks from the end to the start. ⇒ Step -1 သည် အဆုံးမှ အစသို့ သွားသည်။
+First 3 items ⇒ ပထမ item 3 ခု
+Last 3 items ⇒ နောက်ဆုံး item 3 ခု
+Reversed ⇒ ပြောင်းပြန်
+All but the first and last ⇒ ပထမနှင့် နောက်ဆုံးမှလွဲ၍ အားလုံး
+What does `nums[2:2]` give when `nums = [1, 2, 3]`? ⇒ `nums = [1, 2, 3]` ဖြစ်လျှင် `nums[2:2]` က ဘာပေးသလဲ။
+It starts and stops at the same place, so it's empty. Slices never raise an error for this. ⇒ နေရာတစ်ခုတည်းတွင် စပြီး ရပ်သဖြင့် အလွတ် ဖြစ်သည်။ ဤအတွက် slice သည် ဘယ်တော့မှ error မဖြစ်ပါ။
+An error ⇒ Error
+Using a slice, set `is_palindrome` to `True` if `word` reads the same backwards. ⇒ `word` ကို နောက်ပြန်ဖတ်လျှင် တူနေပါက slice ကို သုံးပြီး `is_palindrome` ကို `True` ထားပါ။
+`word[::-1]` is the word reversed. Compare it with `word` using `==`. ⇒ `word[::-1]` သည် ပြောင်းပြန်လှန်ထားသော စကားလုံး ဖြစ်သည်။ `==` ဖြင့် `word` နှင့် နှိုင်းယှဉ်ပါ။
+racecar ⇒ racecar
+python ⇒ python
+uses a slice ⇒ Slice ကို သုံးထားသည်
+noon ⇒ noon
+
+// ---- 3. Dictionaries ----
+Look things up by name with dictionaries. ⇒ Dictionary ဖြင့် အရာများကို အမည်ဖြင့် ရှာပါ။
+A dictionary maps keys to values: `stock = {"apple": 3, "pear": 0}`. You look a value up by its key, `stock["apple"]`, instead of by position. ⇒ Dictionary သည် key များကို value (တန်ဖိုး) များနှင့် တွဲပေးသည် - `stock = {"apple": 3, "pear": 0}`။ တန်ဖိုးကို နေရာနံပါတ်ဖြင့် မဟုတ်ဘဲ ၎င်း၏ key ဖြင့် ရှာသည် - `stock["apple"]`။
+`stock["kiwi"] = 5` adds a new key or changes an existing one. Asking for a key that isn't there raises a `KeyError`; `stock.get("plum", 0)` returns 0 instead. ⇒ `stock["kiwi"] = 5` သည် key အသစ် ထည့်သည် သို့မဟုတ် ရှိပြီးသားကို ပြောင်းသည်။ မရှိသော key ကို တောင်းလျှင် `KeyError` ဖြစ်သည်။ `stock.get("plum", 0)` ကမူ error အစား 0 ကို ပြန်ပေးသည်။
+`for fruit, n in stock.items():` loops over every key and value together. `"apple" in stock` checks whether a key exists. ⇒ `for fruit, n in stock.items():` သည် key နှင့် value တိုင်းကို အတူတကွ loop လုပ်သည်။ `"apple" in stock` သည် key ရှိမရှိ စစ်သည်။
+The key `"Bo"` maps to 25. ⇒ Key `"Bo"` သည် 25 နှင့် တွဲထားသည်။
+`b` is added, and `a` gets a new value. Keys keep the order they were first added in. ⇒ `b` ကို ထည့်ပြီး `a` သည် တန်ဖိုးအသစ် ရသည်။ Key များသည် ပထမဆုံး ထည့်ခဲ့သော အစဉ်အတိုင်း နေသည်။
+There's no `"coffee"` key. Use `prices.get("coffee")` when a key might be missing. ⇒ `"coffee"` ဆိုသော key မရှိပါ။ Key မရှိနိုင်သောအခါ `prices.get("coffee")` ကို သုံးပါ။
+`get` returns the default you give when the key is missing. ⇒ Key မရှိလျှင် `get` သည် သင်ပေးထားသော မူလတန်ဖိုး (default) ကို ပြန်ပေးသည်။
+Fill the gap so the loop prints each name with its score. ⇒ Loop က အမည်တစ်ခုစီကို ၎င်း၏ ရမှတ်နှင့်အတူ ထုတ်ပြစေရန် ကွက်လပ်ဖြည့်ပါ။
+`.items()` gives each key together with its value. ⇒ `.items()` သည် key တစ်ခုစီကို ၎င်း၏ value နှင့်အတူ ပေးသည်။
+Looks up a value ⇒ တန်ဖိုးကို ရှာသည်
+Adds or changes a value ⇒ တန်ဖိုးကို ထည့်သည် သို့မဟုတ် ပြောင်းသည်
+Looks up, with a default ⇒ default တန်ဖိုးဖြင့် ရှာသည်
+Is the key there? ⇒ Key ရှိသလား
+Order the lines so the program prints {'a': 2}. ⇒ ပရိုဂရမ်က {'a': 2} ဟု ထုတ်ပြစေရန် စာကြောင်းများကို စီပါ။
+Make the dictionary, add the key, increase it, then print. ⇒ Dictionary ကို ဖန်တီးပါ၊ key ကို ထည့်ပါ၊ ၎င်းကို တိုးပါ၊ ပြီးမှ ထုတ်ပြပါ။
+Set `total` to the sum of all the values in `stock`, and `out_of_stock` to a list of the keys whose value is 0. ⇒ `stock` ထဲက value အားလုံး၏ ပေါင်းလဒ်ကို `total` ထဲ ထည့်ပါ။ Value 0 ဖြစ်သော key များ၏ list ကို `out_of_stock` ထဲ ထည့်ပါ။
+Loop with `for item, n in stock.items():`. Add `n` to the total, and `append` the item when `n == 0`. ⇒ `for item, n in stock.items():` ဖြင့် loop လုပ်ပါ။ `n` ကို စုစုပေါင်းထဲ ပေါင်းပြီး `n == 0` ဖြစ်လျှင် item ကို `append` လုပ်ပါ။
+out_of_stock ⇒ out_of_stock
+two empty ⇒ ကုန်နေသည် နှစ်ခု ရှိသောအခါ
+empty stock ⇒ stock အလွတ် ဖြစ်သောအခါ
+
+// ---- 4. Comprehensions ----
+Build lists and dictionaries in one line with comprehensions. ⇒ Comprehension ဖြင့် list နှင့် dictionary များကို စာကြောင်းတစ်ကြောင်းတည်းဖြင့် တည်ဆောက်ပါ။
+A list comprehension makes a new list from another: `[n * n for n in nums]` squares every number. Read it as "n times n, for each n in nums". ⇒ List comprehension သည် list တစ်ခုမှ list အသစ်တစ်ခု ဖန်တီးသည်။ `[n * n for n in nums]` သည် ဂဏန်းတိုင်းကို နှစ်ထပ်တင်သည်။ "nums ထဲက n တစ်ခုစီအတွက် n အမြှောက် n" ဟု ဖတ်ပါ။
+Add an `if` at the end to keep only some items: `[n for n in nums if n > 0]` keeps the positive numbers. ⇒ Item အချို့ကိုသာ ထားရန် အဆုံးတွင် `if` ထည့်ပါ။ `[n for n in nums if n > 0]` သည် အပေါင်းကိန်းများကိုသာ ထားသည်။
+Curly brackets with `key: value` make a dictionary: `{w: len(w) for w in words}`. Comprehensions are best for short, clear rules; for anything longer, a normal loop is easier to read. ⇒ တွန့်ကွင်းထဲ `key: value` ထည့်လျှင် dictionary ဖြစ်သည် - `{w: len(w) for w in words}`။ Comprehension သည် တိုပြီး ရှင်းသော စည်းမျဉ်းများအတွက် အကောင်းဆုံးဖြစ်သည်။ ပိုရှည်လျှင် သာမန် loop က ပိုဖတ်လွယ်သည်။
+Each number is doubled. ⇒ ဂဏန်းတစ်ခုစီကို နှစ်ဆ တိုးသည်။
+From 0 to 5, only 0 and 3 divide by 3. 6 isn't in `range(6)`. ⇒ 0 မှ 5 အထိတွင် 0 နှင့် 3 သာ 3 ဖြင့် စား၍ပြတ်သည်။ 6 သည် `range(6)` ထဲ မပါပါ။
+The result is a new list with every word in capitals. ⇒ ရလဒ်သည် စကားလုံးတိုင်း စာလုံးကြီးဖြင့် ဖြစ်သော list အသစ် ဖြစ်သည်။
+Fill the gaps to keep only the positive numbers. ⇒ အပေါင်းကိန်းများကိုသာ ထားရန် ကွက်လပ်များကို ဖြည့်ပါ။
+The shape is `[item for item in items if condition]`. ⇒ ပုံစံမှာ `[item for item in items if condition]` ဖြစ်သည်။
+Doubles every item ⇒ Item တိုင်းကို နှစ်ဆ တိုးသည်
+Keeps the positive items ⇒ အပေါင်းကိန်း item များကို ထားသည်
+Maps words to lengths ⇒ စကားလုံးများကို အလျားနှင့် တွဲသည်
+An empty list ⇒ List အလွတ်
+Order the lines so the program prints [5, 6]. ⇒ ပရိုဂရမ်က [5, 6] ဟု ထုတ်ပြစေရန် စာကြောင်းများကို စီပါ။
+Make the list, filter it, then print the lengths of what's left. ⇒ List ကို ဖန်တီးပါ၊ စစ်ထုတ်ပါ၊ ထို့နောက် ကျန်သည်များ၏ အလျားကို ထုတ်ပြပါ။
+`bigger` is a list, and you can't add the number 1 to a list. ⇒ `bigger` သည် list ဖြစ်ပြီး list တစ်ခုကို ဂဏန်း 1 ပေါင်း၍ မရပါ။
+Use one list comprehension to set `caps` to the names longer than 2 letters, each with a capital first letter. For the starter list that is `['Ana', 'Carmen']`. ⇒ List comprehension တစ်ခုတည်းကို သုံးပြီး စာလုံး 2 လုံးထက် ရှည်သော အမည်များကို ပထမစာလုံး စာလုံးကြီးဖြင့် `caps` ထဲ ထည့်ပါ။ ပေးထားသော list အတွက် `['Ana', 'Carmen']` ဖြစ်ရမည်။
+`name.capitalize()` gives the name with a capital first letter. Shape: `[... for n in names if ...]`. ⇒ `name.capitalize()` သည် ပထမစာလုံးကို စာလုံးကြီးဖြင့် ပေးသည်။ ပုံစံ - `[... for n in names if ...]`။
+caps ⇒ caps
+uses a comprehension ⇒ Comprehension ကို သုံးထားသည်
+other names ⇒ အခြားအမည်များ
+
+// ---- Challenge ----
+Count words with a dictionary. ⇒ Dictionary ဖြင့် စကားလုံးများကို ရေတွက်ပါ။
+`text.split()` turns a sentence into a list of words: `"the cat".split()` is `["the", "cat"]`. ⇒ `text.split()` သည် ဝါကျတစ်ခုကို စကားလုံး list အဖြစ် ပြောင်းပေးသည်။ `"the cat".split()` သည် `["the", "cat"]` ဖြစ်သည်။
+For each word, add 1 to its count. `counts.get(word, 0)` gives the count so far, or 0 for a new word. ⇒ စကားလုံးတစ်လုံးစီအတွက် ၎င်း၏ အရေအတွက်ကို 1 ပေါင်းပါ။ `counts.get(word, 0)` သည် ယခုအထိ အရေအတွက်ကို ပေးပြီး စကားလုံးအသစ်အတွက် 0 ကို ပေးသည်။
+Set `counts` to a dictionary of how many times each word appears in `text`. ⇒ `text` ထဲတွင် စကားလုံးတစ်လုံးစီ ဘယ်နှစ်ကြိမ် ပါသည်ကို ပြသော dictionary ကို `counts` ထဲ ထည့်ပါ။
+Start with `counts = {}`. For each word in `text.split()`, set `counts[word] = counts.get(word, 0) + 1`. ⇒ `counts = {}` ဖြင့် စပါ။ `text.split()` ထဲက စကားလုံးတစ်လုံးစီအတွက် `counts[word] = counts.get(word, 0) + 1` ဟု ရေးပါ။
+counts ⇒ counts
+one word repeated ⇒ စကားလုံးတစ်လုံးကို ထပ်ခါထပ်ခါ ပါသောအခါ
+empty text ⇒ စာသားအလွတ် ဖြစ်သောအခါ
+capitals count separately ⇒ စာလုံးကြီးကို သီးခြား ရေတွက်သည်

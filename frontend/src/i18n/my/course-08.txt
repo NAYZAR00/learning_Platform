@@ -1,0 +1,1709 @@
+// Python Course, Module 08 (backend/data/course/python.json, module py-m08)
+
+// == Lesson 1: Lists
+Create lists with square brackets and `list()`. ⇒ လေးထောင့်ကွင်းနှင့် `list()` ဖြင့် list များ ဖန်တီးရန်။
+Read and change items by position. ⇒ နေရာအလိုက် item များကို ဖတ်ရန်နှင့် ပြောင်းရန်။
+Add items with `append()` and join lists with `+`. ⇒ `append()` ဖြင့် item များ ထည့်ရန်နှင့် `+` ဖြင့် list များကို ဆက်ရန်။
+Use `len()`, `sum()`, `min()`, `max()`, `sorted()` and `in` on lists. ⇒ List များတွင် `len()`, `sum()`, `min()`, `max()`, `sorted()` နှင့် `in` ကို သုံးရန်။
+Build a list in a loop from user input. ⇒ အသုံးပြုသူ၏ input မှ loop ဖြင့် list တစ်ခု တည်ဆောက်ရန်။
+So far each variable held one value. A class register holds thirty names; a shopping basket holds many prices; a game keeps a list of high scores. Making thirty variables would be hopeless.\n\nA **list** stores many values, in order, under one name. It's the most used data structure in Python. ⇒ ယခုအထိ variable တစ်ခုစီတွင် တန်ဖိုးတစ်ခုသာ ရှိခဲ့သည်။ အတန်းစာရင်းတွင် အမည် သုံးဆယ် ရှိသည်၊ ဈေးခြင်းတွင် ဈေးများစွာ ရှိသည်၊ ဂိမ်းက အမှတ်အများဆုံးစာရင်းကို သိမ်းသည်။ Variable သုံးဆယ် ဖန်တီးရန်မှာ လက်တွေ့မကျပါ။\n\n**List** သည် တန်ဖိုးများစွာကို အမည်တစ်ခုတည်းအောက်တွင် အစဉ်လိုက် သိမ်းသည်။ ၎င်းသည် Python တွင် အသုံးအများဆုံး data structure ဖြစ်သည်။
+A **list** is an ordered, changeable collection of items, written in square brackets and separated by commas:\n\n```\nscores = [72, 85, 64]\nnames = ["Ana", "Ben"]\nmixed = [1, "two", 3.0, True]\nempty = []\n```\n\nEach item has a position called its **index**, starting at 0. A list can hold items of any type, even other lists. ⇒ **List** သည် အစဉ်ရှိပြီး ပြောင်းနိုင်သော item အစုဖြစ်သည်။ လေးထောင့်ကွင်းထဲတွင် ရေးပြီး comma ဖြင့် ခြားသည် -\n\n```\nscores = [72, 85, 64]\nnames = ["Ana", "Ben"]\nmixed = [1, "two", 3.0, True]\nempty = []\n```\n\nItem တစ်ခုစီတွင် **index** ဟုခေါ်သော နေရာရှိပြီး 0 မှ စသည်။ List သည် မည်သည့် type ၏ item ကိုမဆို သိမ်းနိုင်သည်၊ အခြား list များကိုပင် သိမ်းနိုင်သည်။
+- **Many values, one name**: loop over them instead of naming each one.\n- **Order matters**: positions are kept, so "first", "last" and "third" make sense.\n- **Grows and shrinks**: add items as the user types them.\n- **Built-in help**: `len`, `sum`, `max`, `sorted` work straight away. ⇒ - **တန်ဖိုးများစွာ၊ အမည်တစ်ခု** - တစ်ခုစီကို အမည်ပေးမည့်အစား loop ဖြင့် သွားပါ။\n- **အစဉ်က အရေးကြီးသည်** - နေရာများကို ထိန်းထားသဖြင့် "ပထမ"၊ "နောက်ဆုံး"၊ "တတိယ" တို့ အဓိပ္ပာယ်ရှိသည်။\n- **ကြီးနိုင်၊ ကျုံ့နိုင်** - အသုံးပြုသူ ရိုက်သည်နှင့်အမျှ item များ ထည့်ပါ။\n- **အသင့်ပါသော အကူအညီ** - `len`, `sum`, `max`, `sorted` တို့ကို ချက်ချင်း သုံးနိုင်သည်။
+`scores[0]` is the first item and `scores[-1]` the last. Assigning to a position changes that item: `scores[1] = 90`. Lists are **mutable**: you change the list itself, not a copy.\n\n`scores.append(70)` adds an item to the end. `a + b` makes a **new** list with the items of both. `len(scores)` gives the number of items, and `x in scores` tests membership.\n\nReading an index that doesn't exist raises an `IndexError`. ⇒ `scores[0]` သည် ပထမ item ဖြစ်ပြီး `scores[-1]` သည် နောက်ဆုံး item ဖြစ်သည်။ နေရာတစ်ခုသို့ တန်ဖိုးပေးလျှင် ထို item ပြောင်းသည် - `scores[1] = 90`။ List များသည် **mutable** ဖြစ်သည် - မိတ္တူကို မဟုတ်ဘဲ list ကိုယ်တိုင်ကို ပြောင်းခြင်း ဖြစ်သည်။\n\n`scores.append(70)` က အဆုံးတွင် item တစ်ခု ထည့်သည်။ `a + b` က နှစ်ခုလုံး၏ item များပါသော list **အသစ်** ကို ဖန်တီးသည်။ `len(scores)` က item အရေအတွက်ကို ပေးပြီး `x in scores` က ပါမပါ စစ်သည်။\n\nမရှိသော index ကို ဖတ်လျှင် `IndexError` ဖြစ်သည်။
+Square brackets create the list. ⇒ လေးထောင့်ကွင်းက list ကို ဖန်တီးသည်။
+Indexes start at 0; -1 is the last item. ⇒ Index များ 0 မှ စသည်၊ -1 သည် နောက်ဆုံး item ဖြစ်သည်။
+`append()` changes the list in place. ⇒ `append()` က list ကိုယ်တိုင်ကို ပြောင်းသည်။
+Built-in functions work on whole lists. ⇒ Built-in function များသည် list တစ်ခုလုံးပေါ်တွင် အလုပ်လုပ်သည်။
+Creating lists ⇒ List များ ဖန်တီးခြင်း
+```\nprimes = [2, 3, 5, 7]\nwords = "the quick fox".split()     # ['the', 'quick', 'fox']\nletters = list("abc")               # ['a', 'b', 'c']\nnumbers = list(range(1, 4))         # [1, 2, 3]\n```\n\n`print()` shows a list with its brackets and the quotes around strings. ⇒ ```\nprimes = [2, 3, 5, 7]\nwords = "the quick fox".split()     # ['the', 'quick', 'fox']\nletters = list("abc")               # ['a', 'b', 'c']\nnumbers = list(range(1, 4))         # [1, 2, 3]\n```\n\n`print()` က list ကို ၎င်း၏ ကွင်းများ၊ string များကို quote များနှင့်အတူ ပြသည်။
+Lists are mutable ⇒ List များသည် mutable ဖြစ်သည်
+Strings can't be changed; lists can:\n\n```\ncolours = ["red", "green", "blue"]\ncolours[0] = "orange"\nprint(colours)     # ['orange', 'green', 'blue']\n```\n\nTwo names can refer to the **same** list: after `b = a`, changing `b` also changes `a`. Use `b = a.copy()` or `list(a)` for a separate copy. ⇒ String များကို မပြောင်းနိုင်ပါ၊ list များကို ပြောင်းနိုင်သည် -\n\n```\ncolours = ["red", "green", "blue"]\ncolours[0] = "orange"\nprint(colours)     # ['orange', 'green', 'blue']\n```\n\nအမည်နှစ်ခုက list **တစ်ခုတည်း** ကို ညွှန်းနိုင်သည် - `b = a` ပြီးနောက် `b` ကို ပြောင်းလျှင် `a` ပါ ပြောင်းသည်။ သီးခြားမိတ္တူအတွက် `b = a.copy()` သို့မဟုတ် `list(a)` ကို သုံးပါ။
+Adding items ⇒ Item များ ထည့်ခြင်း
+The usual way to build a list is to start empty and `append` in a loop:\n\n```\nnames = []\nfor _ in range(3):\n    names.append(input("Name: "))\n```\n\n`a + b` joins two lists into a new one; `a * 3` repeats a list. Lesson 7 covers more methods (`insert`, `remove`, `pop`, `sort`...). ⇒ List တည်ဆောက်သည့် ပုံမှန်နည်းမှာ အလွတ်မှ စပြီး loop ထဲတွင် `append` လုပ်ခြင်း ဖြစ်သည် -\n\n```\nnames = []\nfor _ in range(3):\n    names.append(input("Name: "))\n```\n\n`a + b` က list နှစ်ခုကို အသစ်တစ်ခုအဖြစ် ဆက်သည်၊ `a * 3` က list ကို ထပ်ခါပွားသည်။ သင်ခန်းစာ 7 တွင် method များ ထပ်သင်မည် (`insert`, `remove`, `pop`, `sort`...)။
+Built-in functions on lists ⇒ List များပေါ်တွင် built-in function များ
+| Function | Result for `[4, 9, 2]` |\n|---|---|\n| `len(x)` | 3 |\n| `sum(x)` | 15 |\n| `min(x)` / `max(x)` | 2 / 9 |\n| `sorted(x)` | `[2, 4, 9]` (a new list) |\n| `9 in x` | True |\n\n`sum` needs numbers; `min`, `max` and `sorted` need items that can be compared. ⇒ | Function | `[4, 9, 2]` အတွက် ရလဒ် |\n|---|---|\n| `len(x)` | 3 |\n| `sum(x)` | 15 |\n| `min(x)` / `max(x)` | 2 / 9 |\n| `sorted(x)` | `[2, 4, 9]` (list အသစ်) |\n| `9 in x` | True |\n\n`sum` အတွက် ဂဏန်းများ လိုသည်၊ `min`, `max` နှင့် `sorted` အတွက် နှိုင်းယှဉ်နိုင်သော item များ လိုသည်။
+Looping over a list ⇒ List ကို loop ဖြင့် သွားခြင်း
+```\nfor score in scores:            # the items\n    print(score)\n\nfor i in range(len(scores)):    # the positions\n    print(i, scores[i])\n```\n\nLoop over the items unless you need the position, for example to change items: `scores[i] = scores[i] + 5`. ⇒ ```\nfor score in scores:            # the items\n    print(score)\n\nfor i in range(len(scores)):    # the positions\n    print(i, scores[i])\n```\n\nနေရာကို မလိုလျှင် item များကိုသာ loop လုပ်ပါ။ နေရာလိုသည့် ဥပမာမှာ item များကို ပြောင်းခြင်း ဖြစ်သည် - `scores[i] = scores[i] + 5`။
+Reading items ⇒ Item များ ဖတ်ခြင်း
+A list of four strings. ⇒ String လေးခုပါသော list။
+Index 0 is the first. ⇒ Index 0 သည် ပထမဖြစ်သည်။
+-1 is the last. ⇒ -1 သည် နောက်ဆုံးဖြစ်သည်။
+len counts the items. ⇒ len က item များကို ရေတွက်သည်။
+Changing and adding ⇒ ပြောင်းခြင်းနှင့် ထည့်ခြင်း
+Two items. ⇒ Item နှစ်ခု။
+Replace the second. ⇒ ဒုတိယကို အစားထိုးသည်။
+Add one to the end. ⇒ အဆုံးတွင် တစ်ခု ထည့်သည်။
+print shows brackets and quotes. ⇒ print က ကွင်းများနှင့် quote များကို ပြသည်။
+Four readings. ⇒ တိုင်းတာချက် လေးခု။
+The biggest. ⇒ အကြီးဆုံး။
+The smallest. ⇒ အငယ်ဆုံး။
+Total over count. ⇒ စုစုပေါင်းကို အရေအတွက်ဖြင့် စားသည်။
+A new, sorted list; temps is unchanged. ⇒ စီထားသော list အသစ်၊ temps မပြောင်းပါ။
+Building from input ⇒ Input မှ တည်ဆောက်ခြင်း
+Three times... ⇒ သုံးကြိမ်...
+...add what was typed. ⇒ ...ရိုက်ထည့်သည်ကို ထည့်သည်။
+The finished list. ⇒ ပြီးစီးသော list။
+Membership test. ⇒ ပါမပါ စစ်ခြင်း။
+Same list, two names ⇒ List တစ်ခု၊ အမည်နှစ်ခု
+One list. ⇒ List တစ်ခု။
+b refers to the same list. ⇒ b က ထို list ကိုပင် ညွှန်းသည်။
+So a changes too. ⇒ ထို့ကြောင့် a လည်း ပြောင်းသည်။
+A real copy. ⇒ တကယ့်မိတ္တူ။
+Only c changes. ⇒ c သာ ပြောင်းသည်။
+a has 4 but not 5. ⇒ a တွင် 4 ပါသော်လည်း 5 မပါပါ။
+Shopping baskets ⇒ ဈေးခြင်းများ
+A list of items or prices. ⇒ ပစ္စည်းများ သို့မဟုတ် ဈေးများ၏ list။
+Scores ⇒ အမှတ်များ
+High scores, test marks, sensor readings. ⇒ အမှတ်အများဆုံးများ၊ စာမေးပွဲရမှတ်များ၊ sensor တိုင်းတာချက်များ။
+To-do lists ⇒ လုပ်စရာစာရင်းများ
+Add, tick off and reorder tasks. ⇒ အလုပ်များကို ထည့်၊ အမှန်ခြစ်၊ ပြန်စီပါ။
+`.split()` turns a sentence into a list of words. ⇒ `.split()` က စာကြောင်းတစ်ကြောင်းကို စကားလုံး list အဖြစ် ပြောင်းသည်။
+Strings and lists ⇒ String များနှင့် list များ
+Both are ordered sequences. ⇒ နှစ်ခုလုံးသည် အစဉ်ရှိသော sequence များ ဖြစ်သည်။
+Holds ⇒ သိမ်းသည့်အရာ
+characters ⇒ စာလုံးများ
+any values ⇒ မည်သည့်တန်ဖိုးမဆို
+Change an item ⇒ Item တစ်ခုကို ပြောင်းခြင်း
+no (immutable) ⇒ မရပါ (immutable)
+yes: `x[0] = 5` ⇒ ရသည် - `x[0] = 5`
+Indexing, len, in, for ⇒ Indexing, len, in, for
+The last index is len - 1: IndexError. ⇒ နောက်ဆုံး index သည် len - 1 ဖြစ်သည် - IndexError။
+Assigning append's result ⇒ append ၏ ရလဒ်ကို သိမ်းခြင်း
+append changes the list and returns None. ⇒ append က list ကို ပြောင်းပြီး None ကို ပြန်ပေးသည်။
+Copying by assignment ⇒ = ဖြင့် မိတ္တူကူးခြင်း
+= gives a second name, not a copy. ⇒ = က ဒုတိယအမည်ကိုသာ ပေးသည်၊ မိတ္တူ မဟုတ်ပါ။
+sum of strings ⇒ String များကို sum လုပ်ခြင်း
+sum needs numbers: TypeError. Convert with int() first. ⇒ sum အတွက် ဂဏန်းများ လိုသည် - TypeError။ အရင် int() ဖြင့် ပြောင်းပါ။
+Use plural names for lists (`scores`) and singular for items (`score`). ⇒ List များအတွက် အများကိန်း အမည် (`scores`)၊ item များအတွက် အနည်းကိန်း အမည် (`score`) သုံးပါ။
+Start with `[]` and `append` in a loop. ⇒ `[]` ဖြင့် စပြီး loop ထဲတွင် `append` လုပ်ပါ။
+Use `-1` for the last item. ⇒ နောက်ဆုံး item အတွက် `-1` သုံးပါ။
+Use `.copy()` when you need an independent copy. ⇒ သီးခြားမိတ္တူ လိုလျှင် `.copy()` သုံးပါ။
+Loop over items unless you need positions. ⇒ နေရာများ မလိုလျှင် item များကိုသာ loop လုပ်ပါ။
+A list is an ordered, mutable collection: `[a, b, c]`. ⇒ List သည် အစဉ်ရှိပြီး mutable ဖြစ်သော အစုဖြစ်သည် - `[a, b, c]`။
+Indexes start at 0; negative indexes count from the end. ⇒ Index များ 0 မှ စသည်၊ အနုတ် index များက အဆုံးမှ ရေတွက်သည်။
+`append()` adds to the end; `+` joins lists. ⇒ `append()` က အဆုံးတွင် ထည့်သည်၊ `+` က list များကို ဆက်သည်။
+`len`, `sum`, `min`, `max`, `sorted` and `in` work on lists. ⇒ `len`, `sum`, `min`, `max`, `sorted` နှင့် `in` တို့ကို list များတွင် သုံးနိုင်သည်။
+Assignment shares a list; `.copy()` duplicates it. ⇒ = က list ကို မျှသုံးစေသည်၊ `.copy()` က ပွားပေးသည်။
+x[1] is 20, not 0. ⇒ x[1] သည် 20 ဖြစ်သည်၊ 0 မဟုတ်ပါ။
+x[-1] is 30. ⇒ x[-1] သည် 30 ဖြစ်သည်။
+Change index 0, add c at the end. ⇒ Index 0 ကို ပြောင်းပြီး အဆုံးတွင် c ထည့်သည်။
+x[0] was replaced. ⇒ x[0] ကို အစားထိုးပြီးပါပြီ။
+Nothing was removed. ⇒ ဘာကိုမှ မဖယ်ခဲ့ပါ။
+a and b are the same list. ⇒ a နှင့် b သည် list တစ်ခုတည်း ဖြစ်သည်။
+b = a doesn't copy. ⇒ b = a က မိတ္တူ မကူးပါ။
+sorted returns a new list. ⇒ sorted က list အသစ်ကို ပြန်ပေးသည်။
+n itself isn't changed. ⇒ n ကိုယ်တိုင် မပြောင်းပါ။
+sorted is ascending. ⇒ sorted က ငယ်စဉ်ကြီးလိုက် စီသည်။
+Which creates the list `['a', 'b', 'c']`? ⇒ မည်သည်က `['a', 'b', 'c']` list ကို ဖန်တီးသနည်း။
+list() of a string gives its characters. ⇒ String ပေါ်တွင် list() သုံးလျှင် ၎င်း၏ စာလုံးများ ရသည်။
+list takes one iterable, and a, b, c are undefined. ⇒ list က iterable တစ်ခုသာ လက်ခံပြီး a, b, c တို့ကိုလည်း မသတ်မှတ်ထားပါ။
+That's a list with one string. ⇒ ၎င်းသည် string တစ်ခုပါသော list ဖြစ်သည်။
+That's a string. ⇒ ၎င်းသည် string ဖြစ်သည်။
+Index 2 doesn't exist in a 2-item list. ⇒ Item 2 ခုပါသော list တွင် index 2 မရှိပါ။
+Complete the code so it builds `[1, 4, 9]`. ⇒ `[1, 4, 9]` ကို တည်ဆောက်ရန် code ကို ဖြည့်ပါ။
+Start empty and append. ⇒ အလွတ်မှ စပြီး append လုပ်ပါ။
+Arrange the lines so the program prints `Total: 6`. ⇒ Program က `Total: 6` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Make the list, add each item, print. ⇒ List ကို ဖန်တီး၊ item တစ်ခုစီကို ပေါင်း၊ print လုပ်ပါ။
+Create the list `[3, 1, 2]`, append `5`, then print the list and its length. ⇒ `[3, 1, 2]` list ကို ဖန်တီး၊ `5` ကို append လုပ်၊ ထို့နောက် list နှင့် ၎င်း၏ အရှည်ကို print ပါ။
+
+// == Lesson 2: Tuples
+Create tuples with round brackets or just commas. ⇒ ကွင်းစကွင်းပိတ် သို့မဟုတ် comma များသက်သက်ဖြင့် tuple များ ဖန်တီးရန်။
+Explain why tuples can't be changed. ⇒ Tuple များကို ဘာကြောင့် မပြောင်းနိုင်သည်ကို ရှင်းပြရန်။
+Unpack a tuple into several variables. ⇒ Tuple တစ်ခုကို variable များစွာထဲသို့ unpack လုပ်ရန်။
+Use tuples for fixed records like coordinates. ⇒ Coordinate ကဲ့သို့ ပုံသေ record များအတွက် tuple သုံးရန်။
+Choose between a tuple and a list. ⇒ Tuple နှင့် list ကြား ရွေးရန်။
+Some groups of values belong together and should never change: a date (day, month, year), a point (x, y), an RGB colour (red, green, blue).\n\nPython's **tuple** is like a list that's locked once created. ⇒ အချို့တန်ဖိုးအုပ်စုများသည် အတူတကွ ရှိရပြီး ဘယ်တော့မှ မပြောင်းသင့်ပါ - ရက်စွဲ (ရက်၊ လ၊ နှစ်)၊ အမှတ် (x, y)၊ RGB အရောင် (အနီ၊ အစိမ်း၊ အပြာ)။\n\nPython ၏ **tuple** သည် ဖန်တီးပြီးသည်နှင့် သော့ခတ်ထားသော list ကဲ့သို့ ဖြစ်သည်။
+A **tuple** is an ordered, **immutable** collection, written with commas, usually in round brackets:\n\n```\npoint = (3, 4)\ndate = (25, 12, 2026)\nsingle = (7,)        # one item needs a trailing comma\nempty = ()\n```\n\nIndexing, `len`, `in` and `for` work just as with lists, but items can't be changed, added or removed. ⇒ **Tuple** သည် အစဉ်ရှိပြီး **immutable** ဖြစ်သော အစုဖြစ်သည်။ Comma များဖြင့် ရေးပြီး များသောအားဖြင့် ကွင်းစကွင်းပိတ်ထဲ ထည့်သည် -\n\n```\npoint = (3, 4)\ndate = (25, 12, 2026)\nsingle = (7,)        # one item needs a trailing comma\nempty = ()\n```\n\nIndexing, `len`, `in` နှင့် `for` တို့သည် list များကဲ့သို့ပင် အလုပ်လုပ်သော်လည်း item များကို ပြောင်း၊ ထည့်၊ ဖယ် မရပါ။
+- **Safety**: values that must not change, can't.\n- **Records**: a fixed group like (name, age) is clearer as a tuple.\n- **Unpacking**: `x, y = point` names each part in one line.\n- **Later uses**: tuples can be dictionary keys and set items (lists can't). ⇒ - **လုံခြုံမှု** - မပြောင်းသင့်သော တန်ဖိုးများကို မပြောင်းနိုင်ပါ။\n- **Record များ** - (name, age) ကဲ့သို့ ပုံသေအုပ်စုသည် tuple အဖြစ် ပိုရှင်းသည်။\n- **Unpacking** - `x, y = point` က အစိတ်အပိုင်းတစ်ခုစီကို စာကြောင်းတစ်ကြောင်းတည်းဖြင့် အမည်ပေးသည်။\n- **နောက်ပိုင်း အသုံးများ** - tuple များကို dictionary key နှင့် set item အဖြစ် သုံးနိုင်သည် (list များကို မရပါ)။
+It's the **comma** that makes a tuple; the brackets just group it. So `t = 1, 2` is a tuple, and `(7)` is just the number 7, while `(7,)` is a one-item tuple.\n\nTrying `point[0] = 5` raises `TypeError: 'tuple' object does not support item assignment`. To "change" a tuple you build a new one.\n\n**Unpacking** assigns each item to a variable: `day, month, year = date`. The number of variables must match the number of items, or Python raises a `ValueError`. Swapping uses the same idea: `a, b = b, a`. ⇒ Tuple ဖြစ်စေသည်မှာ **comma** ဖြစ်သည်၊ ကွင်းများက အုပ်စုဖွဲ့ရုံသာ ဖြစ်သည်။ ထို့ကြောင့် `t = 1, 2` သည် tuple ဖြစ်ပြီး `(7)` သည် ဂဏန်း 7 သာ ဖြစ်သည်၊ `(7,)` မူ item တစ်ခုပါသော tuple ဖြစ်သည်။\n\n`point[0] = 5` ကို စမ်းလျှင် `TypeError: 'tuple' object does not support item assignment` ဖြစ်သည်။ Tuple ကို "ပြောင်းရန်" အသစ်တစ်ခု တည်ဆောက်ရသည်။\n\n**Unpacking** က item တစ်ခုစီကို variable တစ်ခုသို့ ပေးသည် - `day, month, year = date`။ Variable အရေအတွက်သည် item အရေအတွက်နှင့် ကိုက်ညီရမည်၊ မဟုတ်လျှင် Python က `ValueError` ပေးသည်။ တန်ဖိုးလဲခြင်းသည်လည်း ဤနည်းပင် ဖြစ်သည် - `a, b = b, a`။
+Round brackets and commas. ⇒ ကွင်းစကွင်းပိတ်နှင့် comma များ။
+Unpacking names each item. ⇒ Unpacking က item တစ်ခုစီကို အမည်ပေးသည်။
+Indexing and len work as with lists. ⇒ Indexing နှင့် len တို့ list များကဲ့သို့ပင် အလုပ်လုပ်သည်။
+One item needs a trailing comma. ⇒ Item တစ်ခုတည်းဆိုလျှင် နောက်ဆုံးတွင် comma လိုသည်။
+Creating tuples ⇒ Tuple များ ဖန်တီးခြင်း
+```\nrgb = (255, 128, 0)\npair = 1, 2              # brackets optional\nfrom_list = tuple([1, 2, 3])\nletters = tuple("hi")    # ('h', 'i')\n```\n\n`print()` shows tuples in round brackets: `(255, 128, 0)`. ⇒ ```\nrgb = (255, 128, 0)\npair = 1, 2              # brackets optional\nfrom_list = tuple([1, 2, 3])\nletters = tuple("hi")    # ('h', 'i')\n```\n\n`print()` က tuple များကို ကွင်းစကွင်းပိတ်ဖြင့် ပြသည် - `(255, 128, 0)`။
+```\nrgb = (255, 128, 0)\nrgb[0] = 0           # TypeError\nrgb = (0, 128, 0)    # fine: a new tuple for the same name\n```\n\nThe variable can point to a new tuple; the tuple itself never changes. ⇒ ```\nrgb = (255, 128, 0)\nrgb[0] = 0           # TypeError\nrgb = (0, 128, 0)    # fine: a new tuple for the same name\n```\n\nVariable က tuple အသစ်တစ်ခုကို ညွှန်းနိုင်သည်၊ tuple ကိုယ်တိုင်မူ ဘယ်တော့မှ မပြောင်းပါ။
+Unpacking ⇒ Unpacking
+```\nname, age = ("Ana", 14)\na, b = b, a          # swap\nfirst, *rest = (1, 2, 3, 4)   # first = 1, rest = [2, 3, 4]\n```\n\nUnpacking also works in loops: `for name, age in people:` when each item is a pair. ⇒ ```\nname, age = ("Ana", 14)\na, b = b, a          # swap\nfirst, *rest = (1, 2, 3, 4)   # first = 1, rest = [2, 3, 4]\n```\n\nUnpacking ကို loop များတွင်လည်း သုံးနိုင်သည် - item တစ်ခုစီသည် အတွဲဖြစ်လျှင် `for name, age in people:`။
+Tuples as records ⇒ Tuple များကို record အဖြစ် သုံးခြင်း
+A list of tuples is a simple table:\n\n```\npeople = [("Ana", 14), ("Ben", 15)]\nfor name, age in people:\n    print(name, "is", age)\n```\n\nEach tuple is one row; its positions are the columns. ⇒ Tuple များပါသော list သည် ရိုးရှင်းသော ဇယားဖြစ်သည် -\n\n```\npeople = [("Ana", 14), ("Ben", 15)]\nfor name, age in people:\n    print(name, "is", age)\n```\n\nTuple တစ်ခုစီသည် row တစ်ခု ဖြစ်ပြီး ၎င်း၏ နေရာများသည် column များ ဖြစ်သည်။
+Tuple or list? ⇒ Tuple လား list လား။
+| | Tuple | List |\n|---|---|---|\n| Brackets | `( )` | `[ ]` |\n| Change items | no | yes |\n| Typical content | a fixed record of different things | many things of the same kind |\n| Example | `(x, y)`, `(name, age)` | all the scores, all the names | ⇒ | | Tuple | List |\n|---|---|---|\n| ကွင်းများ | `( )` | `[ ]` |\n| Item ပြောင်းခြင်း | မရပါ | ရသည် |\n| ပုံမှန် ပါဝင်သည့်အရာ | မတူသောအရာများ၏ ပုံသေ record | အမျိုးတူအရာ များစွာ |\n| ဥပမာ | `(x, y)`, `(name, age)` | အမှတ်အားလုံး၊ အမည်အားလုံး |
+A point ⇒ အမှတ်တစ်ခု
+A tuple of two numbers. ⇒ ဂဏန်းနှစ်ခုပါသော tuple။
+Use them. ⇒ ၎င်းတို့ကို သုံးသည်။
+From the origin. ⇒ မူလအမှတ် (origin) မှ။
+One-item tuples ⇒ Item တစ်ခုပါ tuple များ
+Just 7 in brackets. ⇒ ကွင်းထဲက 7 သာ ဖြစ်သည်။
+The comma makes a tuple. ⇒ Comma က tuple ဖြစ်စေသည်။
+Different types. ⇒ Type မတူပါ။
+One item. ⇒ Item တစ်ခု။
+One value... ⇒ တန်ဖိုးတစ်ခု...
+Pack into a tuple, unpack swapped. ⇒ Tuple ထဲ ထည့်ပြီး လဲလျက် unpack လုပ်သည်။
+Swapped. ⇒ လဲပြီးပါပြီ။
+A table of records ⇒ Record များ၏ ဇယား
+A list of (name, age) tuples. ⇒ (name, age) tuple များပါသော list။
+Unpack each tuple in the loop. ⇒ Loop ထဲတွင် tuple တစ်ခုစီကို unpack လုပ်သည်။
+Use both parts. ⇒ အစိတ်အပိုင်းနှစ်ခုလုံးကို သုံးသည်။
+people[1] is Ben's tuple; [0] is the name. ⇒ people[1] သည် Ben ၏ tuple ဖြစ်ပြီး [0] သည် အမည်ဖြစ်သည်။
+Dates ⇒ ရက်စွဲများ
+A fixed record. ⇒ ပုံသေ record တစ်ခု။
+Three names at once. ⇒ အမည်သုံးခုကို တစ်ပြိုင်နက်။
+Format the parts. ⇒ အစိတ်အပိုင်းများကို format လုပ်သည်။
+in works on tuples. ⇒ in ကို tuple များတွင် သုံးနိုင်သည်။
+(x, y) or (latitude, longitude). ⇒ (x, y) သို့မဟုတ် (လတ္တီတွဒ်၊ လောင်ဂျီတွဒ်)။
+Colours ⇒ အရောင်များ
+(red, green, blue) values. ⇒ (အနီ၊ အစိမ်း၊ အပြာ) တန်ဖိုးများ။
+(name, age, class) rows in a list. ⇒ List ထဲက (name, age, class) row များ။
+DAYS = ("Mon", "Tue", ...) that must not change. ⇒ မပြောင်းသင့်သော DAYS = ("Mon", "Tue", ...)။
+Tuples versus lists ⇒ Tuple များနှင့် list များ
+The same data stored two ways. ⇒ Data တစ်ခုတည်းကို နည်းနှစ်မျိုးဖြင့် သိမ်းထားသည်။
+work ⇒ အလုပ်လုပ်သည်
+Forgetting the comma ⇒ Comma မေ့ခြင်း
+One-item tuples need a trailing comma. ⇒ Item တစ်ခုပါ tuple များတွင် နောက်ဆုံး၌ comma လိုသည်။
+Trying to change an item ⇒ Item တစ်ခုကို ပြောင်းရန် ကြိုးစားခြင်း
+Tuples are immutable: TypeError. Build a new one. ⇒ Tuple များသည် immutable ဖြစ်သည် - TypeError။ အသစ်တစ်ခု တည်ဆောက်ပါ။
+Wrong number of names ⇒ အမည် အရေအတွက် မှားခြင်း
+Unpacking needs one name per item: ValueError. ⇒ Unpacking တွင် item တစ်ခုလျှင် အမည်တစ်ခု လိုသည် - ValueError။
+Using a tuple for a growing collection ⇒ တိုးလာမည့် အစုအတွက် tuple သုံးခြင်း
+Tuples have no append; use a list. ⇒ Tuple များတွင် append မရှိပါ၊ list ကို သုံးပါ။
+Use tuples for fixed records, lists for growing collections. ⇒ ပုံသေ record များအတွက် tuple၊ တိုးလာမည့် အစုများအတွက် list ကို သုံးပါ။
+Unpack tuples into clearly named variables. ⇒ Tuple များကို အမည်ရှင်းသော variable များထဲသို့ unpack လုပ်ပါ။
+Remember the trailing comma for one item. ⇒ Item တစ်ခုတည်းအတွက် နောက်ဆုံး comma ကို မမေ့ပါနှင့်။
+Use a list of tuples as a simple table. ⇒ ရိုးရှင်းသော ဇယားအဖြစ် tuple များပါသော list ကို သုံးပါ။
+A tuple is an ordered, immutable collection: `(a, b)`. ⇒ Tuple သည် အစဉ်ရှိပြီး immutable ဖြစ်သော အစုဖြစ်သည် - `(a, b)`။
+The comma makes the tuple; `(7,)` has one item. ⇒ Comma က tuple ဖြစ်စေသည်၊ `(7,)` တွင် item တစ်ခု ပါသည်။
+Indexing, len, in and for work as with lists. ⇒ Indexing, len, in နှင့် for တို့ list များကဲ့သို့ပင် အလုပ်လုပ်သည်။
+Unpacking: `x, y = point`. ⇒ Unpacking - `x, y = point`။
+Changing an item raises TypeError. ⇒ Item တစ်ခုကို ပြောင်းလျှင် TypeError ဖြစ်သည်။
+Index 1 is 5; three items. ⇒ Index 1 သည် 5 ဖြစ်သည်၊ item သုံးခု ရှိသည်။
+Indexes start at 0. ⇒ Index များ 0 မှ စသည်။
+There are three items. ⇒ Item သုံးခု ရှိသည်။
+c is 3 and a is 1. ⇒ c သည် 3 ဖြစ်ပြီး a သည် 1 ဖြစ်သည်။
+The order in print is c then a. ⇒ print ထဲက အစဉ်မှာ c ပြီးမှ a ဖြစ်သည်။
+Each name holds one item. ⇒ အမည်တစ်ခုစီတွင် item တစ်ခုစီ ရှိသည်။
+x is an int; y is a tuple, so * repeats it. ⇒ x သည် int ဖြစ်သည်၊ y သည် tuple ဖြစ်သဖြင့် * က ၎င်းကို ထပ်ခါပွားသည်။
+(5) is just 5. ⇒ (5) သည် 5 သာ ဖြစ်သည်။
+Repeating a tuple doubles its items. ⇒ Tuple ကို ထပ်ပွားလျှင် ၎င်း၏ item များ နှစ်ဆဖြစ်သည်။
+Each tuple is unpacked, then the name repeated. ⇒ Tuple တစ်ခုစီကို unpack လုပ်ပြီးနောက် အမည်ကို ထပ်ခါပွားသည်။
+name * n repeats the string. ⇒ name * n က string ကို ထပ်ခါပွားသည်။
+Unpacking pairs in a loop is valid. ⇒ Loop ထဲတွင် အတွဲများကို unpack လုပ်ခြင်းသည် မှန်ကန်သည်။
+Which line raises an error? ⇒ မည်သည့်စာကြောင်းက error ပေးသနည်း။
+Tuples can't be changed. ⇒ Tuple များကို မပြောင်းနိုင်ပါ။
+Creating is fine. ⇒ ဖန်တီးခြင်းသည် ပြဿနာမရှိပါ။
+Unpacking two items is fine. ⇒ Item နှစ်ခုကို unpack လုပ်ခြင်းသည် ပြဿနာမရှိပါ။
+len works. ⇒ len သည် အလုပ်လုပ်သည်။
+Two names can't unpack three items. ⇒ အမည်နှစ်ခုဖြင့် item သုံးခုကို unpack မလုပ်နိုင်ပါ။
+Complete the code so it swaps and prints `2 1`. ⇒ တန်ဖိုးလဲပြီး `2 1` ကို print စေရန် code ကို ဖြည့်ပါ။
+Pack b, a and unpack into a, b. ⇒ b, a ကို pack လုပ်ပြီး a, b ထဲသို့ unpack လုပ်ပါ။
+Match each expression to what it is. ⇒ Expression တစ်ခုစီကို ၎င်းသည် ဘာဖြစ်သည်နှင့် တွဲပါ။
+A tuple of two items ⇒ Item နှစ်ခုပါသော tuple
+A tuple of one item ⇒ Item တစ်ခုပါသော tuple
+Just the number 1 ⇒ ဂဏန်း 1 သာ
+A list ⇒ List တစ်ခု
+Arrange the lines so the program prints `3 4`. ⇒ Program က `3 4` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Make, unpack, print. ⇒ ဖန်တီး၊ unpack လုပ်၊ print လုပ်ပါ။
+Create the tuple `("Ana", 14)`, unpack it into `name` and `age`, and print `Ana 14`. ⇒ `("Ana", 14)` tuple ကို ဖန်တီး၊ `name` နှင့် `age` ထဲသို့ unpack လုပ်ပြီး `Ana 14` ကို print ပါ။
+
+// == Lesson 3: Sets
+Create sets with braces and `set()`. ⇒ တွန့်ကွင်းနှင့် `set()` ဖြင့် set များ ဖန်တီးရန်။
+Use a set to remove duplicates. ⇒ ထပ်နေသည်များကို ဖယ်ရန် set ကို သုံးရန်။
+Test membership quickly with `in`. ⇒ `in` ဖြင့် ပါမပါကို မြန်မြန် စစ်ရန်။
+Combine sets with union, intersection and difference. ⇒ Union, intersection နှင့် difference ဖြင့် set များကို ပေါင်းစပ်ရန်။
+Add and remove items with `add()`, `remove()` and `discard()`. ⇒ `add()`, `remove()` နှင့် `discard()` ဖြင့် item များ ထည့်ရန်နှင့် ဖယ်ရန်။
+How many **different** words are in a book? Which students are in both the chess club and the football team? Which tags has this post got that that one hasn't?\n\nThese questions are about **membership**, not order. Python's **set** is built for them. ⇒ စာအုပ်တစ်အုပ်တွင် **မတူသော** စကားလုံး ဘယ်နှလုံး ရှိသနည်း။ စစ်တုရင်ကလပ်နှင့် ဘောလုံးအသင်း နှစ်ခုလုံးတွင် မည်သည့်ကျောင်းသားများ ပါသနည်း။ ဤ post တွင် ပါပြီး ဟို post တွင် မပါသော tag များမှာ ဘာတွေလဲ။\n\nဤမေးခွန်းများသည် အစဉ်အကြောင်း မဟုတ်ဘဲ **ပါမပါ** အကြောင်း ဖြစ်သည်။ Python ၏ **set** ကို ၎င်းတို့အတွက် တည်ဆောက်ထားသည်။
+A **set** is an unordered collection of **unique** items, written in curly braces:\n\n```\ncolours = {"red", "green", "blue"}\nnumbers = set([3, 1, 3, 2])     # {1, 2, 3}\nempty = set()                   # not {} (that's a dictionary)\n```\n\nA set never contains the same item twice and has no positions, so there's no indexing. ⇒ **Set** သည် **မထပ်သော** item များ၏ အစဉ်မရှိသော အစုဖြစ်ပြီး တွန့်ကွင်းထဲတွင် ရေးသည် -\n\n```\ncolours = {"red", "green", "blue"}\nnumbers = set([3, 1, 3, 2])     # {1, 2, 3}\nempty = set()                   # not {} (that's a dictionary)\n```\n\nSet တွင် တူညီသော item နှစ်ခု ဘယ်တော့မှ မပါ၊ နေရာများလည်း မရှိသဖြင့် indexing မရှိပါ။
+- **Removing duplicates**: `set(names)` keeps one of each.\n- **Fast membership**: `x in big_set` stays quick even with millions of items.\n- **Comparing groups**: what's common, what's different, what's combined. ⇒ - **ထပ်နေသည်များကို ဖယ်ခြင်း** - `set(names)` က တစ်မျိုးလျှင် တစ်ခုစီ ချန်သည်။\n- **ပါမပါ မြန်မြန်စစ်ခြင်း** - item သန်းပေါင်းများစွာ ရှိသော်လည်း `x in big_set` သည် မြန်နေဆဲ ဖြစ်သည်။\n- **အုပ်စုများ နှိုင်းယှဉ်ခြင်း** - ဘာတူသည်၊ ဘာကွာသည်၊ ပေါင်းလျှင် ဘာရသည်။
+Sets store items by their hash, which is why they're fast but have no order. Printing a set may show its items in any order (and for strings the order can change between runs), so use `sorted(s)` when you need a predictable display.\n\nItems must be **immutable**: numbers, strings and tuples are fine; lists are not (`TypeError: unhashable type: 'list'`).\n\n| Operation | Operator | Method |\n|---|---|---|\n| union (in either) | `a \| b` | `a.union(b)` |\n| intersection (in both) | `a & b` | `a.intersection(b)` |\n| difference (in a, not b) | `a - b` | `a.difference(b)` |\n| symmetric difference (in one only) | `a ^ b` | `a.symmetric_difference(b)` | ⇒ Set များက item များကို ၎င်းတို့၏ hash ဖြင့် သိမ်းသည်။ ထို့ကြောင့် မြန်သော်လည်း အစဉ် မရှိပါ။ Set ကို print လျှင် item များကို မည်သည့်အစဉ်ဖြင့်မဆို ပြနိုင်သည် (string များအတွက် run တိုင်း အစဉ် ပြောင်းနိုင်သည်)၊ ထို့ကြောင့် ကြိုသိနိုင်သော အစဉ် လိုလျှင် `sorted(s)` ကို သုံးပါ။\n\nItem များသည် **immutable** ဖြစ်ရမည် - ဂဏန်း၊ string နှင့် tuple များ ရသည်၊ list များ မရပါ (`TypeError: unhashable type: 'list'`)။\n\n| လုပ်ဆောင်ချက် | Operator | Method |\n|---|---|---|\n| union (တစ်ခုခုတွင် ပါ) | `a \| b` | `a.union(b)` |\n| intersection (နှစ်ခုလုံးတွင် ပါ) | `a & b` | `a.intersection(b)` |\n| difference (a တွင် ပါ၊ b တွင် မပါ) | `a - b` | `a.difference(b)` |\n| symmetric difference (တစ်ခုတည်းတွင်သာ ပါ) | `a ^ b` | `a.symmetric_difference(b)` |
+Curly braces with items make a set. ⇒ Item များပါသော တွန့်ကွင်းက set ကို ဖန်တီးသည်။
+`|` union, `&` intersection, `-` difference. ⇒ `|` သည် union၊ `&` သည် intersection၊ `-` သည် difference။
+`sorted()` gives a predictable list for printing. ⇒ `sorted()` က print ရန် ကြိုသိနိုင်သော list ကို ပေးသည်။
+`add()` puts in one item; `in` tests membership. ⇒ `add()` က item တစ်ခု ထည့်သည်၊ `in` က ပါမပါ စစ်သည်။
+Creating sets ⇒ Set များ ဖန်တီးခြင်း
+```\nvowels = {"a", "e", "i", "o", "u"}\nletters = set("banana")      # {'a', 'b', 'n'}\nnums = set(range(5))         # {0, 1, 2, 3, 4}\nempty = set()\n```\n\n`{}` on its own is an empty **dictionary** (next lesson), so empty sets need `set()`. ⇒ ```\nvowels = {"a", "e", "i", "o", "u"}\nletters = set("banana")      # {'a', 'b', 'n'}\nnums = set(range(5))         # {0, 1, 2, 3, 4}\nempty = set()\n```\n\n`{}` သက်သက်သည် **dictionary** အလွတ် ဖြစ်သည် (နောက်သင်ခန်းစာ)၊ ထို့ကြောင့် set အလွတ်အတွက် `set()` လိုသည်။
+No duplicates ⇒ ထပ်နေသည်များ မရှိပါ
+Adding an item that's already there does nothing. So `len(set(items))` counts the **distinct** items:\n\n```\nvotes = ["red", "blue", "red", "red", "green"]\nprint(len(set(votes)))       # 3 different colours\n```\n\nTo keep the first-seen order, build a list and check a set as you go. ⇒ ရှိပြီးသား item ကို ထည့်လျှင် ဘာမှ မဖြစ်ပါ။ ထို့ကြောင့် `len(set(items))` က **မတူသော** item များကို ရေတွက်သည် -\n\n```\nvotes = ["red", "blue", "red", "red", "green"]\nprint(len(set(votes)))       # 3 different colours\n```\n\nပထမဆုံးတွေ့သည့် အစဉ်ကို ထိန်းရန် list တစ်ခု တည်ဆောက်ရင်း set ဖြင့် စစ်သွားပါ။
+Membership ⇒ ပါမပါ စစ်ခြင်း
+`in` and `not in` work on lists too, but a list checks item by item; a set jumps straight to the answer. For checking many words against a big word list, convert the list to a set first. ⇒ `in` နှင့် `not in` တို့ကို list များတွင်လည်း သုံးနိုင်သည်။ သို့သော် list က item တစ်ခုချင်း စစ်သည်၊ set က အဖြေဆီ တိုက်ရိုက် သွားသည်။ စကားလုံးများစွာကို စကားလုံးစာရင်းကြီးနှင့် စစ်မည်ဆိုလျှင် list ကို အရင် set အဖြစ် ပြောင်းပါ။
+Set operations ⇒ Set လုပ်ဆောင်ချက်များ
+With `a = {1, 2, 3}` and `b = {3, 4}`:\n\n- `a | b` is `{1, 2, 3, 4}`\n- `a & b` is `{3}`\n- `a - b` is `{1, 2}`\n- `a ^ b` is `{1, 2, 4}`\n\n`a <= b` tests whether a is a **subset** of b. ⇒ `a = {1, 2, 3}` နှင့် `b = {3, 4}` ဆိုလျှင် -\n\n- `a | b` သည် `{1, 2, 3, 4}`\n- `a & b` သည် `{3}`\n- `a - b` သည် `{1, 2}`\n- `a ^ b` သည် `{1, 2, 4}`\n\n`a <= b` က a သည် b ၏ **subset** ဟုတ်မဟုတ် စစ်သည်။
+Adding and removing ⇒ ထည့်ခြင်းနှင့် ဖယ်ခြင်း
+| Method | Effect |\n|---|---|\n| `s.add(x)` | adds x (no change if present) |\n| `s.remove(x)` | removes x; `KeyError` if missing |\n| `s.discard(x)` | removes x if present; no error |\n| `s.clear()` | empties the set |\n\nSets are mutable; a `frozenset` is an immutable version. ⇒ | Method | အကျိုးသက်ရောက်မှု |\n|---|---|\n| `s.add(x)` | x ကို ထည့်သည် (ရှိပြီးသားဆိုလျှင် မပြောင်းပါ) |\n| `s.remove(x)` | x ကို ဖယ်သည်၊ မရှိလျှင် `KeyError` |\n| `s.discard(x)` | x ရှိလျှင် ဖယ်သည်၊ error မရှိပါ |\n| `s.clear()` | set ကို ဗလာဖြစ်စေသည် |\n\nSet များသည် mutable ဖြစ်သည်၊ `frozenset` သည် immutable ပုံစံ ဖြစ်သည်။
+Removing duplicates ⇒ ထပ်နေသည်များကို ဖယ်ခြင်း
+A list with repeats. ⇒ ထပ်နေသည်များပါသော list။
+One of each. ⇒ တစ်မျိုးလျှင် တစ်ခုစီ။
+Count both. ⇒ နှစ်ခုလုံးကို ရေတွက်သည်။
+Sorted for a stable display. ⇒ အစဉ်မပြောင်းဘဲ ပြရန် စီထားသည်။
+Clubs ⇒ ကလပ်များ
+One club. ⇒ ကလပ်တစ်ခု။
+Intersection. ⇒ Intersection။
+Union. ⇒ Union။
+Difference. ⇒ Difference။
+Unique letters ⇒ မထပ်သော အက္ခရာများ
+A set of its letters. ⇒ ၎င်း၏ အက္ခရာများပါသော set။
+How many different. ⇒ မတူသည် ဘယ်နှလုံး။
+Joined in alphabetical order. ⇒ အက္ခရာစဉ်အတိုင်း ဆက်ထားသည်။
+Add and discard ⇒ ထည့်ခြင်းနှင့် discard
+Two tags. ⇒ Tag နှစ်ခု။
+A new one. ⇒ အသစ်တစ်ခု။
+Already there: no change. ⇒ ရှိပြီးသား - မပြောင်းပါ။
+Not there: no error with discard. ⇒ မရှိပါ - discard ဖြင့် error မဖြစ်ပါ။
+remove works because it's there. ⇒ ရှိသဖြင့် remove အလုပ်လုပ်သည်။
+What's left. ⇒ ကျန်သည်များ။
+Seen before? ⇒ တွေ့ဖူးပြီလား။
+Nothing seen yet. ⇒ ဘာမှ မတွေ့ရသေးပါ။
+Already met? ⇒ တွေ့ပြီးပြီလား။
+Unique visitors ⇒ မထပ်သော ဧည့်သည်များ
+Count distinct users from a log. ⇒ Log တစ်ခုမှ မတူသော အသုံးပြုသူများကို ရေတွက်ပါ။
+Tags ⇒ Tag များ
+Common and missing tags between posts. ⇒ Post များကြား တူသော tag နှင့် လိုနေသော tag များ။
+Spell checking ⇒ စာလုံးပေါင်း စစ်ခြင်း
+Is each word in the dictionary set? ⇒ စကားလုံးတစ်လုံးစီသည် အဘိဓာန် set ထဲတွင် ပါသလား။
+Permissions ⇒ ခွင့်ပြုချက်များ
+Required permissions minus granted ones. ⇒ လိုအပ်သော ခွင့်ပြုချက်များမှ ပေးပြီးသားများကို နုတ်ပါ။
+Lists, tuples and sets ⇒ List, tuple နှင့် set များ
+Three collections so far. ⇒ ယခုအထိ အစုသုံးမျိုး။
+Tuple ⇒ Tuple
+Set ⇒ Set
+Brackets ⇒ ကွင်းများ
+Ordered / indexing ⇒ အစဉ်ရှိ / indexing
+Duplicates ⇒ ထပ်နေသည်များ
+allowed ⇒ ခွင့်ပြုသည်
+removed ⇒ ဖယ်သည်
+Changeable ⇒ ပြောင်းနိုင်
+{} for an empty set ⇒ Set အလွတ်အတွက် {} သုံးခြင်း
+{} is an empty dictionary. ⇒ {} သည် dictionary အလွတ် ဖြစ်သည်။
+Indexing a set ⇒ Set ကို index လုပ်ခြင်း
+Sets have no positions: TypeError. ⇒ Set များတွင် နေရာများ မရှိပါ - TypeError။
+Relying on print order ⇒ Print အစဉ်ကို အားကိုးခြင်း
+Sort before printing when order matters. ⇒ အစဉ် အရေးကြီးလျှင် မ print မီ စီပါ။
+remove of a missing item ⇒ မရှိသော item ကို remove လုပ်ခြင်း
+discard is safe when the item may be missing. ⇒ Item မရှိနိုင်လျှင် discard က လုံခြုံသည်။
+Use a set when you care about uniqueness or membership, not order. ⇒ အစဉ်မဟုတ်ဘဲ မထပ်ခြင်း သို့မဟုတ် ပါမပါကို အလေးထားလျှင် set ကို သုံးပါ။
+Write `set()` for an empty set. ⇒ Set အလွတ်အတွက် `set()` ဟု ရေးပါ။
+Print `sorted(s)` for a stable display. ⇒ အစဉ်မပြောင်းဘဲ ပြရန် `sorted(s)` ကို print ပါ။
+Use `discard` when the item might be missing. ⇒ Item မရှိနိုင်လျှင် `discard` ကို သုံးပါ။
+Convert big lists to sets before many `in` checks. ⇒ `in` ဖြင့် အကြိမ်များစွာ မစစ်မီ list ကြီးများကို set အဖြစ် ပြောင်းပါ။
+A set is an unordered collection of unique items: `{a, b}`. ⇒ Set သည် မထပ်သော item များ၏ အစဉ်မရှိသော အစုဖြစ်သည် - `{a, b}`။
+`set(x)` removes duplicates. ⇒ `set(x)` က ထပ်နေသည်များကို ဖယ်သည်။
+`in` is fast on sets. ⇒ `in` သည် set များတွင် မြန်သည်။
+`|`, `&`, `-` and `^` combine sets. ⇒ `|`, `&`, `-` နှင့် `^` က set များကို ပေါင်းစပ်သည်။
+`add`, `remove`, `discard` change a set. ⇒ `add`, `remove`, `discard` က set ကို ပြောင်းသည်။
+Duplicates are removed: 1, 2, 3. ⇒ ထပ်နေသည်များကို ဖယ်သည် - 1, 2, 3။
+Repeats count once. ⇒ ထပ်နေသည်များကို တစ်ကြိမ်သာ ရေတွက်သည်။
+There are three distinct values. ⇒ မတူသော တန်ဖိုး သုံးခု ရှိသည်။
+In both: 2, 3. In a only: 1. ⇒ နှစ်ခုလုံးတွင် - 2, 3။ a တွင်သာ - 1။
+& is intersection. ⇒ & သည် intersection ဖြစ်သည်။
+a - b keeps a's own items. ⇒ a - b က a တွင်သာ ပါသော item များကို ချန်သည်။
+Adding x again does nothing. ⇒ x ကို ထပ်ထည့်လျှင် ဘာမှ မဖြစ်ပါ။
+x is only stored once. ⇒ x ကို တစ်ကြိမ်သာ သိမ်းသည်။
+y was added. ⇒ y ကို ထည့်ခဲ့သည်။
+Unique letters, sorted. ⇒ မထပ်သော အက္ခရာများကို စီထားသည်။
+The set drops the second l. ⇒ Set က ဒုတိယ l ကို ဖယ်သည်။
+set() of a string gives characters. ⇒ String ပေါ်တွင် set() သုံးလျှင် စာလုံးများ ရသည်။
+How do you create an empty set? ⇒ Set အလွတ်ကို ဘယ်လို ဖန်တီးသနည်း။
+That's a dict. ⇒ ၎င်းသည် dict ဖြစ်သည်။
+That's a tuple. ⇒ ၎င်းသည် tuple ဖြစ်သည်။
+Sets can't be indexed. ⇒ Set များကို index မလုပ်နိုင်ပါ။
+Complete the code so it prints the items in either set, sorted. ⇒ Set တစ်ခုခုတွင် ပါသော item များကို စီပြီး print စေရန် code ကို ဖြည့်ပါ။
+Union, then sort. ⇒ Union လုပ်ပြီး စီပါ။
+Match each operator to its meaning. ⇒ Operator တစ်ခုစီကို ၎င်း၏ အဓိပ္ပာယ်နှင့် တွဲပါ။
+In either ⇒ တစ်ခုခုတွင် ပါသည်
+In both ⇒ နှစ်ခုလုံးတွင် ပါသည်
+In a but not b ⇒ a တွင် ပါပြီး b တွင် မပါ
+In exactly one ⇒ တစ်ခုတည်းတွင်သာ ပါသည်
+Arrange the lines so the program prints `3`. ⇒ Program က `3` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Make the list, make a set, count. ⇒ List ဖန်တီး၊ set ဖန်တီး၊ ရေတွက်ပါ။
+Make a set from the list `[4, 4, 2, 7, 2]` and print it sorted. ⇒ `[4, 4, 2, 7, 2]` list မှ set တစ်ခု ဖန်တီးပြီး စီလျက် print ပါ။
+
+// == Lesson 4: Dictionaries
+Store key-value pairs in a dictionary. ⇒ Key-value အတွဲများကို dictionary တွင် သိမ်းရန်။
+Read values by key, safely with `get()`. ⇒ Key ဖြင့် တန်ဖိုးများကို ဖတ်ရန်၊ `get()` ဖြင့် လုံခြုံစွာ ဖတ်ရန်။
+Add, change and delete entries. ⇒ အတွဲများကို ထည့်၊ ပြောင်း၊ ဖျက်ရန်။
+Loop over keys, values and items. ⇒ Key များ၊ တန်ဖိုးများနှင့် item များကို loop ဖြင့် သွားရန်။
+Count things with a dictionary. ⇒ Dictionary ဖြင့် အရာများကို ရေတွက်ရန်။
+A phone book links names to numbers. A price list links products to prices. A dictionary links words to meanings. In each case you look something up **by a key**, not by position.\n\nPython's **dictionary** (`dict`) does exactly that, and it's one of the most useful tools in the language. ⇒ ဖုန်းစာအုပ်က အမည်များကို နံပါတ်များနှင့် ချိတ်သည်။ ဈေးနှုန်းစာရင်းက ပစ္စည်းများကို ဈေးများနှင့် ချိတ်သည်။ အဘိဓာန်က စကားလုံးများကို အဓိပ္ပာယ်များနှင့် ချိတ်သည်။ တစ်ခုစီတွင် နေရာအလိုက် မဟုတ်ဘဲ **key ဖြင့်** ရှာသည်။\n\nPython ၏ **dictionary** (`dict`) က ထိုအတိုင်း လုပ်ပေးပြီး ဤဘာသာစကား၏ အသုံးအဝင်ဆုံး ကိရိယာများထဲက တစ်ခု ဖြစ်သည်။
+A **dictionary** is a collection of **key: value** pairs in curly braces:\n\n```\nprices = {"tea": 1.50, "coffee": 2.20}\nages = {"Ana": 14, "Ben": 15}\nempty = {}\n```\n\nKeys are unique and must be immutable (strings, numbers, tuples). Values can be anything. Dictionaries keep the order in which keys were added. ⇒ **Dictionary** သည် တွန့်ကွင်းထဲက **key: value** အတွဲများ၏ အစု ဖြစ်သည် -\n\n```\nprices = {"tea": 1.50, "coffee": 2.20}\nages = {"Ana": 14, "Ben": 15}\nempty = {}\n```\n\nKey များသည် မထပ်ရ၊ immutable ဖြစ်ရမည် (string, ဂဏန်း, tuple)။ Value များသည် မည်သည့်အရာမဆို ဖြစ်နိုင်သည်။ Dictionary များက key များ ထည့်ခဲ့သည့် အစဉ်ကို ထိန်းသည်။
+- **Look-ups by name**: `prices["tea"]` instead of searching a list.\n- **Counting**: how many times each word or vote appears.\n- **Records**: `{"name": "Ana", "age": 14}` labels every field.\n- **Fast**: finding a key is quick however big the dictionary is. ⇒ - **အမည်ဖြင့် ရှာခြင်း** - list ထဲ လိုက်ရှာမည့်အစား `prices["tea"]`။\n- **ရေတွက်ခြင်း** - စကားလုံး သို့မဟုတ် မဲတစ်ခုစီ ဘယ်နှကြိမ် ပါသည်။\n- **Record များ** - `{"name": "Ana", "age": 14}` က field တိုင်းကို အမည်တပ်သည်။\n- **မြန်သည်** - dictionary မည်မျှကြီးသည်ဖြစ်စေ key ကို မြန်မြန် ရှာတွေ့သည်။
+`d[key]` reads a value; a missing key raises `KeyError`. `d.get(key)` returns `None` instead, and `d.get(key, default)` returns the default.\n\n`d[key] = value` adds a new pair or replaces the value of an existing key. `del d[key]` removes a pair; `d.pop(key)` removes it and returns its value.\n\n`key in d` tests for a **key** (not a value). `len(d)` counts the pairs.\n\nLooping: `for key in d:` gives keys; `d.values()` the values; `d.items()` gives `(key, value)` tuples, which unpack nicely: `for name, age in ages.items():`. ⇒ `d[key]` က တန်ဖိုးကို ဖတ်သည်၊ key မရှိလျှင် `KeyError` ဖြစ်သည်။ `d.get(key)` က ထိုအစား `None` ကို ပြန်ပေးပြီး `d.get(key, default)` က default ကို ပြန်ပေးသည်။\n\n`d[key] = value` က အတွဲအသစ် ထည့်သည် သို့မဟုတ် ရှိပြီးသား key ၏ တန်ဖိုးကို အစားထိုးသည်။ `del d[key]` က အတွဲကို ဖယ်သည်၊ `d.pop(key)` က ဖယ်ပြီး ၎င်း၏ တန်ဖိုးကို ပြန်ပေးသည်။\n\n`key in d` က (value ကို မဟုတ်ဘဲ) **key** ကို စစ်သည်။ `len(d)` က အတွဲများကို ရေတွက်သည်။\n\nLoop လုပ်ခြင်း - `for key in d:` က key များကို ပေးသည်၊ `d.values()` က value များကို ပေးသည်၊ `d.items()` က `(key, value)` tuple များကို ပေးပြီး လွယ်လွယ် unpack လုပ်နိုင်သည် - `for name, age in ages.items():`။
+`key: value` pairs in braces. ⇒ တွန့်ကွင်းထဲက `key: value` အတွဲများ။
+Square brackets with a key read or set a value. ⇒ Key ပါသော လေးထောင့်ကွင်းက တန်ဖိုးကို ဖတ်သည် သို့မဟုတ် သတ်မှတ်သည်။
+`get()` avoids a KeyError for missing keys. ⇒ `get()` က မရှိသော key များအတွက် KeyError ကို ရှောင်သည်။
+`items()` gives key-value pairs to unpack. ⇒ `items()` က unpack လုပ်ရန် key-value အတွဲများကို ပေးသည်။
+Keys and values ⇒ Key များနှင့် value များ
+```\ncapitals = {"France": "Paris", "Japan": "Tokyo"}\nprint(capitals["Japan"])     # Tokyo\nprint(capitals)              # {'France': 'Paris', 'Japan': 'Tokyo'}\n```\n\nLook-ups go from key to value only. To find a key from a value you'd have to loop. ⇒ ```\ncapitals = {"France": "Paris", "Japan": "Tokyo"}\nprint(capitals["Japan"])     # Tokyo\nprint(capitals)              # {'France': 'Paris', 'Japan': 'Tokyo'}\n```\n\nKey မှ value သို့သာ ရှာနိုင်သည်။ Value မှ key ကို ရှာရန် loop လုပ်ရမည်။
+Reading safely with get() ⇒ get() ဖြင့် လုံခြုံစွာ ဖတ်ခြင်း
+```\nstock = {"pens": 40}\nprint(stock["ink"])          # KeyError\nprint(stock.get("ink"))      # None\nprint(stock.get("ink", 0))   # 0\n```\n\nOr check first: `if "ink" in stock:`. ⇒ ```\nstock = {"pens": 40}\nprint(stock["ink"])          # KeyError\nprint(stock.get("ink"))      # None\nprint(stock.get("ink", 0))   # 0\n```\n\nသို့မဟုတ် အရင်စစ်ပါ - `if "ink" in stock:`။
+Adding, changing and deleting ⇒ ထည့်ခြင်း၊ ပြောင်းခြင်းနှင့် ဖျက်ခြင်း
+```\nages = {"Ana": 14}\nages["Ben"] = 15        # new key: added\nages["Ana"] = 15        # existing key: replaced\ndel ages["Ben"]         # removed\n```\n\nA dictionary can't hold the same key twice; assigning again overwrites. ⇒ ```\nages = {"Ana": 14}\nages["Ben"] = 15        # new key: added\nages["Ana"] = 15        # existing key: replaced\ndel ages["Ben"]         # removed\n```\n\nDictionary တွင် key တစ်ခုတည်း နှစ်ကြိမ် မပါနိုင်ပါ၊ ထပ်သတ်မှတ်လျှင် အဟောင်းကို အစားထိုးသည်။
+Looping over a dictionary ⇒ Dictionary ကို loop ဖြင့် သွားခြင်း
+```\nfor name in ages:                 # keys\nfor age in ages.values():         # values\nfor name, age in ages.items():    # both\n```\n\n`sorted(d)` gives the keys in order; `sum(d.values())` adds the values. ⇒ ```\nfor name in ages:                 # keys\nfor age in ages.values():         # values\nfor name, age in ages.items():    # both\n```\n\n`sorted(d)` က key များကို အစဉ်လိုက် ပေးသည်၊ `sum(d.values())` က value များကို ပေါင်းသည်။
+Counting with a dictionary ⇒ Dictionary ဖြင့် ရေတွက်ခြင်း
+The classic pattern:\n\n```\ncounts = {}\nfor word in words:\n    counts[word] = counts.get(word, 0) + 1\n```\n\n`get(word, 0)` gives 0 the first time a word appears, so it starts at 1. ⇒ အသုံးများသော ပုံစံ -\n\n```\ncounts = {}\nfor word in words:\n    counts[word] = counts.get(word, 0) + 1\n```\n\nစကားလုံးတစ်လုံး ပထမဆုံးတွေ့လျှင် `get(word, 0)` က 0 ပေးသဖြင့် 1 မှ စသည်။
+Price look-up ⇒ ဈေးနှုန်း ရှာခြင်း
+Products and prices. ⇒ ပစ္စည်းများနှင့် ဈေးများ။
+What to look up. ⇒ ရှာမည့်အရာ။
+Is it a key? ⇒ ၎င်းသည် key ဟုတ်သလား။
+Read its value. ⇒ ၎င်း၏ တန်ဖိုးကို ဖတ်သည်။
+Missing keys handled. ⇒ မရှိသော key များကို ကိုင်တွယ်သည်။
+Changing entries ⇒ အတွဲများ ပြောင်းခြင်း
+Two pairs. ⇒ အတွဲ နှစ်ခု။
+Add a new key. ⇒ Key အသစ် ထည့်သည်။
+Replace a value. ⇒ တန်ဖိုးကို အစားထိုးသည်။
+Remove a pair. ⇒ အတွဲကို ဖယ်သည်။
+Insertion order is kept. ⇒ ထည့်ခဲ့သည့် အစဉ်ကို ထိန်းသည်။
+Looping over items ⇒ Item များကို loop ဖြင့် သွားခြင်း
+Item counts. ⇒ ပစ္စည်း အရေအတွက်များ။
+Each key and value. ⇒ Key နှင့် value တစ်ခုစီ။
+None left? ⇒ မကျန်တော့ဘူးလား။
+Add up all the values. ⇒ Value အားလုံးကို ပေါင်းသည်။
+Counting words ⇒ စကားလုံးများ ရေတွက်ခြင်း
+0 the first time, then add 1. ⇒ ပထမအကြိမ် 0၊ ထို့နောက် 1 ပေါင်းသည်။
+Keys in first-seen order. ⇒ ပထမဆုံးတွေ့သည့် အစဉ်အတိုင်း key များ။
+A record ⇒ Record တစ်ခု
+Labelled fields. ⇒ အမည်တပ်ထားသော field များ။
+Read by name. ⇒ အမည်ဖြင့် ဖတ်သည်။
+A default for a missing field. ⇒ မရှိသော field အတွက် default။
+Three pairs. ⇒ အတွဲ သုံးခု။
+Menus and price lists ⇒ Menu နှင့် ဈေးနှုန်းစာရင်းများ
+Item → price. ⇒ ပစ္စည်း → ဈေး။
+Word → how many times. ⇒ စကားလုံး → ဘယ်နှကြိမ်။
+User profiles ⇒ အသုံးပြုသူ profile များ
+Field → value, like JSON from the web. ⇒ Field → value၊ web မှ JSON ကဲ့သို့။
+Option → chosen value. ⇒ ရွေးစရာ → ရွေးထားသော တန်ဖိုး။
+List or dictionary? ⇒ List လား dictionary လား။
+Storing ages for three people. ⇒ လူသုံးယောက်၏ အသက်များကို သိမ်းခြင်း။
+Two lists ⇒ List နှစ်ခု
+One dictionary ⇒ Dictionary တစ်ခု
+Find Ben's age ⇒ Ben ၏ အသက်ကို ရှာခြင်း
+find Ben's index, then use it ⇒ Ben ၏ index ကို ရှာပြီးမှ သုံးရသည်
+Risk ⇒ အန္တရာယ်
+lists getting out of step ⇒ list များ တစ်ခုနှင့်တစ်ခု မကိုက်တော့ခြင်း
+Order by position ⇒ နေရာအလိုက် အစဉ်
+insertion order only ⇒ ထည့်ခဲ့သည့် အစဉ်သာ
+Missing key with [] ⇒ မရှိသော key ကို [] ဖြင့် ဖတ်ခြင်း
+[] raises KeyError for a missing key. ⇒ Key မရှိလျှင် [] က KeyError ပေးသည်။
+in checks keys, not values ⇒ in က value မဟုတ်ဘဲ key ကို စစ်သည်
+Use .values() to search values. ⇒ Value များကို ရှာရန် .values() သုံးပါ။
+A list as a key ⇒ List ကို key အဖြစ် သုံးခြင်း
+Keys must be immutable: TypeError. Use a tuple. ⇒ Key များသည် immutable ဖြစ်ရမည် - TypeError။ Tuple ကို သုံးပါ။
+Counting without a start value ⇒ အစတန်ဖိုး မရှိဘဲ ရေတွက်ခြင်း
+The key doesn't exist until you set it. ⇒ Key ကို မသတ်မှတ်မချင်း မရှိသေးပါ။
+Use a dictionary when you look things up by name. ⇒ အမည်ဖြင့် ရှာမည်ဆိုလျှင် dictionary ကို သုံးပါ။
+Use `get()` with a default for keys that may be missing. ⇒ မရှိနိုင်သော key များအတွက် default ပါသော `get()` ကို သုံးပါ။
+Loop with `.items()` and unpack. ⇒ `.items()` ဖြင့် loop လုပ်ပြီး unpack လုပ်ပါ။
+Count with `counts.get(key, 0) + 1`. ⇒ `counts.get(key, 0) + 1` ဖြင့် ရေတွက်ပါ။
+Use descriptive keys for records. ⇒ Record များအတွက် အဓိပ္ပာယ်ရှင်းသော key များ သုံးပါ။
+A dictionary maps unique keys to values: `{key: value}`. ⇒ Dictionary က မထပ်သော key များကို value များနှင့် ချိတ်သည် - `{key: value}`။
+`d[key]` reads (KeyError if missing); `d.get(key, default)` is safe. ⇒ `d[key]` က ဖတ်သည် (မရှိလျှင် KeyError)၊ `d.get(key, default)` က လုံခြုံသည်။
+`d[key] = value` adds or replaces; `del d[key]` removes. ⇒ `d[key] = value` က ထည့်သည် သို့မဟုတ် အစားထိုးသည်၊ `del d[key]` က ဖယ်သည်။
+`in` tests keys; `.keys()`, `.values()`, `.items()` give views for looping. ⇒ `in` က key များကို စစ်သည်၊ `.keys()`, `.values()`, `.items()` က loop လုပ်ရန် view များ ပေးသည်။
+a is replaced in place; c is added at the end. ⇒ a ကို နေရာမပြောင်းဘဲ အစားထိုးသည်၊ c ကို အဆုံးတွင် ထည့်သည်။
+Replacing a value keeps the key's position. ⇒ တန်ဖိုးကို အစားထိုးလျှင် key ၏ နေရာ မပြောင်းပါ။
+Keys are unique. ⇒ Key များ မထပ်ပါ။
+ink defaults to 0; pens is 5. ⇒ ink အတွက် default 0၊ pens သည် 5 ဖြစ်သည်။
+The default 0 is used. ⇒ Default 0 ကို သုံးသည်။
+in checks keys only. ⇒ in က key များကိုသာ စစ်သည်။
+15 is a value, not a key. ⇒ 15 သည် value ဖြစ်သည်၊ key မဟုတ်ပါ။
+Ana is a key. ⇒ Ana သည် key ဖြစ်သည်။
+a appears twice; three different keys. ⇒ a နှစ်ကြိမ် ပါသည်၊ မတူသော key သုံးခု ရှိသည်။
+a is counted twice. ⇒ a ကို နှစ်ကြိမ် ရေတွက်သည်။
+Keys are unique: a, b, c. ⇒ Key များ မထပ်ပါ - a, b, c။
+Which loop gives both keys and values? ⇒ မည်သည့် loop က key နှင့် value နှစ်ခုလုံးကို ပေးသနည်း။
+items() gives (key, value) pairs. ⇒ items() က (key, value) အတွဲများကို ပေးသည်။
+Looping over d gives keys only. ⇒ d ကို loop လုပ်လျှင် key များသာ ရသည်။
+keys() gives keys only. ⇒ keys() က key များသာ ပေးသည်။
+values() gives values only. ⇒ values() က value များသာ ပေးသည်။
+juice isn't a key. ⇒ juice သည် key မဟုတ်ပါ။
+Complete the code so it prints each name and age. ⇒ အမည်နှင့် အသက် တစ်ခုစီကို print စေရန် code ကို ဖြည့်ပါ။
+items() pairs, unpacked. ⇒ items() အတွဲများကို unpack လုပ်သည်။
+Value for k, KeyError if missing ⇒ k ၏ value၊ မရှိလျှင် KeyError
+Value for k, or 0 ⇒ k ၏ value သို့မဟုတ် 0
+Adds or replaces ⇒ ထည့်သည် သို့မဟုတ် အစားထိုးသည်
+Removes the pair ⇒ အတွဲကို ဖယ်သည်
+Arrange the lines so the program prints `2.2`. ⇒ Program က `2.2` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Create, add, read. ⇒ ဖန်တီး၊ ထည့်၊ ဖတ်ပါ။
+Create a dictionary with `"x"` mapped to 1 and `"y"` to 2, then print the sum of its values. ⇒ `"x"` ကို 1၊ `"y"` ကို 2 နှင့် ချိတ်ထားသော dictionary တစ်ခု ဖန်တီးပြီး ၎င်း၏ value များ၏ ပေါင်းလဒ်ကို print ပါ။
+
+// == Lesson 5: Indexing
+Read items of lists, tuples and strings by positive index. ⇒ List, tuple နှင့် string များ၏ item များကို အပေါင်း index ဖြင့် ဖတ်ရန်။
+Use negative indexes to count from the end. ⇒ အဆုံးမှ ရေတွက်ရန် အနုတ် index များကို သုံးရန်။
+Change list items and dictionary values through an index or key. ⇒ Index သို့မဟုတ် key ဖြင့် list item များနှင့် dictionary value များကို ပြောင်းရန်။
+Find positions with `index()` and avoid `IndexError`. ⇒ `index()` ဖြင့် နေရာများကို ရှာပြီး `IndexError` ကို ရှောင်ရန်။
+Use `enumerate()` to loop with positions. ⇒ နေရာများနှင့်အတူ loop လုပ်ရန် `enumerate()` ကို သုံးရန်။
+You've already used `x[0]` and `x[-1]`. Indexing is how every sequence in Python, strings, lists and tuples, gives you one item, and how dictionaries give you one value.\n\nThis lesson pulls the rules together, so positions never trip you up. ⇒ `x[0]` နှင့် `x[-1]` ကို သုံးဖူးပြီးပါပြီ။ Indexing သည် Python ၏ sequence တိုင်း (string, list, tuple) က item တစ်ခုကို ပေးသည့်နည်း ဖြစ်ပြီး dictionary များက တန်ဖိုးတစ်ခုကို ပေးသည့်နည်းလည်း ဖြစ်သည်။\n\nနေရာများကြောင့် ဘယ်တော့မှ မမှားစေရန် ဤသင်ခန်းစာက စည်းမျဉ်းများကို စုစည်းပေးသည်။
+An **index** is the position of an item in a sequence, counted from **0**. Negative indexes count from the end, so `-1` is the last item:\n\n```\nindex:     0    1    2    3\nword  =   "P"  "y"  "t"  "h"\nnegative: -4   -3   -2   -1\n```\n\n`seq[i]` reads one item. For dictionaries, the "index" is the key: `d["name"]`. ⇒ **Index** သည် sequence ထဲက item တစ်ခု၏ နေရာဖြစ်ပြီး **0** မှ ရေတွက်သည်။ အနုတ် index များက အဆုံးမှ ရေတွက်သဖြင့် `-1` သည် နောက်ဆုံး item ဖြစ်သည် -\n\n```\nindex:     0    1    2    3\nword  =   "P"  "y"  "t"  "h"\nnegative: -4   -3   -2   -1\n```\n\n`seq[i]` က item တစ်ခုကို ဖတ်သည်။ Dictionary များအတွက် "index" သည် key ဖြစ်သည် - `d["name"]`။
+- **Direct access**: get the third item without looping.\n- **Changing data**: `scores[2] = 90` fixes one entry.\n- **Working with pairs**: compare `x[i]` with `x[i + 1]`.\n- **Text**: the first letter, the last digit, the middle character. ⇒ - **တိုက်ရိုက် ရယူခြင်း** - loop မလုပ်ဘဲ တတိယ item ကို ယူပါ။\n- **Data ပြောင်းခြင်း** - `scores[2] = 90` က တစ်ခုကို ပြင်သည်။\n- **အတွဲများနှင့် အလုပ်လုပ်ခြင်း** - `x[i]` ကို `x[i + 1]` နှင့် နှိုင်းယှဉ်ပါ။\n- **စာသား** - ပထမအက္ခရာ၊ နောက်ဆုံးဂဏန်း၊ အလယ်စာလုံး။
+For a sequence of length `n`, valid indexes are `0` to `n - 1` and `-n` to `-1`. Anything else raises `IndexError`.\n\nStrings and tuples are read-only: `word[0] = "J"` is a `TypeError`. Lists can be changed by index.\n\n`seq.index(x)` returns the position of the first `x` (a `ValueError` if missing). `enumerate(seq)` gives `(index, item)` pairs in a loop. ⇒ အရှည် `n` ရှိသော sequence အတွက် မှန်ကန်သော index များမှာ `0` မှ `n - 1` နှင့် `-n` မှ `-1` ဖြစ်သည်။ အခြားအရာများက `IndexError` ပေးသည်။\n\nString နှင့် tuple များကို ဖတ်ရုံသာ ရသည် - `word[0] = "J"` သည် `TypeError` ဖြစ်သည်။ List များကို index ဖြင့် ပြောင်းနိုင်သည်။\n\n`seq.index(x)` က ပထမ `x` ၏ နေရာကို ပြန်ပေးသည် (မရှိလျှင် `ValueError`)။ `enumerate(seq)` က loop ထဲတွင် `(index, item)` အတွဲများကို ပေးသည်။
+Square brackets with a whole number. ⇒ ကိန်းပြည့်ပါသော လေးထောင့်ကွင်း။
+-1 is the last item. ⇒ -1 သည် နောက်ဆုံး item ဖြစ်သည်။
+`index()` finds a position. ⇒ `index()` က နေရာကို ရှာသည်။
+`enumerate()` gives positions and items together. ⇒ `enumerate()` က နေရာနှင့် item ကို အတူတကွ ပေးသည်။
+Positive indexes ⇒ အပေါင်း index များ
+The first item is at 0, so the item at index `i` is the `(i + 1)`th item. The last positive index is `len(seq) - 1`.\n\n```\ndays = ["Mon", "Tue", "Wed"]\nprint(days[2])                # Wed\nprint(days[len(days) - 1])    # Wed\n``` ⇒ ပထမ item သည် 0 တွင် ရှိသဖြင့် index `i` ရှိ item သည် `(i + 1)` ခုမြောက် item ဖြစ်သည်။ နောက်ဆုံး အပေါင်း index သည် `len(seq) - 1` ဖြစ်သည်။\n\n```\ndays = ["Mon", "Tue", "Wed"]\nprint(days[2])                # Wed\nprint(days[len(days) - 1])    # Wed\n```
+Negative indexes ⇒ အနုတ် index များ
+`seq[-1]` is the last item, `seq[-2]` the one before. `seq[-k]` is the same as `seq[len(seq) - k]`.\n\nNegative indexes are the clean way to get "the last few" items. ⇒ `seq[-1]` သည် နောက်ဆုံး item၊ `seq[-2]` သည် ၎င်း၏ ရှေ့က item ဖြစ်သည်။ `seq[-k]` သည် `seq[len(seq) - k]` နှင့် တူသည်။\n\n"နောက်ဆုံး အချို့" ကို ယူရန် အနုတ် index များသည် ရှင်းလင်းသော နည်းဖြစ်သည်။
+Changing by index ⇒ Index ဖြင့် ပြောင်းခြင်း
+```\nscores = [70, 80, 90]\nscores[0] = 75            # lists: fine\nword = "cat"\nword = "b" + word[1:]     # strings: build a new one (slicing, next lesson)\n```\n\nDictionaries use keys the same way: `ages["Ana"] = 15`. ⇒ ```\nscores = [70, 80, 90]\nscores[0] = 75            # lists: fine\nword = "cat"\nword = "b" + word[1:]     # strings: build a new one (slicing, next lesson)\n```\n\nDictionary များက key များကို ဤနည်းအတိုင်း သုံးသည် - `ages["Ana"] = 15`။
+Finding positions ⇒ နေရာများ ရှာခြင်း
+```\nnames = ["Ana", "Ben", "Cy", "Ben"]\nprint(names.index("Ben"))     # 1, the first one\nprint("Zed" in names)         # check first to avoid ValueError\n```\n\nStrings have `find()`, which returns -1 instead of failing: `"hello".find("z")` is `-1`. ⇒ ```\nnames = ["Ana", "Ben", "Cy", "Ben"]\nprint(names.index("Ben"))     # 1, the first one\nprint("Zed" in names)         # check first to avoid ValueError\n```\n\nString များတွင် `find()` ရှိပြီး error မပေးဘဲ -1 ကို ပြန်ပေးသည် - `"hello".find("z")` သည် `-1` ဖြစ်သည်။
+```\nfor i, name in enumerate(names):\n    print(i, name)\nfor n, name in enumerate(names, start=1):\n    print(f"{n}. {name}")\n```\n\nIt replaces `for i in range(len(names)):` when you need both. ⇒ ```\nfor i, name in enumerate(names):\n    print(i, name)\nfor n, name in enumerate(names, start=1):\n    print(f"{n}. {name}")\n```\n\nနှစ်ခုလုံး လိုသည့်အခါ ၎င်းကို `for i in range(len(names)):` အစား သုံးပါ။
+Both ends ⇒ အစနှင့် အဆုံး
+First and last. ⇒ ပထမနှင့် နောက်ဆုံး။
+Third and third from the end. ⇒ တတိယနှင့် အဆုံးမှ တတိယ။
+Indexes run 0 to 7. ⇒ Index များသည် 0 မှ 7 အထိ။
+Fix one score ⇒ အမှတ်တစ်ခုကို ပြင်ခြင်း
+A mistake at index 1. ⇒ Index 1 တွင် အမှားတစ်ခု။
+Replace it. ⇒ ၎င်းကို အစားထိုးသည်။
+Change the last one. ⇒ နောက်ဆုံးတစ်ခုကို ပြောင်းသည်။
+The updated list. ⇒ ပြောင်းပြီးသော list။
+Numbered list ⇒ နံပါတ်ပါ စာရင်း
+Three tasks. ⇒ အလုပ် သုံးခု။
+Count from 1. ⇒ 1 မှ ရေတွက်သည်။
+Number and item. ⇒ နံပါတ်နှင့် item။
+A list to search. ⇒ ရှာမည့် list။
+What to find. ⇒ ရှာမည့်အရာ။
+Check first... ⇒ အရင်စစ်သည်...
+...then index() is safe. ⇒ ...ထို့နောက် index() သည် လုံခြုံသည်။
+Missing names handled. ⇒ မရှိသော အမည်များကို ကိုင်တွယ်သည်။
+Neighbours ⇒ ကပ်လျက် item များ
+Stop one early so i + 1 exists. ⇒ i + 1 ရှိနေစေရန် တစ်ခုစော၍ ရပ်သည်။
+Next minus this. ⇒ နောက်တစ်ခုမှ ဤတစ်ခုကို နုတ်သည်။
+:+ shows the sign. ⇒ :+ က လက္ခဏာကို ပြသည်။
+`first[0] + last[0]`. ⇒ `first[0] + last[0]`။
+Latest reading ⇒ နောက်ဆုံး တိုင်းတာချက်
+`readings[-1]` from a sensor log. ⇒ Sensor log မှ `readings[-1]`။
+Board games ⇒ ဘုတ်ဂိမ်းများ
+`board[row][col]` (lesson 8). ⇒ `board[row][col]` (သင်ခန်းစာ 8)။
+Changes over time ⇒ အချိန်အလိုက် ပြောင်းလဲမှုများ
+Compare item i with item i + 1. ⇒ Item i ကို item i + 1 နှင့် နှိုင်းယှဉ်ပါ။
+Indexing different types ⇒ Type အမျိုးမျိုးကို index လုပ်ခြင်း
+Same brackets, different rules. ⇒ ကွင်းတူသော်လည်း စည်းမျဉ်း မတူပါ။
+Read `x[0]` ⇒ `x[0]` ကို ဖတ်ခြင်း
+Change `x[0] = ...` ⇒ `x[0] = ...` ဖြင့် ပြောင်းခြင်း
+Index is ⇒ Index သည်
+position ⇒ နေရာ
+only if 0 is a key ⇒ 0 သည် key ဖြစ်မှသာ
+key ⇒ key
+not supported ⇒ မပံ့ပိုးပါ
+Off by one ⇒ တစ်ခု လွဲခြင်း
+The last index is len - 1. ⇒ နောက်ဆုံး index သည် len - 1 ဖြစ်သည်။
+Changing a string ⇒ String ကို ပြောင်းခြင်း
+Strings are immutable: TypeError. ⇒ String များသည် immutable ဖြစ်သည် - TypeError။
+index() of a missing item ⇒ မရှိသော item အတွက် index()
+Check with in first. ⇒ အရင် in ဖြင့် စစ်ပါ။
+Looking past the end in pairs ⇒ အတွဲများတွင် အဆုံးကို ကျော်ကြည့်ခြင်း
+On the last item, i + 1 doesn't exist. ⇒ နောက်ဆုံး item တွင် i + 1 မရှိပါ။
+Use `-1` rather than `len(x) - 1`. ⇒ `len(x) - 1` အစား `-1` ကို သုံးပါ။
+Check with `in` before `index()`. ⇒ `index()` မတိုင်မီ `in` ဖြင့် စစ်ပါ။
+Use `enumerate()` when you need positions. ⇒ နေရာများ လိုလျှင် `enumerate()` ကို သုံးပါ။
+Stop one early when comparing neighbours. ⇒ ကပ်လျက် item များကို နှိုင်းယှဉ်လျှင် တစ်ခုစော၍ ရပ်ပါ။
+Remember strings and tuples can't be changed by index. ⇒ String နှင့် tuple များကို index ဖြင့် မပြောင်းနိုင်ကြောင်း မှတ်ထားပါ။
+Valid indexes: 0 to len - 1, or -len to -1. ⇒ မှန်ကန်သော index များ - 0 မှ len - 1 သို့မဟုတ် -len မှ -1။
+Lists change by index; strings and tuples don't. ⇒ List များကို index ဖြင့် ပြောင်းနိုင်သည်၊ string နှင့် tuple များကို မပြောင်းနိုင်ပါ။
+`index()` finds the first position; `find()` on strings returns -1 if missing. ⇒ `index()` က ပထမနေရာကို ရှာသည်၊ string များ၏ `find()` က မရှိလျှင် -1 ပြန်ပေးသည်။
+`enumerate()` loops with positions. ⇒ `enumerate()` က နေရာများနှင့်အတူ loop လုပ်သည်။
+Index 1 is l; -2 is e. ⇒ Index 1 သည် l၊ -2 သည် e ဖြစ်သည်။
+Index 1 is the second letter. ⇒ Index 1 သည် ဒုတိယ အက္ခရာ ဖြစ်သည်။
+-2 is the second from the end. ⇒ -2 သည် အဆုံးမှ ဒုတိယ ဖြစ်သည်။
+len is 4, so index 2. ⇒ len သည် 4 ဖြစ်သဖြင့် index 2။
+Index 2 is the third item. ⇒ Index 2 သည် တတိယ item ဖြစ်သည်။
+That would be index 3. ⇒ ထိုအရာသည် index 3 ဖြစ်လိမ့်မည်။
+The last item becomes 10. ⇒ နောက်ဆုံး item သည် 10 ဖြစ်လာသည်။
+-1 is the last, not the first. ⇒ -1 သည် နောက်ဆုံးဖြစ်သည်၊ ပထမ မဟုတ်ပါ။
+Counting starts at 1. ⇒ ရေတွက်မှုသည် 1 မှ စသည်။
+start=1 shifts the numbers. ⇒ start=1 က ဂဏန်းများကို ရွှေ့သည်။
+The index comes first. ⇒ Index က အရင်လာသည်။
+What does `["a", "b", "a"].index("a")` return? ⇒ `["a", "b", "a"].index("a")` က ဘာကို ပြန်ပေးသနည်း။
+index returns the first position. ⇒ index က ပထမနေရာကို ပြန်ပေးသည်။
+That's the last one. ⇒ ၎င်းသည် နောက်ဆုံးတစ်ခု ဖြစ်သည်။
+It returns one number. ⇒ ဂဏန်းတစ်ခုသာ ပြန်ပေးသည်။
+b is at 1. ⇒ b သည် 1 တွင် ရှိသည်။
+Strings can't be changed by index. ⇒ String များကို index ဖြင့် မပြောင်းနိုင်ပါ။
+Complete the code so it prints the first and last item. ⇒ ပထမနှင့် နောက်ဆုံး item ကို print စေရန် code ကို ဖြည့်ပါ။
+First is 0, last is -1. ⇒ ပထမသည် 0၊ နောက်ဆုံးသည် -1။
+Match each expression to its value. ⇒ Expression တစ်ခုစီကို ၎င်း၏ တန်ဖိုးနှင့် တွဲပါ။
+Arrange the lines so the program prints `0 x` then `1 y`. ⇒ Program က `0 x` ပြီးလျှင် `1 y` ကို print စေရန် စာကြောင်းများကို စီပါ။
+List, loop with enumerate, print. ⇒ List၊ enumerate ဖြင့် loop၊ print။
+Print the second and the second-last letters of `"python"` joined together. ⇒ `"python"` ၏ ဒုတိယနှင့် အဆုံးမှ ဒုတိယ အက္ခရာများကို ဆက်ပြီး print ပါ။
+
+// == Lesson 6: Slicing
+Take part of a sequence with `[start:stop]`. ⇒ `[start:stop]` ဖြင့် sequence ၏ အစိတ်အပိုင်းကို ယူရန်။
+Leave out start or stop to go to the ends. ⇒ အစွန်းများအထိ သွားရန် start သို့မဟုတ် stop ကို ချန်ထားရန်။
+Use a step, including `[::-1]` to reverse. ⇒ Step ကို သုံးရန်၊ ပြောင်းပြန်လှန်ရန် `[::-1]` အပါအဝင်။
+Copy a list with `[:]`. ⇒ `[:]` ဖြင့် list ကို မိတ္တူကူးရန်။
+Replace part of a list with slice assignment. ⇒ Slice assignment ဖြင့် list ၏ အစိတ်အပိုင်းကို အစားထိုးရန်။
+Indexing gives you one item. Often you want a **piece**: the first three names, the last four digits of a card, every other letter, the word backwards.\n\n**Slicing** gives you a whole section of a list, tuple or string in one go. ⇒ Indexing က item တစ်ခုကို ပေးသည်။ မကြာခဏဆိုသလို **အပိုင်းတစ်ပိုင်း** ကို လိုချင်သည် - ပထမ အမည်သုံးခု၊ ကတ်၏ နောက်ဆုံး ဂဏန်းလေးလုံး၊ တစ်လုံးခြား အက္ခရာများ၊ ပြောင်းပြန် စကားလုံး။\n\n**Slicing** က list, tuple သို့မဟုတ် string ၏ အပိုင်းတစ်ခုလုံးကို တစ်ခါတည်း ပေးသည်။
+A **slice** `seq[start:stop:step]` returns a new sequence of the items from `start` **up to but not including** `stop`, taking every `step`th item:\n\n```\nletters = "abcdefg"\nletters[1:4]     # 'bcd'\nletters[:3]      # 'abc'\nletters[4:]      # 'efg'\nletters[::2]     # 'aceg'\nletters[::-1]    # 'gfedcba'\n```\n\nLeaving out `start` means "from the beginning"; leaving out `stop` means "to the end"; the step defaults to 1. ⇒ **Slice** `seq[start:stop:step]` က `start` မှ `stop` **အထိ (stop မပါ)** item များကို `step` ခုခြား ယူပြီး sequence အသစ်တစ်ခု ပြန်ပေးသည် -\n\n```\nletters = "abcdefg"\nletters[1:4]     # 'bcd'\nletters[:3]      # 'abc'\nletters[4:]      # 'efg'\nletters[::2]     # 'aceg'\nletters[::-1]    # 'gfedcba'\n```\n\n`start` ကို ချန်ထားလျှင် "အစမှ" ဟု အဓိပ္ပာယ်ရသည်၊ `stop` ကို ချန်ထားလျှင် "အဆုံးအထိ" ဟု အဓိပ္ပာယ်ရသည်။ Step ၏ default သည် 1 ဖြစ်သည်။
+- **Pieces of text**: area codes, file extensions, the first name.\n- **Top N**: `sorted(scores)[-3:]` gives the top three.\n- **Reversing**: `[::-1]` in five characters.\n- **Safe**: slices never raise IndexError; out-of-range bounds are clipped. ⇒ - **စာသား အပိုင်းများ** - ဧရိယာကုဒ်၊ file extension၊ ပထမအမည်။\n- **ထိပ်ဆုံး N ခု** - `sorted(scores)[-3:]` က ထိပ်ဆုံးသုံးခုကို ပေးသည်။\n- **ပြောင်းပြန်လှန်ခြင်း** - စာလုံးအနည်းငယ်ဖြင့် `[::-1]`။\n- **လုံခြုံသည်** - slice များက IndexError ဘယ်တော့မှ မပေးပါ၊ အပိုင်းအခြားကျော်သော အစွန်းများကို ဖြတ်လိုက်သည်။
+Think of indexes as pointing **between** items:\n\n```\n | a | b | c | d | e |\n 0   1   2   3   4   5\n-5  -4  -3  -2  -1\n```\n\n`[1:4]` takes everything between marks 1 and 4. The length of `[a:b]` is `b - a` (when both are in range).\n\nA negative step walks backwards, so the start should be to the right of the stop: `x[4:1:-1]`.\n\nSlicing a list returns a **new list** (a shallow copy), so `x[:]` copies. Assigning to a slice of a list replaces that section: `x[1:3] = [9, 9, 9]`. ⇒ Index များက item များ၏ **ကြား** ကို ညွှန်သည်ဟု စဉ်းစားပါ -\n\n```\n | a | b | c | d | e |\n 0   1   2   3   4   5\n-5  -4  -3  -2  -1\n```\n\n`[1:4]` က အမှတ် 1 နှင့် 4 ကြားရှိ အရာအားလုံးကို ယူသည်။ `[a:b]` ၏ အရှည်သည် `b - a` ဖြစ်သည် (နှစ်ခုလုံး အပိုင်းအခြားထဲတွင် ရှိလျှင်)။\n\nအနုတ် step က နောက်ပြန်သွားသဖြင့် start သည် stop ၏ ညာဘက်တွင် ရှိရမည် - `x[4:1:-1]`။\n\nList ကို slice လုပ်လျှင် **list အသစ်** (shallow copy) ရသဖြင့် `x[:]` က မိတ္တူကူးသည်။ List ၏ slice သို့ တန်ဖိုးပေးလျှင် ထိုအပိုင်းကို အစားထိုးသည် - `x[1:3] = [9, 9, 9]`။
+Start is included, stop is not. ⇒ Start ပါသည်၊ stop မပါပါ။
+Leave out an end to go all the way. ⇒ အဆုံးအထိ သွားရန် အစွန်းကို ချန်ထားပါ။
+Negative values count from the end. ⇒ အနုတ်တန်ဖိုးများက အဆုံးမှ ရေတွက်သည်။
+A step of -1 reverses. ⇒ Step -1 က ပြောင်းပြန်လှန်သည်။
+Start and stop ⇒ Start နှင့် stop
+`seq[start:stop]` includes `start` and stops **before** `stop`. So `seq[0:3]` has 3 items, at 0, 1 and 2.\n\nA handy result: `seq[:n] + seq[n:]` is always the whole sequence. ⇒ `seq[start:stop]` တွင် `start` ပါပြီး `stop` **မတိုင်မီ** ရပ်သည်။ ထို့ကြောင့် `seq[0:3]` တွင် 0, 1 နှင့် 2 ရှိ item 3 ခု ပါသည်။\n\nအသုံးဝင်သော အချက် - `seq[:n] + seq[n:]` သည် အမြဲ sequence တစ်ခုလုံး ဖြစ်သည်။
+Leaving out the ends ⇒ အစွန်းများကို ချန်ထားခြင်း
+- `seq[:3]` the first three\n- `seq[3:]` everything after the first three\n- `seq[-3:]` the last three\n- `seq[:-1]` everything except the last\n- `seq[:]` everything (a copy) ⇒ - `seq[:3]` ပထမသုံးခု\n- `seq[3:]` ပထမသုံးခု၏ နောက်က အားလုံး\n- `seq[-3:]` နောက်ဆုံးသုံးခု\n- `seq[:-1]` နောက်ဆုံးတစ်ခုမှလွဲ၍ အားလုံး\n- `seq[:]` အားလုံး (မိတ္တူ)
+Steps ⇒ Step များ
+```\nnums = list(range(10))\nnums[::2]       # [0, 2, 4, 6, 8]\nnums[1::2]      # [1, 3, 5, 7, 9]\nnums[::-1]      # reversed\nnums[::-2]      # [9, 7, 5, 3, 1]\n```\n\nA step of 0 is a `ValueError`. ⇒ ```\nnums = list(range(10))\nnums[::2]       # [0, 2, 4, 6, 8]\nnums[1::2]      # [1, 3, 5, 7, 9]\nnums[::-1]      # reversed\nnums[::-2]      # [9, 7, 5, 3, 1]\n```\n\nStep 0 သည် `ValueError` ဖြစ်သည်။
+Slices are safe and new ⇒ Slice များသည် လုံခြုံပြီး အသစ်ဖြစ်သည်
+Out-of-range bounds are clipped: `"abc"[1:100]` is `"bc"` and `"abc"[5:]` is `""`. No error.\n\nA slice is a new object. Changing `part = nums[:2]` doesn't change `nums`. ⇒ အပိုင်းအခြားကျော်သော အစွန်းများကို ဖြတ်လိုက်သည် - `"abc"[1:100]` သည် `"bc"` ဖြစ်ပြီး `"abc"[5:]` သည် `""` ဖြစ်သည်။ Error မရှိပါ။\n\nSlice သည် object အသစ် ဖြစ်သည်။ `part = nums[:2]` ကို ပြောင်းလျှင် `nums` မပြောင်းပါ။
+Slice assignment ⇒ Slice assignment
+Only lists support it:\n\n```\nnums = [1, 2, 3, 4, 5]\nnums[1:3] = [20, 30]      # [1, 20, 30, 4, 5]\nnums[:2] = []             # removes the first two\n```\n\nThe new section can be a different length; the list grows or shrinks. ⇒ List များတွင်သာ သုံးနိုင်သည် -\n\n```\nnums = [1, 2, 3, 4, 5]\nnums[1:3] = [20, 30]      # [1, 20, 30, 4, 5]\nnums[:2] = []             # removes the first two\n```\n\nအပိုင်းအသစ်၏ အရှည် မတူနိုင်ပါ၊ list က ကြီးလာ သို့မဟုတ် ကျုံ့သွားသည်။
+Pieces of a string ⇒ String ၏ အပိုင်းများ
+A phone number. ⇒ ဖုန်းနံပါတ်။
+First five characters. ⇒ ပထမ စာလုံးငါးလုံး။
+The rest. ⇒ ကျန်သည်များ။
+Hide all but the last four. ⇒ နောက်ဆုံးလေးလုံးမှလွဲ၍ အားလုံးကို ဖျောက်သည်။
+Unsorted scores. ⇒ မစီရသေးသော အမှတ်များ။
+Smallest to largest. ⇒ အငယ်ဆုံးမှ အကြီးဆုံးသို့။
+Last three, reversed so the best is first. ⇒ နောက်ဆုံးသုံးခုကို လှန်ထားသဖြင့် အကောင်းဆုံးက ပထမ ဖြစ်သည်။
+First two. ⇒ ပထမနှစ်ခု။
+Even positions. ⇒ စုံနေရာများ။
+Odd positions. ⇒ မနေရာများ။
+Palindrome ⇒ Palindrome
+Lower case so R matches r. ⇒ R သည် r နှင့် တူစေရန် စာလုံးသေး ပြောင်းသည်။
+Compare with its reverse. ⇒ ၎င်း၏ ပြောင်းပြန်နှင့် နှိုင်းယှဉ်သည်။
+Replace a section ⇒ အပိုင်းတစ်ခုကို အစားထိုးခြင်း
+Five days. ⇒ နေ့ ငါးရက်။
+Two items replaced by one. ⇒ Item နှစ်ခုကို တစ်ခုဖြင့် အစားထိုးသည်။
+The list shrank. ⇒ List ကျုံ့သွားသည်။
+Changing the copy... ⇒ မိတ္တူကို ပြောင်းခြင်းက...
+...leaves the original alone. ⇒ ...မူရင်းကို မထိပါ။
+Masking ⇒ ဖျောက်ပြခြင်း
+Show only the last four digits of a card. ⇒ ကတ်၏ နောက်ဆုံးဂဏန်းလေးလုံးကိုသာ ပြပါ။
+File names ⇒ File အမည်များ
+Text before and after the dot. ⇒ အစက်၏ ရှေ့နှင့် နောက်က စာသား။
+Top N from a sorted list. ⇒ စီထားသော list မှ ထိပ်ဆုံး N ခု။
+Paging ⇒ စာမျက်နှာခွဲခြင်း
+Items 10 to 19 for page two: `items[10:20]`. ⇒ စာမျက်နှာ နှစ်အတွက် item 10 မှ 19 - `items[10:20]`။
+Indexing versus slicing ⇒ Indexing နှင့် slicing
+With `x = [10, 20, 30]`. ⇒ `x = [10, 20, 30]` ဆိုလျှင်။
+Indexing `x[1]` ⇒ Indexing `x[1]`
+Slicing `x[1:2]` ⇒ Slicing `x[1:2]`
+an item ⇒ item တစ်ခု
+empty list, no error ⇒ list အလွတ်၊ error မရှိ
+Assign to ⇒ တန်ဖိုးပေးလျှင်
+replaces one item ⇒ item တစ်ခုကို အစားထိုးသည်
+replaces a section ⇒ အပိုင်းတစ်ခုကို အစားထိုးသည်
+Expecting stop to be included ⇒ Stop ပါမည်ဟု ထင်ခြင်း
+Stop is excluded. ⇒ Stop မပါပါ။
+Negative step with the wrong bounds ⇒ အနုတ် step နှင့် မှားသော အစွန်းများ
+Going backwards, start must be to the right. ⇒ နောက်ပြန်သွားလျှင် start သည် ညာဘက်တွင် ရှိရမည်။
+A slice where you wanted an item ⇒ Item လိုသည့်နေရာတွင် slice သုံးခြင်း
+A slice is always a sequence. ⇒ Slice သည် အမြဲ sequence ဖြစ်သည်။
+Slice assignment on a string ⇒ String ပေါ်တွင် slice assignment
+Read `[a:b]` as 'from a up to b'. ⇒ `[a:b]` ကို 'a မှ b မတိုင်မီအထိ' ဟု ဖတ်ပါ။
+Use `[-n:]` for the last n and `[:n]` for the first n. ⇒ နောက်ဆုံး n ခုအတွက် `[-n:]`၊ ပထမ n ခုအတွက် `[:n]` ကို သုံးပါ။
+Use `[::-1]` to reverse. ⇒ ပြောင်းပြန်လှန်ရန် `[::-1]` ကို သုံးပါ။
+Use `[:]` or `.copy()` for a copy. ⇒ မိတ္တူအတွက် `[:]` သို့မဟုတ် `.copy()` ကို သုံးပါ။
+Prefer clear slices over loops that copy items. ⇒ Item များကို ကူးသော loop များထက် ရှင်းလင်းသော slice များကို ဦးစားပေးပါ။
+`seq[start:stop:step]` gives a new sequence. ⇒ `seq[start:stop:step]` က sequence အသစ်ကို ပေးသည်။
+Start is included, stop is excluded. ⇒ Start ပါပြီး stop မပါပါ။
+Leave out ends to go to the beginning or end. ⇒ အစ သို့မဟုတ် အဆုံးအထိ သွားရန် အစွန်းများကို ချန်ထားပါ။
+`[::-1]` reverses; slices never raise IndexError. ⇒ `[::-1]` က ပြောင်းပြန်လှန်သည်၊ slice များက IndexError ဘယ်တော့မှ မပေးပါ။
+Lists allow slice assignment. ⇒ List များတွင် slice assignment သုံးနိုင်သည်။
+Indexes 2, 3, 4. ⇒ Index 2, 3, 4။
+Index 2 is y. ⇒ Index 2 သည် y ဖြစ်သည်။
+Stop 5 is excluded. ⇒ Stop 5 မပါပါ။
+The last two, and all but the last two. ⇒ နောက်ဆုံးနှစ်ခုနှင့် နောက်ဆုံးနှစ်ခုမှလွဲ၍ အားလုံး။
+[:-2] keeps three items. ⇒ [:-2] က item သုံးခု ချန်သည်။
+[-2:] has two items. ⇒ [-2:] တွင် item နှစ်ခု ပါသည်။
+Every second from the start, and from the end. ⇒ အစမှ တစ်ခုခြားနှင့် အဆုံးမှ တစ်ခုခြား။
+Backwards starts at f. ⇒ နောက်ပြန်သည် f မှ စသည်။
+Forwards starts at a. ⇒ ရှေ့သို့သည် a မှ စသည်။
+y is a copy; an out-of-range slice is empty. ⇒ y သည် မိတ္တူဖြစ်သည်၊ အပိုင်းအခြားကျော်သော slice သည် အလွတ် ဖြစ်သည်။
+x[:] makes a new list. ⇒ x[:] က list အသစ် ဖန်တီးသည်။
+Slices don't raise IndexError. ⇒ Slice များက IndexError မပေးပါ။
+Which gives the last three items of `x`? ⇒ မည်သည်က `x` ၏ နောက်ဆုံး item သုံးခုကို ပေးသနည်း။
+From the third-last to the end. ⇒ အဆုံးမှ တတိယမှ အဆုံးအထိ။
+That's everything except the last three. ⇒ ၎င်းသည် နောက်ဆုံးသုံးခုမှလွဲ၍ အားလုံး ဖြစ်သည်။
+That's one item. ⇒ ၎င်းသည် item တစ်ခု ဖြစ်သည်။
+That's from index 3 on. ⇒ ၎င်းသည် index 3 မှ စသည်။
+Strings don't support slice assignment. ⇒ String များတွင် slice assignment မရပါ။
+Complete the code so it prints the word reversed. ⇒ စကားလုံးကို ပြောင်းပြန် print စေရန် code ကို ဖြည့်ပါ။
+Both ends left out, step -1. ⇒ အစွန်းနှစ်ဖက်လုံး ချန်ထား၊ step -1။
+Match each slice to its result. ⇒ Slice တစ်ခုစီကို ၎င်း၏ ရလဒ်နှင့် တွဲပါ။
+Arrange the lines so the program prints `[1, 9, 9, 4]`. ⇒ Program က `[1, 9, 9, 4]` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Make, replace a section, print. ⇒ ဖန်တီး၊ အပိုင်းတစ်ခုကို အစားထိုး၊ print လုပ်ပါ။
+Print the first three and the last two letters of `"computer"` on one line, separated by a space. ⇒ `"computer"` ၏ ပထမသုံးလုံးနှင့် နောက်ဆုံးနှစ်လုံးကို space ခြားပြီး စာကြောင်းတစ်ကြောင်းတည်းတွင် print ပါ။
+
+// == Lesson 7: Methods
+Add items with `append`, `insert` and `extend`. ⇒ `append`, `insert` နှင့် `extend` ဖြင့် item များ ထည့်ရန်။
+Remove items with `remove`, `pop` and `clear`. ⇒ `remove`, `pop` နှင့် `clear` ဖြင့် item များ ဖယ်ရန်။
+Sort and reverse lists in place, and count items. ⇒ List များကို နေရာတွင်ပင် စီရန်၊ ပြောင်းပြန်လှန်ရန်နှင့် item များကို ရေတွက်ရန်။
+Use dictionary methods: `keys`, `values`, `items`, `get`, `pop`, `update`, `setdefault`. ⇒ Dictionary method များကို သုံးရန် - `keys`, `values`, `items`, `get`, `pop`, `update`, `setdefault`။
+Tell methods that change data from ones that return new data. ⇒ Data ကို ပြောင်းသော method များနှင့် data အသစ်ပြန်ပေးသော method များကို ခွဲခြားရန်။
+Each data structure comes with **methods**, built-in actions you call with a dot: `names.sort()`, `prices.update(...)`.\n\nKnowing a handful of them saves you writing loops, and knowing which ones **change** the data and which **return** something new saves you from the most common bugs. ⇒ Data structure တစ်ခုစီတွင် **method** များ ပါလာသည်။ ၎င်းတို့သည် အစက်ဖြင့် ခေါ်ရသော အသင့်ပါ လုပ်ဆောင်ချက်များ ဖြစ်သည် - `names.sort()`, `prices.update(...)`။\n\nအချို့ကို သိထားလျှင် loop များ ရေးစရာ မလိုတော့ပါ။ မည်သည်က data ကို **ပြောင်း** ပြီး မည်သည်က အသစ်တစ်ခုကို **ပြန်ပေး** သည်ကို သိထားလျှင် အဖြစ်အများဆုံး bug များမှ ကင်းဝေးမည်။
+A **method** is a function that belongs to an object, called as `object.method(arguments)`.\n\nMost list methods change the list **in place** and return `None` (`append`, `sort`, `reverse`, `remove`...). Others return a value without changing anything (`count`, `index`, `copy`). `pop` does both: it removes an item **and** returns it. ⇒ **Method** သည် object တစ်ခုပိုင်သော function ဖြစ်ပြီး `object.method(arguments)` ဟု ခေါ်သည်။\n\nList method အများစုက list ကို **နေရာတွင်ပင်** ပြောင်းပြီး `None` ကို ပြန်ပေးသည် (`append`, `sort`, `reverse`, `remove`...)။ အခြားများက ဘာမှမပြောင်းဘဲ တန်ဖိုးကို ပြန်ပေးသည် (`count`, `index`, `copy`)။ `pop` က နှစ်ခုလုံး လုပ်သည် - item ကို ဖယ် **ပြီး** ၎င်းကို ပြန်ပေးသည်။
+- **Less code**: `nums.sort()` instead of writing a sorting loop.\n- **Clear intent**: `queue.pop(0)` says what it does.\n- **Fewer bugs**: knowing `sort()` returns `None` stops `x = x.sort()`. ⇒ - **Code နည်းသည်** - စီသည့် loop ကို ရေးမည့်အစား `nums.sort()`။\n- **ရည်ရွယ်ချက် ရှင်းသည်** - `queue.pop(0)` က ဘာလုပ်သည်ကို ပြောပြသည်။\n- **Bug နည်းသည်** - `sort()` က `None` ပြန်ပေးကြောင်း သိလျှင် `x = x.sort()` ဟု မရေးတော့ပါ။
+**Lists**\n\n| Method | Effect | Returns |\n|---|---|---|\n| `append(x)` | add x at the end | None |\n| `insert(i, x)` | add x before index i | None |\n| `extend(seq)` | add every item of seq | None |\n| `remove(x)` | delete the first x (ValueError if none) | None |\n| `pop()` / `pop(i)` | delete the last / item i | the item |\n| `sort()` / `reverse()` | reorder in place | None |\n| `count(x)` / `index(x)` | look | a number |\n\n**Dictionaries**: `get(k, d)`, `keys()`, `values()`, `items()`, `pop(k, d)`, `update(other)`, `setdefault(k, d)`.\n\n**Sets**: `add`, `remove`, `discard`, `union`, `intersection`, `difference` (lesson 3). ⇒ **List များ**\n\n| Method | အကျိုးသက်ရောက်မှု | ပြန်ပေးသည် |\n|---|---|---|\n| `append(x)` | x ကို အဆုံးတွင် ထည့်သည် | None |\n| `insert(i, x)` | x ကို index i ၏ ရှေ့တွင် ထည့်သည် | None |\n| `extend(seq)` | seq ၏ item တိုင်းကို ထည့်သည် | None |\n| `remove(x)` | ပထမ x ကို ဖျက်သည် (မရှိလျှင် ValueError) | None |\n| `pop()` / `pop(i)` | နောက်ဆုံး / item i ကို ဖျက်သည် | ထို item |\n| `sort()` / `reverse()` | နေရာတွင်ပင် ပြန်စီသည် | None |\n| `count(x)` / `index(x)` | ရှာကြည့်သည် | ဂဏန်းတစ်ခု |\n\n**Dictionary များ** - `get(k, d)`, `keys()`, `values()`, `items()`, `pop(k, d)`, `update(other)`, `setdefault(k, d)`။\n\n**Set များ** - `add`, `remove`, `discard`, `union`, `intersection`, `difference` (သင်ခန်းစာ 3)။
+Methods are called with a dot. ⇒ Method များကို အစက်ဖြင့် ခေါ်သည်။
+`insert` takes the position first. ⇒ `insert` က နေရာကို အရင်ယူသည်။
+`pop` removes and returns. ⇒ `pop` က ဖယ်ပြီး ပြန်ပေးသည်။
+`sort` changes the list and returns None. ⇒ `sort` က list ကို ပြောင်းပြီး None ကို ပြန်ပေးသည်။
+Adding to lists ⇒ List များထဲသို့ ထည့်ခြင်း
+```\nx = [1, 2]\nx.append([3, 4])    # [1, 2, [3, 4]]  one item: a list\nx = [1, 2]\nx.extend([3, 4])    # [1, 2, 3, 4]    each item added\nx.insert(1, 99)     # [1, 99, 2, 3, 4]\n```\n\n`append` adds one thing, whatever it is; `extend` unpacks a sequence. ⇒ ```\nx = [1, 2]\nx.append([3, 4])    # [1, 2, [3, 4]]  one item: a list\nx = [1, 2]\nx.extend([3, 4])    # [1, 2, 3, 4]    each item added\nx.insert(1, 99)     # [1, 99, 2, 3, 4]\n```\n\n`append` က ဘာဖြစ်ဖြစ် တစ်ခုတည်းအဖြစ် ထည့်သည်၊ `extend` က sequence ကို ဖြေပြီး ထည့်သည်။
+Removing from lists ⇒ List များမှ ဖယ်ခြင်း
+```\nx = ["a", "b", "c", "b"]\nx.remove("b")       # by value, the first one: ['a', 'c', 'b']\nitem = x.pop(0)     # by index: item = 'a'\nx.clear()           # []\n```\n\n`del x[i]` also removes by index, without returning the item. ⇒ ```\nx = ["a", "b", "c", "b"]\nx.remove("b")       # by value, the first one: ['a', 'c', 'b']\nitem = x.pop(0)     # by index: item = 'a'\nx.clear()           # []\n```\n\n`del x[i]` ကလည်း index ဖြင့် ဖယ်သည်၊ item ကို ပြန်မပေးပါ။
+Sorting and counting ⇒ စီခြင်းနှင့် ရေတွက်ခြင်း
+```\nwords = ["pear", "Apple", "fig"]\nwords.sort()                    # ['Apple', 'fig', 'pear'] capitals first\nwords.sort(key=str.lower)       # ignore case\nwords.sort(key=len)             # by length\nwords.sort(reverse=True)\nprint(words.count("fig"))       # 1\n```\n\n`sorted(x)` returns a new list and works on any iterable; `x.sort()` changes x. ⇒ ```\nwords = ["pear", "Apple", "fig"]\nwords.sort()                    # ['Apple', 'fig', 'pear'] capitals first\nwords.sort(key=str.lower)       # ignore case\nwords.sort(key=len)             # by length\nwords.sort(reverse=True)\nprint(words.count("fig"))       # 1\n```\n\n`sorted(x)` က list အသစ်ကို ပြန်ပေးပြီး မည်သည့် iterable တွင်မဆို သုံးနိုင်သည်၊ `x.sort()` က x ကို ပြောင်းသည်။
+Dictionary methods ⇒ Dictionary method များ
+In place or new? ⇒ နေရာတွင်ပင်လား အသစ်လား။
+| Changes the object, returns None | Returns something new |\n|---|---|\n| `x.sort()` | `sorted(x)` |\n| `x.reverse()` | `x[::-1]`, `reversed(x)` |\n| `x.append(v)` | `x + [v]` |\n| `d.update(e)` | `{**d, **e}` |\n\nStrings are immutable, so string methods (`upper`, `replace`...) always return a new string. ⇒ | Object ကို ပြောင်းပြီး None ပြန်ပေးသည် | အသစ်တစ်ခု ပြန်ပေးသည် |\n|---|---|\n| `x.sort()` | `sorted(x)` |\n| `x.reverse()` | `x[::-1]`, `reversed(x)` |\n| `x.append(v)` | `x + [v]` |\n| `d.update(e)` | `{**d, **e}` |\n\nString များသည် immutable ဖြစ်သဖြင့် string method များ (`upper`, `replace`...) က အမြဲ string အသစ်ကို ပြန်ပေးသည်။
+Building a queue ⇒ တန်းစီစာရင်း တည်ဆောက်ခြင်း
+Two waiting. ⇒ နှစ်ယောက် စောင့်နေသည်။
+Join at the back. ⇒ နောက်ဆုံးတွင် ဝင်တန်းစီသည်။
+Jump to the front. ⇒ ရှေ့ဆုံးသို့ ရောက်သည်။
+Take from the front. ⇒ ရှေ့ဆုံးမှ ယူသည်။
+Who was served. ⇒ ဘယ်သူ့ကို ဝန်ဆောင်မှုပေးပြီးပြီလဲ။
+Who's left. ⇒ ဘယ်သူ ကျန်သလဲ။
+append versus extend ⇒ append နှင့် extend
+Two lists... ⇒ List နှစ်ခု...
+...the same. ⇒ ...အတူတူပင်။
+One item added: a list. ⇒ Item တစ်ခု ထည့်သည် - list တစ်ခု။
+Two items added. ⇒ Item နှစ်ခု ထည့်သည်။
+Four items. ⇒ Item လေးခု။
+Sorting keys ⇒ key ဖြင့် စီခြင်း
+Capitals sort first. ⇒ စာလုံးကြီးများ အရင်လာသည်။
+Ignore case. ⇒ စာလုံးကြီးသေး မခွဲပါ။
+Longest first; equal lengths keep their order. ⇒ အရှည်ဆုံးက ပထမ၊ အရှည်တူသည်များက ၎င်းတို့၏ အစဉ်ကို ထိန်းသည်။
+Removing ⇒ ဖယ်ခြင်း
+A repeated item. ⇒ ထပ်နေသော item။
+Removes the first only. ⇒ ပထမတစ်ခုကိုသာ ဖယ်သည်။
+One lunch left. ⇒ lunch တစ်ခု ကျန်သည်။
+Remove the last and keep it. ⇒ နောက်ဆုံးတစ်ခုကို ဖယ်ပြီး သိမ်းထားသည်။
+What was popped and what's left. ⇒ pop လုပ်ခဲ့သည်နှင့် ကျန်သည်များ။
+One price. ⇒ ဈေးတစ်ခု။
+Add coffee, change tea. ⇒ coffee ထည့်သည်၊ tea ကို ပြောင်းသည်။
+cake is missing, so added. ⇒ cake မရှိသဖြင့် ထည့်သည်။
+tea exists, so unchanged. ⇒ tea ရှိသဖြင့် မပြောင်းပါ။
+Remove coffee and keep its price. ⇒ coffee ကို ဖယ်ပြီး ၎င်း၏ ဈေးကို သိမ်းထားသည်။
+`append` to join, `pop(0)` to serve. ⇒ ဝင်ရန် `append`၊ ဝန်ဆောင်မှုပေးရန် `pop(0)`။
+`append` actions, `pop()` the last. ⇒ လုပ်ဆောင်ချက်များကို `append` လုပ်ပြီး နောက်ဆုံးကို `pop()` လုပ်ပါ။
+`sort(reverse=True)` after each game. ⇒ ဂိမ်းတစ်ပွဲပြီးတိုင်း `sort(reverse=True)`။
+`update` defaults with the user's choices. ⇒ Default များကို အသုံးပြုသူ၏ ရွေးချယ်မှုများဖြင့် `update` လုပ်ပါ။
+Ways to remove from a list ⇒ List မှ ဖယ်သည့် နည်းများ
+With `x = ['a', 'b', 'c']`. ⇒ `x = ['a', 'b', 'c']` ဆိုလျှင်။
+If missing ⇒ မရှိလျှင်
+by value ⇒ တန်ဖိုးဖြင့်
+by index ⇒ index ဖြင့်
+(a statement) ⇒ (statement တစ်ခု)
+everything ⇒ အားလုံး
+Assigning sort's result ⇒ sort ၏ ရလဒ်ကို သိမ်းခြင်း
+append for many items ⇒ Item များစွာအတွက် append သုံးခြင်း
+extend adds each item. ⇒ extend က item တစ်ခုစီကို ထည့်သည်။
+insert arguments the wrong way round ⇒ insert ၏ argument များ ပြောင်းပြန်ဖြစ်ခြင်း
+Position first, then the item. ⇒ နေရာက အရင်၊ ထို့နောက် item။
+Removing while looping ⇒ Loop လုပ်နေစဉ် ဖယ်ခြင်း
+Changing a list while looping over it skips items. Build a new list. ⇒ List ကို loop လုပ်နေစဉ် ပြောင်းလျှင် item များ ကျော်သွားသည်။ List အသစ် တည်ဆောက်ပါ။
+Know which methods change the object and return None. ⇒ မည်သည့် method များက object ကို ပြောင်းပြီး None ပြန်ပေးသည်ကို သိထားပါ။
+Use `pop()` when you need the removed item. ⇒ ဖယ်လိုက်သော item ကို လိုလျှင် `pop()` ကို သုံးပါ။
+Use `sorted()` when you need to keep the original. ⇒ မူရင်းကို ထိန်းထားရန် လိုလျှင် `sorted()` ကို သုံးပါ။
+Use `key=` to sort by something other than the item itself. ⇒ Item ကိုယ်တိုင်မဟုတ်သော တစ်ခုခုဖြင့် စီရန် `key=` ကို သုံးပါ။
+Don't change a list while looping over it. ⇒ List ကို loop လုပ်နေစဉ် မပြောင်းပါနှင့်။
+Adding: `append`, `insert`, `extend`. ⇒ ထည့်ခြင်း - `append`, `insert`, `extend`။
+Removing: `remove`, `pop`, `clear`, `del`. ⇒ ဖယ်ခြင်း - `remove`, `pop`, `clear`, `del`။
+Ordering: `sort`, `reverse`; looking: `count`, `index`. ⇒ စီခြင်း - `sort`, `reverse`၊ ရှာကြည့်ခြင်း - `count`, `index`။
+Dictionaries: `get`, `items`, `pop`, `update`, `setdefault`. ⇒ Dictionary များ - `get`, `items`, `pop`, `update`, `setdefault`။
+3 added at the end, 0 at the front. ⇒ 3 ကို အဆုံးတွင်၊ 0 ကို ရှေ့ဆုံးတွင် ထည့်သည်။
+insert(0, ...) puts it first. ⇒ insert(0, ...) က ၎င်းကို ပထမနေရာတွင် ထားသည်။
+extend adds the item, not the list. ⇒ extend က list ကို မဟုတ်ဘဲ item ကို ထည့်သည်။
+remove deletes the first a; pop removes and returns the last a. ⇒ remove က ပထမ a ကို ဖျက်သည်၊ pop က နောက်ဆုံး a ကို ဖယ်ပြီး ပြန်ပေးသည်။
+pop has removed the last a. ⇒ pop က နောက်ဆုံး a ကို ဖယ်ပြီးပါပြီ။
+remove deletes the first a, not the last. ⇒ remove က နောက်ဆုံး a ကို မဟုတ်ဘဲ ပထမ a ကို ဖျက်သည်။
+sort changes x and returns None. ⇒ sort က x ကို ပြောင်းပြီး None ကို ပြန်ပေးသည်။
+sort returns None. ⇒ sort က None ကို ပြန်ပေးသည်။
+sort changes x itself. ⇒ sort က x ကိုယ်တိုင်ကို ပြောင်းသည်။
+setdefault only adds missing keys. ⇒ setdefault က မရှိသော key များကိုသာ ထည့်သည်။
+a already exists, so it stays 1. ⇒ a ရှိပြီးသားဖြစ်သဖြင့် 1 အတိုင်း ရှိနေသည်။
+Nothing is removed. ⇒ ဘာကိုမှ မဖယ်ပါ။
+Which removes the item at index 2 and gives it back? ⇒ မည်သည်က index 2 ရှိ item ကို ဖယ်ပြီး ပြန်ပေးသနည်း။
+pop removes by index and returns. ⇒ pop က index ဖြင့် ဖယ်ပြီး ပြန်ပေးသည်။
+remove searches for the value 2. ⇒ remove က တန်ဖိုး 2 ကို ရှာသည်။
+del returns nothing. ⇒ del က ဘာမှ ပြန်မပေးပါ။
+clear takes no argument. ⇒ clear က argument မယူပါ။
+5 isn't in the list. ⇒ 5 သည် list ထဲတွင် မရှိပါ။
+Complete the code so it prints `['kiwi', 'fig']` (longest first). ⇒ `['kiwi', 'fig']` (အရှည်ဆုံးက ပထမ) ကို print စေရန် code ကို ဖြည့်ပါ။
+Sort by length, descending. ⇒ အရှည်ဖြင့် ကြီးစဉ်ငယ်လိုက် စီပါ။
+Match each method to what it does. ⇒ Method တစ်ခုစီကို ၎င်းလုပ်သည့်အရာနှင့် တွဲပါ။
+Adds one item at the end ⇒ အဆုံးတွင် item တစ်ခု ထည့်သည်
+Adds each item of s ⇒ s ၏ item တစ်ခုစီကို ထည့်သည်
+Adds before index i ⇒ Index i ၏ ရှေ့တွင် ထည့်သည်
+Removes and returns the last ⇒ နောက်ဆုံးတစ်ခုကို ဖယ်ပြီး ပြန်ပေးသည်
+Arrange the lines so the program prints `[1, 2, 3]`. ⇒ Program က `[1, 2, 3]` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Make, add, sort, print. ⇒ ဖန်တီး၊ ထည့်၊ စီ၊ print လုပ်ပါ။
+Count how many times `"a"` appears in the list `["a", "b", "a", "c", "a"]` with a method and print it. ⇒ `["a", "b", "a", "c", "a"]` list ထဲတွင် `"a"` ဘယ်နှကြိမ် ပါသည်ကို method ဖြင့် ရေတွက်ပြီး print ပါ။
+```\nstock = {"pens": 4}\nstock.update({"pads": 2, "pens": 9})   # add or overwrite several\nn = stock.pop("pads", 0)               # remove, with a default\nstock.setdefault("ink", 0)             # add only if missing\nprint(list(stock.keys()))              # ['pens', 'ink']\n``` ⇒ ```\nstock = {"pens": 4}\nstock.update({"pads": 2, "pens": 9})   # add or overwrite several\nn = stock.pop("pads", 0)               # remove, with a default\nstock.setdefault("ink", 0)             # add only if missing\nprint(list(stock.keys()))              # ['pens', 'ink']\n```
+
+// == Lesson 8: Nested data structures
+Build lists of lists, lists of dictionaries and dictionaries of lists. ⇒ List များပါသော list၊ dictionary များပါသော list နှင့် list များပါသော dictionary တို့ကို တည်ဆောက်ရန်။
+Read nested values with chained indexes like `grid[1][2]`. ⇒ `grid[1][2]` ကဲ့သို့ ဆက်တိုက် index များဖြင့် အထပ်ထပ် တန်ဖိုးများကို ဖတ်ရန်။
+Loop over nested structures with nested loops. ⇒ Nested loop များဖြင့် အထပ်ထပ် structure များကို သွားရန်။
+Change values deep inside a structure. ⇒ Structure ၏ အတွင်းပိုင်းရှိ တန်ဖိုးများကို ပြောင်းရန်။
+Choose a nested shape that fits the data. ⇒ Data နှင့် ကိုက်ညီသော အထပ်ထပ် ပုံစံကို ရွေးရန်။
+Real data has layers. A class has students; each student has a name and several marks. A game board has rows; each row has squares.\n\nBecause lists and dictionaries can hold **any** value, they can hold other lists and dictionaries. That's how you model almost anything. ⇒ တကယ့် data တွင် အလွှာများ ရှိသည်။ အတန်းတွင် ကျောင်းသားများ ရှိပြီး ကျောင်းသားတစ်ဦးစီတွင် အမည်နှင့် ရမှတ်များစွာ ရှိသည်။ ဂိမ်းဘုတ်တွင် row များ ရှိပြီး row တစ်ခုစီတွင် အကွက်များ ရှိသည်။\n\nList နှင့် dictionary များက **မည်သည့်** တန်ဖိုးကိုမဆို သိမ်းနိုင်သဖြင့် အခြား list နှင့် dictionary များကိုလည်း သိမ်းနိုင်သည်။ ဤနည်းဖြင့် အရာအားလုံးနီးပါးကို ပုံဖော်နိုင်သည်။
+A **nested data structure** is a collection whose items are themselves collections:\n\n```\ngrid = [[1, 2, 3], [4, 5, 6]]                 # list of lists\nstudents = [{"name": "Ana", "age": 14},\n            {"name": "Ben", "age": 15}]       # list of dicts\nmarks = {"Ana": [72, 85], "Ben": [64, 90]}    # dict of lists\n```\n\nYou reach inside by chaining indexes and keys, one layer at a time: `grid[1][2]`, `students[0]["name"]`, `marks["Ben"][-1]`. ⇒ **Nested data structure** သည် item များကိုယ်တိုင်က အစုများ ဖြစ်နေသော အစုဖြစ်သည် -\n\n```\ngrid = [[1, 2, 3], [4, 5, 6]]                 # list of lists\nstudents = [{"name": "Ana", "age": 14},\n            {"name": "Ben", "age": 15}]       # list of dicts\nmarks = {"Ana": [72, 85], "Ben": [64, 90]}    # dict of lists\n```\n\nIndex နှင့် key များကို တစ်လွှာချင်း ဆက်ရေးပြီး အတွင်းသို့ ရောက်သည် - `grid[1][2]`, `students[0]["name"]`, `marks["Ben"][-1]`။
+- **Tables**: rows and columns as a list of lists.\n- **Records**: a list of dictionaries is like a spreadsheet with named columns.\n- **Groups**: a dictionary of lists groups items under a key.\n- **Real formats**: JSON from websites is exactly this: nested dicts and lists. ⇒ - **ဇယားများ** - row နှင့် column များကို list များပါသော list အဖြစ်။\n- **Record များ** - dictionary များပါသော list သည် အမည်ပါ column များရှိသော spreadsheet ကဲ့သို့ ဖြစ်သည်။\n- **အုပ်စုများ** - list များပါသော dictionary က item များကို key တစ်ခုအောက်တွင် အုပ်စုဖွဲ့သည်။\n- **တကယ့် format များ** - website များမှ JSON သည် ဤအတိုင်းပင် ဖြစ်သည် - အထပ်ထပ် dict နှင့် list များ။
+Read chained indexes left to right. In `students[1]["age"]`, `students[1]` is a dictionary, and `["age"]` looks inside it.\n\nA nested loop visits every inner item:\n\n```\nfor row in grid:\n    for value in row:\n        print(value)\n```\n\n**Copying warning**: `[[0] * 3] * 2` makes two references to the **same** inner list, so changing one row changes both. Build rows in a loop instead (or with a comprehension, next lesson). ⇒ ဆက်တိုက် index များကို ဘယ်မှညာသို့ ဖတ်ပါ။ `students[1]["age"]` တွင် `students[1]` သည် dictionary ဖြစ်ပြီး `["age"]` က ၎င်း၏ အတွင်းကို ကြည့်သည်။\n\nNested loop က အတွင်း item တိုင်းသို့ ရောက်သည် -\n\n```\nfor row in grid:\n    for value in row:\n        print(value)\n```\n\n**မိတ္တူကူးခြင်း သတိပေးချက်** - `[[0] * 3] * 2` က အတွင်း list **တစ်ခုတည်း** ကို ညွှန်သော reference နှစ်ခု ဖန်တီးသဖြင့် row တစ်ခုကို ပြောင်းလျှင် နှစ်ခုလုံး ပြောင်းသည်။ ထိုအစား row များကို loop ဖြင့် တည်ဆောက်ပါ (သို့မဟုတ် comprehension ဖြင့်၊ နောက်သင်ခန်းစာ)။
+A list whose items are lists. ⇒ Item များသည် list များဖြစ်သော list။
+Row first, then column. ⇒ Row အရင်၊ ထို့နောက် column။
+Assign deep inside. ⇒ အတွင်းပိုင်းသို့ တန်ဖိုးပေးသည်။
+Chain keys and indexes in order. ⇒ Key နှင့် index များကို အစဉ်လိုက် ဆက်ရေးပါ။
+Lists of lists ⇒ List များပါသော list
+```\nboard = [\n    ["X", "O", "X"],\n    [" ", "X", "O"],\n    ["O", " ", "X"],\n]\nprint(board[0])       # ['X', 'O', 'X'], the first row\nprint(board[2][0])    # O, row 2, column 0\n```\n\n`len(board)` is the number of rows; `len(board[0])` the number of columns. ⇒ ```\nboard = [\n    ["X", "O", "X"],\n    [" ", "X", "O"],\n    ["O", " ", "X"],\n]\nprint(board[0])       # ['X', 'O', 'X'], the first row\nprint(board[2][0])    # O, row 2, column 0\n```\n\n`len(board)` သည် row အရေအတွက်၊ `len(board[0])` သည် column အရေအတွက် ဖြစ်သည်။
+Lists of dictionaries ⇒ Dictionary များပါသော list
+```\nbooks = [\n    {"title": "Dune", "year": 1965},\n    {"title": "Emma", "year": 1815},\n]\nfor book in books:\n    print(book["title"], book["year"])\n```\n\nEach dictionary is one record; the keys are the column names. ⇒ ```\nbooks = [\n    {"title": "Dune", "year": 1965},\n    {"title": "Emma", "year": 1815},\n]\nfor book in books:\n    print(book["title"], book["year"])\n```\n\nDictionary တစ်ခုစီသည် record တစ်ခု ဖြစ်ပြီး key များသည် column အမည်များ ဖြစ်သည်။
+Dictionaries of lists and dictionaries ⇒ List နှင့် dictionary များပါသော dictionary
+```\nmarks = {"Ana": [72, 85], "Ben": [64]}\nmarks["Ben"].append(90)\nschool = {"9A": {"tutor": "Mr Lee", "size": 28}}\nprint(school["9A"]["tutor"])\n``` ⇒ ```\nmarks = {"Ana": [72, 85], "Ben": [64]}\nmarks["Ben"].append(90)\nschool = {"9A": {"tutor": "Mr Lee", "size": 28}}\nprint(school["9A"]["tutor"])\n```
+Looping through layers ⇒ အလွှာများကို loop ဖြင့် သွားခြင်း
+```\nfor name, scores in marks.items():\n    total = 0\n    for s in scores:\n        total += s\n    print(name, total)\n```\n\nOne loop per layer. Use `enumerate` when you need row and column numbers. ⇒ ```\nfor name, scores in marks.items():\n    total = 0\n    for s in scores:\n        total += s\n    print(name, total)\n```\n\nတစ်လွှာလျှင် loop တစ်ခု။ Row နှင့် column နံပါတ်များ လိုလျှင် `enumerate` ကို သုံးပါ။
+Shared inner lists ⇒ မျှသုံးနေသော အတွင်း list များ
+```\nbad = [[0] * 3] * 2\nbad[0][0] = 1\nprint(bad)            # [[1, 0, 0], [1, 0, 0]]  both rows changed!\n\ngood = []\nfor _ in range(2):\n    good.append([0] * 3)\n```\n\n`.copy()` only copies the outer layer; inner lists are still shared. ⇒ ```\nbad = [[0] * 3] * 2\nbad[0][0] = 1\nprint(bad)            # [[1, 0, 0], [1, 0, 0]]  both rows changed!\n\ngood = []\nfor _ in range(2):\n    good.append([0] * 3)\n```\n\n`.copy()` က အပြင်အလွှာကိုသာ ကူးသည်၊ အတွင်း list များကို မျှသုံးနေဆဲ ဖြစ်သည်။
+A grid ⇒ Grid တစ်ခု
+Three rows of three. ⇒ Row သုံးခု၊ တစ်ခုလျှင် သုံးလုံး။
+The middle row. ⇒ အလယ် row။
+Bottom-left and top-right. ⇒ ဘယ်အောက်ထောင့်နှင့် ညာအပေါ်ထောင့်။
+...printed with spaces. ⇒ ...space များဖြင့် print သည်။
+A list... ⇒ List တစ်ခု...
+...of dictionaries. ⇒ ...dictionary များပါသည်။
+Each record. ⇒ Record တစ်ခုစီ။
+Read fields by key. ⇒ Field များကို key ဖြင့် ဖတ်သည်။
+Change a value deep inside. ⇒ အတွင်းပိုင်းရှိ တန်ဖိုးကို ပြောင်းသည်။
+The updated record. ⇒ ပြောင်းပြီးသော record။
+Marks per student ⇒ ကျောင်းသားတစ်ဦးစီ၏ ရမှတ်များ
+A dictionary of lists. ⇒ List များပါသော dictionary။
+Add to Ana's list. ⇒ Ana ၏ list ထဲသို့ ထည့်သည်။
+Each student and their list. ⇒ ကျောင်းသားတစ်ဦးစီနှင့် ၎င်းတို့၏ list။
+Work out the average. ⇒ ပျမ်းမျှကို တွက်သည်။
+Row and column numbers ⇒ Row နှင့် column နံပါတ်များ
+A 2 by 2 plan. ⇒ 2 x 2 အစီအစဉ်။
+Each row with its number. ⇒ Row တစ်ခုစီနှင့် ၎င်း၏ နံပါတ်။
+Each seat with its number. ⇒ ထိုင်ခုံတစ်ခုစီနှင့် ၎င်း၏ နံပါတ်။
+Taken? ⇒ လူရှိပြီလား။
+The shared-row trap ⇒ မျှသုံး row ထောင်ချောက်
+Two references to one row. ⇒ Row တစ်ခုတည်းကို ညွှန်သော reference နှစ်ခု။
+Changes 'both' rows. ⇒ Row 'နှစ်ခုလုံး' ပြောင်းသည်။
+Build rows separately. ⇒ Row များကို သီးခြားစီ တည်ဆောက်သည်။
+A new row each time. ⇒ တစ်ကြိမ်လျှင် row အသစ်တစ်ခု။
+Only one row changes. ⇒ Row တစ်ခုသာ ပြောင်းသည်။
+Compare. ⇒ နှိုင်းယှဉ်ပါ။
+Boards and maps as grids. ⇒ ဘုတ်နှင့် မြေပုံများကို grid အဖြစ်။
+Spreadsheets ⇒ Spreadsheet များ
+Rows of records with named fields. ⇒ အမည်ပါ field များရှိသော record row များ။
+Web APIs send nested dicts and lists. ⇒ Web API များက အထပ်ထပ် dict နှင့် list များကို ပို့သည်။
+Classes → students → marks. ⇒ အတန်းများ → ကျောင်းသားများ → ရမှတ်များ။
+Choosing a nested shape ⇒ အထပ်ထပ် ပုံစံ ရွေးခြင်း
+Store the same marks three ways. ⇒ ရမှတ်တူများကို နည်းသုံးမျိုးဖြင့် သိမ်းပါ။
+list of lists ⇒ list များပါသော list
+grids, simple tables ⇒ grid များ၊ ရိုးရှင်းသော ဇယားများ
+list of dicts ⇒ dict များပါသော list
+records with named fields ⇒ အမည်ပါ field များရှိသော record များ
+dict of lists ⇒ list များပါသော dict
+looking up by name ⇒ အမည်ဖြင့် ရှာခြင်း
+dict of dicts ⇒ dict များပါသော dict
+look-up plus named fields ⇒ ရှာခြင်းနှင့် အမည်ပါ field များ
+Column before row ⇒ Column ကို row ရှေ့တွင် ရေးခြင်း
+The first index picks the row. ⇒ ပထမ index က row ကို ရွေးသည်။
+Repeating a row with * ⇒ * ဖြင့် row ကို ထပ်ပွားခြင်း
+* repeats a reference to the same row. ⇒ * က row တစ်ခုတည်း၏ reference ကို ထပ်ပွားသည်။
+Indexing a dict by position ⇒ Dict ကို နေရာဖြင့် index လုပ်ခြင်း
+Dictionaries use keys, not positions. ⇒ Dictionary များက နေရာမဟုတ်ဘဲ key ကို သုံးသည်။
+Forgetting a layer ⇒ အလွှာတစ်ခု မေ့ခြင်း
+Reach the list before using it. ⇒ List ကို မသုံးမီ ၎င်းဆီသို့ အရင်ရောက်အောင် သွားပါ။
+Pick the shape that matches how you'll look data up. ⇒ Data ကို ရှာမည့်ပုံနှင့် ကိုက်သော ပုံစံကို ရွေးပါ။
+Use descriptive keys in records. ⇒ Record များတွင် အဓိပ္ပာယ်ရှင်းသော key များ သုံးပါ။
+Use one loop per layer, with clear names (`row`, `cell`). ⇒ တစ်လွှာလျှင် loop တစ်ခုကို ရှင်းလင်းသော အမည်များဖြင့် (`row`, `cell`) သုံးပါ။
+Build grids row by row, never with `[[...] * n] * m`. ⇒ Grid များကို row တစ်ခုချင်း တည်ဆောက်ပါ၊ `[[...] * n] * m` ဖြင့် ဘယ်တော့မှ မလုပ်ပါနှင့်။
+Print intermediate layers when you get lost. ⇒ ရှုပ်သွားလျှင် ကြားအလွှာများကို print ကြည့်ပါ။
+Collections can contain collections. ⇒ အစုများထဲတွင် အစုများ ပါနိုင်သည်။
+Chain indexes and keys: `grid[r][c]`, `records[i]["key"]`. ⇒ Index နှင့် key များကို ဆက်ရေးပါ - `grid[r][c]`, `records[i]["key"]`။
+Use nested loops to visit every item. ⇒ Item တိုင်းသို့ ရောက်ရန် nested loop များကို သုံးပါ။
+You can change values deep inside mutable structures. ⇒ Mutable structure များ၏ အတွင်းပိုင်းရှိ တန်ဖိုးများကို ပြောင်းနိုင်သည်။
+Beware shared inner lists. ⇒ မျှသုံးနေသော အတွင်း list များကို သတိထားပါ။
+Row 2, column 0 is 5; three rows of two. ⇒ Row 2, column 0 သည် 5 ဖြစ်သည်၊ item နှစ်ခုပါ row သုံးခု ရှိသည်။
+grid[2][0] is the start of the last row. ⇒ grid[2][0] သည် နောက်ဆုံး row ၏ အစ ဖြစ်သည်။
+There are 3 rows and 2 columns. ⇒ Row 3 ခုနှင့် column 2 ခု ရှိသည်။
+Second record's name, first record's age. ⇒ ဒုတိယ record ၏ အမည်၊ ပထမ record ၏ အသက်။
+Index 1 is Ben. ⇒ Index 1 သည် Ben ဖြစ်သည်။
+people[0] is Ana, aged 14. ⇒ people[0] သည် အသက် 14 နှစ်ရှိ Ana ဖြစ်သည်။
+One key; its list has three items. ⇒ Key တစ်ခု၊ ၎င်း၏ list တွင် item သုံးခု ရှိသည်။
+The dictionary still has one key. ⇒ Dictionary တွင် key တစ်ခုသာ ရှိနေဆဲ ဖြစ်သည်။
+90 was appended. ⇒ 90 ကို append လုပ်ခဲ့သည်။
+Both rows are the same list. ⇒ Row နှစ်ခုလုံးသည် list တစ်ခုတည်း ဖြစ်သည်။
+* repeated one row reference. ⇒ * က row reference တစ်ခုကို ထပ်ပွားခဲ့သည်။
+Column 1 changed, in the shared row. ⇒ မျှသုံးနေသော row ထဲတွင် column 1 ပြောင်းသည်။
+How do you read 85 from `s = {"Ana": {"marks": [72, 85]}}`? ⇒ `s = {"Ana": {"marks": [72, 85]}}` မှ 85 ကို ဘယ်လို ဖတ်သနည်း။
+Key, key, index, in that order. ⇒ Key, key, index၊ ထိုအစဉ်အတိုင်း။
+The outer key is the name. ⇒ အပြင် key သည် အမည်ဖြစ်သည်။
+s['Ana'] is a dict, not a list. ⇒ s['Ana'] သည် list မဟုတ်ဘဲ dict ဖြစ်သည်။
+s has no key 0. ⇒ s တွင် key 0 မရှိပါ။
+There is no row 2. ⇒ Row 2 မရှိပါ။
+Complete the code so it prints the total of every number. ⇒ ဂဏန်းအားလုံး၏ ပေါင်းလဒ်ကို print စေရန် code ကို ဖြည့်ပါ။
+Outer loop over rows, inner over each row. ⇒ အပြင် loop က row များကို၊ အတွင်း loop က row တစ်ခုစီကို သွားသည်။
+For a grid g, match each expression to its meaning. ⇒ Grid g အတွက် expression တစ်ခုစီကို ၎င်း၏ အဓိပ္ပာယ်နှင့် တွဲပါ။
+The first row ⇒ ပထမ row
+Row 0, column 1 ⇒ Row 0, column 1
+The number of rows ⇒ Row အရေအတွက်
+The number of columns ⇒ Column အရေအတွက်
+Arrange the lines so the program prints `Ana 14`. ⇒ Program က `Ana 14` ကို print စေရန် စာကြောင်းများကို စီပါ။
+List of records, loop, print fields. ⇒ Record များပါသော list၊ loop၊ field များကို print။
+Create `marks = {"Ben": [60, 70]}`, append 80 to Ben's marks, and print the list. ⇒ `marks = {"Ben": [60, 70]}` ကို ဖန်တီး၊ Ben ၏ ရမှတ်များထဲသို့ 80 ကို append လုပ်ပြီး list ကို print ပါ။
+
+// == Lesson 9: Comprehensions
+Build a list in one line with `[expression for item in iterable]`. ⇒ `[expression for item in iterable]` ဖြင့် list ကို စာကြောင်းတစ်ကြောင်းတည်းတွင် တည်ဆောက်ရန်။
+Filter items with an `if` clause. ⇒ `if` clause ဖြင့် item များကို စစ်ထုတ်ရန်။
+Choose between two values with `x if condition else y` inside a comprehension. ⇒ Comprehension ထဲတွင် `x if condition else y` ဖြင့် တန်ဖိုးနှစ်ခုကြား ရွေးရန်။
+Write set and dictionary comprehensions. ⇒ Set နှင့် dictionary comprehension များ ရေးရန်။
+Know when a normal loop is clearer. ⇒ ပုံမှန် loop က ပိုရှင်းသည့်အခါကို သိရန်။
+You've written this pattern many times:\n\n```\nsquares = []\nfor n in range(1, 6):\n    squares.append(n * n)\n```\n\nPython has a shorter, very common way to say "make a list of this value for each item": a **list comprehension**.\n\n```\nsquares = [n * n for n in range(1, 6)]\n``` ⇒ ဤပုံစံကို အကြိမ်များစွာ ရေးခဲ့ပြီးပါပြီ -\n\n```\nsquares = []\nfor n in range(1, 6):\n    squares.append(n * n)\n```\n\n"item တစ်ခုစီအတွက် ဤတန်ဖိုး၏ list ကို ဖန်တီးပါ" ဟု ပြောရန် Python တွင် ပိုတိုပြီး အလွန်အသုံးများသော နည်းရှိသည် - **list comprehension**။\n\n```\nsquares = [n * n for n in range(1, 6)]\n```
+A **list comprehension** builds a new list from an iterable in a single expression:\n\n```\n[expression for item in iterable]\n[expression for item in iterable if condition]\n```\n\nIt runs the loop, keeps the items where the condition is true (if there is one), and collects the value of the expression for each. ⇒ **List comprehension** က iterable တစ်ခုမှ list အသစ်ကို expression တစ်ခုတည်းဖြင့် တည်ဆောက်သည် -\n\n```\n[expression for item in iterable]\n[expression for item in iterable if condition]\n```\n\n၎င်းက loop ကို run ပြီး အခြေအနေ (ရှိလျှင်) မှန်သော item များကို ချန်ကာ တစ်ခုစီအတွက် expression ၏ တန်ဖိုးကို စုသည်။
+- **Short**: one readable line instead of three or four.\n- **Clear intent**: anyone reading `[... for ...]` knows a list is being built.\n- **Common**: you'll see comprehensions in almost every Python program.\n- **Flexible**: the same idea builds sets and dictionaries. ⇒ - **တိုသည်** - သုံးလေးကြောင်းအစား ဖတ်ရလွယ်သော စာကြောင်းတစ်ကြောင်း။\n- **ရည်ရွယ်ချက် ရှင်းသည်** - `[... for ...]` ကို ဖတ်သူတိုင်း list တည်ဆောက်နေကြောင်း သိသည်။\n- **အသုံးများသည်** - Python program တိုင်းနီးပါးတွင် comprehension များကို တွေ့ရမည်။\n- **ပြောင်းလွယ်ပြင်လွယ်** - ဤနည်းဖြင့်ပင် set နှင့် dictionary များကို တည်ဆောက်သည်။
+Read a comprehension from the `for`:\n\n`[name.upper() for name in names if len(name) > 3]`\n\n1. `for name in names`: take each name;\n2. `if len(name) > 3`: keep only long ones;\n3. `name.upper()`: put this into the new list.\n\nThe original data isn't changed; a new list is returned. The loop variable only exists inside the brackets.\n\nTo **choose** a value rather than filter, put a conditional expression at the front: `["even" if n % 2 == 0 else "odd" for n in nums]`. ⇒ Comprehension ကို `for` မှ စဖတ်ပါ -\n\n`[name.upper() for name in names if len(name) > 3]`\n\n1. `for name in names` - အမည်တစ်ခုစီကို ယူသည်။\n2. `if len(name) > 3` - ရှည်သည်များကိုသာ ချန်သည်။\n3. `name.upper()` - ၎င်းကို list အသစ်ထဲ ထည့်သည်။\n\nမူရင်း data မပြောင်းပါ၊ list အသစ်ကို ပြန်ပေးသည်။ Loop variable သည် ကွင်းများအတွင်းတွင်သာ ရှိသည်။\n\nစစ်ထုတ်မည့်အစား တန်ဖိုးကို **ရွေးရန်** conditional expression ကို ရှေ့ဆုံးတွင် ထားပါ - `["even" if n % 2 == 0 else "odd" for n in nums]`။
+Expression first, then the for. ⇒ Expression အရင်၊ ထို့နောက် for။
+A trailing if filters. ⇒ နောက်ဆုံးရှိ if က စစ်ထုတ်သည်။
+if-else at the front chooses. ⇒ ရှေ့ဆုံးရှိ if-else က ရွေးသည်။
+Braces make set and dict comprehensions. ⇒ တွန့်ကွင်းများက set နှင့် dict comprehension များကို ဖန်တီးသည်။
+The basic form ⇒ အခြေခံပုံစံ
+```\nwords = ["sun", "moon", "star"]\nlengths = [len(w) for w in words]      # [3, 4, 4]\nupper = [w.upper() for w in words]     # ['SUN', 'MOON', 'STAR']\nnums = [int(p) for p in "4 7 2".split()]   # [4, 7, 2]\n```\n\nThat last one replaces the "read numbers into a list" loop you've written many times. ⇒ ```\nwords = ["sun", "moon", "star"]\nlengths = [len(w) for w in words]      # [3, 4, 4]\nupper = [w.upper() for w in words]     # ['SUN', 'MOON', 'STAR']\nnums = [int(p) for p in "4 7 2".split()]   # [4, 7, 2]\n```\n\nနောက်ဆုံးတစ်ခုက သင်အကြိမ်များစွာ ရေးခဲ့သော "ဂဏန်းများကို list ထဲ ဖတ်သည့်" loop ကို အစားထိုးသည်။
+Filtering with if ⇒ if ဖြင့် စစ်ထုတ်ခြင်း
+```\nscores = [45, 82, 67, 91, 38]\npassed = [s for s in scores if s >= 50]          # [82, 67, 91]\ncount = len([s for s in scores if s >= 90])      # 1\n```\n\nThe `if` goes **after** the `for` and decides which items are kept. ⇒ ```\nscores = [45, 82, 67, 91, 38]\npassed = [s for s in scores if s >= 50]          # [82, 67, 91]\ncount = len([s for s in scores if s >= 90])      # 1\n```\n\n`if` ကို `for` ၏ **နောက်တွင်** ထားပြီး မည်သည့် item များကို ချန်မည်ကို ဆုံးဖြတ်သည်။
+Choosing with if-else ⇒ if-else ဖြင့် ရွေးခြင်း
+```\nresults = ["pass" if s >= 50 else "fail" for s in scores]\n```\n\nHere `if-else` goes **before** the `for`. Every item is kept; the expression picks a value for each. (`[x for x in y if c else d]` is a SyntaxError.) ⇒ ```\nresults = ["pass" if s >= 50 else "fail" for s in scores]\n```\n\nဤနေရာတွင် `if-else` ကို `for` ၏ **ရှေ့တွင်** ထားသည်။ Item တိုင်းကို ချန်ပြီး expression က တစ်ခုစီအတွက် တန်ဖိုးကို ရွေးသည်။ (`[x for x in y if c else d]` သည် SyntaxError ဖြစ်သည်။)
+Set and dictionary comprehensions ⇒ Set နှင့် dictionary comprehension များ
+```\nfirst_letters = {w[0] for w in words}          # set\nlengths = {w: len(w) for w in words}           # dict\nprices = {"tea": 1.5, "cake": 2.75}\npence = {k: round(v * 100) for k, v in prices.items()}\n```\n\nBraces with `key: value` make a dict; braces with one expression make a set. ⇒ ```\nfirst_letters = {w[0] for w in words}          # set\nlengths = {w: len(w) for w in words}           # dict\nprices = {"tea": 1.5, "cake": 2.75}\npence = {k: round(v * 100) for k, v in prices.items()}\n```\n\n`key: value` ပါသော တွန့်ကွင်းက dict ကို ဖန်တီးသည်၊ expression တစ်ခုပါသော တွန့်ကွင်းက set ကို ဖန်တီးသည်။
+When to use a loop instead ⇒ Loop ကို ဘယ်အချိန် သုံးမလဲ
+Comprehensions are for **building a collection**. Use a normal loop when you:\n\n- print things or need other side effects;\n- need several statements per item;\n- would have to nest more than two `for`s.\n\nA nested comprehension like `[[0] * 3 for _ in range(2)]` builds a grid safely (each row is new), but keep them short. ⇒ Comprehension များသည် **အစုတစ်ခု တည်ဆောက်ရန်** ဖြစ်သည်။ အောက်ပါအခါများတွင် ပုံမှန် loop ကို သုံးပါ -\n\n- print ရန် သို့မဟုတ် အခြား side effect များ လိုလျှင်၊\n- item တစ်ခုလျှင် statement များစွာ လိုလျှင်၊\n- `for` နှစ်ခုထက်ပို၍ ထပ်ရမည်ဆိုလျှင်။\n\n`[[0] * 3 for _ in range(2)]` ကဲ့သို့ nested comprehension က grid ကို လုံခြုံစွာ တည်ဆောက်သည် (row တစ်ခုစီသည် အသစ်ဖြစ်သည်)၊ သို့သော် တိုတိုသာ ရေးပါ။
+Squares ⇒ နှစ်ထပ်ကိန်းများ
+n * n for each n from 1 to 5. ⇒ 1 မှ 5 အထိ n တစ်ခုစီအတွက် n * n။
+The new list. ⇒ List အသစ်။
+Use it like any list. ⇒ အခြား list များကဲ့သို့ သုံးပါ။
+Reading numbers ⇒ ဂဏန်းများ ဖတ်ခြင်း
+Convert each part in one line. ⇒ အပိုင်းတစ်ခုစီကို စာကြောင်းတစ်ကြောင်းတည်းဖြင့် ပြောင်းသည်။
+Keep the even ones. ⇒ စုံဂဏန်းများကို ချန်သည်။
+Pass or fail ⇒ အောင် သို့မဟုတ် ကျ
+Four scores. ⇒ အမှတ် လေးခု။
+Choose a label for each. ⇒ တစ်ခုစီအတွက် အညွှန်း ရွေးသည်။
+One label per score. ⇒ အမှတ်တစ်ခုလျှင် အညွှန်းတစ်ခု။
+Count them. ⇒ ၎င်းတို့ကို ရေတွက်သည်။
+Dictionary comprehension ⇒ Dictionary comprehension
+Three words. ⇒ စကားလုံး သုံးလုံး။
+Word to length. ⇒ စကားလုံးမှ အရှည်သို့။
+The dictionary. ⇒ ထို dictionary။
+A set of the long ones. ⇒ ရှည်သည်များပါသော set။
+A safe grid ⇒ လုံခြုံသော grid
+A new row each time round. ⇒ တစ်ကျော့လျှင် row အသစ်တစ်ခု။
+Both rows shown. ⇒ Row နှစ်ခုလုံးကို ပြသည်။
+Two fors: rows, then items (read left to right). ⇒ for နှစ်ခု - row များ၊ ထို့နောက် item များ (ဘယ်မှညာသို့ ဖတ်ပါ)။
+Flattened. ⇒ တစ်လွှာတည်း ဖြစ်သွားသည်။
+`[s.strip().lower() for s in raw]`. ⇒ `[s.strip().lower() for s in raw]`။
+Converting ⇒ ပြောင်းခြင်း
+`[float(x) for x in text.split(',')]`. ⇒ `[float(x) for x in text.split(',')]`။
+Filtering ⇒ စစ်ထုတ်ခြင်း
+Only the active users, only the files ending in .py. ⇒ အသုံးပြုနေသူများကိုသာ၊ .py ဖြင့်ဆုံးသော file များကိုသာ။
+Look-up tables ⇒ ရှာဖွေရန် ဇယားများ
+`{name: score for name, score in pairs}`. ⇒ `{name: score for name, score in pairs}`။
+Loop versus comprehension ⇒ Loop နှင့် comprehension
+The same list built two ways. ⇒ List တစ်ခုတည်းကို နည်းနှစ်မျိုးဖြင့် တည်ဆောက်ခြင်း။
+a for loop with if and append ⇒ if နှင့် append ပါသော for loop
+Length ⇒ အရှည်
+Can print or break ⇒ print သို့မဟုတ် break လုပ်နိုင်
+Builds ⇒ တည်ဆောက်သည်
+one collection ⇒ အစုတစ်ခု
+if-else in the wrong place ⇒ if-else ကို နေရာမှားထားခြင်း
+A filter if goes after; a choosing if-else goes before. ⇒ စစ်ထုတ်သော if သည် နောက်တွင်၊ ရွေးသော if-else သည် ရှေ့တွင် ရှိရမည်။
+Comprehension for printing ⇒ Print ရန် comprehension သုံးခြင်း
+This builds a useless list of None. Use a loop for side effects. ⇒ ဤသည်က None များပါသော အသုံးမဝင်သည့် list ကို တည်ဆောက်သည်။ Side effect များအတွက် loop ကို သုံးပါ။
+Making it unreadable ⇒ ဖတ်မရအောင် ရေးခြင်း
+If you can't read it in one go, use loops. ⇒ တစ်ခါတည်း ဖတ်မရလျှင် loop များကို သုံးပါ။
+Use comprehensions to build lists, sets and dicts. ⇒ List, set နှင့် dict များ တည်ဆောက်ရန် comprehension များကို သုံးပါ။
+Keep them to one line and one or two clauses. ⇒ စာကြောင်းတစ်ကြောင်းနှင့် clause တစ်ခုနှစ်ခုအတွင်း ထားပါ။
+Filter with a trailing `if`; choose with `x if c else y` at the front. ⇒ နောက်ဆုံးရှိ `if` ဖြင့် စစ်ထုတ်ပါ၊ ရှေ့ဆုံးရှိ `x if c else y` ဖြင့် ရွေးပါ။
+Use a loop for printing and other side effects. ⇒ Print ရန်နှင့် အခြား side effect များအတွက် loop ကို သုံးပါ။
+Build grids with `[[0] * c for _ in range(r)]`. ⇒ Grid များကို `[[0] * c for _ in range(r)]` ဖြင့် တည်ဆောက်ပါ။
+`[expr for x in items]` builds a new list. ⇒ `[expr for x in items]` က list အသစ် တည်ဆောက်သည်။
+`[expr for x in items if cond]` filters. ⇒ `[expr for x in items if cond]` က စစ်ထုတ်သည်။
+`[a if cond else b for x in items]` chooses. ⇒ `[a if cond else b for x in items]` က ရွေးသည်။
+`{x for ...}` builds a set; `{k: v for ...}` a dict. ⇒ `{x for ...}` က set ကို၊ `{k: v for ...}` က dict ကို တည်ဆောက်သည်။
+Prefer a plain loop when logic gets complicated. ⇒ Logic ရှုပ်လာလျှင် ရိုးရိုး loop ကို ဦးစားပေးပါ။
+range(4) is 0 to 3, each times 3. ⇒ range(4) သည် 0 မှ 3 ဖြစ်ပြီး တစ်ခုစီကို 3 ဖြင့် မြှောက်သည်။
+range starts at 0. ⇒ range သည် 0 မှ စသည်။
+Each value is multiplied by 3. ⇒ တန်ဖိုးတစ်ခုစီကို 3 ဖြင့် မြှောက်သည်။
+Keeps every number over 6. ⇒ 6 ထက်ကြီးသော ဂဏန်းတိုင်းကို ချန်သည်။
+7 is also over 6. ⇒ 7 သည်လည်း 6 ထက် ကြီးသည်။
+The filter keeps big ones. ⇒ စစ်ထုတ်မှုက ကြီးသည်များကို ချန်သည်။
+One label per item, in order. ⇒ Item တစ်ခုလျှင် အညွှန်းတစ်ခု၊ အစဉ်လိုက်။
+if-else keeps every item. ⇒ if-else က item တိုင်းကို ချန်သည်။
+3 comes first and is small. ⇒ 3 သည် ပထမလာပြီး သေးသည်။
+key: value makes a dictionary. ⇒ key: value က dictionary ကို ဖန်တီးသည်။
+Braces make a dict, not a list. ⇒ တွန့်ကွင်းက list ကို မဟုတ်ဘဲ dict ကို ဖန်တီးသည်။
+There's a colon, so it's a dict. ⇒ Colon ပါသဖြင့် dict ဖြစ်သည်။
+Which builds a list of the even numbers in `nums`? ⇒ မည်သည်က `nums` ထဲက စုံဂဏန်းများ၏ list ကို တည်ဆောက်သနည်း။
+The filter if goes after the for. ⇒ စစ်ထုတ်သော if သည် for ၏ နောက်တွင် ရှိရမည်။
+if without else can't go before the for. ⇒ else မပါသော if ကို for ၏ ရှေ့တွင် မထားနိုင်ပါ။
+The expression is missing. ⇒ Expression ပျောက်နေသည်။
+Round brackets make a generator, not a list. ⇒ ကွင်းစကွင်းပိတ်က list မဟုတ်ဘဲ generator ကို ဖန်တီးသည်။
+if-else must go before the for. ⇒ if-else သည် for ၏ ရှေ့တွင် ရှိရမည်။
+Complete the code so it prints `[2, 4, 6]`. ⇒ `[2, 4, 6]` ကို print စေရန် code ကို ဖြည့်ပါ။
+expression for item in iterable. ⇒ expression for item in iterable ပုံစံ။
+Match each comprehension to what it builds. ⇒ Comprehension တစ်ခုစီကို ၎င်းတည်ဆောက်သည့်အရာနှင့် တွဲပါ။
+A filtered list ⇒ စစ်ထုတ်ထားသော list
+Arrange the lines so the program prints `[1, 9]`. ⇒ Program က `[1, 9]` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Data, comprehension, print. ⇒ Data၊ comprehension၊ print။
+Use a comprehension to make a list of the lengths of the words in `["hi", "there", "you"]` and print it. ⇒ Comprehension ဖြင့် `["hi", "there", "you"]` ထဲက စကားလုံးများ၏ အရှည်များပါသော list ကို ဖန်တီးပြီး print ပါ။
+
+// == Tasks, lesson 1
+First and last ⇒ ပထမနှင့် နောက်ဆုံး
+Print the first and last colour:\n\n```\nFirst: red\nLast: violet\n``` ⇒ ပထမနှင့် နောက်ဆုံး အရောင်ကို print ပါ -\n\n```\nFirst: red\nLast: violet\n```
+Use indexes. ⇒ Index များကို သုံးပါ။
+Use what you know so far plus lists. ⇒ ယခုအထိ သိထားသည်များနှင့် list များကို သုံးပါ။
+Make a list ⇒ List တစ်ခု ဖန်တီးပါ
+Create a list of the numbers 2, 4, 6, 8 and print it with its length:\n\n```\n[2, 4, 6, 8]\nItems: 4\n``` ⇒ ဂဏန်း 2, 4, 6, 8 ပါသော list ကို ဖန်တီးပြီး ၎င်း၏ အရှည်နှင့်အတူ print ပါ -\n\n```\n[2, 4, 6, 8]\nItems: 4\n```
+Use a list literal. ⇒ List literal ကို သုံးပါ။
+The second score was entered wrongly. Change it to 88 and print the list:\n\n```\n[70, 88, 91]\n``` ⇒ ဒုတိယအမှတ်ကို မှားထည့်ခဲ့သည်။ ၎င်းကို 88 သို့ ပြောင်းပြီး list ကို print ပါ -\n\n```\n[70, 88, 91]\n```
+Assign by index. ⇒ Index ဖြင့် တန်ဖိုးပေးပါ။
+The second item is index 1. ⇒ ဒုတိယ item သည် index 1 ဖြစ်သည်။
+Add to the basket ⇒ ဈေးခြင်းထဲ ထည့်ပါ
+Append `apples` and `pears` to the basket and print it:\n\n```\n['bread', 'apples', 'pears']\n``` ⇒ ဈေးခြင်းထဲသို့ `apples` နှင့် `pears` ကို append လုပ်ပြီး print ပါ -\n\n```\n['bread', 'apples', 'pears']\n```
+Use append twice. ⇒ append ကို နှစ်ကြိမ် သုံးပါ။
+Twice. ⇒ နှစ်ကြိမ်။
+Quick statistics ⇒ အမြန် စာရင်းအင်း
+Print the total, highest and lowest temperature using built-in functions:\n\n```\nTotal: 73\nHighest: 22\nLowest: 9\n``` ⇒ Built-in function များဖြင့် အပူချိန်များ၏ ပေါင်းလဒ်၊ အမြင့်ဆုံးနှင့် အနိမ့်ဆုံးကို print ပါ -\n\n```\nTotal: 73\nHighest: 22\nLowest: 9\n```
+sum, max, min. ⇒ sum, max, min။
+Each takes the whole list. ⇒ တစ်ခုစီက list တစ်ခုလုံးကို ယူသည်။
+Collect names ⇒ အမည်များ စုပါ
+Ask how many names, read them into a list, then print the list and the names sorted:\n\n```\nHow many: 3\nName: Cy\nName: Ana\nName: Ben\n['Cy', 'Ana', 'Ben']\nSorted: ['Ana', 'Ben', 'Cy']\n``` ⇒ အမည် ဘယ်နှခုကို မေးပြီး list ထဲသို့ ဖတ်ပါ။ ထို့နောက် list ကို print ပြီး စီထားသော အမည်များကိုလည်း print ပါ -\n\n```\nHow many: 3\nName: Cy\nName: Ana\nName: Ben\n['Cy', 'Ana', 'Ben']\nSorted: ['Ana', 'Ben', 'Cy']\n```
+Build the list with append. ⇒ List ကို append ဖြင့် တည်ဆောက်ပါ။
+Average mark ⇒ ပျမ်းမျှ ရမှတ်
+Read marks separated by spaces into a list of ints, then print the count, average (1 decimal) and how many are 50 or more:\n\n```\nMarks: 45 72 50 38 90\nCount: 5\nAverage: 59.0\nPassed: 3\n``` ⇒ Space ခြားထားသော ရမှတ်များကို int list ထဲသို့ ဖတ်ပါ။ ထို့နောက် အရေအတွက်၊ ပျမ်းမျှ (ဒဿမ 1 နေရာ) နှင့် 50 သို့မဟုတ် ပိုများသည် ဘယ်နှခုကို print ပါ -\n\n```\nMarks: 45 72 50 38 90\nCount: 5\nAverage: 59.0\nPassed: 3\n```
+Convert each part into a list of ints first. ⇒ အပိုင်းတစ်ခုစီကို အရင် int list အဖြစ် ပြောင်းပါ။
+sum / len ⇒ sum / len
+Is it on the list? ⇒ စာရင်းထဲတွင် ပါသလား
+Ask for a word and say whether it's on the banned list (ignore case), using `in`:\n\n```\nWord: Spam\nSpam is banned\n``` ⇒ စကားလုံးတစ်လုံး မေးပြီး ၎င်းသည် တားမြစ်စာရင်းထဲတွင် ပါမပါကို `in` ဖြင့် ပြောပါ (စာလုံးကြီးသေး မခွဲပါ) -\n\n```\nWord: Spam\nSpam is banned\n```
+Use in. ⇒ in ကို သုံးပါ။
+if-else. ⇒ if-else။
+Add 5 to each ⇒ တစ်ခုစီသို့ 5 ပေါင်းပါ
+Add 5 bonus points to every score by changing the list in place, then print it:\n\n```\n[65, 77, 95]\n``` ⇒ List ကို နေရာတွင်ပင် ပြောင်းပြီး အမှတ်တိုင်းသို့ အပိုဆု 5 မှတ် ပေါင်းပါ။ ထို့နောက် print ပါ -\n\n```\n[65, 77, 95]\n```
+Use range(len()) and assign by index; don't make a new list. ⇒ range(len()) ကို သုံးပြီး index ဖြင့် တန်ဖိုးပေးပါ၊ list အသစ် မဖန်တီးပါနှင့်။
+Join two lists ⇒ List နှစ်ခု ဆက်ပါ
+Join the two teams into one list with `+`, then print the combined list and its size:\n\n```\n['Ana', 'Ben', 'Cy', 'Dee', 'Eli']\nPlayers: 5\n``` ⇒ အသင်းနှစ်သင်းကို `+` ဖြင့် list တစ်ခုတည်းအဖြစ် ဆက်ပါ။ ထို့နောက် ပေါင်းထားသော list နှင့် ၎င်း၏ အရွယ်အစားကို print ပါ -\n\n```\n['Ana', 'Ben', 'Cy', 'Dee', 'Eli']\nPlayers: 5\n```
+Use +. ⇒ + ကို သုံးပါ။
+Above average ⇒ ပျမ်းမျှထက် ကြီးသည်များ
+Read numbers into a list and print only those above the average, in a new list:\n\n```\nNumbers: 4 10 6 2 8\nAverage: 6.0\nAbove: [10, 8]\n``` ⇒ ဂဏန်းများကို list ထဲ ဖတ်ပြီး ပျမ်းမျှထက် ကြီးသည်များကိုသာ list အသစ်ဖြင့် print ပါ -\n\n```\nNumbers: 4 10 6 2 8\nAverage: 6.0\nAbove: [10, 8]\n```
+Two loops: one to read, one to filter. ⇒ Loop နှစ်ခု - တစ်ခုက ဖတ်ရန်၊ တစ်ခုက စစ်ထုတ်ရန်။
+Compute the average first. ⇒ ပျမ်းမျှကို အရင် တွက်ပါ။
+Append the bigger ones. ⇒ ပိုကြီးသည်များကို append လုပ်ပါ။
+Read daily sales and print the list of running totals (each item is the sum so far):\n\n```\nSales: 3 5 2 6\n[3, 8, 10, 16]\n``` ⇒ နေ့စဉ် ရောင်းရငွေများကို ဖတ်ပြီး လက်ရှိ စုစုပေါင်းများ၏ list ကို print ပါ (item တစ်ခုစီသည် ထိုအထိ ပေါင်းလဒ် ဖြစ်သည်) -\n\n```\nSales: 3 5 2 6\n[3, 8, 10, 16]\n```
+Build a new list. ⇒ List အသစ် တည်ဆောက်ပါ။
+Keep running. ⇒ လက်ရှိ ပေါင်းလဒ်ကို သိမ်းထားပါ။
+Append it each time. ⇒ တစ်ကြိမ်စီတွင် ၎င်းကို append လုပ်ပါ။
+Reverse without help ⇒ အကူအညီမပါဘဲ ပြောင်းပြန်လှန်ပါ
+Build a reversed copy of the list using a loop (no `reversed()`, `.reverse()` or slicing):\n\n```\nOriginal: [1, 2, 3, 4]\nReversed: [4, 3, 2, 1]\n``` ⇒ Loop ဖြင့် list ၏ ပြောင်းပြန်မိတ္တူကို တည်ဆောက်ပါ (`reversed()`, `.reverse()` သို့မဟုတ် slicing မသုံးရ) -\n\n```\nOriginal: [1, 2, 3, 4]\nReversed: [4, 3, 2, 1]\n```
+The original must be unchanged. ⇒ မူရင်း မပြောင်းရ။
+Append nums[i]. ⇒ nums[i] ကို append လုပ်ပါ။
+Fix: off the end ⇒ ပြင်ပါ - အဆုံးကို ကျော်ခြင်း
+This crashes with an IndexError. Fix it so it prints the last item:\n\n```\nLast: kiwi\n``` ⇒ ဤ code သည် IndexError ဖြင့် ရပ်သွားသည်။ နောက်ဆုံး item ကို print စေရန် ပြင်ပါ -\n\n```\nLast: kiwi\n```
+Keep using an index. ⇒ Index ကို ဆက်သုံးပါ။
+Or use -1. ⇒ သို့မဟုတ် -1 ကို သုံးပါ။
+Fix: the lost list ⇒ ပြင်ပါ - ပျောက်သွားသော list
+After appending, the list becomes None. Fix it:\n\n```\n['a', 'b', 'c']\n``` ⇒ append လုပ်ပြီးနောက် list သည် None ဖြစ်သွားသည်။ ပြင်ပါ -\n\n```\n['a', 'b', 'c']\n```
+Keep append. ⇒ append ကို ထားပါ။
+append returns None. ⇒ append က None ကို ပြန်ပေးသည်။
+Don't assign its result. ⇒ ၎င်း၏ ရလဒ်ကို မသိမ်းပါနှင့်။
+Expense log ⇒ အသုံးစရိတ် မှတ်တမ်း
+Read expenses (amounts) until `done`. Print how many, the total, the biggest and the list sorted from largest to smallest:\n\n```\nAmount: 12.5\nAmount: 3\nAmount: 40\nAmount: done\nExpenses: 3\nTotal: £55.50\nBiggest: £40.00\nLargest first: [40.0, 12.5, 3.0]\n``` ⇒ `done` ရသည်အထိ အသုံးစရိတ် (ပမာဏများ) ကို ဖတ်ပါ။ ဘယ်နှခု၊ စုစုပေါင်း၊ အကြီးဆုံးနှင့် အကြီးဆုံးမှ အငယ်ဆုံးသို့ စီထားသော list ကို print ပါ -\n\n```\nAmount: 12.5\nAmount: 3\nAmount: 40\nAmount: done\nExpenses: 3\nTotal: £55.50\nBiggest: £40.00\nLargest first: [40.0, 12.5, 3.0]\n```
+Use a list, while True and break; `sorted(x, reverse=True)`. ⇒ List, while True နှင့် break ကို သုံးပါ၊ `sorted(x, reverse=True)`။
+break on done. ⇒ done တွေ့လျှင် break လုပ်ပါ။
+Second highest ⇒ ဒုတိယ အမြင့်ဆုံး
+Read scores and print the second highest distinct score (no sorting functions). If there isn't one, print `No second score`:\n\n```\nScores: 7 9 4 9 8\nSecond highest: 8\n``` ⇒ အမှတ်များကို ဖတ်ပြီး မတူသော အမှတ်များထဲမှ ဒုတိယ အမြင့်ဆုံးကို print ပါ (စီသည့် function မသုံးရ)။ မရှိလျှင် `No second score` ကို print ပါ -\n\n```\nScores: 7 9 4 9 8\nSecond highest: 8\n```
+No sorted() or .sort(). ⇒ sorted() သို့မဟုတ် .sort() မသုံးရ။
+Find the maximum first. ⇒ အကြီးဆုံးကို အရင် ရှာပါ။
+Then the biggest below it. ⇒ ထို့နောက် ၎င်းအောက်က အကြီးဆုံး။
+
+// == Tasks, lesson 2
+Make a tuple ⇒ Tuple တစ်ခု ဖန်တီးပါ
+Create a tuple of the three primary colours and print it and its length:\n\n```\n('red', 'yellow', 'blue')\n3\n``` ⇒ အခြေခံအရောင် သုံးမျိုးပါသော tuple ကို ဖန်တီးပြီး ၎င်းနှင့် ၎င်း၏ အရှည်ကို print ပါ -\n\n```\n('red', 'yellow', 'blue')\n3\n```
+Use a tuple. ⇒ Tuple ကို သုံးပါ။
+Use what you know so far plus tuples. ⇒ ယခုအထိ သိထားသည်များနှင့် tuple များကို သုံးပါ။
+Round brackets. ⇒ ကွင်းစကွင်းပိတ်။
+Unpack a point ⇒ အမှတ်တစ်ခုကို unpack လုပ်ပါ
+Unpack `point` into `x` and `y` and print them:\n\n```\nx: 7\ny: -2\n``` ⇒ `point` ကို `x` နှင့် `y` ထဲသို့ unpack လုပ်ပြီး print ပါ -\n\n```\nx: 7\ny: -2\n```
+Use unpacking. ⇒ Unpacking ကို သုံးပါ။
+One name per item. ⇒ Item တစ်ခုလျှင် အမည်တစ်ခု။
+One-item tuple ⇒ Item တစ်ခုပါ tuple
+Create a one-item tuple holding `"solo"` and print it and its type:\n\n```\n('solo',)\n<class 'tuple'>\n``` ⇒ `"solo"` ပါသော item တစ်ခုပါ tuple ကို ဖန်တီးပြီး ၎င်းနှင့် ၎င်း၏ type ကို print ပါ -\n\n```\n('solo',)\n<class 'tuple'>\n```
+Remember the comma. ⇒ Comma ကို မမေ့ပါနှင့်။
+Swap `left` and `right` in one line and print them:\n\n```\nleft: R\nright: L\n``` ⇒ `left` နှင့် `right` ကို စာကြောင်းတစ်ကြောင်းတည်းဖြင့် လဲပြီး print ပါ -\n\n```\nleft: R\nright: L\n```
+No temporary variable. ⇒ ယာယီ variable မသုံးရ။
+The right side is packed first. ⇒ ညာဘက်ကို အရင် pack လုပ်သည်။
+Print the date as day/month/year with two-digit day and month:\n\n```\n05/03/2027\n``` ⇒ ရက်စွဲကို ရက်/လ/နှစ် ပုံစံဖြင့် print ပါ၊ ရက်နှင့် လကို ဂဏန်းနှစ်လုံးဖြင့် ပြပါ -\n\n```\n05/03/2027\n```
+Unpack the tuple. ⇒ Tuple ကို unpack လုပ်ပါ။
+Ask for two points as `x y` and print the distance between them (2 decimals):\n\n```\nPoint A: 1 2\nPoint B: 4 6\nDistance: 5.00\n``` ⇒ အမှတ်နှစ်ခုကို `x y` ပုံစံဖြင့် မေးပြီး ၎င်းတို့ကြား အကွာအဝေးကို print ပါ (ဒဿမ 2 နေရာ) -\n\n```\nPoint A: 1 2\nPoint B: 4 6\nDistance: 5.00\n```
+Store each point as a tuple, then unpack. ⇒ အမှတ်တစ်ခုစီကို tuple အဖြစ် သိမ်းပြီးနောက် unpack လုပ်ပါ။
+Pythagoras. ⇒ Pythagoras သီအိုရမ်။
+Records table ⇒ Record ဇယား
+Print each person's name and age from the list of tuples, then the average age:\n\n```\nAna: 14\nBen: 15\nCy: 13\nAverage age: 14.0\n``` ⇒ Tuple များပါသော list မှ လူတစ်ဦးစီ၏ အမည်နှင့် အသက်ကို print ပါ။ ထို့နောက် ပျမ်းမျှအသက်ကို print ပါ -\n\n```\nAna: 14\nBen: 15\nCy: 13\nAverage age: 14.0\n```
+Unpack in the for loop. ⇒ for loop ထဲတွင် unpack လုပ်ပါ။
+Add the ages. ⇒ အသက်များကို ပေါင်းပါ။
+RGB to hex ⇒ RGB မှ hex သို့
+Convert the RGB tuple to a hex colour code, upper-case, two digits each, using `:02X`:\n\n```\n#FF8000\n``` ⇒ RGB tuple ကို `:02X` သုံးပြီး hex အရောင်ကုဒ်သို့ ပြောင်းပါ၊ စာလုံးကြီးဖြင့် တစ်ခုလျှင် ဂဏန်းနှစ်လုံးစီ -\n\n```\n#FF8000\n```
+Change a tuple ⇒ Tuple ကို ပြောင်းပါ
+Tuples can't change, so build a new tuple with the year updated to 2028 and print both:\n\n```\nOld: ('Concert', 2027)\nNew: ('Concert', 2028)\n``` ⇒ Tuple များကို မပြောင်းနိုင်သဖြင့် နှစ်ကို 2028 သို့ ပြောင်းထားသော tuple အသစ်ကို တည်ဆောက်ပြီး နှစ်ခုလုံးကို print ပါ -\n\n```\nOld: ('Concert', 2027)\nNew: ('Concert', 2028)\n```
+Build a new tuple; don't convert to a list. ⇒ Tuple အသစ် တည်ဆောက်ပါ၊ list သို့ မပြောင်းပါနှင့်။
+Keep event[0]. ⇒ event[0] ကို ထားပါ။
+Min and max together ⇒ အနည်းဆုံးနှင့် အများဆုံး အတူတူ
+Read numbers and store the lowest and highest in one tuple called `bounds`, then print it and unpack it:\n\n```\nNumbers: 8 3 12 5\nBounds: (3, 12)\nRange: 9\n``` ⇒ ဂဏန်းများကို ဖတ်ပြီး အနိမ့်ဆုံးနှင့် အမြင့်ဆုံးကို `bounds` ဟုခေါ်သော tuple တစ်ခုထဲ သိမ်းပါ။ ထို့နောက် ၎င်းကို print ပြီး unpack လုပ်ပါ -\n\n```\nNumbers: 8 3 12 5\nBounds: (3, 12)\nRange: 9\n```
+Create the tuple bounds. ⇒ bounds tuple ကို ဖန်တီးပါ။
+Top scorer ⇒ အမှတ်အများဆုံးရသူ
+From the list of (name, score) tuples, find the top scorer with a loop (first one wins ties):\n\n```\nTop scorer: Ben with 92\n``` ⇒ (name, score) tuple များပါသော list မှ အမှတ်အများဆုံးရသူကို loop ဖြင့် ရှာပါ (အမှတ်တူလျှင် ပထမလူ အနိုင်ရသည်) -\n\n```\nTop scorer: Ben with 92\n```
+No max() with key. ⇒ key ပါသော max() မသုံးရ။
+Start with the first tuple. ⇒ ပထမ tuple ဖြင့် စပါ။
+> keeps the first on ties. ⇒ > က အမှတ်တူလျှင် ပထမတစ်ခုကို ချန်သည်။
+Read records ⇒ Record များ ဖတ်ပါ
+Read `name,age` lines until `done` into a list of tuples, then print the list and the youngest person:\n\n```\nPerson: Ana,14\nPerson: Ben,12\nPerson: done\n[('Ana', 14), ('Ben', 12)]\nYoungest: Ben\n``` ⇒ `done` ရသည်အထိ `name,age` စာကြောင်းများကို tuple များပါသော list ထဲသို့ ဖတ်ပါ။ ထို့နောက် list နှင့် အငယ်ဆုံးလူကို print ပါ -\n\n```\nPerson: Ana,14\nPerson: Ben,12\nPerson: done\n[('Ana', 14), ('Ben', 12)]\nYoungest: Ben\n```
+Store (name, int age) tuples. ⇒ (name, int age) tuple များကို သိမ်းပါ။
+Head and tail ⇒ ခေါင်းနှင့် အမြီး
+Use star unpacking to split the tuple into its first item, middle items and last item:\n\n```\nFirst: 1\nMiddle: [2, 3, 4]\nLast: 5\n``` ⇒ Star unpacking ဖြင့် tuple ကို ပထမ item၊ အလယ် item များနှင့် နောက်ဆုံး item အဖြစ် ခွဲပါ -\n\n```\nFirst: 1\nMiddle: [2, 3, 4]\nLast: 5\n```
+One unpacking line with *. ⇒ * ပါသော unpacking စာကြောင်း တစ်ကြောင်း။
+*name collects the rest into a list. ⇒ *name က ကျန်သည်များကို list ထဲ စုသည်။
+Fix: not a tuple ⇒ ပြင်ပါ - tuple မဟုတ်ပါ
+`type(sizes)` should be tuple but prints str. Fix it:\n\n```\n<class 'tuple'>\n``` ⇒ `type(sizes)` သည် tuple ဖြစ်သင့်သော်လည်း str ဟု print သည်။ ပြင်ပါ -\n\n```\n<class 'tuple'>\n```
+Keep one item. ⇒ Item တစ်ခုတည်း ထားပါ။
+Brackets alone don't make a tuple. ⇒ ကွင်းများသက်သက်က tuple မဖြစ်စေပါ။
+Add a trailing comma. ⇒ နောက်ဆုံးတွင် comma ထည့်ပါ။
+Fix: changing a tuple ⇒ ပြင်ပါ - tuple ကို ပြောင်းခြင်း
+This raises a TypeError. Fix it by building a new tuple with x moved to 10:\n\n```\n(10, 4)\n``` ⇒ ဤ code က TypeError ပေးသည်။ x ကို 10 သို့ ရွှေ့ထားသော tuple အသစ် တည်ဆောက်ပြီး ပြင်ပါ -\n\n```\n(10, 4)\n```
+Keep position a tuple. ⇒ position ကို tuple အဖြစ် ထားပါ။
+Tuples can't change. ⇒ Tuple များကို မပြောင်းနိုင်ပါ။
+Assign a new tuple. ⇒ Tuple အသစ်ကို ထည့်ပါ။
+Delivery route ⇒ ပို့ဆောင်ရေး လမ်းကြောင်း
+A route is a list of (stop, minutes) tuples. Print each stop with its arrival time from the start (in minutes), then the total time:\n\n```\nDepot at 0 min\nBakery at 12 min\nSchool at 20 min\nOffice at 35 min\nTotal: 35 min\n``` ⇒ လမ်းကြောင်းသည် (stop, minutes) tuple များပါသော list ဖြစ်သည်။ မှတ်တိုင်တစ်ခုစီကို အစမှ ရောက်ချိန် (မိနစ်) နှင့်အတူ print ပြီးနောက် စုစုပေါင်းအချိန်ကို print ပါ -\n\n```\nDepot at 0 min\nBakery at 12 min\nSchool at 20 min\nOffice at 35 min\nTotal: 35 min\n```
+Unpack in the loop. ⇒ Loop ထဲတွင် unpack လုပ်ပါ။
+Keep a running time. ⇒ လက်ရှိ စုစုပေါင်းအချိန်ကို သိမ်းထားပါ။
+Closest to the origin ⇒ မူလအမှတ်နှင့် အနီးဆုံး
+Read points as `x,y` separated by spaces into a list of tuples and print the one closest to (0, 0) (first wins ties):\n\n```\nPoints: 3,4 1,1 -2,0\nClosest: (1, 1)\n``` ⇒ Space ခြားထားသော `x,y` အမှတ်များကို tuple များပါသော list ထဲသို့ ဖတ်ပြီး (0, 0) နှင့် အနီးဆုံးအမှတ်ကို print ပါ (တူလျှင် ပထမတစ်ခု အနိုင်ရသည်) -\n\n```\nPoints: 3,4 1,1 -2,0\nClosest: (1, 1)\n```
+Use tuples and unpacking. ⇒ Tuple များနှင့် unpacking ကို သုံးပါ။
+Compare x*x + y*y. ⇒ x*x + y*y ကို နှိုင်းယှဉ်ပါ။
+Keep the best tuple. ⇒ အကောင်းဆုံး tuple ကို သိမ်းထားပါ။
+
+// == Tasks, lesson 3
+Distinct count ⇒ မတူသည်များ ရေတွက်ပါ
+Count how many different animals were seen:\n\n```\nSightings: 6\nDifferent animals: 3\n``` ⇒ မတူသော တိရစ္ဆာန် ဘယ်နှမျိုး တွေ့ခဲ့သည်ကို ရေတွက်ပါ -\n\n```\nSightings: 6\nDifferent animals: 3\n```
+Use a set. ⇒ Set ကို သုံးပါ။
+Use what you know so far plus sets. ⇒ ယခုအထိ သိထားသည်များနှင့် set များကို သုံးပါ။
+Sets have no fixed order: print `sorted(...)` when the order matters. ⇒ Set များတွင် ပုံသေ အစဉ် မရှိပါ - အစဉ် အရေးကြီးလျှင် `sorted(...)` ကို print ပါ။
+len() of the set. ⇒ Set ၏ len()။
+Sorted unique ⇒ မထပ်သည်များကို စီပါ
+Print the unique numbers in ascending order:\n\n```\n[1, 3, 5, 8]\n``` ⇒ မထပ်သော ဂဏန်းများကို ငယ်စဉ်ကြီးလိုက် print ပါ -\n\n```\n[1, 3, 5, 8]\n```
+Use set and sorted. ⇒ set နှင့် sorted ကို သုံးပါ။
+Print the friends Ana and Ben have in common, sorted:\n\n```\n['Cy', 'Eli']\n``` ⇒ Ana နှင့် Ben နှစ်ဦးလုံး၏ သူငယ်ချင်းများကို စီပြီး print ပါ -\n\n```\n['Cy', 'Eli']\n```
+Use &. ⇒ & ကို သုံးပါ။
+Add a tag ⇒ Tag တစ်ခု ထည့်ပါ
+Add `loops` and `python` (already there) to the tags and print them sorted with the count:\n\n```\n['code', 'loops', 'python']\nTags: 3\n``` ⇒ Tag များထဲသို့ `loops` နှင့် `python` (ရှိပြီးသား) ကို ထည့်ပါ။ ထို့နောက် စီပြီး အရေအတွက်နှင့်အတူ print ပါ -\n\n```\n['code', 'loops', 'python']\nTags: 3\n```
+Use add. ⇒ add ကို သုံးပါ။
+Adding a duplicate does nothing. ⇒ ထပ်နေသည်ကို ထည့်လျှင် ဘာမှ မဖြစ်ပါ။
+Vowel check ⇒ သရ စစ်ပါ
+Ask for a letter and say whether it's a vowel using a set:\n\n```\nLetter: E\nE is a vowel\n``` ⇒ အက္ခရာတစ်လုံး မေးပြီး ၎င်းသည် သရ ဟုတ်မဟုတ်ကို set ဖြင့် ပြောပါ -\n\n```\nLetter: E\nE is a vowel\n```
+Use a set and in. ⇒ Set နှင့် in ကို သုံးပါ။
+Unique words ⇒ မထပ်သော စကားလုံးများ
+Ask for a sentence and print the number of words, the number of different words (ignoring case) and the different words sorted:\n\n```\nSentence: The cat and the hat\nWords: 5\nDifferent: 4\n['and', 'cat', 'hat', 'the']\n``` ⇒ စာကြောင်းတစ်ကြောင်း မေးပြီး စကားလုံးအရေအတွက်၊ မတူသော စကားလုံးအရေအတွက် (စာလုံးကြီးသေး မခွဲပါ) နှင့် မတူသော စကားလုံးများကို စီပြီး print ပါ -\n\n```\nSentence: The cat and the hat\nWords: 5\nDifferent: 4\n['and', 'cat', 'hat', 'the']\n```
+Lower before splitting. ⇒ မခွဲမီ စာလုံးသေး ပြောင်းပါ။
+Club report ⇒ ကလပ် အစီရင်ခံစာ
+Print who is in both clubs, who is only in art, and everyone, all sorted:\n\n```\nBoth: ['Ben', 'Dee']\nArt only: ['Ana']\nEveryone: ['Ana', 'Ben', 'Cy', 'Dee', 'Eli']\n``` ⇒ ကလပ်နှစ်ခုလုံးတွင် ပါသူများ၊ art တွင်သာ ပါသူများနှင့် လူအားလုံးကို စီပြီး print ပါ -\n\n```\nBoth: ['Ben', 'Dee']\nArt only: ['Ana']\nEveryone: ['Ana', 'Ben', 'Cy', 'Dee', 'Eli']\n```
+&, - and |. ⇒ &, - နှင့် |။
+Sort each. ⇒ တစ်ခုစီကို စီပါ။
+Missing letters ⇒ မပါသော အက္ခရာများ
+Ask for a sentence and print the letters of the alphabet it doesn't use, as one string:\n\n```\nSentence: the quick brown fox\nMissing: adgjlmpsvyz\n``` ⇒ စာကြောင်းတစ်ကြောင်း မေးပြီး ၎င်းတွင် မပါသော အင်္ဂလိပ်အက္ခရာများကို string တစ်ခုအဖြစ် print ပါ -\n\n```\nSentence: the quick brown fox\nMissing: adgjlmpsvyz\n```
+Use set difference. ⇒ Set difference ကို သုံးပါ။
+First repeat ⇒ ပထမဆုံး ထပ်သည့်အရာ
+Find the first number that appears a second time, using a set of numbers seen so far:\n\n```\nNumbers: 4 7 2 7 4\nFirst repeat: 7\n```\n\nPrint `No repeats` if there are none. ⇒ ယခုအထိ တွေ့ပြီးသော ဂဏန်းများ၏ set ကို သုံးပြီး ဒုတိယအကြိမ် ပေါ်လာသော ပထမဆုံးဂဏန်းကို ရှာပါ -\n\n```\nNumbers: 4 7 2 7 4\nFirst repeat: 7\n```\n\nထပ်သည့်ဂဏန်း မရှိလျှင် `No repeats` ကို print ပါ။
+Use a set and break. ⇒ Set နှင့် break ကို သုံးပါ။
+Remove safely ⇒ လုံခြုံစွာ ဖယ်ပါ
+Remove each name in `LEAVING` from the members with `discard` (some aren't members), then print the members sorted:\n\n```\n['Ana', 'Dee']\n``` ⇒ `LEAVING` ထဲက အမည်တစ်ခုစီကို အဖွဲ့ဝင်များထဲမှ `discard` ဖြင့် ဖယ်ပါ (အချို့သည် အဖွဲ့ဝင် မဟုတ်ပါ)။ ထို့နောက် အဖွဲ့ဝင်များကို စီပြီး print ပါ -\n\n```\n['Ana', 'Dee']\n```
+Use discard in a loop. ⇒ Loop ထဲတွင် discard ကို သုံးပါ။
+Keep first order ⇒ ပထမတွေ့သည့် အစဉ်ကို ထိန်းပါ
+Remove duplicate words but keep the order they first appear, using a set to remember what you've seen:\n\n```\nWords: red blue red green blue\nred blue green\n``` ⇒ ထပ်နေသော စကားလုံးများကို ဖယ်ပါ၊ သို့သော် ပထမဆုံးတွေ့သည့် အစဉ်ကို ထိန်းပါ။ တွေ့ပြီးသည်များကို မှတ်ရန် set ကို သုံးပါ -\n\n```\nWords: red blue red green blue\nred blue green\n```
+A list for the order, a set for the check. ⇒ အစဉ်အတွက် list၊ စစ်ရန်အတွက် set။
+Append and add. ⇒ append နှင့် add လုပ်ပါ။
+Anagram check ⇒ Anagram စစ်ပါ
+Two words are anagrams if they use the same letters the same number of times. Check that the sets match first, then the lengths and letter counts:\n\n```\nFirst: listen\nSecond: silent\nAnagrams\n``` ⇒ စကားလုံးနှစ်လုံးတွင် တူညီသော အက္ခရာများကို အကြိမ်ရေတူ သုံးထားလျှင် anagram ဖြစ်သည်။ Set များ တူမတူကို အရင်စစ်ပြီးနောက် အရှည်နှင့် အက္ခရာအရေအတွက်များကို စစ်ပါ -\n\n```\nFirst: listen\nSecond: silent\nAnagrams\n```
+Compare letter sets, then counts with .count(). ⇒ အက္ခရာ set များကို နှိုင်းယှဉ်ပြီးနောက် အရေအတွက်များကို .count() ဖြင့် နှိုင်းယှဉ်ပါ။
+Then compare each letter's count. ⇒ ထို့နောက် အက္ခရာတစ်လုံးစီ၏ အရေအတွက်ကို နှိုင်းယှဉ်ပါ။
+Required skills ⇒ လိုအပ်သော ကျွမ်းကျင်မှုများ
+A job needs certain skills. Ask for the applicant's skills (comma-separated) and print the skills they're missing and any extra ones, sorted, then whether they qualify:\n\n```\nSkills: python, sql, excel\nMissing: ['git']\nExtra: ['excel']\nNot qualified\n``` ⇒ အလုပ်တစ်ခုအတွက် ကျွမ်းကျင်မှုအချို့ လိုသည်။ လျှောက်ထားသူ၏ ကျွမ်းကျင်မှုများကို (comma ခြား၍) မေးပါ။ လိုနေသည်များနှင့် ပိုနေသည်များကို စီပြီး print ပါ။ ထို့နောက် အရည်အချင်း ပြည့်မပြည့်ကို print ပါ -\n\n```\nSkills: python, sql, excel\nMissing: ['git']\nExtra: ['excel']\nNot qualified\n```
+Use set difference both ways. ⇒ Set difference ကို နှစ်ဖက်လုံး သုံးပါ။
+strip() and lower() each skill. ⇒ ကျွမ်းကျင်မှုတစ်ခုစီကို strip() နှင့် lower() လုပ်ပါ။
+Fix: the empty set ⇒ ပြင်ပါ - set အလွတ်
+This crashes with an AttributeError. Fix it:\n\n```\n['a', 'b']\n``` ⇒ ဤ code သည် AttributeError ဖြင့် ရပ်သွားသည်။ ပြင်ပါ -\n\n```\n['a', 'b']\n```
+Keep add. ⇒ add ကို ထားပါ။
+{} is a dictionary. ⇒ {} သည် dictionary ဖြစ်သည်။
+Use set(). ⇒ set() ကို သုံးပါ။
+Fix: indexing a set ⇒ ပြင်ပါ - set ကို index လုပ်ခြင်း
+This raises a TypeError. Fix it so it prints the alphabetically first colour:\n\n```\nFirst: blue\n``` ⇒ ဤ code က TypeError ပေးသည်။ အက္ခရာစဉ်အရ ပထမဆုံး အရောင်ကို print စေရန် ပြင်ပါ -\n\n```\nFirst: blue\n```
+Keep the set. ⇒ Set ကို ထားပါ။
+Sets have no index. ⇒ Set များတွင် index မရှိပါ။
+sorted() gives a list. ⇒ sorted() က list ကို ပေးသည်။
+Event check-in ⇒ ပွဲ check-in
+Read the names of people checking in until `done` (any case). Repeated names print `Already checked in`. At the end print how many checked in and who on the guest list didn't come, sorted:\n\n```\nName: Ana\nName: Ben\nName: Ana\nAlready checked in\nName: done\nChecked in: 2\nNo-shows: ['Cy', 'Dee']\n``` ⇒ `done` ရသည်အထိ check-in လုပ်သူများ၏ အမည်များကို ဖတ်ပါ (စာလုံးကြီးသေး မရွေး)။ ထပ်နေသော အမည်များအတွက် `Already checked in` ကို print ပါ။ အဆုံးတွင် check-in လုပ်သူ ဘယ်နှယောက်နှင့် ဧည့်သည်စာရင်းထဲက မလာသူများကို စီပြီး print ပါ -\n\n```\nName: Ana\nName: Ben\nName: Ana\nAlready checked in\nName: done\nChecked in: 2\nNo-shows: ['Cy', 'Dee']\n```
+Use sets for checked-in names and the guest list. ⇒ Check-in လုပ်ပြီးသော အမည်များနှင့် ဧည့်သည်စာရင်းအတွက် set များကို သုံးပါ။
+Shared letters ⇒ ဘုံ အက္ခရာများ
+Ask for two words and print the letters they share, the letters only in the first, and whether the first word's letters are all in the second (`<=`):\n\n```\nFirst: stone\nSecond: notes\nShared: enost\nOnly first: \nAll in second: True\n``` ⇒ စကားလုံးနှစ်လုံး မေးပါ။ ၎င်းတို့တွင် တူသော အက္ခရာများ၊ ပထမတွင်သာ ပါသော အက္ခရာများနှင့် ပထမစကားလုံး၏ အက္ခရာအားလုံး ဒုတိယတွင် ပါမပါ (`<=`) ကို print ပါ -\n\n```\nFirst: stone\nSecond: notes\nShared: enost\nOnly first: \nAll in second: True\n```
+Use &, - and <=. ⇒ &, - နှင့် <= ကို သုံးပါ။
+
+// == Tasks, lesson 4
+Capital city ⇒ မြို့တော်
+Print the capital of Japan by key:\n\n```\nTokyo\n``` ⇒ Key ဖြင့် ဂျပန်နိုင်ငံ၏ မြို့တော်ကို print ပါ -\n\n```\nTokyo\n```
+Use the key. ⇒ Key ကို သုံးပါ။
+Use what you know so far plus dictionaries. ⇒ ယခုအထိ သိထားသည်များနှင့် dictionary များကို သုံးပါ။
+Don't type Tokyo again. ⇒ Tokyo ကို ထပ်မရိုက်ပါနှင့်။
+Make a dictionary ⇒ Dictionary တစ်ခု ဖန်တီးပါ
+Create a dictionary of three fruits and their prices and print it and its size:\n\n```\n{'apple': 0.4, 'pear': 0.5, 'kiwi': 0.3}\nItems: 3\n``` ⇒ သစ်သီးသုံးမျိုးနှင့် ၎င်းတို့၏ ဈေးများပါသော dictionary ကို ဖန်တီးပြီး ၎င်းနှင့် ၎င်း၏ အရွယ်အစားကို print ပါ -\n\n```\n{'apple': 0.4, 'pear': 0.5, 'kiwi': 0.3}\nItems: 3\n```
+Use a dictionary literal. ⇒ Dictionary literal ကို သုံးပါ။
+Update the stock ⇒ ပစ္စည်းစာရင်းကို ပြင်ပါ
+Add 10 to the pens, add a new entry `glue: 6`, delete `ink` and print the dictionary:\n\n```\n{'pens': 50, 'pads': 12, 'glue': 6}\n``` ⇒ pens သို့ 10 ပေါင်းပါ၊ `glue: 6` အသစ်ကို ထည့်ပါ၊ `ink` ကို ဖျက်ပြီး dictionary ကို print ပါ -\n\n```\n{'pens': 50, 'pads': 12, 'glue': 6}\n```
+Use [] assignment and del. ⇒ [] ဖြင့် တန်ဖိုးပေးခြင်းနှင့် del ကို သုံးပါ။
+Safe look-up ⇒ လုံခြုံစွာ ရှာပါ
+Print the stock of `pens` and `paper` with `get()`, using 0 for missing items:\n\n```\npens: 40\npaper: 0\n``` ⇒ `pens` နှင့် `paper` ၏ လက်ကျန်ကို `get()` ဖြင့် print ပါ၊ မရှိသော ပစ္စည်းများအတွက် 0 ကို သုံးပါ -\n\n```\npens: 40\npaper: 0\n```
+get takes a second value to use when the key is missing. ⇒ get က key မရှိလျှင် သုံးရန် ဒုတိယတန်ဖိုးကို ယူသည်။
+Print the menu ⇒ Menu ကို print ပါ
+Print each item and price on its own line with two decimals:\n\n```\ntea: £1.50\ncoffee: £2.20\ncake: £2.75\n``` ⇒ ပစ္စည်းတစ်ခုစီနှင့် ဈေးကို စာကြောင်းတစ်ကြောင်းစီတွင် ဒဿမ နှစ်နေရာဖြင့် print ပါ -\n\n```\ntea: £1.50\ncoffee: £2.20\ncake: £2.75\n```
+Loop with items(). ⇒ items() ဖြင့် loop လုပ်ပါ။
+Menu order ⇒ Menu မှ မှာယူခြင်း
+Ask for an item; print its price or `Sorry, no ITEM` if it isn't on the menu (any case):\n\n```\nOrder: Coffee\ncoffee costs £2.20\n``` ⇒ ပစ္စည်းတစ်ခု မေးပါ။ ၎င်း၏ ဈေးကို print ပါ၊ menu ထဲတွင် မရှိလျှင် `Sorry, no ITEM` ကို print ပါ (စာလုံးကြီးသေး မရွေး) -\n\n```\nOrder: Coffee\ncoffee costs £2.20\n```
+Check with in. ⇒ in ဖြင့် စစ်ပါ။
+Lower the item. ⇒ ပစ္စည်းအမည်ကို စာလုံးသေး ပြောင်းပါ။
+Letter counts ⇒ အက္ခရာ အရေအတွက်များ
+Count each letter (ignoring spaces) in a word or phrase and print the dictionary:\n\n```\nText: hello world\n{'h': 1, 'e': 1, 'l': 3, 'o': 2, 'w': 1, 'r': 1, 'd': 1}\n``` ⇒ စကားလုံး သို့မဟုတ် စကားစုတစ်ခုထဲက အက္ခရာတစ်လုံးစီကို (space များ မပါ) ရေတွက်ပြီး dictionary ကို print ပါ -\n\n```\nText: hello world\n{'h': 1, 'e': 1, 'l': 3, 'o': 2, 'w': 1, 'r': 1, 'd': 1}\n```
+Use get(ch, 0) + 1; no .count(). ⇒ get(ch, 0) + 1 ကို သုံးပါ၊ .count() မသုံးရ။
+Skip spaces. ⇒ Space များကို ကျော်ပါ။
+Ask for items separated by spaces and total them using the price list. Unknown items print `Unknown: ITEM` and are skipped:\n\n```\nBasket: tea cake soup tea\nUnknown: soup\nTotal: £5.75\n``` ⇒ Space ခြားထားသော ပစ္စည်းများကို မေးပြီး ဈေးနှုန်းစာရင်းဖြင့် စုစုပေါင်း တွက်ပါ။ မသိသော ပစ္စည်းများအတွက် `Unknown: ITEM` ကို print ပြီး ကျော်ပါ -\n\n```\nBasket: tea cake soup tea\nUnknown: soup\nTotal: £5.75\n```
+Use the dictionary for prices. ⇒ ဈေးများအတွက် dictionary ကို သုံးပါ။
+Add PRICES[item]. ⇒ PRICES[item] ကို ပေါင်းပါ။
+Read `name number` pairs until `done` into a dictionary, then ask for a name to look up:\n\n```\nEntry: Ana 0123\nEntry: Ben 0456\nEntry: done\nLook up: Ben\nBen: 0456\n```\n\nIf the name is missing print `No number for NAME`. ⇒ `done` ရသည်အထိ `name number` အတွဲများကို dictionary ထဲသို့ ဖတ်ပါ။ ထို့နောက် ရှာမည့် အမည်ကို မေးပါ -\n\n```\nEntry: Ana 0123\nEntry: Ben 0456\nEntry: done\nLook up: Ben\nBen: 0456\n```\n\nအမည် မရှိလျှင် `No number for NAME` ကို print ပါ။
+Build a dictionary. ⇒ Dictionary တစ်ခု တည်ဆောက်ပါ။
+Highest value ⇒ အမြင့်ဆုံး တန်ဖိုး
+Find the student with the highest mark by looping over items (first wins ties):\n\n```\nTop: Ben (91)\n``` ⇒ Item များကို loop လုပ်ပြီး ရမှတ်အများဆုံး ကျောင်းသားကို ရှာပါ (တူလျှင် ပထမလူ အနိုင်ရသည်) -\n\n```\nTop: Ben (91)\n```
+No max(). ⇒ max() မသုံးရ။
+Keep the best name. ⇒ အကောင်းဆုံးသူ၏ အမည်ကို သိမ်းထားပါ။
+Compare with MARKS[best]. ⇒ MARKS[best] နှင့် နှိုင်းယှဉ်ပါ။
+Word frequency ⇒ စကားလုံး အကြိမ်ရေ
+Count the words in a sentence (ignoring case and full stops/commas) and print each word with its count, most common first (ties in first-seen order):\n\n```\nSentence: The cat saw the dog. The dog ran.\nthe: 3\ndog: 2\ncat: 1\nsaw: 1\nran: 1\n``` ⇒ စာကြောင်းတစ်ကြောင်းထဲက စကားလုံးများကို ရေတွက်ပါ (စာလုံးကြီးသေးနှင့် full stop/comma များကို လျစ်လျူရှုပါ)။ စကားလုံးတစ်လုံးစီကို ၎င်း၏ အရေအတွက်နှင့်အတူ အများဆုံးမှ စပြီး print ပါ (တူလျှင် ပထမတွေ့သည့် အစဉ်အတိုင်း) -\n\n```\nSentence: The cat saw the dog. The dog ran.\nthe: 3\ndog: 2\ncat: 1\nsaw: 1\nran: 1\n```
+Count with a dictionary; sort by repeatedly picking the largest. ⇒ Dictionary ဖြင့် ရေတွက်ပါ၊ အများဆုံးတစ်ခုကို ထပ်ခါထပ်ခါ ရွေးပြီး စီပါ။
+Remove . and , first. ⇒ . နှင့် , ကို အရင် ဖယ်ပါ။
+Pick the biggest, print it, delete it, repeat. ⇒ အကြီးဆုံးကို ရွေး၊ print၊ ဖျက်၊ ထပ်လုပ်ပါ။
+Invert a dictionary ⇒ Dictionary ကို ပြောင်းပြန်လှန်ပါ
+Swap keys and values: map each colour to the list of fruits of that colour:\n\n```\n{'red': ['apple', 'cherry'], 'yellow': ['banana', 'lemon'], 'green': ['lime']}\n``` ⇒ Key နှင့် value များကို လဲပါ - အရောင်တစ်ခုစီကို ထိုအရောင်ရှိ သစ်သီးများ၏ list နှင့် ချိတ်ပါ -\n\n```\n{'red': ['apple', 'cherry'], 'yellow': ['banana', 'lemon'], 'green': ['lime']}\n```
+Build the new dictionary in a loop. ⇒ Dictionary အသစ်ကို loop ထဲတွင် တည်ဆောက်ပါ။
+Start a list the first time a colour appears. ⇒ အရောင်တစ်ခု ပထမဆုံးပေါ်လာလျှင် list တစ်ခု စပါ။
+Append the fruit. ⇒ သစ်သီးကို append လုပ်ပါ။
+Voting ⇒ မဲပေးခြင်း
+Read votes until `done` (any case), counting them in a dictionary. Print each candidate's votes in the order first voted for, then the winner (on a tie, the one voted for first wins):\n\n```\nVote: Ana\nVote: Ben\nVote: ana\nVote: done\nAna: 2\nBen: 1\nWinner: Ana\n``` ⇒ `done` ရသည်အထိ (စာလုံးကြီးသေး မရွေး) မဲများကို ဖတ်ပြီး dictionary တွင် ရေတွက်ပါ။ ကိုယ်စားလှယ်တစ်ဦးစီ၏ မဲများကို ပထမဆုံး မဲရသည့် အစဉ်အတိုင်း print ပါ။ ထို့နောက် အနိုင်ရသူကို print ပါ (တူလျှင် စာရင်းတွင် အရင်ပါသူ အနိုင်ရသည်) -\n\n```\nVote: Ana\nVote: Ben\nVote: ana\nVote: done\nAna: 2\nBen: 1\nWinner: Ana\n```
+Title-case the names. ⇒ အမည်များကို title case ပြောင်းပါ။
+Find the winner while printing. ⇒ Print နေစဉ် အနိုင်ရသူကို ရှာပါ။
+Fix: KeyError ⇒ ပြင်ပါ - KeyError
+This crashes for items not in stock. Fix it so they show 0:\n\n```\npens: 40\nglue: 0\n``` ⇒ ဤ code သည် စာရင်းတွင် မရှိသော ပစ္စည်းများအတွက် ရပ်သွားသည်။ ၎င်းတို့အတွက် 0 ပြစေရန် ပြင်ပါ -\n\n```\npens: 40\nglue: 0\n```
+[] fails for missing keys. ⇒ Key မရှိလျှင် [] က error ပေးသည်။
+Fix: counting from nothing ⇒ ပြင်ပါ - ဘာမှမရှိဘဲ ရေတွက်ခြင်း
+This counter crashes on the first word. Fix it:\n\n```\n{'a': 2, 'b': 1}\n``` ⇒ ဤ counter သည် ပထမစကားလုံးတွင် ရပ်သွားသည်။ ပြင်ပါ -\n\n```\n{'a': 2, 'b': 1}\n```
+The key doesn't exist yet. ⇒ Key မရှိသေးပါ။
+Stock manager ⇒ ပစ္စည်းစာရင်း စီမံသူ
+Process commands until `quit`: `add ITEM N`, `sell ITEM N` (refuse with `Not enough ITEM` if there isn't enough) and `show` (each item and count, in the order added). Unknown items start at 0:\n\n```\n> add pens 10\n> add pads 4\n> sell pens 3\n> sell pads 9\nNot enough pads\n> show\npens: 7\npads: 4\n> quit\n``` ⇒ `quit` ရသည်အထိ command များကို လုပ်ဆောင်ပါ - `add ITEM N`၊ `sell ITEM N` (မလုံလောက်လျှင် `Not enough ITEM` ဖြင့် ငြင်းပါ) နှင့် `show` (ပစ္စည်းတစ်ခုစီနှင့် အရေအတွက်ကို ထည့်ခဲ့သည့် အစဉ်အတိုင်း)။ မသိသော ပစ္စည်းများသည် 0 မှ စသည် -\n\n```\n> add pens 10\n> add pads 4\n> sell pens 3\n> sell pads 9\nNot enough pads\n> show\npens: 7\npads: 4\n> quit\n```
+Use a dictionary and match or if/elif. ⇒ Dictionary နှင့် match သို့မဟုတ် if/elif ကို သုံးပါ။
+Split each command. ⇒ Command တစ်ခုစီကို split လုပ်ပါ။
+Translate ⇒ ဘာသာပြန်ပါ
+Translate a sentence word by word with the dictionary. Words not in it stay as they are, in square brackets:\n\n```\nEnglish: the cat eats fish\nle chat mange [fish]\n``` ⇒ စာကြောင်းတစ်ကြောင်းကို dictionary ဖြင့် စကားလုံးတစ်လုံးချင်း ဘာသာပြန်ပါ။ ၎င်းတွင် မပါသော စကားလုံးများကို မပြောင်းဘဲ လေးထောင့်ကွင်းထဲတွင် ထားပါ -\n\n```\nEnglish: the cat eats fish\nle chat mange [fish]\n```
+Use get or in. ⇒ get သို့မဟုတ် in ကို သုံးပါ။
+
+// == Tasks, lesson 5
+Ask for a first and last name and print the initials:\n\n```\nFirst name: ada\nLast name: lovelace\nInitials: A.L.\n``` ⇒ ပထမအမည်နှင့် နောက်ဆုံးအမည်ကို မေးပြီး အစစာလုံးများကို print ပါ -\n\n```\nFirst name: ada\nLast name: lovelace\nInitials: A.L.\n```
+Use [0]. ⇒ [0] ကို သုံးပါ။
+Use what you know so far plus indexing. ⇒ ယခုအထိ သိထားသည်များနှင့် indexing ကို သုံးပါ။
+Last two ⇒ နောက်ဆုံးနှစ်ခု
+Print the last and second-last items using negative indexes:\n\n```\nLast: Fri\nBefore that: Thu\n``` ⇒ နောက်ဆုံးနှင့် အဆုံးမှ ဒုတိယ item များကို အနုတ် index များဖြင့် print ပါ -\n\n```\nLast: Fri\nBefore that: Thu\n```
+Use negative indexes. ⇒ အနုတ် index များကို သုံးပါ။
+Ask for a word with an odd number of letters and print its middle letter:\n\n```\nWord: kayak\nMiddle: y\n``` ⇒ အက္ခရာအရေအတွက် မကိန်းဖြစ်သော စကားလုံးကို မေးပြီး ၎င်း၏ အလယ်အက္ခရာကို print ပါ -\n\n```\nWord: kayak\nMiddle: y\n```
+Use len() // 2. ⇒ len() // 2 ကို သုံးပါ။
+Swap ends ⇒ အစွန်းများကို လဲပါ
+Swap the first and last items of the list in place and print it:\n\n```\n[5, 2, 3, 4, 1]\n``` ⇒ List ၏ ပထမနှင့် နောက်ဆုံး item များကို နေရာတွင်ပင် လဲပြီး print ပါ -\n\n```\n[5, 2, 3, 4, 1]\n```
+Use indexes 0 and -1. ⇒ Index 0 နှင့် -1 ကို သုံးပါ။
+a, b = b, a works with indexes. ⇒ a, b = b, a ကို index များနှင့်လည်း သုံးနိုင်သည်။
+Numbered menu ⇒ နံပါတ်ပါ menu
+Print the menu numbered from 1 with `enumerate`:\n\n```\n1. Soup\n2. Pasta\n3. Salad\n``` ⇒ Menu ကို `enumerate` ဖြင့် 1 မှ နံပါတ်တပ်ပြီး print ပါ -\n\n```\n1. Soup\n2. Pasta\n3. Salad\n```
+Pick by number ⇒ နံပါတ်ဖြင့် ရွေးပါ
+Show the menu numbered from 1, ask for a number, and print the chosen dish. Numbers out of range print `No such dish`:\n\n```\n1. Soup\n2. Pasta\n3. Salad\nChoice: 2\nYou chose Pasta\n``` ⇒ Menu ကို 1 မှ နံပါတ်တပ်ပြီး ပြပါ၊ နံပါတ်တစ်ခု မေးပြီး ရွေးသော ဟင်းလျာကို print ပါ။ အပိုင်းအခြားကျော်သော နံပါတ်များအတွက် `No such dish` ကို print ပါ -\n\n```\n1. Soup\n2. Pasta\n3. Salad\nChoice: 2\nYou chose Pasta\n```
+Convert the number to an index. ⇒ နံပါတ်ကို index သို့ ပြောင်းပါ။
+Index is choice - 1. ⇒ Index သည် choice - 1 ဖြစ်သည်။
+Check 1 <= choice <= len(MENU). ⇒ 1 <= choice <= len(MENU) ကို စစ်ပါ။
+Find the position ⇒ နေရာကို ရှာပါ
+Ask for a colour and print its position counted from 1, or `Not found`:\n\n```\nColour: green\ngreen is number 4\n``` ⇒ အရောင်တစ်ခု မေးပြီး 1 မှ ရေတွက်သော ၎င်း၏ နေရာကို print ပါ၊ မရှိလျှင် `Not found` ကို print ပါ -\n\n```\nColour: green\ngreen is number 4\n```
+Use in and index(). ⇒ in နှင့် index() ကို သုံးပါ။
+Add 1. ⇒ 1 ပေါင်းပါ။
+Daily changes ⇒ နေ့စဉ် ပြောင်းလဲမှုများ
+Print the change between each pair of neighbouring readings, then the biggest rise:\n\n```\n+3\n-4\n+7\nBiggest rise: 7\n``` ⇒ ကပ်လျက် တိုင်းတာချက် တစ်တွဲစီကြား ပြောင်းလဲမှုကို print ပါ။ ထို့နောက် အကြီးဆုံး တက်မှုကို print ပါ -\n\n```\n+3\n-4\n+7\nBiggest rise: 7\n```
+Loop with range(len(x) - 1). ⇒ range(len(x) - 1) ဖြင့် loop လုပ်ပါ။
+Check whether a word reads the same backwards by comparing `word[i]` with `word[-1 - i]` (no slicing or reversed):\n\n```\nWord: Level\nLevel is a palindrome\n``` ⇒ စကားလုံးတစ်လုံးကို နောက်ပြန်ဖတ်လျှင် တူမတူကို `word[i]` နှင့် `word[-1 - i]` နှိုင်းယှဉ်ပြီး စစ်ပါ (slicing သို့မဟုတ် reversed မသုံးရ) -\n\n```\nWord: Level\nLevel is a palindrome\n```
+Ignore case; use indexes only. ⇒ စာလုံးကြီးသေး မခွဲပါ၊ index များကိုသာ သုံးပါ။
+Compare w[i] and w[-1 - i]. ⇒ w[i] နှင့် w[-1 - i] ကို နှိုင်းယှဉ်ပါ။
+Only half the word needs checking. ⇒ စကားလုံး၏ ထက်ဝက်ကိုသာ စစ်ရန် လိုသည်။
+Every other ⇒ တစ်ခုခြား
+Print the items at even indexes (0, 2, 4...) on one line, using `enumerate` and `%` (no slicing):\n\n```\na c e g\n``` ⇒ စုံ index များ (0, 2, 4...) ရှိ item များကို `enumerate` နှင့် `%` သုံးပြီး စာကြောင်းတစ်ကြောင်းတည်းတွင် print ပါ (slicing မသုံးရ) -\n\n```\na c e g\n```
+No slicing. ⇒ Slicing မသုံးရ။
+All positions ⇒ နေရာအားလုံး
+Ask for a letter and print every index where it appears in the word, or `None`:\n\n```\nWord: banana\nLetter: a\nPositions: [1, 3, 5]\n``` ⇒ စကားလုံးတစ်လုံးနှင့် အက္ခရာတစ်လုံး မေးပြီး ထိုအက္ခရာ ပါသော index အားလုံးကို print ပါ၊ မပါလျှင် `None` ကို print ပါ -\n\n```\nWord: banana\nLetter: a\nPositions: [1, 3, 5]\n```
+Use enumerate. ⇒ enumerate ကို သုံးပါ။
+Collect i when ch matches. ⇒ ch ကိုက်လျှင် i ကို စုပါ။
+Rotate by one ⇒ တစ်နေရာ လှည့်ပါ
+Move every item one place to the right in place (the last becomes first), using indexes and a loop going backwards (no slicing, insert or pop):\n\n```\n[5, 1, 2, 3, 4]\n``` ⇒ Item တိုင်းကို နေရာတွင်ပင် ညာဘက်သို့ တစ်နေရာ ရွှေ့ပါ (နောက်ဆုံးက ပထမ ဖြစ်လာသည်)။ Index များနှင့် နောက်ပြန်သွားသော loop ကို သုံးပါ (slicing, insert သို့မဟုတ် pop မသုံးရ) -\n\n```\n[5, 1, 2, 3, 4]\n```
+Save the last item first. ⇒ နောက်ဆုံး item ကို အရင် သိမ်းပါ။
+Copy from the end backwards. ⇒ အဆုံးမှ နောက်ပြန် ကူးပါ။
+Check digit ⇒ စစ်ဆေးရေး ဂဏန်း
+A code's last digit is a check digit: the sum of the other digits modulo 10. Say whether the code is valid:\n\n```\nCode: 12345\nCheck digit should be 0\nInvalid\n``` ⇒ Code တစ်ခု၏ နောက်ဆုံးဂဏန်းသည် check digit ဖြစ်သည် - အခြားဂဏန်းများ၏ ပေါင်းလဒ် modulo 10။ Code မှန်မမှန် ပြောပါ -\n\n```\nCode: 12345\nCheck digit should be 0\nInvalid\n```
+Use [-1] and indexes for the others. ⇒ [-1] ကို သုံးပြီး ကျန်သည်များအတွက် index များကို သုံးပါ။
+Sum all but the last. ⇒ နောက်ဆုံးတစ်ခုမှလွဲ၍ အားလုံးကို ပေါင်းပါ။
+code[-1] is the check digit. ⇒ code[-1] သည် check digit ဖြစ်သည်။
+Fix: past the end ⇒ ပြင်ပါ - အဆုံးကို ကျော်ခြင်း
+This comparison of neighbours crashes. Fix it:\n\n```\n1\n2\n3\n``` ⇒ ကပ်လျက် item များကို နှိုင်းယှဉ်သော ဤ code သည် ရပ်သွားသည်။ ပြင်ပါ -\n\n```\n1\n2\n3\n```
+Keep the indexes. ⇒ Index များကို ထားပါ။
+On the last i, i + 1 is too big. ⇒ နောက်ဆုံး i တွင် i + 1 သည် ကြီးလွန်းသည်။
+Fix: changing a string ⇒ ပြင်ပါ - string ကို ပြောင်းခြင်း
+This raises a TypeError. Build a new string instead so it prints `Bat`:\n\n```\nBat\n``` ⇒ ဤ code က TypeError ပေးသည်။ `Bat` ကို print စေရန် ထိုအစား string အသစ်ကို တည်ဆောက်ပါ -\n\n```\nBat\n```
+Keep word[1] and word[2]. ⇒ word[1] နှင့် word[2] ကို ထားပါ။
+Strings can't change. ⇒ String များကို မပြောင်းနိုင်ပါ။
+Seat booking ⇒ ထိုင်ခုံ ကြိုတင်မှာယူခြင်း
+Seats are a list of `"free"`/`"taken"`. Read seat numbers (from 1) until `done`: book free seats, refuse taken ones with `Seat N is taken`, and refuse bad numbers with `No seat N`. Finally print the seats:\n\n```\nSeat: 2\nBooked seat 2\nSeat: 2\nSeat 2 is taken\nSeat: 9\nNo seat 9\nSeat: done\n['free', 'taken', 'taken', 'free']\n``` ⇒ ထိုင်ခုံများသည် `"free"`/`"taken"` ပါသော list ဖြစ်သည်။ `done` ရသည်အထိ ထိုင်ခုံနံပါတ်များကို (1 မှ စ၍) ဖတ်ပါ - လွတ်သော ထိုင်ခုံများကို မှာယူပါ၊ လူရှိပြီးသားကို `Seat N is taken` ဖြင့်၊ မှားသော နံပါတ်များကို `No seat N` ဖြင့် ငြင်းပါ။ နောက်ဆုံးတွင် ထိုင်ခုံများကို print ပါ -\n\n```\nSeat: 2\nBooked seat 2\nSeat: 2\nSeat 2 is taken\nSeat: 9\nNo seat 9\nSeat: done\n['free', 'taken', 'taken', 'free']\n```
+Convert seat numbers to indexes. ⇒ ထိုင်ခုံနံပါတ်များကို index များသို့ ပြောင်းပါ။
+Index is n - 1. ⇒ Index သည် n - 1 ဖြစ်သည်။
+Check the range before indexing. ⇒ Index မလုပ်မီ အပိုင်းအခြားကို စစ်ပါ။
+Longest run ⇒ အရှည်ဆုံး ဆက်တိုက်
+Find the longest run of the same item in a row by comparing each item with the one before:\n\n```\nItems: a a b b b a c c\nLongest run: b x 3\n``` ⇒ Item တစ်ခုစီကို ၎င်း၏ ရှေ့ကတစ်ခုနှင့် နှိုင်းယှဉ်ပြီး တူသော item များ ဆက်တိုက်အရှည်ဆုံး ပါသည့်နေရာကို ရှာပါ -\n\n```\nItems: a a b b b a c c\nLongest run: b x 3\n```
+Use indexes; first run wins ties. ⇒ Index များကို သုံးပါ၊ တူလျှင် ပထမတစ်ခု အနိုင်ရသည်။
+Compare items[i] with items[i - 1]. ⇒ items[i] ကို items[i - 1] နှင့် နှိုင်းယှဉ်ပါ။
+Reset run to 1 when it changes. ⇒ ပြောင်းသွားလျှင် run ကို 1 သို့ ပြန်ထားပါ။
+
+// == Tasks, lesson 6
+Print the first three and the rest of the list:\n\n```\nPodium: ['Ana', 'Ben', 'Cy']\nOthers: ['Dee', 'Eli']\n``` ⇒ List ၏ ပထမသုံးခုနှင့် ကျန်သည်များကို print ပါ -\n\n```\nPodium: ['Ana', 'Ben', 'Cy']\nOthers: ['Dee', 'Eli']\n```
+Use slices. ⇒ Slice များကို သုံးပါ။
+Use what you know so far plus slicing. ⇒ ယခုအထိ သိထားသည်များနှင့် slicing ကို သုံးပါ။
+Ask for a word and print it backwards:\n\n```\nWord: drawer\nreward\n``` ⇒ စကားလုံးတစ်လုံး မေးပြီး ၎င်းကို နောက်ပြန် print ပါ -\n\n```\nWord: drawer\nreward\n```
+Use [::-1]. ⇒ [::-1] ကို သုံးပါ။
+A step of -1. ⇒ Step -1။
+Mask a card ⇒ ကတ်နံပါတ်ကို ဖျောက်ပါ
+Ask for a card number and show only its last four digits after `**** `:\n\n```\nCard: 4000123412341234\n**** 1234\n``` ⇒ ကတ်နံပါတ် မေးပြီး `**** ` ၏ နောက်တွင် နောက်ဆုံးဂဏန်း လေးလုံးကိုသာ ပြပါ -\n\n```\nCard: 4000123412341234\n**** 1234\n```
+Use [-4:]. ⇒ [-4:] ကို သုံးပါ။
+Negative start counts from the end. ⇒ အနုတ် start က အဆုံးမှ ရေတွက်သည်။
+Print the letters at even positions, then at odd positions:\n\n```\nEven: pto\nOdd: yhn\n``` ⇒ စုံနေရာများရှိ အက္ခရာများကို print ပြီးနောက် မနေရာများရှိ အက္ခရာများကို print ပါ -\n\n```\nEven: pto\nOdd: yhn\n```
+Use steps. ⇒ Step များကို သုံးပါ။
+All but the ends ⇒ အစွန်းများမှလွဲ၍ အားလုံး
+Print the list without its first and last items:\n\n```\n[2, 3, 4]\n``` ⇒ List ကို ၎င်း၏ ပထမနှင့် နောက်ဆုံး item များ မပါဘဲ print ပါ -\n\n```\n[2, 3, 4]\n```
+One slice. ⇒ Slice တစ်ခု။
+Stop at -1. ⇒ -1 တွင် ရပ်ပါ။
+Ask for a file name and print the name and the extension (the text after the last dot). Use `rfind` and slicing:\n\n```\nFile: report.final.pdf\nName: report.final\nExtension: pdf\n```\n\nIf there is no dot, print `No extension`. ⇒ File အမည်တစ်ခု မေးပြီး အမည်နှင့် extension (နောက်ဆုံး အစက်၏ နောက်က စာသား) ကို print ပါ။ `rfind` နှင့် slicing ကို သုံးပါ -\n\n```\nFile: report.final.pdf\nName: report.final\nExtension: pdf\n```\n\nအစက် မပါလျှင် `No extension` ကို print ပါ။
+Slice around the dot. ⇒ အစက်၏ ရှေ့နောက်ကို slice လုပ်ပါ။
+name[:dot] and name[dot + 1:] ⇒ name[:dot] နှင့် name[dot + 1:]
+Top three scores ⇒ ထိပ်ဆုံး အမှတ်သုံးခု
+Read scores and print the top three, best first, and the lowest:\n\n```\nScores: 55 92 71 88 64 97\nTop 3: [97, 92, 88]\nLowest: 55\n``` ⇒ အမှတ်များကို ဖတ်ပြီး ထိပ်ဆုံးသုံးခုကို အကောင်းဆုံးမှ စ၍ print ပါ၊ အနိမ့်ဆုံးကိုလည်း print ပါ -\n\n```\nScores: 55 92 71 88 64 97\nTop 3: [97, 92, 88]\nLowest: 55\n```
+Use sorted and slices. ⇒ sorted နှင့် slice များကို သုံးပါ။
+Palindrome sentence ⇒ Palindrome စာကြောင်း
+Ignoring spaces and case, check whether a sentence is a palindrome using `[::-1]`:\n\n```\nSentence: Never odd or even\nPalindrome\n``` ⇒ Space နှင့် စာလုံးကြီးသေးကို လျစ်လျူရှုပြီး စာကြောင်းတစ်ကြောင်းသည် palindrome ဟုတ်မဟုတ်ကို `[::-1]` ဖြင့် စစ်ပါ -\n\n```\nSentence: Never odd or even\nPalindrome\n```
+Remove spaces first. ⇒ Space များကို အရင် ဖယ်ပါ။
+Pages ⇒ စာမျက်နှာများ
+Show the items page by page, 3 per page, using slices in a loop with `range(0, len, 3)`:\n\n```\nPage 1: ['a', 'b', 'c']\nPage 2: ['d', 'e', 'f']\nPage 3: ['g']\n``` ⇒ `range(0, len, 3)` ပါသော loop ထဲတွင် slice များကို သုံးပြီး item များကို တစ်မျက်နှာလျှင် 3 ခုစီ ပြပါ -\n\n```\nPage 1: ['a', 'b', 'c']\nPage 2: ['d', 'e', 'f']\nPage 3: ['g']\n```
+Slice each page. ⇒ စာမျက်နှာတစ်ခုစီကို slice လုပ်ပါ။
+Replace the middle ⇒ အလယ်ကို အစားထိုးပါ
+Replace items 2 to 4 (indexes 1 to 3) with the single item `0` using slice assignment:\n\n```\n[1, 0, 5]\n``` ⇒ Item 2 မှ 4 (index 1 မှ 3) ကို slice assignment ဖြင့် item တစ်ခုတည်း `0` နှင့် အစားထိုးပါ -\n\n```\n[1, 0, 5]\n```
+One slice assignment. ⇒ Slice assignment တစ်ခု။
+The list can shrink. ⇒ List က ကျုံ့သွားနိုင်သည်။
+Ask for a number of places and rotate the list left by that many using slices (wrap with `%`):\n\n```\nPlaces: 2\n[3, 4, 5, 1, 2]\n``` ⇒ နေရာအရေအတွက်ကို မေးပြီး slice များဖြင့် list ကို ဘယ်ဘက်သို့ ထိုမျှ လှည့်ပါ (`%` ဖြင့် ပြန်လှည့်ပါ) -\n\n```\nPlaces: 2\n[3, 4, 5, 1, 2]\n```
+Use slices and %. ⇒ Slice များနှင့် % ကို သုံးပါ။
+Chunk a code ⇒ Code ကို အတုံးလိုက် ခွဲပါ
+Ask for a code and print it in groups of 4 characters separated by dashes:\n\n```\nCode: ABCD1234EFGH56\nABCD-1234-EFGH-56\n``` ⇒ Code တစ်ခု မေးပြီး စာလုံး 4 လုံးစီ အုပ်စုခွဲကာ dash ခြား၍ print ပါ -\n\n```\nCode: ABCD1234EFGH56\nABCD-1234-EFGH-56\n```
+Slice in steps of 4. ⇒ 4 ခုစီ ခြားပြီး slice လုပ်ပါ။
+Print the average of each window of 3 neighbouring readings (1 decimal), using slices:\n\n```\nReadings: 4 8 6 10 2\n6.0\n8.0\n6.0\n``` ⇒ ကပ်လျက် တိုင်းတာချက် 3 ခုစီ၏ ပျမ်းမျှကို (ဒဿမ 1 နေရာ) slice များဖြင့် print ပါ -\n\n```\nReadings: 4 8 6 10 2\n6.0\n8.0\n6.0\n```
+Use sum() of a slice. ⇒ Slice ၏ sum() ကို သုံးပါ။
+This should print the first three letters but prints two. Fix it:\n\n```\npyt\n``` ⇒ ဤ code က ပထမအက္ခရာ သုံးလုံးကို print သင့်သော်လည်း နှစ်လုံးသာ print သည်။ ပြင်ပါ -\n\n```\npyt\n```
+Keep the slice. ⇒ Slice ကို ထားပါ။
+Fix: backwards bounds ⇒ ပြင်ပါ - ပြောင်းပြန် အစွန်းများ
+This should print `dcb` but prints nothing. Fix the bounds:\n\n```\ndcb\n``` ⇒ ဤ code က `dcb` ကို print သင့်သော်လည်း ဘာမှ မ print ပါ။ အစွန်းများကို ပြင်ပါ -\n\n```\ndcb\n```
+Keep the step of -1. ⇒ Step -1 ကို ထားပါ။
+Going backwards, start on the right. ⇒ နောက်ပြန်သွားလျှင် ညာဘက်မှ စပါ။
+Date formats ⇒ ရက်စွဲ ပုံစံများ
+Ask for a date as `YYYY-MM-DD` and print it in three formats using slices:\n\n```\nDate: 2026-12-18\nUK: 18/12/2026\nUS: 12/18/2026\nShort: 18/12/26\n``` ⇒ ရက်စွဲကို `YYYY-MM-DD` ပုံစံဖြင့် မေးပြီး slice များဖြင့် ပုံစံသုံးမျိုး print ပါ -\n\n```\nDate: 2026-12-18\nUK: 18/12/2026\nUS: 12/18/2026\nShort: 18/12/26\n```
+Slice the parts; no split. ⇒ အစိတ်အပိုင်းများကို slice လုပ်ပါ၊ split မသုံးရ။
+Caesar shift alphabet ⇒ Caesar shift အက္ခရာစဉ်
+Ask for a shift and print the alphabet rotated by it using slices, then encode a word with it (letters only, lower case):\n\n```\nShift: 3\ndefghijklmnopqrstuvwxyzabc\nWord: cab\nfde\n``` ⇒ Shift ကို မေးပြီး slice များဖြင့် ထိုမျှ လှည့်ထားသော အက္ခရာစဉ်ကို print ပါ။ ထို့နောက် စကားလုံးတစ်လုံးကို ၎င်းဖြင့် encode လုပ်ပါ (အက္ခရာများသာ၊ စာလုံးသေး) -\n\n```\nShift: 3\ndefghijklmnopqrstuvwxyzabc\nWord: cab\nfde\n```
+Build the shifted alphabet with slices; look up each letter with index(). ⇒ Shift လုပ်ထားသော အက္ခရာစဉ်ကို slice များဖြင့် တည်ဆောက်ပါ၊ အက္ခရာတစ်လုံးစီကို index() ဖြင့် ရှာပါ။
+
+// == Tasks, lesson 7
+Add `Dee` to the back, `Zed` to the front, then serve (pop) the first person:\n\n```\nServed: Zed\n['Ana', 'Ben', 'Dee']\n``` ⇒ `Dee` ကို နောက်ဆုံးတွင်၊ `Zed` ကို ရှေ့ဆုံးတွင် ထည့်ပါ။ ထို့နောက် ပထမလူကို ဝန်ဆောင်မှုပေးပါ (pop) -\n\n```\nServed: Zed\n['Ana', 'Ben', 'Dee']\n```
+Use append, insert and pop. ⇒ append, insert နှင့် pop ကို သုံးပါ။
+Use what you know so far plus list, dictionary and set methods. ⇒ ယခုအထိ သိထားသည်များနှင့် list, dictionary, set method များကို သုံးပါ။
+Extend ⇒ Extend
+Add all the new items to the basket with one method call:\n\n```\n['milk', 'eggs', 'jam', 'tea']\n``` ⇒ Item အသစ်အားလုံးကို method call တစ်ခုတည်းဖြင့် ဈေးခြင်းထဲ ထည့်ပါ -\n\n```\n['milk', 'eggs', 'jam', 'tea']\n```
+Use extend. ⇒ extend ကို သုံးပါ။
+append would add a list inside. ⇒ append က list ကို အတွင်းတွင် ထည့်လိမ့်မည်။
+Sort in place ⇒ နေရာတွင်ပင် စီပါ
+Sort the scores highest first in place and print them:\n\n```\n[97, 88, 72, 64]\n``` ⇒ အမှတ်များကို အမြင့်ဆုံးမှ စ၍ နေရာတွင်ပင် စီပြီး print ပါ -\n\n```\n[97, 88, 72, 64]\n```
+Use sort(reverse=True). ⇒ sort(reverse=True) ကို သုံးပါ။
+Count votes ⇒ မဲများ ရေတွက်ပါ
+Print how many votes each option got using `count`:\n\n```\nyes: 3\nno: 2\n``` ⇒ ရွေးစရာတစ်ခုစီ မဲဘယ်နှမဲ ရသည်ကို `count` ဖြင့် print ပါ -\n\n```\nyes: 3\nno: 2\n```
+Use count. ⇒ count ကို သုံးပါ။
+count returns how many times a value appears. ⇒ count က တန်ဖိုးတစ်ခု ဘယ်နှကြိမ် ပါသည်ကို ပြန်ပေးသည်။
+Update prices ⇒ ဈေးများကို ပြင်ပါ
+Use `update` to change tea to 1.6 and add juice at 1.9, then print the dictionary:\n\n```\n{'tea': 1.6, 'coffee': 2.2, 'juice': 1.9}\n``` ⇒ `update` ဖြင့် tea ကို 1.6 သို့ ပြောင်းပြီး juice ကို 1.9 ဖြင့် ထည့်ပါ။ ထို့နောက် dictionary ကို print ပါ -\n\n```\n{'tea': 1.6, 'coffee': 2.2, 'juice': 1.9}\n```
+One update call. ⇒ update call တစ်ခု။
+Existing keys are overwritten. ⇒ ရှိပြီးသား key များကို အစားထိုးသည်။
+Process commands until `quit`: `add TASK`, `done TASK` (remove it, or print `No such task`), `list` (numbered from 1):\n\n```\n> add shop\n> add cook\n> done shop\n> done swim\nNo such task\n> list\n1. cook\n> quit\n``` ⇒ `quit` ရသည်အထိ command များကို လုပ်ဆောင်ပါ - `add TASK`၊ `done TASK` (၎င်းကို ဖယ်ပါ၊ မရှိလျှင် `No such task` ကို print ပါ)၊ `list` (1 မှ နံပါတ်တပ်၍) -\n\n```\n> add shop\n> add cook\n> done shop\n> done swim\nNo such task\n> list\n1. cook\n> quit\n```
+Use append, remove and enumerate. ⇒ append, remove နှင့် enumerate ကို သုံးပါ။
+command[4:] is the task. ⇒ command[4:] သည် task ဖြစ်သည်။
+Check in before remove. ⇒ remove မလုပ်မီ in ဖြင့် စစ်ပါ။
+Read words until `done`; the word `undo` removes the last word added (or prints `Nothing to undo`). Print the final sentence:\n\n```\nWord: I\nWord: like\nWord: cheese\nWord: undo\nWord: tea\nWord: done\nI like tea\n``` ⇒ `done` ရသည်အထိ စကားလုံးများကို ဖတ်ပါ။ `undo` ဟူသော စကားလုံးက နောက်ဆုံးထည့်ခဲ့သော စကားလုံးကို ဖယ်သည် (မရှိလျှင် `Nothing to undo` ကို print သည်)။ နောက်ဆုံးရ စာကြောင်းကို print ပါ -\n\n```\nWord: I\nWord: like\nWord: cheese\nWord: undo\nWord: tea\nWord: done\nI like tea\n```
+Use append and pop(). ⇒ append နှင့် pop() ကို သုံးပါ။
+pop() removes the last. ⇒ pop() က နောက်ဆုံးတစ်ခုကို ဖယ်သည်။
+Check the list isn't empty. ⇒ List အလွတ် မဟုတ်ကြောင်း စစ်ပါ။
+Sort names properly ⇒ အမည်များကို မှန်ကန်စွာ စီပါ
+Sort the names ignoring case, then by length (shortest first, ties keep alphabetical order):\n\n```\n['amy', 'Ben', 'carla', 'Dan']\n['amy', 'Ben', 'Dan', 'carla']\n``` ⇒ အမည်များကို စာလုံးကြီးသေး မခွဲဘဲ စီပါ။ ထို့နောက် အရှည်ဖြင့် စီပါ (အတိုဆုံးက ပထမ၊ အရှည်တူလျှင် အက္ခရာစဉ်ကို ထိန်းသည်) -\n\n```\n['amy', 'Ben', 'carla', 'Dan']\n['amy', 'Ben', 'Dan', 'carla']\n```
+Use sort with key=str.lower, then key=len. ⇒ key=str.lower ပါသော sort ကို သုံးပြီးနောက် key=len ကို သုံးပါ။
+Sorting is stable, so the second sort keeps ties in order. ⇒ စီခြင်းသည် stable ဖြစ်သဖြင့် ဒုတိယအကြိမ် စီလျှင် တူသည်များ၏ အစဉ် မပြောင်းပါ။
+Use `setdefault` to group words by their first letter:\n\n```\n{'a': ['apple', 'avocado'], 'b': ['banana', 'blueberry'], 'c': ['cherry']}\n``` ⇒ `setdefault` ဖြင့် စကားလုံးများကို ၎င်းတို့၏ ပထမအက္ခရာအလိုက် အုပ်စုဖွဲ့ပါ -\n\n```\n{'a': ['apple', 'avocado'], 'b': ['banana', 'blueberry'], 'c': ['cherry']}\n```
+Use setdefault(...).append(...). ⇒ setdefault(...).append(...) ကို သုံးပါ။
+setdefault returns the list. ⇒ setdefault က list ကို ပြန်ပေးသည်။
+Remove all copies ⇒ ထပ်နေသည်အားလုံး ဖယ်ပါ
+Remove every `0` from the list without changing it while you loop over it: use `count` and `remove` in a while loop:\n\n```\n[3, 5, 2]\n``` ⇒ List ကို loop လုပ်နေစဉ် မပြောင်းဘဲ `0` အားလုံးကို ဖယ်ပါ - while loop ထဲတွင် `count` နှင့် `remove` ကို သုံးပါ -\n\n```\n[3, 5, 2]\n```
+while x.count(0) > 0 or while 0 in x. ⇒ while x.count(0) > 0 သို့မဟုတ် while 0 in x ကို သုံးပါ။
+Start from the defaults, apply the user's settings read as `key=value` until `done`, then print each setting sorted by key. Unknown keys print `Unknown setting KEY` and are ignored:\n\n```\nSetting: theme=dark\nSetting: size=12\nSetting: done\nlanguage: en\nsize: 12\ntheme: dark\n``` ⇒ Default များမှ စပါ၊ `done` ရသည်အထိ `key=value` ပုံစံဖြင့် ဖတ်သော အသုံးပြုသူ၏ setting များကို ထည့်ပါ။ ထို့နောက် setting တစ်ခုစီကို key အလိုက် စီပြီး print ပါ။ မသိသော key များအတွက် `Unknown setting KEY` ကို print ပြီး လျစ်လျူရှုပါ -\n\n```\nSetting: theme=dark\nSetting: size=12\nSetting: done\nlanguage: en\nsize: 12\ntheme: dark\n```
+Copy the defaults first; use update or assignment. ⇒ Default များကို အရင် မိတ္တူကူးပါ၊ update သို့မဟုတ် = ကို သုံးပါ။
+sorted(settings) gives keys in order. ⇒ sorted(settings) က key များကို အစဉ်လိုက် ပေးသည်။
+Pop the extremes ⇒ အစွန်းများကို ဖယ်ပါ
+Repeatedly remove the largest and smallest numbers (with `max`, `min` and `remove`) until one or none is left, printing each pair:\n\n```\nNumbers: 5 1 9 3 7\n9 1\n7 3\nMiddle: 5\n```\n\nIf none is left print `No middle`. ⇒ တစ်ခု သို့မဟုတ် ဘာမှမကျန်သည်အထိ အကြီးဆုံးနှင့် အငယ်ဆုံး ဂဏန်းများကို (`max`, `min` နှင့် `remove` ဖြင့်) ထပ်ခါထပ်ခါ ဖယ်ပြီး အတွဲတစ်တွဲစီကို print ပါ -\n\n```\nNumbers: 5 1 9 3 7\n9 1\n7 3\nMiddle: 5\n```\n\nဘာမှ မကျန်လျှင် `No middle` ကို print ပါ။
+Use remove. ⇒ remove ကို သုံးပါ။
+remove the max, then the min. ⇒ အကြီးဆုံးကို ဖယ်ပြီးနောက် အငယ်ဆုံးကို ဖယ်ပါ။
+Inventory pop ⇒ ပစ္စည်းစာရင်းမှ pop
+Process `sell ITEM` commands until `done`. Selling removes the item from the dictionary with `pop(item, None)` and prints its price, or `ITEM not in stock`. Print the remaining items at the end:\n\n```\n> sell lamp\nSold lamp for £25\n> sell lamp\nlamp not in stock\n> done\nLeft: ['chair', 'rug']\n``` ⇒ `done` ရသည်အထိ `sell ITEM` command များကို လုပ်ဆောင်ပါ။ ရောင်းလျှင် ပစ္စည်းကို dictionary မှ `pop(item, None)` ဖြင့် ဖယ်ပြီး ၎င်း၏ ဈေးကို print ပါ၊ မရှိလျှင် `ITEM not in stock` ကို print ပါ။ အဆုံးတွင် ကျန်သော ပစ္စည်းများကို print ပါ -\n\n```\n> sell lamp\nSold lamp for £25\n> sell lamp\nlamp not in stock\n> done\nLeft: ['chair', 'rug']\n```
+Use pop with a default. ⇒ Default ပါသော pop ကို သုံးပါ။
+This prints `None`. Fix it:\n\n```\n[1, 2, 3]\n``` ⇒ ဤ code က `None` ကို print သည်။ ပြင်ပါ -\n\n```\n[1, 2, 3]\n```
+Keep sort(). ⇒ sort() ကို ထားပါ။
+Fix: a list inside a list ⇒ ပြင်ပါ - list ထဲတွင် list
+The basket ends up with a list inside it. Fix it so the items are added one by one:\n\n```\n['bread', 'jam', 'butter']\n``` ⇒ ဈေးခြင်းထဲတွင် list တစ်ခု ဝင်နေသည်။ Item များကို တစ်ခုချင်း ထည့်စေရန် ပြင်ပါ -\n\n```\n['bread', 'jam', 'butter']\n```
+Keep one method call. ⇒ Method call တစ်ခုတည်း ထားပါ။
+append adds one item. ⇒ append က item တစ်ခုသာ ထည့်သည်။
+Playlist manager ⇒ Playlist စီမံသူ
+Process commands until `quit`: `add SONG`, `next` (play and remove the first song, or `Playlist empty`), `top SONG` (move or add it to the front), `show`:\n\n```\n> add Rain\n> add Sun\n> top Wind\n> show\nWind, Rain, Sun\n> next\nPlaying Wind\n> top Sun\n> show\nSun, Rain\n> quit\n``` ⇒ `quit` ရသည်အထိ command များကို လုပ်ဆောင်ပါ - `add SONG`၊ `next` (ပထမသီချင်းကို ဖွင့်ပြီး ဖယ်ပါ၊ မရှိလျှင် `Playlist empty`)၊ `top SONG` (၎င်းကို ရှေ့ဆုံးသို့ ရွှေ့ သို့မဟုတ် ထည့်ပါ)၊ `show` -\n\n```\n> add Rain\n> add Sun\n> top Wind\n> show\nWind, Rain, Sun\n> next\nPlaying Wind\n> top Sun\n> show\nSun, Rain\n> quit\n```
+Use append, insert, remove and pop. ⇒ append, insert, remove နှင့် pop ကို သုံးပါ။
+pop(0) plays the first. ⇒ pop(0) က ပထမတစ်ခုကို ဖွင့်သည်။
+remove, then insert(0, ...). ⇒ remove လုပ်ပြီးနောက် insert(0, ...)။
+Read `name score` lines until `done`. A name can appear many times; keep each player's best score. Print the top three as `1. Name score`, highest first (ties alphabetical):\n\n```\nResult: Ana 40\nResult: Ben 55\nResult: Ana 70\nResult: Cy 55\nResult: done\n1. Ana 70\n2. Ben 55\n3. Cy 55\n``` ⇒ `done` ရသည်အထိ `name score` စာကြောင်းများကို ဖတ်ပါ။ အမည်တစ်ခုသည် အကြိမ်များစွာ ပါနိုင်သည်၊ ကစားသူတစ်ဦးစီ၏ အကောင်းဆုံးအမှတ်ကို သိမ်းပါ။ ထိပ်ဆုံးသုံးဦးကို `1. Name score` ပုံစံဖြင့် အမြင့်ဆုံးမှ စ၍ print ပါ (တူလျှင် အက္ခရာစဉ်အတိုင်း) -\n\n```\nResult: Ana 40\nResult: Ben 55\nResult: Ana 70\nResult: Cy 55\nResult: done\n1. Ana 70\n2. Ben 55\n3. Cy 55\n```
+Use a dictionary and sort with a key. ⇒ Dictionary ကို သုံးပြီး key ဖြင့် စီပါ။
+Keep the best per name. ⇒ အမည်တစ်ခုစီအတွက် အကောင်းဆုံးကို သိမ်းပါ။
+Sort alphabetically, then by score (stable). ⇒ အက္ခရာစဉ်အတိုင်း စီပြီးနောက် အမှတ်ဖြင့် စီပါ (stable)။
+
+// == Tasks, lesson 8
+Read the grid ⇒ Grid ကို ဖတ်ပါ
+Print the centre value and the bottom-right value:\n\n```\nCentre: 5\nBottom right: 9\n``` ⇒ အလယ်တန်ဖိုးနှင့် ညာအောက်ထောင့်တန်ဖိုးကို print ပါ -\n\n```\nCentre: 5\nBottom right: 9\n```
+Use two indexes. ⇒ Index နှစ်ခုကို သုံးပါ။
+Use what you know so far plus nested lists and dictionaries. ⇒ ယခုအထိ သိထားသည်များနှင့် nested list, dictionary များကို သုံးပါ။
+Record fields ⇒ Record field များ
+Print each book's title and year:\n\n```\nDune (1965)\nEmma (1815)\n``` ⇒ စာအုပ်တစ်အုပ်စီ၏ ခေါင်းစဉ်နှင့် နှစ်ကို print ပါ -\n\n```\nDune (1965)\nEmma (1815)\n```
+Loop over the list of dictionaries. ⇒ Dictionary များပါသော list ကို loop လုပ်ပါ။
+Add a mark ⇒ ရမှတ်တစ်ခု ထည့်ပါ
+Append 88 to Ben's marks and print his list and the number of students:\n\n```\n[64, 90, 88]\nStudents: 2\n``` ⇒ Ben ၏ ရမှတ်များထဲသို့ 88 ကို append လုပ်ပြီး ၎င်း၏ list နှင့် ကျောင်းသားအရေအတွက်ကို print ပါ -\n\n```\n[64, 90, 88]\nStudents: 2\n```
+Append through the key. ⇒ Key မှတစ်ဆင့် append လုပ်ပါ။
+len(marks) counts keys. ⇒ len(marks) က key များကို ရေတွက်သည်။
+Change a cell ⇒ အကွက်တစ်ကွက်ကို ပြောင်းပါ
+Put an `X` in the middle of the board and print each row joined with `|`:\n\n```\nO|.|.\n.|X|.\n.|.|O\n``` ⇒ ဘုတ်၏ အလယ်တွင် `X` ထည့်ပြီး row တစ်ခုစီကို `|` ဖြင့် ဆက်ကာ print ပါ -\n\n```\nO|.|.\n.|X|.\n.|.|O\n```
+Assign board[1][1]. ⇒ board[1][1] သို့ တန်ဖိုးပေးပါ။
+Print the total of each row:\n\n```\n6\n15\n24\n``` ⇒ Row တစ်ခုစီ၏ စုစုပေါင်းကို print ပါ -\n\n```\n6\n15\n24\n```
+Loop over rows. ⇒ Row များကို loop လုပ်ပါ။
+Column totals ⇒ Column စုစုပေါင်းများ
+Print the total of each column using nested loops over indexes:\n\n```\n12\n15\n18\n``` ⇒ Index များပေါ်တွင် nested loop သုံးပြီး column တစ်ခုစီ၏ စုစုပေါင်းကို print ပါ -\n\n```\n12\n15\n18\n```
+Outer loop over columns. ⇒ အပြင် loop က column များကို သွားသည်။
+Print each student's average (1 decimal) and the best student:\n\n```\nAna: 78.5\nBen: 81.3\nCy: 60.0\nBest: Ben\n``` ⇒ ကျောင်းသားတစ်ဦးစီ၏ ပျမ်းမျှ (ဒဿမ 1 နေရာ) နှင့် အကောင်းဆုံး ကျောင်းသားကို print ပါ -\n\n```\nAna: 78.5\nBen: 81.3\nCy: 60.0\nBest: Ben\n```
+Loop over items(). ⇒ items() ကို loop လုပ်ပါ။
+Track the best. ⇒ အကောင်းဆုံးကို မှတ်ထားပါ။
+Ask for a type and print the names of matching pets, or `None found`:\n\n```\nType: cat\nTom\nMia\n``` ⇒ အမျိုးအစားတစ်ခု မေးပြီး ကိုက်ညီသော အိမ်မွေးတိရစ္ဆာန်များ၏ အမည်များကို print ပါ၊ မရှိလျှင် `None found` ကို print ပါ -\n\n```\nType: cat\nTom\nMia\n```
+A found flag. ⇒ found flag တစ်ခု။
+Make a grid ⇒ Grid တစ်ခု ဖန်တီးပါ
+Ask for rows and columns and build a grid of zeros row by row, then set the top-left to 1 and print each row:\n\n```\nRows: 2\nColumns: 3\n[1, 0, 0]\n[0, 0, 0]\n``` ⇒ Row နှင့် column အရေအတွက်ကို မေးပြီး သုညများပါသော grid ကို row တစ်ခုချင်း တည်ဆောက်ပါ။ ထို့နောက် ဘယ်အပေါ်ထောင့်ကို 1 ဟု သတ်မှတ်ပြီး row တစ်ခုစီကို print ပါ -\n\n```\nRows: 2\nColumns: 3\n[1, 0, 0]\n[0, 0, 0]\n```
+Don't use [[0] * c] * r. ⇒ [[0] * c] * r ကို မသုံးပါနှင့်။
+Append a new row each time. ⇒ တစ်ကြိမ်လျှင် row အသစ်တစ်ခုကို append လုပ်ပါ။
+Count in a grid ⇒ Grid ထဲတွင် ရေတွက်ပါ
+Count how many times each symbol appears on the board, in a dictionary:\n\n```\n{'X': 4, 'O': 3, ' ': 2}\n``` ⇒ ဘုတ်ပေါ်တွင် သင်္ကေတတစ်ခုစီ ဘယ်နှကြိမ် ပါသည်ကို dictionary တွင် ရေတွက်ပါ -\n\n```\n{'X': 4, 'O': 3, ' ': 2}\n```
+Nested loops and get(). ⇒ Nested loop များနှင့် get()။
+Winner check ⇒ အနိုင်ရသူ စစ်ပါ
+Check rows, columns and both diagonals of the tic-tac-toe board for three in a row and print the winner, or `No winner`:\n\n```\nWinner: X\n``` ⇒ Tic-tac-toe ဘုတ်၏ row များ၊ column များနှင့် ထောင့်ဖြတ်နှစ်ခုလုံးတွင် သုံးခုတန်း ပါမပါ စစ်ပြီး အနိုင်ရသူကို print ပါ၊ မရှိလျှင် `No winner` ကို print ပါ -\n\n```\nWinner: X\n```
+Check all 8 lines. ⇒ 8 တန်းလုံးကို စစ်ပါ။
+Collect rows, columns and diagonals as lists. ⇒ Row၊ column နှင့် ထောင့်ဖြတ်များကို list များအဖြစ် စုပါ။
+Class report ⇒ အတန်း အစီရင်ခံစာ
+Read students as `name mark mark ...` until `done` into a list of dictionaries with keys `name` and `marks`, then print a report with each average (1 decimal) and whether they passed (average 50+):\n\n```\nStudent: Ana 72 85\nStudent: Ben 40 52\nStudent: done\nAna: 78.5 pass\nBen: 46.0 fail\nClass average: 62.2\n```\n\n(The class average is of all marks together.) ⇒ `done` ရသည်အထိ ကျောင်းသားများကို `name mark mark ...` ပုံစံဖြင့် ဖတ်ပြီး `name` နှင့် `marks` key များပါသော dictionary များ၏ list ထဲသို့ ထည့်ပါ။ ထို့နောက် ပျမ်းမျှတစ်ခုစီ (ဒဿမ 1 နေရာ) နှင့် အောင်မအောင် (ပျမ်းမျှ 50 နှင့်အထက်) ပါသော အစီရင်ခံစာကို print ပါ -\n\n```\nStudent: Ana 72 85\nStudent: Ben 40 52\nStudent: done\nAna: 78.5 pass\nBen: 46.0 fail\nClass average: 62.2\n```\n\n(အတန်း၏ ပျမ်းမျှသည် ရမှတ်အားလုံးပေါင်း၏ ပျမ်းမျှ ဖြစ်သည်။)
+A list of dicts with a marks list. ⇒ marks list ပါသော dict များ၏ list။
+parts[0] is the name; parts[1:] the marks. ⇒ parts[0] သည် အမည်၊ parts[1:] သည် ရမှတ်များ ဖြစ်သည်။
+extend collects every mark. ⇒ extend က ရမှတ်တိုင်းကို စုသည်။
+Neighbour count ⇒ ကပ်လျက်အကွက် အရေအတွက်
+For the cell at a row and column the user gives, count how many of its up-to-8 neighbours are `#` (stay inside the grid):\n\n```\nRow: 1\nColumn: 1\nNeighbours: 3\n``` ⇒ အသုံးပြုသူပေးသော row နှင့် column ရှိ အကွက်အတွက် ကပ်လျက်အကွက် (အများဆုံး 8 ကွက်) ထဲမှ `#` ဖြစ်သည် ဘယ်နှကွက်ကို ရေတွက်ပါ (grid အတွင်းသာ) -\n\n```\nRow: 1\nColumn: 1\nNeighbours: 3\n```
+Loop over dr and dc from -1 to 1. ⇒ dr နှင့် dc ကို -1 မှ 1 အထိ loop လုပ်ပါ။
+Skip dr == dc == 0. ⇒ dr == dc == 0 ကို ကျော်ပါ။
+Check the bounds before indexing. ⇒ Index မလုပ်မီ အစွန်းများကို စစ်ပါ။
+Fix: shared rows ⇒ ပြင်ပါ - မျှသုံးနေသော row များ
+Setting one cell changes every row. Fix how the grid is built:\n\n```\n[1, 0]\n[0, 0]\n[0, 0]\n``` ⇒ အကွက်တစ်ကွက်ကို သတ်မှတ်လျှင် row အားလုံး ပြောင်းသည်။ Grid တည်ဆောက်ပုံကို ပြင်ပါ -\n\n```\n[1, 0]\n[0, 0]\n[0, 0]\n```
+Keep 3 rows of 2. ⇒ 2 ခုပါ row 3 ခုကို ထားပါ။
+* shares one row. ⇒ * က row တစ်ခုတည်းကို မျှသုံးသည်။
+Append a new row in a loop. ⇒ Loop ထဲတွင် row အသစ်ကို append လုပ်ပါ။
+Fix: wrong layer ⇒ ပြင်ပါ - အလွှာ မှားခြင်း
+This raises a KeyError. Fix it to print Ana's form:\n\n```\n9B\n``` ⇒ ဤ code က KeyError ပေးသည်။ Ana ၏ form ကို print စေရန် ပြင်ပါ -\n\n```\n9B\n```
+Cinema seat map ⇒ ရုပ်ရှင်ရုံ ထိုင်ခုံမြေပုံ
+Seats are a grid of `.` (free) and `X` (taken). Read bookings as `row col` (from 1) until `done`, then print the map with row numbers and the number of free seats. Taken seats print `Taken`, outside the grid `No such seat`:\n\n```\nSeat: 1 2\nSeat: 1 2\nTaken\nSeat: 5 1\nNo such seat\nSeat: done\n1 .X..\n2 ..X.\nFree: 6\n``` ⇒ ထိုင်ခုံများသည် `.` (လွတ်) နှင့် `X` (လူရှိ) တို့၏ grid ဖြစ်သည်။ `done` ရသည်အထိ မှာယူမှုများကို `row col` ပုံစံဖြင့် (1 မှ စ၍) ဖတ်ပါ။ ထို့နောက် row နံပါတ်များနှင့်အတူ မြေပုံကို print ပြီး လွတ်သော ထိုင်ခုံအရေအတွက်ကို print ပါ။ လူရှိသော ထိုင်ခုံအတွက် `Taken`၊ grid ပြင်ပအတွက် `No such seat` ကို print ပါ -\n\n```\nSeat: 1 2\nSeat: 1 2\nTaken\nSeat: 5 1\nNo such seat\nSeat: done\n1 .X..\n2 ..X.\nFree: 6\n```
+Change the nested list in place. ⇒ Nested list ကို နေရာတွင်ပင် ပြောင်းပါ။
+Subtract 1 from row and column. ⇒ Row နှင့် column မှ 1 နုတ်ပါ။
+Transpose ⇒ Transpose
+Read a grid of numbers line by line until a line `done`, then print it transposed (rows become columns):\n\n```\nRow: 1 2 3\nRow: 4 5 6\nRow: done\n1 4\n2 5\n3 6\n``` ⇒ `done` စာကြောင်းရသည်အထိ ဂဏန်း grid ကို တစ်ကြောင်းချင်း ဖတ်ပါ။ ထို့နောက် transpose လုပ်ပြီး print ပါ (row များက column များ ဖြစ်လာသည်) -\n\n```\nRow: 1 2 3\nRow: 4 5 6\nRow: done\n1 4\n2 5\n3 6\n```
+Build a new nested list. ⇒ Nested list အသစ် တည်ဆောက်ပါ။
+Column c of the old grid is row c of the new one. ⇒ Grid ဟောင်း၏ column c သည် အသစ်၏ row c ဖြစ်သည်။
+
+// == Tasks, lesson 9
+Cubes ⇒ သုံးထပ်ကိန်းများ
+Use a comprehension to make the cubes of 1 to 5:\n\n```\n[1, 8, 27, 64, 125]\n``` ⇒ Comprehension ဖြင့် 1 မှ 5 အထိ၏ သုံးထပ်ကိန်းများကို ဖန်တီးပါ -\n\n```\n[1, 8, 27, 64, 125]\n```
+One comprehension; no append. ⇒ Comprehension တစ်ခု၊ append မသုံးရ။
+Use what you know so far plus comprehensions. ⇒ ယခုအထိ သိထားသည်များနှင့် comprehension များကို သုံးပါ။
+Upper case ⇒ စာလုံးကြီး
+Make a new list of the names in capitals:\n\n```\n['ANA', 'BEN', 'CY']\n``` ⇒ အမည်များကို စာလုံးကြီးဖြင့် list အသစ် ဖန်တီးပါ -\n\n```\n['ANA', 'BEN', 'CY']\n```
+Use a comprehension. ⇒ Comprehension ကို သုံးပါ။
+Only positives ⇒ အပေါင်းဂဏန်းများသာ
+Keep only the positive numbers:\n\n```\n[4, 7, 1]\n``` ⇒ အပေါင်းဂဏန်းများကိုသာ ချန်ပါ -\n\n```\n[4, 7, 1]\n```
+Use a filtering comprehension. ⇒ စစ်ထုတ်သော comprehension ကို သုံးပါ။
+After the for. ⇒ for ၏ နောက်တွင်။
+Read numbers ⇒ ဂဏန်းများ ဖတ်ပါ
+Read numbers on one line into a list of ints with one comprehension, then print the list and its total:\n\n```\nNumbers: 4 9 2\n[4, 9, 2]\nTotal: 15\n``` ⇒ စာကြောင်းတစ်ကြောင်းတည်းရှိ ဂဏန်းများကို comprehension တစ်ခုဖြင့် int list ထဲသို့ ဖတ်ပါ။ ထို့နောက် list နှင့် ၎င်း၏ စုစုပေါင်းကို print ပါ -\n\n```\nNumbers: 4 9 2\n[4, 9, 2]\nTotal: 15\n```
+One comprehension. ⇒ Comprehension တစ်ခု။
+Make a dictionary of each word and its length with a dict comprehension:\n\n```\n{'red': 3, 'green': 5, 'blue': 4}\n``` ⇒ Dict comprehension ဖြင့် စကားလုံးတစ်လုံးစီနှင့် ၎င်း၏ အရှည်ပါသော dictionary ကို ဖန်တီးပါ -\n\n```\n{'red': 3, 'green': 5, 'blue': 4}\n```
+Use a dict comprehension. ⇒ Dict comprehension ကို သုံးပါ။
+Braces with key: value make a dict. ⇒ key: value ပါသော တွန့်ကွင်းက dict ကို ဖန်တီးသည်။
+Read marks and print the label list and how many passed (50+):\n\n```\nMarks: 45 82 50 38\n['fail', 'pass', 'pass', 'fail']\nPassed: 2\n``` ⇒ ရမှတ်များကို ဖတ်ပြီး အညွှန်းများ၏ list နှင့် ဘယ်နှယောက် အောင်သည် (50 နှင့်အထက်) ကို print ပါ -\n\n```\nMarks: 45 82 50 38\n['fail', 'pass', 'pass', 'fail']\nPassed: 2\n```
+Use if-else in a comprehension. ⇒ Comprehension ထဲတွင် if-else ကို သုံးပါ။
+Before the for. ⇒ for ၏ ရှေ့တွင်။
+Clean the list ⇒ List ကို သန့်ရှင်းပါ
+Remove empty entries, strip spaces and lower-case the rest:\n\n```\n['apple', 'kiwi', 'pear']\n``` ⇒ အလွတ်များကို ဖယ်၊ ကျန်သည်များ၏ space များကို ဖြတ်ပြီး စာလုံးသေး ပြောင်းပါ -\n\n```\n['apple', 'kiwi', 'pear']\n```
+One comprehension with if. ⇒ if ပါသော comprehension တစ်ခု။
+if s.strip() drops blanks. ⇒ if s.strip() က အလွတ်များကို ဖယ်သည်။
+Long words ⇒ စကားလုံးရှည်များ
+Ask for a sentence and a minimum length, then print the words at least that long, in capitals:\n\n```\nSentence: the quick brown fox jumps\nMinimum: 5\n['QUICK', 'BROWN', 'JUMPS']\n``` ⇒ စာကြောင်းတစ်ကြောင်းနှင့် အနည်းဆုံးအရှည်ကို မေးပါ။ ထို့နောက် အနည်းဆုံး ထိုမျှရှည်သော စကားလုံးများကို စာလုံးကြီးဖြင့် print ပါ -\n\n```\nSentence: the quick brown fox jumps\nMinimum: 5\n['QUICK', 'BROWN', 'JUMPS']\n```
+Price in pence ⇒ Pence ဖြင့် ဈေး
+Convert the price dictionary to whole pence with a dict comprehension:\n\n```\n{'tea': 150, 'coffee': 220, 'cake': 275}\n``` ⇒ Dict comprehension ဖြင့် ဈေးနှုန်း dictionary ကို pence ကိန်းပြည့်များသို့ ပြောင်းပါ -\n\n```\n{'tea': 150, 'coffee': 220, 'cake': 275}\n```
+Use items() and round(). ⇒ items() နှင့် round() ကို သုံးပါ။
+Unique initials ⇒ မထပ်သော အစစာလုံးများ
+Print the different first letters of the names, sorted, using a set comprehension:\n\n```\n['A', 'B', 'C']\n``` ⇒ Set comprehension ဖြင့် အမည်များ၏ မတူသော ပထမအက္ခရာများကို စီပြီး print ပါ -\n\n```\n['A', 'B', 'C']\n```
+Use a set comprehension. ⇒ Set comprehension ကို သုံးပါ။
+Ask for a size and build the times-table grid with a nested comprehension, then print each row:\n\n```\nSize: 3\n[1, 2, 3]\n[2, 4, 6]\n[3, 6, 9]\n``` ⇒ အရွယ်အစားကို မေးပြီး nested comprehension ဖြင့် အလီဇယား grid ကို တည်ဆောက်ပါ။ ထို့နောက် row တစ်ခုစီကို print ပါ -\n\n```\nSize: 3\n[1, 2, 3]\n[2, 4, 6]\n[3, 6, 9]\n```
+One nested comprehension builds the grid. ⇒ Nested comprehension တစ်ခုက grid ကို တည်ဆောက်သည်။
+The inner comprehension makes one row. ⇒ အတွင်း comprehension က row တစ်ခုကို ဖန်တီးသည်။
+Flatten and filter ⇒ တစ်လွှာတည်းလုပ်ပြီး စစ်ထုတ်ပါ
+Flatten the nested list and keep only the even numbers, with one comprehension:\n\n```\n[2, 4, 6, 8]\n``` ⇒ Comprehension တစ်ခုတည်းဖြင့် nested list ကို တစ်လွှာတည်းလုပ်ပြီး စုံဂဏန်းများကိုသာ ချန်ပါ -\n\n```\n[2, 4, 6, 8]\n```
+Two fors in one comprehension. ⇒ Comprehension တစ်ခုထဲတွင် for နှစ်ခု။
+Then if n % 2 == 0. ⇒ ထို့နောက် if n % 2 == 0။
+Students above average ⇒ ပျမ်းမျှထက် မြင့်သော ကျောင်းသားများ
+From the dictionary of marks, build (with comprehensions) the dictionary of averages, then the sorted list of students above the class's average of averages:\n\n```\n{'Ana': 78.5, 'Ben': 81.0, 'Cy': 60.0}\nAverage: 73.2\nAbove: ['Ana', 'Ben']\n``` ⇒ ရမှတ် dictionary မှ (comprehension များဖြင့်) ပျမ်းမျှများ၏ dictionary ကို တည်ဆောက်ပါ။ ထို့နောက် ပျမ်းမျှများ၏ အတန်းပျမ်းမျှထက် မြင့်သော ကျောင်းသားများကို စီထားသော list အဖြစ် တည်ဆောက်ပါ -\n\n```\n{'Ana': 78.5, 'Ben': 81.0, 'Cy': 60.0}\nAverage: 73.2\nAbove: ['Ana', 'Ben']\n```
+Use a dict comprehension and a list comprehension. ⇒ Dict comprehension နှင့် list comprehension ကို သုံးပါ။
+Fix: misplaced else ⇒ ပြင်ပါ - နေရာမှားသော else
+This is a SyntaxError. Fix it so negatives become 0:\n\n```\n[3, 0, 5, 0]\n``` ⇒ ဤသည်မှာ SyntaxError ဖြစ်သည်။ အနုတ်ဂဏန်းများ 0 ဖြစ်စေရန် ပြင်ပါ -\n\n```\n[3, 0, 5, 0]\n```
+Keep one comprehension. ⇒ Comprehension တစ်ခုတည်း ထားပါ။
+if-else that chooses goes before the for. ⇒ ရွေးသော if-else ကို for ၏ ရှေ့တွင် ထားရသည်။
+Fix: shared rows again ⇒ ပြင်ပါ - မျှသုံးနေသော row များ နောက်တစ်ကြိမ်
+Changing one cell changes both rows. Fix the grid with a comprehension:\n\n```\n[[1, 0], [0, 0]]\n``` ⇒ အကွက်တစ်ကွက်ကို ပြောင်းလျှင် row နှစ်ခုလုံး ပြောင်းသည်။ Grid ကို comprehension ဖြင့် ပြင်ပါ -\n\n```\n[[1, 0], [0, 0]]\n```
+Use a comprehension for the rows. ⇒ Row များအတွက် comprehension ကို သုံးပါ။
+Order summary ⇒ မှာယူမှု အကျဉ်းချုပ်
+An order is a list of (item, quantity) tuples. Using comprehensions, print the line totals, the items costing over £5 in total, and the grand total:\n\n```\nLines: [3.0, 8.25, 4.4]\nBig lines: ['cake']\nTotal: £15.65\n``` ⇒ မှာယူမှုသည် (item, quantity) tuple များပါသော list ဖြစ်သည်။ Comprehension များဖြင့် တစ်ကြောင်းစီ၏ စုစုပေါင်းများ၊ စုစုပေါင်း £5 ထက် ပိုကျသော ပစ္စည်းများနှင့် အားလုံးပေါင်းကို print ပါ -\n\n```\nLines: [3.0, 8.25, 4.4]\nBig lines: ['cake']\nTotal: £15.65\n```
+Use comprehensions for each list. ⇒ List တစ်ခုစီအတွက် comprehension များကို သုံးပါ။
+Word index ⇒ စကားလုံး အညွှန်း
+Ask for a sentence and build a dictionary mapping each different word (lower case) to the list of positions where it appears, using comprehensions:\n\n```\nSentence: the cat and the hat\n{'the': [0, 3], 'cat': [1], 'and': [2], 'hat': [4]}\n``` ⇒ စာကြောင်းတစ်ကြောင်း မေးပါ။ Comprehension များဖြင့် မတူသော စကားလုံးတစ်လုံးစီ (စာလုံးသေး) ကို ၎င်းပါသော နေရာများ၏ list နှင့် ချိတ်သော dictionary ကို တည်ဆောက်ပါ -\n\n```\nSentence: the cat and the hat\n{'the': [0, 3], 'cat': [1], 'and': [2], 'hat': [4]}\n```
+A dict comprehension whose values are list comprehensions. ⇒ Value များက list comprehension များ ဖြစ်သော dict comprehension။
+enumerate(words) gives positions. ⇒ enumerate(words) က နေရာများကို ပေးသည်။
+
+// == Practical tests and project
+Read lines like `ana 70` until `done`. Names are title-cased and a name can appear several times. Skip lines that aren't a name and a whole number (print `Skipped: LINE`). Then print every student alphabetically with their marks and average, and the top student (first alphabetically on a tie):\n\n```\nEntry: ana 70\nEntry: Ben 55\nEntry: ana 90\nEntry: cy\nSkipped: cy\nEntry: done\nAna: [70, 90] average 80.0\nBen: [55] average 55.0\nTop: Ana\n```\n\nIf nothing was entered, print `No entries`. ⇒ `done` ရသည်အထိ `ana 70` ကဲ့သို့ စာကြောင်းများကို ဖတ်ပါ။ အမည်များကို title case ပြောင်းပါ၊ အမည်တစ်ခု အကြိမ်များစွာ ပါနိုင်သည်။ အမည်နှင့် ကိန်းပြည့် မဟုတ်သော စာကြောင်းများကို ကျော်ပါ (`Skipped: LINE` ကို print ပါ)။ ထို့နောက် ကျောင်းသားတိုင်းကို အက္ခရာစဉ်အတိုင်း ၎င်းတို့၏ ရမှတ်များ၊ ပျမ်းမျှတို့နှင့်အတူ print ပြီး ထိပ်ဆုံး ကျောင်းသားကို print ပါ (တူလျှင် အက္ခရာစဉ်အရ ပထမလူ) -\n\n```\nEntry: ana 70\nEntry: Ben 55\nEntry: ana 90\nEntry: cy\nSkipped: cy\nEntry: done\nAna: [70, 90] average 80.0\nBen: [55] average 55.0\nTop: Ana\n```\n\nဘာမှ မထည့်ခဲ့လျှင် `No entries` ကို print ပါ။
+Store a dictionary of lists. ⇒ List များပါသော dictionary တစ်ခုကို သိမ်းပါ။
+Use only what Modules 1 to 8 taught: everything up to loops, plus lists, tuples, sets, dictionaries, indexing, slicing, their methods, nested structures and comprehensions. ⇒ Module 1 မှ 8 အထိ သင်ခဲ့သည်များကိုသာ သုံးပါ - loop များအထိ အားလုံး၊ ထို့အပြင် list, tuple, set, dictionary များ၊ indexing, slicing၊ ၎င်းတို့၏ method များ၊ nested structure များနှင့် comprehension များ။
+Loop over sorted(book). ⇒ sorted(book) ကို loop လုပ်ပါ။
+Ask for a sentence (at least one word) and, ignoring case, print the number of words, the number of different words (use a set), the most common word with its count (first seen on a tie, counted with a dictionary) and the longest word (first on a tie):\n\n```\nSentence: The cat and the dog and the bird\nWords: 8\nDifferent: 5\nMost common: the (3)\nLongest: bird\n``` ⇒ စာကြောင်းတစ်ကြောင်း (အနည်းဆုံး စကားလုံးတစ်လုံး) မေးပါ။ စာလုံးကြီးသေး မခွဲဘဲ စကားလုံးအရေအတွက်၊ မတူသော စကားလုံးအရေအတွက် (set ကို သုံးပါ)၊ အများဆုံးပါသော စကားလုံးနှင့် ၎င်း၏ အရေအတွက် (dictionary ဖြင့် ရေတွက်၊ တူလျှင် ပထမတွေ့သည်) နှင့် အရှည်ဆုံး စကားလုံး (တူလျှင် ပထမတစ်ခု) ကို print ပါ -\n\n```\nSentence: The cat and the dog and the bird\nWords: 8\nDifferent: 5\nMost common: the (3)\nLongest: bird\n```
+Use a set and a dictionary. ⇒ Set နှင့် dictionary ကို သုံးပါ။
+This program should build a numbered square grid and report on it. It has three bugs: every row is the same list, the reversed first row loses an item, and the sorted diagonal prints `None`. Fix it so it prints:\n\n```\nSize: 3\n[1, 2, 3]\n[4, 5, 6]\n[7, 8, 9]\nDiagonal: [1, 5, 9]\nFirst row reversed: [3, 2, 1]\nLargest first: [9, 5, 1]\n``` ⇒ ဤ program သည် နံပါတ်တပ်ထားသော စတုရန်း grid ကို တည်ဆောက်ပြီး ၎င်းအကြောင်း အစီရင်ခံသင့်သည်။ Bug သုံးခု ရှိသည် - row တိုင်းသည် list တစ်ခုတည်း ဖြစ်နေသည်၊ ပြောင်းပြန်လှန်ထားသော ပထမ row တွင် item တစ်ခု ပျောက်နေသည်၊ စီထားသော ထောင့်ဖြတ်က `None` ကို print သည်။ အောက်ပါအတိုင်း print စေရန် ပြင်ပါ -\n\n```\nSize: 3\n[1, 2, 3]\n[4, 5, 6]\n[7, 8, 9]\nDiagonal: [1, 5, 9]\nFirst row reversed: [3, 2, 1]\nLargest first: [9, 5, 1]\n```
+Fix every bug; keep the nested loops. ⇒ Bug တိုင်းကို ပြင်ပါ၊ nested loop များကို ထားပါ။
+Build each row separately. ⇒ Row တစ်ခုစီကို သီးခြား တည်ဆောက်ပါ။
+[::-1] reverses; sorted() returns the list. ⇒ [::-1] က ပြောင်းပြန်လှန်သည်၊ sorted() က list ကို ပြန်ပေးသည်။
+Build a command-driven student manager. Teachers add students, record marks, list everyone, look a student up, remove students and print a class report. It brings Module 8 together: a dictionary of lists for the data, a tuple of commands, slicing for the command's arguments, sorting, and list and dictionary comprehensions for the report. ⇒ Command များဖြင့် မောင်းနှင်သော ကျောင်းသားစီမံစနစ်ကို တည်ဆောက်ပါ။ ဆရာများက ကျောင်းသားများကို ထည့်၊ ရမှတ်များ မှတ်၊ လူအားလုံးကို စာရင်းပြ၊ ကျောင်းသားတစ်ဦးကို ရှာ၊ ကျောင်းသားများကို ဖယ်ပြီး အတန်းအစီရင်ခံစာကို print နိုင်သည်။ Module 8 ကို စုစည်းပေးသည် - data အတွက် list များပါသော dictionary၊ command များ၏ tuple၊ command ၏ argument များအတွက် slicing၊ စီခြင်း၊ အစီရင်ခံစာအတွက် list နှင့် dictionary comprehension များ။
+Constants `WIDTH = 32`, `PASS_MARK = 50` and the tuple `COMMANDS = ("add", "mark", "list", "find", "remove", "report", "help", "quit")`. ⇒ Constant များ - `WIDTH = 32`, `PASS_MARK = 50` နှင့် tuple `COMMANDS = ("add", "mark", "list", "find", "remove", "report", "help", "quit")`။
+Prints the title ` STUDENT MANAGER ` centred in `WIDTH` with `=` fill between `=` borders, then `Commands: ` and the commands joined with `, `. ⇒ ခေါင်းစဉ် ` STUDENT MANAGER ` ကို `WIDTH` အတွင်း `=` ဖြင့် ဖြည့်ကာ အလယ်တွင် ထား၍ `=` ဘောင်များကြားတွင် print သည်။ ထို့နောက် `Commands: ` နှင့် `, ` ဖြင့် ဆက်ထားသော command များကို print သည်။
+Stores students in a dictionary: title-cased name → list of marks. ⇒ ကျောင်းသားများကို dictionary တွင် သိမ်းသည် - title case အမည် → ရမှတ်များ၏ list။
+Reads commands with the prompt `> ` until `quit`; blank lines are ignored; the command word is case-insensitive and its arguments are `parts[1:]`. ⇒ `quit` ရသည်အထိ `> ` prompt ဖြင့် command များကို ဖတ်သည်။ စာကြောင်းအလွတ်များကို လျစ်လျူရှုသည်။ Command စကားလုံးတွင် စာလုံးကြီးသေး မခွဲပါ၊ ၎င်း၏ argument များသည် `parts[1:]` ဖြစ်သည်။
+`add NAME` prints `Added NAME` or `NAME is already registered`. ⇒ `add NAME` က `Added NAME` သို့မဟုတ် `NAME is already registered` ကို print သည်။
+`mark NAME N` adds a whole-number mark from 0 to 100 (`Mark N added for NAME`); otherwise `Marks are whole numbers from 0 to 100`, or `No student called NAME`. ⇒ `mark NAME N` က 0 မှ 100 အထိ ကိန်းပြည့်ရမှတ်ကို ထည့်သည် (`Mark N added for NAME`)။ မဟုတ်လျှင် `Marks are whole numbers from 0 to 100` သို့မဟုတ် `No student called NAME` ကို print သည်။
+`list` prints each student alphabetically as `NAME: [marks] average A` (1 decimal) or `NAME: no marks`, or `No students yet`. ⇒ `list` က ကျောင်းသားတစ်ဦးစီကို အက္ခရာစဉ်အတိုင်း `NAME: [marks] average A` (ဒဿမ 1 နေရာ) သို့မဟုတ် `NAME: no marks` ဟု print သည်။ မရှိသေးလျှင် `No students yet` ကို print သည်။
+`find NAME` prints `NAME: C marks, best B, average A, pass/fail` (pass is an average of at least PASS_MARK), or `NAME: no marks yet`, or `No student called NAME`. ⇒ `find NAME` က `NAME: C marks, best B, average A, pass/fail` ကို print သည် (အောင်ရန် ပျမ်းမျှသည် အနည်းဆုံး PASS_MARK ဖြစ်ရမည်)။ မဟုတ်လျှင် `NAME: no marks yet` သို့မဟုတ် `No student called NAME` ကို print သည်။
+`remove NAME` prints `Removed NAME` or `No student called NAME` (use `pop()` with a default). ⇒ `remove NAME` က `Removed NAME` သို့မဟုတ် `No student called NAME` ကို print သည် (default ပါသော `pop()` ကို သုံးပါ)။
+`report` prints `Students with marks: N`, `Passed: ` and the passing names sorted (or `none`), `Class average: A` over every mark, and `Top student: NAME (A)` (first alphabetically on a tie); or `No marks yet`. Use a dictionary comprehension for the averages and list comprehensions for the passing names and all marks. ⇒ `report` က `Students with marks: N`၊ `Passed: ` နှင့် အောင်သူများ၏ အမည်များကို စီလျက် (မရှိလျှင် `none`)၊ ရမှတ်အားလုံးပေါ်တွင် `Class average: A` နှင့် `Top student: NAME (A)` (တူလျှင် အက္ခရာစဉ်အရ ပထမလူ) ကို print သည်။ ရမှတ် မရှိသေးလျှင် `No marks yet` ကို print သည်။ ပျမ်းမျှများအတွက် dictionary comprehension၊ အောင်သူများ၏ အမည်များနှင့် ရမှတ်အားလုံးအတွက် list comprehension များကို သုံးပါ။
+`help` repeats the commands line; anything else prints `Unknown command, type help`. ⇒ `help` က command စာကြောင်းကို ထပ်ပြသည်။ အခြားအရာများအတွက် `Unknown command, type help` ကို print သည်။
+On `quit`, prints `Goodbye` and the border. ⇒ `quit` တွင် `Goodbye` နှင့် ဘောင်ကို print သည်။
+Use only what Modules 1 to 8 taught. ⇒ Module 1 မှ 8 အထိ သင်ခဲ့သည်များကိုသာ သုံးပါ။
+students = {} and students[name] = [] when added. ⇒ ထည့်လျှင် students = {} နှင့် students[name] = []။
+Store records in a dictionary whose values are lists. ⇒ Value များက list များ ဖြစ်သော dictionary တွင် record များကို သိမ်းရန်။
+Parse commands with `split()` and slicing. ⇒ `split()` နှင့် slicing ဖြင့် command များကို ခွဲခြမ်းရန်။
+Use dictionary methods such as `pop()` with a default. ⇒ Default ပါသော `pop()` ကဲ့သို့ dictionary method များကို သုံးရန်။
+Build the class report with list and dictionary comprehensions. ⇒ List နှင့် dictionary comprehension များဖြင့် အတန်းအစီရင်ခံစာကို တည်ဆောက်ရန်။
+Add and remove students. ⇒ ကျောင်းသားများကို ထည့်ခြင်းနှင့် ဖယ်ခြင်း။
+Record and validate marks. ⇒ ရမှတ်များကို မှတ်ခြင်းနှင့် စစ်ခြင်း။
+Alphabetical list and single-student look-up. ⇒ အက္ခရာစဉ် စာရင်းနှင့် ကျောင်းသားတစ်ဦးချင်း ရှာခြင်း။
+Class report with pass list, averages and top student. ⇒ အောင်စာရင်း၊ ပျမ်းမျှများနှင့် ထိပ်ဆုံး ကျောင်းသားပါသော အတန်းအစီရင်ခံစာ။
+Create `students.py`: a docstring and the constants. ⇒ `students.py` ကို ဖန်တီးပါ - docstring နှင့် constant များ။
+Print the title block and the commands line. ⇒ ခေါင်းစဉ်ပိုင်းနှင့် command စာကြောင်းကို print ပါ။
+Create the empty dictionary and the `while True` loop that reads and splits each command. ⇒ Dictionary အလွတ်နှင့် command တစ်ခုစီကို ဖတ်ပြီး ခွဲသော `while True` loop ကို ဖန်တီးပါ။
+Handle `quit`, `help` and `add`. ⇒ `quit`, `help` နှင့် `add` ကို ကိုင်တွယ်ပါ။
+Handle `mark` with its validation, then `list` and `find`. ⇒ `mark` ကို ၎င်း၏ စစ်ဆေးမှုနှင့်အတူ ကိုင်တွယ်ပြီးနောက် `list` နှင့် `find` ကို ကိုင်တွယ်ပါ။
+Handle `remove` with `pop(name, None)`. ⇒ `pop(name, None)` ဖြင့် `remove` ကို ကိုင်တွယ်ပါ။
+Write `report` with a dictionary comprehension for the averages and list comprehensions for the passing names and all marks. ⇒ ပျမ်းမျှများအတွက် dictionary comprehension၊ အောင်သူများ၏ အမည်များနှင့် ရမှတ်အားလုံးအတွက် list comprehension များဖြင့် `report` ကို ရေးပါ။
+Test every command, including the error messages, an empty system and a tie for top student. ⇒ Command တိုင်းကို စမ်းပါ - error message များ၊ ဘာမှမရှိသေးသော စနစ်နှင့် ထိပ်ဆုံး ကျောင်းသား အမှတ်တူခြင်း အပါအဝင်။
+Type `report` and `list` before adding anyone: `No marks yet` and `No students yet`. ⇒ မည်သူ့ကိုမှ မထည့်မီ `report` နှင့် `list` ကို ရိုက်ပါ - `No marks yet` နှင့် `No students yet`။
+Try `mark ana 101`, `mark ana x` and `mark zed 5`. ⇒ `mark ana 101`, `mark ana x` နှင့် `mark zed 5` ကို စမ်းပါ။
+Add two students with the same average: the report's top student is the first alphabetically. ⇒ ပျမ်းမျှတူသော ကျောင်းသားနှစ်ဦးကို ထည့်ပါ - အစီရင်ခံစာ၏ ထိပ်ဆုံး ကျောင်းသားသည် အက္ခရာစဉ်အရ ပထမလူ ဖြစ်သည်။
+Type commands in capitals (`ADD ana`): they still work. ⇒ Command များကို စာလုံးကြီးဖြင့် ရိုက်ပါ (`ADD ana`) - အလုပ်လုပ်နေဆဲ ဖြစ်သည်။
+Submit: sample tests check the first lines and the line count; hidden tests run other sessions and check the structure. ⇒ တင်ပါ - နမူနာ စစ်ဆေးမှုများက ပထမစာကြောင်းများနှင့် စာကြောင်းအရေအတွက်ကို စစ်သည်။ ဝှက်ထားသော စစ်ဆေးမှုများက အခြား session များကို run ပြီး ဖွဲ့စည်းပုံကို စစ်သည်။
+Correct output for the sample session (40%). ⇒ နမူနာ session အတွက် output မှန်ခြင်း (40%)။
+Correct output for other sessions, including errors (25%). ⇒ Error များ အပါအဝင် အခြား session များအတွက် output မှန်ခြင်း (25%)။
+Dictionary of lists, tuple of commands, slicing and comprehensions used as required (20%). ⇒ List များပါသော dictionary၊ command များ၏ tuple၊ slicing နှင့် comprehension များကို လိုအပ်သလို သုံးထားခြင်း (20%)။
+
+// == Exam pool
+x[-1] is now 16, not 15. ⇒ x[-1] သည် ယခု 16 ဖြစ်သည်၊ 15 မဟုတ်ပါ။
+x[1] is 8. ⇒ x[1] သည် 8 ဖြစ်သည်။
+a and b name the same list. ⇒ a နှင့် b သည် list တစ်ခုတည်း၏ အမည်များ ဖြစ်သည်။
+Changing a list item is allowed. ⇒ List item ကို ပြောင်းနိုင်သည်။
+What does `sorted([3, 1, 2])` return? ⇒ `sorted([3, 1, 2])` က ဘာကို ပြန်ပေးသနည်း။
+sorted returns a new ascending list. ⇒ sorted က ငယ်စဉ်ကြီးလိုက် စီထားသော list အသစ်ကို ပြန်ပေးသည်။
+That's what .sort() returns. ⇒ ၎င်းသည် .sort() ပြန်ပေးသည့်အရာ ဖြစ်သည်။
+That would need reverse=True. ⇒ ထိုသို့ဖြစ်ရန် reverse=True လိုသည်။
+That's sum. ⇒ ၎င်းသည် sum ဖြစ်သည်။
+Index 2 is past the end of a 2-item list. ⇒ Index 2 သည် item 2 ခုပါသော list ၏ အဆုံးကို ကျော်နေသည်။
+Complete the code so it prints the total of the list. ⇒ List ၏ စုစုပေါင်းကို print စေရန် code ကို ဖြည့်ပါ။
+Loop over the list and add. ⇒ List ကို loop လုပ်ပြီး ပေါင်းပါ။
+9 - 3, three items. ⇒ 9 - 3၊ item သုံးခု။
+c is 9 and a is 3. ⇒ c သည် 9 ဖြစ်ပြီး a သည် 3 ဖြစ်သည်။
+c - a, not a - c. ⇒ c - a ဖြစ်သည်၊ a - c မဟုတ်ပါ။
+Which is a tuple with one item? ⇒ မည်သည်က item တစ်ခုပါသော tuple ဖြစ်သနည်း။
+The comma makes the tuple. ⇒ Comma က tuple ဖြစ်စေသည်။
+That's just 5. ⇒ ၎င်းသည် 5 သာ ဖြစ်သည်။
+That's a set. ⇒ ၎င်းသည် set ဖြစ်သည်။
+Only Ben is over 15. ⇒ Ben တစ်ဦးတည်းသာ 15 ထက် ကြီးသည်။
+Ana is 14. ⇒ Ana သည် 14 ဖြစ်သည်။
+The if filters out Ana. ⇒ if က Ana ကို စစ်ထုတ်လိုက်သည်။
+Match each item to the best description. ⇒ အရာတစ်ခုစီကို အကိုက်ညီဆုံး ဖော်ပြချက်နှင့် တွဲပါ။
+A fixed record: tuple ⇒ ပုံသေ record - tuple
+All the class's marks ⇒ အတန်း၏ ရမှတ်အားလုံး
+A growing collection: list ⇒ တိုးလာမည့် အစု - list
+t[0] = 1 on a tuple ⇒ Tuple ပေါ်တွင် t[0] = 1
+A swap ⇒ တန်ဖိုးလဲခြင်း
+l, e, t, r. ⇒ l, e, t, r။
+Duplicates are removed. ⇒ ထပ်နေသည်များကို ဖယ်သည်။
+There are four different letters. ⇒ မတူသော အက္ခရာ လေးလုံး ရှိသည်။
+In a only; in exactly one. ⇒ a တွင်သာ၊ တစ်ခုတည်းတွင်သာ။
+^ is symmetric difference, not intersection. ⇒ ^ သည် symmetric difference ဖြစ်သည်၊ intersection မဟုတ်ပါ။
+Which creates an empty set? ⇒ မည်သည်က set အလွတ်ကို ဖန်တီးသနည်း။
+remove raises an error for a missing item; discard doesn't. ⇒ remove က မရှိသော item အတွက် error ပေးသည်၊ discard က မပေးပါ။
+Arrange the lines so the program prints `True`. ⇒ Program က `True` ကို print စေရန် စာကြောင်းများကို စီပါ။
+Create, add, test. ⇒ ဖန်တီး၊ ထည့်၊ စစ်ပါ။
+a is updated in place; b is added at the end. ⇒ a ကို နေရာမပြောင်းဘဲ ပြင်သည်၊ b ကို အဆုံးတွင် ထည့်သည်။
+a was increased by 5. ⇒ a ကို 5 တိုးခဲ့သည်။
+a keeps its first position. ⇒ a က ၎င်း၏ ပထမနေရာကို ထိန်းသည်။
+get uses the default; ink isn't a key. ⇒ get က default ကို သုံးသည်၊ ink သည် key မဟုတ်ပါ။
+The default given is 'none'. ⇒ ပေးထားသော default သည် 'none' ဖြစ်သည်။
+get doesn't raise KeyError. ⇒ get က KeyError မပေးပါ။
+a counted three times, b once. ⇒ a ကို သုံးကြိမ်၊ b ကို တစ်ကြိမ် ရေတွက်သည်။
+Each a adds one. ⇒ a တစ်ခုစီက 1 ပေါင်းသည်။
+Keys are in first-seen order. ⇒ Key များသည် ပထမတွေ့သည့် အစဉ်အတိုင်း ဖြစ်သည်။
+Ben isn't a key. ⇒ Ben သည် key မဟုတ်ပါ။
+Complete the code so it prints each item and its price. ⇒ ပစ္စည်းတစ်ခုစီနှင့် ၎င်း၏ ဈေးကို print စေရန် code ကို ဖြည့်ပါ။
+items() gives pairs to unpack. ⇒ items() က unpack လုပ်ရန် အတွဲများကို ပေးသည်။
+Index 2 is a; -3 is n. ⇒ Index 2 သည် a၊ -3 သည် n ဖြစ်သည်။
+Index 2 is the third letter. ⇒ Index 2 သည် တတိယ အက္ခရာ ဖြစ်သည်။
+-3 counts back three: n. ⇒ -3 က အဆုံးမှ သုံးခု ရေတွက်သည် - n။
+Index 1 is e. ⇒ Index 1 သည် e ဖြစ်သည်။
+h is at index 0. ⇒ h သည် index 0 တွင် ရှိသည်။
+y is at index 2. ⇒ y သည် index 2 တွင် ရှိသည်။
+What does `["x", "y", "x"].index("x")` return? ⇒ `["x", "y", "x"].index("x")` က ဘာကို ပြန်ပေးသနည်း။
+The first position. ⇒ ပထမ နေရာ။
+index stops at the first match. ⇒ index က ပထမဆုံး ကိုက်ညီသည့်နေရာတွင် ရပ်သည်။
+That's what str.find returns when missing. ⇒ ၎င်းသည် မတွေ့လျှင် str.find ပြန်ပေးသည့်အရာ ဖြစ်သည်။
+Indexes 3, 4, 5. ⇒ Index 3, 4, 5။
+Index 3 is the second t. ⇒ Index 3 သည် ဒုတိယ t ဖြစ်သည်။
+Stop 6 is excluded. ⇒ Stop 6 မပါပါ။
+Every third from the start; the last two. ⇒ အစမှ သုံးခုခြားစီ၊ နောက်ဆုံးနှစ်ခု။
+The step starts at index 0. ⇒ Step သည် index 0 မှ စသည်။
+What is `"abc"[1:50]`? ⇒ `"abc"[1:50]` သည် ဘာဖြစ်သနည်း။
+Slice bounds are clipped. ⇒ Slice အစွန်းများကို ဖြတ်လိုက်သည်။
+It goes to the end. ⇒ ၎င်းက အဆုံးအထိ သွားသည်။
+Index 1 is inside the string. ⇒ Index 1 သည် string ၏ အတွင်းတွင် ရှိသည်။
+Indexes 1 and 2 are both replaced. ⇒ Index 1 နှင့် 2 နှစ်ခုလုံးကို အစားထိုးသည်။
+Index 0 is untouched. ⇒ Index 0 မပြောင်းပါ။
+append adds [3] as one item. ⇒ append က [3] ကို item တစ်ခုအဖြစ် ထည့်သည်။
+extend adds two items. ⇒ extend က item နှစ်ခု ထည့်သည်။
+a is removed, then put back at index 1. ⇒ a ကို ဖယ်ပြီးနောက် index 1 တွင် ပြန်ထည့်သည်။
+a moved to index 1. ⇒ a သည် index 1 သို့ ရွှေ့သွားသည်။
+insert(1, ...) isn't the end. ⇒ insert(1, ...) သည် အဆုံး မဟုတ်ပါ။
+sort returns None; sorted returns a new list. ⇒ sort က None ကို ပြန်ပေးသည်၊ sorted က list အသစ်ကို ပြန်ပေးသည်။
+reverse=True sorts high to low. ⇒ reverse=True က ကြီးစဉ်ငယ်လိုက် စီသည်။
+Match each dictionary method to what it does. ⇒ Dictionary method တစ်ခုစီကို ၎င်းလုပ်သည့်အရာနှင့် တွဲပါ။
+Adds or overwrites several pairs ⇒ အတွဲများစွာကို ထည့်သည် သို့မဟုတ် အစားထိုးသည်
+Removes k, returning its value or 0 ⇒ k ကို ဖယ်ပြီး ၎င်း၏ တန်ဖိုး သို့မဟုတ် 0 ကို ပြန်ပေးသည်
+Adds k only if missing ⇒ k မရှိမှသာ ထည့်သည်
+Gives key-value pairs ⇒ Key-value အတွဲများကို ပေးသည်
+g[0][2] is 3, not 2. ⇒ g[0][2] သည် 3 ဖြစ်သည်၊ 2 မဟုတ်ပါ။
+g[1][0] is 4. ⇒ g[1][0] သည် 4 ဖြစ်သည်။
+dog is added to Ana's list. ⇒ dog ကို Ana ၏ list ထဲသို့ ထည့်သည်။
+append changed the inner list. ⇒ append က အတွင်း list ကို ပြောင်းခဲ့သည်။
+append doesn't replace. ⇒ append က အစားထိုးခြင်း မဟုတ်ပါ။
+All three rows are the same list. ⇒ Row သုံးခုလုံးသည် list တစ်ခုတည်း ဖြစ်သည်။
+The rows are shared. ⇒ Row များကို မျှသုံးနေသည်။
+Only column 1 changed. ⇒ Column 1 သာ ပြောင်းသည်။
+Complete the code so it prints the sum of every mark. ⇒ ရမှတ်တိုင်း၏ ပေါင်းလဒ်ကို print စေရန် code ကို ဖြည့်ပါ။
+Loop over the lists, then their items. ⇒ List များကို loop လုပ်ပြီးနောက် ၎င်းတို့၏ item များကို loop လုပ်ပါ။
+Each value has 1 added. ⇒ တန်ဖိုးတစ်ခုစီသို့ 1 ပေါင်းသည်။
+range(3) gives three values. ⇒ range(3) က တန်ဖိုး သုံးခု ပေးသည်။
+Only hey has three letters. ⇒ hey တစ်ခုတည်းသာ အက္ခရာ သုံးလုံး ရှိသည်။
+hi has two letters. ⇒ hi တွင် အက္ခရာ နှစ်လုံး ရှိသည်။
+hello has five. ⇒ hello တွင် ငါးလုံး ရှိသည်။
+1 % 2 is 1 (true): odd; 2 % 2 is 0: even. ⇒ 1 % 2 သည် 1 (true) ဖြစ်သဖြင့် odd၊ 2 % 2 သည် 0 ဖြစ်သဖြင့် even။
+1 is odd. ⇒ 1 သည် odd ဖြစ်သည်။
+What does `{n % 2 for n in range(5)}` build? ⇒ `{n % 2 for n in range(5)}` က ဘာကို တည်ဆောက်သနည်း။
+The set {0, 1} ⇒ Set {0, 1}
+The list [0, 1, 0, 1, 0] ⇒ List [0, 1, 0, 1, 0]
+A SyntaxError ⇒ SyntaxError
+Braces without a colon make a set, so duplicates go. ⇒ Colon မပါသော တွန့်ကွင်းက set ကို ဖန်တီးသဖြင့် ထပ်နေသည်များ ပျောက်သွားသည်။
+There's no key: value. ⇒ key: value မပါပါ။
+Braces don't make a list. ⇒ တွန့်ကွင်းက list ကို မဖန်တီးပါ။
+It's valid. ⇒ ၎င်းသည် မှန်ကန်သည်။
+
+// Code and terms: the same in both languages
+[n for n in nums if n % 2 == 0] ⇒ [n for n in nums if n % 2 == 0]
+[n if n % 2 == 0 for n in nums] ⇒ [n if n % 2 == 0 for n in nums]
+[for n in nums if n % 2 == 0] ⇒ [for n in nums if n % 2 == 0]
+[x for x in s if x] ⇒ [x for x in s if x]
+day, month, year = date ⇒ day, month, year = date
+for name, age in PEOPLE: ⇒ for name, age in PEOPLE:
+low, high = bounds ⇒ low, high = bounds
+first, *middle, last = t ⇒ first, *middle, last = t
+for stop, minutes in ROUTE: ⇒ for stop, minutes in ROUTE:
+for name in LEAVING: ⇒ for name in LEAVING:
+if word not in seen: ⇒ if word not in seen:
+for item, price in MENU.items(): ⇒ for item, price in MENU.items():
+if item in MENU: ⇒ if item in MENU:
+if item not in PRICES: ⇒ if item not in PRICES:
+book[name] = number ⇒ book[name] = number
+nums[0], nums[-1] = nums[-1], nums[0] ⇒ nums[0], nums[-1] = nums[-1], nums[0]
+date[:4], date[5:7], date[8:] ⇒ date[:4], date[5:7], date[8:]
+while 0 in nums: ⇒ while 0 in nums:
+for book in BOOKS: ⇒ for book in BOOKS:
+for row in GRID: ⇒ for row in GRID:
+for row in BOARD: for cell in row: ⇒ for row in BOARD: for cell in row:
+line[0] == line[1] == line[2] ⇒ line[0] == line[1] == line[2]
+[[r * c for c in ...] for r in ...] ⇒ [[r * c for c in ...] for r in ...]
+for row in NESTED for n in row ⇒ for row in NESTED for n in row
+[n for n, a in averages.items() if a > overall] ⇒ [n for n, a in averages.items() if a > overall]
+[n if n > 0 else 0 for n in nums] ⇒ [n if n > 0 else 0 for n in nums]
+for item, qty in ORDER ⇒ for item, qty in ORDER
+{w: [...] for w in words} ⇒ {w: [...] for w in words}
+averages = {name: sum(m) / len(m) for name, m in students.items() if m} ⇒ averages = {name: sum(m) / len(m) for name, m in students.items() if m}

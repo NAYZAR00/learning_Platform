@@ -1,0 +1,449 @@
+{
+ "u16-l1": {
+  "objective": "Answer questions such as \"how much per shop?\" with groupby.",
+  "explain": [
+   "Most questions about data are about groups: sales per shop, marks per class. `df.groupby(\"shop\")[\"sold\"].sum()` splits the rows by shop, adds up each part, and puts the results together.",
+   "Swap `sum` for `mean`, `count`, `max` or `min`. For several at once, use `.agg([\"sum\", \"mean\"])`. Group by two columns with a list: `df.groupby([\"shop\", \"item\"])`.",
+   "`pivot_table` shows the same thing as a grid: `df.pivot_table(index=\"shop\", columns=\"item\", values=\"sold\", aggfunc=\"sum\")` has a row per shop and a column per item. And `df[\"shop\"].value_counts()` counts the rows of each group."
+  ],
+  "example": "import pandas as pd\ndf = pd.DataFrame({\n    \"shop\": [\"A\", \"A\", \"B\", \"B\", \"B\"],\n    \"item\": [\"tea\", \"cake\", \"tea\", \"tea\", \"cake\"],\n    \"sold\": [10, 4, 7, 3, 6],\n})\nprint(df.groupby(\"shop\")[\"sold\"].sum())\nprint(df.pivot_table(index=\"shop\", columns=\"item\", values=\"sold\", aggfunc=\"sum\"))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n    \"shop\": [\"A\", \"A\", \"B\", \"B\", \"B\"],\n    \"item\": [\"tea\", \"cake\", \"tea\", \"tea\", \"cake\"],\n    \"sold\": [10, 4, 7, 3, 6],\n})\nprint(df.groupby(\"shop\")[\"sold\"].sum().to_dict())",
+    "options": [
+     "{'A': 14, 'B': 16}",
+     "{'A': 10, 'B': 7}",
+     "{'tea': 20, 'cake': 10}"
+    ],
+    "answer": 0,
+    "explain": "Shop A sold 10 + 4, shop B 7 + 3 + 6."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n    \"shop\": [\"A\", \"A\", \"B\", \"B\", \"B\"],\n    \"item\": [\"tea\", \"cake\", \"tea\", \"tea\", \"cake\"],\n    \"sold\": [10, 4, 7, 3, 6],\n})\nprint(df[\"item\"].value_counts()[\"tea\"])",
+    "options": [
+     "3",
+     "20",
+     "2"
+    ],
+    "answer": 0,
+    "explain": "`value_counts` counts rows. It doesn't add up what was sold."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gaps to get the average sold per item.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\n    \"shop\": [\"A\", \"A\", \"B\", \"B\", \"B\"],\n    \"item\": [\"tea\", \"cake\", \"tea\", \"tea\", \"cake\"],\n    \"sold\": [10, 4, 7, 3, 6],\n})\nprint(df.___(\"item\")[\"sold\"].___().to_dict())",
+    "bank": [
+     "groupby",
+     "mean",
+     "sort",
+     "sum"
+    ],
+    "answers": [
+     "groupby",
+     "mean"
+    ],
+    "explain": "Split by item, then take the mean of each part.",
+    "expect": "{'cake': 5.0, 'tea': 6.666666666666667}"
+   },
+   {
+    "type": "choice",
+    "prompt": "You want one row per shop and one column per month. What fits best?",
+    "options": [
+     "pivot_table",
+     "value_counts",
+     "dropna",
+     "sort_values"
+    ],
+    "answer": 0,
+    "explain": "A pivot table spreads one column out across the top."
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"shop\": [\"A\", \"B\"], \"sold\": [1, 2]})\nprint(df.groupby(\"store\")[\"sold\"].sum())",
+    "answer": 2,
+    "explain": "The column is called `shop`, not `store`.",
+    "raises": "KeyError"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "groupby(\"shop\")",
+      "Splits the rows by shop"
+     ],
+     [
+      ".sum()",
+      "Adds up each group"
+     ],
+     [
+      ".agg([...])",
+      "Several results at once"
+     ],
+     [
+      "pivot_table",
+      "Groups as a grid"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "From `df`, set `best_shop` to the shop that sold the most in total, and `tea_mean` to the average `sold` of the tea rows, rounded to 2 decimal places.",
+    "starter": "import pandas as pd\ndf = pd.DataFrame({\n    \"shop\": [\"A\", \"A\", \"B\", \"B\", \"B\"],\n    \"item\": [\"tea\", \"cake\", \"tea\", \"tea\", \"cake\"],\n    \"sold\": [10, 4, 7, 3, 6],\n})\n",
+    "tests": "check(\"best_shop\", lambda: best_shop, \"B\")\ncheck(\"tea_mean\", lambda: float(tea_mean), 6.67)\n",
+    "solution": "import pandas as pd\ndf = pd.DataFrame({\n    \"shop\": [\"A\", \"A\", \"B\", \"B\", \"B\"],\n    \"item\": [\"tea\", \"cake\", \"tea\", \"tea\", \"cake\"],\n    \"sold\": [10, 4, 7, 3, 6],\n})\nbest_shop = df.groupby(\"shop\")[\"sold\"].sum().idxmax()\ntea_mean = round(df[df[\"item\"] == \"tea\"][\"sold\"].mean(), 2)\n",
+    "hint": "`.idxmax()` after a groupby sum gives the name of the group with the largest value. For the tea, filter the rows first.",
+    "explain": ""
+   }
+  ]
+ },
+ "u16-l2": {
+  "objective": "See how values are spread, and find the ones that don't belong.",
+  "explain": [
+   "`df[\"price\"].describe()` gives the count, mean, spread, smallest and largest value, and the quartiles. The quartiles cut the sorted values into four equal parts, so half of all values lie between the 25% and the 75% mark.",
+   "A **histogram** shows the shape: one hill, two hills, or a long tail to one side. Two hills often mean two kinds of things have been mixed together, such as children's and adults' heights.",
+   "An **outlier** lies far from the rest. A common rule marks values more than 1.5 times the middle half's width (the **IQR**) beyond the quartiles. Then find out why. A price of 9999 may be a typing mistake, or it may be your best customer, so never delete it without looking."
+  ],
+  "example": "import pandas as pd\n\ns = pd.Series([12, 14, 15, 15, 16, 18, 95])\nq1, q3 = s.quantile(0.25), s.quantile(0.75)\niqr = q3 - q1\nprint(q1, q3, iqr)\nprint(s[(s < q1 - 1.5 * iqr) | (s > q3 + 1.5 * iqr)].tolist())",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\ns = pd.Series([1, 2, 3, 4, 5])\nprint(s.quantile(0.5))",
+    "options": [
+     "3.0",
+     "2.0",
+     "0.5"
+    ],
+    "answer": 0,
+    "explain": "The 50% mark is the median."
+   },
+   {
+    "type": "choice",
+    "prompt": "A histogram of heights shows two hills. What's the likely reason?",
+    "options": [
+     "Two groups are mixed together",
+     "The data has no outliers",
+     "The heights are wrong",
+     "There are too few colours"
+    ],
+    "answer": 0,
+    "explain": "Look for a column that separates them, such as age."
+   },
+   {
+    "type": "choice",
+    "prompt": "One order is 100 times larger than any other. What do you do first?",
+    "options": [
+     "Find out whether it's a mistake",
+     "Delete it",
+     "Replace it with the mean",
+     "Ignore it"
+    ],
+    "answer": 0,
+    "explain": "It could be an error or the most important row you have."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\ns = pd.Series([10, 12, 14, 16])\nq1, q3 = s.quantile(0.25), s.quantile(0.75)\nprint(q3 - q1)",
+    "options": [
+     "3.0",
+     "6",
+     "4.0"
+    ],
+    "answer": 0,
+    "explain": "The quartiles are 11.5 and 14.5, so the middle half is 3 wide."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "describe()",
+      "Summary of a column"
+     ],
+     [
+      "Quartile",
+      "Cuts the values into quarters"
+     ],
+     [
+      "IQR",
+      "Width of the middle half"
+     ],
+     [
+      "Outlier",
+      "A value far from the rest"
+     ],
+     [
+      "Histogram",
+      "Shape of the values"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gaps to keep only values inside the normal range.",
+    "code": "import pandas as pd\ns = pd.Series([5, 6, 7, 50])\nlow, high = 0, 20\nprint(s[(s >= low) ___ (s <= high)].___())",
+    "bank": [
+     "&",
+     "and",
+     "tolist",
+     "list"
+    ],
+    "answers": [
+     "&",
+     "tolist"
+    ],
+    "explain": "Pandas conditions are joined with `&`, each in its own brackets.",
+    "expect": "[5, 6, 7]"
+   },
+   {
+    "type": "write",
+    "prompt": "Write `outliers(values)`: a list of the values more than 1.5 × IQR below the first quartile or above the third, in their original order. Use pandas.",
+    "starter": "import pandas as pd\n\ndef outliers(values):\n    pass\n",
+    "tests": "check(\"one high value\", lambda: outliers([12, 14, 15, 15, 16, 18, 95]), [95])\ncheck(\"none\", lambda: outliers([1, 2, 3, 4]), [])\ncheck(\"both sides\", lambda: outliers([-60, 10, 11, 12, 13, 14, 90]), [-60, 90], hidden=True)\n",
+    "solution": "import pandas as pd\n\ndef outliers(values):\n    s = pd.Series(values)\n    q1, q3 = s.quantile(0.25), s.quantile(0.75)\n    far = 1.5 * (q3 - q1)\n    return s[(s < q1 - far) | (s > q3 + far)].tolist()\n",
+    "hint": "The example has every step. Put it in a function and return the last list.",
+    "explain": ""
+   }
+  ]
+ },
+ "u16-l3": {
+  "objective": "Measure how two columns move together, without mistaking it for a cause.",
+  "explain": [
+   "**Correlation** is a number from -1 to 1. Near 1, both columns rise together. Near -1, one rises while the other falls. Near 0, there's no straight-line pattern. `df[\"a\"].corr(df[\"b\"])` gives it for two columns, and `df.corr(numeric_only=True)` for all of them.",
+   "Always draw the scatter plot too. A perfect curve can have a correlation of 0, and a single outlier can create a high one from nothing.",
+   "Correlation is **not** cause. Ice cream sales and drownings rise together because of a third thing: hot weather. To claim a cause you need an experiment, or at least a good look at what else changed."
+  ],
+  "example": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"hours\": [1, 2, 3, 4, 5],\n    \"score\": [50, 58, 69, 74, 85],\n    \"games\": [9, 8, 5, 4, 1],\n})\nprint(round(df[\"hours\"].corr(df[\"score\"]), 2))\nprint(round(df[\"hours\"].corr(df[\"games\"]), 2))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\na = pd.Series([1, 2, 3])\nb = pd.Series([10, 20, 30])\nprint(round(a.corr(b), 1))",
+    "options": [
+     "1.0",
+     "10.0",
+     "0.0"
+    ],
+    "answer": 0,
+    "explain": "They rise together in a perfectly straight line."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\na = pd.Series([1, 2, 3])\nb = pd.Series([6, 4, 2])\nprint(round(a.corr(b), 1))",
+    "options": [
+     "-1.0",
+     "1.0",
+     "-2.0"
+    ],
+    "answer": 0,
+    "explain": "One rises while the other falls, in a straight line. It can't go below -1."
+   },
+   {
+    "type": "choice",
+    "prompt": "Towns with more fire engines have more fires. What explains this best?",
+    "options": [
+     "Bigger towns have more of both",
+     "Fire engines cause fires",
+     "Fires cause fire engines to appear at once",
+     "It must be a mistake"
+    ],
+    "answer": 0,
+    "explain": "Size is the hidden third thing."
+   },
+   {
+    "type": "choice",
+    "prompt": "The correlation of two columns is 0. What do you know?",
+    "options": [
+     "There's no straight-line pattern",
+     "They have nothing to do with each other",
+     "One column is empty",
+     "They are the same"
+    ],
+    "answer": 0,
+    "explain": "They could still follow a curve, so look at the plot."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "0.95",
+      "Rise together, almost in a line"
+     ],
+     [
+      "-0.9",
+      "One rises, the other falls"
+     ],
+     [
+      "0.02",
+      "No straight-line pattern"
+     ],
+     [
+      "Scatter plot",
+      "Shows what the number hides"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap to get every pair of columns at once.",
+    "code": "import pandas as pd\ndf = pd.DataFrame({\"a\": [1, 2, 3], \"b\": [2, 4, 6]})\nprint(df.___().loc[\"a\", \"b\"].round(1))",
+    "bank": [
+     "corr",
+     "mean",
+     "pairs"
+    ],
+    "answers": [
+     "corr"
+    ],
+    "explain": "`df.corr()` is a table with every column against every other.",
+    "expect": "1.0"
+   },
+   {
+    "type": "write",
+    "prompt": "Write `strongest(df, target)`: the name of the other column whose correlation with `target` is strongest, whether positive or negative. Every column holds numbers.",
+    "starter": "import pandas as pd\n\ndef strongest(df, target):\n    pass\n",
+    "tests": "check(\"negative counts too\", lambda: strongest(pd.DataFrame({\"y\": [1, 2, 3, 4], \"a\": [1, 3, 2, 4], \"b\": [9, 7, 5, 3]}), \"y\"), \"b\")\ncheck(\"positive\", lambda: strongest(pd.DataFrame({\"a\": [2, 4, 6, 9], \"y\": [1, 2, 3, 4], \"b\": [1, 5, 2, 3]}), \"y\"), \"a\")\n",
+    "solution": "import pandas as pd\n\ndef strongest(df, target):\n    return df.corr()[target].drop(target).abs().idxmax()\n",
+    "hint": "`df.corr()[target]` is one column of the table. Drop the target itself, take `.abs()`, then `.idxmax()`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u16-l4": {
+  "objective": "Explore a new dataset in a fixed order, from first look to finding.",
+  "explain": [
+   "**Exploratory data analysis** means getting to know the data before you model it. A good order: look at a few rows (`head`), check size and types (`shape`, `dtypes`), count the gaps (`isna().sum()`), look at each column alone, and only then at pairs.",
+   "Data often lives in several tables. `orders.merge(customers, on=\"customer_id\", how=\"left\")` adds the customer's columns to each order. With `how=\"left\"` every order stays, even without a match; the default keeps only matches.",
+   "Finish with a sentence, not a chart: \"Weekend orders are 30% larger, mostly because of one shop.\" Name the numbers behind it and what could be wrong with them. Then someone can act on it."
+  ],
+  "example": "import pandas as pd\n\norders = pd.DataFrame({\"customer_id\": [1, 2, 2, 9], \"total\": [20, 35, 15, 50]})\ncustomers = pd.DataFrame({\"customer_id\": [1, 2], \"city\": [\"Oslo\", \"Rome\"]})\nall_rows = orders.merge(customers, on=\"customer_id\", how=\"left\")\nprint(all_rows)\nprint(all_rows[\"city\"].isna().sum(), \"order without a customer\")",
+  "exercises": [
+   {
+    "type": "arrange",
+    "prompt": "Put the steps of exploring a new table in order.",
+    "lines": [
+     "df.head()  # what a row looks like",
+     "df.isna().sum()  # what is missing",
+     "df[\"price\"].describe()  # one column alone",
+     "df.corr(numeric_only=True)  # columns together"
+    ],
+    "explain": "From the whole table, to its gaps, to single columns, to pairs."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\na = pd.DataFrame({\"id\": [1, 2, 3]})\nb = pd.DataFrame({\"id\": [2, 3, 4], \"x\": [5, 6, 7]})\nprint(len(a.merge(b, on=\"id\")))",
+    "options": [
+     "2",
+     "3",
+     "4"
+    ],
+    "answer": 0,
+    "explain": "By default only ids found in both tables stay: 2 and 3."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import pandas as pd\na = pd.DataFrame({\"id\": [1, 2, 3]})\nb = pd.DataFrame({\"id\": [2, 3, 4], \"x\": [5, 6, 7]})\nprint(a.merge(b, on=\"id\", how=\"left\")[\"x\"].isna().sum())",
+    "options": [
+     "1",
+     "0",
+     "2"
+    ],
+    "answer": 0,
+    "explain": "All of a stays. The id 1 has no match, so its x is missing."
+   },
+   {
+    "type": "choice",
+    "prompt": "Which finding is the most useful?",
+    "options": [
+     "Rainy days bring 20% fewer orders, based on 90 days",
+     "The chart goes up and down",
+     "The data has 12 columns",
+     "Orders are interesting"
+    ],
+    "answer": 0,
+    "explain": "It says what, how much, and how sure you can be."
+   },
+   {
+    "type": "choice",
+    "prompt": "After a merge, your table has more rows than before. What happened?",
+    "options": [
+     "An id appears more than once in the other table",
+     "Pandas made a mistake",
+     "Some values were missing",
+     "The columns were sorted"
+    ],
+    "answer": 0,
+    "explain": "Each match becomes a row. Check for repeated ids before you add anything up."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "head()",
+      "First look at the rows"
+     ],
+     [
+      "dtypes",
+      "Type of each column"
+     ],
+     [
+      "isna().sum()",
+      "Gaps per column"
+     ],
+     [
+      "merge()",
+      "Joins two tables"
+     ],
+     [
+      "how=\"left\"",
+      "Keeps every row of the first table"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "Write `sales_by_city(orders, customers)`: join on `customer_id`, then return a dictionary with the sum of `total` per `city`. Orders without a known customer don't count.",
+    "starter": "import pandas as pd\norders = pd.DataFrame({\"customer_id\": [1, 2, 2, 9], \"total\": [20, 35, 15, 50]})\ncustomers = pd.DataFrame({\"customer_id\": [1, 2], \"city\": [\"Oslo\", \"Rome\"]})\n\ndef sales_by_city(orders, customers):\n    pass\n",
+    "tests": "check(\"two cities\", lambda: sales_by_city(orders, customers), {\"Oslo\": 20, \"Rome\": 50})\ncheck(\"shared city\", lambda: sales_by_city(orders, pd.DataFrame({\"customer_id\": [1, 2, 9], \"city\": [\"Oslo\", \"Rome\", \"Oslo\"]})), {\"Oslo\": 70, \"Rome\": 50}, hidden=True)\n",
+    "solution": "import pandas as pd\norders = pd.DataFrame({\"customer_id\": [1, 2, 2, 9], \"total\": [20, 35, 15, 50]})\ncustomers = pd.DataFrame({\"customer_id\": [1, 2], \"city\": [\"Oslo\", \"Rome\"]})\n\ndef sales_by_city(orders, customers):\n    both = orders.merge(customers, on=\"customer_id\")\n    return both.groupby(\"city\")[\"total\"].sum().to_dict()\n",
+    "hint": "`merge` keeps only matches by default. Then `groupby(\"city\")[\"total\"].sum().to_dict()`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u16-c": {
+  "objective": "Write the report you'd want first for any dataset: one line of facts per column.",
+  "explain": [
+   "For each column, report the number of missing values and the number of different values. For columns of numbers, add the mean, rounded to 1 decimal place. For the others, `mean` is `None`.",
+   "`pd.api.types.is_numeric_dtype(df[name])` tells you whether a column holds numbers. `nunique()` counts different values and leaves out missing ones."
+  ],
+  "example": "import pandas as pd\ndf = pd.DataFrame({\"age\": [30, None, 50], \"city\": [\"Oslo\", \"Oslo\", None]})\nprint(df[\"age\"].isna().sum(), df[\"age\"].nunique(), df[\"age\"].mean())\nprint(pd.api.types.is_numeric_dtype(df[\"city\"]))",
+  "exercises": [
+   {
+    "type": "write",
+    "prompt": "Write `report(df)`: a dictionary such as `{\"age\": {\"missing\": 1, \"different\": 2, \"mean\": 40.0}}`.",
+    "starter": "import pandas as pd\n\ndef report(df):\n    pass\n",
+    "tests": "check(\"numbers\", lambda: report(pd.DataFrame({\"age\": [30, None, 50]})), {\"age\": {\"missing\": 1, \"different\": 2, \"mean\": 40.0}})\ncheck(\"text\", lambda: report(pd.DataFrame({\"city\": [\"Oslo\", \"Oslo\", None]})), {\"city\": {\"missing\": 1, \"different\": 1, \"mean\": None}})\ncheck(\"two columns\", lambda: report(pd.DataFrame({\"a\": [1, 2, 2], \"b\": [\"x\", \"y\", \"z\"]})), {\"a\": {\"missing\": 0, \"different\": 2, \"mean\": 1.7}, \"b\": {\"missing\": 0, \"different\": 3, \"mean\": None}}, hidden=True)\n",
+    "solution": "import pandas as pd\n\ndef report(df):\n    out = {}\n    for name in df.columns:\n        col = df[name]\n        number = pd.api.types.is_numeric_dtype(col)\n        out[name] = {\n            \"missing\": int(col.isna().sum()),\n            \"different\": int(col.nunique()),\n            \"mean\": round(float(col.mean()), 1) if number else None,\n        }\n    return out\n",
+    "hint": "Loop over `df.columns` and build one small dictionary per column. Turn NumPy numbers into plain ones with `int()` and `float()`.",
+    "explain": ""
+   }
+  ]
+ }
+}

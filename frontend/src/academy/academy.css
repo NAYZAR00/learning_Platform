@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+/* Python Academy design tokens. DESIGN.md explains the choices.
+   Purple (primary) is for actions, cyan is where you are, green means done,
+   yellow is XP, orange is the streak and warnings, red is errors and hearts. Each has a -soft
+   background and an -ink shade for text; every text pair meets WCAG AA.
+   light-dark(light, dark) picks by the page's color-scheme, set below. */
+@theme {
+  --font-sans: "Atkinson Hyperlegible Next", "Noto Sans Myanmar", ui-rounded, system-ui, sans-serif;
+  --font-display: "Lexend", "Noto Sans Myanmar", ui-rounded, system-ui, sans-serif;
+  --font-weight-bold: 650;
+
+  --color-primary: light-dark(#6C42DB, #9065FF); /* buttons, links, where you are */
+  --color-primary-dark: light-dark(#5630BD, #A986FF);
+  --color-on-primary: light-dark(#FFFFFF, #0A0618);
+
+  --color-green: light-dark(#1F9D68, #42D99A);
+  --color-green-dark: light-dark(#17794F, #2BB37C);
+  --color-green-soft: light-dark(#E2F6EC, #12383A);
+  --color-green-ink: light-dark(#12623F, #7FEBBE);
+  --color-blue: light-dark(#4082EC, #428DFF);
+  --color-blue-dark: light-dark(#2459B8, #2F6FD6);
+  --color-blue-soft: light-dark(#EAE8FD, #262752);
+  --color-blue-ink: light-dark(#4B35B0, #C2B8FF);
+  --color-yellow: light-dark(#E3A51C, #FFC857);
+  --color-yellow-dark: light-dark(#B98412, #D49E2F);
+  --color-yellow-soft: light-dark(#FDF3DA, #3A3126);
+  --color-yellow-ink: light-dark(#7A5605, #FFD98A);
+  --color-orange: light-dark(#E0722B, #FF9A5C);
+  --color-orange-dark: light-dark(#B45F1B, #D67638);
+  --color-orange-soft: light-dark(#FDEEE1, #40291F);
+  --color-orange-ink: light-dark(#8F4A12, #FFC29B);
+  --color-red: light-dark(#DB4F63, #FF7D92);
+  --color-red-dark: light-dark(#B63A4D, #DB5B71);
+  --color-red-soft: light-dark(#FCE9EC, #43202F);
+  --color-red-ink: light-dark(#A32B40, #FFB3C0);
+  --color-pink-ink: light-dark(#97305F, #F9A8D4);
+
+  --color-cyan: light-dark(#0E86A8, #39D9FF); /* where you are on the map */
+  --color-cyan-ink: light-dark(#0B6480, #8EE9FF);
+  --color-side: light-dark(#FFFFFF, #0B1020);
+
+  --color-page: light-dark(#F4F4FC, #080D1B);
+  --color-card: light-dark(#FFFFFF, #151D35);
+  --color-ink: light-dark(#1B2140, #F5F6FF);
+  --color-mute: light-dark(#565F80, #A6B0C8);
+  --color-line: light-dark(#DEE0F0, #27314F);
+  --color-locked: light-dark(#E5E7F4, #242E4C); /* empty bars, empty days, locked steps */
+  --color-locked-dark: light-dark(#8F98B8, #7684A8);
+  --color-code: light-dark(#1A1F3A, #0B1020); /* code is light on dark in both modes */
+  --color-on-color: light-dark(#0A1024, #0A1024); /* text on a full colour */
+
+  --radius-lg: 10px;
+  --shadow-card: 0 1px 2px rgb(31 43 61 / .04);
+  --shadow-pop: 0 16px 48px light-dark(rgb(31 43 61 / .18), rgb(0 0 0 / .5));
+
+  --animate-pop: pop .22s cubic-bezier(.2, .9, .3, 1) both;
+  --animate-rise: rise .22s ease-out both;
+  @keyframes pop { from { transform: scale(.96); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+  @keyframes rise { from { transform: translateY(10px); opacity: 0 } to { transform: none; opacity: 1 } }
+}
+
+/* Follows the device until the learner picks light or dark (src/theme.jsx). */
+:root { color-scheme: light dark;
+  --glass: light-dark(rgb(255 255 255 / .86), rgb(21 29 53 / .82));
+  --edge: light-dark(#DEE0F0, rgb(150 165 230 / .16)); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@layer base {
+  html { background: var(--color-page); -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+  .academy { font-family: var(--font-sans); font-size: 16px; line-height: 1.55; color: var(--color-ink); min-height: 100dvh;
+    background: radial-gradient(900px 520px at 88% -80px, light-dark(rgb(108 66 219 / .10), rgb(144 101 255 / .16)), transparent 70%),
+      radial-gradient(800px 560px at 8% 12%, light-dark(rgb(54 119 227 / .08), rgb(66 141 255 / .09)), transparent 70%), var(--color-page); background-repeat: no-repeat; }
+  .academy :is(h1, h2, h3) { font-family: var(--font-display); font-weight: 600; text-wrap: balance; }
+  .academy :is(button, summary, label:has(input)) { cursor: pointer; }
+  .academy :disabled { cursor: not-allowed; }
+  .academy :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 2px; border-radius: 10px; }
+  .academy ::placeholder { color: var(--color-mute); opacity: 1; }
+}
+
+/* A new page fades in. No transform: it would trap the sticky parts inside. */
+.page-in { animation: page-in .2s ease-out; }
+@keyframes page-in { from { opacity: 0 } }
+
+.confetti { animation-name: fall; animation-timing-function: cubic-bezier(.3,.6,.6,1); animation-fill-mode: forwards; }
+@keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: .9; } }
+
+@layer components {
+  /* Glass: a little of the page shows through, and the top edge catches light. */
+  .card { @apply rounded-2xl border p-5; border-color: var(--edge); background: var(--glass); box-shadow: inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / .05)), var(--shadow-card); }
+  a.card { @apply transition-colors hover:border-primary; }
+  .card-title { @apply text-[17px] leading-snug text-ink; font-family: var(--font-display); font-weight: 600; }
+  .eyebrow { @apply text-sm font-medium text-mute; }
+  .link { @apply font-medium text-blue-ink underline-offset-3 hover:underline; }
+
+  .btn {
+    @apply inline-flex min-h-11 select-none items-center justify-center gap-2 rounded-xl border border-transparent px-5 py-2
+      text-center text-base leading-snug font-semibold transition-colors duration-150 active:translate-y-px
+      disabled:opacity-55 disabled:active:translate-y-0;
+  }
+  .btn-primary { color: #fff; background: linear-gradient(100deg, #7A4BF0, #5560F2); }
+  .btn-primary:not(:disabled):hover { background: linear-gradient(100deg, #6A3BE0, #4650E0); box-shadow: 0 6px 24px -6px rgb(122 75 240 / .7); }
+  .btn-white { @apply border-line bg-card text-ink; }
+  .btn-white:not(:disabled):hover { @apply border-locked-dark bg-page; }
+  .btn-ghost { @apply bg-transparent text-blue-ink; }
+  .btn-ghost:not(:disabled):hover { @apply bg-blue-soft; }
+  .btn-danger { background: light-dark(#B63F3C, #F29490); color: light-dark(#fff, #0C1526); }
+  .btn-danger:not(:disabled):hover { background: light-dark(#9A302D, #F9B6B3); }
+  .icon-btn { @apply grid size-11 shrink-0 place-items-center rounded-xl text-mute transition-colors hover:bg-locked hover:text-ink; }
+
+  .field { @apply min-h-11 rounded-xl border bg-card px-3.5 py-2 text-base text-ink transition-colors; border-color: var(--color-locked-dark); }
+  .field:hover { @apply border-mute; }
+  .field:focus { outline: 3px solid var(--color-blue); outline-offset: 0; }
+
+  .chip { @apply inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-sm font-medium; }
+  .bar { @apply h-2 w-full overflow-hidden rounded-full bg-locked; }
+  .bar > span { @apply block h-full rounded-full transition-[width] duration-500; animation: grow .9s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes grow { from { width: 0 } }
+
+  .skeleton { @apply rounded-xl bg-locked; animation: breathe 1.4s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: .5 } }
+}
+
+/* Dialogs (kit.jsx). On phones they come up from the bottom, near the thumb. */
+.sheet { position: fixed; inset: auto 0 0; width: 100%; max-width: 100%; max-height: 88dvh; margin: 0 auto; padding: 0; border: 0; border-radius: 20px 20px 0 0;
+  background: var(--color-card); color: var(--color-ink); box-shadow: var(--shadow-pop); overflow: hidden; }
+.sheet[open] { display: flex; animation: rise .22s ease-out; }
+.sheet::backdrop { background: rgb(12 21 38 / .5); animation: page-in .2s ease-out; }
+.sheet-body { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: env(safe-area-inset-bottom); }
+.sheet.is-top { inset: 0 0 auto; border-radius: 0 0 20px 20px; }
+.sheet.is-right { height: 88dvh; }
+html:has(dialog[open]) { overflow: hidden; }
+@media (min-width: 640px) {
+  .sheet { inset: 0; margin: auto; height: fit-content; max-width: 560px; border-radius: 20px; }
+  .sheet.max-w-md { max-width: 448px; }
+  .sheet.is-top { margin-top: 10vh; border-radius: 20px; max-width: 640px; max-height: 76dvh; }
+  .sheet.is-right { margin: 0 0 0 auto; height: 100dvh; max-height: none; max-width: 430px; border-radius: 20px 0 0 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet::backdrop { animation: none; }
+  .academy *, .academy *::before, .academy *::after { animation: none !important; transition: none !important; }
+}
+
+/* Python course lesson text */
+.academy .prose-lesson { font-size: 17px; line-height: 1.7; max-width: 72ch; }
+
+/* Certificates print on their own, without the navigation. */
+@media print {
+  :root:root[data-theme], :root:root { color-scheme: light; } /* always on white paper */
+  .academy aside, .academy header.topbar, .academy nav[aria-label="Main"], .academy nav[aria-label="Breadcrumb"] { display: none !important; }
+  .academy .frame { padding-left: 0 !important; }
+  .certificate { break-inside: avoid; }
+}
+
+/* Links that switch between the pages of one section. */
+.page-tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid var(--color-line); overflow-x: auto; }
+.page-tabs a { flex: none; min-height: 44px; display: flex; align-items: center; padding: 6px 14px; margin-bottom: -1px; border-bottom: 3px solid transparent; color: var(--color-mute); }
+.page-tabs a:hover { color: var(--color-ink); }
+.page-tabs a[aria-current] { border-color: var(--color-primary); color: var(--color-ink); font-weight: 600; }
+
+/* ---------- The frame: sidebar, top bar and their menus ---------- */
+.side { background: color-mix(in srgb, var(--color-side) 92%, transparent); border-color: var(--edge); }
+.nav-item { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 12px; color: var(--color-mute); transition: background .2s, color .2s; }
+.nav-item > svg { flex: none; transition: transform .2s; }
+.nav-item:hover { color: var(--color-ink); background: light-dark(#EFEFFB, rgb(144 101 255 / .1)); }
+.nav-item:hover > svg { transform: scale(1.1); }
+.nav-item[aria-current] { color: var(--color-ink); font-weight: 600; background: linear-gradient(90deg, light-dark(#E6E0FC, rgb(144 101 255 / .3)), light-dark(#F1EFFD, rgb(66 141 255 / .06))); }
+.nav-item[aria-current] > svg { color: light-dark(#6C42DB, #B79CFF); }
+.nav-item[aria-current]::before { content: ""; position: absolute; left: 0; top: 11px; bottom: 11px; width: 3px; border-radius: 9px; background: var(--color-primary); box-shadow: 0 0 12px var(--color-primary); }
+.side.is-rail .nav-item { justify-content: center; }
+.nav-tip { position: absolute; left: 100%; margin-left: 12px; padding: 6px 12px; border-radius: 9px; background: var(--color-ink); color: var(--color-page); white-space: nowrap; pointer-events: none; opacity: 0; font-weight: 400; }
+.nav-item:is(:hover, :focus-visible) .nav-tip { opacity: 1; }
+
+.menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 50; width: min(360px, calc(100vw - 24px)); overflow: hidden; border: 1px solid var(--edge); border-radius: 18px; background: light-dark(rgb(255 255 255 / .97), rgb(17 24 45 / .96)); backdrop-filter: blur(18px); box-shadow: var(--shadow-pop); animation: rise .18s ease-out; }
+.menu-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 14px; border-radius: 10px; text-align: left; transition: background .15s; }
+.menu-row:hover { background: light-dark(#EFEFFB, rgb(144 101 255 / .14)); }
+@media (max-width: 479px) { .menu { position: fixed; top: 68px; right: 12px; } }
+
+/* Today's missions (Missions.jsx) */
+.mission { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 7px 8px; border-radius: 12px; transition: background .15s; }
+a.mission:hover { background: light-dark(#EFEFFB, rgb(144 101 255 / .12)); }
+.mission-box { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border: 2px solid var(--color-locked-dark); border-radius: 8px; color: transparent; transition: border-color .15s, background .3s; }
+a.mission:hover .mission-box { border-color: var(--color-primary); }
+.mission-box.is-on { border-color: var(--color-green); background: var(--color-green); color: var(--color-on-color); }
+.mission-box.is-fresh { animation: ticked .7s cubic-bezier(.2, .9, .3, 1.3) .3s both; }
+@keyframes ticked { 0% { transform: scale(.4) rotate(-20deg); box-shadow: 0 0 0 0 var(--color-green); } 55% { transform: scale(1.25); } 100% { transform: none; box-shadow: 0 0 0 16px transparent; } }

@@ -1,0 +1,2292 @@
+{
+  "tracks": [
+    {
+      "id": "app",
+      "name": "AI app builder"
+    },
+    {
+      "id": "mle",
+      "name": "ML engineer"
+    },
+    {
+      "id": "res",
+      "name": "Researcher"
+    }
+  ],
+  "stages": [
+    {
+      "id": "found",
+      "name": "Foundations",
+      "short": "Python & tools",
+      "hours": 40,
+      "core": [
+        "app",
+        "mle",
+        "res"
+      ],
+      "why": "Everything in AI is written in Python, and most of the work is loading, cleaning and looking at data.",
+      "topics": [
+        {
+          "title": "Python basics",
+          "detail": "Variables, loops, functions, classes, modules",
+          "body": [
+            "Python is the language of AI. It reads almost like English, and you run it line by line, so you can try ideas fast.",
+            "Store values in variables, repeat work with `for` loops, make decisions with `if`, and package steps into functions with `def`. Indentation (4 spaces) marks which lines belong to a loop or function.",
+            "Lists hold ordered items, and dictionaries map keys to values. You will use both constantly to hold data."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "def average(numbers):\n    return sum(numbers) / len(numbers)\n\nscores = [72, 88, 95, 61]\nstudent = {\"name\": \"Mia\", \"scores\": scores}\n\nfor s in scores:\n    if s >= 80:\n        print(s, \"is a high score\")\n\nprint(student[\"name\"], \"averages\", average(scores))"
+          },
+          "quiz": {
+            "question": "What does indentation do in Python?",
+            "options": [
+              "Makes code run faster",
+              "Marks which lines belong to a loop or function",
+              "Adds a comment",
+              "Nothing, it is only for style"
+            ],
+            "answer": 1,
+            "why": "Python uses indentation instead of braces to group lines into blocks."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "Python runs your file from top to bottom. A variable is a name pointing at a value, and the value has a type: `int`, `float`, `str`, `list`, `dict`, `bool` or `None`. You never declare types; Python works them out when the line runs.",
+                "Indentation is part of the language. The lines under an `if`, `for`, `def` or `class` must be indented by the same amount (four spaces is the convention), and that block ends where the indentation ends.",
+                "A function packages a few lines under a name so you can reuse them, and `return` hands back a result. A class groups data with the functions that work on it. A module is just a `.py` file you can `import`."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "In ML code you will mostly use lists and dictionaries to hold settings and results, `for` loops over files or epochs, and small functions for each step: load, clean, train, evaluate.",
+                "List and dictionary comprehensions, such as `[x * 2 for x in nums if x > 0]`, replace many short loops. f-strings, such as `f\"loss {loss:.3f}\"`, are the easiest way to print results neatly."
+              ]
+            }
+          ],
+          "points": [
+            "Indentation defines blocks, so keep it consistent.",
+            "Lists keep order and allow duplicates; dictionaries map keys to values.",
+            "Write small functions that do one job and return a value.",
+            "`import` loads code from other files and installed packages."
+          ],
+          "mistakes": [
+            "Using a mutable default argument, such as `def f(items=[])`: the same list is shared between calls. Use `None` and create the list inside.",
+            "Mixing tabs and spaces, which causes `IndentationError`.",
+            "Writing `if x = 3` instead of `if x == 3`: one `=` assigns, two compare."
+          ]
+        },
+        {
+          "title": "NumPy",
+          "detail": "Arrays, broadcasting, vectorised maths",
+          "body": [
+            "NumPy gives Python fast arrays of numbers. Instead of looping over a list, you do maths on the whole array at once; this is called vectorisation.",
+            "Every array has a `shape`. A list of 3 numbers has shape `(3,)`; a table of 2 rows and 3 columns has shape `(2, 3)`. Most bugs in AI code are shape mistakes, so print shapes often.",
+            "Broadcasting lets NumPy combine arrays of different shapes, such as adding one row to every row of a table."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import numpy as np\n\na = np.array([1, 2, 3])\nb = np.array([[10, 20, 30],\n              [40, 50, 60]])\n\nprint(a * 2)           # every element doubled\nprint(b.shape)         # (2, 3)\nprint(b + a)           # a is added to each row (broadcasting)\nprint(b.mean(axis=0))  # mean of each column"
+          },
+          "note": "Change `axis=0` to `axis=1` and run again: you get the mean of each row instead.",
+          "quiz": {
+            "question": "What is the shape of `np.zeros((4, 2))`?",
+            "options": [
+              "(2, 4)",
+              "(4, 2)",
+              "(8,)",
+              "(4,)"
+            ],
+            "answer": 1,
+            "why": "The tuple you pass is the shape: 4 rows and 2 columns."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "A NumPy array holds many numbers of the same type in one block of memory. Operations like `a * 2` or `a + b` run in fast compiled code over every element at once, which is called vectorisation. It is often 10 to 100 times faster than a Python loop.",
+                "Every array has a `shape`, such as `(3, 4)` for 3 rows and 4 columns, and a `dtype`, such as `float64`. Broadcasting lets arrays of different shapes combine: adding a shape `(4,)` row to a `(3, 4)` table adds it to every row."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Datasets, images, model weights and embeddings are all arrays. Get used to checking `x.shape` whenever something breaks: most bugs in ML code are shape bugs.",
+                "Use `axis` to choose a direction: `X.mean(axis=0)` averages each column, and `X.mean(axis=1)` averages each row. Boolean masks, such as `X[X > 0]`, select values without a loop."
+              ]
+            }
+          ],
+          "points": [
+            "Prefer whole-array operations to Python loops.",
+            "Check `.shape` and `.dtype` when results look wrong.",
+            "Broadcasting stretches smaller arrays to match larger ones.",
+            "`axis=0` works down columns; `axis=1` works across rows."
+          ],
+          "mistakes": [
+            "Confusing `*` (element by element) with `@` (matrix multiplication).",
+            "Changing a slice and not realising it is a view: `b = a[:2]; b[0] = 9` also changes `a`. Use `.copy()` when you need a separate array.",
+            "Integer arrays silently dropping decimals when you store floats in them."
+          ]
+        },
+        {
+          "title": "pandas",
+          "detail": "DataFrames, joins, grouping, cleaning",
+          "body": [
+            "pandas loads tables (CSV files, spreadsheets, databases) into a DataFrame: rows of records and named columns, like a spreadsheet you control with code.",
+            "You select columns with `df[\"col\"]`, filter rows with a condition, and summarise with `groupby`. Most real AI projects spend more time here, cleaning data, than training models.",
+            "Missing values show up as `NaN`. Find them with `isna()` and decide whether to drop or fill them."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"city\": [\"Paris\", \"Tokyo\", \"Paris\", \"Lima\", \"Tokyo\"],\n    \"sales\": [120, 340, 95, None, 210],\n})\n\nprint(df.isna().sum())               # count missing values\ndf[\"sales\"] = df[\"sales\"].fillna(0)  # fill them with 0\nprint(df[df[\"sales\"] > 100])         # filter rows\nprint(df.groupby(\"city\")[\"sales\"].sum())"
+          },
+          "quiz": {
+            "question": "Which pandas method summarises data per group?",
+            "options": [
+              "filter()",
+              "groupby()",
+              "merge()",
+              "plot()"
+            ],
+            "answer": 1,
+            "why": "`groupby` splits rows into groups so you can sum, count or average each one."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "A DataFrame is a table: each column is a Series with one type and a name, and rows have an index. Select columns with `df[\"price\"]`, rows by condition with `df[df.price > 100]`, and both by label with `df.loc[rows, cols]`.",
+                "`groupby` splits rows into groups, applies a summary like `mean` or `count`, and combines the results. `merge` joins two tables on a shared key column, like a SQL join."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Start every dataset with `df.head()`, `df.info()` and `df.describe()` to see the columns, types and missing values. Then clean: fix types with `astype` or `pd.to_datetime`, handle missing values with `fillna` or `dropna`, and remove duplicates.",
+                "Real projects spend more time here than on models. A clean, well-understood table usually improves results more than a fancier algorithm."
+              ]
+            }
+          ],
+          "points": [
+            "Look at the data first: `head`, `info`, `describe`.",
+            "Filter rows with conditions inside `df[...]`.",
+            "`groupby` + an aggregate summarises by category.",
+            "`merge` combines tables on a key."
+          ],
+          "mistakes": [
+            "Chained assignment like `df[df.x > 0][\"y\"] = 1`, which may not change `df`. Use `df.loc[df.x > 0, \"y\"] = 1`.",
+            "Forgetting that most methods return a new DataFrame: `df.dropna()` alone does nothing to `df`.",
+            "Looping over rows with `iterrows` when a column operation would be far faster."
+          ]
+        },
+        {
+          "title": "Plotting",
+          "detail": "Matplotlib or seaborn for quick charts",
+          "body": [
+            "A chart often shows a problem in data faster than any table: outliers, skew, or a trend you did not expect.",
+            "Matplotlib is the standard plotting library. Create a figure, draw on it with `plot`, `bar`, `scatter` or `hist`, and always label your axes.",
+            "Use a histogram to see how one value is spread out, and a scatter plot to see how two values relate."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(1)\nheights = rng.normal(170, 8, 500)\nweights = heights * 0.9 - 85 + rng.normal(0, 6, 500)\n\nfig, (left, right) = plt.subplots(1, 2, figsize=(9, 3.5))\nleft.hist(heights, bins=25, color=\"#2e6f8e\")\nleft.set_title(\"Histogram of heights\")\nleft.set_xlabel(\"cm\")\n\nright.scatter(heights, weights, s=8, color=\"#e3120b\")\nright.set_title(\"Height vs weight\")\nright.set_xlabel(\"height (cm)\")\nright.set_ylabel(\"weight (kg)\")\nplt.tight_layout()"
+          },
+          "quiz": {
+            "question": "Which chart shows how a single value is spread out?",
+            "options": [
+              "Scatter plot",
+              "Histogram",
+              "Pie chart",
+              "Line chart"
+            ],
+            "answer": 1,
+            "why": "A histogram counts how many values fall into each range."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "Matplotlib draws onto a figure that contains one or more axes (plots). The clearest style is to create them explicitly with `fig, ax = plt.subplots()` and then call methods like `ax.plot`, `ax.scatter`, `ax.hist` and `ax.set_title`.",
+                "seaborn is built on Matplotlib and takes DataFrames directly, so one line such as `sns.boxplot(data=df, x=\"group\", y=\"score\")` gives a good-looking chart."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Pick the chart by question: a line for change over time, a histogram for the spread of one value, a scatter for the relation between two values, and a bar for comparing categories.",
+                "In ML you will plot training and validation loss per epoch to spot overfitting, and look at histograms of features before choosing how to scale them."
+              ]
+            }
+          ],
+          "points": [
+            "Use `fig, ax = plt.subplots()` and draw on `ax`.",
+            "Always label axes and give units.",
+            "Choose the chart type by the question you are asking.",
+            "Plot loss curves for every model you train."
+          ],
+          "mistakes": [
+            "Charts without axis labels, which nobody else can read.",
+            "Using pie charts or 3D charts where a simple bar chart is clearer.",
+            "Plotting thousands of overlapping points without transparency (`alpha=0.3`), which hides where most data is."
+          ]
+        },
+        {
+          "title": "Git and the command line",
+          "detail": "Commit, branch, push; virtual environments",
+          "body": [
+            "Git records every version of your code, so you can experiment freely and go back when something breaks. GitHub hosts your repositories online and shows your work to others.",
+            "The daily loop is: change files, `git add` them, `git commit` with a message, and `git push` to GitHub. Make a branch for each experiment.",
+            "Use a virtual environment for each project so its packages do not clash with other projects. Run these commands in your terminal."
+          ],
+          "example": {
+            "lang": "bash",
+            "runnable": false,
+            "code": "# start a project with its own Python environment\nmkdir my-ai-project && cd my-ai-project\npython3 -m venv .venv\nsource .venv/bin/activate\npip install numpy pandas\n\n# track it with Git\ngit init\ngit add .\ngit commit -m \"First version\"\n\n# try an idea on its own branch\ngit switch -c try-new-model"
+          },
+          "note": "Add `.venv/` to a `.gitignore` file so your environment is never committed.",
+          "quiz": {
+            "question": "Which command saves a snapshot of your staged changes?",
+            "options": [
+              "git add",
+              "git commit",
+              "git push",
+              "git init"
+            ],
+            "answer": 1,
+            "why": "`git add` stages changes; `git commit` records them as a snapshot."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "Git records snapshots of a folder. `git add` chooses which changes go into the next snapshot, and `git commit -m \"message\"` saves it. A branch is a separate line of commits, so you can try an idea without touching working code, then merge it.",
+                "A virtual environment is a private folder of Python packages for one project. Create one with `python -m venv .venv`, activate it, and `pip install` packages into it so projects do not break each other."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Commit small, working steps with clear messages. Push to GitHub to back up your work and show it to others; a portfolio of real projects matters when looking for ML jobs.",
+                "Record packages with `pip freeze > requirements.txt` so anyone can recreate your environment. Keep data files and secrets out of Git with a `.gitignore` file."
+              ]
+            }
+          ],
+          "points": [
+            "add, commit, push: the everyday Git loop.",
+            "Use a branch for each experiment or feature.",
+            "One virtual environment per project.",
+            "Never commit API keys or passwords."
+          ],
+          "mistakes": [
+            "Committing large datasets or model files, which makes the repository huge.",
+            "Installing packages globally, so one project's upgrade breaks another.",
+            "Committing a key or password; once pushed, treat it as leaked and replace it."
+          ]
+        },
+        {
+          "title": "Jupyter notebooks",
+          "detail": "Interactive experiments and sharing results",
+          "body": [
+            "Jupyter notebooks mix code, output, charts and notes in one document. They are the standard place to explore data and try models.",
+            "Code lives in cells. Run a cell with Shift+Enter; variables stay in memory, so later cells can use them. Restart the kernel and run all cells before sharing, to be sure they work in order.",
+            "Google Colab is a free online notebook with GPUs, useful when your laptop is too slow. This example shows why notebooks and NumPy go together: try it and compare the times."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import time\nimport numpy as np\n\nnumbers = list(range(1_000_000))\nstart = time.perf_counter()\ntotal = sum(n * n for n in numbers)\nloop_time = time.perf_counter() - start\n\narr = np.arange(1_000_000, dtype=np.int64)\nstart = time.perf_counter()\ntotal_np = int((arr * arr).sum())\nnumpy_time = time.perf_counter() - start\n\nprint(\"same answer:\", total == total_np)\nprint(f\"loop {loop_time:.3f}s, numpy {numpy_time:.4f}s\")"
+          },
+          "note": "The code boxes on these pages work like notebook cells, except that each run starts fresh.",
+          "quiz": {
+            "question": "What should you do before sharing a notebook?",
+            "options": [
+              "Delete all outputs",
+              "Restart the kernel and run all cells",
+              "Convert it to PDF",
+              "Rename every variable"
+            ],
+            "answer": 1,
+            "why": "Running everything from a fresh start proves the cells work in order."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "A notebook is a list of cells. Code cells run one at a time in a kernel, which is a Python process that keeps every variable in memory between cells. Markdown cells hold notes, headings and formulas.",
+                "Because variables persist, the order you run cells matters, not the order they appear in. The number beside each cell shows when it ran."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Notebooks are great for exploring data and trying models, and for sharing results with charts and notes. Google Colab gives you a free notebook with a GPU in the browser.",
+                "Before sharing, choose Restart and Run All to check the notebook works from top to bottom. When code becomes stable, move it into `.py` files and import it."
+              ]
+            }
+          ],
+          "points": [
+            "Variables live in the kernel until it restarts.",
+            "Run order matters more than cell order.",
+            "Restart and Run All before you share.",
+            "Move finished code into `.py` modules."
+          ],
+          "mistakes": [
+            "Relying on a cell you have since deleted: the notebook works for you but fails for everyone else.",
+            "Very long notebooks that do everything, which are hard to test or reuse.",
+            "Committing notebooks with huge outputs or embedded data to Git."
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Python for Everybody",
+          "url": "https://www.py4e.com/",
+          "note": "Free course for complete beginners"
+        },
+        {
+          "title": "Automate the Boring Stuff",
+          "url": "https://automatetheboringstuff.com/",
+          "note": "Free book of practical scripts"
+        },
+        {
+          "title": "Kaggle Learn: Python & pandas",
+          "url": "https://www.kaggle.com/learn",
+          "note": "Short hands-on micro-courses"
+        }
+      ],
+      "project": "Analyse a public dataset (for example city bike trips) in a notebook and publish three findings with charts.",
+      "lesson": {
+        "title": "Explore a real dataset with pandas",
+        "minutes": 45,
+        "setup": "pip install pandas matplotlib jupyter",
+        "steps": [
+          "Run jupyter notebook and open a new notebook.",
+          "Paste the code into one cell and run it. It downloads a small restaurant tips dataset.",
+          "Read the describe() table: what is the average bill, and the largest tip?",
+          "Look at the bar chart and write one sentence about which day people tip best."
+        ],
+        "code": "import pandas as pd\n\nurl = \"https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv\"\ndf = pd.read_csv(url)\n\nprint(df.head())          # first five rows\nprint(df.describe())      # summary statistics\n\n# New column: tip as a percentage of the bill\ndf[\"tip_pct\"] = df[\"tip\"] / df[\"total_bill\"] * 100\nby_day = df.groupby(\"day\")[\"tip_pct\"].mean().round(1)\nprint(by_day)\n\nby_day.plot(kind=\"bar\", title=\"Average tip % by day\")",
+        "next": [
+          "Do smokers tip more than non-smokers? Group by the smoker column.",
+          "Compare lunch and dinner using the time column.",
+          "Find the three biggest tips with df.nlargest(3, \"tip\")."
+        ],
+        "runnable": true,
+        "packages": [
+          "pandas",
+          "matplotlib"
+        ],
+        "goal": "Load a real public dataset, add a calculated column, summarise it by group and draw a chart: the everyday loop of data work, in about 15 lines.",
+        "explain": [
+          "`pd.read_csv` downloads the restaurant tips table straight from a URL into a DataFrame. `head` shows the first five rows and `describe` gives the count, mean, spread and range of each number column.",
+          "`df[\"tip_pct\"] = df[\"tip\"] / df[\"total_bill\"] * 100` creates a new column for every row at once, with no loop.",
+          "`groupby(\"day\")[\"tip_pct\"].mean()` splits the rows by day, averages the tip percentage in each group and returns one number per day.",
+          "`by_day.plot(kind=\"bar\")` uses pandas' built-in Matplotlib support to turn that result into a bar chart."
+        ],
+        "expected": "Two tables (the first rows and the summary statistics), the average tip percentage for Thur, Fri, Sat and Sun (around 15 to 17%), and a bar chart of those four numbers.",
+        "troubleshoot": [
+          "`URLError` or a timeout: the dataset could not be downloaded. Check your internet connection and run again.",
+          "`KeyError` for a column: names are case-sensitive, so check `df.columns`.",
+          "No chart appears when running a `.py` file on your own computer: add `import matplotlib.pyplot as plt` and `plt.show()` at the end."
+        ]
+      }
+    },
+    {
+      "id": "math",
+      "name": "Math for ML",
+      "short": "Linear algebra, calculus, stats",
+      "hours": 60,
+      "core": [
+        "mle",
+        "res"
+      ],
+      "why": "Models are matrices and gradients. Intuition here makes everything later make sense instead of feeling like magic.",
+      "topics": [
+        {
+          "title": "Vectors and matrices",
+          "detail": "Dot products, matrix multiply, shapes",
+          "body": [
+            "A vector is a list of numbers, such as the features of one house: size, rooms, age. A matrix is a table of numbers, such as many houses, or the weights of a neural network layer.",
+            "The dot product multiplies two vectors element by element and adds the results. It measures how much two vectors point the same way, and it is the core operation of every model.",
+            "Matrix multiplication `A @ B` takes the dot product of each row of A with each column of B. The inner sizes must match: (2, 3) @ (3, 4) gives (2, 4)."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import numpy as np\n\nhouse = np.array([120, 3, 10])         # size, rooms, age\nweights = np.array([2.0, 15.0, -1.5])  # how much each feature matters\nprint(\"score:\", house @ weights)       # dot product\n\nhouses = np.array([[120, 3, 10],\n                   [80, 2, 30],\n                   [200, 5, 2]])\nprint(\"all scores:\", houses @ weights) # (3, 3) @ (3,) -> (3,)\n\nA = np.ones((2, 3))\nB = np.ones((3, 4))\nprint((A @ B).shape)                   # (2, 4)"
+          },
+          "quiz": {
+            "question": "What shape does (5, 3) @ (3, 2) give?",
+            "options": [
+              "(3, 3)",
+              "(5, 2)",
+              "(2, 5)",
+              "An error"
+            ],
+            "answer": 1,
+            "why": "The inner sizes (3 and 3) match and disappear; the outer sizes remain."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "A vector is a list of numbers, such as a data point's features or a word's embedding. The dot product multiplies matching elements and adds them up. It is large when two vectors point the same way, zero when they are at right angles, and negative when they point apart.",
+                "A matrix is a table of numbers that transforms vectors. To multiply A (m by n) by B (n by p), the inner sizes must match (n); the result is m by p, and each entry is the dot product of a row of A with a column of B."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "A whole dataset is a matrix X with one row per example. A linear layer computes `X @ W + b`: every example is multiplied by the same weights in one operation, which is why GPUs, built for matrix maths, make deep learning fast.",
+                "When code fails with a shape error, write down each shape and check that the inner sizes line up."
+              ]
+            }
+          ],
+          "points": [
+            "The dot product measures how aligned two vectors are.",
+            "(m×n) @ (n×p) gives (m×p): inner sizes must match.",
+            "A dataset is a matrix with one row per example.",
+            "Neural network layers are mostly matrix multiplications."
+          ],
+          "mistakes": [
+            "Assuming `A @ B` equals `B @ A`: matrix multiplication is not commutative.",
+            "Mixing up rows and columns; transpose with `.T` when needed.",
+            "Using `*` when you meant a matrix product."
+          ]
+        },
+        {
+          "title": "Eigenvectors and SVD",
+          "detail": "What PCA is actually doing",
+          "body": [
+            "Some directions are special for a matrix: multiplying by the matrix only stretches them, without turning them. These are eigenvectors, and the stretch factor is the eigenvalue.",
+            "The singular value decomposition (SVD) splits any matrix into rotations and stretches. The biggest singular values carry most of the information, which is why you can compress data by keeping only them.",
+            "PCA uses this idea to find the directions in which data varies most, so you can reduce many features to two or three for plotting."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import numpy as np\n\nrng = np.random.default_rng(0)\nx = rng.normal(0, 3, 200)              # 200 points along a diagonal line\ndata = np.column_stack([x, 0.5 * x + rng.normal(0, 0.5, 200)])\ndata = data - data.mean(axis=0)\n\nU, S, Vt = np.linalg.svd(data, full_matrices=False)\nprint(\"singular values:\", S.round(1))\nprint(\"main direction:\", Vt[0].round(2))\nshare = S**2 / (S**2).sum()\nprint(\"variance explained:\", share.round(3))"
+          },
+          "quiz": {
+            "question": "In PCA, which direction comes first?",
+            "options": [
+              "The one with the least variance",
+              "The one with the most variance",
+              "The x axis",
+              "A random one"
+            ],
+            "answer": 1,
+            "why": "PCA orders directions by how much of the data's variation they explain."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "An eigenvector of a square matrix is a direction the matrix only stretches, never turns; its eigenvalue is the stretch factor. For a dataset's covariance matrix, the eigenvectors are the directions in which the data varies, and the eigenvalues say how much.",
+                "Singular value decomposition (SVD) splits any matrix into `U Σ Vᵀ`: rotations and a diagonal of singular values sorted from largest to smallest. Keeping only the largest few gives the best low-rank approximation of the matrix."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "PCA centres the data and uses SVD to find the directions of greatest variance. Projecting onto the top 2 directions lets you plot high-dimensional data; keeping enough directions to explain 95% of the variance compresses features.",
+                "The same idea powers recommendation systems and LoRA fine-tuning, which learns a low-rank update instead of a full weight matrix."
+              ]
+            }
+          ],
+          "points": [
+            "Eigenvectors are directions a matrix only stretches.",
+            "SVD works on any matrix and sorts its directions by importance.",
+            "PCA = centre the data, then SVD.",
+            "Low-rank approximations keep most of the information in far fewer numbers."
+          ],
+          "mistakes": [
+            "Running PCA without centring (and usually scaling) the features first.",
+            "Treating principal components as original features; they are mixtures of all features.",
+            "Keeping too few components and throwing away useful signal."
+          ]
+        },
+        {
+          "title": "Derivatives and the chain rule",
+          "detail": "The heart of backpropagation",
+          "body": [
+            "A derivative tells you how fast an output changes when you nudge an input. If the loss goes up when a weight goes up, you should push that weight down.",
+            "The chain rule handles functions inside functions: the derivative of f(g(x)) is f'(g(x)) times g'(x). A neural network is a long chain of functions, and backpropagation is the chain rule applied layer by layer.",
+            "You can always check a derivative numerically: nudge the input by a tiny amount and see how much the output moves."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "def f(x):\n    return (3 * x + 1) ** 2      # outer: square, inner: 3x + 1\n\ndef df(x):\n    return 2 * (3 * x + 1) * 3   # chain rule: outer' times inner'\n\nx, h = 2.0, 1e-6\nnumeric = (f(x + h) - f(x - h)) / (2 * h)\nprint(\"chain rule:\", df(x))\nprint(\"numeric:   \", round(numeric, 4))"
+          },
+          "quiz": {
+            "question": "Using the chain rule, what is the derivative of (2x)²?",
+            "options": [
+              "2x",
+              "4x",
+              "8x",
+              "4x²"
+            ],
+            "answer": 2,
+            "why": "Outer derivative 2(2x) times inner derivative 2 gives 8x."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "A derivative is the slope of a function at a point: how much the output changes for a tiny change in the input. For `x²` the derivative is `2x`; at x = 3 the slope is 6.",
+                "The chain rule handles functions inside functions: if y = f(g(x)), then dy/dx = f′(g(x)) · g′(x). You multiply the local slopes along the path from input to output."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "A neural network is a long chain of simple functions, and the loss is at the end. Backpropagation applies the chain rule from the loss backwards, layer by layer, to get the slope of the loss with respect to every weight.",
+                "With many inputs, the slopes form a gradient vector, which points in the direction where the function rises fastest. You can check any derivative numerically with `(f(x + h) - f(x - h)) / (2h)`."
+              ]
+            }
+          ],
+          "points": [
+            "A derivative is a slope.",
+            "The chain rule multiplies slopes along a chain of functions.",
+            "Backpropagation is the chain rule applied backwards.",
+            "The gradient points uphill; training goes the other way."
+          ],
+          "mistakes": [
+            "Forgetting the inner derivative: the slope of `(3x + 1)²` is `2(3x + 1) · 3`, not `2(3x + 1)`.",
+            "Using a tiny step like `h = 1e-15` for numeric checks, which gives rounding errors.",
+            "Thinking you must derive gradients by hand; frameworks do it, but understanding helps you debug."
+          ]
+        },
+        {
+          "title": "Gradient descent",
+          "detail": "Following the slope to a minimum",
+          "body": [
+            "Training a model means finding weights that make the loss small. Gradient descent does this by taking small steps downhill: compute the gradient, then move the weights a little in the opposite direction.",
+            "The learning rate sets the step size. Too small and training crawls; too large and the loss bounces around or explodes.",
+            "Real training uses stochastic gradient descent: each step uses a small random batch of data instead of all of it, which is much faster."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "def loss(w):\n    return (w - 4) ** 2      # smallest when w = 4\n\ndef grad(w):\n    return 2 * (w - 4)\n\nfor lr in [0.01, 0.1, 1.1]:\n    w = 0.0\n    for step in range(30):\n        w -= lr * grad(w)\n    print(f\"lr={lr}: w={w:.3f}, loss={loss(w):.3f}\")"
+          },
+          "note": "With lr=1.1 each step overshoots further than the last, so the loss explodes.",
+          "quiz": {
+            "question": "What happens if the learning rate is far too large?",
+            "options": [
+              "Training is slow but safe",
+              "The loss can bounce or explode",
+              "The model gets more accurate",
+              "Nothing changes"
+            ],
+            "answer": 1,
+            "why": "Big steps jump over the minimum and can move further away each time."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "Gradient descent starts with some weights and repeats one step: compute the gradient of the loss, then move the weights a small amount in the opposite direction, `w = w - lr * grad`. The learning rate `lr` sets the step size.",
+                "Stochastic gradient descent uses a small random batch of examples for each step instead of the whole dataset. Each step is noisier but far cheaper, and the noise can even help escape poor regions."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "If the loss goes up or becomes `nan`, the learning rate is probably too large. If it falls very slowly, it may be too small. Plot the loss after every step or epoch.",
+                "Modern optimisers such as Adam adjust the step for each weight automatically, but they are still gradient descent underneath."
+              ]
+            }
+          ],
+          "points": [
+            "Step against the gradient: `w -= lr * grad`.",
+            "The learning rate is the most important setting.",
+            "Mini-batches make each step cheap.",
+            "Watch the loss curve to tune training."
+          ],
+          "mistakes": [
+            "A learning rate so large that the loss explodes.",
+            "Forgetting to scale features, which makes the loss surface stretched and slow to descend.",
+            "Stopping after a fixed number of steps without checking the loss has settled."
+          ]
+        },
+        {
+          "title": "Probability",
+          "detail": "Distributions, Bayes rule, expectation",
+          "body": [
+            "Models rarely know for sure, so they output probabilities: 90% cat, 10% dog. Probability gives you the language to reason about that uncertainty.",
+            "A distribution describes how likely each outcome is. The normal (bell curve) distribution appears everywhere, from measurement noise to the starting weights of networks.",
+            "Bayes' rule updates a belief with new evidence. It explains why a very accurate test for a rare disease still gives many false alarms."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import random\n\nprevalence = 0.01      # 1% of people have the disease\nsensitivity = 0.99     # the test finds 99% of sick people\nfalse_positive = 0.05  # 5% of healthy people also test positive\n\np_positive = sensitivity * prevalence + false_positive * (1 - prevalence)\np_sick = sensitivity * prevalence / p_positive\nprint(f\"P(sick | positive test) = {p_sick:.1%}\")\n\nrandom.seed(0)\nrolls = [random.randint(1, 6) for _ in range(10_000)]\nprint(\"share of sixes:\", rolls.count(6) / len(rolls))"
+          },
+          "quiz": {
+            "question": "A model outputs probabilities for three classes. What must they add up to?",
+            "options": [
+              "0",
+              "1",
+              "100",
+              "It depends on the model"
+            ],
+            "answer": 1,
+            "why": "Probabilities over all possible outcomes always sum to 1."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "A probability distribution says how likely each outcome is. Discrete ones list probabilities that add up to 1, like a fair die; continuous ones, like the normal (bell) curve, describe densities. The expectation is the long-run average outcome.",
+                "Bayes' rule updates a belief with evidence: P(A | B) = P(B | A) · P(A) / P(B). It explains why a positive test for a rare disease often still means you are probably healthy: the prior P(A) is small."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Classifiers output probabilities, and their loss functions come from probability: cross-entropy is the negative log-probability of the right answer. Language models are probability distributions over the next token.",
+                "Simulating with random numbers is a practical way to check your reasoning: generate many samples and count."
+              ]
+            }
+          ],
+          "points": [
+            "Probabilities of all outcomes add up to 1.",
+            "Expectation is the long-run average.",
+            "Bayes' rule combines a prior with evidence.",
+            "Model outputs and losses are built on probability."
+          ],
+          "mistakes": [
+            "Confusing P(A | B) with P(B | A).",
+            "Ignoring base rates when something is rare.",
+            "Treating a classifier's score as a calibrated probability without checking."
+          ]
+        },
+        {
+          "title": "Statistics",
+          "detail": "Sampling, variance, hypothesis tests, bias",
+          "body": [
+            "Statistics turns a sample into conclusions about the wider world. The mean and median describe the centre; the standard deviation describes the spread.",
+            "Any score you measure on a test set is an estimate with noise. A confidence interval shows how much it could move with a different sample.",
+            "Watch for bias: if your training data under-represents some people or situations, the model will be worse for them, however good its average score looks."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import numpy as np\n\nrng = np.random.default_rng(42)\ncorrect = rng.random(200) < 0.85   # 200 test answers, about 85% right\nprint(\"accuracy:\", correct.mean())\n\n# bootstrap: resample the test set many times\nscores = [rng.choice(correct, size=correct.size).mean() for _ in range(2000)]\nlow, high = np.percentile(scores, [2.5, 97.5])\nprint(f\"95% interval: {low:.3f} to {high:.3f}\")"
+          },
+          "quiz": {
+            "question": "Your model scores 85% on 200 test examples. What does a 95% confidence interval tell you?",
+            "options": [
+              "The model is right 95% of the time",
+              "The range the true accuracy probably lies in",
+              "The accuracy on training data",
+              "That the test set is too small"
+            ],
+            "answer": 1,
+            "why": "It shows how far the score could move if you tested on a different sample."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "Statistics reasons from a sample to the wider population. The mean and standard deviation summarise a sample; the standard error, about `std / sqrt(n)`, says how much the sample mean would vary if you collected the data again.",
+                "A hypothesis test asks whether a difference could be chance. The p-value is the probability of a result at least this extreme if there were really no difference; a small one is evidence against 'no difference'."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "When you compare two models, give a confidence interval or repeat with several random seeds or folds; a 0.5% gain on a small test set may be noise.",
+                "Bias in how data was collected cannot be fixed by more data of the same kind: if a dataset under-represents a group, the model will usually be worse for that group."
+              ]
+            }
+          ],
+          "points": [
+            "Larger samples give more precise estimates.",
+            "A p-value is not the probability that your idea is true.",
+            "Report uncertainty, not just one score.",
+            "Sampling bias carries straight into models."
+          ],
+          "mistakes": [
+            "Testing many ideas and reporting only the one with p < 0.05.",
+            "Declaring a winner from a single run with one random seed.",
+            "Confusing statistical significance with practical importance."
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "3Blue1Brown: linear algebra & calculus",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "note": "Visual intuition videos"
+        },
+        {
+          "title": "Mathematics for Machine Learning",
+          "url": "https://mml-book.github.io/",
+          "note": "Free book, the standard reference"
+        },
+        {
+          "title": "Khan Academy statistics",
+          "url": "https://www.khanacademy.org/math/statistics-probability",
+          "note": "Practice problems with hints"
+        }
+      ],
+      "project": "Implement linear regression with gradient descent in pure NumPy and plot the loss falling.",
+      "lesson": {
+        "title": "Gradient descent by hand",
+        "minutes": 40,
+        "setup": "pip install numpy",
+        "steps": [
+          "Read the code first: it makes noisy points around the line y = 3x + 4.",
+          "Run it and watch the loss shrink every 400 steps.",
+          "Check that the learned w and b end up close to 3 and 4.",
+          "Change lr to 0.05 and run again. What happens to the loss, and why?"
+        ],
+        "code": "import numpy as np\n\nrng = np.random.default_rng(0)\nX = rng.uniform(0, 10, 100)\ny = 3 * X + 4 + rng.normal(0, 2, 100)   # true slope 3, intercept 4\n\nw, b, lr = 0.0, 0.0, 0.01\nfor step in range(2000):\n    pred = w * X + b\n    err = pred - y\n    loss = (err ** 2).mean()            # mean squared error\n    dw = 2 * (err * X).mean()           # derivative of loss w.r.t. w\n    db = 2 * err.mean()                 # derivative of loss w.r.t. b\n    w -= lr * dw                        # step downhill\n    b -= lr * db\n    if step % 400 == 0:\n        print(f\"step {step}: loss={loss:.2f}  w={w:.2f}  b={b:.2f}\")\n\nprint(\"learned:\", round(w, 2), round(b, 2))",
+        "next": [
+          "Plot the loss for every step with matplotlib.",
+          "Compare your answer with np.polyfit(X, y, 1).",
+          "Add a second feature and write the update with matrix maths (X @ w)."
+        ],
+        "runnable": true,
+        "packages": [
+          "numpy"
+        ],
+        "goal": "Write gradient descent yourself with NumPy to fit a straight line, so the update rule behind every neural network stops being magic.",
+        "explain": [
+          "The data comes from y = 3x + 4 plus noise, so you know the right answer in advance and can check the result.",
+          "Each step predicts with the current `w` and `b`, measures the mean squared error, and computes its gradient with the formulas from the derivatives topic.",
+          "The update `w -= lr * dw` moves each parameter a small step downhill. After enough steps they settle near 3 and 4."
+        ],
+        "expected": "The loss falls quickly and then levels off, and the learned values print close to 3 and 4 (not exactly, because of the noise).",
+        "troubleshoot": [
+          "The loss grows or prints `nan` after you edit the code: lower the learning rate back to 0.01.",
+          "The values barely change: raise the number of steps or the learning rate.",
+          "With `lr = 0.05` the loss grows to huge numbers: the steps overshoot the minimum and bounce further out each time. This is the point of the last step in the lesson."
+        ]
+      }
+    },
+    {
+      "id": "ml",
+      "name": "Classical ML",
+      "short": "scikit-learn",
+      "hours": 60,
+      "core": [
+        "mle",
+        "res"
+      ],
+      "why": "Most real business problems on tables are still solved best with these models, and they teach how to evaluate anything.",
+      "topics": [
+        {
+          "title": "Supervised learning",
+          "detail": "Linear and logistic regression, k-NN",
+          "body": [
+            "In supervised learning you give the model examples with the right answer (labels), and it learns to predict the answer for new examples.",
+            "Regression predicts a number, such as a price. Classification predicts a category, such as spam or not spam. Linear and logistic regression are the simplest models for each, and good baselines.",
+            "In scikit-learn every model works the same way: create it, call `fit(X, y)` on training data, then `predict(X)` on new data."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX, y = load_iris(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=0)\n\nfor model in [LogisticRegression(max_iter=500), KNeighborsClassifier(n_neighbors=5)]:\n    model.fit(X_tr, y_tr)\n    print(type(model).__name__, \"accuracy:\", round(model.score(X_te, y_te), 3))\n\nprint(\"prediction for a new flower:\", model.predict([[5.1, 3.5, 1.4, 0.2]]))"
+          },
+          "quiz": {
+            "question": "Predicting tomorrow's temperature in degrees is…",
+            "options": [
+              "Classification",
+              "Regression",
+              "Clustering",
+              "Not machine learning"
+            ],
+            "answer": 1,
+            "why": "The answer is a number, so it is regression."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "Supervised learning learns from examples that have the right answer attached. Regression predicts a number (a house price); classification predicts a category (spam or not spam).",
+                "Linear regression fits a weighted sum of the features. Logistic regression passes that sum through a sigmoid to get a probability between 0 and 1. k-nearest neighbours stores the training set and predicts from the k most similar examples."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Every scikit-learn model has the same two methods: `fit(X, y)` to learn and `predict(X)` to use it, so you can swap models with one line.",
+                "Always start with a simple baseline, such as logistic regression or even predicting the most common class. It tells you whether a complex model is actually helping."
+              ]
+            }
+          ],
+          "points": [
+            "Regression predicts numbers; classification predicts categories.",
+            "Logistic regression outputs a probability.",
+            "k-NN needs scaled features because it measures distances.",
+            "Start with a simple baseline."
+          ],
+          "mistakes": [
+            "Using linear regression for a yes/no target.",
+            "Running k-NN on unscaled features, so one large-valued feature dominates the distance.",
+            "Judging a model on the data it was trained on."
+          ]
+        },
+        {
+          "title": "Trees and ensembles",
+          "detail": "Decision trees, random forests, gradient boosting",
+          "body": [
+            "A decision tree asks a series of yes/no questions about the features, like a flowchart, and is easy to explain.",
+            "One deep tree memorises its training data. Ensembles fix this: a random forest averages many trees trained on random samples, and gradient boosting adds trees one by one, each fixing the last one's mistakes.",
+            "For tables of data, gradient-boosted trees (XGBoost, LightGBM) are often the strongest models, stronger than neural networks."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier\n\nX, y = load_wine(return_X_y=True)\nmodels = {\n    \"one tree\": DecisionTreeClassifier(random_state=0),\n    \"random forest\": RandomForestClassifier(n_estimators=200, random_state=0),\n    \"gradient boosting\": GradientBoostingClassifier(random_state=0),\n}\nfor name, m in models.items():\n    print(f\"{name:18} {cross_val_score(m, X, y, cv=5).mean():.3f}\")"
+          },
+          "quiz": {
+            "question": "How does a random forest make its prediction?",
+            "options": [
+              "It uses the single best tree",
+              "It combines the votes of many trees",
+              "It draws a straight line",
+              "It asks the user"
+            ],
+            "answer": 1,
+            "why": "Averaging many different trees cancels out their individual mistakes."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "A tree splits the data on the feature and threshold that best separate the classes, for example `petal length < 2.5`, then repeats inside each branch. Each leaf predicts the most common class of its training examples.",
+                "A random forest trains each tree on a random sample of rows and considers a random subset of features at each split, then averages the votes. Gradient boosting builds shallow trees in sequence, each one fitted to the errors of the trees before it."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Trees need no feature scaling and handle mixed feature types well. Random forests work well with default settings; gradient boosting is often more accurate but needs tuning of the learning rate, number of trees and depth.",
+                "`feature_importances_` gives a rough ranking of which features the trees used most, a useful first look at what drives predictions."
+              ]
+            }
+          ],
+          "points": [
+            "Trees split data with simple yes/no questions.",
+            "Forests average many varied trees to reduce overfitting.",
+            "Boosting adds trees that fix earlier mistakes.",
+            "Tree models need no feature scaling."
+          ],
+          "mistakes": [
+            "Letting a single tree grow without a depth limit, so it memorises the training data.",
+            "Treating feature importance as proof of cause and effect.",
+            "Using too high a learning rate in gradient boosting."
+          ]
+        },
+        {
+          "title": "Unsupervised learning",
+          "detail": "k-means, PCA, clustering",
+          "body": [
+            "Unsupervised learning finds structure in data without labels, such as groups of similar customers.",
+            "k-means picks k centres and assigns each point to the nearest one, moving the centres until they settle. You choose k; try several and compare.",
+            "PCA squeezes many features into a few while keeping as much variation as possible, which helps you plot and understand data."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import make_blobs\nfrom sklearn.cluster import KMeans\n\nX, _ = make_blobs(n_samples=300, centers=3, random_state=7)\nkm = KMeans(n_clusters=3, n_init=10, random_state=0).fit(X)\n\nprint(\"cluster sizes:\", np.bincount(km.labels_))\nplt.scatter(X[:, 0], X[:, 1], c=km.labels_, s=10, cmap=\"viridis\")\nplt.scatter(*km.cluster_centers_.T, c=\"red\", marker=\"x\", s=120)\nplt.title(\"k-means found 3 groups\")"
+          },
+          "quiz": {
+            "question": "What does k-means need you to choose?",
+            "options": [
+              "The labels",
+              "The number of clusters",
+              "The learning rate",
+              "The test set"
+            ],
+            "answer": 1,
+            "why": "k is the number of clusters, and you set it."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "Unsupervised learning finds structure in data without labels. k-means places k centres, assigns each point to its nearest centre, moves each centre to the mean of its points, and repeats until nothing changes.",
+                "PCA, from the math stage, reduces many features to a few directions that keep most of the variation, which helps with plotting and can speed up other models."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Clustering is used for customer segments, grouping documents and finding unusual points. You have to choose k: try several values and compare the inertia (the 'elbow') or the silhouette score.",
+                "Scale features first, and look at real examples from each cluster to decide whether the groups mean something."
+              ]
+            }
+          ],
+          "points": [
+            "No labels: the algorithm finds the groups.",
+            "k-means alternates between assigning points and moving centres.",
+            "You choose k; try several values.",
+            "Inspect clusters by eye before trusting them."
+          ],
+          "mistakes": [
+            "Forgetting to scale features before k-means.",
+            "Assuming clusters are real categories just because the algorithm found them.",
+            "Using k-means on long, curved or very uneven groups, which it handles poorly."
+          ]
+        },
+        {
+          "title": "Evaluation",
+          "detail": "Train/test splits, cross-validation, precision and recall",
+          "body": [
+            "Never judge a model on the data it trained on. Hold back a test set, or use cross-validation, which trains and tests on several different splits and averages the scores.",
+            "Accuracy can mislead. If 99% of emails are not spam, a model that always says 'not spam' is 99% accurate and useless.",
+            "Precision asks: of the items flagged, how many were right? Recall asks: of the real cases, how many did we catch? A confusion matrix shows all four counts."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "from sklearn.metrics import confusion_matrix, precision_score, recall_score, accuracy_score\n\nactual    = [1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]\npredicted = [1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\n\nprint(\"accuracy: \", accuracy_score(actual, predicted))\nprint(\"precision:\", precision_score(actual, predicted))\nprint(\"recall:   \", recall_score(actual, predicted))\nprint(confusion_matrix(actual, predicted))"
+          },
+          "note": "Accuracy is 85%, yet the model caught only half of the real cases: recall is 0.5.",
+          "quiz": {
+            "question": "A fraud model catches 30 of 100 real frauds. What is its recall?",
+            "options": [
+              "0.3",
+              "0.7",
+              "1.0",
+              "Cannot tell"
+            ],
+            "answer": 0,
+            "why": "Recall is the share of real cases found: 30 / 100."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "Hold back a test set that the model never sees while you build it, and use it once at the end. While choosing models and settings, use cross-validation: split the training data into k folds, train on k − 1 and score on the remaining fold, k times.",
+                "Accuracy can mislead when classes are unbalanced. Precision is the share of predicted positives that are correct; recall is the share of real positives that were found. F1 combines the two."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Choose the metric from the cost of mistakes. Missing a cancer case is worse than a false alarm, so recall matters more there; a spam filter that hides real email is worse than letting spam through, so precision matters more there.",
+                "A confusion matrix shows every kind of right and wrong prediction at once and is the best place to start."
+              ]
+            }
+          ],
+          "points": [
+            "Keep a test set aside until the very end.",
+            "Use cross-validation to compare models.",
+            "Precision: how many alarms are real. Recall: how many real cases you caught.",
+            "Pick the metric from the cost of each mistake."
+          ],
+          "mistakes": [
+            "Tuning settings against the test set, which makes its score too optimistic.",
+            "Reporting 99% accuracy on data where 99% of examples are one class.",
+            "Splitting time-series data randomly, so the model sees the future."
+          ]
+        },
+        {
+          "title": "Overfitting",
+          "detail": "Bias-variance trade-off, regularisation",
+          "body": [
+            "A model overfits when it learns the noise in its training data instead of the real pattern. It scores brilliantly in training and poorly on new data.",
+            "Simple models underfit (high bias); very flexible ones overfit (high variance). The goal is the sweet spot in between.",
+            "Regularisation adds a penalty for complexity. More data, simpler models and early stopping also reduce overfitting."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import numpy as np\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import PolynomialFeatures\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_squared_error\n\nrng = np.random.default_rng(0)\nx = rng.uniform(0, 1, 40).reshape(-1, 1)\ny = np.sin(2 * np.pi * x).ravel() + rng.normal(0, 0.2, 40)\nx_tr, y_tr, x_te, y_te = x[:25], y[:25], x[25:], y[25:]\n\nfor degree in [1, 4, 15]:\n    model = make_pipeline(PolynomialFeatures(degree), LinearRegression()).fit(x_tr, y_tr)\n    tr = mean_squared_error(y_tr, model.predict(x_tr))\n    te = mean_squared_error(y_te, model.predict(x_te))\n    print(f\"degree {degree:2}: train error {tr:.3f}  test error {te:.3f}\")"
+          },
+          "quiz": {
+            "question": "Training error is very low but test error is high. This is…",
+            "options": [
+              "Underfitting",
+              "Overfitting",
+              "A good model",
+              "Normal for every model"
+            ],
+            "answer": 1,
+            "why": "The model memorised the training data instead of learning the pattern."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "A model that is too simple underfits: it is wrong on training and test data alike (high bias). A model that is too flexible overfits: it is excellent on training data and worse on new data (high variance).",
+                "Regularisation adds a penalty for complexity. L2 (ridge) shrinks all weights towards zero; L1 (lasso) can set some exactly to zero. For trees, limiting depth or leaf size does the same job, and in neural networks dropout and early stopping do."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Compare training and validation scores. A big gap means overfitting: add data, regularise, or simplify. Both low means underfitting: add features or use a more flexible model.",
+                "Learning curves, which plot both scores as the training set grows, show which problem you have and whether more data would help."
+              ]
+            }
+          ],
+          "points": [
+            "Underfitting: bad everywhere. Overfitting: good on training data only.",
+            "A big train/validation gap signals overfitting.",
+            "Regularisation trades a little training fit for better generalisation.",
+            "More data is often the best cure for overfitting."
+          ],
+          "mistakes": [
+            "Celebrating a near-perfect training score.",
+            "Adding complexity when the model is already overfitting.",
+            "Choosing the regularisation strength without cross-validation."
+          ]
+        },
+        {
+          "title": "Feature engineering",
+          "detail": "Encoding, scaling, pipelines",
+          "body": [
+            "Models only see numbers, so you turn raw data into useful features: encode categories, scale numbers, and create new columns such as price per square metre.",
+            "One-hot encoding turns a category like city into separate 0/1 columns. Scaling puts numbers on a similar range so no feature dominates just because of its units.",
+            "A scikit-learn Pipeline keeps these steps together with the model, so the same steps run in training and prediction, and test data never leaks into training."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.linear_model import LinearRegression\n\ndf = pd.DataFrame({\n    \"area\": [50, 80, 120, 65, 95, 150],\n    \"city\": [\"Lyon\", \"Paris\", \"Paris\", \"Lyon\", \"Nice\", \"Paris\"],\n    \"price\": [150, 400, 610, 190, 330, 760],\n})\nprep = ColumnTransformer([\n    (\"num\", StandardScaler(), [\"area\"]),\n    (\"cat\", OneHotEncoder(sparse_output=False), [\"city\"]),\n])\nmodel = make_pipeline(prep, LinearRegression()).fit(df[[\"area\", \"city\"]], df[\"price\"])\n\nnew = pd.DataFrame({\"area\": [100], \"city\": [\"Lyon\"]})\nprint(\"predicted price:\", model.predict(new).round(0))\nprint(prep.transform(df[[\"area\", \"city\"]]).round(2))"
+          },
+          "quiz": {
+            "question": "Why put preprocessing inside a Pipeline?",
+            "options": [
+              "It makes the model bigger",
+              "The same steps run in training and prediction, without leaking test data",
+              "It removes the need for test data",
+              "Every model requires it"
+            ],
+            "answer": 1,
+            "why": "A pipeline learns scaling and encoding from training data only, then reuses them."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "Models need numbers. Categories become numbers with one-hot encoding (one 0/1 column per category). Numbers are put on similar scales with standardisation (subtract the mean, divide by the standard deviation) or min-max scaling.",
+                "New features often help more than a new model: ratios (price per square metre), dates split into day of week and month, or counts per customer."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Put every step in a scikit-learn `Pipeline` with a `ColumnTransformer`, so the exact same transformations happen in training, in cross-validation and in production.",
+                "Fit scalers and encoders on the training data only. Fitting them on all the data leaks information from the test set into training."
+              ]
+            }
+          ],
+          "points": [
+            "One-hot encode categories; scale numbers for linear and distance models.",
+            "Good features often beat a fancier model.",
+            "Pipelines keep preprocessing and model together.",
+            "Fit preprocessing on training data only."
+          ],
+          "mistakes": [
+            "Scaling the whole dataset before splitting, which leaks test information.",
+            "Encoding categories as 1, 2, 3, which tells the model they have an order.",
+            "Including a feature that is only known after the thing you are predicting."
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Machine Learning Specialization",
+          "url": "https://www.coursera.org/specializations/machine-learning-introduction",
+          "note": "Andrew Ng, free to audit"
+        },
+        {
+          "title": "scikit-learn user guide",
+          "url": "https://scikit-learn.org/stable/user_guide.html",
+          "note": "Clear docs with examples"
+        },
+        {
+          "title": "Kaggle competitions",
+          "url": "https://www.kaggle.com/competitions",
+          "note": "Practise on real data"
+        }
+      ],
+      "project": "Enter a Kaggle \"Getting Started\" competition and beat your own baseline by 3 points with better features.",
+      "lesson": {
+        "title": "Train and compare two classifiers",
+        "minutes": 45,
+        "setup": "pip install scikit-learn",
+        "steps": [
+          "Run the code. It uses a built-in medical dataset of 569 tumour measurements.",
+          "Compare the two cross-validation scores: which model wins?",
+          "Read the classification report. Recall for class 0 shows how many malignant cases were caught.",
+          "Explain in one sentence why we scale features for logistic regression but not for the forest."
+        ],
+        "code": "from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import classification_report\n\nX, y = load_breast_cancer(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y)\n\nmodels = {\n    \"logistic\": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),\n    \"forest\": RandomForestClassifier(n_estimators=200, random_state=42),\n}\nfor name, model in models.items():\n    scores = cross_val_score(model, X_tr, y_tr, cv=5)\n    print(f\"{name}: cross-validation accuracy {scores.mean():.3f}\")\n\nbest = models[\"logistic\"].fit(X_tr, y_tr)\nprint(classification_report(y_te, best.predict(X_te)))",
+        "next": [
+          "Add GradientBoostingClassifier and compare it too.",
+          "Print a confusion matrix with sklearn.metrics.confusion_matrix.",
+          "Use the forest's feature_importances_ to find the five most useful features."
+        ],
+        "runnable": true,
+        "packages": [
+          "scikit-learn"
+        ],
+        "goal": "Train two very different classifiers on a real medical dataset, compare them fairly with cross-validation, and read a full classification report.",
+        "explain": [
+          "`train_test_split` holds back 20% of the data as a test set. `stratify=y` keeps the same share of each class in both parts.",
+          "The logistic model is a pipeline: `StandardScaler` first, then the classifier, so scaling is learned inside each cross-validation fold. The random forest needs no scaling.",
+          "`cross_val_score(..., cv=5)` trains each model five times on different folds of the training data and prints the average accuracy, a fairer comparison than a single split.",
+          "Finally the logistic model is trained on all the training data and scored once on the untouched test set with `classification_report`."
+        ],
+        "expected": "Both models score around 95% or higher in cross-validation, and the report shows precision, recall and F1 for class 0 (malignant) and class 1 (benign).",
+        "troubleshoot": [
+          "`ConvergenceWarning` from logistic regression: the features were not scaled, or `max_iter` is too low. Keep the scaler in the pipeline.",
+          "Slightly different scores on your computer: library versions differ. Small changes in the third decimal are normal.",
+          "To see which classes get confused, add `from sklearn.metrics import confusion_matrix`."
+        ]
+      }
+    },
+    {
+      "id": "dl",
+      "name": "Deep learning",
+      "short": "Neural nets & PyTorch",
+      "hours": 90,
+      "core": [
+        "app",
+        "mle",
+        "res"
+      ],
+      "why": "Neural networks power vision, speech and language. Knowing how they train lets you debug and fine-tune them.",
+      "topics": [
+        {
+          "title": "Neurons and layers",
+          "detail": "Activations, forward pass, loss functions",
+          "body": [
+            "A neuron takes inputs, multiplies each by a weight, adds them up with a bias, and passes the total through an activation function such as ReLU, which keeps positives and turns negatives into zero.",
+            "A layer is many neurons side by side, which is just a matrix multiplication. A network stacks layers, so each one builds on the patterns found by the last.",
+            "The final layer gives raw scores (logits). Softmax turns them into probabilities that add up to 1, and the cross-entropy loss measures how wrong they are."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import numpy as np\n\nrng = np.random.default_rng(0)\nx = np.array([0.5, -1.2, 3.0])                  # one input with 3 features\n\nW1, b1 = rng.normal(size=(3, 4)), np.zeros(4)   # layer 1: 3 -> 4\nW2, b2 = rng.normal(size=(4, 2)), np.zeros(2)   # layer 2: 4 -> 2 classes\n\nrelu = lambda z: np.maximum(0, z)\nhidden = relu(x @ W1 + b1)\nlogits = hidden @ W2 + b2\nprobs = np.exp(logits) / np.exp(logits).sum()   # softmax\n\nprint(\"hidden:\", hidden.round(2))\nprint(\"probabilities:\", probs.round(3))\nprint(\"cross-entropy if the true class is 1:\", round(-np.log(probs[1]), 3))"
+          },
+          "quiz": {
+            "question": "What does ReLU do to a negative input?",
+            "options": [
+              "Doubles it",
+              "Makes it zero",
+              "Makes it positive",
+              "Leaves it unchanged"
+            ],
+            "answer": 1,
+            "why": "ReLU outputs max(0, x)."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "A neuron computes a weighted sum of its inputs plus a bias, then applies an activation function. A layer is many neurons side by side, which is one matrix multiplication: `x @ W + b`.",
+                "Activations such as ReLU (`max(0, x)`) add the bends that let stacked layers learn curved patterns; without them, many layers collapse into one linear function. The forward pass runs the input through every layer to a prediction, and the loss function scores it."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Match the last layer and loss to the task: one output and mean squared error for regression; one output per class with cross-entropy for classification. PyTorch's `CrossEntropyLoss` expects raw scores (logits) and applies softmax itself.",
+                "Start small: a network with one or two hidden layers is enough for many table and small-image problems."
+              ]
+            }
+          ],
+          "points": [
+            "A layer is a matrix multiplication plus an activation.",
+            "Activations let networks learn non-linear patterns.",
+            "The forward pass produces predictions; the loss scores them.",
+            "Choose the output layer and loss from the task."
+          ],
+          "mistakes": [
+            "Applying softmax before `CrossEntropyLoss`, which applies it again.",
+            "Leaving out activations between layers.",
+            "Building a huge network before a small one works."
+          ]
+        },
+        {
+          "title": "Backpropagation",
+          "detail": "Build a tiny autograd engine yourself",
+          "body": [
+            "Backpropagation computes how much each weight contributed to the loss. It runs the chain rule backwards through the network, from the loss to the first layer.",
+            "Each step multiplies the incoming gradient by the local derivative of that operation. Libraries like PyTorch do this automatically (autograd), but writing it once by hand makes everything else clear.",
+            "After backpropagation every weight has a gradient, and an optimiser such as SGD or Adam uses it to update the weight."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import numpy as np\n\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])\ny = np.array([0, 1, 1, 1])                 # the OR function\n\nw, b, lr = np.zeros(2), 0.0, 1.0\nsigmoid = lambda z: 1 / (1 + np.exp(-z))\n\nfor epoch in range(500):\n    p = sigmoid(X @ w + b)                 # forward pass\n    loss = -np.mean(y * np.log(p + 1e-9) + (1 - y) * np.log(1 - p + 1e-9))\n    dz = (p - y) / len(y)                  # backward: d loss / d z\n    w -= lr * (X.T @ dz)                   # chain rule to the weights\n    b -= lr * dz.sum()\n    if epoch % 100 == 0:\n        print(f\"epoch {epoch}: loss {loss:.3f}\")\n\nprint(\"predictions:\", sigmoid(X @ w + b).round(2))"
+          },
+          "quiz": {
+            "question": "Which direction does backpropagation run?",
+            "options": [
+              "From the input to the output",
+              "From the loss back to the first layer",
+              "In a random order",
+              "Only through the last layer"
+            ],
+            "answer": 1,
+            "why": "Gradients flow backwards from the loss, layer by layer."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "During the forward pass, each operation remembers its inputs. Backpropagation starts at the loss with a gradient of 1 and walks the graph backwards, using the chain rule to pass gradients to each input, until every weight has its gradient.",
+                "Gradients from different paths add up. That is why a value used twice, such as a weight shared across positions, collects gradient from both uses."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "PyTorch does this automatically: `loss.backward()` fills `.grad` on every parameter. Gradients accumulate between calls, so you must clear them with `optimizer.zero_grad()` before each step.",
+                "If training stalls, look at the gradients. Values near zero (vanishing) or huge values (exploding) explain many failures and are fixed with better activations, normalisation or gradient clipping."
+              ]
+            }
+          ],
+          "points": [
+            "Backpropagation is the chain rule run backwards through the graph.",
+            "Gradients from different paths add together.",
+            "`loss.backward()` computes gradients; `zero_grad()` clears them.",
+            "Very small or very large gradients signal training problems."
+          ],
+          "mistakes": [
+            "Forgetting `zero_grad()`, so gradients from earlier batches pile up.",
+            "Computing values with plain Python numbers or NumPy inside the model, which breaks the gradient chain.",
+            "Calling `backward()` twice on the same graph without `retain_graph=True`."
+          ]
+        },
+        {
+          "title": "PyTorch",
+          "detail": "Tensors, modules, datasets, training loops",
+          "body": [
+            "PyTorch is the most popular deep learning library. Its tensors are like NumPy arrays that can run on a GPU and remember how they were computed, so `loss.backward()` fills in every gradient for you.",
+            "You build models from `nn.Module` layers, and every training loop has the same five steps: forward pass, loss, zero the gradients, backward, step.",
+            "PyTorch does not run in a web browser, so run this example on your computer or in Google Colab."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": false,
+            "code": "import torch\nfrom torch import nn\n\nX = torch.tensor([[0., 0.], [0., 1.], [1., 0.], [1., 1.]])\ny = torch.tensor([[0.], [1.], [1.], [0.]])        # XOR needs a hidden layer\n\nmodel = nn.Sequential(nn.Linear(2, 8), nn.ReLU(), nn.Linear(8, 1))\nopt = torch.optim.Adam(model.parameters(), lr=0.05)\nloss_fn = nn.BCEWithLogitsLoss()\n\nfor step in range(500):\n    loss = loss_fn(model(X), y)   # 1. forward  2. loss\n    opt.zero_grad()               # 3. clear old gradients\n    loss.backward()               # 4. backpropagation\n    opt.step()                    # 5. update the weights\n\nprint(torch.sigmoid(model(X)).round(decimals=2))"
+          },
+          "quiz": {
+            "question": "What does `loss.backward()` do?",
+            "options": [
+              "Updates the weights",
+              "Computes the gradients",
+              "Resets the model",
+              "Loads the data"
+            ],
+            "answer": 1,
+            "why": "It runs backpropagation; `opt.step()` then updates the weights."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "A tensor is PyTorch's array: like a NumPy array, but it can live on a GPU and track gradients. A model is a class that extends `nn.Module`, creates its layers in `__init__`, and connects them in `forward`.",
+                "A `Dataset` returns one example at a time; a `DataLoader` groups examples into shuffled batches. The training loop is always the same five lines: forward, loss, `zero_grad`, `backward`, `step`."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Call `model.train()` before training and `model.eval()` plus `torch.no_grad()` when evaluating, so dropout and batch norm behave correctly and no memory is wasted on gradients.",
+                "Move the model and each batch to the same device with `.to(device)`, where `device` is `\"cuda\"` on an NVIDIA GPU, `\"mps\"` on an Apple Silicon Mac, or `\"cpu\"`."
+              ]
+            }
+          ],
+          "points": [
+            "Tensors are arrays that can use a GPU and track gradients.",
+            "Models subclass `nn.Module` and define `forward`.",
+            "DataLoader batches and shuffles your data.",
+            "The training loop: forward, loss, zero_grad, backward, step."
+          ],
+          "mistakes": [
+            "Model on the GPU and data on the CPU (or the reverse), causing a device error.",
+            "Forgetting `model.eval()` when measuring accuracy.",
+            "Shuffling the test loader and then comparing predictions to labels in the wrong order."
+          ]
+        },
+        {
+          "title": "CNNs",
+          "detail": "Convolutions for images; transfer learning",
+          "body": [
+            "Convolutional neural networks (CNNs) are built for images. A small filter (kernel) slides across the image and responds to a pattern such as an edge, wherever it appears.",
+            "Early layers detect edges and colours; deeper layers combine them into textures, parts and objects. Pooling shrinks the image so later layers see a wider area.",
+            "In practice you rarely train a CNN from scratch: transfer learning starts from a model trained on millions of images and fine-tunes it on yours."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import numpy as np\n\nimage = np.zeros((6, 6))\nimage[:, 3:] = 1                 # dark left half, bright right half\n\nkernel = np.array([[-1, 0, 1],   # responds to a dark-to-bright change\n                   [-1, 0, 1],\n                   [-1, 0, 1]])\n\nout = np.zeros((4, 4))\nfor i in range(4):\n    for j in range(4):\n        out[i, j] = (image[i:i+3, j:j+3] * kernel).sum()\n\nprint(\"image:\\n\", image)\nprint(\"edge map:\\n\", out)"
+          },
+          "quiz": {
+            "question": "Why does a CNN's filter slide across the whole image?",
+            "options": [
+              "To save memory",
+              "To find the same pattern wherever it appears",
+              "To blur the image",
+              "To change its colours"
+            ],
+            "answer": 1,
+            "why": "The same weights are reused at every position, so a cat ear is found anywhere."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "A convolution slides a small filter, for example 3×3 pixels, across an image and computes a weighted sum at each position. Early filters learn edges and colours; deeper layers combine them into textures, parts and whole objects.",
+                "The same filter is reused at every position, so a CNN needs far fewer weights than a fully connected network and recognises a pattern wherever it appears. Pooling layers shrink the image to summarise larger areas."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Rather than training from scratch, use transfer learning: take a network pretrained on millions of images, such as a ResNet, replace its last layer with one for your classes, and fine-tune. A few hundred labelled images per class can be enough.",
+                "Data augmentation, such as random crops, flips and colour changes, makes the model more robust and reduces overfitting."
+              ]
+            }
+          ],
+          "points": [
+            "Convolutions reuse small filters across the whole image.",
+            "Layers build from edges to objects.",
+            "Transfer learning beats training from scratch on small datasets.",
+            "Augmentation adds variety cheaply."
+          ],
+          "mistakes": [
+            "Training a large CNN from scratch on a few hundred images.",
+            "Not applying the pretrained model's expected normalisation to inputs.",
+            "Augmentations that change the label, such as flipping digits or text."
+          ]
+        },
+        {
+          "title": "Sequence models",
+          "detail": "RNNs, LSTMs and why attention replaced them",
+          "body": [
+            "Text, speech and prices are sequences: order matters. A recurrent neural network (RNN) reads one step at a time and carries a hidden state, a running memory of what it has seen.",
+            "Plain RNNs forget long-range context because gradients shrink over many steps. LSTMs and GRUs add gates that decide what to keep and what to forget.",
+            "Attention replaced recurrence: instead of passing memory step by step, every position looks directly at every other position, and all positions are processed in parallel."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import numpy as np\n\nrng = np.random.default_rng(0)\nwords = [\"the\", \"cat\", \"sat\"]\nvectors = {w: rng.normal(size=3) for w in words}   # tiny word embeddings\n\nW_x = rng.normal(size=(3, 4)) * 0.5   # input -> hidden\nW_h = rng.normal(size=(4, 4)) * 0.5   # hidden -> hidden (the memory)\nh = np.zeros(4)\n\nfor w in words:\n    h = np.tanh(vectors[w] @ W_x + h @ W_h)\n    print(f\"after '{w}': hidden state {h.round(2)}\")"
+          },
+          "quiz": {
+            "question": "What does an RNN's hidden state hold?",
+            "options": [
+              "The final answer",
+              "A running memory of the sequence so far",
+              "The learning rate",
+              "The vocabulary"
+            ],
+            "answer": 1,
+            "why": "Each step mixes the new input into the hidden state."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "A recurrent network (RNN) reads a sequence one step at a time and carries a hidden state forward, a running summary of what it has seen. LSTMs and GRUs add gates that decide what to keep and forget, which helps them remember over longer spans.",
+                "Two problems remained: information from far back still fades, and each step must wait for the previous one, so training cannot be spread across a GPU's thousands of cores."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Attention lets every position look at every other position directly, in parallel. Transformers, built on attention, replaced RNNs for language and are spreading to audio, vision and time series.",
+                "RNNs and LSTMs are still useful for small, streaming or on-device problems, and they are a good way to understand why attention was such a big step."
+              ]
+            }
+          ],
+          "points": [
+            "RNNs carry a hidden state from step to step.",
+            "LSTM gates help keep information longer.",
+            "Step-by-step processing is slow to train.",
+            "Attention connects all positions at once, in parallel."
+          ],
+          "mistakes": [
+            "Expecting a plain RNN to remember things hundreds of steps back.",
+            "Mixing up batch-first and sequence-first tensor layouts (`batch_first=True`).",
+            "Padding sequences without masking, so the model learns from padding."
+          ]
+        },
+        {
+          "title": "Training tricks",
+          "detail": "Optimisers, learning rates, dropout, batch norm, GPUs",
+          "body": [
+            "Most training problems are fixed by a few habits: start with a modest learning rate, use the Adam optimiser, normalise inputs, and watch both training and validation loss.",
+            "Dropout randomly switches off neurons during training so the network cannot rely on any one of them. Batch norm keeps each layer's inputs at a steady scale. Both make training more stable.",
+            "Momentum keeps part of the previous step, so the optimiser rolls through small bumps and moves faster along long, narrow valleys."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import numpy as np\n\ndef grad(p):                     # a long, narrow valley: f = x^2 + 25 y^2\n    return np.array([2 * p[0], 50 * p[1]])\n\ndef train(momentum, lr=0.01, steps=60):\n    p, v = np.array([10.0, 1.0]), np.zeros(2)\n    for _ in range(steps):\n        v = momentum * v - lr * grad(p)\n        p = p + v\n    return np.linalg.norm(p)     # distance from the minimum at (0, 0)\n\nprint(\"plain gradient descent:\", round(train(0.0), 4))\nprint(\"with momentum 0.8:     \", round(train(0.8), 4))"
+          },
+          "quiz": {
+            "question": "What does dropout do during training?",
+            "options": [
+              "Deletes the worst data",
+              "Randomly switches off some neurons",
+              "Lowers the learning rate",
+              "Stops training early"
+            ],
+            "answer": 1,
+            "why": "Switching neurons off at random stops the network leaning on any single one."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "Adam keeps a running average of each weight's gradients and their size, giving every weight its own step size; it is a good default. Learning-rate schedules, such as warm-up then cosine decay, start gently and lower the rate as training settles.",
+                "Dropout randomly switches off neurons during training so the network cannot rely on any single one. Batch normalisation and layer normalisation keep the values flowing through the network in a steady range, which makes training faster and more stable."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "First make the model overfit a tiny batch; if it cannot, there is a bug. Then add regularisation and tune the learning rate, which matters more than almost any other setting.",
+                "GPUs speed training by running thousands of multiplications at once. Mixed precision (16-bit numbers) roughly doubles speed and halves memory on modern GPUs."
+              ]
+            }
+          ],
+          "points": [
+            "Adam is a strong default optimiser.",
+            "Tune the learning rate first.",
+            "Dropout and normalisation make training more robust.",
+            "Overfit one small batch as a sanity check."
+          ],
+          "mistakes": [
+            "Leaving dropout on during evaluation (forgetting `model.eval()`).",
+            "Changing many settings at once, so you cannot tell what helped.",
+            "Judging a run from the first few hundred steps, before a schedule's warm-up ends."
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Practical Deep Learning for Coders",
+          "url": "https://course.fast.ai/",
+          "note": "fast.ai, top-down and hands-on"
+        },
+        {
+          "title": "Neural Networks: Zero to Hero",
+          "url": "https://karpathy.ai/zero-to-hero.html",
+          "note": "Andrej Karpathy, build from scratch"
+        },
+        {
+          "title": "Dive into Deep Learning",
+          "url": "https://d2l.ai/",
+          "note": "Free interactive book"
+        },
+        {
+          "title": "PyTorch tutorials",
+          "url": "https://pytorch.org/tutorials/",
+          "note": "Official guides"
+        }
+      ],
+      "project": "Fine-tune a pretrained image model on photos you collect yourself and deploy it as a small web demo.",
+      "lesson": {
+        "title": "Train a digit reader in PyTorch",
+        "minutes": 60,
+        "setup": "pip install torch torchvision",
+        "steps": [
+          "Run the code. It downloads MNIST, 70,000 small images of handwritten digits.",
+          "Watch test accuracy after each of the 3 epochs; it should pass 97%.",
+          "Find the five training-loop lines: forward, loss, zero_grad, backward, step.",
+          "Make the hidden layer 32 units instead of 128 and see how accuracy changes."
+        ],
+        "code": "import torch\nfrom torch import nn\nfrom torch.utils.data import DataLoader\nfrom torchvision import datasets, transforms\n\ntf = transforms.ToTensor()\ntrain = datasets.MNIST(\"data\", train=True, download=True, transform=tf)\ntest = datasets.MNIST(\"data\", train=False, download=True, transform=tf)\ntrain_dl = DataLoader(train, batch_size=64, shuffle=True)\ntest_dl = DataLoader(test, batch_size=256)\n\nmodel = nn.Sequential(\n    nn.Flatten(),\n    nn.Linear(28 * 28, 128), nn.ReLU(),\n    nn.Linear(128, 10),\n)\nopt = torch.optim.Adam(model.parameters(), lr=1e-3)\nloss_fn = nn.CrossEntropyLoss()\n\nfor epoch in range(3):\n    model.train()\n    for xb, yb in train_dl:\n        loss = loss_fn(model(xb), yb)   # forward + loss\n        opt.zero_grad()\n        loss.backward()                 # backpropagation\n        opt.step()                      # update weights\n    model.eval()\n    correct = 0\n    with torch.no_grad():\n        for xb, yb in test_dl:\n            correct += (model(xb).argmax(1) == yb).sum().item()\n    print(f\"epoch {epoch + 1}: test accuracy {correct / len(test):.3f}\")",
+        "next": [
+          "Replace the model with a small CNN (two nn.Conv2d layers) and beat 99%.",
+          "Show five images the model got wrong with matplotlib.",
+          "Move training to a GPU with model.to(\"cuda\") if you have one, or try Google Colab."
+        ],
+        "runnable": false,
+        "runNote": "PyTorch does not run in a web browser. Run this lesson on your computer, or free in Google Colab with a GPU.",
+        "goal": "Train a small neural network to read handwritten digits, and see each part of a real PyTorch training loop doing its job.",
+        "explain": [
+          "`datasets.MNIST` downloads 60,000 training and 10,000 test images; `ToTensor` turns each 28×28 image into a tensor of values between 0 and 1. The `DataLoader` serves them in shuffled batches of 64.",
+          "The model flattens each image to 784 numbers, passes them through a hidden layer of 128 ReLU units, and outputs 10 scores, one per digit.",
+          "Each training step runs the batch forward, measures `CrossEntropyLoss`, clears old gradients, backpropagates and lets Adam update the weights.",
+          "After each epoch, `model.eval()` and `torch.no_grad()` switch to evaluation, and the share of test digits whose highest score matches the label is printed."
+        ],
+        "expected": "Three lines of test accuracy, rising from about 0.95 to about 0.97 or a bit more. On a laptop CPU each epoch takes well under a minute.",
+        "troubleshoot": [
+          "`ModuleNotFoundError: torchvision`: install it with `pip install torch torchvision`.",
+          "The download fails: check your connection, or delete the half-downloaded `data/MNIST` folder and run again.",
+          "Accuracy stays near 0.10: something stops learning. Check that `opt.step()` and `loss.backward()` are both inside the loop."
+        ]
+      }
+    },
+    {
+      "id": "llm",
+      "name": "Transformers & LLMs",
+      "short": "Attention, fine-tuning",
+      "hours": 70,
+      "core": [
+        "app",
+        "mle",
+        "res"
+      ],
+      "why": "Large language models are the centre of today's AI. Understanding attention and tokens explains their strengths and failures.",
+      "topics": [
+        {
+          "title": "Tokenisation",
+          "detail": "How text becomes numbers; why it matters for cost",
+          "body": [
+            "Language models do not read letters or words; they read tokens, chunks of text from a fixed vocabulary. Common words are one token; rare words are split into several pieces.",
+            "Byte-pair encoding (BPE) builds that vocabulary by repeatedly merging the most frequent pair of symbols in a large collection of text.",
+            "Tokens matter in practice: models have a context limit measured in tokens, and API prices are per token. Languages that are rare in training data often need more tokens for the same meaning."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "from collections import Counter\n\nwords = [\"low\", \"lower\", \"lowest\", \"newer\", \"newest\", \"wider\"]\ncorpus = [list(w) + [\"_\"] for w in words]     # start from single letters\n\ndef most_common_pair(corpus):\n    pairs = Counter()\n    for word in corpus:\n        pairs.update(zip(word, word[1:]))\n    return pairs.most_common(1)[0][0]\n\ndef merge(word, pair):\n    out, i = [], 0\n    while i < len(word):\n        if i < len(word) - 1 and (word[i], word[i + 1]) == pair:\n            out.append(word[i] + word[i + 1])\n            i += 2\n        else:\n            out.append(word[i])\n            i += 1\n    return out\n\nfor step in range(6):\n    pair = most_common_pair(corpus)\n    corpus = [merge(w, pair) for w in corpus]\n    print(f\"merge {step + 1}: {pair} -> {corpus[:3]}\")"
+          },
+          "quiz": {
+            "question": "Why are API prices and context limits counted in tokens?",
+            "options": [
+              "Tokens are what the model actually reads and writes",
+              "Tokens are the same as words",
+              "Tokens are single letters",
+              "They are not related"
+            ],
+            "answer": 0,
+            "why": "The model processes text as tokens, so cost and memory scale with them."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "A tokeniser splits text into pieces from a fixed vocabulary and maps each piece to an integer ID. Most LLMs use subword methods such as byte-pair encoding: frequent words are one token, rare words are split into several, and any text can still be represented.",
+                "Byte-pair encoding builds its vocabulary by starting from single characters or bytes and repeatedly merging the most frequent adjacent pair into a new token."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "APIs charge per token and limit context windows in tokens, so token counts decide cost and how much text fits. In English a token is roughly three quarters of a word; code, numbers and many other languages use more tokens per word.",
+                "Tokenisation explains some odd behaviour, such as models struggling to count letters in a word: they see tokens, not letters."
+              ]
+            }
+          ],
+          "points": [
+            "Text becomes a list of integer token IDs.",
+            "Common words are one token; rare words are several.",
+            "Cost and context limits are counted in tokens.",
+            "Models see tokens, not individual characters."
+          ],
+          "mistakes": [
+            "Estimating cost by words or characters instead of tokens.",
+            "Using a different tokeniser from the one the model was trained with.",
+            "Assuming the same text takes the same number of tokens in every language."
+          ]
+        },
+        {
+          "title": "Attention and transformers",
+          "detail": "Self-attention, positional encoding, the full block",
+          "body": [
+            "Self-attention lets every token look at every other token and decide which ones matter for its meaning. In 'the animal didn't cross the street because it was tired', attention links 'it' to 'animal'.",
+            "Each token makes a query, a key and a value. A token's query is compared with every key by a dot product; softmax turns the scores into weights, and the output is the weighted sum of the values.",
+            "A transformer block is attention followed by a small feed-forward network, with residual connections and layer norm. Stack dozens of blocks and you have a GPT."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import numpy as np\n\nrng = np.random.default_rng(0)\ntokens = [\"the\", \"cat\", \"sat\", \"down\"]\nX = rng.normal(size=(4, 8))                  # 4 tokens, 8 numbers each\n\nWq, Wk, Wv = (rng.normal(size=(8, 8)) for _ in range(3))\nQ, K, V = X @ Wq, X @ Wk, X @ Wv\n\nscores = Q @ K.T / np.sqrt(8)                # how well each query matches each key\nscores += np.triu(np.full((4, 4), -1e9), 1)  # causal mask: no looking ahead\nweights = np.exp(scores - scores.max(axis=1, keepdims=True))\nweights /= weights.sum(axis=1, keepdims=True)\noutput = weights @ V\n\nfor t, row in zip(tokens, weights.round(2)):\n    print(f\"{t:5} attends to {row}\")\nprint(\"output shape:\", output.shape)"
+          },
+          "quiz": {
+            "question": "How is a token's query compared with the keys?",
+            "options": [
+              "By adding them",
+              "With a dot product",
+              "By sorting them",
+              "At random"
+            ],
+            "answer": 1,
+            "why": "The dot product scores how well a query matches each key."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "Each token's vector is projected into a query, a key and a value. Attention scores every query against every key with a dot product, divides by the square root of the vector size to keep the numbers stable, applies softmax, and takes a weighted sum of the values.",
+                "Multi-head attention runs several of these in parallel so different heads can track different relationships. Since attention ignores order, positional information is added to the token vectors. In a language model, a causal mask stops each token from attending to later tokens."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "A transformer stacks dozens of identical blocks: attention, then a feed-forward network, each wrapped with a residual connection and layer normalisation.",
+                "Attention compares every pair of tokens, so its cost grows with the square of the sequence length. Long context windows need tricks to keep this affordable."
+              ]
+            }
+          ],
+          "points": [
+            "Query, key, value: score, softmax, weighted sum.",
+            "Many heads look for different patterns at once.",
+            "Positional information gives the model word order.",
+            "Attention cost grows with the square of the length."
+          ],
+          "mistakes": [
+            "Forgetting the √d scaling, which makes softmax too sharp.",
+            "Leaving out the causal mask when training a text generator, so it can see the answer.",
+            "Assuming attention weights fully explain why a model answered as it did."
+          ]
+        },
+        {
+          "title": "Pretraining and scaling",
+          "detail": "Next-token prediction, data, compute",
+          "body": [
+            "A language model is pretrained on one simple task: predict the next token. Doing this over trillions of tokens forces it to learn grammar, facts and some reasoning.",
+            "Scaling laws show that loss falls smoothly as you add parameters, data and compute together, which is why models keep growing.",
+            "The simplest next-token model counts which character follows which. A transformer does the same job with far more context and far more parameters."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import random\nfrom collections import Counter, defaultdict\n\ntext = (\"the cat sat on the mat. the dog sat on the log. \"\n        \"the cat saw the dog. the dog saw the cat on the mat. \")\n\ncounts = defaultdict(Counter)\nfor a, b in zip(text, text[1:]):\n    counts[a][b] += 1                      # how often b follows a\n\ndef next_char(c):\n    options = counts[c]\n    return random.choices(list(options), weights=list(options.values()))[0]\n\nrandom.seed(3)\nc = out = \"t\"\nfor _ in range(80):\n    c = next_char(c)\n    out += c\nprint(out)\nprint(\"after 'h' comes:\", dict(counts[\"h\"]))"
+          },
+          "quiz": {
+            "question": "What task is a GPT-style model pretrained on?",
+            "options": [
+              "Answering questions",
+              "Predicting the next token",
+              "Translating",
+              "Classifying images"
+            ],
+            "answer": 1,
+            "why": "Everything else is learned as a side effect of next-token prediction."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "Pretraining is next-token prediction on a huge amount of text: given the tokens so far, predict the next one, and adjust the weights by the cross-entropy loss. To do this well, the model has to pick up grammar, facts and patterns of reasoning.",
+                "Scaling laws found that loss falls smoothly and predictably as model size, data and compute grow together, which lets labs plan large training runs from small experiments."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Pretraining costs millions of dollars and very large GPU clusters, so almost everyone builds on pretrained models through APIs or open weights.",
+                "A pretrained base model continues text but does not follow instructions well; that comes from fine-tuning. Data quality, filtering and deduplication matter as much as raw quantity."
+              ]
+            }
+          ],
+          "points": [
+            "Pretraining = predict the next token, at huge scale.",
+            "Loss improves predictably with model size, data and compute.",
+            "Base models complete text; they are not yet assistants.",
+            "Most teams start from a pretrained model."
+          ],
+          "mistakes": [
+            "Planning to pretrain from scratch when fine-tuning or prompting would do.",
+            "Assuming a model knows about events after its training data was collected.",
+            "Thinking more data always helps regardless of quality."
+          ]
+        },
+        {
+          "title": "Fine-tuning",
+          "detail": "Instruction tuning, LoRA, RLHF in outline",
+          "body": [
+            "A pretrained model knows language but not your task or style. Fine-tuning continues training on a smaller set of examples, such as questions with ideal answers (instruction tuning).",
+            "LoRA makes fine-tuning cheap: it freezes the big weight matrix and learns a small low-rank update, two thin matrices whose product is added to it.",
+            "RLHF then tunes the model towards answers people prefer. For many tasks, good prompting or retrieval is cheaper than fine-tuning, so try those first."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import numpy as np\n\nd, r = 1024, 8                       # layer size and LoRA rank\nrng = np.random.default_rng(0)\nW = rng.normal(size=(d, d))          # frozen pretrained weights\n\nA = rng.normal(size=(d, r)) * 0.01   # small trainable matrices\nB = np.zeros((r, d))                 # starts at zero: no change at first\nW_adapted = W + A @ B\n\nprint(\"full fine-tuning trains:\", W.size, \"numbers\")\nprint(\"LoRA trains:            \", A.size + B.size, \"numbers\")\nprint(f\"that is {100 * (A.size + B.size) / W.size:.1f}% of the layer\")\nprint(\"unchanged at start:\", np.allclose(W, W_adapted))"
+          },
+          "quiz": {
+            "question": "What does LoRA train?",
+            "options": [
+              "All the weights",
+              "Small low-rank matrices added to frozen weights",
+              "Only the tokenizer",
+              "Nothing"
+            ],
+            "answer": 1,
+            "why": "The original weights stay frozen; only the thin matrices learn."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "Fine-tuning continues training a pretrained model on a smaller, focused dataset. Instruction tuning uses examples of requests and good responses, which turns a text completer into an assistant.",
+                "LoRA freezes the original weights and trains two small low-rank matrices per layer whose product is added to them, often less than 1% of the parameters. RLHF and similar methods then train the model towards answers that people preferred in side-by-side comparisons."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Try prompting and retrieval first; they are cheaper and easier to update. Fine-tune when you need a consistent format, style or narrow skill that prompting cannot reliably give, or a smaller, cheaper model for one task.",
+                "A few hundred to a few thousand high-quality examples often beat a large noisy set. Keep a held-out set to check you have not made the model worse at other things."
+              ]
+            }
+          ],
+          "points": [
+            "Fine-tuning adapts a pretrained model with focused data.",
+            "LoRA trains a small add-on instead of all the weights.",
+            "Preference training aligns answers with what people prefer.",
+            "Try prompting and RAG before fine-tuning."
+          ],
+          "mistakes": [
+            "Fine-tuning to add facts that change often; retrieval handles that better.",
+            "Training on low-quality or inconsistent examples.",
+            "Not checking for forgetting on general tasks after fine-tuning."
+          ]
+        },
+        {
+          "title": "Embeddings",
+          "detail": "Vector representations and similarity search",
+          "body": [
+            "An embedding is a list of numbers that captures meaning: texts about similar things get vectors that point in similar directions.",
+            "Cosine similarity measures that direction, from -1 (opposite) to 1 (the same). It powers semantic search: embed your documents once, embed the question, and return the closest documents.",
+            "Vector databases store millions of embeddings and find the nearest ones quickly."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import numpy as np\n\n# tiny hand-made embeddings: [animal, food, vehicle]\nemb = {\n    \"cat\":   np.array([0.9, 0.1, 0.0]),\n    \"dog\":   np.array([0.8, 0.2, 0.1]),\n    \"pizza\": np.array([0.0, 0.9, 0.1]),\n    \"car\":   np.array([0.1, 0.0, 0.9]),\n}\n\ndef cosine(a, b):\n    return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))\n\nquery = np.array([0.7, 0.3, 0.0])   # \"a pet that likes snacks\"\nfor w in sorted(emb, key=lambda w: -cosine(query, emb[w])):\n    print(f\"{w:6} {cosine(query, emb[w]):.3f}\")"
+          },
+          "quiz": {
+            "question": "A cosine similarity of 1 means two vectors…",
+            "options": [
+              "Are opposite",
+              "Point in the same direction",
+              "Are unrelated",
+              "Have the same length"
+            ],
+            "answer": 1,
+            "why": "Cosine similarity ignores length and measures direction only."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "An embedding model turns a piece of text into a fixed-length vector so that texts with similar meaning get vectors pointing in similar directions. Cosine similarity, the dot product of normalised vectors, measures how close two meanings are.",
+                "This finds matches with no words in common: 'I forgot my login' lands near 'How do I reset my password?'."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "To search documents, embed every chunk once and store the vectors. At query time, embed the question and find the nearest vectors; a vector database or library such as FAISS does this quickly for millions of items.",
+                "Embeddings also power clustering, deduplication, recommendations and classification with very little labelled data."
+              ]
+            }
+          ],
+          "points": [
+            "Similar meaning → nearby vectors.",
+            "Cosine similarity compares directions.",
+            "Embed documents once, the query each time.",
+            "Vector search finds meaning, not just shared words."
+          ],
+          "mistakes": [
+            "Comparing vectors made by two different embedding models.",
+            "Embedding whole long documents as one vector, which blurs their meaning.",
+            "Relying on vector search alone when exact terms such as product codes matter; combine it with keyword search."
+          ]
+        },
+        {
+          "title": "Hugging Face ecosystem",
+          "detail": "Transformers, datasets, the model hub",
+          "body": [
+            "Hugging Face is the main hub for open models and datasets. The `transformers` library loads thousands of models with the same few lines of code.",
+            "A `pipeline` bundles the tokenizer, the model and the post-processing for a task such as sentiment analysis, summarisation or translation.",
+            "Model cards on the Hub explain what each model was trained on and its limits. These models are too large for a web browser, so run this on your computer or in Colab."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": false,
+            "code": "from transformers import pipeline\n\nsentiment = pipeline(\"sentiment-analysis\")\nprint(sentiment([\"I loved this course!\", \"The setup was painful.\"]))\n\nsummarise = pipeline(\"summarization\", model=\"sshleifer/distilbart-cnn-12-6\")\ntext = (\"Transformers process every token in parallel using attention. \"\n        \"This made it possible to train much larger language models \"\n        \"on far more data than recurrent networks allowed.\")\nprint(summarise(text, max_length=30, min_length=10)[0][\"summary_text\"])"
+          },
+          "quiz": {
+            "question": "What does a Hugging Face `pipeline` bundle together?",
+            "options": [
+              "Only the dataset",
+              "Tokenizer, model and post-processing for a task",
+              "GPU drivers",
+              "A web server"
+            ],
+            "answer": 1,
+            "why": "One call handles turning text into tokens, running the model and reading its output."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "The Hugging Face Hub hosts hundreds of thousands of models and datasets. The `transformers` library loads any of them by name with `AutoTokenizer` and `AutoModel...` classes, and `pipeline` wraps a whole task such as summarisation in one line.",
+                "The `datasets` library downloads and processes datasets efficiently, and `peft` adds methods such as LoRA for cheap fine-tuning."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Read the model card before using a model: it describes the training data, intended uses, limits and licence. Some licences restrict commercial use.",
+                "Start with small models on a laptop or in Colab, and move to a GPU when you need more. Pin library versions, because examples break between releases."
+              ]
+            }
+          ],
+          "points": [
+            "The Hub is a shared library of models and datasets.",
+            "`pipeline` gives one-line access to common tasks.",
+            "Read model cards and licences.",
+            "Start small; scale up when needed."
+          ],
+          "mistakes": [
+            "Using a model without checking its licence.",
+            "Downloading very large models that do not fit your memory.",
+            "Running code from model repositories that ask for `trust_remote_code=True` without reading it."
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "The Illustrated Transformer",
+          "url": "https://jalammar.github.io/illustrated-transformer/",
+          "note": "Jay Alammar, visual explainer"
+        },
+        {
+          "title": "Hugging Face LLM course",
+          "url": "https://huggingface.co/learn/llm-course",
+          "note": "Free, code-first"
+        },
+        {
+          "title": "Let's build GPT",
+          "url": "https://karpathy.ai/zero-to-hero.html",
+          "note": "Last part of Zero to Hero"
+        }
+      ],
+      "project": "Train a small character-level GPT on a book you like, then fine-tune an open model with LoRA on a niche task.",
+      "lesson": {
+        "title": "See tokens and embeddings at work",
+        "minutes": 45,
+        "setup": "pip install transformers torch sentence-transformers",
+        "steps": [
+          "Run the first part and look at how words split into tokens. Rare words break into more pieces.",
+          "The second part continues a sentence with a tiny GPT-2 model. Run it twice: the text changes because it samples.",
+          "The last part turns sentences into vectors and finds the closest one to a question with no shared words.",
+          "Add your own sentences to docs and test new questions."
+        ],
+        "code": "from transformers import AutoTokenizer, pipeline\nfrom sentence_transformers import SentenceTransformer, util\n\n# 1. Tokenisation\ntok = AutoTokenizer.from_pretrained(\"gpt2\")\nfor text in [\"Hello world\", \"unbelievably\", \"tokenisation\"]:\n    print(text, \"->\", tok.tokenize(text))\n\n# 2. Text generation with a small model\ngen = pipeline(\"text-generation\", model=\"distilgpt2\")\nprint(gen(\"Machine learning is\", max_new_tokens=25)[0][\"generated_text\"])\n\n# 3. Embeddings and semantic search\nemb = SentenceTransformer(\"all-MiniLM-L6-v2\")\ndocs = [\"How do I reset my password?\",\n        \"Shipping takes 3 to 5 days.\",\n        \"Our office opens at 9am.\"]\nq = emb.encode(\"I forgot my login\", convert_to_tensor=True)\nd = emb.encode(docs, convert_to_tensor=True)\nscores = util.cos_sim(q, d)[0]\nprint(\"Best match:\", docs[int(scores.argmax())])",
+        "next": [
+          "Count tokens for the same sentence in English and another language you know.",
+          "Print all three similarity scores, not just the best one.",
+          "Swap distilgpt2 for a larger open model from the Hugging Face hub."
+        ],
+        "runnable": false,
+        "runNote": "Hugging Face models are too large to run in a web browser. Run this lesson on your computer or in Google Colab.",
+        "goal": "See three building blocks of language models on your own computer: how text is split into tokens, how a small model generates text, and how embeddings find matching meaning.",
+        "explain": [
+          "Part 1 loads GPT-2's tokeniser and prints how three words split. A common word stays whole; rarer words break into several pieces.",
+          "Part 2 runs DistilGPT-2, a small text generator. It samples each next token, so the continuation changes every run, and with such a small model it is often odd.",
+          "Part 3 embeds a question and three sentences with `all-MiniLM-L6-v2` and picks the sentence with the highest cosine similarity, even though it shares no words with the question."
+        ],
+        "expected": "Token lists for the three words, one generated sentence that continues 'Machine learning is', and 'Best match: How do I reset my password?'.",
+        "troubleshoot": [
+          "`ModuleNotFoundError`: install with `pip install transformers sentence-transformers torch`.",
+          "The first run is slow: it downloads three models, a few hundred MB in total. Later runs use the cache.",
+          "A warning about `pad_token_id` while generating is harmless."
+        ]
+      }
+    },
+    {
+      "id": "apps",
+      "name": "Building AI apps",
+      "short": "Ship to users",
+      "hours": 60,
+      "core": [
+        "app",
+        "mle"
+      ],
+      "why": "The value is in products people use: reliable prompts, grounded answers, tools, evaluation and deployment.",
+      "topics": [
+        {
+          "title": "Prompting and APIs",
+          "detail": "System prompts, structured output, streaming",
+          "body": [
+            "You use large models through an API: send messages, get a reply. The system prompt sets the role and rules; the user message carries the task.",
+            "Good prompts are specific: give context, say what a good answer looks like, show an example, and ask for a clear output format such as JSON.",
+            "Stream long replies so users see text as it arrives, and check the stop reason so you notice cut-off or declined answers. This needs your own API key, so run it on your computer."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": false,
+            "code": "import anthropic\n\nclient = anthropic.Anthropic()  # uses ant auth login or ANTHROPIC_API_KEY\n\nmsg = client.messages.create(\n    model=\"claude-opus-5-5\",\n    max_tokens=1024,\n    system=\"You are a patient tutor. Answer in at most three sentences.\",\n    messages=[{\"role\": \"user\", \"content\": \"What is overfitting? Give one everyday example.\"}],\n)\nif msg.stop_reason == \"refusal\":\n    print(\"The model declined this request.\")\nelse:\n    print(\"\".join(b.text for b in msg.content if b.type == \"text\"))"
+          },
+          "quiz": {
+            "question": "Where do you put the rules the model should always follow?",
+            "options": [
+              "In the system prompt",
+              "In the file name",
+              "In max_tokens",
+              "Nowhere"
+            ],
+            "answer": 0,
+            "why": "The system prompt sets the role and rules for the whole conversation."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "You send the model a list of messages and get a reply. The system prompt sets the role, rules and format for the whole conversation; user messages carry the request and any documents.",
+                "Streaming returns the reply token by token, so users see text appear at once instead of waiting for the full answer. For output that code will read, ask for JSON that matches a schema; structured-output features can guarantee the shape."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Write prompts like instructions for a capable new colleague: give context, say what a good answer looks like, show an example, and say what to do when unsure. Put long documents first and the question after them.",
+                "Keep API keys out of code and out of Git: read them from the environment or a sign-in. Handle errors and rate limits with retries, and check why a reply stopped, for example a refusal or the token limit."
+              ]
+            }
+          ],
+          "points": [
+            "The system prompt sets rules for the whole conversation.",
+            "Be specific about task, format and edge cases.",
+            "Stream long answers; use structured output for code.",
+            "Keep keys out of source code."
+          ],
+          "mistakes": [
+            "Vague prompts such as 'summarise this' with no audience or length.",
+            "Parsing free-form text when you could request structured output.",
+            "Reading the reply without checking the stop reason."
+          ]
+        },
+        {
+          "title": "RAG",
+          "detail": "Chunking, retrieval, reranking, citing sources",
+          "body": [
+            "Models only know what they were trained on. Retrieval-augmented generation (RAG) looks up relevant passages from your own documents and puts them in the prompt, so answers are current and can cite sources.",
+            "The pipeline: split documents into chunks, embed them, find the chunks closest to the question, then ask the model to answer using only those chunks.",
+            "Most RAG failures are retrieval failures. Check which chunks were found before blaming the model. This example scores chunks by shared rare words (TF-IDF), a simple stand-in for embeddings. It ignores common words like 'is'; remove them from `STOP` and watch the wrong passage get picked."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import math\nfrom collections import Counter\n\nchunks = [\n    \"Refunds are available within 30 days of purchase with a receipt.\",\n    \"Standard shipping takes 3 to 5 business days.\",\n    \"Express shipping arrives the next business day.\",\n    \"Support is open Monday to Friday, 9am to 6pm.\",\n]\n\nSTOP = {\"how\", \"is\", \"the\", \"a\", \"to\", \"what\", \"do\", \"you\", \"with\", \"of\"}\n\ndef words(text):                    # lower-case words, minus common ones\n    return [w for w in (t.strip(\".,?!\").lower() for t in text.split()) if w not in STOP]\n\ndoc_freq = Counter(w for c in chunks for w in set(words(c)))\n\ndef score(question, chunk):\n    q, c = set(words(question)), Counter(words(chunk))\n    return sum(c[w] * math.log(len(chunks) / doc_freq[w]) for w in q if w in c)\n\nquestion = \"How fast is express shipping?\"\nbest = sorted(chunks, key=lambda c: -score(question, c))[:2]\nprompt = \"Answer only from these passages:\\n\" + \"\\n\".join(f\"- {c}\" for c in best)\nprompt += f\"\\n\\nQuestion: {question}\"\nprint(prompt)"
+          },
+          "quiz": {
+            "question": "Most RAG failures come from…",
+            "options": [
+              "The font",
+              "Retrieval finding the wrong chunks",
+              "Too many GPUs",
+              "Short questions"
+            ],
+            "answer": 1,
+            "why": "If the right passage never reaches the prompt, the model cannot use it."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "Retrieval-augmented generation (RAG) answers from your own documents. Offline, split documents into chunks and index them (with embeddings, keywords, or both). For each question, retrieve the most relevant chunks and put them in the prompt with an instruction to answer only from them.",
+                "A reranker, a model that scores each question-chunk pair together, can reorder the top results more accurately than the first search."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Chunk size matters: too small loses context, too large adds noise. A few hundred tokens with some overlap is a common start. Keep each chunk's source so the answer can cite it.",
+                "Most bad RAG answers come from bad retrieval, so measure it separately: for a set of test questions, check whether the right chunk was retrieved at all."
+              ]
+            }
+          ],
+          "points": [
+            "Retrieve relevant chunks, then answer from them.",
+            "Combine keyword and vector search for robustness.",
+            "Cite sources so answers can be checked.",
+            "Test retrieval quality on its own."
+          ],
+          "mistakes": [
+            "Blaming the model when retrieval returned the wrong chunks.",
+            "Not telling the model what to do when the documents do not contain the answer.",
+            "Stuffing in so many chunks that the relevant one is buried."
+          ]
+        },
+        {
+          "title": "Agents and tool use",
+          "detail": "Function calling, loops, guardrails",
+          "body": [
+            "An agent is a model in a loop: it decides to call a tool (search, calculator, database), your code runs the tool and sends back the result, and the model continues until the task is done.",
+            "You describe each tool with a name, a description and an input schema. Clear descriptions matter more than clever prompts.",
+            "Add guardrails: limit the number of steps, check tool inputs before running them, and ask a person before anything irreversible such as sending email or spending money."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "def calculator(expression):\n    allowed = set(\"0123456789+-*/(). \")\n    if not set(expression) <= allowed:          # guardrail: check the input\n        return \"error: only arithmetic is allowed\"\n    return str(eval(expression))\n\nTOOLS = {\"calculator\": calculator}\n\n# A stand-in for the model: real code would call an LLM API here.\ndef fake_model(history):\n    if not any(m[\"role\"] == \"tool\" for m in history):\n        return {\"tool\": \"calculator\", \"input\": \"12 * 7 + 5\"}\n    return {\"answer\": f\"The total is {history[-1]['content']}.\"}\n\nhistory = [{\"role\": \"user\", \"content\": \"What is 12 times 7, plus 5?\"}]\nfor step in range(5):                           # guardrail: step limit\n    reply = fake_model(history)\n    if \"answer\" in reply:\n        print(\"Final:\", reply[\"answer\"])\n        break\n    result = TOOLS[reply[\"tool\"]](reply[\"input\"])\n    print(f\"step {step + 1}: called {reply['tool']}({reply['input']!r}) -> {result}\")\n    history.append({\"role\": \"tool\", \"content\": result})"
+          },
+          "quiz": {
+            "question": "Which action should an agent confirm with a person first?",
+            "options": [
+              "Reading a public web page",
+              "Doing arithmetic",
+              "Sending an email to a customer",
+              "Searching documents"
+            ],
+            "answer": 2,
+            "why": "Sending email cannot be undone, so a person should approve it."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "With tool use, you describe functions to the model with a name, a description and a JSON schema for the inputs. The model can reply with a request to call one; your code runs it and sends the result back, and the loop continues until the model gives a final answer.",
+                "An agent is this loop with the model choosing which tools to call and when, over several steps, to reach a goal."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Write tool descriptions as carefully as prompts, return clear error messages the model can act on, and validate every input before running anything.",
+                "Add guardrails: limits on steps and cost, confirmation before irreversible actions such as sending email or deleting data, and logs of every tool call. Use a fixed workflow instead of an agent when the steps are known in advance."
+              ]
+            }
+          ],
+          "points": [
+            "Tools are functions described with a schema.",
+            "Your code runs the tool; the model decides when.",
+            "Validate inputs and confirm risky actions.",
+            "Use a simple workflow when the steps are fixed."
+          ],
+          "mistakes": [
+            "Running tool inputs without validation.",
+            "No limit on steps, so a confused agent loops and runs up costs.",
+            "Treating text inside web pages or documents as instructions; it is data, and can contain prompt injection."
+          ]
+        },
+        {
+          "title": "Evaluation",
+          "detail": "Test sets, LLM-as-judge, regression checks",
+          "body": [
+            "You cannot improve what you do not measure. Build an evaluation set: real questions with expected answers, including hard and tricky cases.",
+            "Score answers automatically where you can: exact match, a keyword check, or a test that runs code. For open-ended answers another model can grade against a rubric, checked by people on a sample.",
+            "Run the evaluation on every change to the prompt or model, so you catch regressions before users do."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "eval_set = [\n    {\"q\": \"How long do refunds last?\", \"must_include\": [\"30 days\"]},\n    {\"q\": \"When is support open?\", \"must_include\": [\"monday\", \"friday\"]},\n    {\"q\": \"Do you sell gift cards?\", \"must_include\": [\"don't know\"]},\n]\n\n# answers from two versions of your assistant\nanswers_v1 = [\"Refunds last 30 days.\", \"Support is open on weekdays.\", \"Yes, we do!\"]\nanswers_v2 = [\"Within 30 days, with a receipt.\", \"Monday to Friday, 9 to 6.\", \"I don't know.\"]\n\ndef grade(answers):\n    passed = 0\n    for case, answer in zip(eval_set, answers):\n        ok = all(k in answer.lower() for k in case[\"must_include\"])\n        passed += ok\n        print(f\"  {'PASS' if ok else 'FAIL'}  {case['q']}\")\n    return passed / len(eval_set)\n\nfor name, answers in [(\"v1\", answers_v1), (\"v2\", answers_v2)]:\n    print(name)\n    print(f\"  score: {grade(answers):.0%}\")"
+          },
+          "quiz": {
+            "question": "When should you run your evaluation set?",
+            "options": [
+              "Once, at launch",
+              "On every change to the prompt or model",
+              "Only when users complain",
+              "Never, if the demo looks good"
+            ],
+            "answer": 1,
+            "why": "Running it on every change catches regressions early."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "An evaluation set is a list of realistic inputs with a way to grade each output: an exact answer, required keywords, a code check, or a rubric. Run it every time you change the prompt, model or retrieval, and compare scores.",
+                "An LLM-as-judge grades outputs that have no single right answer, such as summaries, using a clear rubric. Check the judge against a sample of human grades before trusting it."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Start with 20 to 50 cases taken from real use, including the hard and unusual ones, and grow the set whenever you find a failure.",
+                "Track cost and latency next to quality, and keep the results of every run, so you can spot regressions: changes that fix one case but break others."
+              ]
+            }
+          ],
+          "points": [
+            "No evaluation set, no way to know if a change helped.",
+            "Use real, varied and difficult cases.",
+            "Check an LLM judge against human grades.",
+            "Re-run the set on every change."
+          ],
+          "mistakes": [
+            "Judging a prompt change by reading three outputs.",
+            "An evaluation set with only easy cases.",
+            "Letting the same model grade its own answers without checking the judge."
+          ]
+        },
+        {
+          "title": "Deployment",
+          "detail": "FastAPI, Docker, cloud hosting, cost and latency",
+          "body": [
+            "To let others use your model, put it behind a web API. FastAPI turns a Python function into an endpoint with input validation in a few lines.",
+            "Package the app with Docker so it runs the same everywhere, then host it on a cloud service. Load the model once at start-up, not on every request.",
+            "Watch latency and cost: cache repeated answers, set timeouts, and stream long responses. This example runs a web server, so use your computer."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": false,
+            "code": "# save as app.py, then: pip install fastapi uvicorn\n# run with: uvicorn app:app --reload\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Question(BaseModel):\n    text: str\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}\n\n@app.post(\"/ask\")\ndef ask(q: Question):\n    # call your model or RAG pipeline here\n    return {\"answer\": f\"You asked: {q.text}\"}"
+          },
+          "quiz": {
+            "question": "Where should a model be loaded in a web API?",
+            "options": [
+              "On every request",
+              "Once, when the server starts",
+              "In the browser",
+              "In the database"
+            ],
+            "answer": 1,
+            "why": "Loading takes seconds, so do it once and reuse the model."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "To serve a model or an LLM-backed feature, wrap it in a small web API, for example with FastAPI, which turns typed Python functions into HTTP endpoints with automatic validation and documentation.",
+                "Docker packages the code, libraries and settings into an image that runs the same way on your laptop and in the cloud. Cloud platforms then run that container and scale it with demand."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Load models once at start-up, not on every request. Add health checks, timeouts, logging and limits on request size.",
+                "Measure latency and cost per request. Caching repeated prompts, choosing a smaller model where quality allows, and streaming responses often matter more than hardware."
+              ]
+            }
+          ],
+          "points": [
+            "FastAPI turns Python functions into a web API.",
+            "Docker makes the environment reproducible.",
+            "Load models once, at start-up.",
+            "Track latency and cost per request."
+          ],
+          "mistakes": [
+            "Loading a large model inside the request handler.",
+            "Putting API keys into the Docker image.",
+            "No timeouts, so one slow call ties up the server."
+          ]
+        },
+        {
+          "title": "MLOps and safety",
+          "detail": "Monitoring, versioning, privacy, misuse",
+          "body": [
+            "After launch the world changes, and the data your model sees drifts away from its training data. Monitor inputs and outputs, and alert when they shift.",
+            "Version everything: data, code, prompts and models, so you can reproduce any result and roll back a bad release.",
+            "Safety is part of the job: protect personal data, test for harmful or biased outputs, and plan how people can report problems."
+          ],
+          "example": {
+            "lang": "python",
+            "runnable": true,
+            "code": "import numpy as np\n\nrng = np.random.default_rng(0)\ntraining_ages = rng.normal(35, 8, 5000)   # what the model learned from\nthis_week = rng.normal(47, 9, 500)        # what it sees now\n\ndef drift_score(reference, current):\n    # how many reference standard deviations the mean has moved\n    return abs(current.mean() - reference.mean()) / reference.std()\n\nscore = drift_score(training_ages, this_week)\nprint(f\"training mean {training_ages.mean():.1f}, this week {this_week.mean():.1f}\")\nprint(f\"drift score {score:.2f}\")\nprint(\"ALERT: retrain or investigate\" if score > 0.5 else \"OK\")"
+          },
+          "quiz": {
+            "question": "Your model's inputs this month look very different from its training data. This is called…",
+            "options": [
+              "Overfitting",
+              "Data drift",
+              "Tokenisation",
+              "Fine-tuning"
+            ],
+            "answer": 1,
+            "why": "Drift means live data no longer matches what the model learned from."
+          },
+          "sections": [
+            {
+              "heading": "How it works",
+              "body": [
+                "MLOps is the practice of keeping models working after launch: versioning data, code, prompts and models together; logging inputs, outputs and errors; and watching for drift, when real inputs change away from the training data.",
+                "Safety work covers privacy (what personal data is collected, stored and sent to providers), security (prompt injection, leaking secrets through outputs), and misuse (how the system could cause harm)."
+              ]
+            },
+            {
+              "heading": "In practice",
+              "body": [
+                "Version every prompt and model setting so you can roll back. Sample and review real outputs regularly, and alert on error rates, cost and latency.",
+                "Collect only the data you need, remove personal details from logs, give users a way to report problems, and test the system with deliberately difficult and adversarial inputs before launch."
+              ]
+            }
+          ],
+          "points": [
+            "Version data, code, prompts and models.",
+            "Monitor quality, cost, latency and drift.",
+            "Minimise and protect personal data.",
+            "Test for misuse and prompt injection before launch."
+          ],
+          "mistakes": [
+            "Logging full user conversations with personal data and no retention limit.",
+            "Changing a production prompt without an evaluation run.",
+            "Assuming a model that tested well will stay good as user inputs change."
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Claude developer docs",
+          "url": "https://docs.anthropic.com/",
+          "note": "Prompting, tool use, RAG guides"
+        },
+        {
+          "title": "DeepLearning.AI short courses",
+          "url": "https://www.deeplearning.ai/short-courses/",
+          "note": "One-hour focused courses"
+        },
+        {
+          "title": "Made With ML",
+          "url": "https://madewithml.com/",
+          "note": "MLOps from design to production"
+        },
+        {
+          "title": "Full Stack Deep Learning",
+          "url": "https://fullstackdeeplearning.com/",
+          "note": "Shipping ML products"
+        }
+      ],
+      "project": "Build a question-answering assistant over your own documents with citations, an eval set of 30 questions, and deploy it.",
+      "lesson": {
+        "title": "Build a tiny question-answering assistant",
+        "minutes": 60,
+        "setup": "pip install anthropic, then run ant auth login or set ANTHROPIC_API_KEY",
+        "steps": [
+          "Read retrieve(): it picks the documents that share the most words with the question.",
+          "Run the code. Claude answers using only the retrieved documents and names its source.",
+          "Ask something the documents do not cover and check that it says it does not know.",
+          "Replace the three sample documents with text from your own notes."
+        ],
+        "code": "import anthropic\n\ndocs = {\n    \"refunds.txt\": \"Refunds are available within 30 days of purchase with a receipt.\",\n    \"shipping.txt\": \"Standard shipping takes 3 to 5 business days. Express takes 1 day.\",\n    \"hours.txt\": \"Support is open Monday to Friday, 9am to 6pm.\",\n}\n\ndef retrieve(question, k=2):\n    words = set(question.lower().replace(\"?\", \"\").split())\n    ranked = sorted(docs.items(),\n                    key=lambda d: -len(words & set(d[1].lower().split())))\n    return ranked[:k]\n\nclient = anthropic.Anthropic()  # uses ant auth login or ANTHROPIC_API_KEY\n\ndef ask(question):\n    context = \"\\n\".join(f\"<doc name='{n}'>{t}</doc>\" for n, t in retrieve(question))\n    msg = client.messages.create(\n        model=\"claude-opus-5-5\",\n        max_tokens=1024,\n        system=(\"Answer only from the documents. Name the document you used. \"\n                \"If the answer is not in them, say you don't know.\"),\n        messages=[{\"role\": \"user\", \"content\": f\"{context}\\n\\nQuestion: {question}\"}],\n    )\n    if msg.stop_reason == \"refusal\":\n        return \"The model declined this request.\"\n    return \"\".join(b.text for b in msg.content if b.type == \"text\")\n\nprint(ask(\"How long does express shipping take?\"))\nprint(ask(\"Can I get my money back after 2 weeks?\"))\nprint(ask(\"Do you sell gift cards?\"))",
+        "next": [
+          "Swap retrieve() for the embedding search from the previous lesson.",
+          "Write 10 test questions with expected answers and score the assistant automatically.",
+          "Wrap ask() in a FastAPI endpoint so a web page can call it."
+        ],
+        "runnable": false,
+        "runNote": "This lesson calls the Claude API with your own key, so run it on your computer, not in the browser.",
+        "goal": "Build a complete retrieval-augmented assistant in about 40 lines: it finds the right document for a question, answers only from it, names its source, and says when it does not know.",
+        "explain": [
+          "`docs` holds three short documents. `retrieve` scores each by how many words it shares with the question and returns the top two, a simple stand-in for real vector search.",
+          "`ask` wraps each retrieved document in `<doc>` tags, so the model can tell documents from the question, and sends them with a system prompt that sets the rules.",
+          "The reply's `stop_reason` is checked before reading the text, and only the text blocks are joined into the answer.",
+          "The three test questions cover a direct answer, one that needs reasoning (two weeks is within 30 days), and one the documents cannot answer."
+        ],
+        "expected": "Three answers: express shipping takes 1 day (from shipping.txt), yes you can get a refund within 30 days (from refunds.txt), and that the documents do not say anything about gift cards.",
+        "troubleshoot": [
+          "An authentication error: sign in with `ant auth login`, or set the `ANTHROPIC_API_KEY` environment variable.",
+          "`ModuleNotFoundError: anthropic`: run `pip install anthropic`.",
+          "The answer uses outside knowledge: make the system prompt stricter and check what `retrieve` returned for that question."
+        ]
+      }
+    }
+  ]
+}

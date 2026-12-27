@@ -1,0 +1,487 @@
+{
+ "u11-l1": {
+  "objective": "Train your first model with scikit-learn and understand supervised learning.",
+  "explain": [
+   "In supervised learning you show a model examples with the right answers. The inputs are **features** (called `X`) and the answers are **labels** (called `y`). The model learns a rule that maps X to y.",
+   "Predicting a number (a house price) is **regression**. Predicting a category (spam or not) is **classification**.",
+   "scikit-learn models all work the same way: make one, `model.fit(X, y)` to learn, then `model.predict(new_X)`. X is a list of rows, so even one feature is written `[[1], [2], [3]]`."
+  ],
+  "example": "from sklearn.linear_model import LinearRegression\n\nX = [[1], [2], [3], [4]]   # hours studied\ny = [52, 61, 70, 79]       # exam score\nmodel = LinearRegression()\nmodel.fit(X, y)\nprint(round(model.predict([[5]])[0], 1))\nprint(round(model.coef_[0], 1), round(model.intercept_, 1))",
+  "exercises": [
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Features (X)",
+      "The inputs"
+     ],
+     [
+      "Labels (y)",
+      "The right answers"
+     ],
+     [
+      "fit()",
+      "Learns from examples"
+     ],
+     [
+      "predict()",
+      "Answers new questions"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "choice",
+    "prompt": "Predicting tomorrow's temperature in °C is…",
+    "options": [
+     "Regression",
+     "Classification",
+     "Clustering",
+     "Sorting"
+    ],
+    "answer": 0,
+    "explain": "The answer is a number on a scale."
+   },
+   {
+    "type": "choice",
+    "prompt": "Deciding whether a photo shows a cat or a dog is…",
+    "options": [
+     "Classification",
+     "Regression",
+     "Reinforcement",
+     "Compression"
+    ],
+    "answer": 0,
+    "explain": "The answer is one of a few categories."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "from sklearn.linear_model import LinearRegression\nmodel = LinearRegression()\nmodel.fit([[1], [2], [3]], [2, 4, 6])\nprint(round(float(model.predict([[10]])[0])))",
+    "options": [
+     "20",
+     "10",
+     "6"
+    ],
+    "answer": 0,
+    "explain": "The model learned y = 2x, so 10 gives 20."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "from sklearn.tree import DecisionTreeClassifier\nX = [[1], [2], [8], [9]]\ny = [\"small\", \"small\", \"big\", \"big\"]\nmodel = DecisionTreeClassifier().fit(X, y)\nprint(model.predict([[7]])[0])",
+    "options": [
+     "big",
+     "small",
+     "7"
+    ],
+    "answer": 0,
+    "explain": "7 is much closer to the big examples, so the tree splits it that way."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gaps to train and use the model.",
+    "code": "from sklearn.linear_model import LinearRegression\nm = LinearRegression()\nm.___([[0], [1]], [1, 3])\nprint(round(float(m.___([[2]])[0])))",
+    "bank": [
+     "fit",
+     "predict",
+     "train",
+     "guess"
+    ],
+    "answers": [
+     "fit",
+     "predict"
+    ],
+    "explain": "`fit` learns, `predict` answers.",
+    "expect": "5"
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "from sklearn.linear_model import LinearRegression\nmodel = LinearRegression()\nmodel.fit([1, 2, 3], [2, 4, 6])",
+    "answer": 2,
+    "explain": "X must be a list of rows: `[[1], [2], [3]]`, even when there's only one feature.",
+    "raises": "ValueError"
+   },
+   {
+    "type": "write",
+    "prompt": "Train a `LinearRegression` on `sizes` (square metres) and `prices`, then set `guess` to its predicted price for 100 m², rounded to a whole number.",
+    "starter": "from sklearn.linear_model import LinearRegression\nsizes = [[50], [70], [90], [120]]\nprices = [150000, 210000, 270000, 360000]\n",
+    "tests": "check(\"guess\", lambda: guess, 300000)\ncheck(\"uses fit\", lambda: \".fit(\" in _CODE, True)\n",
+    "solution": "from sklearn.linear_model import LinearRegression\nsizes = [[50], [70], [90], [120]]\nprices = [150000, 210000, 270000, 360000]\nmodel = LinearRegression()\nmodel.fit(sizes, prices)\nguess = round(float(model.predict([[100]])[0]))\n",
+    "hint": "Make a model, `fit(sizes, prices)`, then `round(float(model.predict([[100]])[0]))`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u11-l2": {
+  "objective": "Measure a model fairly by testing it on data it has never seen.",
+  "explain": [
+   "A model that's tested on its own training data is like a student who marks their own homework with the answer sheet. To know how it will do on new data, hold some data back.",
+   "`train_test_split(X, y, test_size=0.25)` shuffles the rows and keeps 25% aside. You `fit` on the training part and `score` on the test part.",
+   "`random_state=0` makes the shuffle the same every run, so results can be repeated. Never let test data leak into training, or the score will look better than reality."
+  ],
+  "example": "from sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.datasets import load_iris\n\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)\nprint(len(X_train), len(X_test))\nmodel = KNeighborsClassifier().fit(X_train, y_train)\nprint(round(model.score(X_test, y_test), 2))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "from sklearn.model_selection import train_test_split\nX = list(range(20))\ntrain, test = train_test_split(X, test_size=0.25, random_state=0)\nprint(len(train), len(test))",
+    "options": [
+     "15 5",
+     "5 15",
+     "20 20"
+    ],
+    "answer": 0,
+    "explain": "25% of 20 rows is 5 for testing; 15 remain for training."
+   },
+   {
+    "type": "choice",
+    "prompt": "Why test on data the model hasn't seen?",
+    "options": [
+     "To estimate how it will do on new, real data",
+     "Because testing on training data is slower",
+     "Scikit-learn requires it",
+     "To use less memory"
+    ],
+    "answer": 0,
+    "explain": "The point of a model is to work on new examples."
+   },
+   {
+    "type": "choice",
+    "prompt": "A model scores 100% on its training data and 60% on its test data. What's most likely happening?",
+    "options": [
+     "It memorised the training data",
+     "The test data is wrong",
+     "It is perfect",
+     "The split was too large"
+    ],
+    "answer": 0,
+    "explain": "A big gap between training and test scores is the classic sign of overfitting, coming up next."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Training set",
+      "Data the model learns from"
+     ],
+     [
+      "Test set",
+      "Held back to check it"
+     ],
+     [
+      "test_size=0.2",
+      "20% kept for testing"
+     ],
+     [
+      "random_state",
+      "Makes the shuffle repeatable"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so 30% of the data is kept for testing.",
+    "code": "from sklearn.model_selection import train_test_split\nX = list(range(10))\ntr, te = train_test_split(X, ___=0.3, random_state=1)\nprint(len(te))",
+    "bank": [
+     "test_size",
+     "train_size",
+     "split"
+    ],
+    "answers": [
+     "test_size"
+    ],
+    "explain": "`test_size` is the share held back.",
+    "expect": "3"
+   },
+   {
+    "type": "arrange",
+    "prompt": "Order the steps of a fair evaluation.",
+    "lines": [
+     "X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)",
+     "model = KNeighborsClassifier()",
+     "model.fit(X_train, y_train)",
+     "print(model.score(X_test, y_test) > 0.8)"
+    ],
+    "explain": "Split first, train on the training part, score on the test part."
+   },
+   {
+    "type": "choice",
+    "prompt": "You scale your data using the min and max of the **whole** dataset, then split. What's the problem?",
+    "options": [
+     "Information from the test set leaked into training",
+     "Nothing",
+     "Scaling should be skipped",
+     "The split will fail"
+    ],
+    "answer": 0,
+    "explain": "Fit any preparation steps on the training data only, then apply them to the test data."
+   },
+   {
+    "type": "write",
+    "prompt": "Split `X, y` with `test_size=0.25` and `random_state=0`, train a `DecisionTreeClassifier(random_state=0)` on the training part, and set `accuracy` to its score on the test part.",
+    "starter": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\nX, y = load_iris(return_X_y=True)\n",
+    "tests": "check(\"test set size\", lambda: len(X_test), 38)\ncheck(\"accuracy is high\", lambda: accuracy > 0.9, True)\ncheck(\"scored on the test set\", lambda: \"X_test\" in _CODE.split(\"score(\")[-1], True)\n",
+    "solution": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)\nmodel = DecisionTreeClassifier(random_state=0).fit(X_train, y_train)\naccuracy = model.score(X_test, y_test)\n",
+    "hint": "`X_train, X_test, y_train, y_test = train_test_split(...)`, then fit on the train parts and `score(X_test, y_test)`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u11-l3": {
+  "objective": "Judge a classifier with accuracy, precision and recall.",
+  "explain": [
+   "**Accuracy** is the share of predictions that are right. It can mislead: if only 1% of emails are spam, a model that always says \"not spam\" is 99% accurate and useless.",
+   "**Precision**: of the items the model flagged, how many really were positive? **Recall**: of all the real positives, how many did the model catch?",
+   "Counting the four outcomes (true positives, false positives, true negatives, false negatives) gives you every metric. A medical test wants high recall; a spam filter wants high precision so real mail isn't lost."
+  ],
+  "example": "actual    = [1, 1, 0, 0, 1, 0]\npredicted = [1, 0, 0, 1, 1, 0]\ntp = sum(a == 1 and p == 1 for a, p in zip(actual, predicted))\nfp = sum(a == 0 and p == 1 for a, p in zip(actual, predicted))\nfn = sum(a == 1 and p == 0 for a, p in zip(actual, predicted))\nprint(\"accuracy\", sum(a == p for a, p in zip(actual, predicted)) / len(actual))\nprint(\"precision\", tp / (tp + fp))\nprint(\"recall\", round(tp / (tp + fn), 3))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "actual = [1, 0, 1, 1]\npred = [1, 0, 0, 1]\nprint(sum(a == p for a, p in zip(actual, pred)) / len(actual))",
+    "options": [
+     "0.75",
+     "0.5",
+     "3"
+    ],
+    "answer": 0,
+    "explain": "3 of 4 predictions are right."
+   },
+   {
+    "type": "choice",
+    "prompt": "A model flags 10 emails as spam; 8 of them really are. What is its precision?",
+    "options": [
+     "0.8",
+     "0.2",
+     "8",
+     "It depends on recall"
+    ],
+    "answer": 0,
+    "explain": "Precision = right flags ÷ all flags = 8 / 10."
+   },
+   {
+    "type": "choice",
+    "prompt": "There are 20 sick patients and a test finds 15 of them. What is its recall?",
+    "options": [
+     "0.75",
+     "0.25",
+     "15",
+     "0.15"
+    ],
+    "answer": 0,
+    "explain": "Recall = caught ÷ all real positives = 15 / 20."
+   },
+   {
+    "type": "choice",
+    "prompt": "Only 1 in 100 transactions is fraud. A model always says \"not fraud\". Its accuracy is…",
+    "options": [
+     "99%, yet it catches no fraud",
+     "1%",
+     "50%",
+     "0%"
+    ],
+    "answer": 0,
+    "explain": "That's why accuracy alone can't be trusted on unbalanced data."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "from sklearn.metrics import accuracy_score, recall_score\ny_true = [1, 1, 0, 0]\ny_pred = [1, 0, 0, 0]\nprint(accuracy_score(y_true, y_pred), recall_score(y_true, y_pred))",
+    "options": [
+     "0.75 0.5",
+     "0.5 0.75",
+     "0.75 1.0"
+    ],
+    "answer": 0,
+    "explain": "3 of 4 right; 1 of the 2 real positives caught."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Accuracy",
+      "Share of all predictions that are right"
+     ],
+     [
+      "Precision",
+      "Flagged items that were right"
+     ],
+     [
+      "Recall",
+      "Real positives that were caught"
+     ],
+     [
+      "False negative",
+      "A positive the model missed"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "choice",
+    "prompt": "A cancer screening test should above all have high…",
+    "options": [
+     "Recall: miss as few real cases as possible",
+     "Precision: never raise a false alarm",
+     "Speed",
+     "Accuracy, whatever the balance"
+    ],
+    "answer": 0,
+    "explain": "Missing a real case is far worse than a follow-up check that turns out fine."
+   },
+   {
+    "type": "write",
+    "prompt": "Write `precision_recall(actual, predicted)` that returns a tuple `(precision, recall)`, each rounded to 2 decimal places. Use 0.0 when a value would divide by zero.",
+    "starter": "def precision_recall(actual, predicted):\n    pass\n",
+    "tests": "check(\"example\", lambda: precision_recall([1, 1, 0, 0, 1], [1, 0, 0, 1, 1]), (0.67, 0.67))\ncheck(\"perfect\", lambda: precision_recall([1, 0], [1, 0]), (1.0, 1.0))\ncheck(\"never predicts positive\", lambda: precision_recall([1, 0], [0, 0]), (0.0, 0.0), hidden=True)\n",
+    "solution": "def precision_recall(actual, predicted):\n    tp = sum(a == 1 and p == 1 for a, p in zip(actual, predicted))\n    fp = sum(a == 0 and p == 1 for a, p in zip(actual, predicted))\n    fn = sum(a == 1 and p == 0 for a, p in zip(actual, predicted))\n    precision = tp / (tp + fp) if tp + fp else 0.0\n    recall = tp / (tp + fn) if tp + fn else 0.0\n    return round(precision, 2), round(recall, 2)\n",
+    "hint": "Count tp, fp and fn with `zip`. precision = tp / (tp + fp), recall = tp / (tp + fn), guarding against zero.",
+    "explain": ""
+   }
+  ]
+ },
+ "u11-l4": {
+  "objective": "Spot overfitting and underfitting, and know how to fix them.",
+  "explain": [
+   "**Overfitting** is memorising instead of learning: the model fits the training data's noise, scores brilliantly on it and poorly on new data. **Underfitting** is the opposite: the model is too simple to capture the pattern, so it does badly on both.",
+   "Compare the training score with the test score. A big gap means overfitting; both low means underfitting.",
+   "Fixes for overfitting: more data, a simpler model (like a shallower tree with `max_depth`), or regularisation. Fixes for underfitting: a more powerful model or better features."
+  ],
+  "example": "from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\n\nX, y = load_breast_cancer(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, random_state=0)\nfor depth in [1, 3, None]:\n    m = DecisionTreeClassifier(max_depth=depth, random_state=0).fit(X_tr, y_tr)\n    print(depth, round(m.score(X_tr, y_tr), 2), round(m.score(X_te, y_te), 2))",
+  "exercises": [
+   {
+    "type": "choice",
+    "prompt": "Training score 0.99, test score 0.70. What's the diagnosis?",
+    "options": [
+     "Overfitting",
+     "Underfitting",
+     "A good fit",
+     "A bug in the test set"
+    ],
+    "answer": 0,
+    "explain": "A large gap means it memorised the training data."
+   },
+   {
+    "type": "choice",
+    "prompt": "Training score 0.55, test score 0.53. What's the diagnosis?",
+    "options": [
+     "Underfitting",
+     "Overfitting",
+     "A perfect fit",
+     "Data leakage"
+    ],
+    "answer": 0,
+    "explain": "Both are low: the model is too simple for the pattern."
+   },
+   {
+    "type": "choice",
+    "prompt": "Which change usually reduces overfitting in a decision tree?",
+    "options": [
+     "Limit its max_depth",
+     "Make it deeper",
+     "Train on fewer rows",
+     "Test on the training set"
+    ],
+    "answer": 0,
+    "explain": "A shallower tree can't memorise as much detail."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Overfitting",
+      "Great on training, poor on new data"
+     ],
+     [
+      "Underfitting",
+      "Poor on both"
+     ],
+     [
+      "More data",
+      "Helps against overfitting"
+     ],
+     [
+      "Regularisation",
+      "Penalises over-complex models"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "train, test = 0.98, 0.72\ngap = train - test\nprint(\"overfit\" if gap > 0.1 else \"ok\")",
+    "options": [
+     "overfit",
+     "ok",
+     "0.26"
+    ],
+    "answer": 0,
+    "explain": "The gap is 0.26, well over 0.1."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap to limit the tree to 3 levels.",
+    "code": "from sklearn.tree import DecisionTreeClassifier\nm = DecisionTreeClassifier(___=3)\nprint(m.max_depth)",
+    "bank": [
+     "max_depth",
+     "depth",
+     "levels"
+    ],
+    "answers": [
+     "max_depth"
+    ],
+    "explain": "`max_depth` caps how many questions the tree can ask in a row.",
+    "expect": "3"
+   },
+   {
+    "type": "choice",
+    "prompt": "A straight line is fitted to data that clearly curves. This is an example of…",
+    "options": [
+     "Underfitting",
+     "Overfitting",
+     "Leakage",
+     "Regularisation"
+    ],
+    "answer": 0,
+    "explain": "A straight line is too simple to follow a curve."
+   },
+   {
+    "type": "write",
+    "prompt": "Write `diagnose(train_score, test_score)` that returns `\"underfit\"` if both scores are below 0.7, `\"overfit\"` if the train score is more than 0.1 above the test score, and `\"good\"` otherwise.",
+    "starter": "def diagnose(train_score, test_score):\n    pass\n",
+    "tests": "check(\"overfit\", lambda: diagnose(0.99, 0.75), \"overfit\")\ncheck(\"underfit\", lambda: diagnose(0.6, 0.58), \"underfit\")\ncheck(\"good\", lambda: diagnose(0.91, 0.88), \"good\")\ncheck(\"low and gapped counts as underfit\", lambda: diagnose(0.69, 0.4), \"underfit\", hidden=True)\n",
+    "solution": "def diagnose(train_score, test_score):\n    if train_score < 0.7 and test_score < 0.7:\n        return \"underfit\"\n    if train_score - test_score > 0.1:\n        return \"overfit\"\n    return \"good\"\n",
+    "hint": "Check underfitting first, then the gap, then return \"good\".",
+    "explain": ""
+   }
+  ]
+ },
+ "u11-c": {
+  "objective": "Build the k-nearest neighbours classifier from scratch.",
+  "explain": [
+   "k-nearest neighbours (kNN) is the simplest classifier: to label a new point, find the `k` training points closest to it and take the most common label among them.",
+   "Write `knn_predict(points, labels, query, k)`. Use straight-line distance. If there's a tie in the vote, pick the label of the single nearest point. Don't use scikit-learn."
+  ],
+  "example": "from collections import Counter\nprint(Counter([\"a\", \"b\", \"a\"]).most_common(1))",
+  "exercises": [
+   {
+    "type": "write",
+    "prompt": "Write `knn_predict(points, labels, query, k)`.",
+    "starter": "import math\n\ndef knn_predict(points, labels, query, k):\n    pass\n",
+    "tests": "_P = [[1, 1], [1, 2], [2, 1], [8, 8], [8, 9], [9, 8]]\n_Y = [\"red\", \"red\", \"red\", \"blue\", \"blue\", \"blue\"]\ncheck(\"near the reds\", lambda: knn_predict(_P, _Y, [2, 2], 3), \"red\")\ncheck(\"near the blues\", lambda: knn_predict(_P, _Y, [7, 7], 3), \"blue\")\ncheck(\"k = 1\", lambda: knn_predict(_P, _Y, [5, 5.5], 1), \"blue\", hidden=True)\ncheck(\"tie goes to the nearest\", lambda: knn_predict([[0], [3], [10]], [\"a\", \"b\", \"c\"], [1], 2), \"a\", hidden=True)\ncheck(\"no sklearn\", lambda: \"sklearn\" not in _CODE, True, hidden=True)\n",
+    "solution": "import math\n\ndef knn_predict(points, labels, query, k):\n    ranked = sorted(zip(points, labels), key=lambda pl: math.dist(pl[0], query))\n    nearest = [label for _, label in ranked[:k]]\n    best = max(nearest.count(l) for l in nearest)\n    for label in nearest:\n        if nearest.count(label) == best:\n            return label\n",
+    "hint": "Sort the (point, label) pairs by `math.dist(point, query)`, keep the first k labels, and return the most common, checking them nearest-first so ties go to the nearest.",
+    "explain": ""
+   }
+  ]
+ }
+}

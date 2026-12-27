@@ -1,0 +1,147 @@
+// Learning path, Unit 11: machine learning (backend/data/lessons/u11.json)
+// ---- 1. First model ----
+Train your first model with scikit-learn and understand supervised learning. ⇒ scikit-learn ဖြင့် သင့်ပထမဆုံး model ကို train လုပ်ပြီး supervised learning ကို နားလည်ပါ။
+In supervised learning you show a model examples with the right answers. The inputs are **features** (called `X`) and the answers are **labels** (called `y`). The model learns a rule that maps X to y. ⇒ Supervised learning တွင် model ကို အဖြေမှန်ပါသော ဥပမာများ ပြသည်။ Input များသည် **feature** များ (`X` ဟု ခေါ်သည်) ဖြစ်ပြီး အဖြေများသည် **label** များ (`y` ဟု ခေါ်သည်) ဖြစ်သည်။ Model သည် X မှ y ကို ရသော စည်းမျဉ်းကို သင်ယူသည်။
+Predicting a number (a house price) is **regression**. Predicting a category (spam or not) is **classification**. ⇒ ဂဏန်းတစ်ခု (အိမ်ဈေး) ကို ခန့်မှန်းခြင်းသည် **regression** ဖြစ်သည်။ အမျိုးအစားတစ်ခု (spam ဟုတ်မဟုတ်) ကို ခန့်မှန်းခြင်းသည် **classification** ဖြစ်သည်။
+scikit-learn models all work the same way: make one, `model.fit(X, y)` to learn, then `model.predict(new_X)`. X is a list of rows, so even one feature is written `[[1], [2], [3]]`. ⇒ scikit-learn model အားလုံး အလုပ်လုပ်ပုံ တူသည်။ Model တစ်ခု ဖန်တီးပါ၊ `model.fit(X, y)` ဖြင့် သင်ယူစေပါ၊ ထို့နောက် `model.predict(new_X)` ကို သုံးပါ။ X သည် row များ၏ list ဖြစ်သဖြင့် feature တစ်ခုတည်းကိုပင် `[[1], [2], [3]]` ဟု ရေးရသည်။
+The inputs ⇒ Input များ
+The right answers ⇒ အဖြေမှန်များ
+Learns from examples ⇒ ဥပမာများမှ သင်ယူသည်
+Answers new questions ⇒ မေးခွန်းအသစ်များကို ဖြေသည်
+Predicting tomorrow's temperature in °C is… ⇒ မနက်ဖြန် အပူချိန်ကို °C ဖြင့် ခန့်မှန်းခြင်းသည်…
+The answer is a number on a scale. ⇒ အဖြေသည် အတိုင်းအတာပေါ်ရှိ ဂဏန်းတစ်ခု ဖြစ်သည်။
+Regression ⇒ Regression
+Classification ⇒ Classification
+Clustering ⇒ Clustering
+Deciding whether a photo shows a cat or a dog is… ⇒ ဓာတ်ပုံတစ်ပုံတွင် ကြောင်လား ခွေးလား ဆုံးဖြတ်ခြင်းသည်…
+The answer is one of a few categories. ⇒ အဖြေသည် အမျိုးအစားအနည်းငယ်ထဲမှ တစ်ခု ဖြစ်သည်။
+Reinforcement ⇒ Reinforcement
+Compression ⇒ Compression
+The model learned y = 2x, so 10 gives 20. ⇒ Model သည် y = 2x ကို သင်ယူခဲ့သဖြင့် 10 အတွက် 20 ရသည်။
+7 is much closer to the big examples, so the tree splits it that way. ⇒ 7 သည် ဂဏန်းကြီးသော ဥပမာများနှင့် ပိုနီးသဖြင့် tree က ၎င်းကို ထိုဘက်သို့ ခွဲသည်။
+Fill the gaps to train and use the model. ⇒ Model ကို train လုပ်ပြီး သုံးရန် ကွက်လပ်များကို ဖြည့်ပါ။
+`fit` learns, `predict` answers. ⇒ `fit` သည် သင်ယူပြီး `predict` သည် ဖြေသည်။
+X must be a list of rows: `[[1], [2], [3]]`, even when there's only one feature. ⇒ Feature တစ်ခုတည်း ရှိလျှင်ပင် X သည် row များ၏ list ဖြစ်ရမည် - `[[1], [2], [3]]`။
+Train a `LinearRegression` on `sizes` (square metres) and `prices`, then set `guess` to its predicted price for 100 m², rounded to a whole number. ⇒ `LinearRegression` တစ်ခုကို `sizes` (စတုရန်းမီတာ) နှင့် `prices` ဖြင့် train လုပ်ပါ။ ထို့နောက် 100 m² အတွက် ခန့်မှန်းဈေးကို ကိန်းပြည့်အထိ အနီးစပ်ဆုံးယူပြီး `guess` ထဲ ထည့်ပါ။
+Make a model, `fit(sizes, prices)`, then `round(float(model.predict([[100]])[0]))`. ⇒ Model တစ်ခု ဖန်တီးပါ၊ `fit(sizes, prices)` လုပ်ပါ၊ ထို့နောက် `round(float(model.predict([[100]])[0]))` ကို သုံးပါ။
+guess ⇒ guess
+uses fit ⇒ fit ကို သုံးထားသည်
+
+// ---- 2. Train and test ----
+Measure a model fairly by testing it on data it has never seen. ⇒ Model တစ်ခါမှ မမြင်ဖူးသော data ဖြင့် စမ်းပြီး ၎င်းကို မျှတစွာ တိုင်းတာပါ။
+A model that's tested on its own training data is like a student who marks their own homework with the answer sheet. To know how it will do on new data, hold some data back. ⇒ Training data ဖြင့်ပင် ပြန်စမ်းသော model သည် အဖြေလွှာကြည့်ပြီး ကိုယ့်အိမ်စာကို ကိုယ်တိုင် အမှတ်ပေးသော ကျောင်းသားနှင့် တူသည်။ Data အသစ်တွင် ဘယ်လိုလုပ်နိုင်မည်ကို သိရန် data အချို့ကို ဖယ်ထားပါ။
+`train_test_split(X, y, test_size=0.25)` shuffles the rows and keeps 25% aside. You `fit` on the training part and `score` on the test part. ⇒ `train_test_split(X, y, test_size=0.25)` သည် row များကို ရောမွှေပြီး 25% ကို ဖယ်ထားသည်။ Training အပိုင်းပေါ်တွင် `fit` လုပ်ပြီး test အပိုင်းပေါ်တွင် `score` လုပ်သည်။
+`random_state=0` makes the shuffle the same every run, so results can be repeated. Never let test data leak into training, or the score will look better than reality. ⇒ `random_state=0` သည် run တိုင်း ရောမွှေပုံကို တူစေသဖြင့် ရလဒ်များ ထပ်တူရနိုင်သည်။ Test data ကို training ထဲ ဘယ်တော့မှ မပါစေပါနှင့်၊ ပါသွားလျှင် score သည် တကယ့်အခြေအနေထက် ပိုကောင်းနေမည်။
+25% of 20 rows is 5 for testing; 15 remain for training. ⇒ Row 20 ၏ 25% သည် 5 ဖြစ်ပြီး test အတွက် ဖြစ်သည်။ Training အတွက် 15 ကျန်သည်။
+Why test on data the model hasn't seen? ⇒ Model မမြင်ဖူးသော data ဖြင့် ဘာကြောင့် စမ်းရသလဲ။
+The point of a model is to work on new examples. ⇒ Model ၏ ရည်ရွယ်ချက်သည် ဥပမာအသစ်များတွင် အလုပ်ဖြစ်ရန် ဖြစ်သည်။
+To estimate how it will do on new, real data ⇒ တကယ့် data အသစ်တွင် ဘယ်လိုလုပ်နိုင်မည်ကို ခန့်မှန်းရန်
+Because testing on training data is slower ⇒ Training data ဖြင့် စမ်းလျှင် ပိုနှေးသောကြောင့်
+Scikit-learn requires it ⇒ Scikit-learn က လိုအပ်သောကြောင့်
+To use less memory ⇒ Memory နည်းနည်းသာ သုံးရန်
+A model scores 100% on its training data and 60% on its test data. What's most likely happening? ⇒ Model တစ်ခုသည် training data တွင် 100% ရပြီး test data တွင် 60% ရသည်။ ဘာဖြစ်နေနိုင်ဆုံးလဲ။
+A big gap between training and test scores is the classic sign of overfitting, coming up next. ⇒ Training score နှင့် test score ကွာဟချက် ကြီးခြင်းသည် overfitting ၏ ထင်ရှားသော လက္ခဏာ ဖြစ်သည်။ ၎င်းကို နောက်ပိုင်းတွင် သင်ယူမည်။
+It memorised the training data ⇒ Training data ကို အလွတ်ကျက်ထားသည်
+The test data is wrong ⇒ Test data မှားနေသည်
+It is perfect ⇒ ပြီးပြည့်စုံသည်
+The split was too large ⇒ ခွဲထားသည်မှာ ကြီးလွန်းသည်
+Data the model learns from ⇒ Model သင်ယူသော data
+Held back to check it ⇒ စစ်ဆေးရန် ဖယ်ထားသော data
+20% kept for testing ⇒ Test အတွက် 20% ဖယ်ထားသည်
+Makes the shuffle repeatable ⇒ ရောမွှေပုံကို ထပ်တူရစေသည်
+Fill the gap so 30% of the data is kept for testing. ⇒ Data ၏ 30% ကို test အတွက် ဖယ်ထားစေရန် ကွက်လပ်ဖြည့်ပါ။
+`test_size` is the share held back. ⇒ `test_size` သည် ဖယ်ထားသော အချိုး ဖြစ်သည်။
+Order the steps of a fair evaluation. ⇒ မျှတသော စစ်ဆေးမှုတစ်ခု၏ အဆင့်များကို စီပါ။
+Split first, train on the training part, score on the test part. ⇒ အရင်ခွဲပါ၊ training အပိုင်းဖြင့် train လုပ်ပါ၊ test အပိုင်းဖြင့် score တွက်ပါ။
+You scale your data using the min and max of the **whole** dataset, then split. What's the problem? ⇒ Dataset **တစ်ခုလုံး** ၏ min နှင့် max ကို သုံးပြီး data ကို scale လုပ်ပြီးမှ ခွဲသည်။ ပြဿနာက ဘာလဲ။
+Fit any preparation steps on the training data only, then apply them to the test data. ⇒ ပြင်ဆင်မှုအဆင့်များကို training data ပေါ်တွင်သာ fit လုပ်ပါ၊ ထို့နောက် test data ပေါ်တွင် အသုံးချပါ။
+Information from the test set leaked into training ⇒ Test set မှ အချက်အလက်များ training ထဲ ပါသွားသည်
+Scaling should be skipped ⇒ Scale လုပ်ခြင်းကို ကျော်သင့်သည်
+The split will fail ⇒ ခွဲခြင်း မအောင်မြင်ပါ
+Split `X, y` with `test_size=0.25` and `random_state=0`, train a `DecisionTreeClassifier(random_state=0)` on the training part, and set `accuracy` to its score on the test part. ⇒ `X, y` ကို `test_size=0.25` နှင့် `random_state=0` ဖြင့် ခွဲပါ။ `DecisionTreeClassifier(random_state=0)` ကို training အပိုင်းဖြင့် train လုပ်ပြီး test အပိုင်းရှိ score ကို `accuracy` ထဲ ထည့်ပါ။
+`X_train, X_test, y_train, y_test = train_test_split(...)`, then fit on the train parts and `score(X_test, y_test)`. ⇒ `X_train, X_test, y_train, y_test = train_test_split(...)` ကို ရေးပါ၊ ထို့နောက် train အပိုင်းများဖြင့် fit လုပ်ပြီး `score(X_test, y_test)` ကို သုံးပါ။
+test set size ⇒ Test set အရွယ်အစား
+accuracy is high ⇒ accuracy မြင့်သည်
+scored on the test set ⇒ Test set ဖြင့် score တွက်ထားသည်
+
+// ---- 3. Metrics ----
+Judge a classifier with accuracy, precision and recall. ⇒ Classifier တစ်ခုကို accuracy၊ precision နှင့် recall ဖြင့် အကဲဖြတ်ပါ။
+**Accuracy** is the share of predictions that are right. It can mislead: if only 1% of emails are spam, a model that always says "not spam" is 99% accurate and useless. ⇒ **Accuracy** သည် ခန့်မှန်းချက်များထဲမှ မှန်သည့် အချိုး ဖြစ်သည်။ ၎င်းက အထင်မှားစေနိုင်သည်။ Email များ၏ 1% သာ spam ဖြစ်လျှင် "spam မဟုတ်" ဟု အမြဲဖြေသော model သည် 99% မှန်သော်လည်း အသုံးမဝင်ပါ။
+**Precision**: of the items the model flagged, how many really were positive? **Recall**: of all the real positives, how many did the model catch? ⇒ **Precision** - model က positive ဟု သတ်မှတ်ခဲ့သည်များထဲမှ ဘယ်လောက်က တကယ် positive ဖြစ်သလဲ။ **Recall** - တကယ့် positive အားလုံးထဲမှ model က ဘယ်လောက် ဖမ်းမိသလဲ။
+Counting the four outcomes (true positives, false positives, true negatives, false negatives) gives you every metric. A medical test wants high recall; a spam filter wants high precision so real mail isn't lost. ⇒ ရလဒ်လေးမျိုး (true positive, false positive, true negative, false negative) ကို ရေတွက်လျှင် metric အားလုံးကို ရနိုင်သည်။ ဆေးစစ်မှုအတွက် recall မြင့်ရန် လိုသည်။ Spam filter အတွက် တကယ့် email များ မပျောက်စေရန် precision မြင့်ရန် လိုသည်။
+3 of 4 predictions are right. ⇒ ခန့်မှန်းချက် 4 ခုတွင် 3 ခု မှန်သည်။
+A model flags 10 emails as spam; 8 of them really are. What is its precision? ⇒ Model တစ်ခုက email 10 စောင်ကို spam ဟု သတ်မှတ်ပြီး ၎င်းတို့ထဲမှ 8 စောင်က တကယ် spam ဖြစ်သည်။ Precision က ဘယ်လောက်လဲ။
+Precision = right flags ÷ all flags = 8 / 10. ⇒ Precision = မှန်ကန်စွာ သတ်မှတ်ချက် ÷ သတ်မှတ်ချက်အားလုံး = 8 / 10။
+It depends on recall ⇒ Recall ပေါ် မူတည်သည်
+There are 20 sick patients and a test finds 15 of them. What is its recall? ⇒ နာမကျန်းသူ 20 ယောက်ရှိပြီး စစ်ဆေးမှုက 15 ယောက်ကို တွေ့သည်။ Recall က ဘယ်လောက်လဲ။
+Recall = caught ÷ all real positives = 15 / 20. ⇒ Recall = ဖမ်းမိသည် ÷ တကယ့် positive အားလုံး = 15 / 20။
+Only 1 in 100 transactions is fraud. A model always says "not fraud". Its accuracy is… ⇒ ငွေလွှဲမှု 100 တွင် 1 ခုသာ လိမ်လည်မှု ဖြစ်သည်။ Model တစ်ခုက "လိမ်လည်မှု မဟုတ်" ဟု အမြဲဖြေသည်။ ၎င်း၏ accuracy သည်…
+That's why accuracy alone can't be trusted on unbalanced data. ⇒ ထို့ကြောင့် အချိုးမညီသော data တွင် accuracy တစ်ခုတည်းကို မယုံကြည်နိုင်ပါ။
+99%, yet it catches no fraud ⇒ 99%၊ သို့သော် လိမ်လည်မှုကို တစ်ခုမှ မဖမ်းမိပါ
+3 of 4 right; 1 of the 2 real positives caught. ⇒ 4 ခုတွင် 3 ခု မှန်သည်။ တကယ့် positive 2 ခုတွင် 1 ခုကို ဖမ်းမိသည်။
+Accuracy ⇒ Accuracy
+Share of all predictions that are right ⇒ ခန့်မှန်းချက်အားလုံးထဲမှ မှန်သည့် အချိုး
+Flagged items that were right ⇒ Positive ဟု သတ်မှတ်ပြီး မှန်သည့် အချိုး
+Real positives that were caught ⇒ တကယ့် positive များထဲမှ ဖမ်းမိသည့် အချိုး
+A positive the model missed ⇒ Model လွတ်သွားသော positive
+A cancer screening test should above all have high… ⇒ ကင်ဆာ စစ်ဆေးမှုတွင် အရေးကြီးဆုံး မြင့်ရမည့်အရာမှာ…
+Missing a real case is far worse than a follow-up check that turns out fine. ⇒ တကယ့်လူနာကို လွတ်သွားခြင်းသည် ထပ်စစ်ပြီး ဘာမှမဖြစ်ခြင်းထက် များစွာ ပိုဆိုးသည်။
+Recall: miss as few real cases as possible ⇒ Recall - တကယ့်လူနာများကို တတ်နိုင်သမျှ မလွတ်စေရန်
+Precision: never raise a false alarm ⇒ Precision - မှားယွင်းသော သတိပေးချက် ဘယ်တော့မှ မပေးရန်
+Speed ⇒ အမြန်နှုန်း
+Accuracy, whatever the balance ⇒ Accuracy - data အချိုးကို မကြည့်ဘဲ
+Write `precision_recall(actual, predicted)` that returns a tuple `(precision, recall)`, each rounded to 2 decimal places. Use 0.0 when a value would divide by zero. ⇒ Tuple `(precision, recall)` ကို return လုပ်သော `precision_recall(actual, predicted)` ကို ရေးပါ။ တစ်ခုစီကို ဒသမ 2 နေရာအထိ အနီးစပ်ဆုံးယူပါ။ သုညဖြင့် စားရမည့်အခါ 0.0 ကို သုံးပါ။
+Count tp, fp and fn with `zip`. precision = tp / (tp + fp), recall = tp / (tp + fn), guarding against zero. ⇒ tp, fp နှင့် fn ကို `zip` ဖြင့် ရေတွက်ပါ။ precision = tp / (tp + fp), recall = tp / (tp + fn) ဖြစ်သည်။ သုညဖြင့် မစားမိအောင် စစ်ပါ။
+example ⇒ ဥပမာ
+perfect ⇒ အားလုံး မှန်သောအခါ
+never predicts positive ⇒ positive ဟု တစ်ခါမှ မခန့်မှန်းသောအခါ
+
+// ---- 4. Overfitting ----
+Spot overfitting and underfitting, and know how to fix them. ⇒ Overfitting နှင့် underfitting ကို ရှာတွေ့ပြီး ဘယ်လိုပြင်ရမည်ကို သိပါ။
+**Overfitting** is memorising instead of learning: the model fits the training data's noise, scores brilliantly on it and poorly on new data. **Underfitting** is the opposite: the model is too simple to capture the pattern, so it does badly on both. ⇒ **Overfitting** သည် သင်ယူမည့်အစား အလွတ်ကျက်ခြင်း ဖြစ်သည်။ Model သည် training data ၏ noise ကိုပါ လိုက်မှတ်သဖြင့် ၎င်းတွင် score အလွန်ကောင်းပြီး data အသစ်တွင် ညံ့သည်။ **Underfitting** သည် ဆန့်ကျင်ဘက် ဖြစ်သည်။ Model သည် ရိုးရှင်းလွန်းပြီး ပုံစံကို မဖမ်းမိသဖြင့် နှစ်ခုလုံးတွင် ညံ့သည်။
+Compare the training score with the test score. A big gap means overfitting; both low means underfitting. ⇒ Training score ကို test score နှင့် နှိုင်းယှဉ်ပါ။ ကွာဟချက်ကြီးလျှင် overfitting ဖြစ်ပြီး နှစ်ခုလုံး နိမ့်လျှင် underfitting ဖြစ်သည်။
+Fixes for overfitting: more data, a simpler model (like a shallower tree with `max_depth`), or regularisation. Fixes for underfitting: a more powerful model or better features. ⇒ Overfitting ကို ပြင်ရန် - data ပိုများခြင်း၊ ပိုရိုးရှင်းသော model (`max_depth` ဖြင့် tree ကို တိမ်စေခြင်းကဲ့သို့) သို့မဟုတ် regularisation။ Underfitting ကို ပြင်ရန် - ပိုအားကောင်းသော model သို့မဟုတ် ပိုကောင်းသော feature များ။
+Training score 0.99, test score 0.70. What's the diagnosis? ⇒ Training score 0.99, test score 0.70။ ဘာဖြစ်နေသလဲ။
+A large gap means it memorised the training data. ⇒ ကွာဟချက်ကြီးခြင်းသည် training data ကို အလွတ်ကျက်ထားသည်ဟု ဆိုလိုသည်။
+Underfitting ⇒ Underfitting
+A good fit ⇒ ကောင်းစွာ ကိုက်ညီသည်
+A bug in the test set ⇒ Test set ထဲက အမှား
+Training score 0.55, test score 0.53. What's the diagnosis? ⇒ Training score 0.55, test score 0.53။ ဘာဖြစ်နေသလဲ။
+Both are low: the model is too simple for the pattern. ⇒ နှစ်ခုလုံး နိမ့်သည်။ Model သည် ဤပုံစံအတွက် ရိုးရှင်းလွန်းသည်။
+A perfect fit ⇒ ပြီးပြည့်စုံစွာ ကိုက်ညီသည်
+Data leakage ⇒ Data leakage
+Which change usually reduces overfitting in a decision tree? ⇒ Decision tree တွင် ဘယ်ပြောင်းလဲမှုက overfitting ကို များသောအားဖြင့် လျှော့ချသလဲ။
+A shallower tree can't memorise as much detail. ⇒ ပိုတိမ်သော tree သည် အသေးစိတ်များကို ထိုမျှ အလွတ်မကျက်နိုင်ပါ။
+Limit its max_depth ⇒ ၎င်း၏ max_depth ကို ကန့်သတ်ပါ
+Make it deeper ⇒ ပိုနက်အောင် လုပ်ပါ
+Train on fewer rows ⇒ Row ပိုနည်းနည်းဖြင့် train လုပ်ပါ
+Test on the training set ⇒ Training set ဖြင့် စမ်းပါ
+Great on training, poor on new data ⇒ Training တွင် ကောင်းပြီး data အသစ်တွင် ညံ့သည်
+Poor on both ⇒ နှစ်ခုလုံးတွင် ညံ့သည်
+Helps against overfitting ⇒ Overfitting ကို လျှော့ရန် ကူညီသည်
+Penalises over-complex models ⇒ ရှုပ်ထွေးလွန်းသော model များကို အပြစ်ပေးသည်
+The gap is 0.26, well over 0.1. ⇒ ကွာဟချက်သည် 0.26 ဖြစ်ပြီး 0.1 ထက် များစွာကြီးသည်။
+Fill the gap to limit the tree to 3 levels. ⇒ Tree ကို အဆင့် 3 ဆင့်သာ ကန့်သတ်ရန် ကွက်လပ်ဖြည့်ပါ။
+`max_depth` caps how many questions the tree can ask in a row. ⇒ `max_depth` သည် tree က ဆက်တိုက်မေးနိုင်သော မေးခွန်းအရေအတွက်ကို ကန့်သတ်သည်။
+A straight line is fitted to data that clearly curves. This is an example of… ⇒ ထင်ရှားစွာ ကွေးနေသော data ကို မျဉ်းဖြောင့်ဖြင့် fit လုပ်ထားသည်။ ၎င်းသည် ဘာ၏ ဥပမာလဲ…
+A straight line is too simple to follow a curve. ⇒ မျဉ်းဖြောင့်သည် မျဉ်းကွေးကို လိုက်ရန် ရိုးရှင်းလွန်းသည်။
+Leakage ⇒ Leakage
+Regularisation ⇒ Regularisation
+Write `diagnose(train_score, test_score)` that returns `"underfit"` if both scores are below 0.7, `"overfit"` if the train score is more than 0.1 above the test score, and `"good"` otherwise. ⇒ `diagnose(train_score, test_score)` ကို ရေးပါ။ Score နှစ်ခုလုံး 0.7 အောက် ဖြစ်လျှင် `"underfit"`၊ train score က test score ထက် 0.1 ကျော် ပိုမြင့်လျှင် `"overfit"`၊ မဟုတ်လျှင် `"good"` ကို return လုပ်ရမည်။
+Check underfitting first, then the gap, then return "good". ⇒ Underfitting ကို အရင်စစ်ပါ၊ ထို့နောက် ကွာဟချက်ကို စစ်ပါ၊ ပြီးလျှင် "good" ကို return လုပ်ပါ။
+overfit ⇒ overfit
+underfit ⇒ underfit
+good ⇒ good
+low and gapped counts as underfit ⇒ နိမ့်ပြီး ကွာဟလည်း underfit အဖြစ် ရေတွက်သည်
+
+// ---- Challenge ----
+Build the k-nearest neighbours classifier from scratch. ⇒ k-nearest neighbours classifier ကို အစမှ တည်ဆောက်ပါ။
+k-nearest neighbours (kNN) is the simplest classifier: to label a new point, find the `k` training points closest to it and take the most common label among them. ⇒ k-nearest neighbours (kNN) သည် အရိုးရှင်းဆုံး classifier ဖြစ်သည်။ အမှတ်အသစ်ကို label တပ်ရန် ၎င်းနှင့် အနီးဆုံး training အမှတ် `k` ခုကို ရှာပြီး ၎င်းတို့ထဲမှ အများဆုံးတွေ့ရသော label ကို ယူပါ။
+Write `knn_predict(points, labels, query, k)`. Use straight-line distance. If there's a tie in the vote, pick the label of the single nearest point. Don't use scikit-learn. ⇒ `knn_predict(points, labels, query, k)` ကို ရေးပါ။ မျဉ်းဖြောင့်အကွာအဝေးကို သုံးပါ။ မဲတူနေလျှင် အနီးဆုံးအမှတ်တစ်ခု၏ label ကို ရွေးပါ။ scikit-learn ကို မသုံးပါနှင့်။
+Write `knn_predict(points, labels, query, k)`. ⇒ `knn_predict(points, labels, query, k)` ကို ရေးပါ။
+Sort the (point, label) pairs by `math.dist(point, query)`, keep the first k labels, and return the most common, checking them nearest-first so ties go to the nearest. ⇒ (point, label) အတွဲများကို `math.dist(point, query)` အလိုက် စီပါ၊ ပထမ label k ခုကို ထားပါ၊ အများဆုံးတွေ့ရသည်ကို return လုပ်ပါ။ မဲတူလျှင် အနီးဆုံးကို ရရန် အနီးဆုံးမှ စစစ်ပါ။
+near the reds ⇒ အနီများအနီးတွင်
+near the blues ⇒ အပြာများအနီးတွင်
+k = 1 ⇒ k = 1
+tie goes to the nearest ⇒ မဲတူလျှင် အနီးဆုံးကို ယူသည်
+no sklearn ⇒ sklearn မသုံးထားပါ

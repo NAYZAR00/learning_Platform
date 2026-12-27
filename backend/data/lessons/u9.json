@@ -1,0 +1,489 @@
+{
+ "u9-l1": {
+  "objective": "Work with vectors: lists of numbers that describe a point or a direction.",
+  "explain": [
+   "In AI, almost everything becomes a vector: a list of numbers. A house might be `[3, 120, 1998]` for rooms, square metres and year built.",
+   "Vectors of the same length are added item by item: `[1, 2] + [3, 4]` gives `[4, 6]`. Multiplying by a number (a scalar) scales every item.",
+   "The length (or norm) of `[3, 4]` is √(3² + 4²) = 5. In Python, `zip(a, b)` walks two lists side by side, which makes item-by-item maths easy."
+  ],
+  "example": "import math\n\na = [1, 2, 3]\nb = [4, 5, 6]\nprint([x + y for x, y in zip(a, b)])\nprint([2 * x for x in a])\n\nv = [3, 4]\nprint(math.sqrt(sum(x * x for x in v)))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "a = [1, 2]\nb = [10, 20]\nprint([x + y for x, y in zip(a, b)])",
+    "options": [
+     "[11, 22]",
+     "[1, 2, 10, 20]",
+     "[30, 3]"
+    ],
+    "answer": 0,
+    "explain": "Item by item: 1 + 10, 2 + 20."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print([1, 2] + [3, 4])",
+    "options": [
+     "[1, 2, 3, 4]",
+     "[4, 6]",
+     "Error"
+    ],
+    "answer": 0,
+    "explain": "Careful: `+` on Python lists joins them. Vector addition needs `zip` (or a library like NumPy)."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "v = [1, -2, 3]\nprint([3 * x for x in v])",
+    "options": [
+     "[3, -6, 9]",
+     "[1, -2, 3, 1, -2, 3, 1, -2, 3]",
+     "[4, 1, 6]"
+    ],
+    "answer": 0,
+    "explain": "Each item is scaled by 3."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "import math\nprint(math.sqrt(6 * 6 + 8 * 8))",
+    "options": [
+     "10.0",
+     "14.0",
+     "100"
+    ],
+    "answer": 0,
+    "explain": "√(36 + 64) = √100 = 10. `sqrt` always gives a float."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so the two vectors are walked side by side.",
+    "code": "a = [5, 7]\nb = [1, 2]\nprint([x - y for x, y in ___(a, b)])",
+    "bank": [
+     "zip",
+     "range",
+     "sum"
+    ],
+    "answers": [
+     "zip"
+    ],
+    "explain": "`zip` pairs up the items.",
+    "expect": "[4, 5]"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Vector",
+      "A list of numbers"
+     ],
+     [
+      "Scalar",
+      "A single number"
+     ],
+     [
+      "Norm",
+      "The vector's length"
+     ],
+     [
+      "zip(a, b)",
+      "Pairs items side by side"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "choice",
+    "prompt": "Why do machine learning models use vectors?",
+    "options": [
+     "Models can only do maths on numbers",
+     "Vectors take less memory than text",
+     "Python needs them",
+     "They sort faster"
+    ],
+    "answer": 0,
+    "explain": "Text, images and sound are turned into numbers so models can compute with them."
+   },
+   {
+    "type": "write",
+    "prompt": "Write `distance(a, b)` that returns the straight-line distance between two points of any dimension: the square root of the sum of squared differences.",
+    "starter": "import math\n\ndef distance(a, b):\n    pass\n",
+    "tests": "check(\"(0,0) to (3,4)\", lambda: distance([0, 0], [3, 4]), 5.0)\ncheck(\"3D\", lambda: distance([1, 2, 3], [1, 2, 3]), 0.0)\ncheck(\"(1,1) to (4,5)\", lambda: distance([1, 1], [4, 5]), 5.0, hidden=True)\ncheck(\"1D\", lambda: distance([2], [7]), 5.0, hidden=True)\n",
+    "solution": "import math\n\ndef distance(a, b):\n    return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b)))\n",
+    "hint": "`zip(a, b)` gives pairs; square each difference, `sum` them, then `math.sqrt`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u9-l2": {
+  "objective": "Store tables of numbers as matrices and multiply them.",
+  "explain": [
+   "A matrix is a grid of numbers. In Python, a list of rows: `m = [[1, 2], [3, 4]]`. `m[0][1]` is row 0, column 1, which is 2. A 2×3 matrix has 2 rows and 3 columns.",
+   "Transposing swaps rows and columns: row 0 becomes column 0. `[list(col) for col in zip(*m)]` does it in one line.",
+   "Multiplying a matrix by a vector gives one number per row: the dot product of that row with the vector. A neural network layer is exactly this: inputs times a matrix of weights."
+  ],
+  "example": "m = [[1, 2],\n     [3, 4],\n     [5, 6]]\nprint(len(m), \"rows,\", len(m[0]), \"columns\")\nprint(m[2][0])\nprint([list(col) for col in zip(*m)])\n\nv = [10, 1]\nprint([sum(a * b for a, b in zip(row, v)) for row in m])",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "m = [[1, 2, 3], [4, 5, 6]]\nprint(m[1][2])",
+    "options": [
+     "6",
+     "2",
+     "5"
+    ],
+    "answer": 0,
+    "explain": "Row 1 is `[4, 5, 6]`; column 2 of it is 6."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "m = [[1, 2, 3], [4, 5, 6]]\nprint(len(m), len(m[0]))",
+    "options": [
+     "2 3",
+     "3 2",
+     "6 6"
+    ],
+    "answer": 0,
+    "explain": "2 rows, each with 3 columns: a 2×3 matrix."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "m = [[1, 2], [3, 4]]\nprint([list(c) for c in zip(*m)])",
+    "options": [
+     "[[1, 3], [2, 4]]",
+     "[[1, 2], [3, 4]]",
+     "[[4, 3], [2, 1]]"
+    ],
+    "answer": 0,
+    "explain": "Transposing turns columns into rows."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "row = [2, 3]\nv = [10, 1]\nprint(sum(a * b for a, b in zip(row, v)))",
+    "options": [
+     "23",
+     "13",
+     "[20, 3]"
+    ],
+    "answer": 0,
+    "explain": "2×10 + 3×1 = 23."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap to read the bottom-right number.",
+    "code": "m = [[7, 8], [9, 4]]\nprint(m[1][___])",
+    "bank": [
+     "1",
+     "0",
+     "2"
+    ],
+    "answers": [
+     "1"
+    ],
+    "explain": "Row 1, column 1.",
+    "expect": "4"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "m[i][j]",
+      "Row i, column j"
+     ],
+     [
+      "Transpose",
+      "Swaps rows and columns"
+     ],
+     [
+      "2×3",
+      "2 rows, 3 columns"
+     ],
+     [
+      "Matrix × vector",
+      "One dot product per row"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "m = [[1, 2], [3, 4]]\nprint(m[2][0])",
+    "answer": 1,
+    "explain": "There are only rows 0 and 1, so row 2 doesn't exist.",
+    "raises": "IndexError"
+   },
+   {
+    "type": "write",
+    "prompt": "Write `mat_vec(m, v)` that multiplies matrix `m` by vector `v` and returns the resulting list.",
+    "starter": "def mat_vec(m, v):\n    pass\n",
+    "tests": "check(\"2×2\", lambda: mat_vec([[1, 2], [3, 4]], [1, 1]), [3, 7])\ncheck(\"identity\", lambda: mat_vec([[1, 0], [0, 1]], [5, 9]), [5, 9])\ncheck(\"3×2\", lambda: mat_vec([[1, 2], [0, 1], [2, 0]], [3, 4]), [11, 4, 6], hidden=True)\n",
+    "solution": "def mat_vec(m, v):\n    return [sum(a * b for a, b in zip(row, v)) for row in m]\n",
+    "hint": "For each row, compute `sum(a * b for a, b in zip(row, v))`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u9-l3": {
+  "objective": "Understand derivatives as slopes, and use them to find a minimum.",
+  "explain": [
+   "The derivative of a function tells you its slope: how fast the output changes when the input changes a little. For `f(x) = x²` the derivative is `2x`, so at x = 3 the slope is 6.",
+   "You can estimate it in code: `(f(x + h) - f(x)) / h` with a tiny `h`, like 0.0001.",
+   "Machine learning trains by **gradient descent**: take a small step against the slope, `x = x - rate * slope`, again and again, and you slide down to the lowest point of the error."
+  ],
+  "example": "def f(x):\n    return x * x\n\ndef slope(f, x, h=0.0001):\n    return (f(x + h) - f(x)) / h\n\nprint(round(slope(f, 3), 2))\n\nx = 5.0\nfor step in range(50):\n    x = x - 0.1 * slope(f, x)\nprint(round(x, 3))",
+  "exercises": [
+   {
+    "type": "choice",
+    "prompt": "The derivative of a function at a point tells you…",
+    "options": [
+     "its slope there",
+     "its highest value",
+     "where it crosses zero",
+     "its average"
+    ],
+    "answer": 0,
+    "explain": "It measures how steeply the output changes."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "def f(x):\n    return 3 * x + 1\n\nh = 0.001\nprint(round((f(2 + h) - f(2)) / h, 2))",
+    "options": [
+     "3.0",
+     "7.0",
+     "1.0"
+    ],
+    "answer": 0,
+    "explain": "A straight line `3x + 1` has the same slope, 3, everywhere."
+   },
+   {
+    "type": "choice",
+    "prompt": "For f(x) = x², what is the slope at x = 0?",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "It has none"
+    ],
+    "answer": 0,
+    "explain": "The derivative is 2x, which is 0 at the bottom of the curve."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "x = 4.0\nslope = 2 * x\nx = x - 0.25 * slope\nprint(x)",
+    "options": [
+     "2.0",
+     "6.0",
+     "4.0"
+    ],
+    "answer": 0,
+    "explain": "One gradient descent step: 4 − 0.25 × 8 = 2. It moved towards the minimum at 0."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so each step moves downhill.",
+    "code": "x = 10.0\nfor i in range(100):\n    slope = 2 * x\n    x = x ___ 0.1 * slope\nprint(round(x, 3))",
+    "bank": [
+     "-",
+     "+",
+     "*"
+    ],
+    "answers": [
+     "-"
+    ],
+    "explain": "Going against the slope moves towards the minimum.",
+    "expect": "0.0"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Derivative",
+      "The slope of a function"
+     ],
+     [
+      "h",
+      "A tiny change in x"
+     ],
+     [
+      "Gradient descent",
+      "Steps downhill repeatedly"
+     ],
+     [
+      "Learning rate",
+      "How big each step is"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "choice",
+    "prompt": "What happens if the learning rate is far too big?",
+    "options": [
+     "The steps overshoot and can jump away from the minimum",
+     "Training gets more accurate",
+     "Nothing changes",
+     "It always stops at once"
+    ],
+    "answer": 0,
+    "explain": "Huge steps jump over the valley, sometimes further each time."
+   },
+   {
+    "type": "write",
+    "prompt": "Find the minimum of `f(x) = (x - 3)²` with gradient descent: start at `x = 0`, use the slope `2 * (x - 3)`, a learning rate of 0.1, and 100 steps. Store the result in `x`.",
+    "starter": "x = 0\n",
+    "tests": "check(\"near 3\", lambda: round(x, 3), 3.0)\ncheck(\"uses a loop\", lambda: \"for \" in _CODE or \"while \" in _CODE, True)\ncheck(\"doesn't just set x = 3\", lambda: \"x = 3\\n\" not in _CODE, True)\ncheck(\"from another start\", lambda: round(rerun(x=50)[\"x\"], 3), 3.0, hidden=True)\n",
+    "solution": "x = 0\nfor step in range(100):\n    slope = 2 * (x - 3)\n    x = x - 0.1 * slope\n",
+    "hint": "Loop 100 times: `slope = 2 * (x - 3)`, then `x = x - 0.1 * slope`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u9-l4": {
+  "objective": "Reason about chance with probability, and simulate it in code.",
+  "explain": [
+   "A probability is a number from 0 (never) to 1 (certain). For equally likely outcomes it's favourable ÷ total: a die rolls a 6 with probability 1/6.",
+   "For two independent events, multiply: two heads in a row is 0.5 × 0.5 = 0.25. The chance something does **not** happen is 1 minus the chance it does.",
+   "You can estimate a probability by simulation with `random`: try it many times and count. Classifiers in AI output probabilities, like \"spam: 0.92\"."
+  ],
+  "example": "import random\nrandom.seed(1)\n\nrolls = [random.randint(1, 6) for _ in range(60000)]\nprint(round(rolls.count(6) / len(rolls), 3))\nprint(round(1 / 6, 3))\n\nprint(0.5 * 0.5)\nprint(1 - 0.9)",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(0.5 * 0.5 * 0.5)",
+    "options": [
+     "0.125",
+     "1.5",
+     "0.5"
+    ],
+    "answer": 0,
+    "explain": "Three independent coin flips all landing heads: ½ × ½ × ½."
+   },
+   {
+    "type": "choice",
+    "prompt": "A bag has 3 red and 7 blue marbles. What is the chance of drawing red?",
+    "options": [
+     "0.3",
+     "0.7",
+     "3",
+     "0.37"
+    ],
+    "answer": 0,
+    "explain": "3 favourable out of 10."
+   },
+   {
+    "type": "choice",
+    "prompt": "The chance of rain is 0.2. What is the chance it stays dry?",
+    "options": [
+     "0.8",
+     "0.2",
+     "1.2",
+     "0.02"
+    ],
+    "answer": 0,
+    "explain": "1 − 0.2 = 0.8."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "outcomes = [1, 2, 3, 4, 5, 6]\neven = [n for n in outcomes if n % 2 == 0]\nprint(len(even) / len(outcomes))",
+    "options": [
+     "0.5",
+     "3",
+     "0.333"
+    ],
+    "answer": 0,
+    "explain": "3 even faces out of 6."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap to pick a random whole number from 1 to 6.",
+    "code": "import random\nroll = random.___(1, 6)\nprint(1 <= roll <= 6)",
+    "bank": [
+     "randint",
+     "choice",
+     "range"
+    ],
+    "answers": [
+     "randint"
+    ],
+    "explain": "`randint(a, b)` includes both ends.",
+    "expect": "True"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "0",
+      "Impossible"
+     ],
+     [
+      "1",
+      "Certain"
+     ],
+     [
+      "P(A and B)",
+      "Multiply, if independent"
+     ],
+     [
+      "P(not A)",
+      "1 − P(A)"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "choice",
+    "prompt": "A spam filter says a message is spam with probability 0.92. What does that mean?",
+    "options": [
+     "It's very likely, but not certain, to be spam",
+     "92% of the message is spam",
+     "It is definitely spam",
+     "92 people marked it"
+    ],
+    "answer": 0,
+    "explain": "Models give a confidence; you choose the threshold for acting on it."
+   },
+   {
+    "type": "write",
+    "prompt": "Estimate the chance that two dice add up to 7: simulate `trials` rolls of two dice with `random.randint`, and set `estimate` to the fraction that sum to 7. (The true answer is 1/6.)",
+    "starter": "import random\ntrials = 100000\n",
+    "tests": "check(\"close to 1/6\", lambda: abs(estimate - 1 / 6) < 0.01, True)\ncheck(\"uses random\", lambda: \"randint\" in _CODE, True)\ncheck(\"is a fraction\", lambda: 0 <= estimate <= 1, True, hidden=True)\n",
+    "solution": "import random\ntrials = 100000\nhits = 0\nfor _ in range(trials):\n    if random.randint(1, 6) + random.randint(1, 6) == 7:\n        hits = hits + 1\nestimate = hits / trials\n",
+    "hint": "Count `hits` in a loop of `trials`, then `estimate = hits / trials`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u9-c": {
+  "objective": "Compute a dot product and cosine similarity by hand.",
+  "explain": [
+   "The dot product multiplies two vectors item by item and adds the results: `[1, 2, 3] · [4, 5, 6]` = 4 + 10 + 18 = 32.",
+   "Cosine similarity, `dot(a, b) / (|a| × |b|)`, says how alike two vectors' directions are: 1 means the same direction, 0 unrelated. Search engines and chatbots use it to find similar text. Don't use any libraries other than `math`."
+  ],
+  "example": "import math\nprint(math.sqrt(9 + 16))",
+  "exercises": [
+   {
+    "type": "write",
+    "prompt": "Write `dot(a, b)` and `cosine(a, b)`. Round the cosine to 3 decimal places.",
+    "starter": "import math\n\ndef dot(a, b):\n    pass\n\ndef cosine(a, b):\n    pass\n",
+    "tests": "check(\"dot\", lambda: dot([1, 2, 3], [4, 5, 6]), 32)\ncheck(\"dot of zeros\", lambda: dot([0, 0], [5, 5]), 0)\ncheck(\"same direction\", lambda: cosine([1, 2], [2, 4]), 1.0)\ncheck(\"at right angles\", lambda: cosine([1, 0], [0, 1]), 0.0)\ncheck(\"in between\", lambda: cosine([1, 2, 3], [4, 5, 6]), 0.975, hidden=True)\ncheck(\"opposite\", lambda: cosine([1, 1], [-1, -1]), -1.0, hidden=True)\n",
+    "solution": "import math\n\ndef dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef cosine(a, b):\n    return round(dot(a, b) / (math.sqrt(dot(a, a)) * math.sqrt(dot(b, b))), 3)\n",
+    "hint": "`dot` is `sum(x * y for x, y in zip(a, b))`. The length of `a` is `math.sqrt(dot(a, a))`.",
+    "explain": ""
+   }
+  ]
+ }
+}

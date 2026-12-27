@@ -1,0 +1,116 @@
+// Learning path, Unit 10: data science (backend/data/lessons/u10.json)
+// ---- 1. NumPy ----
+Do maths on whole columns of numbers at once with NumPy arrays. ⇒ NumPy array များဖြင့် ဂဏန်းကော်လံတစ်ခုလုံးကို တစ်ပြိုင်နက် တွက်ချက်ပါ။
+NumPy is the number-crunching library under almost all data science in Python. Its main type is the array: `np.array([1, 2, 3])`. ⇒ NumPy သည် Python ရှိ data science အားလုံးနီးပါး၏ အောက်ခံ ဂဏန်းတွက်ချက်ရေး library ဖြစ်သည်။ ၎င်း၏ အဓိက type သည် array ဖြစ်သည် - `np.array([1, 2, 3])`။
+Maths on an array applies to every item at once, no loop needed: `a * 2` doubles each item and `a + b` adds two arrays item by item. This is called vectorisation, and it's much faster than a Python loop. ⇒ Array ပေါ်တွင် တွက်ချက်လျှင် loop မလိုဘဲ item တိုင်းကို တစ်ပြိုင်နက် တွက်သည်။ `a * 2` သည် item တစ်ခုစီကို နှစ်ဆတိုးပြီး `a + b` သည် array နှစ်ခုကို item တစ်ခုချင်း ပေါင်းသည်။ ၎င်းကို vectorisation ဟု ခေါ်ပြီး Python loop ထက် များစွာ ပိုမြန်သည်။
+Arrays have handy methods like `a.sum()`, `a.mean()` and `a.max()`. A condition gives a mask of True/False values, and `a[a > 2]` keeps only the matching items. ⇒ Array များတွင် `a.sum()`၊ `a.mean()` နှင့် `a.max()` ကဲ့သို့ အသုံးဝင်သော method များ ရှိသည်။ Condition တစ်ခုသည် True/False တန်ဖိုးများပါသော mask ကို ပေးပြီး `a[a > 2]` သည် ကိုက်ညီသော item များကိုသာ ထားသည်။
+Each item is multiplied. NumPy prints arrays without commas. ⇒ Item တစ်ခုစီကို မြှောက်သည်။ NumPy သည် array များကို ကော်မာမပါဘဲ ထုတ်ပြသည်။
+Arrays add item by item, unlike lists, which join. ⇒ Array များကို item တစ်ခုချင်း ပေါင်းသည်။ List များကမူ ဆက်သွားသည်။
+The mean is the total divided by the count: 240 / 3. ⇒ Mean (ပျမ်းမျှ) သည် စုစုပေါင်းကို အရေအတွက်ဖြင့် စားခြင်း ဖြစ်သည် - 240 / 3။
+The mask keeps every item greater than 4. NumPy pads numbers so they line up. ⇒ Mask သည် 4 ထက်ကြီးသော item တိုင်းကို ထားသည်။ NumPy သည် ဂဏန်းများ ညီညီညာညာ ဖြစ်စေရန် space များ ဖြည့်ပေးသည်။
+Fill the gap to get the largest temperature. ⇒ အမြင့်ဆုံးအပူချိန်ကို ရယူရန် ကွက်လပ်ဖြည့်ပါ။
+`max()` gives the largest item. ⇒ `max()` သည် အကြီးဆုံး item ကို ပေးသည်။
+Makes an array ⇒ Array တစ်ခု ဖန်တီးသည်
+Average of the items ⇒ Item များ၏ ပျမ်းမျှ
+0 to 4 as an array ⇒ 0 မှ 4 အထိ array
+The arrays have different lengths (3 and 2), so NumPy can't add them item by item. ⇒ Array များ၏ အလျား မတူသဖြင့် (3 နှင့် 2) NumPy က item တစ်ခုချင်း မပေါင်းနိုင်ပါ။
+Using NumPy, set `fahrenheit` to an array with every value in `celsius` converted (× 9 / 5 + 32), and `hot` to how many are above 80°F. No loops. ⇒ NumPy ကို သုံးပြီး `celsius` ထဲက တန်ဖိုးတိုင်းကို ပြောင်းထားသော (× 9 / 5 + 32) array ကို `fahrenheit` ထဲ ထည့်ပါ။ 80°F အထက် ဘယ်နှစ်ခုရှိသည်ကို `hot` ထဲ ထည့်ပါ။ Loop မသုံးပါနှင့်။
+`celsius * 9 / 5 + 32` converts them all. `(fahrenheit > 80).sum()` counts the Trues. ⇒ `celsius * 9 / 5 + 32` သည် အားလုံးကို ပြောင်းပေးသည်။ `(fahrenheit > 80).sum()` သည် True များကို ရေတွက်သည်။
+hot ⇒ hot
+no loop ⇒ Loop မသုံးထားပါ
+computed from celsius ⇒ celsius မှ တွက်ထားသည်
+
+// ---- 2. pandas ----
+Load and explore a table of data with a pandas DataFrame. ⇒ pandas DataFrame ဖြင့် data ဇယားကို ဖွင့်ပြီး လေ့လာပါ။
+pandas is the spreadsheet of Python. A **DataFrame** is a table with named columns; each column is a **Series**. `pd.DataFrame({"name": [...], "age": [...]})` builds one from a dictionary, and `pd.read_csv("file.csv")` loads one from a file. ⇒ pandas သည် Python ၏ spreadsheet ဖြစ်သည်။ **DataFrame** သည် အမည်ပါသော column များရှိသည့် ဇယား ဖြစ်ပြီး column တစ်ခုစီသည် **Series** ဖြစ်သည်။ `pd.DataFrame({"name": [...], "age": [...]})` သည် dictionary မှ တည်ဆောက်ပြီး `pd.read_csv("file.csv")` သည် ဖိုင်မှ ဖွင့်သည်။
+`df.shape` gives (rows, columns). `df["age"]` picks a column, and column methods like `.mean()` and `.max()` work like NumPy's. ⇒ `df.shape` သည် (row အရေအတွက်, column အရေအတွက်) ကို ပေးသည်။ `df["age"]` သည် column တစ်ခုကို ရွေးပြီး `.mean()` နှင့် `.max()` ကဲ့သို့ column method များသည် NumPy ကဲ့သို့ အလုပ်လုပ်သည်။
+Filter rows with a condition: `df[df["age"] > 30]`. Sort with `df.sort_values("age")`, and look at the first rows with `df.head()`. ⇒ Condition ဖြင့် row များကို စစ်ထုတ်ပါ - `df[df["age"] > 30]`။ `df.sort_values("age")` ဖြင့် စီပြီး `df.head()` ဖြင့် ပထမ row များကို ကြည့်ပါ။
+3 rows and 2 columns. ⇒ Row 3 ခုနှင့် column 2 ခု။
+Column methods work on the whole column. ⇒ Column method များသည် column တစ်ခုလုံးပေါ်တွင် အလုပ်လုပ်သည်။
+The condition keeps the rows where age is over 30. ⇒ Condition သည် age 30 ထက်ကြီးသော row များကို ထားသည်။
+Sorted from youngest to oldest. ⇒ အသက်အငယ်ဆုံးမှ အကြီးဆုံးသို့ စီထားသည်။
+Fill the gap to list the column names. ⇒ Column အမည်များကို ပြရန် ကွက်လပ်ဖြည့်ပါ။
+`df.columns` holds the column names. ⇒ `df.columns` တွင် column အမည်များ ရှိသည်။
+A whole table ⇒ ဇယားတစ်ခုလုံး
+One column ⇒ Column တစ်ခု
+(rows, columns) ⇒ (row အရေအတွက်, column အရေအတွက်)
+Keeps matching rows ⇒ ကိုက်ညီသော row များကို ထားသည်
+Loads a table from a file ⇒ ဖိုင်မှ ဇယားကို ဖွင့်သည်
+Column names are case-sensitive: the column is `"Age"`, not `"age"`. ⇒ Column အမည်များတွင် စာလုံးကြီးနှင့် စာလုံးသေး ကွာခြားသည်။ Column အမည်သည် `"Age"` ဖြစ်ပြီး `"age"` မဟုတ်ပါ။
+From `df`, set `avg_paris` to the average salary of people in Paris, and `top` to the name of the highest earner. ⇒ `df` မှ Paris ရှိလူများ၏ ပျမ်းမျှလစာကို `avg_paris` ထဲ ထည့်ပြီး လစာအများဆုံးရသူ၏ အမည်ကို `top` ထဲ ထည့်ပါ။
+Filter with `df[df["city"] == "Paris"]`, then take `["salary"].mean()`. For the top earner, sort by salary and take the last name. ⇒ `df[df["city"] == "Paris"]` ဖြင့် စစ်ထုတ်ပါ၊ ထို့နောက် `["salary"].mean()` ကို ယူပါ။ လစာအများဆုံးရသူအတွက် လစာအလိုက် စီပြီး စာရင်း၏ နောက်ဆုံးအမည်ကို ယူပါ။
+avg_paris ⇒ avg_paris
+top ⇒ top
+
+// ---- 3. Cleaning data ----
+Find and fix missing values, duplicates and messy text in a dataset. ⇒ Dataset ထဲက ပျောက်နေသောတန်ဖိုးများ၊ ထပ်နေသည်များနှင့် မသပ်ရပ်သောစာသားများကို ရှာပြီး ပြင်ပါ။
+Real data is messy. Missing values show up as `NaN` (not a number). `df.isna().sum()` counts them in each column. ⇒ တကယ့် data သည် ရှုပ်ထွေးသည်။ ပျောက်နေသောတန်ဖိုးများကို `NaN` (not a number) အဖြစ် မြင်ရသည်။ `df.isna().sum()` သည် column တစ်ခုစီတွင် ၎င်းတို့ကို ရေတွက်သည်။
+You can drop rows with gaps (`df.dropna()`) or fill them in, for example with the column's average: `df["age"].fillna(df["age"].mean())`. Dropping loses data; filling guesses it. Choose on purpose. ⇒ တန်ဖိုးပျောက်နေသော row များကို ဖယ်နိုင်သည် (`df.dropna()`)၊ သို့မဟုတ် ဖြည့်နိုင်သည်။ ဥပမာ column ၏ ပျမ်းမျှဖြင့် ဖြည့်ပါ - `df["age"].fillna(df["age"].mean())`။ ဖယ်လျှင် data ဆုံးရှုံးပြီး ဖြည့်လျှင် ခန့်မှန်းခြင်း ဖြစ်သည်။ စဉ်းစားပြီးမှ ရွေးပါ။
+`df.drop_duplicates()` removes repeated rows. Text often needs tidying: `df["city"].str.strip().str.lower()` removes stray spaces and evens out capitals, so " Paris" and "paris" count as the same city. ⇒ `df.drop_duplicates()` သည် ထပ်နေသော row များကို ဖယ်သည်။ စာသားကို မကြာခဏ သပ်ရပ်အောင် လုပ်ရသည်။ `df["city"].str.strip().str.lower()` သည် ပိုနေသော space များကို ဖယ်ပြီး စာလုံးသေးချည်း ဖြစ်စေသဖြင့် " Paris" နှင့် "paris" ကို မြို့တစ်မြို့တည်းအဖြစ် ရေတွက်သည်။
+Two values are missing. ⇒ တန်ဖိုးနှစ်ခု ပျောက်နေသည်။
+The row with the gap is dropped, leaving 2. ⇒ တန်ဖိုးပျောက်နေသော row ကို ဖယ်လိုက်သဖြင့် 2 ခု ကျန်သည်။
+The mean of the known values is 3, and it fills the gap. ⇒ သိထားသောတန်ဖိုးများ၏ ပျမ်းမျှသည် 3 ဖြစ်ပြီး ၎င်းဖြင့် ကွက်လပ်ကို ဖြည့်သည်။
+The first two rows are identical, so one is removed. ⇒ ပထမ row နှစ်ခု တူညီသဖြင့် တစ်ခုကို ဖယ်လိုက်သည်။
+Fill the gaps so all three spellings become the same city. ⇒ စာလုံးပေါင်းသုံးမျိုးလုံး မြို့တစ်မြို့တည်း ဖြစ်လာစေရန် ကွက်လပ်များကို ဖြည့်ပါ။
+Remove the spaces, then make the case the same. ⇒ Space များကို ဖယ်ပါ၊ ထို့နောက် စာလုံးအကြီးအသေးကို တူအောင် လုပ်ပါ။
+A missing value ⇒ ပျောက်နေသောတန်ဖိုး
+Finds missing values ⇒ ပျောက်နေသောတန်ဖိုးများကို ရှာသည်
+Removes rows with gaps ⇒ တန်ဖိုးပျောက်နေသော row များကို ဖယ်သည်
+Fills gaps with v ⇒ ကွက်လပ်များကို v ဖြင့် ဖြည့်သည်
+Removes repeated rows ⇒ ထပ်နေသော row များကို ဖယ်သည်
+A column of ages has 2 missing values out of 10,000. What's usually reasonable? ⇒ အသက် column တစ်ခုတွင် တန်ဖိုး 10,000 ထဲမှ 2 ခု ပျောက်နေသည်။ များသောအားဖြင့် ဘာလုပ်သင့်သလဲ။
+With so few gaps, either way barely changes the data. Filling with 0 would distort the average age. ⇒ ကွက်လပ် အလွန်နည်းသဖြင့် ဘယ်နည်းသုံးသုံး data သိပ်မပြောင်းပါ။ 0 ဖြင့် ဖြည့်လျှင် ပျမ်းမျှအသက် မှားသွားမည်။
+Fill them with the median or mean, or drop those rows ⇒ Median သို့မဟုတ် mean ဖြင့် ဖြည့်ပါ၊ သို့မဟုတ် ထို row များကို ဖယ်ပါ
+Delete the whole column ⇒ Column တစ်ခုလုံးကို ဖျက်ပါ
+Replace them with 0 ⇒ 0 ဖြင့် အစားထိုးပါ
+Stop the analysis ⇒ ခွဲခြမ်းစိတ်ဖြာမှုကို ရပ်ပါ
+Clean `df`: tidy the `city` column (strip spaces, lower case), fill missing `score` values with the column's mean, then remove duplicate rows. Store the result in `clean`. ⇒ `df` ကို သန့်ရှင်းပါ။ `city` column ကို သပ်ရပ်အောင်လုပ်ပါ (space ဖယ်၊ စာလုံးသေးပြောင်း)၊ ပျောက်နေသော `score` တန်ဖိုးများကို column ၏ ပျမ်းမျှဖြင့် ဖြည့်ပါ၊ ထို့နောက် ထပ်နေသော row များကို ဖယ်ပါ။ ရလဒ်ကို `clean` ထဲ သိမ်းပါ။
+Work on `clean = df.copy()`. Tidy the city text, fill the score with its mean, then `drop_duplicates()` last, once the two Oslo rows match. ⇒ `clean = df.copy()` ပေါ်တွင် လုပ်ပါ။ City စာသားကို သပ်ရပ်အောင်လုပ်ပါ၊ score ကို ပျမ်းမျှဖြင့် ဖြည့်ပါ၊ Oslo row နှစ်ခု တူသွားမှ `drop_duplicates()` ကို နောက်ဆုံးတွင် လုပ်ပါ။
+cities ⇒ မြို့များ
+no gaps ⇒ ကွက်လပ် မကျန်ပါ
+filled with the mean ⇒ ပျမ်းမျှဖြင့် ဖြည့်ထားသည်
+
+// ---- 4. Charts ----
+Choose the right chart for your data, and draw a simple one. ⇒ သင့် data အတွက် မှန်ကန်သော chart ကို ရွေးပြီး ရိုးရှင်းသော chart တစ်ခု ဆွဲပါ။
+Charts make patterns visible. A **bar chart** compares categories, a **line chart** shows change over time, a **scatter plot** shows how two numbers relate, and a **histogram** shows how values are spread. ⇒ Chart များက ပုံစံများကို မြင်သာစေသည်။ **Bar chart** သည် အမျိုးအစားများကို နှိုင်းယှဉ်သည်၊ **line chart** သည် အချိန်နှင့်အမျှ ပြောင်းလဲမှုကို ပြသည်၊ **scatter plot** သည် ဂဏန်းနှစ်မျိုး ဘယ်လိုဆက်စပ်သည်ကို ပြသည်၊ **histogram** သည် တန်ဖိုးများ ဘယ်လိုပျံ့နှံ့နေသည်ကို ပြသည်။
+In Python, charts are usually drawn with matplotlib: `plt.bar(names, values)`, `plt.plot(days, temps)` or `plt.scatter(x, y)`, then `plt.show()`. pandas can plot directly too: `df.plot()`. ⇒ Python တွင် chart များကို များသောအားဖြင့် matplotlib ဖြင့် ဆွဲသည် - `plt.bar(names, values)`၊ `plt.plot(days, temps)` သို့မဟုတ် `plt.scatter(x, y)`၊ ထို့နောက် `plt.show()`။ pandas ကလည်း တိုက်ရိုက် ဆွဲနိုင်သည် - `df.plot()`။
+Every chart needs a clear title and labelled axes. Here we draw charts out of text, which works anywhere and shows what a bar chart really is: lengths proportional to values. ⇒ Chart တိုင်းတွင် ရှင်းလင်းသော ခေါင်းစဉ်နှင့် အမည်တပ်ထားသော ဝင်ရိုးများ လိုသည်။ ဤနေရာတွင် chart များကို စာသားဖြင့် ဆွဲသည်။ ၎င်းသည် နေရာတိုင်းတွင် ရပြီး bar chart ၏ သဘောကို ပြသည် - တန်ဖိုးအလိုက် အလျားရှိခြင်း။
+Which chart best shows a company's monthly revenue over two years? ⇒ ကုမ္ပဏီတစ်ခု၏ နှစ်နှစ်အတွင်း လစဉ်ဝင်ငွေကို ဘယ် chart က အကောင်းဆုံး ပြသလဲ။
+Change over time is what line charts are for. ⇒ Line chart သည် အချိန်နှင့်အမျှ ပြောင်းလဲမှုကို ပြရန် ဖြစ်သည်။
+Line chart ⇒ Line chart
+Pie chart ⇒ Pie chart
+Scatter plot ⇒ Scatter plot
+Histogram ⇒ Histogram
+Which chart shows whether taller people tend to weigh more? ⇒ အရပ်ပိုရှည်သူများ ကိုယ်အလေးချိန် ပိုများတတ်သလားကို ဘယ် chart က ပြသလဲ။
+A scatter plot shows how two numbers relate. ⇒ Scatter plot သည် ဂဏန်းနှစ်မျိုး ဘယ်လိုဆက်စပ်သည်ကို ပြသည်။
+Bar chart ⇒ Bar chart
+You have the exam scores of 500 students. Which chart shows how they're spread out? ⇒ သင့်တွင် ကျောင်းသား 500 ၏ စာမေးပွဲရမှတ်များ ရှိသည်။ ၎င်းတို့ ဘယ်လိုပျံ့နှံ့နေသည်ကို ဘယ် chart က ပြသလဲ။
+A histogram groups values into ranges and counts each. ⇒ Histogram သည် တန်ဖိုးများကို အပိုင်းအခြားအလိုက် စုပြီး တစ်ခုစီကို ရေတွက်သည်။
+A table ⇒ ဇယား
+Compares categories ⇒ အမျိုးအစားများကို နှိုင်းယှဉ်သည်
+Change over time ⇒ အချိန်နှင့်အမျှ ပြောင်းလဲမှု
+Two numbers together ⇒ ဂဏန်းနှစ်မျိုးကို အတူတကွ
+Spread of values ⇒ တန်ဖိုးများ၏ ပျံ့နှံ့မှု
+`"*" * n` repeats the star n times. ⇒ `"*" * n` သည် ကြယ်ပွင့်ကို n ကြိမ် ထပ်ပေးသည်။
+Fill the gap to draw a line chart with matplotlib. ⇒ matplotlib ဖြင့် line chart ဆွဲရန် ကွက်လပ်ဖြည့်ပါ။
+`plt.plot` draws a line chart; `plt.bar` draws bars. ⇒ `plt.plot` သည် line chart ကို ဆွဲပြီး `plt.bar` သည် bar များကို ဆွဲသည်။
+What does every good chart need? ⇒ ကောင်းသော chart တိုင်းတွင် ဘာလိုသလဲ။
+Without labels, readers have to guess what they're looking at. ⇒ အမည်တပ်မထားလျှင် ဖတ်သူများက ဘာကိုကြည့်နေသည်ကို မှန်းဆရသည်။
+A title and labelled axes ⇒ ခေါင်းစဉ်နှင့် အမည်တပ်ထားသော ဝင်ရိုးများ
+At least five colours ⇒ အနည်းဆုံး အရောင်ငါးရောင်
+3D effects ⇒ 3D effect များ
+A pie shape ⇒ Pie ပုံစံ
+Write `text_chart(data)` that takes a dictionary and returns a list of lines like `"Mon | ### 3"`, one per key, with one `#` per unit. ⇒ Dictionary ကို လက်ခံပြီး `"Mon | ### 3"` ကဲ့သို့ စာကြောင်းများ၏ list ကို return လုပ်သော `text_chart(data)` ကို ရေးပါ။ Key တစ်ခုလျှင် စာကြောင်းတစ်ကြောင်း၊ တစ်ယူနစ်လျှင် `#` တစ်ခု ဖြစ်ရမည်။
+For each key and value, build `f"{k} | {'#' * v} {v}"`. ⇒ Key နှင့် value တစ်စုံစီအတွက် `f"{k} | {'#' * v} {v}"` ကို တည်ဆောက်ပါ။
+two days ⇒ နှစ်ရက်
+zero ⇒ သုည ဖြစ်သောအခါ
+
+// ---- Challenge ----
+Rescale numbers to the 0–1 range, a common step before training a model. ⇒ ဂဏန်းများကို 0–1 အပိုင်းအခြားသို့ ပြောင်းပါ။ ၎င်းသည် model ကို train မလုပ်မီ လုပ်လေ့ရှိသော အဆင့် ဖြစ်သည်။
+Min-max scaling maps the smallest value to 0 and the largest to 1: `(x - min) / (max - min)`. It stops big numbers (like salaries) drowning out small ones (like ages) in a model. ⇒ Min-max scaling သည် အငယ်ဆုံးတန်ဖိုးကို 0၊ အကြီးဆုံးကို 1 ဖြစ်စေသည် - `(x - min) / (max - min)`။ Model ထဲတွင် ဂဏန်းကြီးများ (လစာကဲ့သို့) က ဂဏန်းငယ်များ (အသက်ကဲ့သို့) ကို ဖုံးလွှမ်းခြင်းမှ ကာကွယ်ပေးသည်။
+Return a plain list, rounded to 3 decimal places. If all values are equal, return all zeros instead of dividing by zero. ⇒ ဒသမ 3 နေရာအထိ အနီးစပ်ဆုံးယူထားသော သာမန် list ကို return လုပ်ပါ။ တန်ဖိုးအားလုံး တူနေလျှင် သုညဖြင့် စားမည့်အစား သုညများချည်း return လုပ်ပါ။
+Write `min_max(values)`. ⇒ `min_max(values)` ကို ရေးပါ။
+Find `lo = min(values)` and `hi = max(values)`. Handle `hi == lo` first, then round each `(x - lo) / (hi - lo)`. ⇒ `lo = min(values)` နှင့် `hi = max(values)` ကို ရှာပါ။ `hi == lo` ကို အရင် ကိုင်တွယ်ပါ၊ ထို့နောက် `(x - lo) / (hi - lo)` တစ်ခုစီကို အနီးစပ်ဆုံးယူပါ။
+thirds ⇒ သုံးပုံတစ်ပုံများ
+all equal ⇒ အားလုံး တူသောအခါ
+negative values ⇒ အနုတ်တန်ဖိုးများ

@@ -1,0 +1,478 @@
+{
+ "u2-l1": {
+  "objective": "Store values in variables, use them, and change them.",
+  "explain": [
+   "A variable is a name that points at a value. `age = 36` stores 36 under the name `age`. The `=` means \"store\", not \"is equal to\".",
+   "Use the name anywhere you would use the value: `print(age)` shows 36. Giving the name a new value replaces the old one, and `age = age + 1` works out the right side first, then stores the result.",
+   "Names can use letters, digits and `_`, but can't start with a digit or contain spaces or dashes. They are case-sensitive: `score` and `Score` are different names."
+  ],
+  "example": "name = \"Ada\"\nage = 36\nprint(name, \"is\", age)\nage = age + 1\nprint(name, \"is now\", age)",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "x = 5\nx = 8\nprint(x)",
+    "options": [
+     "8",
+     "5",
+     "5\n8"
+    ],
+    "answer": 0,
+    "explain": "The second line replaces 5 with 8."
+   },
+   {
+    "type": "choice",
+    "prompt": "Which is a valid variable name?",
+    "options": [
+     "total_score",
+     "2nd_place",
+     "my-score",
+     "my score"
+    ],
+    "answer": 0,
+    "explain": "Names can't start with a digit or contain dashes or spaces. Underscores are fine."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap to store the text Lima in `city`.",
+    "code": "city ___ \"Lima\"\nprint(city)",
+    "bank": [
+     "=",
+     "==",
+     ":"
+    ],
+    "answers": [
+     "="
+    ],
+    "explain": "A single `=` stores a value.",
+    "expect": "Lima"
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "a = 3\nb = a\na = 10\nprint(b)",
+    "options": [
+     "3",
+     "10",
+     "a"
+    ],
+    "answer": 0,
+    "explain": "`b = a` copies the value 3 into `b`. Changing `a` later doesn't change `b`."
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "score = 10\nprint(Score)",
+    "answer": 1,
+    "explain": "Names are case-sensitive: the variable is `score`, but line 2 asks for `Score`.",
+    "raises": "NameError"
+   },
+   {
+    "type": "arrange",
+    "prompt": "Order the lines so the program prints 16.",
+    "lines": [
+     "price = 5",
+     "total = price * 3",
+     "total = total + 1",
+     "print(total)"
+    ],
+    "explain": "A variable must be stored before it is used: price, then total, then add one, then print.",
+    "expect": "16"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "=",
+      "Stores a value in a variable"
+     ],
+     [
+      "x = x + 1",
+      "Adds 1 to x"
+     ],
+     [
+      "Score and score",
+      "Two different names"
+     ],
+     [
+      "2nd_place",
+      "Not allowed as a name"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "write",
+    "prompt": "Make a variable `planet` holding the text `Mars` and a variable `moons` holding the number `2`. Then print `Mars has 2 moons` using both variables.",
+    "starter": "",
+    "tests": "check(\"planet\", lambda: planet, \"Mars\")\ncheck(\"moons\", lambda: moons, 2)\ncheck(\"prints the sentence\", lambda: _OUTPUT.strip(), \"Mars has 2 moons\")\ncheck(\"uses the variables\", lambda: run_with(planet=\"Venus\", moons=0), \"Venus has 0 moons\", hidden=True)\n",
+    "solution": "planet = \"Mars\"\nmoons = 2\nprint(planet, \"has\", moons, \"moons\")\n",
+    "hint": "Store the two values, then `print(planet, \"has\", moons, \"moons\")`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u2-l2": {
+  "objective": "Do maths with whole numbers (int) and decimal numbers (float).",
+  "explain": [
+   "Python has two kinds of number: `int` for whole numbers like `7`, and `float` for numbers with a decimal point like `2.5`.",
+   "The operators are `+`, `-`, `*` and `/`. Division with `/` always gives a float: `6 / 3` is `2.0`. Use `//` for whole-number division (`7 // 2` is 3), `%` for the remainder (`7 % 2` is 1) and `**` for powers (`2 ** 3` is 8).",
+   "Python follows the usual order: powers first, then `*` `/` `//` `%`, then `+` and `-`. Use brackets to change it: `(2 + 3) * 4` is 20."
+  ],
+  "example": "print(7 / 2)\nprint(7 // 2)\nprint(7 % 2)\nprint(2 ** 3)\nprint(2 + 3 * 4)",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(10 / 4)",
+    "options": [
+     "2.5",
+     "2",
+     "2.0"
+    ],
+    "answer": 0,
+    "explain": "`/` gives the exact answer as a float."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(17 % 5)",
+    "options": [
+     "2",
+     "3",
+     "3.4"
+    ],
+    "answer": 0,
+    "explain": "17 is 3 fives (15) with 2 left over. `%` gives what is left over."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "//",
+      "Whole-number division"
+     ],
+     [
+      "%",
+      "Remainder"
+     ],
+     [
+      "**",
+      "Power"
+     ],
+     [
+      "/",
+      "Division that gives a float"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(2 + 3 * 4)",
+    "options": [
+     "14",
+     "20",
+     "9"
+    ],
+    "answer": 0,
+    "explain": "Multiplication happens first: 3 * 4 is 12, plus 2 is 14."
+   },
+   {
+    "type": "blanks",
+    "prompt": "135 minutes is how many hours and minutes? Fill both gaps so it prints 2 15.",
+    "code": "minutes = 135\nhours = minutes ___ 60\nleft = minutes ___ 60\nprint(hours, left)",
+    "bank": [
+     "//",
+     "%",
+     "/",
+     "*"
+    ],
+    "answers": [
+     "//",
+     "%"
+    ],
+    "explain": "`//` gives the whole hours and `%` gives the minutes left over.",
+    "expect": "2 15"
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(type(3.0))",
+    "options": [
+     "<class 'float'>",
+     "<class 'int'>",
+     "<class 'str'>"
+    ],
+    "answer": 0,
+    "explain": "A decimal point makes it a float, even when the part after the point is 0."
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "width = 4\nheight = 5\narea = width x height\nprint(area)",
+    "answer": 2,
+    "explain": "Python multiplies with `*`, not `x`.",
+    "raises": "SyntaxError"
+   },
+   {
+    "type": "write",
+    "prompt": "8 pizza slices are shared equally between 3 friends. Set `each` to the whole slices each friend gets and `spare` to the slices left over. Use `//` and `%`.",
+    "starter": "slices = 8\nfriends = 3\n",
+    "tests": "check(\"each\", lambda: each, 2)\ncheck(\"spare\", lambda: spare, 2)\ncheck(\"works for 10 slices and 4 friends\", lambda: (lambda e: (e[\"each\"], e[\"spare\"]))(rerun(slices=10, friends=4)), (2, 2), hidden=True)\n",
+    "solution": "slices = 8\nfriends = 3\neach = slices // friends\nspare = slices % friends\n",
+    "hint": "Whole slices each: `slices // friends`. Left over: `slices % friends`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u2-l3": {
+  "objective": "Work with text: join it, measure it, pick characters, and build it with f-strings.",
+  "explain": [
+   "Text values are called strings (`str`). `+` joins strings and `*` repeats them: `\"ha\" * 3` is `\"hahaha\"`.",
+   "`len(s)` counts the characters. `s[0]` is the first character, because Python counts from 0. Methods like `s.upper()` and `s.lower()` give a changed copy.",
+   "An f-string puts values straight into text: put `f` before the quote and the value in curly brackets. `f\"Hi, {name}!\"` becomes `Hi, Ada!` when `name` is `\"Ada\"`."
+  ],
+  "example": "word = \"python\"\nprint(word.upper())\nprint(len(word))\nprint(word[0])\nprint(\"ha\" * 3)\nname = \"Ada\"\nprint(f\"Hi, {name}!\")",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(\"ab\" + \"cd\")",
+    "options": [
+     "abcd",
+     "ab cd",
+     "ab+cd"
+    ],
+    "answer": 0,
+    "explain": "`+` joins strings with nothing in between."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(len(\"hello\"))",
+    "options": [
+     "5",
+     "4",
+     "6"
+    ],
+    "answer": 0,
+    "explain": "h-e-l-l-o is 5 characters."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "word = \"code\"\nprint(word[0])",
+    "options": [
+     "c",
+     "o",
+     "e"
+    ],
+    "answer": 0,
+    "explain": "Positions start at 0, so `[0]` is the first character."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so it prints Hello, Lin!",
+    "code": "name = \"Lin\"\nprint(___\"Hello, {name}!\")",
+    "bank": [
+     "f",
+     "s",
+     "str"
+    ],
+    "answers": [
+     "f"
+    ],
+    "explain": "The `f` before the quote turns `{name}` into the variable's value.",
+    "expect": "Hello, Lin!"
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "len(s)",
+      "Number of characters"
+     ],
+     [
+      "s[0]",
+      "First character"
+     ],
+     [
+      "s.upper()",
+      "Text in capitals"
+     ],
+     [
+      "\"-\" * 3",
+      "---"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "first = \"Ada\"\nlast = \"Lovelace\"\nprint(first + \" \" + last\nprint(\"done\")",
+    "answer": 2,
+    "explain": "Line 3 opens a bracket and never closes it.",
+    "raises": "SyntaxError"
+   },
+   {
+    "type": "arrange",
+    "prompt": "Order the lines so the program prints HELLO FROM OSLO.",
+    "lines": [
+     "city = \"Oslo\"",
+     "message = f\"Hello from {city}\"",
+     "print(message.upper())"
+    ],
+    "explain": "Store the city, build the message from it, then print it in capitals.",
+    "expect": "HELLO FROM OSLO"
+   },
+   {
+    "type": "write",
+    "prompt": "Use an f-string to set `badge` to the name in capitals, a dash, and the number of letters. For `Grace` that is `GRACE-5`.",
+    "starter": "name = \"Grace\"\n",
+    "tests": "check(\"badge\", lambda: badge, \"GRACE-5\")\ncheck(\"works for Alan\", lambda: rerun(name=\"Alan\")[\"badge\"], \"ALAN-4\", hidden=True)\n",
+    "solution": "name = \"Grace\"\nbadge = f\"{name.upper()}-{len(name)}\"\n",
+    "hint": "Inside the f-string you can call methods: `f\"{name.upper()}-{len(name)}\"`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u2-l4": {
+  "objective": "Turn values from one type into another with int(), float() and str().",
+  "explain": [
+   "Every value has a type, and `type(x)` tells you which. `\"5\"` is a string, `5` is an int, and `5.0` is a float.",
+   "Text that looks like a number is still text: `\"5\" + \"5\"` is `\"55\"`. Convert it first: `int(\"5\")` gives the number 5 and `float(\"2.5\")` gives 2.5. Going the other way, `str(7)` gives the text `\"7\"`.",
+   "`int()` cuts off the decimal part (`int(7.9)` is 7) and fails on text like `\"3.14\"`, which needs `float()`. Text typed by a user with `input()` always arrives as a string."
+  ],
+  "example": "age_text = \"30\"\nage = int(age_text)\nprint(age + 1)\nprint(str(7) + \"7\")\nprint(float(\"2.5\") * 2)\nprint(type(age))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(\"5\" + \"5\")",
+    "options": [
+     "55",
+     "10",
+     "5 + 5"
+    ],
+    "answer": 0,
+    "explain": "Both are strings, so `+` joins them."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(int(\"5\") + 5)",
+    "options": [
+     "10",
+     "55",
+     "Error"
+    ],
+    "answer": 0,
+    "explain": "`int(\"5\")` is the number 5, so this is 5 + 5."
+   },
+   {
+    "type": "choice",
+    "prompt": "Which turns `\"3.14\"` into a number you can do maths with?",
+    "options": [
+     "float(\"3.14\")",
+     "int(\"3.14\")",
+     "str(\"3.14\")",
+     "\"3.14\" + 0"
+    ],
+    "answer": 0,
+    "explain": "`float()` reads decimals. `int(\"3.14\")` raises a ValueError."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "int()",
+      "Whole number"
+     ],
+     [
+      "float()",
+      "Number with a decimal point"
+     ],
+     [
+      "str()",
+      "Text"
+     ],
+     [
+      "type()",
+      "Tells you a value's type"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "error",
+    "prompt": "Tap the line with the mistake.",
+    "code": "count = 3\nprint(\"Count: \" + count)",
+    "answer": 1,
+    "explain": "Text and a number can't be joined with `+`. Use `str(count)` or a comma.",
+    "raises": "TypeError"
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so it prints 9.0",
+    "code": "price = \"4.5\"\ntotal = ___(price) * 2\nprint(total)",
+    "bank": [
+     "float",
+     "int",
+     "str"
+    ],
+    "answers": [
+     "float"
+    ],
+    "explain": "`\"4.5\"` has a decimal point, so it needs `float()`.",
+    "expect": "9.0"
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(int(7.9))",
+    "options": [
+     "7",
+     "8",
+     "7.9"
+    ],
+    "answer": 0,
+    "explain": "`int()` drops the decimal part. It does not round."
+   },
+   {
+    "type": "write",
+    "prompt": "Set `total` to the number you get by adding `a` and `b` (42), then set `label` to the text `Total: 42`.",
+    "starter": "a = \"12\"\nb = \"30\"\n",
+    "tests": "check(\"total\", lambda: total, 42)\ncheck(\"label\", lambda: label, \"Total: 42\")\ncheck(\"works for other values\", lambda: rerun(a=\"1\", b=\"2\")[\"label\"], \"Total: 3\", hidden=True)\n",
+    "solution": "a = \"12\"\nb = \"30\"\ntotal = int(a) + int(b)\nlabel = \"Total: \" + str(total)\n",
+    "hint": "Convert with `int()` before adding, then `str()` to join the number to text.",
+    "explain": ""
+   }
+  ]
+ },
+ "u2-c": {
+  "objective": "Combine variables, maths and f-strings in a small converter.",
+  "explain": [
+   "To turn Celsius into Fahrenheit, multiply by 9, divide by 5 and add 32.",
+   "Your code should work for any value of `celsius`, not just 25: the tests change it."
+  ],
+  "example": "celsius = 100\nprint(celsius * 9 / 5 + 32)",
+  "exercises": [
+   {
+    "type": "write",
+    "prompt": "Set `fahrenheit` from `celsius`, then print a line like `25°C is 77.0°F` using an f-string.",
+    "starter": "celsius = 25\n",
+    "tests": "check(\"fahrenheit\", lambda: fahrenheit, 77.0)\ncheck(\"prints the line\", lambda: _OUTPUT.strip(), \"25°C is 77.0°F\")\ncheck(\"works for 0\", lambda: run_with(celsius=0), \"0°C is 32.0°F\", hidden=True)\ncheck(\"works for -40\", lambda: run_with(celsius=-40), \"-40°C is -40.0°F\", hidden=True)\n",
+    "solution": "celsius = 25\nfahrenheit = celsius * 9 / 5 + 32\nprint(f\"{celsius}°C is {fahrenheit}°F\")\n",
+    "hint": "Work out `celsius * 9 / 5 + 32`, then `print(f\"{celsius}°C is {fahrenheit}°F\")`.",
+    "explain": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,492 @@
+{
+ "u13-l1": {
+  "objective": "Understand tokens: the pieces of text a language model reads and writes.",
+  "explain": [
+   "Language models don't see letters or whole words: they see **tokens**, chunks of text that are often a word or part of one. \"unbelievable\" might be split into \"un\", \"believ\" and \"able\".",
+   "Each token has an ID number from the model's **vocabulary**. The model reads a list of IDs and predicts the next one, again and again, to write text.",
+   "Models have a **context window**: the most tokens they can consider at once. Prices and speed are measured in tokens too, so counting them matters. In English, a token is roughly ¾ of a word on average."
+  ],
+  "example": "text = \"the cat sat on the mat\"\ntokens = text.split()\nvocab = {}\nfor t in tokens:\n    if t not in vocab:\n        vocab[t] = len(vocab)\nids = [vocab[t] for t in tokens]\nprint(tokens)\nprint(vocab)\nprint(ids)",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "print(len(\"I love Python\".split()))",
+    "options": [
+     "3",
+     "13",
+     "1"
+    ],
+    "answer": 0,
+    "explain": "Splitting on spaces gives 3 word-tokens."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "vocab = {\"hi\": 0, \"there\": 1, \"friend\": 2}\nprint([vocab[w] for w in \"hi friend\".split()])",
+    "options": [
+     "[0, 2]",
+     "[0, 1]",
+     "['hi', 'friend']"
+    ],
+    "answer": 0,
+    "explain": "Each token is replaced by its ID."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "words = \"to be or not to be\".split()\nprint(len(set(words)))",
+    "options": [
+     "4",
+     "6",
+     "2"
+    ],
+    "answer": 0,
+    "explain": "The distinct tokens are to, be, or, not."
+   },
+   {
+    "type": "choice",
+    "prompt": "What does a language model actually predict?",
+    "options": [
+     "The next token",
+     "The whole answer at once",
+     "The user's intent only",
+     "Grammar rules"
+    ],
+    "answer": 0,
+    "explain": "Text is generated one token at a time."
+   },
+   {
+    "type": "choice",
+    "prompt": "A model has a context window of 8,000 tokens. What does that limit?",
+    "options": [
+     "How much text it can consider at once",
+     "How many users it has",
+     "The size of its vocabulary",
+     "How fast it types"
+    ],
+    "answer": 0,
+    "explain": "Prompt plus answer must fit in the window."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Token",
+      "A chunk of text"
+     ],
+     [
+      "Vocabulary",
+      "Every token the model knows"
+     ],
+     [
+      "Token ID",
+      "A token's number"
+     ],
+     [
+      "Context window",
+      "Max tokens at once"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap to turn IDs back into text.",
+    "code": "vocab = [\"the\", \"dog\", \"runs\"]\nids = [0, 1, 2]\nprint(\" \".___([vocab[i] for i in ids]))",
+    "bank": [
+     "join",
+     "split",
+     "add"
+    ],
+    "answers": [
+     "join"
+    ],
+    "explain": "`\" \".join` glues the tokens back together.",
+    "expect": "the dog runs"
+   },
+   {
+    "type": "write",
+    "prompt": "Write `encode(text, vocab)` that splits `text` on spaces and returns the list of IDs, using the ID of `\"<unk>\"` for words not in `vocab`.",
+    "starter": "def encode(text, vocab):\n    pass\n",
+    "tests": "_V = {\"<unk>\": 0, \"i\": 1, \"like\": 2, \"tea\": 3}\ncheck(\"known words\", lambda: encode(\"i like tea\", _V), [1, 2, 3])\ncheck(\"unknown word\", lambda: encode(\"i like coffee\", _V), [1, 2, 0])\ncheck(\"empty\", lambda: encode(\"\", _V), [], hidden=True)\n",
+    "solution": "def encode(text, vocab):\n    return [vocab.get(w, vocab[\"<unk>\"]) for w in text.split()]\n",
+    "hint": "Use `vocab.get(word, vocab[\"<unk>\"])` for each word in `text.split()`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u13-l2": {
+  "objective": "See how attention lets each word look at the words that matter to it.",
+  "explain": [
+   "In \"The animal didn't cross the street because **it** was tired\", the model must work out that \"it\" means the animal. **Attention** lets each token look at every other token and decide which ones matter.",
+   "Each token gets a **query** vector (what am I looking for?) and a **key** vector (what do I contain?). The score between two tokens is the dot product of one's query and the other's key. Softmax turns the scores into weights that add up to 1.",
+   "The token's new meaning is the weighted average of the others' **value** vectors. Transformers, the design behind today's language models, run many of these attention \"heads\" in parallel, in every layer."
+  ],
+  "example": "import math\n\ndef softmax(xs):\n    e = [math.exp(x - max(xs)) for x in xs]\n    return [v / sum(e) for v in e]\n\nquery = [1, 0]\nkeys = {\"animal\": [2, 0], \"street\": [0, 2], \"tired\": [1, 1]}\nscores = [sum(q * k for q, k in zip(query, key)) for key in keys.values()]\nweights = softmax(scores)\nfor word, w in zip(keys, weights):\n    print(word, round(w, 2))",
+  "exercises": [
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "q = [1, 2]\nk = [3, 1]\nprint(sum(a * b for a, b in zip(q, k)))",
+    "options": [
+     "5",
+     "7",
+     "[3, 2]"
+    ],
+    "answer": 0,
+    "explain": "The attention score is a dot product: 1×3 + 2×1."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "weights = [0.7, 0.2, 0.1]\nvalues = [10, 20, 30]\nprint(round(sum(w * v for w, v in zip(weights, values)), 1))",
+    "options": [
+     "14.0",
+     "20.0",
+     "60.0"
+    ],
+    "answer": 0,
+    "explain": "A weighted average: 7 + 4 + 3. Mostly the first value, because it got most of the attention."
+   },
+   {
+    "type": "choice",
+    "prompt": "In attention, what do the softmax weights add up to?",
+    "options": [
+     "1",
+     "The number of tokens",
+     "0",
+     "It varies"
+    ],
+    "answer": 0,
+    "explain": "They're shares of attention, like percentages."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Query",
+      "What a token is looking for"
+     ],
+     [
+      "Key",
+      "What a token offers"
+     ],
+     [
+      "Value",
+      "The information passed along"
+     ],
+     [
+      "Attention weight",
+      "How much to focus on a token"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "choice",
+    "prompt": "Two tokens have query·key scores of 5 and 1. After softmax, which gets more attention?",
+    "options": [
+     "The one scoring 5",
+     "The one scoring 1",
+     "They get equal attention",
+     "Neither"
+    ],
+    "answer": 0,
+    "explain": "Higher scores get bigger weights."
+   },
+   {
+    "type": "choice",
+    "prompt": "What design do modern large language models use?",
+    "options": [
+     "The transformer, built on attention",
+     "Decision trees",
+     "k-nearest neighbours",
+     "Linear regression"
+    ],
+    "answer": 0,
+    "explain": "\"Attention Is All You Need\" introduced it in 2017."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap so the scores become weights that add up to 1.",
+    "code": "import math\nscores = [2.0, 2.0]\ne = [math.exp(s) for s in scores]\nweights = [x / ___(e) for x in e]\nprint(weights)",
+    "bank": [
+     "sum",
+     "max",
+     "len"
+    ],
+    "answers": [
+     "sum"
+    ],
+    "explain": "Dividing by the total makes them add to 1.",
+    "expect": "[0.5, 0.5]"
+   },
+   {
+    "type": "write",
+    "prompt": "Write `attend(query, keys, values)`: score each key against the query with a dot product, softmax the scores, and return the weighted average of the values, rounded to 2 places.",
+    "starter": "import math\n\ndef attend(query, keys, values):\n    pass\n",
+    "tests": "check(\"equal scores\", lambda: attend([1, 0], [[1, 0], [1, 0]], [10, 20]), 15.0)\ncheck(\"strong match\", lambda: attend([10, 0], [[1, 0], [0, 1]], [100, 0]), 100.0)\ncheck(\"mixed\", lambda: attend([1, 1], [[1, 0], [0, 0]], [4, 0]), 2.92, hidden=True)\n",
+    "solution": "import math\n\ndef attend(query, keys, values):\n    scores = [sum(q * k for q, k in zip(query, key)) for key in keys]\n    top = max(scores)\n    exps = [math.exp(s - top) for s in scores]\n    weights = [e / sum(exps) for e in exps]\n    return round(sum(w * v for w, v in zip(weights, values)), 2)\n",
+    "hint": "Dot each key with the query, softmax the scores (subtract the max first), then sum weight × value.",
+    "explain": ""
+   }
+  ]
+ },
+ "u13-l3": {
+  "objective": "Represent meaning as numbers with embeddings, and find similar items.",
+  "explain": [
+   "An **embedding** is a vector that captures meaning: words, sentences or images with similar meanings get vectors that point in similar directions.",
+   "Similarity is usually measured with **cosine similarity** (unit 9): 1 means the same direction, around 0 means unrelated.",
+   "Embeddings power semantic search (\"find documents about this\"), recommendations and the retrieval step of RAG. Real embeddings have hundreds of dimensions; we'll use tiny 3-number ones."
+  ],
+  "example": "import math\n\ndef cosine(a, b):\n    dot = sum(x * y for x, y in zip(a, b))\n    return dot / (math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b)))\n\nemb = {\n    \"cat\":   [0.9, 0.1, 0.0],\n    \"kitten\": [0.85, 0.2, 0.0],\n    \"car\":   [0.0, 0.1, 0.95],\n}\nprint(round(cosine(emb[\"cat\"], emb[\"kitten\"]), 3))\nprint(round(cosine(emb[\"cat\"], emb[\"car\"]), 3))",
+  "exercises": [
+   {
+    "type": "choice",
+    "prompt": "What does an embedding capture?",
+    "options": [
+     "Meaning, as a vector of numbers",
+     "The spelling of a word",
+     "How long a text is",
+     "Which language it's in only"
+    ],
+    "answer": 0,
+    "explain": "Similar meanings end up close together."
+   },
+   {
+    "type": "choice",
+    "prompt": "Two sentence embeddings have a cosine similarity of 0.95. They are probably…",
+    "options": [
+     "About the same thing",
+     "Opposites",
+     "Unrelated",
+     "The same length"
+    ],
+    "answer": 0,
+    "explain": "Close to 1 means pointing the same way: similar meaning."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "a = [1, 0]\nb = [0, 1]\nprint(sum(x * y for x, y in zip(a, b)))",
+    "options": [
+     "0",
+     "1",
+     "2"
+    ],
+    "answer": 0,
+    "explain": "The dot product is 0: these directions are unrelated."
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "emb = {\"dog\": [1, 0], \"puppy\": [0.9, 0.1], \"rock\": [0, 1]}\nq = emb[\"dog\"]\nscores = {w: sum(a * b for a, b in zip(q, v)) for w, v in emb.items() if w != \"dog\"}\nprint(max(scores, key=scores.get))",
+    "options": [
+     "puppy",
+     "rock",
+     "dog"
+    ],
+    "answer": 0,
+    "explain": "\"puppy\" points almost the same way as \"dog\"."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Embedding",
+      "A meaning vector"
+     ],
+     [
+      "Cosine similarity",
+      "How alike two directions are"
+     ],
+     [
+      "Semantic search",
+      "Finding by meaning, not keywords"
+     ],
+     [
+      "Dimension",
+      "One number in the vector"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "choice",
+    "prompt": "Why can semantic search find \"cheap flights\" when you type \"low-cost airfare\"?",
+    "options": [
+     "Their embeddings are close, though the words differ",
+     "It matches the letters",
+     "It guesses randomly",
+     "It translates them"
+    ],
+    "answer": 0,
+    "explain": "Keyword search would miss it; embedding search doesn't."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap to rank words from most to least similar.",
+    "code": "scores = {\"a\": 0.2, \"b\": 0.9, \"c\": 0.5}\nprint(sorted(scores, key=scores.get, ___=True))",
+    "bank": [
+     "reverse",
+     "desc",
+     "max"
+    ],
+    "answers": [
+     "reverse"
+    ],
+    "explain": "Highest similarity first.",
+    "expect": "['b', 'c', 'a']"
+   },
+   {
+    "type": "write",
+    "prompt": "Write `nearest(word, emb, k)` that returns the `k` other words in `emb` most similar to `word` by cosine similarity, most similar first.",
+    "starter": "import math\n\ndef nearest(word, emb, k):\n    pass\n",
+    "tests": "_E = {\"king\": [0.9, 0.8, 0.1], \"queen\": [0.88, 0.82, 0.15], \"prince\": [0.8, 0.7, 0.2], \"apple\": [0.1, 0.0, 0.9], \"pear\": [0.15, 0.05, 0.85]}\ncheck(\"king\", lambda: nearest(\"king\", _E, 2), [\"queen\", \"prince\"])\ncheck(\"apple\", lambda: nearest(\"apple\", _E, 1), [\"pear\"])\ncheck(\"not itself\", lambda: \"king\" not in nearest(\"king\", _E, 4), True, hidden=True)\n",
+    "solution": "import math\n\ndef nearest(word, emb, k):\n    def cos(a, b):\n        dot = sum(x * y for x, y in zip(a, b))\n        return dot / (math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b)))\n    others = [w for w in emb if w != word]\n    return sorted(others, key=lambda w: cos(emb[word], emb[w]), reverse=True)[:k]\n",
+    "hint": "Write a small cosine helper, leave `word` itself out, sort the rest by similarity (reverse=True) and slice `[:k]`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u13-l4": {
+  "objective": "Get better answers from language models with clear prompts and retrieval (RAG).",
+  "explain": [
+   "A good prompt is specific: say who the answer is for, what format you want, and give the context and an example if you can. Vague prompts get vague answers.",
+   "Models only know what was in their training data. **Retrieval-augmented generation (RAG)** fixes that: search your own documents for the passages most relevant to the question, put them in the prompt, and ask the model to answer from them.",
+   "RAG cuts down on made-up answers (hallucinations) and lets the model cite its sources. The retrieval step usually uses embeddings; here we'll score passages by shared words to see the idea."
+  ],
+  "example": "docs = {\n    \"refunds\": \"refunds are paid within 14 days of a return\",\n    \"shipping\": \"orders ship within 2 days by courier\",\n}\nquestion = \"how many days until refunds are paid\"\nq = set(question.split())\nbest = max(docs, key=lambda d: len(q & set(docs[d].split())))\nprompt = f\"Answer using only this context.\\nContext: {docs[best]}\\nQuestion: {question}\"\nprint(prompt)",
+  "exercises": [
+   {
+    "type": "choice",
+    "prompt": "Which prompt will probably get the most useful answer?",
+    "options": [
+     "\"Explain recursion to a 12-year-old in 3 short sentences, with one everyday example.\"",
+     "\"Recursion?\"",
+     "\"Tell me stuff about code.\"",
+     "\"Explain everything about programming.\""
+    ],
+    "answer": 0,
+    "explain": "It says who it's for, how long, and what to include."
+   },
+   {
+    "type": "choice",
+    "prompt": "What problem does RAG mainly solve?",
+    "options": [
+     "The model doesn't know your private or recent information",
+     "The model is too slow",
+     "Prompts are too short",
+     "Tokens are too expensive"
+    ],
+    "answer": 0,
+    "explain": "Retrieval brings the right facts into the prompt."
+   },
+   {
+    "type": "match",
+    "prompt": "Match each item to its meaning.",
+    "pairs": [
+     [
+      "Prompt",
+      "The instructions and context you send"
+     ],
+     [
+      "Hallucination",
+      "A confident but made-up answer"
+     ],
+     [
+      "Retrieval",
+      "Finding relevant passages"
+     ],
+     [
+      "RAG",
+      "Retrieve, then generate from them"
+     ]
+    ],
+    "explain": ""
+   },
+   {
+    "type": "output",
+    "prompt": "What does this code print?",
+    "code": "q = set(\"when do stores open\".split())\nd = set(\"stores open at 9\".split())\nprint(len(q & d))",
+    "options": [
+     "2",
+     "4",
+     "0"
+    ],
+    "answer": 0,
+    "explain": "The shared words are \"stores\" and \"open\"."
+   },
+   {
+    "type": "arrange",
+    "prompt": "Order the steps of a RAG pipeline.",
+    "lines": [
+     "question = 'what is the refund window'",
+     "passages = search(question)",
+     "prompt = build_prompt(passages, question)",
+     "answer = model(prompt)"
+    ],
+    "explain": "Ask, retrieve, build the prompt with the passages, then generate."
+   },
+   {
+    "type": "choice",
+    "prompt": "Why tell the model \"answer only from the context; say if it isn't there\"?",
+    "options": [
+     "It reduces made-up answers",
+     "It makes the answer longer",
+     "It's required by the API",
+     "It speeds up retrieval"
+    ],
+    "answer": 0,
+    "explain": "It gives the model permission to say \"I don't know\"."
+   },
+   {
+    "type": "blanks",
+    "prompt": "Fill the gap to find the words two sets share.",
+    "code": "a = {\"red\", \"blue\"}\nb = {\"blue\", \"green\"}\nprint(a ___ b)",
+    "bank": [
+     "&",
+     "|",
+     "+"
+    ],
+    "answers": [
+     "&"
+    ],
+    "explain": "`&` is set intersection.",
+    "expect": "{'blue'}"
+   },
+   {
+    "type": "write",
+    "prompt": "Write `retrieve(question, docs, k)` that returns the names of the `k` documents sharing the most lower-case words with the question, best first. On a tie, keep the documents' original order.",
+    "starter": "def retrieve(question, docs, k):\n    pass\n",
+    "tests": "_D = {\"returns\": \"you can return items within 30 days\", \"hours\": \"the store opens at 9 and closes at 6\", \"gift\": \"gift cards never expire\"}\ncheck(\"returns\", lambda: retrieve(\"How many days to return items?\", _D, 1), [\"returns\"])\ncheck(\"opening\", lambda: retrieve(\"When does the store open\", _D, 2)[0], \"hours\")\ncheck(\"ignores case\", lambda: retrieve(\"GIFT CARDS\", _D, 1), [\"gift\"], hidden=True)\n",
+    "solution": "def retrieve(question, docs, k):\n    q = set(question.lower().replace(\"?\", \"\").split())\n    return sorted(docs, key=lambda d: -len(q & set(docs[d].lower().split())))[:k]\n",
+    "hint": "Turn the question into a set of lower-case words (drop the `?`), score each doc by `len(q & set(words))`, sort best first and slice `[:k]`.",
+    "explain": ""
+   }
+  ]
+ },
+ "u13-c": {
+  "objective": "Build the search step of a RAG system: rank documents by embedding similarity.",
+  "explain": [
+   "`search(query_vec, docs, k)` gets a query embedding and a dictionary of document names to embeddings. Return the names of the `k` documents with the highest cosine similarity, best first.",
+   "Skip documents whose embedding is all zeros (they'd divide by zero). Don't use any libraries other than `math`."
+  ],
+  "example": "import math\nprint(math.sqrt(1 + 4 + 4))",
+  "exercises": [
+   {
+    "type": "write",
+    "prompt": "Write `search(query_vec, docs, k)`.",
+    "starter": "import math\n\ndef search(query_vec, docs, k):\n    pass\n",
+    "tests": "_D = {\"pasta recipe\": [0.9, 0.1, 0.0], \"pizza tips\": [0.8, 0.3, 0.1], \"car repair\": [0.0, 0.2, 0.9], \"empty\": [0, 0, 0]}\ncheck(\"food query\", lambda: search([1, 0.2, 0], _D, 2), [\"pasta recipe\", \"pizza tips\"])\ncheck(\"car query\", lambda: search([0, 0, 1], _D, 1), [\"car repair\"])\ncheck(\"skips zero vectors\", lambda: \"empty\" not in search([1, 1, 1], _D, 4), True, hidden=True)\ncheck(\"k bigger than docs\", lambda: len(search([1, 0, 0], _D, 10)), 3, hidden=True)\n",
+    "solution": "import math\n\ndef search(query_vec, docs, k):\n    def norm(v):\n        return math.sqrt(sum(x * x for x in v))\n    scored = []\n    for name, vec in docs.items():\n        if norm(vec) == 0:\n            continue\n        sim = sum(a * b for a, b in zip(query_vec, vec)) / (norm(query_vec) * norm(vec))\n        scored.append((sim, name))\n    scored.sort(reverse=True)\n    return [name for _, name in scored[:k]]\n",
+    "hint": "Compute the cosine for each doc (skip zero-length vectors), sort by similarity, highest first, and return the first k names.",
+    "explain": ""
+   }
+  ]
+ }
+}
